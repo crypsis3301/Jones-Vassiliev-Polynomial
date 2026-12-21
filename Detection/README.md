@@ -1,6 +1,6 @@
 # Jones–Vassiliev coefficients and unknot detection
 
-How many coefficients of the Jones–Vassiliev polynomial (JVP) suffice to recognize the unknot? The first two drafts give **sharp cutoffs of four and eight** for specific knot families. The third studies the critical series for Jones unknot detection. Its two companions give a lower bound on the number of unknot resolutions on every shadow and compare the growth rates of diagrams passing finite and full Jones tests. The sixth draft relates the logarithmic average to a comparison of crossing signs at a bigon. The general Jones unknot conjecture remains open.
+How many coefficients of the Jones–Vassiliev polynomial (JVP) suffice to recognize the unknot? The first two drafts give **sharp cutoffs of four and eight** for specific knot families. The third studies the critical series for Jones unknot detection. Its two companions give a lower bound on the number of unknot resolutions on every shadow and compare the growth rates of diagrams passing finite and full Jones tests. The sixth draft relates the logarithmic average to a comparison of crossing signs at a bigon. The seventh studies how the sampling law affects conditional limits on reduced shadows. The general Jones unknot conjecture remains open.
 
 | Draft | Manuscript | Verification |
 | --- | --- | --- |
@@ -10,6 +10,7 @@ How many coefficients of the Jones–Vassiliev polynomial (JVP) suffice to recog
 | [A square-root exponent for counting unknot diagrams](#counting-unknot-diagrams) | [PDF](04-shadow-count/Shadow_unknot_count.pdf) · [TeX](04-shadow-count/Shadow_unknot_count.tex) | [shadow_count_check.py](04-shadow-count/shadow_count_check.py) |
 | [Counting Jones units and cancelling finite Jones orders](#jones-growth-and-finite-orders) | [PDF](05-jones-growth/JVP_growth.pdf) · [TeX](05-jones-growth/JVP_growth.tex) | [JVP_growth_check.py](05-jones-growth/JVP_growth_check.py) |
 | [Bigon signs and logarithmic averages on knot shadows](#bigon-signs-and-logarithmic-averages) | [PDF](06-log-average/JVP_log_average.pdf) · [TeX](06-log-average/JVP_log_average.tex) · [Reduced shadows](06-log-average/REDUCED.md) | [JVP_log_average_check.py](06-log-average/JVP_log_average_check.py) |
+| [Conditional limits on reduced knot shadows](#conditional-limits-on-reduced-knot-shadows) | [PDF](07-reduced-sums/JVP_reduced_sums.pdf) · [TeX](07-reduced-sums/JVP_reduced_sums.tex) | [JVP_reduced_sums_check.py](07-reduced-sums/JVP_reduced_sums_check.py) |
 
 Write $U$ for the unknot and $Z_d(K)$ for the condition $u_1(K)=\cdots=u_d(K)=0$ in the [finite expansion](../README.md#the-common-expansion). Equivalently, $V_K(t)$ agrees with 1 modulo $(t-1)^{d+1}$. Vanishing at every order means **Jones triviality**, $V_K=1$. The open question is whether this forces $K=U$.
 
@@ -118,9 +119,29 @@ on every such marked braid shadow. The mixed difference of $u_2$ at that pair is
 
 The [reduced-shadow supplement](06-log-average/REDUCED.md) excludes nugatory crossings and gives the corresponding estimates. For independent fair resolutions of a fixed shadow the conditional probability of an unknot given a Jones unit is $(u/j)^m$. The supplement gives a finite threshold for certifying detection and a single growing-order test over all reduced diagrams up to a growing crossing bound.
 
+## Conditional limits on reduced knot shadows
+
+**Fair resolutions (Proposition 1.1).** Fix a reduced shadow with $n>0$ crossings. For one fair resolution $X$, set $u=\Pr(X=U)$ and $j=\Pr(V_X=1)$. Let $Y_m$ be the connected sum of $m$ independent resolutions. Then
+
+$$
+Q_m=\Pr(Y_m=U\mid V_{Y_m}=1)=(u/j)^m.
+$$
+
+Every crossing interlaces another, so each row of the quadratic symbol has a nonzero entry. An interlacing pair rules out at least one of its four sign choices for each fixed exterior. Hence at most $3\cdot 2^{n-2}$ resolutions have $V=1$. If detection fails, a counterexample and its mirror give two distinct sign vectors. It follows that
+
+$$
+Q_m=1\qquad\text{or}\qquad Q_m\le\exp\left(-\frac{8m}{3\cdot 2^n}\right).
+$$
+
+For $m\ge\lceil 3\cdot 2^n\log(2)/8\rceil$, the second alternative gives $Q_m\le 1/2$. **A separate proof that $Q_m>1/2$** would therefore certify detection on this shadow. Increasing $m$ alone leaves both alternatives possible. The draft sharpens the threshold using the interlacement components.
+
+**Switches from a descending resolution (Theorems 3.1 and 4.1).** Switch each crossing independently with probability $p_m$. If $mp_m^2\to0$, then $Q_m\to1$. This also holds when each summand uses a fresh rooted reduced shadow sampled with weight proportional to $48^{-n}$. For this distribution and $p_m=m^{-3/4}$, the probability of the unknot conditional on passing $Z_d$ tends to zero when $d\ge2$ and $d^2\log(d+1)=o(\log m)$. The proof uses [the growth draft](05-jones-growth/JVP_growth.pdf). The fair choice $p_m=1/2$ lies outside the convergence regime.
+
+**Linear order (Proposition 5.1).** Under the same shadow distribution, for $0<p_m\le1/2$ and $d\ge18m$, the ratio of the conditional probability using $Z_d$ to that using the full Jones test lies between $1/(1+(27/32)^m)$ and one.
+
 ## Reproduce the results
 
-Run these commands from the repository root with Python 3.10 or later and assertions enabled. Only the connected-sum script needs SymPy. The other five use the standard library.
+Run these commands from the repository root with Python 3.10 or later and assertions enabled. Only the connected-sum script needs SymPy. The other six use the standard library.
 
 ~~~bash
 python3 Detection/01-limits/JVP_limit_check.py
@@ -130,6 +151,7 @@ python3 Detection/03-critical-series/JVP_critical_check.py
 python3 Detection/04-shadow-count/shadow_count_check.py
 python3 Detection/05-jones-growth/JVP_growth_check.py
 python3 Detection/06-log-average/JVP_log_average_check.py
+python3 Detection/07-reduced-sums/JVP_reduced_sums_check.py
 ~~~
 
 - The first script checks 115,978 braid and pretzel resolutions. It separately tests all 24,832 exponent vectors in $[-8,8]^4$ whose three-braid closures are knots. Of these, 516 pass order three and 452 pass order four.
@@ -138,5 +160,6 @@ python3 Detection/06-log-average/JVP_log_average_check.py
 - The fourth script checks the combinatorial construction on all 23,713 rooted plane trees with one to ten edges, including 2,419,282 directed arcs and 4,106,063 single-leaf removals. The topological argument is in the draft.
 - The fifth script checks 225 double-twist parameter pairs and leading terms through order 12. It verifies that one shadow realizes all 31,609 targets for $R=6$, tests 816 additional targets at larger radii and checks the direction estimates for orders 2 through 10.
 - The sixth script checks the interval counts on rooted shadows through six crossings. On an eight-crossing braid it certifies 116 unknots and finds 118 quadratic zeros. It also checks the balanced commutator construction for up to 16 controls.
+- The seventh script checks the crossing-switch formulas on 16,080 rooted three-braid words, counting roots and words with multiplicity. It also compares the full and order-two conditional probabilities for two summands on the shadow $11121122$ with switch probability $1/5$.
 
 These drafts are working manuscripts. The computations check specific calculations. The proofs for unbounded parameters are in the papers. See the [repository instructions](../README.md#rebuilding-the-papers) for building the PDFs.

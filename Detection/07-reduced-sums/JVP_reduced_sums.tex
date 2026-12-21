@@ -1,0 +1,413 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amssymb,lmodern,microtype,geometry,xcolor,booktabs}
+\geometry{letterpaper,textwidth=6.34in,textheight=9.34in,centering,headsep=17pt}
+\definecolor{ink}{HTML}{19526C}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdftitle={Conditional limits on reduced knot shadows}]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{prop}[theorem]{Proposition}
+\newcommand{\U}{\mathrm U}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ep}{\varepsilon}
+\newcommand{\N}{\mathbb N}
+\newcommand{\head}[1]{\par\smallskip\noindent\textbf{#1.}\enspace}
+\raggedbottom
+\linespread{1.00}
+\title[Conditional limits on reduced shadows]{Conditional limits on reduced knot shadows}
+\date{}
+\begin{document}
+\begin{abstract}
+For independent connected sums with a fixed summand law the conditional
+unknot probability given Jones polynomial one is either identically
+one or exponentially decreasing. We give a finite threshold for the
+first alternative on a reduced shadow. We then vary the probability
+of a crossing change from the descending diagram. A single experiment
+with support on every knot has a transition governed by the least
+ascending number of a hypothetical counterexample. In a range where
+the full conditional probability tends to one, a slowly growing
+finite-order test gives conditional probability tending to zero.
+The latter comparison uses the finite-order correction theorem of a
+companion draft. The Jones detection question for fair resolutions
+remains open.
+\end{abstract}
+\maketitle
+
+\section{A fixed law and its deterministic consequence}
+
+A rooted knot shadow $S$ is a generic immersion of a circle in the
+oriented sphere, with a starting gap and direction specified. The
+visits to the two branches at each crossing define a chord on the
+parameter circle. The interlacement graph $G(S)$ has one vertex per
+crossing. There is an edge when two pairs of visits alternate.
+Throughout the paper shadows are reduced, meaning that no crossing
+is nugatory. Equivalently, no chord is isolated. Indeed, if a chord is
+isolated, the two arcs from the crossing to itself have no mutual
+crossings and can be separated by a curve through the crossing.
+For the converse, such a separating curve precludes alternation.
+
+Write $V_K$ for the normalized Jones polynomial, $\U$ for the unknot
+and $Z_d(K)$ for vanishing of the first $d$ positive-order
+Jones--Vassiliev coefficients. In the notation of \cite[\S3]{CC},
+\[
+ V_K(t)=\sum_{a\ge0}u_a(K)t^{-\lfloor a/2\rfloor}(t-1)^a,
+ \qquad Z_d(K)\ \Longleftrightarrow\ V_K(t)\equiv1\pmod{(t-1)^{d+1}}.
+\]
+The equivalence follows by triangularity. The full test is
+$Z_\infty(K)=\{V_K=1\}$.
+
+For independent copies $X_1,\ldots,X_m$ of a random knot $X$, write
+$Y_m=X_1\#\cdots\#X_m$,
+$u=\Pr(X=\U)>0$ and $j=\Pr(V_X=1)$. By \cite[Proposition 1.1]{Sums},
+\begin{equation}\label{basic}
+ Q_m=\Pr(Y_m=\U\mid V_{Y_m}=1)=(u/j)^m.
+\end{equation}
+Indeed, genus additivity characterizes the unknot among connected
+sums. Jones multiplicativity and the Laurent unit condition imply
+that every factor of a Jones unit is a Jones unit. Here one uses
+$V(1)=1$ and $V'(1)=0$ to rule out other monomials. The two events
+thus have probabilities $u^m$ and $j^m$. Repeating a single random
+knot $m$ times without resampling instead gives the constant $u/j$.
+
+For a fixed law, $Q_m\to1$ is equivalent to $Q_1=1$, and even
+$\limsup_m Q_m^{1/m}=1$ suffices. With positive mass on every knot
+this is precisely the full detection problem. A reduced shadow
+remains reduced on taking connected sums of copies, since the
+graphs form a disjoint union.
+
+\head{A certificate on a finite cube}
+For fair resolutions of one shadow, write $U(H),J(H),N_2(H)$ for the
+numbers of unknot, Jones-unit and $u_2=0$ resolutions on each
+interlacement component $H$. Components split as diagrammatic
+summands. Indeed every chord outside a connected component lies
+in one of its gaps, since otherwise it would separate the component
+into noninterlacing parts. Splitting off the paired intervals in
+these gaps gives the decomposition. Both $U$ and $J$ factor.
+
+With writhe signs $\ep_i$ and the positive-minus-negative difference,
+the quadratic symbol and coefficient are
+\begin{equation}\label{quad}
+ \partial_i\partial_j u_2=-3\,\mathbf 1_{i\sim j},
+ \qquad u_2=c_S-\tfrac34\sum_{i\sim j}\ep_i\ep_j ,
+\end{equation}
+where the sum uses unordered edges. To see this, set $t=e^h$.
+In $V_+-V_-=(e^{2h}-1)V_-+e^h(e^{h/2}-e^{-h/2})V_0$
+each difference costs a factor of $h$. At one, the value on an
+$\ell$-component link is $(-2)^{\ell-1}$. Thus $u_1=0$, and
+two differences give $4-4-4+(-2)^{\ell-1}$, with $\ell=1$ on an
+edge and $3$ otherwise. Mirror symmetry eliminates the linear part.
+Every row in \eqref{quad} is nonzero on a nonempty reduced shadow.
+A nonedge still gives a zero entry.
+
+\begin{prop}\label{finite}
+Set $B=\max_H N_2(H)$ on a nonempty reduced shadow. If $h$ is
+the largest component size, then $B\le3\cdot2^{h-2}$. Either
+$Q_m=1$ for all $m$ or
+\[
+ Q_m\le(1-2/B)^m\le e^{-2m/B}.
+\]
+Thus a rigorous lower bound $Q_m>1/2$ at
+$m\ge\lceil B\log(2)/2\rceil$ certifies detection at every
+vertex of this shadow.
+\end{prop}
+\begin{proof}
+Every component contains an edge. On fixing all other signs,
+\eqref{quad} excludes at least one of the four choices at that edge.
+If a component has a nontrivial Jones-unit vertex, reversing all
+its signs gives a second one, even for an amphichiral knot. That
+factor then has $U(H)/J(H)\le1-2/J(H)\le1-2/B$.
+Multiply the factors and use \eqref{basic}.
+\end{proof}
+
+\section{Switching from a descending resolution}
+
+Fix the root and let $\eta$ be the writhe signs on the descending
+diagram, with every crossing first encountered as an overpass.
+Choose each crossing independently for reversal with probability
+$p$. At $p=1/2$ these are the fair resolutions. The result at small
+$p$ uses the geometry of the anchor.
+
+\begin{lemma}\label{one}
+For a single reversal at $i$ the following are equivalent:
+the result is the unknot, it has Jones polynomial one, and
+$\sum_{j\sim i}\eta_j=0$.
+\end{lemma}
+\begin{proof}
+The ascending number of a knot is the least number of differences
+from a descending diagram over all based oriented diagrams.
+Ozawa's Theorem 2.8 \cite{Ozawa} identifies the nontrivial knots
+of ascending number one as twist knots. For the twist family with
+even double-twist parameters $2,2b$, up to mirror, one has
+\[
+ V(t)=1-\frac{q-1}{q}(t^2-1)(t^{2b}-1),\qquad q=t+2+t^{-1}.
+\]
+This follows by the two-strand bracket computation in \cite[\S3]{Growth}.
+The coefficient $u_2=-3b$ is nonzero for every nontrivial member.
+On the other hand, switching sign $i$ in \eqref{quad} gives
+$u_2(\eta^{(i)})=\tfrac32\eta_i\sum_{j\sim i}\eta_j$.
+This is a signed sum in a nonzero row of the symbol.
+\end{proof}
+
+\begin{corollary}\label{disjoint}
+For a set $F$ of switches whose closed first-to-second visit
+intervals are pairwise disjoint in the linear traversal, the
+result has $V=1$ if and only if it is the unknot, equivalently
+\[
+ \sum_{i\in F}\left(\sum_{j\sim i}\eta_j\right)^2=0 .
+\]
+\end{corollary}
+\begin{proof}
+Cut the traversal between two successive intervals and at the
+root. At every crossing between the two resulting arcs the earlier
+arc passes over the later one. Realize the earlier interior above
+a horizontal plane and the later interior below it, ending both
+on the plane at the two cuts. Internal crossing information is
+preserved by placing the two height functions in disjoint ranges
+and tapering at the ends. The plane compactifies to a summing sphere.
+Making all switches on one side descending leaves the other factor
+unchanged and unknots the first. Indeed a descending arc in a
+half-space can be lifted monotonically downwards except at an end
+near a cut and closed in the plane to give a one-bridge unknot.
+Iterating shows that the factors are the single-switch knots.
+Apply Lemma~\ref{one} and multiplicativity.
+\end{proof}
+
+\section{A transition determined by ascending number}
+
+Choose either a fixed nonempty reduced shadow or a random one with
+a distribution $w$ for which its crossing number $N$ has all moments.
+For each summand sample the shadow and the switches independently.
+Use the same $p=p_m$ within a row of $m$ trials. Write $u(p),j(p)$
+for the single-trial probabilities. For a law of full support one
+concrete choice, used below, is
+\begin{equation}\label{weight}
+ w(S)=48^{-|S|}/W,\qquad
+ W=\sum_S 48^{-|S|},
+\end{equation}
+over all nonempty rooted reduced knot shadows. The number of
+rooted shadows of size $n$ is at most $12^n$ by the medial map
+correspondence and Tutte's rooted map formula \cite{Tutte}.
+Thus \eqref{weight} has an exponential tail. Every knot has positive
+probability at $0<p<1$ since a minimum diagram of a nontrivial knot is
+reduced, and a descending resolution gives the unknot.
+
+\begin{theorem}\label{phase}
+For $p_m\to0$ one has
+\[
+ 1-Q_m\le
+ \frac{m\,\E\binom N2\,p_m^2}{\E(1-p_m)^N}.
+\]
+In particular $Q_m\to1$ for $m p_m^2\to0$. Let $r$ be the
+smallest number of switches producing a nontrivial Jones unit
+on any shadow of positive probability. Set $r=\infty$ if there
+is no such resolution. For finite $r$ one has $r\ge2$ and
+\begin{equation}\label{shell}
+ \log Q_m=-C_r m p_m^r(1+O(p_m)),\qquad
+ C_r=\E_w\#\{F:|F|=r,\ K_{\eta^F}\ne\U,\ V_{K_{\eta^F}}=1\}>0 .
+\end{equation}
+For $r=\infty$ one has $Q_m=1$. For \eqref{weight}, $r$ is the
+least ascending number of a counterexample to Jones detection.
+\end{theorem}
+\begin{proof}
+Lemma~\ref{one} excludes a defect with zero or one switch.
+Consequently $j-u\le\E\binom N2 p^2$, and $j\ge\E(1-p)^N$.
+Use $1-(1-x)^m\le mx$ with $x=(j-u)/j$.
+For finite $r$, configurations with exactly $r$ switches contribute
+$C_r p^r+O(p^{r+1})$ to $j-u$, since
+$1-(1-p)^{N-r}\le(N-r)p$ on $N\ge r$.
+The remaining configurations contribute at most
+$\E\binom N{r+1}p^{r+1}$. Since $j=1+O(p)$, logarithms in
+\eqref{basic} give \eqref{shell}.
+
+Any switch witness gives an ascending number at most its size.
+Conversely take a based diagram of least ascending number among
+counterexamples, allowing nugatory crossings for this minimum.
+Restrict to a nontrivial Jones-unit interlacement component.
+It is reduced and inherits the order of visits by deleting the
+other letters and starting at the first retained letter.
+The induced resolution has no more differences from its descending
+diagram. This proves equality of the two minima.
+\end{proof}
+
+\head{Deterministic content}
+For the distribution \eqref{weight} and an integer $b\ge2$, use
+$p_m=m^{-1/b}$ for $m\ge2$. Then
+\[
+ \lim_m Q_m=
+ \begin{cases}
+ 1 & r>b,\\
+ e^{-C_b} & r=b,\\
+ 0 & r<b .
+ \end{cases}
+\]
+Thus convergence to one is equivalent to detection for all knots
+of ascending number at most $b$. At $p_m=1/\log(m+2)$ the limit
+is one exactly under full detection. The unconditional range
+$mp_m^2\to0$ does not reach any of these thresholds.
+
+\section{One global finite test can give the opposite limit}
+
+In this section take \eqref{weight}. We use the quantitative
+correction theorem of the companion draft \cite[Corollary 4.1]{Growth}
+as an input. For a fixed finite alphabet of diagrams, a sum of $l$
+members can be corrected through order $d$ by one additional knot
+of crossing number at most
+\begin{equation}\label{cost}
+ \exp(O(d\log(d+1)))\sqrt l+\exp(O(d^2\log(d+1))),
+\end{equation}
+with constants depending on the alphabet. A minimum diagram of
+the correction is reduced if it is nontrivial. For a trivial
+correction use a descending resolution on three crossings.
+
+\begin{theorem}\label{contrast}
+Let $1/2<\theta<1$, $p_m=m^{-\theta}$, and suppose $d=d(m)\ge2$
+satisfies $d^2\log(d+1)=o(\log m)$. Put
+\[
+ \lambda=\E_w\#\{i:\sum_{j\sim i}\eta_j\ne0\}.
+\]
+Then $0<\lambda<\infty$ and
+\begin{align*}
+ \Pr(Y_m=\U\mid V_{Y_m}=1)&=1-O(m^{1-2\theta}),\\
+ \Pr(Y_m=\U\mid Z_d(Y_m))&=\exp(-(\lambda+o(1))m^{1-\theta}).
+\end{align*}
+The unconditional probability of the unknot also tends to zero,
+with logarithm $-(\lambda+o(1))m^{1-\theta}$.
+For the fixed fair law $p=1/2$ on the same random shadows,
+\[
+ \lim_m \Pr(Y_m=\U\mid Z_d(Y_m))^{1/m}=u(1/2)<1 .
+\]
+\end{theorem}
+\begin{proof}
+The constant $\lambda$ is bounded by $\E N$ and positive already
+on a rooted trefoil shadow. Lemma~\ref{one} and the two-switch
+error bound give $u(p)=1-\lambda p+O(p^2)$, so the unconditional
+estimate follows. The first conditional estimate is
+Theorem~\ref{phase}.
+
+For both $p=m^{-\theta}$ and $p=1/2$, put $M=mp$.
+We claim $\log\Pr(Z_d(Y_m))=o(M)$. Fix $L$ so large that
+$\eta_L=\E[N\mathbf 1_{N>L}]<1/2$. In each of the first $m-1$
+trials insist that if $N>L$, there are no switches. The probability of this restriction is at least $(1-\eta_Lp)^{m-1}$ by the union bound within each trial. Under this
+conditioning the expected number of trials with switches is at most
+$2M\E N$. With conditional probability at least $1/2$ that
+number is at most $4M\E N$. All other factors are unknots.
+The active factors belong to a finite alphabet depending only on $L$.
+
+By \eqref{cost}, one last factor of at most $M^{1/2+o(1)}$
+crossings suffices to correct the entire sum. Indeed
+$\log M$ is a fixed positive multiple of $\log m$ up to $O(1)$.
+A specified size-$k$ rooted diagram has probability at least
+$48^{-k}p^k/W$ for $p\le1/2$. Thus the last factor costs
+$\exp(-o(M))$ uniformly over the retained words for fixed $L$.
+Consequently
+\[
+ \liminf_m M^{-1}\log\Pr(Z_d(Y_m))\ge-2\eta_L .
+\]
+Let $L$ tend to infinity. Dividing $u(p)^m$ by the resulting
+passing probability proves the remaining assertions.
+\end{proof}
+
+The full-support law has unbounded crossing number per summand.
+For a fixed shadow the finite alphabet of Jones polynomials gives
+a different conclusion. Let $P$ have simple roots at zero and all
+nonzero roots in that alphabet. For any product $F$, the expression
+$PF'/F$ is a polynomial of degree below $\deg P$ by partial fractions.
+If $F$ passes $Z_d$ with $d\ge\deg P$, that polynomial vanishes
+to order at least $d$ at one. Hence $F=1$. The order bound is
+uniform in $m$ for this fixed shadow, and depends on the shadow.
+
+\newpage
+\section{A sufficient order for the full distribution}
+
+There is a uniform comparison in the opposite direction at linear
+order. Its proof uses only a crossing bound and the shadow distribution.
+For the fixed distribution \eqref{weight} and any $0<p_m\le1/2$ put
+$Q_{m,d}=\Pr(Y_m=\U\mid Z_d(Y_m))$.
+
+\begin{prop}\label{fast}
+For $d\ge18m$,
+\[
+ \frac{1}{1+(27/32)^m}
+ \le\frac{Q_{m,d}}{Q_m}\le1 .
+\]
+In particular $Q_{m,18m}\to1$ for $p_m=m^{-3/4}$, whereas for
+fair signs $Q_{m,18m}\to1$ is equivalent to Jones unknot detection.
+\end{prop}
+\begin{proof}
+On a diagram with $k$ crossings the Jones breadth is at most $k$.
+Indeed if the all-$A$ state has $s_A$ circles, first change the
+smoothings on a spanning tree of the connected state graph. Each
+of these $s_A-1$ changes merges circles. The remaining changes to
+the all-$B$ state increase their count by at most one apiece.
+Thus $s_A+s_B\le k+2$. The bracket state sum has span at most
+$2k+2(s_A+s_B-2)$ in $A$, and writhe normalization and $t=A^{-4}$
+give the claimed breadth. Consequently $V-1$ has at most $k+2$
+nonzero Laurent terms and, unless zero, order at one at most $k+1$
+by the Vandermonde matrix of $(t\,d/dt)^i$. Therefore passing
+$Z_d$ without being a unit requires at least $d$ crossings.
+
+Write $N_i$ for the sampled sizes. From \eqref{weight},
+$\E 2^N\le W^{-1}\sum_{n\ge3}2^{-n}=1/(4W)$.
+One fixed rooted trefoil shadow and its descending choice give
+$j(p_m)\ge 48^{-3}/(8W)$. Markov's inequality yields
+\[
+ \frac{\Pr(Z_d(Y_m),\,V_{Y_m}\ne1)}{j(p_m)^m}
+ \le\frac{\Pr(\sum_i N_i\ge d)}{j(p_m)^m}
+ \le 2^{-d}(2\cdot48^3)^m\le(27/32)^m.
+\]
+Both conditional probabilities have the same numerator $u(p_m)^m$.
+Taking the ratio proves the bounds.
+\end{proof}
+
+\begin{corollary}[A single lower bound for many knots]
+For fair signs under \eqref{weight}, if $Q_{m,18m}>\exp(-m\,96^{1-k})$,
+then the Jones polynomial detects every nontrivial knot of crossing
+number at most $k$. In particular $Q_{m,18m}>1/2$ certifies detection
+through $1+\lfloor\log_{96}m\rfloor$ crossings.
+\end{corollary}
+\begin{proof}
+One has $W\le\sum_{n\ge3}4^{-n}=1/48$.
+A counterexample of crossing number $l\le k$ has a reduced minimal
+diagram. Its sign vector and the opposite vector contribute
+at least $2\cdot96^{-l}/W\ge96^{1-k}$ to $j-u$.
+Since $j\le1$, \eqref{basic} gives
+$Q_{m,18m}\le Q_m\le\exp(-m\,96^{1-k})$.
+For the last claim use $e^{-1}<1/2$.
+\end{proof}
+
+The corollary requires a proved lower bound. Observing unknots
+in a finite sample does not certify the inequality. In contrast, the
+unconditional convergence for $p_m=m^{-3/4}$ is compatible with a
+counterexample at any distance $r\ge2$. This is why changing the
+sampling law cannot settle the fair case by itself.
+
+\head{Checks}
+The script \texttt{JVP\_reduced\_sums\_check.py} uses the
+three-braid trace formula \cite{Birman}. It tests 154,336 single
+switches and 83,176 disjoint multiple switches on 16,080 rooted
+three-braid words, counting words and roots with multiplicity.
+On the shadow $11121122$ with $p=1/5$, it certifies all 116
+Jones units by braid reductions. For $m=2$ enumeration of all
+65,536 ordered pairs gives $Q_2=1$ and
+$Q_{2,2}=57694598809/59098923801$. These computations are
+independent of the large-$m$ estimate \eqref{cost}.
+
+\begingroup\small
+\begin{thebibliography}{9}
+\bibitem{Birman} J. S. Birman, \emph{On the Jones polynomial of closed
+3-braids}, Invent. Math. \textbf{81} (1985), 287--294.
+\bibitem{CC} A. Carmi and E. Cohen, \emph{On trivial Jones--Vassiliev
+polynomials}, \href{https://arxiv.org/abs/2606.22410}{arXiv:2606.22410},
+\S3.
+\bibitem{Ozawa} M. Ozawa, \emph{Ascending number of knots and links},
+\href{https://arxiv.org/abs/0705.3337}{arXiv:0705.3337}, Theorem 2.8.
+\bibitem{Sums} \emph{Connected sums and finite-order Jones detection},
+\href{https://github.com/crypsis3301/Jones-Vassiliev-Polynomial/tree/main/Detection/02-connected-sums}{companion draft}, Proposition 1.1.
+\bibitem{Growth} \emph{Counting Jones units and cancelling finite Jones orders},
+\href{https://github.com/crypsis3301/Jones-Vassiliev-Polynomial/tree/main/Detection/05-jones-growth}{companion draft}, \S3 and Corollary 4.1.
+\bibitem{Tutte} W. T. Tutte, \emph{A census of planar maps},
+Canad. J. Math. \textbf{15} (1963), 249--271.
+\end{thebibliography}
+\endgroup
+\end{document}
