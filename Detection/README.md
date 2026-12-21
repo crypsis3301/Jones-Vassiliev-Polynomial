@@ -1,6 +1,6 @@
 # Jones–Vassiliev coefficients and unknot detection
 
-How many coefficients of the Jones–Vassiliev polynomial (JVP) suffice to recognize the unknot? The first two drafts give **sharp cutoffs of four and eight** for specific knot families. The third studies the critical series for Jones unknot detection. Its two companions give a lower bound on the number of unknot resolutions on every shadow and compare the growth rates of diagrams passing finite and full Jones tests. The sixth draft relates the logarithmic average to a comparison of crossing signs at a bigon. The seventh studies how the sampling law affects conditional limits on reduced shadows. The eighth treats two switches from a descending diagram and gives a geometric restriction at arbitrary switch distance. The ninth extends the geometric reduction to cuts spanned by any number of switched intervals. The tenth explains the role of minimality and gives examples where every cut fails despite agreement to arbitrarily high finite order. Drafts 11 and 12 bound the data needed at a cut and give a sublinear order bound at fixed switch count. Draft 13 separates internal turns from terminal twists and tests geometric realizability at width one. The general Jones unknot conjecture remains open.
+How many coefficients of the Jones–Vassiliev polynomial (JVP) suffice to recognize the unknot? The first two drafts give **sharp cutoffs of four and eight** for specific knot families. The third studies the critical series for Jones unknot detection. Its two companions give a lower bound on the number of unknot resolutions on every shadow and compare the growth rates of diagrams passing finite and full Jones tests. The sixth draft relates the logarithmic average to a comparison of crossing signs at a bigon. The seventh studies how the sampling law affects conditional limits on reduced shadows. The eighth treats two switches from a descending diagram and gives a geometric restriction at arbitrary switch distance. The ninth extends the geometric reduction to cuts spanned by any number of switched intervals. The tenth explains the role of minimality and gives examples where every cut fails despite agreement to arbitrarily high finite order. Drafts 11 and 12 bound the data needed at a cut and give a sublinear order bound at fixed switch count. Draft 13 separates internal turns from terminal twists and tests geometric realizability at width one. Draft 14 brings the asymptotic results together and identifies the topological input for each bound. The general Jones unknot conjecture remains open.
 
 | Draft | Manuscript | Verification |
 | --- | --- | --- |
@@ -17,6 +17,7 @@ How many coefficients of the Jones–Vassiliev polynomial (JVP) suffice to recog
 | [Finite Jones data at a traversal cut](#finite-jones-data-at-a-traversal-cut) | [PDF](11-terminal-tests/JVP_terminal.pdf) · [TeX](11-terminal-tests/JVP_terminal.tex) | [JVP_terminal_check.py](11-terminal-tests/JVP_terminal_check.py) |
 | [Switch compression and a sublinear Jones test](#switch-compression-and-a-sublinear-jones-test) | [PDF](12-switch-compression/JVP_compression.pdf) · [TeX](12-switch-compression/JVP_compression.tex) | [JVP_compression_check.py](12-switch-compression/JVP_compression_check.py) |
 | [Two kinds of twists and a width-one obstruction in Jones detection](#internal-turns-and-terminal-twists) | [PDF](13-twists-and-cuts/JVP_twists_and_cuts.pdf) · [TeX](13-twists-and-cuts/JVP_twists_and_cuts.tex) | [JVP_width_one_check.py](13-twists-and-cuts/JVP_width_one_check.py) · [JVP_width_one_braids.cpp](13-twists-and-cuts/JVP_width_one_braids.cpp) |
+| [Conditional unknot detection at growing Jones–Vassiliev orders](#how-many-orders-suffice-for-random-connected-sums) | [Short PDF](14-asymptotics/JVP_asymptotics.pdf) · [Full PDF](14-asymptotics/JVP_asymptotics_full.pdf) · [TeX](14-asymptotics/JVP_asymptotics.tex) | [Two-switch checks from draft 08](08-two-switches/JVP_two_switches_check.py) |
 
 Write $U$ for the unknot and $Z_d(K)$ for the condition $u_1(K)=\cdots=u_d(K)=0$ in the [finite expansion](../README.md#the-common-expansion). Equivalently, $V_K(t)$ agrees with 1 modulo $(t-1)^{d+1}$. Vanishing at every order means **Jones triviality**, $V_K=1$. The open question is whether this forces $K=U$.
 
@@ -163,7 +164,11 @@ Thus $mp_m^3\to0$ suffices for convergence to one. At $p_m=1/\log(m+2)$ a single
 
 ## How many orders suffice for random connected sums
 
-**A consequence of drafts 07 and 08.** Independently sample a nonempty rooted reduced shadow for each summand, assigning each shadow of size $N$ weight proportional to $48^{-N}$. Starting from descending, switch each crossing independently with probability $p_m$. For $0<p_m<1$ every knot has positive probability. Write $Y_m$ for the sum, $M=mp_m$ and $Q_{m,d}=\Pr(Y_m=U\mid Z_d(Y_m))$. Here $Z_d$ tests the polynomial of the **whole sum**.
+**Draft 14.** [Seven-page note](14-asymptotics/JVP_asymptotics.pdf) · [Fourteen-page version with the two-switch proof](14-asymptotics/JVP_asymptotics_full.pdf) · [Standalone TeX](14-asymptotics/JVP_asymptotics.tex).
+
+**Where topology enters (Proposition 1.1 and Lemma 2.1).** Both the knot type and the Jones polynomial are defined on the sample space of diagrams. An unknot always has polynomial one. A spanning disk cut along a summing sphere shows why the numerator of the conditional probability factors. Jones multiplicativity and normalization give the denominator. The geometric analysis through two switches bounds the probability of a nontrivial Jones unit in one summand by $\mathbb E[\binom{N}{3}]p_m^3$.
+
+**The finite-order comparison (Theorem 3.1).** Independently sample a nonempty rooted reduced shadow for each summand, assigning each shadow of size $N$ weight proportional to $48^{-N}$. Starting from descending, switch each crossing independently with probability $p_m$. For $0<p_m<1$ every knot has positive probability. Write $Y_m$ for the sum, $M=mp_m$ and $Q_{m,d}=\Pr(Y_m=U\mid Z_d(Y_m))$. Here $Z_d$ tests the polynomial of the **whole sum**.
 
 For $p_m\to0$, there is a constant $C$ depending only on the shadow distribution such that, for all sufficiently large $m$,
 
@@ -179,22 +184,22 @@ $$
 
 The expectation on the right is finite by the exponential tail in draft 07. Also $j\ge\mathbb E[(1-p_m)^N]\to1$. Markov's inequality and independence bound the probability of passing $Z_d$ with $V\ne1$, divided by $j^m$, by $2^{-d}e^{CM}$ with $C=2\mathbb E[N2^N]$. The two conditional probabilities have the same numerator, which proves the comparison.
 
-**An example with a rare unknot event.** Take $p_m=m^{-1/2}$ and $d=\lceil (C+1)\sqrt m/\log 2\rceil$. By [Corollary 1.2 of draft 08](08-two-switches/JVP_two_switches.pdf), $1-Q_m=O(m^{-1/2})$. The comparison adds at most $e^{-\sqrt m}$ to this error. At the same time $\Pr(X=U)=1-\lambda p_m+O(p_m^2)$, where $\lambda>0$ is the expected number of single switches producing a nontrivial knot, as in draft 07. Thus
+**An example with a rare unknot event (Corollary 4.1).** Take $p_m=m^{-1/2}$ and $d=\lceil (C+1)\sqrt m/\log 2\rceil$. By [Corollary 1.2 of draft 08](08-two-switches/JVP_two_switches.pdf), $1-Q_m=O(m^{-1/2})$. The comparison adds at most $e^{-\sqrt m}$ to this error. At the same time $\Pr(X=U)=1-\lambda p_m+O(p_m^2)$, where $\lambda>0$ is the expected number of single switches producing a nontrivial knot, as in draft 07. Thus
 
 $$
 \Pr(Y_m=U)=\exp\bigl(-(\lambda+o(1))\sqrt m\bigr),
 \qquad 1-Q_{m,d}=O(m^{-1/2}).
 $$
 
-**Arbitrarily slow growth of the order.** For any integer sequence $d_m\to\infty$, take $M_m=\min(\sqrt{d_m},\sqrt m)$ and $p_m=M_m/m$. Then $mp_m^3\le m^{-1/2}$ and $CM_m-d_m\log 2\to-\infty$. Again $Q_{m,d_m}\to1$ while $\Pr(Y_m=U)\to0$. The sampling law changes with the chosen order.
+**Arbitrarily slow growth of the order (Corollary 4.1).** For any integer sequence $d_m\to\infty$, take $M_m=\min(\sqrt{d_m},m^{1/4})$ and $p_m=M_m/m$. Then $mp_m^2\le m^{-1/2}$ and $CM_m-d_m\log 2\to-\infty$. The one-switch argument alone gives $Q_{m,d_m}\to1$ while $\Pr(Y_m=U)\to0$. The two-switch proof allows $M_m=\min(\sqrt{d_m},\sqrt m)$. The sampling law changes with the chosen order.
 
-**The logarithmic regime.** For $p_m=1/\log(m+2)$ and $d=\lceil (C+1)mp_m/\log 2\rceil$, the ratio $Q_{m,d}/Q_m$ tends to one. If counterexamples exist, let $r$ be their minimum ascending number. [Theorem 3.1 of draft 07](07-reduced-sums/JVP_reduced_sums.pdf) and the two-switch theorem give $r\ge3$ and a constant $c_r>0$ such that
+**The logarithmic regime (Theorem 5.1).** For $p_m=1/\log(m+2)$ and $d_m=\lceil (C+1)mp_m/\log 2\rceil$, the ratio $Q_{m,d_m}/Q_m$ tends to one. If counterexamples exist, let $r$ be their minimum ascending number. [Theorem 3.1 of draft 07](07-reduced-sums/JVP_reduced_sums.pdf) and the two-switch theorem give $r\ge3$ and a constant $c_r>0$ such that
 
 $$
-\log Q_{m,d}\sim\log Q_m\sim-c_r\,\frac{m}{(\log(m+2))^r}.
+\log Q_{m,d_m}\sim\log Q_m\sim-c_r\,\frac{m}{(\log(m+2))^r}.
 $$
 
-Thus a subexponential lower bound in **the number of summands** holds even if detection fails. A positive limit superior would suffice for detection under this distribution. The [growth criterion](#jones-growth-and-finite-orders) uses a different size parameter, the crossing number of a uniformly chosen rooted diagram.
+Thus a subexponential lower bound in **the number of summands** holds even if detection fails. Under this distribution, $\limsup_{m\to\infty} Q_{m,d_m}>0$ is equivalent to detection, and hence to $Q_{m,d_m}\to1$. Establishing a positive limit superior remains open. The [growth criterion](#jones-growth-and-finite-orders) in Theorem 6.1 uses the crossing number of a uniformly chosen rooted diagram. A subexponential lower bound along a subsequence in that parameter would suffice.
 
 ## Geometric descent at cuts of arbitrary width
 

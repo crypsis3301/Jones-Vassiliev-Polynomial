@@ -1,6 +1,6 @@
 # Jones–Vassiliev Polynomial
 
-Seventeen research drafts explore what the finite Jones–Vassiliev expansion (JVP) tells us about knots. They study which coefficient lists occur, how the coefficients vary across a knot shadow, what 4-moves can preserve, and how hard it is to compute Jones derivatives. The [detection drafts](Detection/README.md) give sharp finite-order tests for specific families, bound the number of unknot resolutions on every shadow, and relate the general conjecture to the growth of diagram counts.
+Eighteen research drafts explore what the finite Jones–Vassiliev expansion (JVP) tells us about knots. They study which coefficient lists occur, how the coefficients vary across a knot shadow, what 4-moves can preserve, and how hard it is to compute Jones derivatives. The [detection drafts](Detection/README.md) give sharp finite-order tests for specific families, bound the number of unknot resolutions on every shadow, and relate the general conjecture to the growth of diagram counts.
 
 | Draft | Manuscript | Verification programs |
 | --- | --- | --- |
@@ -21,6 +21,7 @@ Seventeen research drafts explore what the finite Jones–Vassiliev expansion (J
 | [Finite Jones data at a traversal cut](Detection/README.md#finite-jones-data-at-a-traversal-cut) | [PDF](Detection/11-terminal-tests/JVP_terminal.pdf) · [TeX](Detection/11-terminal-tests/JVP_terminal.tex) | [Matching and cut checks](Detection/11-terminal-tests/JVP_terminal_check.py) |
 | [Switch compression and a sublinear Jones test](Detection/README.md#switch-compression-and-a-sublinear-jones-test) | [PDF](Detection/12-switch-compression/JVP_compression.pdf) · [TeX](Detection/12-switch-compression/JVP_compression.tex) | [Multiplicity and full twist checks](Detection/12-switch-compression/JVP_compression_check.py) |
 | [Two kinds of twists and a width-one obstruction in Jones detection](Detection/README.md#internal-turns-and-terminal-twists) | [PDF](Detection/13-twists-and-cuts/JVP_twists_and_cuts.pdf) · [TeX](Detection/13-twists-and-cuts/JVP_twists_and_cuts.tex) | [JVP_width_one_check.py](Detection/13-twists-and-cuts/JVP_width_one_check.py) · [JVP_width_one_braids.cpp](Detection/13-twists-and-cuts/JVP_width_one_braids.cpp) |
+| [Conditional unknot detection at growing Jones–Vassiliev orders](Detection/README.md#how-many-orders-suffice-for-random-connected-sums) | [Short PDF](Detection/14-asymptotics/JVP_asymptotics.pdf) · [Full PDF](Detection/14-asymptotics/JVP_asymptotics_full.pdf) · [TeX](Detection/14-asymptotics/JVP_asymptotics.tex) | [Two-switch checks from draft 08](Detection/08-two-switches/JVP_two_switches_check.py) |
 
 **Status.** These are working manuscripts. The summaries below describe the claims and proofs in the drafts. The programs reproduce specified calculations. Independent review of the arguments and their priority remains welcome.
 
@@ -122,7 +123,7 @@ The [reduced-sums draft](Detection/README.md#conditional-limits-on-reduced-knot-
 
 The [two-switch draft](Detection/README.md#two-switches-and-the-logarithmic-limit) gives a proof of Jones unknot detection through ascending number two, including nested and interlaced visits. It strengthens the preceding conditional limit to $mp_m^3\to0$ and gives a restriction on a smallest counterexample at any switch distance. For $p_m=1/\log(m+2)$, convergence to one on every fixed reduced shadow is still equivalent to full detection.
 
-A [consequence of drafts 07 and 08](Detection/README.md#how-many-orders-suffice-for-random-connected-sums) gives a finite-order version under the full-support shadow distribution. With $p_m=m^{-1/2}$, the unconditional unknot probability decays as $\exp(-(\lambda+o(1))\sqrt m)$ for some $\lambda>0$, yet conditioning on the first $\lceil C\sqrt m\rceil$ JVP coefficients vanishing makes it tend to one for sufficiently large fixed $C$.
+The [standalone asymptotics note](Detection/README.md#how-many-orders-suffice-for-random-connected-sums) gives a finite-order version under the full-support shadow distribution. With $p_m=m^{-1/2}$, the unconditional unknot probability decays as $\exp(-(\lambda+o(1))\sqrt m)$ for some $\lambda>0$, yet conditioning on the first $\lceil C\sqrt m\rceil$ JVP coefficients vanishing makes it tend to one for sufficiently large fixed $C$.
 
 ## 13. Geometric descent at cuts of arbitrary width in the shadow cube
 
@@ -143,6 +144,12 @@ The [compression draft](Detection/README.md#switch-compression-and-a-sublinear-j
 ## 17. Two kinds of twists and a width-one obstruction in Jones detection
 
 The [twists and cuts draft](Detection/README.md#internal-turns-and-terminal-twists) bounds the number of internal turn vectors realizing a prescribed finite JVP list. Twisting at a crossing disk gives a different conclusion. A single crossing change from the unknot to a nontrivial knot with $V=1$ would produce infinitely many distinct prime counterexamples of the same genus. The draft also gives an exact width-one identity and explains why its polynomial data need a common geometric realization.
+
+## 18. Conditional unknot detection at growing Jones–Vassiliev orders
+
+The [standalone note](Detection/14-asymptotics/JVP_asymptotics.pdf) separates the topology of connected sums from the error of testing finitely many coefficients. For any sequence of orders tending to infinity, one can choose switching probabilities so that unknots become rare while the conditional probability of an unknot given vanishing through those orders tends to one. The [full version](Detection/14-asymptotics/JVP_asymptotics_full.pdf) includes the geometric proof for two switches.
+
+For the fixed schedule $p_m=1/\log(m+2)$ and $d_m=\lceil K_0 m p_m\rceil$, Theorem 5.1 makes a positive limit superior of the conditional probability equivalent to Jones unknot detection. Proving that bound remains open. [Proof outline and rates](Detection/README.md#how-many-orders-suffice-for-random-connected-sums).
 
 ## Reproducing the computations
 
@@ -200,7 +207,7 @@ The first six programs were tested with Python 3.12 and NumPy 2.3.5. The detecti
 
 ## Rebuilding the papers
 
-Each TeX source contains its bibliography. To rebuild all seventeen PDFs with [Tectonic](https://tectonic-typesetting.github.io/), run the following from the repository root.
+Each TeX source contains its bibliography. To rebuild the default PDFs for all eighteen manuscripts with [Tectonic](https://tectonic-typesetting.github.io/), run the following from the repository root.
 
 ```bash
 for paper in 0*/*.tex Detection/*/*.tex
@@ -208,3 +215,11 @@ do
     tectonic "$paper"
 done
 ```
+
+The [asymptotics source](Detection/14-asymptotics/JVP_asymptotics.tex) produces the seven-page version by default. To build the fourteen-page version with the geometric appendix, run the following from the repository root.
+
+~~~bash
+cd Detection/14-asymptotics
+sed 's/^\\geometricprooffalse$/\\geometricprooftrue/' JVP_asymptotics.tex > JVP_asymptotics_full.tex
+tectonic JVP_asymptotics_full.tex
+~~~
