@@ -1,0 +1,678 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amssymb,geometry,lmodern,microtype,xcolor,booktabs}
+\geometry{letterpaper,textwidth=6.10in,textheight=9.26in,centering,headsep=17pt}
+\definecolor{ink}{HTML}{15576C}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdftitle={Quadratic Jones data and the logarithmic unknot test}]{hyperref}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\U}{\mathrm U}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\K}{\widetilde{\mathrm{Kh}}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\head}[1]{\par\medskip\noindent{\bfseries\color{ink}#1.}\enspace}
+\linespread{1.14}
+\setlength{\parskip}{3pt plus .4pt}
+\raggedbottom
+\title[Quadratic Jones data and the logarithmic test]{Quadratic Jones data and the\\ logarithmic unknot test}
+\date{}
+\begin{document}
+\begin{abstract}
+The quadratic Jones coefficient on the Hamming ball of radius two
+about a classical knot diagram determines whether it represents the
+unknot. The proof uses reduced Khovanov homology. Radius one fails
+on a fixed labelled shadow. For random sums at logarithmic switching
+probability we give a rank criterion allowing both a growing
+homology dimension and a vanishing probability. An abstract binary
+example shows why the rank bound requires more than the local
+symbol identities. We also compute the typical largest number of
+pairwise interlaced switches that persist under moves within the
+Jones-unit set. The positive limit superior remains open.
+\end{abstract}
+\maketitle
+\section{The information supplied by two switches}
+
+Number the crossings of a classical knot diagram $D$ from $1$ to $n$.
+Write $D^F$ for the diagram with the crossings in $F$ reversed.
+The shadow retains the immersion and forgets over--under information.
+We are given only the labelled values
+\[
+ f(F)=u_2(D^F)=[z^2]V_{D^F}(e^z),\qquad |F|\le 2 ,
+\]
+where $V$ is the Jones polynomial with $V_{\U}=1$. This is the
+second coefficient in the finite Jones--Vassiliev expansion
+\cite[\S3]{CC}, since $V'(1)=0$ for knots.
+
+\begin{thm}\label{main}
+The mixed differences of these data determine both predicates
+$D=\U$ and $V_D=1$. They determine the total dimension of
+$\K(D;\F)$. Restriction to $|F|\le1$ is insufficient, even if
+the underlying labelled shadow is given.
+\end{thm}
+
+Only $1+n+\binom n2$ values are used. This counts queries and
+places no polynomial time bound on processing them.
+The queries vary the diagram. The theorem gives no finite-degree
+test on the single knot $D$. The topological input is the
+unknot theorem of Kronheimer and Mrowka \cite{KM}. Graph and
+resolution descriptions of Khovanov homology occur in
+Bloom \cite{Bloom} and Nikonov \cite{Nik}. We give the direct
+construction in the coordinates supplied by $f$.
+
+\head{The signed graph}
+Let $A_{ij}=1$ if the visits to $i,j$ alternate on the traversal
+circle, and zero otherwise. Set $A_{ii}=0$. With writhe signs
+$\eps_i\in\{-1,1\}$ and $i\ne j$, put
+\begin{equation}\label{signed}
+ B_{ij}=-\frac{f(ij)-f(i)-f(j)+f(\varnothing)}3
+       =\eps_i\eps_j A_{ij}.
+\end{equation}
+Here $ij$ denotes the pair. In particular $A=|B|$ entrywise with
+zero diagonal. Propagating signs along a spanning forest recovers
+the $\eps_i$ up to a common reversal in each graph component.
+
+
+\newpage
+\section{From the symbol to the differential}
+
+To verify \eqref{signed}, apply the skein identity
+\[
+ V_+-V_-=(t^2-1)V_-+t(t^{1/2}-t^{-1/2})V_0
+\]
+twice with $t=e^z$. The coefficient at order two for the
+positive-minus-negative differences is $4-4-4+(-2)^{c-1}$.
+Indeed every link of $c$ components has value $(-2)^{c-1}$ at
+one by crossing changes, and a single oriented smoothing gives two
+components. Smoothing both gives $c=1$ for alternating visits and
+$c=3$ otherwise. The signs in \eqref{signed} convert to switches
+from the given vertex. Three differences have order at least three.
+Mirror symmetry makes $u_2$ even in the sign vector under a
+simultaneous reversal. Thus its nonconstant part is exactly
+$-\frac34\sum_{i<j}A_{ij}\eps_i\eps_j$, and
+\begin{equation}\label{row}
+ f(i)-f(\varnothing)=\tfrac32\eps_i\sum_{j\sim i}\eps_j .
+\end{equation}
+
+\head{State circles}
+Use a separate cube of smoothings $b\in\{0,1\}^n$ where zero means
+oriented smoothing and one the other smoothing. Work over $\F$ and set
+\[
+ M_b=A+\diag b,\qquad H_b=\ker M_b,\qquad k_b=\dim H_b .
+\]
+Give the resolved circles binary labels, the marked circle having
+label zero. These labelings are canonically $H_b$ once a marked arc
+is fixed. In fact the bit changes along the two original visits at
+$i$ coincide. Call that change $x_i$. Between the visits, excluding
+the visits themselves, the change is $(Ax)_i$. The oriented pairing
+requires $(Ax)_i=0$ and the other pairing requires $(Ax)_i=x_i$.
+Conversely integrate $x$ along the traversal from the marked arc.
+Each $x_i$ occurs twice, so the labels close up, and $M_b x=0$
+imposes exactly the required pairings. Thus the state has $k_b+1$
+circles.
+
+\head{Edges}
+Form $C_b=\Lambda(H_b^*)$ and $C=\bigoplus_b C_b$. Direct the
+$i$th coordinate from zero to one for $\eps_i=+1$ and the opposite
+way for $\eps_i=-1$. Adjacent states of a planar diagram differ by
+one circle. In the state with more circles impose equal bits on
+the two circles that will merge. This gives the smaller space as
+a literal hyperplane $H_s\subset H_l$ inside the larger one.
+Equivalently the common kernel is cut out by $x_i=0$, since only
+diagonal entry $i$ changes. Let $\pi:H_l^*\to H_s^*$ be restriction.
+For a merge take $\Lambda\pi$. For a split take
+\[
+ z\longmapsto \xi\wedge\widetilde z,\qquad
+ \Lambda\pi(\widetilde z)=z,\quad
+ \xi\in\ker\pi\setminus\{0\}.
+\]
+There is a unique such $\xi$, the restriction of coordinate $i$.
+The map is independent of the lift since the kernel of $\Lambda\pi$
+is the ideal generated by $\xi$, and $\xi^2=0$.
+
+\newpage
+\head{Why the construction detects the unknot}
+In the circle basis, a merge identifies the two generators.
+A split sends $1$ to $X_1+X_2$ and $X$ to $X_1 X_2$, where the
+marked generator is set to zero. These are precisely the maps of
+the reduced Khovanov complex in the quotient convention over $\F$.
+In particular the sum $\partial$ of the edge maps satisfies
+$\partial^2=0$. Forgetting the gradings gives
+\begin{equation}\label{rank}
+ h(D):=\dim_{\F}\K(D;\F)=
+ T(A)-2\rk_{\F}\partial,\qquad T(A)=\sum_b 2^{k_b}.
+\end{equation}
+Kronheimer--Mrowka \cite{KM} and universal coefficients imply that
+$h=1$ exactly for the unknot. Indeed a nontrivial knot has rational
+rank greater than one, and reduction modulo two cannot decrease
+that rank. The unknot has one generator. Also $T(A)$ is odd,
+by reducing the bracket at one modulo two, so $h\ge3$ for every
+nontrivial knot.
+
+For a graph with several components the binary kernels split as
+direct sums. Their exterior algebras give a tensor product of
+complexes. Reversing the signs in one block dualizes its complex.
+To see this use the perfect pairing given by the coefficient of the
+top wedge in a product. With a basis ending in $\xi$ the merge
+and split maps are adjoint. This proves that \eqref{rank} is
+independent of all sign ambiguities and is multiplicative under
+connected sum.
+
+\head{The Jones test}
+Put $t=v^{-4}$, $w=\sum_i\eps_i$ and $\delta=-v^2-v^{-2}$.
+The normalized state sum is
+\begin{equation}\label{Jones}
+ V_D(t)=(-v^3)^{-w}
+ \sum_b v^{\sum_i\eps_i(1-2b_i)}\delta^{k_b}.
+\end{equation}
+It factors over graph components. For clarity, a connected
+interlacement component cuts off a diagrammatic summand after
+removing any components in its gaps. An outside chord has both
+ends in the same gap, since otherwise it would separate the
+component into two noninterlacing parts. A nonempty gap closed
+under pairing gives a two-point cut by thickening its arc and
+filling complementary regions away from the remaining arc.
+Iteration gives the decomposition. Each block therefore gives a
+knot polynomial. A product equal to one has only Laurent units
+as factors, and for knots $V(1)=1$, $V'(1)=0$ force each unit to
+be one. The derivative identity follows by differentiating the
+skein identity and using the two-component smoothing value $-2$.
+Mirroring individual blocks preserves the unit predicate. Thus
+both predicates in Theorem~\ref{main} are determined. Partial
+mirroring can change the actual product polynomial.
+
+\head{Size}
+There are at most $3^n$ chain generators. In fact $T(A)$ counts
+pairs $(x,b)$ satisfying $M_bx=0$. For a fixed $x$ each nonzero
+coordinate determines the corresponding bit of $b$, leaving at most
+$2^{n-|\operatorname{supp}x|}$ choices. Sum this bound over $x$.
+
+
+\newpage
+\section{Why one switch is insufficient}
+
+Here is a witness with the crossing labels fixed. Use signed
+generators of the four-strand braid group, numbering crossings
+downwards in the displayed order. Consider the closures of
+\[
+\begin{aligned}
+ x&=(1,1,-2,-1,-3,-2,-1,-3,2,1,2,3,3),\\
+ y&=(1,1, 2,-1,-3, 2,-1,-3,-2,1,-2,3,3).
+\end{aligned}
+\]
+The shadow is the same, with Gauss word
+\[
+ (1,2,4,6,8,12,13,5,6,7,10,11,12,13,3,4,7,9,11,1,2,3,5,8,9,10).
+\]
+Every crossing interlaces some other crossing, so the shadow is
+reduced. In fact the graph is connected. The signings differ at crossings
+$3,6,9,11$. For example, $3$ and $4$ alternate and only $3$
+changes sign. Thus \eqref{signed} immediately distinguishes the
+two inputs at the next radius.
+
+\head{An explicit unknot}
+Use $a,b,c$ for $\sigma_1,\sigma_2,\sigma_3$ and a bar for inversion.
+The braid relation gives $a\bar b\bar a=\bar b\bar a b$ and
+$b\bar c\bar b=\bar c\bar b c$. Commuting $a,c$ and cancelling gives
+\begin{align*}
+ x&=a(a\bar b\bar a)\bar c\bar b\bar a\bar c\,babcc\\
+  &=a\bar b\bar a(b\bar c\bar b)\bar a\bar c\,babcc\\
+  &=a\bar b\bar a\bar c\bar b\bar a(bab)cc
+    =a\bar b\bar a\bar c\bar b\bar a(aba)cc
+    =a\bar b c .
+\end{align*}
+Successive destabilizations give the unknot.
+
+\head{The other resolution}
+By \eqref{Jones}, summing over the $8192$ binary states gives
+\[
+ V_y=-t^{-4}+2t^{-3}-t^{-2}+2-3t+4t^2-4t^3+4t^4-3t^5+t^6 .
+\]
+Thus $V_y(-1)=17$ but $[z^2]V_y(e^z)=0$. Both centers have
+$f(\varnothing)=0$. Substitution of the two sign vectors into
+\eqref{row} gives the same ordered list $(f(1),\ldots,f(13))$,
+\[
+ 3(0,0,-1,1,-2,0,-1,-1,0,0,0,0,0).
+\]
+The rank computation on the two radius-two neighborhoods gives
+\[
+\begin{array}{c@{\qquad}rrr}\toprule
+ & T(A)&\rk\partial&h\\ \midrule
+ x & 67\,155&33\,577&1\\
+ y & 67\,155&33\,553&49\\ \bottomrule
+\end{array}
+\]
+This completes Theorem~\ref{main}. The verification recomputes the circle counts directly by joining
+the arcs of each smoothed braid, then compares them with every
+kernel dimension in the reconstruction. The example distinguishes the
+information in two query sets for general diagrams. It makes no
+claim of sharpness under the additional promise $V=1$.
+
+\newpage
+\section{A rank criterion at logarithmic switching probability}\label{law}
+
+Choose a nonempty rooted reduced spherical knot shadow $S$ with
+mass $48^{-N}/W$, where $N=N(S)$ is its number of crossings and
+$W$ normalizes the law. The root is a directed edge. Switch each
+crossing independently from descending with probability $p$.
+A descending diagram passes over at each first visit and is an
+unknot by the one-bridge presentation. Every knot has positive
+mass for $0<p<1$ since a minimal diagram is reduced. The medial
+map encoding and Tutte's bound \cite{Tu} give at most $4N12^N$
+rooted shadows of size $N$. Indeed checkerboard shading gives a
+plane map with $N$ edges, with at most $4N$ choices of directed
+medial edge. In particular $\Pr(N>L)=O(L4^{-L})$.
+
+Take $m$ independent samples $X_i$ and set $Y_m=X_1\#\cdots\# X_m$.
+Write $u=\Pr(X_1=\U)$, $j=\Pr(V_{X_1}=1)$ and
+$J=\{V_{Y_m}=1\}$. We use the experiment of \cite[\S5]{Asy},
+\[
+ p=p_m=\frac1{\log(m+2)},\qquad C=2\E[N2^N],\qquad
+ d_m=\left\lceil (C+1)mp/\log 2\right\rceil .
+\]
+Let $Z$ denote the event
+\[
+ V_{Y_m}\equiv1\bmod (t-1)^{d_m+1}.
+\]
+This is vanishing of the first $d_m$ positive JVP coefficients
+of the whole sum by triangularity. Put $Q_{m,d_m}=\Pr(Y_m=\U\mid Z)$.
+
+\begin{lem}\label{tv}
+The laws of the labelled diagrams conditioned on $Z$ and on $J$
+have total variation distance at most $e^{-mp}$ for all sufficiently
+large $m$. Moreover $\Pr(Y_m=\U\mid J)=(u/j)^m$.
+\end{lem}
+\begin{proof}
+By the unit factorization above, $J$ means all factors are Jones
+units. The tensor product formula for $h$ proves that $Y_m=\U$
+means all factors are unknots. Use independence.
+
+For the comparison put $R_i=N_i\mathbf1_{\{V_{X_i}\ne1\}}$.
+Dropping unit factors gives a diagram with the same Jones polynomial
+on $\sum R_i$ crossings. The Jones span of a $k$-crossing knot
+is at most $k$. Indeed the two extreme bracket states have a total
+of at most $k+2$ circles by first changing smoothings on a spanning
+tree of the all-$A$ state graph, so the bracket span is at most $4k$.
+Thus $V-1$ has at most $k+2$ terms. A nonzero such polynomial has
+multiplicity at most $k+1$ at one by the Vandermonde determinant.
+Consequently $Z\setminus J$ requires $\sum R_i\ge d_m$.
+A nonunit needs a switch. Hence $\E 2^{R_i}\le j+p\E[N2^N]$ and
+$j\ge\E(1-p)^N\to1$. Since $J\subseteq Z$, the distance is
+\[
+ \frac{\Pr(Z\setminus J)}{\Pr(Z)}
+ \le 2^{-d_m}\left(\frac{\E 2^{R_1}}{j}\right)^m
+ \le 2^{-d_m}e^{Cmp}\le e^{-mp}.
+\]
+\end{proof}
+
+
+\newpage
+\begin{thm}[A relaxed rank test]\label{relax}
+Let $H_m=h(Y_m)$, constructed by \eqref{rank}. Put
+$a_m=m\exp(-(\log\log(m+2))^2)$, or take $a_m=m^{1-\delta}$
+for any fixed $0<\delta<1$. Then
+\[
+ \boxed{\displaystyle
+ \limsup_m Q_{m,d_m}>0
+ \quad\Longleftrightarrow\quad
+ \Pr(H_m\le e^{a_m}\mid Z)\ge e^{-a_m}
+ \ \text{for infinitely many }m.}
+\]
+Either condition implies $Q_{m,d_m}\to1$ and Jones unknot detection.
+\end{thm}
+
+\begin{proof}
+The forward implication follows from $H_m=1$ on the unknot.
+If detection holds then $Q_{m,d_m}\ge 1-e^{-mp}$ by
+Lemma~\ref{tv}. Suppose instead there is a nontrivial Jones unit.
+Let $r$ be the minimum number of switches producing one in the support,
+$D_r(S)$ the number of such sets of size $r$ and $c_r=\E D_r(S)>0$.
+Counting sets of size $r$ and bounding the remaining probability
+by $\E\binom N{r+1}p^{r+1}$ gives
+\[
+ q=\frac{j-u}{j}=c_r p^r+O(p^{r+1}).
+\]
+Indeed $j=1+O(p)$, and replacing $(1-p)^{N-r}$ by one for
+$N\ge r$ costs at most $(N-r)p$ in each size-$r$ term.
+No fixed lower bound on $r$ beyond $r\ge1$ is needed.
+
+Given $J$, the number $T_m$ of nontrivial factors is binomial
+with parameters $m,q$. By multiplicativity $H_m\ge3^{T_m}$.
+Here $\mu=mq\to\infty$ and $k=\lfloor a_m/\log3\rfloor=o(\mu)$.
+The binomial lower-tail estimate gives
+\[
+ (1-q)^m\le\Pr(H_m\le e^{a_m}\mid J)
+ \le\exp\{-\mu+k(1+\log(\mu/k))\}.
+\]
+The upper bound follows from Markov's inequality on
+$(k/\mu)^{T_m}$ for $0<k<\mu$. Thus the log probability is
+$-(1+o(1))\mu$. Under $Z$ the upper bound increases by at most
+$e^{-mp}$, which is still negligible relative to $e^{-a_m}$.
+This contradicts the right side of the displayed criterion.
+\end{proof}
+
+\head{A finite computation of the probability}
+Let $u_L,j_L$ use the original single-summand masses restricted to
+$N\le L$. On each such diagram both indicators are given by
+Theorem~\ref{main}. Since $u_L,j_L\to1$ as $m,L\to\infty$,
+\[
+ \left|\log Q_{m,d_m}-m\log(u_L/j_L)\right|
+ \le O(mL4^{-L})+e^{-mp}.
+\]
+Indeed $Q_{m,d_m}=(u/j)^m\Pr(J)/\Pr(Z)$, and the proof of
+Lemma~\ref{tv} bounds $\Pr(Z\setminus J)/\Pr(J)$ as well.
+Taking $L=\lceil(\log m+3\log\log m)/\log4\rceil$ gives
+$O((\log m)^{-2})$ error in the log, even if the probability
+is tending to zero. This approximation gives no uniform lower bound.
+
+\newpage
+\section{A binary example and the role of planarity}\label{binary}
+
+Can the local graph identities force $T(A)-2\rk\partial=1$
+whenever \eqref{Jones} is one? A necessary condition for a
+classical shadow is a diagonal $d$ with
+\begin{equation}\label{proj}
+ P=A+\diag d,\qquad P^2=P\quad\text{over }\F .
+\end{equation}
+Indeed the two checkerboard states have circle counts summing to
+$n+2$ by Euler's formula. Thus $\ker P$ and $\ker(P+I)$ span
+$\F^n$ and have trivial intersection. In either state the bit
+changes $x_i$ are the differences between the labels of the two
+incident regions of that color. Consequently both spaces are binary
+cut spaces of plane graphs, the two Tait graphs. This last fact
+is stronger than \eqref{proj}.
+
+\begin{prop}[Finite counterexample to the algebraic implication]\label{binarytest}
+There is a symmetric zero-diagonal $A$ satisfying \eqref{proj}
+for which the formal state sum \eqref{Jones} is one at a signing
+with $\partial^2=0$ and $T(A)-2\rk\partial=17$. The entire
+sign cube satisfies \eqref{signed} and the finite-type order
+bounds. This matrix is not the interlacement matrix of a
+classical shadow.
+\end{prop}
+
+\begin{proof}
+For this example only, use indices $0,\ldots,13$. Encode a subset
+$S$ by $\sum_{i\in S}2^i$. The rows of $A$, in order, are
+\[
+ \begin{split}
+ (&10456,8916,9306,8533,175,7952,1295,\\
+  &4115,616,14626,2148,13857,2720,2575).
+ \end{split}
+\]
+Use diagonal mask $4079$ and negative sign mask $701$. The finite
+calculations below are reproduced by \texttt{JVP\_radius\_check.py}.
+Binary multiplication verifies \eqref{proj}. For each $b$ reduce
+$M_b$ by rows and take the nonpivot columns as basis indices of
+$\F^{14}/\operatorname{row}M_b=H_b^*$. For an edge in direction $i$
+send these coordinate generators to their classes at the target.
+On a split also wedge the image of each monomial with the target
+class of coordinate $i$. All edges have dimension change one in
+absolute value. XOR addition of the composed columns verifies
+$\partial^2=0$. Column elimination and the state sum give
+\[
+\begin{array}{c@{\qquad}rrrr}\toprule
+\text{negative mask}&V&T(A)&\rk\partial& T(A)-2\rk\partial\\ \midrule
+701 &1&89\,217&44\,600&17\\ \bottomrule
+\end{array}
+\]
+For all $2^{14}$ signings, \eqref{Jones} has integral exponents
+in $t$, value one and derivative zero at one. The script checks
+\eqref{row} for every coordinate at each vertex, giving
+\eqref{signed} by subtraction. With $t=e^z$, the sign-dependent
+part of a summand in \eqref{Jones} is
+$\prod_i\exp(\eps_i(1+b_i)z/2)$. Each difference contributes a
+factor of order at least one. This proves all finite-type order
+bounds, which are also checked by Boolean inversion.
+
+
+\newpage
+\head{Why this is not a knot counterexample}
+The graph is connected. On an edge, the off-diagonal part of
+\eqref{proj} fixes $d_i+d_j=1+(A^2)_{ij}$. Hence only $d$ and its
+complement can work. If the graph came from a plane curve, the row
+space of $P$ would have to be a cut space. Indeed $P$ is symmetric
+and its image is $\ker(P+I)$, one of the two checkerboard spaces.
+
+A basis of the row space of $P$ is given by a seven-row matrix
+with the following columns, encoded as seven-bit integers,
+\[
+ 1,\ 2,\ 4,\ 8,\ 16,\ 32,\ 64,\ 63,\ 86,\ 104,\ 89,\ 100,\ 19,\ 3.
+\]
+The first seven form the identity. The code verifies that the seven
+rows are fixed by $P$ and span its rows. Contract columns $0,1,2,4$,
+i.e.\ quotient by the span of those four basis elements. Restrict to
+columns $3,5,7,6,10,11,9$. The seven images, in the original bit
+positions, are
+\[
+ 8,\ 32,\ 40,\ 64,\ 72,\ 96,\ 104.
+\]
+These are all nonzero elements of a three-dimensional binary space.
+If the starting matrix represented a cut space, its columns would
+be incidence columns of a graph up to a change of row basis.
+Quotient by an edge column identifies its endpoints, and dropping
+columns deletes edges. The minor would therefore be represented by
+a simple graph of rank three, since it has neither zero nor repeated
+columns. In a connected component of rank $s$ there are $s+1$
+vertices, hence at most $\binom{s+1}{2}$ edges. For total rank three
+this gives at most six edges, a contradiction.
+\end{proof}
+
+\head{An additional check near a path of units}
+The example has 644 unit signings. Mask 701 has no unit neighbor.
+The following antipodal path changes every coordinate once and
+consists of units,
+\[
+\begin{split}
+ (&1331,1335,1847,1845,1589,1573,1637,5733,\\
+  &5701,5829,4805,4813,4812,13004,15052).
+\end{split}
+\]
+For the path together with its bitwise complement, every unit
+within Hamming distance two has homology dimension one.
+Mask 701 has distance three. The optional \texttt{--shell} check
+tests 121 representatives up to complement. It first verifies the
+commutation of all $2^{14}\binom{14}{2}$ directed squares, including
+all choices of starting corner. The path models successive changes of sign only.
+It does not come from a Gauss traversal of a plane curve.
+
+\head{Failure of the logarithmic bound on this abstract cube}
+Start at mask 1589 and flip each bit independently with probability
+$p$. Of the 33 unit masks at distance three, only 701 has homology
+dimension greater than one, as verified by the same check. Hence
+\[
+ \Pr(h>1\mid V=1)=
+ \frac{p^3(1-p)^{11}+O(p^4)}{1+O(p)}=p^3+O(p^4).
+\]
+For $m$ independent copies with $p=1/\log(m+2)$, conditioning on
+each being a unit gives
+\[
+ \log\Pr(h_1=\cdots=h_m=1\mid V_1=\cdots=V_m=1)
+ \sim -m/(\log(m+2))^3 .
+\]
+Here $h$ denotes the dimension from the formal differential.
+This failure occurs outside the class of plane shadows.
+
+\newpage
+\section{A sharp obstruction on classical shadows}\label{extreme}
+
+Return to the law of Section~\ref{law}. We now ask how many
+pairwise interlaced switches a certificate might have to handle.
+For a resolved diagram $D$ call a crossing a switch if its first
+visit is under. Count the largest clique of switched chords in
+the interlacement graph. Minimize this number over all roots and
+directions of travel. If $V_D=1$, also allow any sequence of
+single switches on the same shadow, keeping $V=1$ after each
+move, before taking this minimum. Denote the result by $g(D)$.
+At a nonunit only minimize over roots and directions.
+All these operations preserve the shadow. For the statistic we
+allow a move between units without presuming that it preserves
+knot type.
+
+\begin{thm}\label{large}
+Let $L_m=\log m/\log\log(m+2)$. In the logarithmic regime,
+\[
+ \boxed{\displaystyle
+ \frac{\max_{i\le m}g(X_i)}{L_m}\ \longrightarrow\ 1
+ \quad\text{in probability}}
+\]
+under each of the three conditionings $Y_m=\U$, $J$ and $Z$.
+This holds also for the largest number of switched intervals
+simultaneously open at a cut, or the size of the largest connected
+component of their overlap graph, with the same minimizations.
+\end{thm}
+
+\begin{proof}
+For the upper bound all three quantities are at most the original
+number of switches. Its tail at $s$ is bounded by
+$\E\binom Ns p^s\le\E[2^N]p^s$. Conditioning on each factor
+being an unknot or each being a unit divides this bound by $u$
+or $j$, respectively, both tending to one. Take
+$s=\lceil(1+\delta)L_m\rceil$ with $0<\delta<1$. A union bound
+over $m$ factors gives $O(m^{-\delta})$.
+
+\head{An isolated family}
+For the lower bound write $a=\sigma_1,b=\sigma_2$ in the
+three-strand braid group. For $k\ge0$ put $P=2k+3$, $R=2k+2$ and
+\[
+ w_k=a^P b a^2 b a^{-R} b^{-3}.
+\]
+At $k=0$ this is the isolated vertex of \cite{Crit}. Since
+$a^2ba^2b=b^2ab^2a=\Delta^2$ is central,
+$w_k=\Delta^2 a^{-1}b^{-3}=b^2ab^{-1}$. Its closure is an unknot
+by conjugation and destabilization. The diagram has $4k+12$
+crossings. Name its six consecutive blocks $A,B,C,D,E,F$,
+with lengths $P,1,2,1,R,3$, respectively. Starting at the top left,
+the successive strands have block visits
+\[
+ A\,B\,D\,E\,F,\qquad B\,C\,D\,F,\qquad A\,C\,E .
+\]
+Each visit to a block reads its labels in increasing order.
+
+
+\newpage
+Each block is a clique. The outside neighbors of the six blocks
+are, in the same order,
+\[
+ CE,\quad DEF,\quad ADF,\quad BCEF,\quad ABD,\quad BCD .
+\]
+Here $CE$ denotes the union of all crossings in $C$ and $E$.
+Formula~\eqref{row} gives the following values of
+$(f(i)-f(\varnothing))/3$ for each crossing in the indicated block,
+\[
+ 1,\quad -k-2,\quad k+1,\quad -k-1,\quad -2,\quad -1 .
+\]
+Thus the shadow is reduced and no single switch stays at a unit.
+The union $A\cup E$ is itself a clique of $4k+5$ chords.
+At any root, the first visits of a block are consecutive in the
+block order unless the root splits a visit to that block. Over
+and under alternate in a strand's traversal of a block. An intact
+first visit therefore supplies at least half its length rounded
+down in switches. Splitting can lose at most one by applying this
+argument to each of the two pieces. At most one block is split.
+This also applies after reversal, so $g(w_k)\ge2k$.
+
+At the displayed root the first strand supplies $k+1$ switches
+in $A$, one in $D$, $k+1$ in $E$ and two in $F$. There is one
+more in $C$ on the next strand. Thus $2k+6$ switches suffice at
+that root.
+
+\head{Occurrence under conditioning}
+Take $k=\lceil(1-\delta)L_m/2\rceil$ and prescribe this one rooted
+diagram. Its mass is
+\[
+ \pi_m=W^{-1}48^{-(4k+12)}p^{2k+6}(1-p)^{2k+6}
+      =m^{-1+\delta+o(1)} .
+\]
+Indeed $\log(1/p)=\log\log(m+2)$ and $k=o(\log m)$. Conditioning
+on the summand being an unknot or a Jones unit only increases its
+mass. With either conditioning on the sum the factors remain
+independent. The probability that no such diagram occurs is at most
+$\exp(-m\pi_m)\to0$. The clique's intervals meet pairwise and
+therefore contain a common gap. Their component also has at least
+that size. This proves the lower bounds. Lemma~\ref{tv} transfers
+both bounds under $J$ to the conditioning on $Z$.
+\end{proof}
+
+\head{Consequence for a proof by local certificates}
+Even among actual unknots, the probability that all summands can
+be brought below $(1-\delta)L_m$ by the allowed reductions tends
+to zero. In particular a method requiring such reductions on all
+summands cannot give a positive limit superior. A change of shadow
+can evade this obstruction, as the braid identity for $w_k$ shows.
+Theorem~\ref{large} says nothing against methods that use arbitrary
+Reidemeister moves or compute the entire differential.
+
+\newpage
+\section{What would suffice on plane shadows}
+
+For each sampled diagram compute $A$ and $\partial$ by
+\eqref{signed} and \eqref{rank}. The unresolved inequality can be
+written entirely in terms of the ranks from these quadratic data.
+For infinitely many $m$ it would suffice to prove
+\[
+ \Pr\!\left(
+ \sum_{i=1}^m\log\big(T(A_i)-2\rk_{\F}\partial_i\big)
+           \le\sqrt m \ \middle|\ J\right)\ \ge\ e^{-\sqrt m}.
+\]
+The proof of Theorem~\ref{relax} gives the same equivalence under
+$J$. In this form the conditioning event can itself be recovered
+from the quadratic neighborhoods, without choosing any relative
+mirrors between components. A single fixed classical unit with
+$h>1$ would violate the estimate for all large $m$.
+Proposition~\ref{binarytest} rules out deriving the pointwise rank
+equality from the indicated binary conditions alone. The explicit obstruction is a seven-element binary minor that
+cannot occur in either plane cut space.
+
+\head{The unresolved step}
+For a planar Tait graph one can begin with the two complementary
+cut spaces in \eqref{proj}. What is needed is a bound on the
+uncancelled dimension after applying the edge maps, on signings
+where the state sum is exactly one. Equation~\eqref{Jones} controls
+only the graded Euler characteristic. In particular it does not
+by itself give the ranks of these maps. The numerical example in
+Section~\ref{binary} loses planarity at precisely the point where one
+might try to use deletion and contraction of ordinary graph edges.
+
+\head{Reproducibility}
+Run the companion program with Python 3.10 or later, assertions
+enabled, and no additional packages.
+\begin{verbatim}
+python3 JVP_radius_check.py --shell
+\end{verbatim}
+The program compares the kernel formula for circle counts with a
+direct smoothing computation, checks 152 resolutions on four small
+shadows, reconstructs the two 13-crossing examples from 92 queries
+each, and tests the isolated family at every basing for $0\le k\le100$.
+It uses exact integer Laurent arithmetic and binary column reduction
+for the example in Section~\ref{binary}. Omitting \texttt{--shell}
+skips the additional ranks near the path, the distance-three
+count and the all-orientations square check. The probabilistic limits and the general braid identity
+are proved analytically.
+
+\begingroup\small
+\begin{thebibliography}{9}
+\bibitem{Bloom} J. M. Bloom, \emph{Odd Khovanov homology is mutation
+invariant}, \href{https://arxiv.org/abs/0903.3746}{arXiv:0903.3746}.
+\bibitem{CC} A. Carmi and E. Cohen, \emph{On trivial Jones--Vassiliev
+polynomials}, \href{https://arxiv.org/abs/2606.22410}{arXiv:2606.22410},
+\S3 only.
+\bibitem{KM} P. B. Kronheimer and T. S. Mrowka,
+\href{https://doi.org/10.1007/s10240-010-0030-y}{\emph{Khovanov
+homology is an unknot-detector}}, Publ. Math. IHES \textbf{113}
+(2011), 97--208.
+\bibitem{Nik} I. Nikonov, \emph{Khovanov homology of graph-links},
+\href{https://arxiv.org/abs/1005.2812}{arXiv:1005.2812}.
+\bibitem{Tu} W. T. Tutte, \emph{A census of planar maps},
+Canad. J. Math. \textbf{15} (1963), 249--271.
+\bibitem{Crit} \href{https://github.com/crypsis3301/Jones-Vassiliev-Polynomial/blob/3b2cd75cb825d40661a40168fde91730526982cc/Detection/03-critical-series/JVP_critical.pdf}{\emph{Unknot faces and the critical Jones series}},
+working manuscript, \S2.
+\bibitem{Asy} \href{https://github.com/crypsis3301/Jones-Vassiliev-Polynomial/blob/3b2cd75cb825d40661a40168fde91730526982cc/Detection/14-asymptotics/JVP_asymptotics.pdf}{\emph{Conditional unknot detection at growing Jones--Vassiliev orders}},
+working manuscript, \S\S3--5.
+\end{thebibliography}
+\endgroup
+\end{document}

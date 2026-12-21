@@ -1,6 +1,6 @@
 # Jones–Vassiliev Polynomial
 
-Eighteen research drafts explore what the finite Jones–Vassiliev expansion (JVP) tells us about knots. They study which coefficient lists occur, how the coefficients vary across a knot shadow, what 4-moves can preserve, and how hard it is to compute Jones derivatives. The [detection drafts](Detection/README.md) give sharp finite-order tests for specific families, bound the number of unknot resolutions on every shadow, and relate the general conjecture to the growth of diagram counts.
+Nineteen research drafts explore what the finite Jones–Vassiliev expansion (JVP) tells us about knots. They study which coefficient lists occur, how the coefficients vary across a knot shadow, what 4-moves can preserve, and how hard it is to compute Jones derivatives. The [detection drafts](Detection/README.md) give sharp finite-order tests for specific families, bound the number of unknot resolutions on every shadow, and relate the general conjecture to the growth of diagram counts.
 
 | Draft | Manuscript | Verification programs |
 | --- | --- | --- |
@@ -22,6 +22,7 @@ Eighteen research drafts explore what the finite Jones–Vassiliev expansion (JV
 | [Switch compression and a sublinear Jones test](Detection/README.md#switch-compression-and-a-sublinear-jones-test) | [PDF](Detection/12-switch-compression/JVP_compression.pdf) · [TeX](Detection/12-switch-compression/JVP_compression.tex) | [Multiplicity and full twist checks](Detection/12-switch-compression/JVP_compression_check.py) |
 | [Two kinds of twists and a width-one obstruction in Jones detection](Detection/README.md#internal-turns-and-terminal-twists) | [PDF](Detection/13-twists-and-cuts/JVP_twists_and_cuts.pdf) · [TeX](Detection/13-twists-and-cuts/JVP_twists_and_cuts.tex) | [JVP_width_one_check.py](Detection/13-twists-and-cuts/JVP_width_one_check.py) · [JVP_width_one_braids.cpp](Detection/13-twists-and-cuts/JVP_width_one_braids.cpp) |
 | [Conditional unknot detection at growing Jones–Vassiliev orders](Detection/README.md#how-many-orders-suffice-for-random-connected-sums) | [Short PDF](Detection/14-asymptotics/JVP_asymptotics.pdf) · [Full PDF](Detection/14-asymptotics/JVP_asymptotics_full.pdf) · [TeX](Detection/14-asymptotics/JVP_asymptotics.tex) | [Two-switch checks from draft 08](Detection/08-two-switches/JVP_two_switches_check.py) |
+| [Quadratic Jones data and the logarithmic unknot test](Detection/README.md#quadratic-data-and-the-logarithmic-rank-test) | [PDF](Detection/15-radius/JVP_radius.pdf) · [TeX](Detection/15-radius/JVP_radius.tex) | [JVP_radius_check.py](Detection/15-radius/JVP_radius_check.py) |
 
 **Status.** These are working manuscripts. The summaries below describe the claims and proofs in the drafts. The programs reproduce specified calculations. Independent review of the arguments and their priority remains welcome.
 
@@ -151,9 +152,15 @@ The [standalone note](Detection/14-asymptotics/JVP_asymptotics.pdf) separates th
 
 For the fixed schedule $p_m=1/\log(m+2)$ and $d_m=\lceil K_0 m p_m\rceil$, Theorem 5.1 makes a positive limit superior of the conditional probability equivalent to Jones unknot detection. Proving that bound remains open. [Proof outline and rates](Detection/README.md#how-many-orders-suffice-for-random-connected-sums).
 
+## 19. Quadratic Jones data and the logarithmic unknot test
+
+The [radius-two draft](Detection/README.md#quadratic-data-and-the-logarithmic-rank-test) uses the second JVP coefficient on diagrams obtained by switching at most two crossings. These values recover a signed interlacement graph and the dimension of reduced Khovanov homology over the field of two elements. They determine whether the original diagram is an unknot. Values through one switch fail even on the same labelled shadow.
+
+[Theorem 4.2](Detection/15-radius/JVP_radius.pdf) reformulates the logarithmic limit as a probability bound for the homology dimension. The bound remains open. An abstract binary example satisfies the quadratic symbol and checkerboard projection identities but violates the rank conclusion. Its graph cannot come from a classical knot shadow.
+
 ## Reproducing the computations
 
-Run the following from the repository root with Python 3.11 or 3.12. The programs in `02-shadow-bounds/` use NumPy. The connected-sum and multiple-cut checks use SymPy. The final braid search needs a C++17 compiler. Keep assertions enabled in all nineteen Python scripts and the C++ program. No knot tables or external data files are needed.
+Run the following from the repository root with Python 3.11 or 3.12. The programs in `02-shadow-bounds/` use NumPy. The connected-sum and multiple-cut checks use SymPy. The final braid search needs a C++17 compiler. Keep assertions enabled in all twenty Python scripts and the C++ program. No knot tables or external data files are needed.
 
 ```bash
 python3 -m venv .venv
@@ -179,6 +186,7 @@ python Detection/10-minimality/JVP_minimality_check.py
 python Detection/11-terminal-tests/JVP_terminal_check.py
 python Detection/12-switch-compression/JVP_compression_check.py
 python Detection/13-twists-and-cuts/JVP_width_one_check.py
+python Detection/15-radius/JVP_radius_check.py --shell
 g++ -O3 -std=c++17 Detection/13-twists-and-cuts/JVP_width_one_braids.cpp -o /tmp/jvp_width_one_braids
 /tmp/jvp_width_one_braids
 ```
@@ -204,10 +212,11 @@ The first six programs were tested with Python 3.12 and NumPy 2.3.5. The detecti
 | Terminal tests | All 624 planar matchings through width six, 573 choices of a block to open, and ten three-braid diagrams. |
 | Switch compression | A multiplicity inequality on 19,682 polynomials and full twists on two to six strands. |
 | Twists and cuts | Internal turns on 800 diagrams, signed determinant checks, three gluing identities and 220,925,210 tests of marked four-braid data through 15 letters. |
+| Quadratic Jones data | Two 13-crossing diagrams, 152 small resolutions, isolated unknot diagrams and the abstract 14-coordinate cube. The full run checks 1,490,944 directed squares. |
 
 ## Rebuilding the papers
 
-Each TeX source contains its bibliography. To rebuild the default PDFs for all eighteen manuscripts with [Tectonic](https://tectonic-typesetting.github.io/), run the following from the repository root.
+Each TeX source contains its bibliography. To rebuild the default PDFs for all nineteen manuscripts with [Tectonic](https://tectonic-typesetting.github.io/), run the following from the repository root.
 
 ```bash
 for paper in 0*/*.tex Detection/*/*.tex

@@ -1,6 +1,6 @@
 # Jones–Vassiliev coefficients and unknot detection
 
-How many coefficients of the Jones–Vassiliev polynomial (JVP) suffice to recognize the unknot? The first two drafts give **sharp cutoffs of four and eight** for specific knot families. The third studies the critical series for Jones unknot detection. Its two companions give a lower bound on the number of unknot resolutions on every shadow and compare the growth rates of diagrams passing finite and full Jones tests. The sixth draft relates the logarithmic average to a comparison of crossing signs at a bigon. The seventh studies how the sampling law affects conditional limits on reduced shadows. The eighth treats two switches from a descending diagram and gives a geometric restriction at arbitrary switch distance. The ninth extends the geometric reduction to cuts spanned by any number of switched intervals. The tenth explains the role of minimality and gives examples where every cut fails despite agreement to arbitrarily high finite order. Drafts 11 and 12 bound the data needed at a cut and give a sublinear order bound at fixed switch count. Draft 13 separates internal turns from terminal twists and tests geometric realizability at width one. Draft 14 brings the asymptotic results together and identifies the topological input for each bound. The general Jones unknot conjecture remains open.
+How many coefficients of the Jones–Vassiliev polynomial (JVP) suffice to recognize the unknot? The first two drafts give **sharp cutoffs of four and eight** for specific knot families. The third studies the critical series for Jones unknot detection. Its two companions give a lower bound on the number of unknot resolutions on every shadow and compare the growth rates of diagrams passing finite and full Jones tests. The sixth draft relates the logarithmic average to a comparison of crossing signs at a bigon. The seventh studies how the sampling law affects conditional limits on reduced shadows. The eighth treats two switches from a descending diagram and gives a geometric restriction at arbitrary switch distance. The ninth extends the geometric reduction to cuts spanned by any number of switched intervals. The tenth explains the role of minimality and gives examples where every cut fails despite agreement to arbitrarily high finite order. Drafts 11 and 12 bound the data needed at a cut and give a sublinear order bound at fixed switch count. Draft 13 separates internal turns from terminal twists and tests geometric realizability at width one. Draft 14 brings the asymptotic results together and identifies the topological input for each bound. Draft 15 reconstructs the reduced Khovanov dimension from quadratic data on the shadow cube and gives a rank criterion for the logarithmic limit. The general Jones unknot conjecture remains open.
 
 | Draft | Manuscript | Verification |
 | --- | --- | --- |
@@ -18,6 +18,7 @@ How many coefficients of the Jones–Vassiliev polynomial (JVP) suffice to recog
 | [Switch compression and a sublinear Jones test](#switch-compression-and-a-sublinear-jones-test) | [PDF](12-switch-compression/JVP_compression.pdf) · [TeX](12-switch-compression/JVP_compression.tex) | [JVP_compression_check.py](12-switch-compression/JVP_compression_check.py) |
 | [Two kinds of twists and a width-one obstruction in Jones detection](#internal-turns-and-terminal-twists) | [PDF](13-twists-and-cuts/JVP_twists_and_cuts.pdf) · [TeX](13-twists-and-cuts/JVP_twists_and_cuts.tex) | [JVP_width_one_check.py](13-twists-and-cuts/JVP_width_one_check.py) · [JVP_width_one_braids.cpp](13-twists-and-cuts/JVP_width_one_braids.cpp) |
 | [Conditional unknot detection at growing Jones–Vassiliev orders](#how-many-orders-suffice-for-random-connected-sums) | [Short PDF](14-asymptotics/JVP_asymptotics.pdf) · [Full PDF](14-asymptotics/JVP_asymptotics_full.pdf) · [TeX](14-asymptotics/JVP_asymptotics.tex) | [Two-switch checks from draft 08](08-two-switches/JVP_two_switches_check.py) |
+| [Quadratic Jones data and the logarithmic unknot test](#quadratic-data-and-the-logarithmic-rank-test) | [PDF](15-radius/JVP_radius.pdf) · [TeX](15-radius/JVP_radius.tex) | [JVP_radius_check.py](15-radius/JVP_radius_check.py) |
 
 Write $U$ for the unknot and $Z_d(K)$ for the condition $u_1(K)=\cdots=u_d(K)=0$ in the [finite expansion](../README.md#the-common-expansion). Equivalently, $V_K(t)$ agrees with 1 modulo $(t-1)^{d+1}$. Vanishing at every order means **Jones triviality**, $V_K=1$. The open question is whether this forces $K=U$.
 
@@ -261,9 +262,23 @@ Both bounds refer to the same diagram. Cutting the projection along a tree descr
 
 **The width-one obstruction (Sections 5–7).** The exact gluing equation can give one even when both side polynomials differ from one and both sets of test values generate the unit ideal. Each entry in the example is a knot polynomial. Realizing the specified pair by a single crossing change would give a counterexample. Linking forms exclude the two displayed knot representatives. At any eligible cut of width $q$, a Jones unit forces the sum of the two side matrix nullities to be at most $q$ over every field. At width one the two side determinants must be coprime.
 
+## Quadratic data and the logarithmic rank test
+
+**Radius two (Theorem 1.1).** Let $f(F)$ be the quadratic JVP coefficient after switching the crossings in $F$. The mixed differences for pairs recover the interlacement graph with the product of the writhe signs on each edge. From this information the draft builds the reduced Khovanov differential over the field of two elements. Its homology has dimension one exactly for the unknot. This uses values on neighboring diagrams. Two resolutions on the same reduced 13-crossing shadow agree at the center and every labelled single switch, but their homology dimensions are 1 and 49.
+
+**The rank criterion (Theorem 4.2).** Use the [logarithmic sampling law and order](#how-many-orders-suffice-for-random-connected-sums) of draft 14. Let $H_m$ be the reduced Khovanov dimension of the connected sum. Jones unknot detection is equivalent to the following inequality holding for infinitely many $m$.
+
+$$
+\Pr\!\left(H_m\le e^{\sqrt m}\mid Z_{d_m}(Y_m)\right)\ge e^{-\sqrt m}.
+$$
+
+**Why planarity matters (Proposition 5.1).** An abstract binary cube satisfies the finite-type order bounds, the quadratic symbol identities and the checkerboard projection identity. It has a signing with state sum one and homology dimension 17. A seven-element minor rules out a classical shadow. The rank inequality for classical diagrams remains open.
+
+**An obstruction on classical shadows (Theorem 6.1).** Even after changing roots and directions and moving by single switches that preserve Jones polynomial one, the largest unavoidable clique of interlaced switches among the summands has size asymptotic to $\log m/\log\log(m+2)$ in probability. This holds even conditional on the sum being an unknot. The moves in this result keep each shadow fixed.
+
 ## Reproduce the results
 
-Run these commands from the repository root with Python 3.10 or later and assertions enabled. The connected-sum and multiple-cut scripts need SymPy. The other eleven Python scripts use the standard library. The final search needs a C++17 compiler with assertions enabled.
+Run these commands from the repository root with Python 3.10 or later and assertions enabled. The connected-sum and multiple-cut scripts need SymPy. The other twelve Python scripts use the standard library. The final search needs a C++17 compiler with assertions enabled.
 
 ~~~bash
 python3 Detection/01-limits/JVP_limit_check.py
@@ -280,6 +295,7 @@ python3 Detection/10-minimality/JVP_minimality_check.py
 python3 Detection/11-terminal-tests/JVP_terminal_check.py
 python3 Detection/12-switch-compression/JVP_compression_check.py
 python3 Detection/13-twists-and-cuts/JVP_width_one_check.py
+python3 Detection/15-radius/JVP_radius_check.py --shell
 g++ -O3 -std=c++17 Detection/13-twists-and-cuts/JVP_width_one_braids.cpp -o /tmp/jvp_width_one_braids
 /tmp/jvp_width_one_braids
 ~~~
@@ -297,5 +313,6 @@ g++ -O3 -std=c++17 Detection/13-twists-and-cuts/JVP_width_one_braids.cpp -o /tmp
 - The eleventh script verifies 573 cycle openings on the 624 planar matchings of widths one through six. It checks $T(3,5)$ and the nine unknot diagrams with $0\le k\le8$ by the Kauffman bracket.
 - The twelfth script checks the multiplicity inequality for 19,682 integer polynomials. On two to six strands it verifies the full twist relation, six signed powers and the braid taking one strand around the others.
 - The thirteenth script checks 800 two-post diagrams, 16 single-crossing switches, both linking-form obstructions and three formal tuples of knot polynomials. The C++ search compares 220,925,210 marked four-braid tests through 15 letters with the three target pairs. No pair matched. This exclusion applies only to crossings marked in those braid words.
+- Draft 15 checks 152 small resolutions, two 13-crossing diagrams and every basing of 101 examples in the isolated family. The full run with `--shell` verifies 1,490,944 directed squares, 121 unit signings up to mirror near the chosen path and the 33 units at distance three from mask 1589.
 
 These drafts are working manuscripts. The computations check specific calculations. The proofs for unbounded parameters are in the papers. See the [repository instructions](../README.md#rebuilding-the-papers) for building the PDFs.
