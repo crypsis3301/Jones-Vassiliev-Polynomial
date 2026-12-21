@@ -21,7 +21,7 @@ $$
 
 Each $u_r$ is an integral finite-type invariant of order at most $r$. In the two-coordinate notation, $u_{2k}=a_{2k}$ and $u_{2k+1}=b_{2k+1}$. A **jet of order $N$** records the polynomial modulo $(t-1)^{N+1}$. It carries exactly the information in $u_0,\ldots,u_N$, since the change of coordinates is triangular with diagonal entries one.
 
-On a shadow with fixed crossing sites, $u_r$ is a multilinear function of the crossing signs of degree at most $r$. Its degree-$r$ Fourier coefficients are the order-$r$ alternating crossing differences divided by $2^r$. The second paper uses this description for $r=2,3$.
+On a shadow with fixed crossing sites, $u_r$ is a multilinear function of the crossing signs of degree at most $r$. For a set of $r$ crossings, the Fourier coefficient equals the alternating difference over those $r$ crossings divided by $2^r$. The second paper uses this description for $r=2,3$.
 
 The algebra comes from Section 3 of A. Carmi and E. Cohen, [*On trivial Jones–Vassiliev polynomials*](https://arxiv.org/abs/2606.22410). None of these drafts uses Proposition 5.12(G). The Reidemeister III step there changes the marked smoothing pattern, so the required antiparallel nugatory condition needs separate justification. Whether the Jones polynomial detects the unknot remains open in this project.
 
