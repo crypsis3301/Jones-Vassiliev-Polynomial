@@ -16,7 +16,7 @@ Four research drafts explore what the finite Jones–Vassiliev expansion (JVP) t
 Normalize the Jones polynomial of the unknot to one. Set $x^2=t$ and $p=x-x^{-1}$. The relation $x^2=px+1$ gives a free module with basis $1,x$ over $\mathbb Z[p]$. For a knot $K$ of crossing number $c(K)$ this gives
 
 $$
-V_K(t)=\sum_{r=0}^{3c(K)}u_r(K)\,t^{-\lfloor r/2\rfloor}(t-1)^r.
+V_K(t)=\sum_{r=0}^{3c(K)}u_r(K)t^{-\lfloor r/2\rfloor}(t-1)^r.
 $$
 
 Each $u_r$ is an integral finite-type invariant of order at most $r$. In the two-coordinate notation, $u_{2k}=a_{2k}$ and $u_{2k+1}=b_{2k+1}$. A **jet of order $N$** records the polynomial modulo $(t-1)^{N+1}$. It carries exactly the information in $u_0,\ldots,u_N$, since the change of coordinates is triangular with diagonal entries one.
@@ -43,7 +43,7 @@ $$
 
 modulo $h^{N+1}$. The draft gives a version with prescribed finite-type data. It also exhibits a Laurent polynomial whose every finite jet is attainable although no knot realizes the full polynomial.
 
-**Modular examples.** For every $m>1$ with prime factors in $\{2,3,5\}$, four-braid closures give $V_K\ne1$ over the integers and $V_K\equiv1\pmod m$ coefficientwise. This includes the modulus six singled out by [Pagel](https://doi.org/10.5802/crmath.106). The first nonzero JVP coefficient after the constant term can occur at any prescribed order $q\ge7$, or $q\ge3$ if $5\nmid m$. All finite-type invariants of lower order agree with those of the unknot. A separate construction bounds the minimum crossing number for these modular examples by $O((\log m)^{1.441})$.
+**Modular examples.** For every $m>1$ with prime factors in $\lbrace 2,3,5\rbrace$, four-braid closures give $V_K\ne1$ over the integers and $V_K\equiv1\pmod m$ coefficientwise. This includes the modulus six singled out by [Pagel](https://doi.org/10.5802/crmath.106). The first nonzero JVP coefficient after the constant term can occur at any prescribed order $q\ge7$, or $q\ge3$ if $5\nmid m$. All finite-type invariants of lower order agree with those of the unknot. A separate construction bounds the minimum crossing number for these modular examples by $O((\log m)^{1.441})$.
 
 ## 2. Sharp bounds on a shadow cube
 
@@ -58,10 +58,10 @@ Choose each crossing of an $n$-crossing knot shadow independently and uniformly,
 
 A 4-move inserts or deletes four consecutive half-twists. Nakanishi’s 1979 conjecture asks whether every knot can be unknotted by 4-moves and isotopy.
 
-For any knots $K,J$ and fixed $N$, the draft constructs a connected sum $L$ of closed three-braid knots with
+For any knots $K,J$ and fixed $N$, the draft constructs $K_N$ by taking the connected sum of $K$ with finitely many closed three-braid knots. The resulting knot satisfies
 
 $$
-K\mathbin{\#}L\sim_4 K,\qquad V_{K\mathbin{\#}L}(t)\equiv V_J(t)\pmod{(t-1)^{N+1}}.
+K_N\sim_4 K,\qquad V_{K_N}(t)\equiv V_J(t)\pmod{(t-1)^{N+1}}.
 $$
 
 The proof combines [Przytycki’s result on three-braids](https://arxiv.org/abs/1512.09162) with an integral generation argument using braid commutators and a 2-adic determinant. Every 4-move class therefore realizes every attainable finite JVP list. Any 4-move invariant determined by a fixed initial list is constant. More generally, any 4-move invariant that factors through the JVP into a Hausdorff space and is continuous at the unknot in the coefficientwise topology is constant.
@@ -75,7 +75,7 @@ For $N\ge2$, after $u_1=\cdots=u_N=0$, the possible next coefficients in each cl
 - **At $t=-1$**, a rotated version of the two-term module and a planar matching computation give all coefficients through fixed order $j$ in $O_j(N^3+N^j)$ field operations and polynomial bit time. Here $N=1+n+\ell$ for $n$ crossings and $\ell$ link components. The method handles singular Pfaffian matrices. This addresses part (1).
 - **At a primitive cube root of unity**, exact computation of every fixed positive-order Jones derivative is #P-hard under polynomial-time Turing reductions, even on alternating knots. The proof recovers planar two-terminal reliability by interpolating a graph component count. The same hardness applies to both first partial derivatives of the HOMFLY polynomial at $(e^{-\pi i/6},-\sqrt 3)$ and the $a$-derivative of the framed Kauffman polynomial at $(i,\sqrt 3)$ in the conventions of Problem 1.90.
 
-The hardness results imply that the universal algorithms in parts (2), (3a), (4a) and (4b) would yield $\mathrm{FP}=\#\mathrm P$. Part (3b) is outside the scope of this draft.
+The hardness results imply that the universal algorithms in parts (2), (3a), (4a) and (4b) would yield **FP = #P**. Part (3b) is outside the scope of this draft.
 
 ## Reproducing the computations
 
