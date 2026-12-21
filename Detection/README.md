@@ -1,6 +1,6 @@
 # Jones–Vassiliev coefficients and unknot detection
 
-How many coefficients of the Jones–Vassiliev polynomial (JVP) suffice to recognize the unknot? The first two drafts give **sharp cutoffs of four and eight** for specific knot families. The third studies the critical series for Jones unknot detection. Its two companions give a lower bound on the number of unknot resolutions on every shadow and compare the growth rates of diagrams passing finite and full Jones tests. The sixth draft relates the logarithmic average to a comparison of crossing signs at a bigon. The seventh studies how the sampling law affects conditional limits on reduced shadows. The general Jones unknot conjecture remains open.
+How many coefficients of the Jones–Vassiliev polynomial (JVP) suffice to recognize the unknot? The first two drafts give **sharp cutoffs of four and eight** for specific knot families. The third studies the critical series for Jones unknot detection. Its two companions give a lower bound on the number of unknot resolutions on every shadow and compare the growth rates of diagrams passing finite and full Jones tests. The sixth draft relates the logarithmic average to a comparison of crossing signs at a bigon. The seventh studies how the sampling law affects conditional limits on reduced shadows. The eighth treats two switches from a descending diagram and gives a geometric restriction at arbitrary switch distance. The general Jones unknot conjecture remains open.
 
 | Draft | Manuscript | Verification |
 | --- | --- | --- |
@@ -11,6 +11,7 @@ How many coefficients of the Jones–Vassiliev polynomial (JVP) suffice to recog
 | [Counting Jones units and cancelling finite Jones orders](#jones-growth-and-finite-orders) | [PDF](05-jones-growth/JVP_growth.pdf) · [TeX](05-jones-growth/JVP_growth.tex) | [JVP_growth_check.py](05-jones-growth/JVP_growth_check.py) |
 | [Bigon signs and logarithmic averages on knot shadows](#bigon-signs-and-logarithmic-averages) | [PDF](06-log-average/JVP_log_average.pdf) · [TeX](06-log-average/JVP_log_average.tex) · [Reduced shadows](06-log-average/REDUCED.md) | [JVP_log_average_check.py](06-log-average/JVP_log_average_check.py) |
 | [Conditional limits on reduced knot shadows](#conditional-limits-on-reduced-knot-shadows) | [PDF](07-reduced-sums/JVP_reduced_sums.pdf) · [TeX](07-reduced-sums/JVP_reduced_sums.tex) | [JVP_reduced_sums_check.py](07-reduced-sums/JVP_reduced_sums_check.py) |
+| [Two switches from a descending diagram and the logarithmic limit](#two-switches-and-the-logarithmic-limit) | [PDF](08-two-switches/JVP_two_switches.pdf) · [TeX](08-two-switches/JVP_two_switches.tex) | [JVP_two_switches_check.py](08-two-switches/JVP_two_switches_check.py) |
 
 Write $U$ for the unknot and $Z_d(K)$ for the condition $u_1(K)=\cdots=u_d(K)=0$ in the [finite expansion](../README.md#the-common-expansion). Equivalently, $V_K(t)$ agrees with 1 modulo $(t-1)^{d+1}$. Vanishing at every order means **Jones triviality**, $V_K=1$. The open question is whether this forces $K=U$.
 
@@ -139,9 +140,23 @@ For $m\ge\lceil 3\cdot 2^n\log(2)/8\rceil$, the second alternative gives $Q_m\le
 
 **Linear order (Proposition 5.1).** Under the same shadow distribution, for $0<p_m\le1/2$ and $d\ge18m$, the ratio of the conditional probability using $Z_d$ to that using the full Jones test lies between $1/(1+(27/32)^m)$ and one.
 
+## Two switches and the logarithmic limit
+
+**Detection through two switches (Theorem 1.1).** Start from the descending resolution of a rooted shadow. Join two switched crossings when their first-to-second visit intervals overlap, including nested intervals. If every connected component has at most two crossings, $V=1$ forces the unknot. The proof uses the quadratic JVP symbol, a two-dimensional bracket calculation and a knot-group calculation for the surviving braid words.
+
+**The improved limit (Corollary 1.2).** Let $h_3(S)$ count connected triples in the interval overlap graph on all crossings. For independent switches with probability $p_m<1$ on a fixed shadow of size $n$,
+
+$$
+1-Q_m\le \frac{m\,h_3(S)p_m^3}{(1-p_m)^n}.
+$$
+
+Thus $mp_m^3\to0$ suffices for convergence to one. At $p_m=1/\log(m+2)$ a single nontrivial Jones unit at any finite switch distance forces the limit to zero. Proving convergence to one for every fixed reduced shadow in that regime remains open.
+
+**A cut at arbitrary switch distance (Proposition 6.1 and Theorem 6.2).** Consider a counterexample with the fewest switches across all based diagrams. If just one switched interval spans a cut and there are switched intervals entirely on each side, restoring the spanning crossing must change the Jones polynomial. The proof can change the shadow, so the minimum over all diagrams matters.
+
 ## Reproduce the results
 
-Run these commands from the repository root with Python 3.10 or later and assertions enabled. Only the connected-sum script needs SymPy. The other six use the standard library.
+Run these commands from the repository root with Python 3.10 or later and assertions enabled. Only the connected-sum script needs SymPy. The other seven use the standard library.
 
 ~~~bash
 python3 Detection/01-limits/JVP_limit_check.py
@@ -152,6 +167,7 @@ python3 Detection/04-shadow-count/shadow_count_check.py
 python3 Detection/05-jones-growth/JVP_growth_check.py
 python3 Detection/06-log-average/JVP_log_average_check.py
 python3 Detection/07-reduced-sums/JVP_reduced_sums_check.py
+python3 Detection/08-two-switches/JVP_two_switches_check.py
 ~~~
 
 - The first script checks 115,978 braid and pretzel resolutions. It separately tests all 24,832 exponent vectors in $[-8,8]^4$ whose three-braid closures are knots. Of these, 516 pass order three and 452 pass order four.
@@ -161,5 +177,6 @@ python3 Detection/07-reduced-sums/JVP_reduced_sums_check.py
 - The fifth script checks 225 double-twist parameter pairs and leading terms through order 12. It verifies that one shadow realizes all 31,609 targets for $R=6$, tests 816 additional targets at larger radii and checks the direction estimates for orders 2 through 10.
 - The sixth script checks the interval counts on rooted shadows through six crossings. On an eight-crossing braid it certifies 116 unknots and finds 118 quadratic zeros. It also checks the balanced commutator construction for up to 16 controls.
 - The seventh script checks the crossing-switch formulas on 16,080 rooted three-braid words, counting roots and words with multiplicity. It also compares the full and order-two conditional probabilities for two summands on the shadow $11121122$ with switch probability $1/5$.
+- The eighth script checks the transfer formula on 760 braid presentations, tests 58 cases from the final list and verifies the cut identity on 600 rooted examples with three to ten switches. It compares complete Laurent polynomials.
 
 These drafts are working manuscripts. The computations check specific calculations. The proofs for unbounded parameters are in the papers. See the [repository instructions](../README.md#rebuilding-the-papers) for building the PDFs.
