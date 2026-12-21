@@ -1,0 +1,1133 @@
+\documentclass[12pt,reqno]{amsart}
+\usepackage{geometry,amssymb,lmodern,microtype,booktabs,xcolor,tikz}
+\geometry{letterpaper,textwidth=6.18in,textheight=9.26in,centering,headsep=17pt}
+\definecolor{ink}{HTML}{15576C}
+\definecolor{neg}{HTML}{9A421B}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,
+pdftitle={Saddle maps and the seven-factor permutation sum}]{hyperref}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\Kh}{\widetilde{\mathrm{Kh}}}
+\newcommand{\HFK}{\widehat{\mathrm{HFK}}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\Cut}{\operatorname{Cut}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\U}{\mathrm U}
+\newcommand{\hh}{\mathsf h}
+\newcommand{\head}[1]{\par\medskip\noindent{\bfseries\color{ink}#1.}\enspace}
+\linespread{1.19}
+\setlength{\parskip}{3pt plus .4pt}
+\raggedbottom
+\newcommand{\A}{\mathcal A}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\tM}{\mathcal M}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\one}{\mathbf 1}
+\title[Saddles and the permutation sum]{Simultaneous saddle maps and the\\ seven-factor antisymmetrizer}
+\date{}
+\begin{document}
+\begin{abstract}
+We transfer the reduced Bar--Natan differential to the alternating
+minors of a signed plane graph. Only two commuting differentials
+remain. After taking homology for one of them the permutation sum
+on seven factors is always null-homotopic. We describe the exact
+obstruction to lifting the homotopy, identify it in the torsion of
+an endomorphism complex and compute its annihilating power.
+If a homotopy exists, one can choose it to commute with the
+second differential and to be invariant under independent
+permutations of the inputs and outputs. After removing certain
+contractible pairs the test is a single equation on the seventh
+symmetric and divided powers. Equivalently one of two explicit
+pairings on the original complex must have rank at most two.
+The Jones identity gives a vanishing Euler polynomial for the
+obstruction space. A formal change of maps preserves this identity
+and the individual minor differentials while the obstruction
+survives. On genuine unknot diagrams we prove that the range of a
+homotopy in the cube can grow linearly, even after normalization.
+The universal vanishing for Jones units remains open.
+\end{abstract}
+\maketitle
+
+\section{The question and the two differentials}
+
+Use $\F$ throughout. Normalize $V_{\U}=1$. Call $K$ a Jones unit
+if $V_K(t)=1$. Write $p$ for cohomological degree and $j$ for
+half the usual reduced quantum degree for a knot. If $C$ is a
+reduced Khovanov complex, set
+\[
+ h(K)=\dim_{\F}H(C),\qquad
+ \A_d=\sum_{\sigma\in S_d} P_\sigma\colon C^{\otimes d}
+ \longrightarrow C^{\otimes d}.
+\]
+Here $P_\sigma$ permutes the factors. In characteristic two the
+alternating signs disappear. All ordinary homotopies have degree
+$(-1,0)$. The question in \cite[\S5]{Mir} is whether
+\begin{equation}\label{target}
+ V_K=1\quad\Longrightarrow\quad
+ \A_7=\partial S+S\partial
+\end{equation}
+on the sevenfold power, where $\partial$ is its total differential.
+
+\newpage
+\head{Why this is the full detection problem}
+The operator on homology vanishes exactly when $h(K)<d$.
+A tensor of $d$ distinct basis vectors has $d!$ distinct images.
+On a tensor with a repeated letter the stabilizing transposition
+pairs equal images. Over a field a finite complex splits into its
+homology and contractible pairs, so the same test decides
+null-homotopy. It is unchanged by replacing $C$ by a chain
+homotopy equivalent model.
+
+There is a short way to see the universal equivalence without
+any low-rank classification. If \eqref{target} holds for every
+unit, apply it to the connected sum of three copies of an arbitrary
+unit $K$. The resulting unit has $h(K)^3<7$, by the reduced tensor
+formula. Thus $h(K)=1$, which implies $K=\U$ by Kronheimer and
+Mrowka \cite{KM} and universal coefficients. Conversely detection
+implies \eqref{target}. We do not use the pointwise gap of
+\cite[Theorem 4.1]{Mir} in this argument.
+
+\head{The planar model}
+Take the signed Tait graph $G$ with the convention that adding
+a positive edge and removing a negative one are the two cochain
+directions. Use the normalization of \cite[Lemma 3.1]{Pl}.
+The negative set $M$ is a forest and the positive graph spans
+and is connected. This is possible for every diagram by a local
+rational tangle replacement. At $T\subseteq M$ keep the positive
+edges, contract $T$ and delete $M\setminus T$. Let $L_{i,T}$ be
+the homology of the all-adding complex of that minor at positive
+edge count $i$. Write $L=\bigoplus_{i,T}L_{i,T}$.
+The calculation of \cite[Theorem 3.3]{Pl} gives
+\begin{equation}\label{thin}
+ p=i+s-|T|-n_-,\qquad j=j_0+i,\qquad
+ j_0=(3w-n+2s-2r)/4 ,
+\end{equation}
+where $n$ is the crossing count, $w$ the writhe, $n_-$ the
+number of negative writhe signs, $s=|M|$, and $r$ the graph rank.
+The differential $\Delta$ on $L$ is induced by the individual
+negative saddles $T\to T\setminus\{e\}$. We retain all those maps
+in their common bases.
+
+\head{Plan of the argument}
+Section~\ref{transfer} constructs a second differential $\delta$.
+Section~\ref{obstruction} defines the obstruction to lifting from
+$\delta$-homology. Theorems~\ref{strict} and~\ref{both} identify
+its order and give a simultaneous homotopy criterion. The last
+three sections test geometric restrictions on such a homotopy.
+
+\newpage
+\section{Simultaneous transfer of the saddles}\label{transfer}
+
+Use $R=\F[H]$ with $\deg H=(0,-1)$. In the reduced Bar--Natan
+complex use the quotient $X=0$ at the marked circle, with
+$X^2=HX$. The merge is multiplication. The split sends
+$1$ to $X\otimes1+1\otimes X+H(1\otimes1)$ and $X$ to
+$X\otimes X$. Thus the differential before transfer is
+\[
+ P+N+H(B_++B_-)
+\]
+where $P,N$ are the ordinary positive and negative parts, and
+$B_+,B_-$ are the corresponding first-order terms. At $H=0$ one
+recovers the ordinary reduced complex.
+
+\begin{thm}\label{bicomp}
+The reduced Bar--Natan complex of any such diagram is bigradedly
+chain homotopy equivalent over $R$ to
+\[
+ \boxed{\ (L\otimes R,\ \Delta+H\delta)\ },\qquad
+ \delta=\bigoplus_T \delta_T .
+\]
+Here $\delta_T$ is the operator induced by $B_+$ on the positive
+homology at $T$. Its bidegree is $(1,1)$ and that of $\Delta$
+is $(1,0)$. Both square to zero. Each negative edge map commutes
+with the two operators $\delta_T$ at its ends. Moreover
+\begin{equation}\label{colors}
+ \dim H_\Delta(H_\delta L)=1.
+\end{equation}
+\end{thm}
+\begin{proof}
+Split the positive differential $P$ over $\F$ into pairs and
+homology. Write $\iota,\pi$ for inclusion and projection and $a$
+for the reverse arrows on the pairs. These maps preserve $T,j$.
+The homotopy $a$ lowers $i$ by one. Put
+$Q=N+H(B_++B_-)$. Cancelling the pairs gives the transferred
+differential
+\begin{equation}\label{paths}
+ \pi Q\sum_{l\ge0}(aQ)^l\iota .
+\end{equation}
+Indeed the block between paired sources and targets is the
+identity plus a strictly triangular matrix in the paired bases.
+Inverting that block in Gaussian elimination gives the displayed
+finite series. Each occurrence of $Q$ decreases $|T|$ or raises
+the underlying generator's $j$, and neither change is reversed
+by $a$. Thus there is no completion of $R$ involved.
+
+If a path removes $k$ negative edges and has coefficient $H^v$,
+its change in $i$ is $1-k$ by the cohomological grading. Its change
+in underlying $j$ is $v$. Equation~\eqref{thin} forces $v=1-k$.
+Only one ordinary negative step or one positive $H$-step can
+contribute. This proves the asserted transfer.
+
+\newpage
+Squaring and separating powers of $H$ gives both differential
+identities and $\Delta\delta=\delta\Delta$. Taking the block from
+$T$ to $T\setminus\{e\}$ gives the individual compatibility.
+
+For \eqref{colors}, specialize $H=1$ and filter by $|T|$.
+The cancellation just performed preserves this filtration,
+including inclusion, projection and homotopy, since every path
+only removes negative edges. Hence the page obtained after taking
+positive homology and then the induced negative homology can be
+computed before or after transfer. After transfer it is the
+left side of \eqref{colors}.
+
+Before transfer use the idempotents $X$ and $1+X$. Products of
+different colors vanish and each idempotent splits into its tensor
+square. The marked arc has color $1+X$. Decompose by the colors
+on the original diagram arcs. A crossing with four equal colors
+admits both smoothings, joined by an identity. All other admissible
+crossings have exactly one smoothing pairing equal colors. Taking
+positive homology kills the assignments with any all-equal
+positive crossing. Negative homology then kills those with any
+all-equal negative crossing. In the remaining assignments the
+color flips at every visit along the original strand. For a knot
+there is precisely one such coloring since the marked color is
+fixed and the total number of visits is even. This proves
+\eqref{colors}.
+\end{proof}
+
+\head{A first null-homotopy}
+Fix $q\ge1$ and put $W=L^{\otimes q}$, with the sums of the two
+differentials still denoted by $\Delta,\delta$. Let $P_\sigma$
+act on $W$. Equation~\eqref{colors} and the field K\"unneth formula
+imply that every permutation acts as the identity on
+$H_\Delta H_\delta W$. Thus $\A_q$ for $q\ge2$ is null-homotopic
+on $(H_\delta W,\Delta)$, regardless of $V_K$. Explicitly choose
+a splitting of this last complex into one line and pairs. If $a$
+contracts the pairs, $p$ is the projection to the line and $F$
+is the permutation sum, then
+\[
+ S=aF+pFa,\qquad \Delta S+S\Delta=F+pFp=F .
+\]
+This formula uses $pFp=0$. It does not yet give a homotopy on $W$.
+The next step measures the loss in passing to $\delta$-homology.
+
+
+\newpage
+\section{The obstruction to lifting}\label{obstruction}
+
+Put $E=\End_{\F}(W)$ with both grading differences and
+\[
+ dX=\Delta X+X\Delta,\qquad bX=\delta X+X\delta.
+\]
+These are commuting square-zero operators. The trace splits off
+the identity as a subcomplex for both operators. Indeed
+$\dim W$ is odd, since $\dim L\equiv V_K(1)=1$ modulo two,
+and the trace of a commutator vanishes. Write
+\[
+ E^\circ=\ker\Tr,\quad I=\im b,\quad
+ J=E^\circ\cap\ker b,\quad \tM_q=H_d(I).
+\]
+Thus $I\subseteq J$, and $\tM_q$ is a bigraded vector space.
+It is computed on the actual saddle maps. In bidegree $(p,j)$
+its dimension is
+\begin{equation}\label{computable}
+ \rk b_{p-1,j-1}-\rk(db)_{p-1,j-1}-\rk(db)_{p-2,j-1},
+\end{equation}
+with indices on the domain. Indeed the first term is the size
+of $I^{p,j}$ and the last two are the outgoing and incoming ranks.
+
+\begin{lem}\label{iso}
+The inclusion $I\to J$ induces an isomorphism on $d$-homology.
+For $q\ge2$ the class of $\A_q$ in $H_d(J)$ therefore has a unique
+preimage $\alpha_q\in\tM_q^{0,0}$. There is a representative
+\begin{equation}\label{weak}
+ \A_q+dS_0=bG,\qquad bS_0=0,\qquad d(bG)=0 .
+\end{equation}
+Here $S_0$ has degree $(-1,0)$ and $G$ has degree $(-1,-1)$.
+\end{lem}
+\begin{proof}
+A splitting into $\delta$-pairs and homology identifies $H_b(E)$
+with $\End(H_\delta W)$. This identification respects the induced
+$d$ since the action on homology commutes with taking commutators.
+Applying the same argument for $\Delta$, \eqref{colors} gives
+$H_dH_b(E)=\F\id$. The identity summand has already been removed
+in $E^\circ$, so $H_d(J/I)=0$. The long exact sequence proves the
+isomorphism.
+
+The norm $\A_q$ commutes with both differentials. Its trace
+vanishes since the trace of each permutation is $(\dim L)$ to the
+number of cycles, hence one modulo two, and $q!$ is even.
+Lift the homotopy on $H_\delta W$ from Section~\ref{transfer} by a
+homogeneous $\delta$-splitting. It commutes with $\delta$ and
+has zero trace by degree. Its error belongs to $I$, giving
+\eqref{weak}.
+\end{proof}
+
+\newpage
+\begin{thm}[The class over the polynomial ring]\label{torsion}
+There is a nilpotent operator $m$ on $\tM_q$ of bidegree $(0,-1)$
+and an isomorphism of bigraded $R$-modules
+\begin{equation}\label{module}
+ (\tM_q,H=m)\ \cong\ H(E^\circ\otimes R,d+Hb).
+\end{equation}
+Under it $\alpha_q$ is the class of the permutation sum.
+In particular $\tM_q$ is the full torsion in the endomorphism
+homology, with its $H$-action retained.
+\end{thm}
+\begin{proof}
+For a $d$-cycle $y\in I$ choose $x\in E^\circ$ with $bx=y$.
+Then $dx\in J$. Let $m[y]$ be the unique class corresponding to
+$[dx]$ under Lemma~\ref{iso}. This is the connecting map of
+$0\to J\to E^\circ\to E^\circ/J\to0$ with the last term identified
+with $I$ via $b$ and degrees shifted accordingly. This proves
+well-definedness. The decrease in Jones degree gives nilpotence.
+
+Now tensor the same sequence with $R$ and use $d+Hb$.
+The subcomplex and quotient have differential induced just by $d$.
+The connecting map becomes $m+H\id$ since the lifted differential
+is $dx+Hy$. This is injective on $\tM_q[H]$ by the highest power
+of $H$. Its cokernel is $\tM_q$ with $H$ acting by $m$, by
+polynomial division or the relations $Hy=my$. The long exact
+sequence gives \eqref{module}. The isomorphism sends a constant
+class in $H_d(J)$ to its class in the full complex, which proves
+the assertion about $\alpha_q$. Restoring the trace summand adds
+one free copy of $R$.
+\end{proof}
+
+\begin{prop}[The global Jones constraint]\label{euler}
+For $\chi_{\tM_q}(t)=\sum_{p,j}(-1)^p\dim\tM_q^{p,j}\,t^j$,
+\begin{equation}\label{identity}
+ \boxed{\displaystyle
+ (1-t^{-1})\chi_{\tM_q}(t)
+   =\big(V_K(t)V_K(t^{-1})\big)^q-1 .}
+\end{equation}
+In particular a Jones unit forces equal total even and odd
+dimensions in each Jones degree of $\tM_q$.
+\end{prop}
+\begin{proof}
+The Euler polynomial of $J$ is $\chi_{\tM_q}$. The quotient
+$E^\circ/J$ contributes $-t^{-1}\chi_{\tM_q}$ by the degree of $b$.
+On the other hand $E$ is a tensor product with the graded dual
+and $\id$ contributes one.
+\end{proof}
+
+\newpage
+\section{A strict lift and the third torsion length}
+
+A bar of length $a$ means a two-term free $R$-complex with arrow
+$H^a$, cohomological step one and endpoint Jones degrees differing
+by $a$. The reduced Bar--Natan normal form of a knot
+\cite[Theorem 3.16]{LZ} has one free line and positive bars of
+lengths $a_1\ge a_2\ge\cdots$. Pad this list by zeros. Let $u$
+be the number of positive bars. Specialization at zero gives
+$h(K)=1+2u$. These lengths are those of $K$, before taking
+tensor powers.
+
+\begin{thm}\label{strict}
+For $q=7$ the least $l\ge0$ for which $m^l\alpha_7=0$ is $a_3$.
+On $L^{\otimes7}$ the following are equivalent.
+\begin{enumerate}
+\item There is an ordinary null-homotopy $dS=\A_7$.
+\item There is a null-homotopy $dS=\A_7$ with $bS=0$.
+\item $\alpha_7=0$.
+\item $a_3=0$, equivalently $h(K)<7$.
+\end{enumerate}
+\end{thm}
+\begin{proof}
+By Theorem~\ref{torsion} we can compute the least exponent on
+the Bar--Natan normal form. Tensoring a chain equivalence in all
+slots intertwines every permutation, so vanishing and its exponent
+are preserved. A primitive in the full endomorphism complex can
+be taken trace-free by projection.
+
+Put $l=a_3$. The free line and the bars longer than $l$ have
+at most five basis labels. The norm vanishes on their seventh
+tensor power. Split the rest into ordered tensor summands according
+to the choice of a bar or a line in each slot. Some slot has a bar
+of length $a\le l$. Use the reverse arrow multiplied by $H^{l-a}$
+on the first such slot and the identity elsewhere. Its commutator
+with the differential is $H^l\id$ on that summand. Postcompose
+with the norm. Together with zero on the summand
+using only the long bars and free line, this gives a homotopy for $H^l\A_7$.
+
+If $l>0$, project onto the seventh tensor power of the free line
+and the first three bars and reduce modulo $H^l$. The differential
+is zero. On a tensor of the seven distinct labels the norm has
+$7!$ distinct terms. Even after multiplying by $H^{l-1}$ it is
+nonzero. This proves the least exponent claim.
+
+\newpage
+The equivalence of (1) and (4) is the field calculation in
+Section~1. The least exponent gives (3) exactly when (4) holds.
+Lemma~\ref{iso} identifies (3) with exactness inside $J$, which
+is precisely (2).
+\end{proof}
+
+The extra commutation in (2) concerns the transferred sum
+$\delta$. It does not require equivariance under diagram
+symmetries, or separate commutation with every individual map
+before transfer.
+
+\begin{thm}[Independent permutation symmetry]\label{perm}
+Whenever $\A_7$ admits an ordinary homotopy, it admits one
+satisfying
+\[
+ P_\sigma S=S=SP_\sigma\qquad(\sigma\in S_7).
+\]
+Over $R$ the least exponent for a homotopy with this symmetry
+of $H^l\A_7$ is still $a_3$. Equivalently the same exponent
+suffices for the induced norm map
+\[
+ \overline{\A}_7\colon \Sym^7 C\longrightarrow\Gamma^7 C ,
+ \qquad \Gamma^7 C=(C^{\otimes7})^{S_7}.
+\]
+Here $\Sym^7$ denotes coinvariants. These are ordinary invariants
+and coinvariants of the tensor complex over the given coefficient
+ring.
+\end{thm}
+\begin{proof}
+Use the free normal form, retaining the contractible pairs of
+length zero in an actual change of basis. One can obtain this
+form by pivoting on entries of smallest $H$-exponent. Homogeneity
+makes all nonzero entries powers of $H$, so every entry in the
+pivot row and column is divisible by the pivot. Homogeneous row
+and column operations isolate it, and the chain condition splits
+off the pair. Tensor the same change of basis in each slot.
+
+Group the seven slots by the summand chosen in each. Fix the
+multiplicities of the line and the various pairs. Use a fixed
+order for the groups. The block of the norm between any two
+orderings is the tensor product of the norms within the groups,
+transported by the two ordering permutations. This follows by
+summing the bijections from each input group to its output group.
+
+If the line occurs twice or a pair occurs three times the block
+is zero. Otherwise some pair of length $a\le l=a_3$ occurs once
+or twice, since the longer pairs and the line have at most five
+labels. Choose it by a rule depending only on the multiplicities.
+For one occurrence use the reverse arrow times $H^{l-a}$.
+For two occurrences of $x\mapsto H^a y$, use
+\[
+ xy,yx\longmapsto H^{l-a}xx,\qquad xx,yy\longmapsto0 .
+\]
+Its commutator is $H^l(1+P_{(12)})$ and it is unchanged by
+either input or output exchange. Tensor with the norms on the
+remaining groups. The resulting blocks assemble independently
+of the orderings and have the asserted symmetry. The lower bound
+holds even without symmetry. Specialize at zero when $a_3=0$.
+\end{proof}
+
+\newpage
+\head{The smaller norm matrix}
+For $N$ generators the domain and target each have rank
+$\binom{N+6}{7}$ in place of $N^7$. A basis of the domain consists
+of multisets and the corresponding basis of the target consists
+of orbit sums. A multiset with a repetition goes to zero and a
+set of seven different letters goes to its orbit sum. The
+differentials on the two sides are induced from the same saddle
+maps. On coinvariants a change of a letter $x$ to $y$ has
+multiplicity the input count of $x$. On invariants the corresponding
+multiplicity is the output count of $y$, by counting preimages of
+a given output word. Thus the homotopy equation can be formed
+directly on these smaller spaces.
+
+\head{A smaller test on one copy}
+There is an alternative to constructing seven tensor factors.
+Take $q=1$ in Theorem~\ref{torsion}. The endomorphism product
+on cycles commuting with $\delta$ induces a product on $\tM_1$
+via $I$. Indeed $I$ is a two-sided ideal in $\ker b$ and its
+inclusion in the full polynomial complex realizes \eqref{module}
+multiplicatively. The trace-free space itself need not be an algebra.
+
+\begin{cor}\label{idempotents}
+If $h(K)=1$ then $\tM_1=0$. If $h(K)\ge7$, then $\tM_1^{0,0}$
+contains at least three pairwise orthogonal nonzero idempotents.
+Consequently a sufficient target for \eqref{target} is to prove
+that no Jones unit admits such a triple.
+\end{cor}
+\begin{proof}
+The endomorphism homology of a single free line has no torsion.
+For each bar in the normal form its projection is a chain map of
+degree $(0,0)$. Its class is annihilated by $H^a$ by the reverse
+arrow, and it is nonzero by reduction modulo $H$. The projections
+are mutually orthogonal idempotents. Use \eqref{module} and
+$1+2u\ge7$.
+\end{proof}
+
+\head{What the Euler identity leaves open}
+The missing implication concerns the actual maps of a knot.
+Equation~\eqref{identity} forces $\chi_{\tM_1}=\chi_{\tM_7}=0$.
+To establish the strict lift we would need, for instance, to
+exclude the projections of Corollary~\ref{idempotents}. Equal
+even and odd dimensions do not by themselves exclude idempotents.
+Section~\ref{fan} retains even the genuine operators
+$\delta_T$ and shows where this reasoning encounters a problem.
+
+
+\newpage
+\head{Imposing both conditions simultaneously}
+The homotopy of Theorem~\ref{perm} over $R$ need only satisfy
+$bS_0=dS_1$ at first order. To achieve $bS_0=0$ as well, we
+will use polynomial homotopies in two opposite directions.
+
+Give $L$ coordinates $(p-j,j)$, so $\Delta$ is horizontal and
+$\delta$ vertical. Over $\F$ the two directions anticommute
+because they commute. By the decomposition theorem for double
+complexes \cite[Theorem 3]{St}, $L$ is a direct sum of squares
+and zigzags. A square has one generator at each of the four
+corners of a unit square, with all four arrows nonzero. A zigzag
+is a path with alternating horizontal and vertical edges, each
+vertex a source or sink, including a single vertex as a possibility.
+
+A square has zero homology in both directions. In a zigzag,
+taking vertical homology deletes the endpoints of every vertical
+edge. An odd zigzag leaves one vertex. An even zigzag with
+vertical end edges leaves none. One with horizontal end edges
+leaves two vertices, joined by a horizontal arrow only for a
+two-vertex path. Thus \eqref{colors} forces precisely one odd
+zigzag and excludes horizontal-ended even zigzags of length
+greater than two, counting vertices.
+
+Remove the isolated horizontal pairs as direct summands in this
+decomposition. Call the remaining bicomplex $Y$. Then
+\[
+ \dim H_\delta Y=1,\qquad \dim H_\Delta Y=h(K).
+\]
+Each indecomposable summand $Y_i$ of $Y$ has
+$r_i=\dim H_\Delta Y_i\le2$ and $s_i=\dim H_\delta Y_i\le1$.
+
+\begin{thm}[A simultaneous homotopy]\label{both}
+On
+$\operatorname{Hom}(\Sym^7Y,\Gamma^7Y)$ use $d,b$ for the
+commutators with the induced horizontal and vertical differentials.
+Then
+\begin{equation}\label{db}
+ \boxed{\quad h(K)<7\quad\Longleftrightarrow\quad
+       \overline{\A}_7=dbU\ \text{ for some }U .\quad}
+\end{equation}
+Here $U$ has bidegree $(-2,-1)$ in $(p,j)$. Consequently whenever
+an ordinary homotopy exists on $L^{\otimes7}$, a single homotopy
+can be chosen with
+\[
+ dS=\A_7,\qquad bS=0,\qquad P_\sigma S=S=SP_\sigma
+ \quad\text{for every }\sigma\in S_7 .
+\]
+\end{thm}
+
+\newpage
+\begin{proof}
+A homotopy with independent permutation symmetry is exactly a
+map out of the coinvariants into the invariants, pulled back to
+the tensor powers. Pullback is injective and respects $d,b$.
+In particular \eqref{db} gives the ordinary homotopy $bU$ on
+$Y$, so it forces $h(K)<7$.
+
+We use a product identity. Let $F,G$ be two norms on disjoint
+blocks which admit polynomial primitives of the following kinds,
+each with independent permutation symmetry in its own block.
+\[
+ (d+tb)\sum_{i\ge0} t^i S_i=F,\qquad
+ (b+ud)\sum_{i\ge0}u^i T_i=G .
+\]
+Use zero for coefficients outside the indicated polynomials.
+Then
+\begin{equation}\label{product}
+ db\left(\sum_{i\ge0} S_i\otimes T_i\right)=F\otimes G .
+\end{equation}
+Indeed $dbS_i=dbT_i=0$, and for $i>0$,
+$dS_i=bS_{i-1}$ and $bT_i=dT_{i-1}$. The cross terms cancel
+in consecutive indices except $dS_0\otimes bT_0$. Using variables
+of opposite Jones degrees gives the stated degree of $U$.
+
+For $m$ occurrences of $Y_i$ its norm has the first kind of
+primitive if $m>r_i$, and the second if $m>s_i$. To see this
+apply the pivot argument of Theorem~\ref{perm} with parameter
+$t$ or $u$, respectively. In the first case the number of labels
+outside the length-zero pairs is exactly $r_i$, by specializing at
+$t=0$. Thus every nonzero block uses a length-zero pair and the
+one-slot or two-slot homotopy works without a scalar. The other
+case interchanges the directions. The argument applies also to
+a single slot on a contractible summand.
+
+Assume $h(K)<7$. As in Theorem~\ref{perm}, work at fixed
+multiplicities $m_i$ summing to seven. Some $m_i>r_i$ since
+$\sum_i r_i=h(K)$. If another index satisfies $m_j>s_j$, apply
+\eqref{product} to their two groups, tensor with the unchanged
+norms of the others and transport between orderings. This gives
+a $db$-primitive on the entire block.
+
+Otherwise $\sum_{j\ne i}m_j\le\sum_j s_j=1$. Hence $m_i=6$
+or $7$. Split its slots into four and $m_i-4$. Since $4>r_i$
+and $m_i-4>s_i$, the product identity applies to these two
+subgroups.
+
+\newpage
+Let $B=S_4\times S_{m_i-4}$, and let $U'$ be the primitive just
+obtained for its norm. Sum $P_aU'P_c^{-1}$ over independent left
+coset representatives $a,c$ of $B$ in $S_{m_i}$. The result has
+independent permutation symmetry because $U'$ has this symmetry
+under $B$. Applying $db$ gives the full norm times
+$\binom{m_i}{4}$, as each fixed $c$ contributes one full norm.
+This multiplicity is odd in both cases. This finishes the proof
+on $Y$.
+
+To restore the omitted horizontal pairs, treat each block
+containing such a pair using its one-slot or two-slot contraction
+from Theorem~\ref{perm}, or zero for a zero norm. The pair has
+$\delta=0$ and the other factors are norms, so this homotopy
+commutes with $\delta$. Together with $bU$ this proves the final
+assertion.
+\end{proof}
+
+\head{Exactly which blocks remain}
+The same proof applies without assuming $h(K)<7$ to every
+multiplicity with some $m_i>r_i$. In every remaining block,
+$m_i\le r_i$ for all $i$, and choosing different horizontal homology
+labels in each group gives a nonzero norm on homology. Thus the
+only possible surviving blocks take at most one label from the odd
+zigzag, at most two from each vertical-ended even zigzag and none
+from the squares. The decomposition is not canonical. The
+vanishing test \eqref{db} is independent of the choices.
+
+One can test the right side of \eqref{db} without decomposing
+$Y$ further. Build the matrix of $db$ from bidegree $(-2,-1)$
+to $(0,0)$, using the two multiplicity rules above. Appending the
+single column $\overline{\A}_7$ must leave its rank unchanged.
+The obstruction to this rank equality for a Jones unit is still
+a global one.
+
+
+\newpage
+\head{Two pairings on the original saddle maps}
+One can dispense with the tensor power and the choice of a
+decomposition. Write $L^*$ for the linear dual and $\Delta^*$
+for the transpose. Restrict the same pairing
+\[
+ (x,y)\ \longmapsto\ y(\delta x)
+\]
+to two products of subspaces as follows.
+\begin{align*}
+ P&\colon\ker(\Delta\delta)\ \times\ \ker\Delta^*
+      \longrightarrow\F ,\\
+ Q&\colon\ker\Delta\ \times\ \ker((\Delta\delta)^*)
+      \longrightarrow\F .
+\end{align*}
+
+\begin{cor}\label{tiny}
+Let $u$ be the number of positive torsion bars of the knot.
+Then
+\[
+ \boxed{\quad \min\{\rk P,\rk Q\}=u .\quad}
+\]
+In particular the simultaneous homotopy of Theorem~\ref{both}
+exists if and only if all $3\times3$ minors vanish in at least
+one of these two pairings.
+\end{cor}
+\begin{proof}
+The rank of $P$ is the dimension of the image of
+$\ker(\Delta\delta)\to H_\Delta L$, $x\mapsto[\delta x]$,
+because the allowed functionals annihilate exactly $\im\Delta$.
+The rank of $Q$ is the same calculation on the dual bicomplex.
+Both ranks add under direct sums.
+
+Squares and horizontal pairs contribute zero. In an even zigzag
+with vertical end edges, exactly one of the two endpoints is a sink.
+It is a vertical image and represents a nonzero horizontal class.
+Every other vertical image is a horizontal boundary. Thus each such
+zigzag contributes one to each rank. Their number is $u$ by
+counting horizontal homology. The unique odd zigzag contributes
+zero to both if it has one vertex. Otherwise its unique vertex
+unpaired horizontally lies on a vertical edge. It contributes one
+to $P$ precisely if it is a sink, and to $Q$ precisely if it is
+a source. Taking the minimum proves the formula.
+\end{proof}
+
+\head{The remaining geometric statement}
+For a Jones unit we need to exclude two triples of vectors and
+dual vectors, one triple of pairs in each of the two domains,
+with both matrices $(y_b(\delta x_a))_{a,b=1}^3$ invertible.
+The two triples may be different. Every entry is computed using
+the same minor differentials. The admissible vectors depend on
+the actual negative saddles through $\Delta$ and $\Delta\delta$.
+This is an exact reformulation. The Euler identity alone supplies
+no such rank bound.
+
+\newpage
+\section{Keeping all the minor differentials}\label{fan}
+
+Here we strengthen the formal example in \cite[\S7]{Mir}. The
+modified maps in this section are algebraic maps. They are not
+the saddle maps of a second knot.
+
+Let $s\ge2$, let $l\ge6$ be even and put $v_a=al+1$ for
+$1\le a\le s$. On the path $0,1,\ldots,v_s$ add positive spokes
+$f_a=0v_a$ on one side in nested order. Place a negative edge
+$e_a$ parallel and adjacent to each $f_a$. Mark an arc outside
+the little bigons. The positive graph $P$ is bipartite with girth
+$l+2$. The negatives are a forest. Reidemeister II removes all
+pairs, leaving a tree, so the knot is the unknot. The graph has
+neither loops nor bridges.
+
+\begin{center}
+\begin{tikzpicture}[x=.52cm,y=.94cm,font=\small]
+\foreach \i in {0,...,19}{\coordinate (v\i) at (\i,0);}
+\draw[ink,line width=1pt] (v0)--(v19);
+\foreach \i/\y in {7/1.2,13/2.3,19/3.4}{
+\draw[ink,line width=1pt] (v0) .. controls (.8,\y) and (\i-.8,\y) .. (v\i);
+\draw[neg,dashed,line width=1pt] (v0) .. controls (.8,\y+.36) and (\i-.8,\y+.36) .. (v\i);}
+\foreach \i in {0,...,19}{\fill (v\i) circle (1.1pt);}
+\foreach \i in {0,7,13,19}{\node[below] at (v\i) {$\i$};}
+\end{tikzpicture}
+
+{\small The case $s=3$, $l=6$. Negative edges are dashed.}
+\end{center}
+
+Set $Z=\F^{E(P)}/\Cut(P)$ and let $z_a=[f_a]$. These form a
+basis since the remaining path is a spanning tree. Identify $T$
+with its set of spoke indices.
+
+\begin{lem}\label{low}
+In the range $0\le i\le l$ the genuine ordinary maps are
+\[
+ L_{i,T}=\Sym^{i-|T|}Z,\qquad
+ \Delta_{T,T\setminus\{a\}}(m)=z_a m .
+\]
+Negative powers denote zero. In the same bases, for $i<l$,
+\begin{equation}\label{der}
+ \delta_T(m)=D(m)+\left(\sum_{a\in T}z_a\right)m,
+ \qquad D(z_a)=z_a^2 ,
+\end{equation}
+where $D$ is extended as a derivation.
+\end{lem}
+
+\newpage
+\begin{proof}
+For the ordinary maps the argument of \cite[Lemma 7.1]{Mir}
+uses only the girth bound and the spanning tree. We recall it to
+fix the bases. The $|T|$ forced positive loops give $|T|$ exterior
+relation generators. Removing them leaves the graph obtained from
+$P$ by contracting the corresponding spokes. Its girth is at least
+$l+2-|T|$. Put $d'=i-|T|$. For each $d'$-set of the remaining
+edges, the top wedge on the cut quotient gives one generator.
+The incoming relations for a $(d'-1)$-set $U$ are sums over
+extensions by one edge weighted by cuts vanishing on $U$.
+Sending a set to the product of its edge classes in $\Sym^{d'}Z$
+kills these relations. It is onto since the support of any monomial
+with repetitions is a forest, and the edge classes outside the
+forest span $Z$. Thus repeated factors can be replaced until all
+factors are distinct. The dimensions agree by the all-positive
+Tutte formula of \cite[Lemma 3.2]{Pl}, since the coefficient
+in question is $[x^{d'}](1-x)^{-s}$. Removing $e_a$ contracts
+the bigon relation and puts back $f_a$ in the positive monomial,
+giving multiplication by $z_a$.
+
+Represent a squarefree monomial by a positive edge set $S$ of
+size $i$ including the paired spokes for $T$. Each unmarked main
+circle carries $X$ and each of the little bigon circles carries
+$1$. This is the top cut wedge with all the cycle generators
+present in the dualized cycle convention of \cite{Pl}. For $i<l$
+adding another positive edge merges two main components, since
+$S$ and its one-edge extensions are forests in $P$. The contribution
+to the $H$-coefficient is one for each such merge off the marked
+component by $X^2=HX$. There is no contribution from a marked
+merge. The edges leaving the marked component sum to zero in
+$Z$ as a cut. All positive edges together also sum to zero since
+$P$ is bipartite. Thus the total multiplier is
+$\sum_{f\in S}[f]$. The forced spokes give the second term in
+\eqref{der} and the other factors give $D(m)$. This is independent
+of the expression in edge classes, since $D(z)=z^2$ for every
+linear form over $\F$.
+\end{proof}
+
+The normalized degrees on this graph are $p=i-|T|$ and $j=i$.
+At $i=0$ the only ordinary class is at $T=\varnothing$. It
+survives and the diagram is an unknot, fixing both shifts.
+
+\newpage
+\begin{thm}[A formal obstruction with fixed $\delta$]\label{fake}
+On these graded spaces one can change $\Delta$ to $\Delta'$
+while keeping the entire $\delta$ unchanged, with the following
+properties.
+\begin{enumerate}
+\item $(\Delta')^2=0$, and all individual negative maps still
+commute with the differentials at their ends. On each proper
+coordinate face the two systems are isomorphic as bicomplexes,
+with choices of basis allowed to depend on the face.
+\item Each changed negative map is homotopic to the original
+for the $\delta$-differentials. The induced maps after taking
+$\delta$-homology are the same.
+\item The Euler polynomial is one, including at every Bar--Natan
+length cutoff of \cite{Mir}. Yet $\dim H_{\Delta'}L=2l-3$
+and $\A_7$ has no ordinary null-homotopy for this formal system.
+\end{enumerate}
+\end{thm}
+\begin{proof}
+For each $1\le i\le l-2$ isolate the columns
+\[
+ z_a^{i-1}\in L_{i,\{a\}}\ \longmapsto\
+ z_a^i\in L_{i,\varnothing}\qquad (1\le a\le s).
+\]
+For $\Delta$ these split off since the product of the monomial
+with $\prod_{a\in T}z_a$ is preserved. Formula~\eqref{der} carries
+both the source and target pure powers to the corresponding next
+powers with coefficient $i\bmod2$. No mixed support can enter these
+terms. There is no incoming $\delta$ from the degree-zero unit,
+and the last degree $l-2$ is even. This is therefore a direct
+summand for both maps.
+
+Replace the last column at each indicated $i$ by the sum of the
+first $s-1$ images. This leaves every column nonzero and commutes
+with $\delta$ since the same change occurs at both ends of each
+odd-to-even step. It still squares to zero. Every proper subset
+of the new columns is independent. A proper face containing the
+empty vertex sees only such a subset. Change the target basis
+on the pure powers to restore these images, using the very same
+basis change at each $i$. This respects $\delta$. Faces omitting
+the empty vertex see no changes.
+
+The difference of the last columns is a $\delta$-boundary on
+the space of maps. Send the even-$i$ last source to
+$\sum_a z_a^{i-1}$ in the preceding target and all other sources
+to zero. The commutator with $\delta$ gives exactly the difference.
+
+\newpage
+The genuine pure-power summand is contractible over $R$ by the
+inverse horizontal arrows, which commute with $\delta$.
+In the modified summand the constant column matrix has rank
+$s-1$. Use constant source and target bases reducing it to
+$s-1$ identities and a zero. Each odd-to-even step leaves two
+length-one bars starting in opposite cohomological parities
+at the same Jones degree. The complement still contributes the
+one free unknot generator. Consequently the ordinary homology
+series of the modified system is
+\[
+ 1+\sum_{i=1}^{l-2}(z^{i-1}+z^i)t^i .
+\]
+Its value at $z=-1$ is one, and deleting all length-one bars
+also leaves one. There are $l-2$ such bars and hence at least
+three. Theorem~\ref{strict} applies directly to this normal form. Both
+pairings of Corollary~\ref{tiny} therefore have rank at least
+$l-2$ on this formal complex.
+\end{proof}
+
+\head{The distinction needed for a proof}
+The actual images are the powers of one common basis of $Z$.
+Their linear independence excludes the modification. Theorem
+\ref{fake} shows that even fixing the genuine minor differentials,
+the homotopy class of every arrow for these differentials, and
+the isomorphism class on every proper face does not recover this
+common choice. The theorem gives no classical knot counterexample.
+
+\section{How far a homotopy must move}\label{sec:loss}
+
+There is a separate obstruction on genuine diagrams. Give a
+finite complex over $\F$ an increasing filtration by integer
+weights, so $\partial$ never increases weight. Use the sum of
+the weights on tensor products. Define $\lambda_q$ to be the
+least $a\ge0$ for which a homotopy for $\A_q$ increases weight
+by at most $a$, with value $\infty$ if no homotopy exists.
+
+\begin{prop}\label{loss}
+Split the filtered complex into unpaired generators and pairs
+$x\mapsto y$ with weight drops $b_1\ge b_2\ge\cdots\ge0$,
+padded by zeros. Write $r$ for the number of unpaired generators.
+Then
+\[
+ \lambda_q=
+ \begin{cases}
+ \infty & r\ge q,\\
+ b_{\lceil(q-r)/2\rceil} & r<q .
+ \end{cases}
+\]
+Equivalently $\lambda_q$ is the least $a$ for which the page
+$E_{a+1}$ has total dimension less than $q$, with $d_0$ the
+weight-preserving part. The $b_i$ here are filtration drops
+and need not be Bar--Natan torsion lengths.
+\end{prop}
+
+\begin{proof}
+Choose an entry $x\to y$ of least weight drop in the differential.
+Replace $y$ by $\partial x$. Clear this entry from the other
+columns by adding $x$ to their sources. All other terms in
+$\partial x$ have weight at most that of $y$, and all sources
+being changed have weight at least that of $x$. The changes and
+their inverses are filtered. The identity $\partial^2=0$ now
+isolates the pair. Iterate, respecting the gradings. The same
+basis change in every slot commutes with all permutations.
+
+For $r\ge q$ use $q$ distinct unpaired generators. Otherwise
+let $a=b_{\lceil(q-r)/2\rceil}$. The unpaired labels and the
+endpoints of the pairs longer than $a$ give fewer than $q$ labels.
+The norm is zero on their tensor power. In every other ordered
+tensor summand contract the first pair of length at most $a$
+by its reverse arrow, and postcompose with the norm. This gives
+the upper bound. The block construction of Theorem~\ref{perm}
+also works here, with the short pair reversed without a scalar.
+It gives the same bound with independent permutation symmetry.
+
+If $a>0$, restrict and project to the tensor power of the
+unpaired generators and the pairs of length at least $a$.
+There the differential drops weight by at least $a$. A homotopy
+of loss less than $a$ would make the norm strictly lower weight,
+impossible on a word in $q$ distinct labels. Finally each pair
+of drop $b$ cancels on page $b$, giving
+$\dim E_{a+1}=r+2\#\{i:b_i>a\}$.
+\end{proof}
+
+\head{A marked filtration}
+For a subset of the negative edges mark their crossing disks.
+These marks are independent of the basepoint used for reduction.
+Take the weight of a state to be the number of marked edges present
+in it. A saddle preserves this weight or decreases it by one.
+
+Let $D_k$ be the closure of a two-strand braid with $t=k+1$
+positive and $k$ negative crossings, with the choice of coloring
+giving $t$ positive and $k$ negative parallel graph edges between
+vertices $u,v$. Mark the $k$ negative edges. The braid reduces
+to a single crossing and the graph has no loops or bridges.
+
+\begin{thm}\label{long}
+For $k\ge3$ the marked filtration of $D_k$ satisfies
+$\lambda_7=k-2$. There is also a normalized reduced unknot diagram
+with $5k+1$ crossings for which the same equality holds, both
+on the resolution complex and on the transferred complex
+$(L,\Delta)$. On each of these models every ordinary homotopy
+of $\A_7$ has a nonzero entry changing at least $2k-5$
+crossing coordinates in total, even allowing a permutation of
+the seven copies.
+\end{thm}
+
+\newpage
+\begin{proof}
+On $D_k$ the differential $d_0$ adds positives. Fix the negative
+set $T$ present. At $T=\varnothing$ the all-positive graph has
+Tutte polynomial $X+Y+\cdots+Y^{t-1}$. Its homology has one
+generator at each $i=0,2,3,\ldots,t$ by \cite[Lemma 3.2]{Pl}.
+For $T\ne\varnothing$, the vertices are already joined. Fixing
+one edge of $T$ as a reference, the cycles decompose as $|T|-1$
+fixed cycles and one independent relative cycle for each chosen
+positive edge. There are no cut coordinates. In the dualized cycle
+description each added positive edge is the inclusion of the unit
+into a two-dimensional exterior algebra. Thus only $i=t$ survives,
+with dimension $2^{|T|-1}$. In total
+\[
+ \dim E_1=t+\sum_{a=1}^k\binom ka2^{a-1}
+          =t+(3^k-1)/2.
+\]
+
+The cochain height is $i+k-|T|$ up to a fixed shift. A differential
+$d_b$ drops $|T|$ by $b$ and changes $i$ by $1-b$. For $b\ge2$
+it can only go to the empty set. There is no outgoing arrow
+there, and the class at $i=0$ cannot be hit since this would
+require $b=t+1>k$. It accounts for all final homology, as the
+diagram is an unknot. Each empty-set class at $2\le i\le t$ must
+therefore be hit on page $t+1-i$. There is exactly one pair of
+each drop $2,\ldots,k$ and none longer. The number of pairs of
+drop one is $(\dim E_1-1)/2-(k-1)>0$. The third largest drop is
+$k-2$, proving the first assertion.
+
+Normalize each marked edge by the following replacement. Keep
+the marked crossing as $uw_a$ and use the three additional edges
+shown on the right.
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+\draw[neg,dashed,line width=1.1pt] (0,0)--node[above]{marked} (2.5,0);
+\foreach \x/\n in {0/u,2.5/v}{\fill (\x,0) circle (1.6pt) node[below] {$\n$};}
+\node at (3.6,0) {$\longrightarrow$};
+\draw[neg,dashed,line width=1.1pt] (4.8,0)--node[above]{marked} (6.7,0)--(8,.88);
+\draw[ink,line width=1.1pt] (6.7,0)--(9.3,0)--(8,.88);
+\foreach \x/\y/\n in {4.8/0/u,6.7/0/w_a,8/.88/z_a,9.3/0/v}
+{\fill (\x,\y) circle (1.6pt) node[below=1.5pt] {$\n$};}
+\end{tikzpicture}
+
+{\small Dashed edges are negative. Only the original crossing is marked.}
+\end{center}
+The opposite signs at the degree-two vertex $z_a$ give a
+Reidemeister II move in series, identifying $w_a$ and $v$.
+The remaining positive edge is a curl removed by Reidemeister I.
+Both moves avoid every marked disk and the basepoint.
+
+\newpage
+All negatives now form a tree on $u,w_a,z_a$ over the various
+$a$, and the positives connect every vertex. No edge is a bridge
+or loop. Local tangle invariance \cite{BN} gives a filtered
+homotopy equivalence to $D_k$. Indeed the local maps and homotopies
+are extended by identities at all marked crossings. The basepoint
+quotient is respected because the marked arc used for reduction
+is outside the move disks. Also the elimination in
+\eqref{paths} at $H=0$ is filtered for any marked subset. So the
+pages from $E_1$ on, and hence $\lambda_7$, are unchanged in
+both passages.
+
+Finally some matrix entry must raise the total number of present
+marked edges by at least $k-2$. On the resolution complex its
+cochain height decreases by one, so at least $k-3$ compensating
+changes are required outside the marked set. More explicitly, the
+height is a constant minus the marked count plus the number
+of unmarked coordinates in their higher cochain state. On $L$
+preservation of total $j$ fixes total $i$ by \eqref{thin}.
+Thus the total number of present negative edges increases by
+exactly one. At least $k-3$ unmarked negative edges must disappear
+in net count. The two counts are unchanged by permuting the
+copies. This proves the claimed distance bound.
+\end{proof}
+
+For $D_k$ the lower bound is $n-6$ with $n=2k+1$. The normalized
+example gives $(2n-27)/5$. This rules out a single uniform bound
+on the number of coordinates changed per matrix entry. It leaves
+open constructions in which arbitrarily long compositions of
+saddles contribute to an entry.
+
+\section{An obstruction to strict symmetry}\label{symmetry}
+
+Another possible requirement is that the homotopy be natural
+under all symmetries of the unoriented diagram and permutations
+of its seven copies. Even one combined involution can prevent this.
+We state the obstruction for the symmetry of the based complexes,
+so it involves no choices of movie maps.
+
+Let $V=L(D_1)$, with $N=\dim V=3$ by the spanning
+tree formula. Form $X$ by joining two copies of the based
+unknot $D_1$ in a connected sum. The common basepoint construction
+gives $L(X)=V\otimes V$ since the positive complexes tensor at
+each fixed negative set. The involution $\rho$ exchanging the
+copies preserves the entire family of saddle maps up to the
+corresponding permutation of their indices. The same construction
+works before transfer, with $N=15$.
+\newpage
+\begin{prop}\label{sym}
+Let $\tau=(1\,7)(2\,6)(3\,5)$ and
+$g=P_\tau\rho^{\otimes7}$. There is no null-homotopy of
+$\A_7$ on $(V\otimes V)^{\otimes7}$ commuting with $g$,
+although there is an ordinary null-homotopy.
+\end{prop}
+\begin{proof}
+Consider the quotient
+\[
+ Q_g=\ker(1+g)/\im(1+g).
+\]
+Taking this quotient preserves any homotopy commuting with $g$.
+Choose a basis of $V$. The two-element orbits of basis words
+contribute nothing, and the fixed words are exactly
+\[
+ ((x_i,x_{\tau(i)}))_{i=1}^7 .
+\]
+They identify a basis of $Q_g$ with the words of length seven on
+$N$ letters. The differential on the quotient vanishes. Indeed $g$
+pairs the fourteen positions without fixed points and a differential
+changes only one letter.
+
+The norm commutes with $g$. On a fixed input the terms indexed by
+$\sigma$ and $\tau\sigma\tau$ have outputs exchanged by $g$.
+Thus only permutations commuting with $\tau$ contribute to the
+quotient. They permute the three pairs, flip the pairs independently
+and fix the middle letter. Their action on the seven letters is
+the usual permutation action.
+
+The resulting norm is zero on an orbit if a pair has equal letters
+or two unordered pairs agree, since the stabilizer then contains an
+involution. In all other cases the stabilizer is trivial and the
+norm has rank one on that orbit. Therefore
+\[
+ \rk(\A_7\mid Q_g)=N\binom{\binom N2}{3}.
+\]
+For $N=3$ this is three. Thus the induced map on a complex with
+zero differential is nonzero, ruling out a commuting homotopy.
+The ordinary homotopy exists since $X$ is an unknot.
+\end{proof}
+
+Commuting with the additional involution is stronger than
+commuting with $\delta$. This example allows a choice of
+homotopy breaking the symmetry. It only excludes a construction
+that would automatically respect this exchange on the nose.
+
+\head{Conclusion}
+A homotopy after taking $\delta$-homology always exists. The
+remaining question is whether the common geometric origin of
+the negative arrows forces $\alpha_7=0$ when $V_K=1$.
+The formal example locates a failure of separate compatibility
+tests. The two genuine examples restrict the form of a possible
+construction without disproving the desired vanishing.
+
+\newpage
+\section*{Reproducible checks}
+
+Run \texttt{python3 JVP\_A7\_check.py -{}-full} with Python 3.10
+or later. There are no package dependencies. Omitting the flag
+skips the largest resolution complex. The calculations use binary
+linear algebra and do not enter the general proofs.
+
+\begin{center}
+\small\setlength{\tabcolsep}{5pt}\begin{tabular}{lrrrrr}
+\toprule
+Diagram & $\dim L$ & $h$ & $\dim\tM_1$ & $\dim\tM_1^{0,0}$ & $(\rk P,\rk Q)$\\
+\midrule
+Normalized $D_1$ & 13 & 1 & 0 & 0 & $(0,0)$\\
+Normalized $D_2$ & 105 & 1 & 0 & 0 & $(0,0)$\\
+Normalized wheel, four spokes & 183 & 5 & 16 & 2 & $(2,2)$\\
+Normalized wheel, five spokes & 495 & 7 & 28 & 3 & $(3,3)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The wheel tests use positive spokes and a negative rim before
+the local replacement in the code. They check the two square-zero
+operators, their commutation, the iterated homology, the two
+pairings of Corollary~\ref{tiny} and the
+Euler identity via \eqref{computable}. They do not assume that
+the wheels are Jones units.
+
+\begin{center}
+\begin{tabular}{lrrrrr}
+\toprule
+Normalized diagram & $\dim C$ & $\rk d_0$ & $\rk d_1$
+& $\rk d_2$ & $\rk d_3$\\
+\midrule
+$D_1$ & 177 & 87 & 1 & 0 & 0\\
+$D_2$ & 15,243 & 7,618 & 2 & 1 & 0\\
+$D_3$ & 1,465,737 & 732,860 & 6 & 1 & 1\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The script also checks the marked filtration on the original
+$D_k$ through $k=5$, the monomial example of Section~\ref{fan}
+through $(s,l)=(5,8)$, the quotient in Proposition~\ref{sym}
+and the length formula on 875 choices of multiplicities and
+tensor exponents.
+
+The check for Theorem~\ref{both} solves \eqref{db} directly on
+five seven-generator models. For zigzag sizes $(7)$, $(1,6)$,
+$(3,2,2)$ and a three-vertex zigzag plus a square, the equation
+is soluble. For $(1,2,2,2)$ it is inconsistent. All nonsingleton
+paths start with a vertical edge. These are tests of the algebra.
+
+\begingroup\small\raggedright
+\begin{thebibliography}{9}
+\bibitem{BN} D. Bar-Natan,
+\href{https://arxiv.org/abs/math/0410495}{\emph{Khovanov's
+homology for tangles and cobordisms}}, Geom. Topol. \textbf{9}
+(2005), 1443--1499.
+\bibitem{KM} P. B. Kronheimer and T. S. Mrowka,
+\href{https://arxiv.org/abs/1005.4346}{\emph{Khovanov homology
+is an unknot-detector}}, Publ. Math. IHES \textbf{113} (2011),
+97--208.
+\bibitem{LZ} L. Lewark and C. Zibrowius,
+\href{https://arxiv.org/abs/2208.13612}{\emph{Rasmussen invariants
+of Whitehead doubles and other satellites}}, arXiv:2208.13612.
+\bibitem{St} J. Stelzig,
+\href{https://arxiv.org/abs/1812.00865}{\emph{On the structure
+of double complexes}}, Theorem 3, arXiv:1812.00865.
+\bibitem{Pl} \href{https://github.com/crypsis3301/Jones-Vassiliev-Polynomial/blob/e40354bf8cd1a594967e014caca00aec27e1d103/Detection/16-planar/JVP_planar.pdf}{\emph{Planar cut spaces and the logarithmic rank test for the Jones polynomial}},
+working manuscript, \S3.
+\bibitem{Mir} \href{https://github.com/crypsis3301/Jones-Vassiliev-Polynomial/blob/e40354bf8cd1a594967e014caca00aec27e1d103/Detection/17-mirror/JVP_mirror.pdf}{\emph{What the Jones identity forces on a mirror double}},
+working manuscript, \S\S5, 7.
+\end{thebibliography}
+\endgroup
+\end{document}
