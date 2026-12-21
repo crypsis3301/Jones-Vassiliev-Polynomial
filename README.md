@@ -1,6 +1,6 @@
 # Jones–Vassiliev Polynomial
 
-Seven research drafts explore what the finite Jones–Vassiliev expansion (JVP) tells us about knots. They study which coefficient lists occur, how the coefficients vary across a knot shadow, what 4-moves can preserve, and how hard it is to compute Jones derivatives. The [detection drafts](Detection/README.md) give sharp finite-order tests for specific families and study a counting criterion for the general conjecture.
+Nine research drafts explore what the finite Jones–Vassiliev expansion (JVP) tells us about knots. They study which coefficient lists occur, how the coefficients vary across a knot shadow, what 4-moves can preserve, and how hard it is to compute Jones derivatives. The [detection drafts](Detection/README.md) give sharp finite-order tests for specific families, bound the number of unknot resolutions on every shadow, and relate the general conjecture to the growth of diagram counts.
 
 | Draft | Manuscript | Verification programs |
 | --- | --- | --- |
@@ -11,6 +11,8 @@ Seven research drafts explore what the finite Jones–Vassiliev expansion (JVP) 
 | [Finite-order tests for Jones triviality and unknot detection](Detection/README.md#finite-order-tests-on-shadows) | [PDF](Detection/01-limits/JVP_limits.pdf) · [TeX](Detection/01-limits/JVP_limits.tex) | [Shadow and three-braid checks](Detection/01-limits/JVP_limit_check.py) |
 | [Connected sums and finite-order Jones detection](Detection/README.md#connected-sums-and-cabling) | [PDF](Detection/02-connected-sums/JVP_sums.pdf) · [TeX](Detection/02-connected-sums/JVP_sums.tex) | [Positivity, cancellation and cable checks](Detection/02-connected-sums/JVP_sums_check.py) |
 | [Unknot faces and the critical Jones series](Detection/README.md#unknot-faces-and-the-critical-jones-series) | [PDF](Detection/03-critical-series/JVP_critical.pdf) · [TeX](Detection/03-critical-series/JVP_critical.tex) | [Face and braid checks](Detection/03-critical-series/JVP_critical_check.py) |
+| [A square-root exponent for counting unknot diagrams](Detection/README.md#counting-unknot-diagrams) | [PDF](Detection/04-shadow-count/Shadow_unknot_count.pdf) · [TeX](Detection/04-shadow-count/Shadow_unknot_count.tex) | [Plane tree checks](Detection/04-shadow-count/shadow_count_check.py) |
+| [Counting Jones units and cancelling finite Jones orders](Detection/README.md#jones-growth-and-finite-orders) | [PDF](Detection/05-jones-growth/JVP_growth.pdf) · [TeX](Detection/05-jones-growth/JVP_growth.tex) | [Double twists and coefficient checks](Detection/05-jones-growth/JVP_growth_check.py) |
 
 **Status.** These are working manuscripts. The summaries below describe the claims and proofs in the drafts. The programs reproduce specified calculations. Independent review of the arguments and their priority remains welcome.
 
@@ -92,9 +94,17 @@ The [second detection draft](Detection/README.md#connected-sums-and-cabling) giv
 
 The [third detection draft](Detection/README.md#unknot-faces-and-the-critical-jones-series) shows that counting unknot faces with maximal noninterlacing sets of free crossings captures only an exponentially small fraction of rooted unknot diagrams. It gives an equivalent criterion for detection using the average logarithm of the ratio of Jones-unit to unknot resolutions. Convergence of the critical series remains open.
 
+## 8. A square-root exponent for counting unknot diagrams
+
+The [shadow-counting draft](Detection/README.md#counting-unknot-diagrams) constructs at least $2^{\lceil\sqrt n\rceil}$ distinct unknot resolutions on every knot shadow with $n$ crossings. Starting from one resolution, one can switch any collection of whole crossing blocks independently. The quadratic Jones symbol also characterizes which sets of crossings can vary individually on a face consisting entirely of unknots.
+
+## 9. Counting Jones units and cancelling finite Jones orders
+
+The [growth draft](Detection/README.md#jones-growth-and-finite-orders) shows that Jones unknot detection is equivalent to equality of the exponential growth constants for rooted unknot diagrams and rooted diagrams with $V=1$. Corollary 2.2 gives the equivalent critical series in Section 7 above. Diagrams passing the first $d$ tests retain the growth constant of all rooted diagrams whenever $d^2\log(d+1)=o(\log n)$, even though the full Jones test has a strictly smaller growth constant.
+
 ## Reproducing the computations
 
-Run the following from the repository root with Python 3.11 or 3.12. The programs in `02-shadow-bounds/` use NumPy. The connected-sum checks use SymPy. Leave Python optimization disabled so that all nine programs run their assertions. No knot tables or external data files are needed.
+Run the following from the repository root with Python 3.11 or 3.12. The programs in `02-shadow-bounds/` use NumPy. The connected-sum checks use SymPy. Leave Python optimization disabled so that all eleven programs run their assertions. No knot tables or external data files are needed.
 
 ```bash
 python3 -m venv .venv
@@ -110,6 +120,8 @@ python 04-kirby-1-90/JVP_Kirby_check.py
 python Detection/01-limits/JVP_limit_check.py
 python Detection/02-connected-sums/JVP_sums_check.py
 python Detection/03-critical-series/JVP_critical_check.py
+python Detection/04-shadow-count/shadow_count_check.py
+python Detection/05-jones-growth/JVP_growth_check.py
 ```
 
 The first six programs were tested with Python 3.12 and NumPy 2.3.5. The detection programs were tested with Python 3.12. Only the connected-sum checks require SymPy (tested with 1.14.0).
@@ -123,10 +135,12 @@ The first six programs were tested with Python 3.12 and NumPy 2.3.5. The detecti
 | Finite-order tests | Seifert graph formulas on 115,978 resolutions and order-four detection on 24,832 three-braid exponent vectors. |
 | Connected sums | Symbolic positivity on three families, the 218-summand cancellation through order seven, the cable identity and interpolation matrices. |
 | Critical series | Jones polynomials and braid reductions on 4,160 resolutions, including a 12-crossing unknot isolated by the quadratic coefficient. |
+| Unknot counts | Contour and leaf removal calculations on all 23,713 rooted plane trees with one to ten edges. |
+| Jones growth | Double-twist formulas on 225 parameter pairs, leading terms through order 12 and a common shadow for 31,609 targets. |
 
 ## Rebuilding the papers
 
-Each TeX source contains its bibliography. To rebuild all seven PDFs with [Tectonic](https://tectonic-typesetting.github.io/), run the following from the repository root.
+Each TeX source contains its bibliography. To rebuild all nine PDFs with [Tectonic](https://tectonic-typesetting.github.io/), run the following from the repository root.
 
 ```bash
 for paper in 0*/*.tex Detection/*/*.tex

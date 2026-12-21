@@ -1,12 +1,14 @@
 # Jones–Vassiliev coefficients and unknot detection
 
-How many coefficients of the Jones–Vassiliev polynomial (JVP) suffice to recognize the unknot? The first two drafts give **sharp cutoffs of four and eight** for specific knot families. The third asks whether counting unknot resolutions on shadow cubes can prove detection in general. The general Jones unknot conjecture remains open.
+How many coefficients of the Jones–Vassiliev polynomial (JVP) suffice to recognize the unknot? The first two drafts give **sharp cutoffs of four and eight** for specific knot families. The third studies the critical series for Jones unknot detection. Its two companions give a lower bound on the number of unknot resolutions on every shadow and compare the growth rates of diagrams passing finite and full Jones tests. The general Jones unknot conjecture remains open.
 
 | Draft | Manuscript | Verification |
 | --- | --- | --- |
 | [Finite-order tests for Jones triviality and unknot detection](#finite-order-tests-on-shadows) | [PDF](01-limits/JVP_limits.pdf) · [TeX](01-limits/JVP_limits.tex) | [JVP_limit_check.py](01-limits/JVP_limit_check.py) |
 | [Connected sums and finite-order Jones detection](#connected-sums-and-cabling) | [PDF](02-connected-sums/JVP_sums.pdf) · [TeX](02-connected-sums/JVP_sums.tex) | [JVP_sums_check.py](02-connected-sums/JVP_sums_check.py) |
 | [Unknot faces and the critical Jones series](#unknot-faces-and-the-critical-jones-series) | [PDF](03-critical-series/JVP_critical.pdf) · [TeX](03-critical-series/JVP_critical.tex) | [JVP_critical_check.py](03-critical-series/JVP_critical_check.py) |
+| [A square-root exponent for counting unknot diagrams](#counting-unknot-diagrams) | [PDF](04-shadow-count/Shadow_unknot_count.pdf) · [TeX](04-shadow-count/Shadow_unknot_count.tex) | [shadow_count_check.py](04-shadow-count/shadow_count_check.py) |
+| [Counting Jones units and cancelling finite Jones orders](#jones-growth-and-finite-orders) | [PDF](05-jones-growth/JVP_growth.pdf) · [TeX](05-jones-growth/JVP_growth.tex) | [JVP_growth_check.py](05-jones-growth/JVP_growth_check.py) |
 
 Write $U$ for the unknot and $Z_d(K)$ for the condition $u_1(K)=\cdots=u_d(K)=0$ in the [finite expansion](../README.md#the-common-expansion). Equivalently, $V_K(t)$ agrees with 1 modulo $(t-1)^{d+1}$. Vanishing at every order means **Jones triviality**, $V_K=1$. The open question is whether this forces $K=U$.
 
@@ -74,21 +76,49 @@ $$
 \liminf_{n\to\infty}\frac{1}{n}\mathbb E\left[\log\frac{|\mathcal J(S)|}{|\mathcal U(S)|}\right]=0.
 $$
 
-The note refers to two companion manuscripts, *A square-root exponent for counting unknot diagrams* and *Counting Jones units and cancelling finite Jones orders*. Corollary 2.2 in the opening section refers to the latter.
+The [shadow-counting companion](04-shadow-count/Shadow_unknot_count.pdf) characterizes the free crossings used in the face count. [Corollary 2.2 of the growth companion](05-jones-growth/JVP_growth.pdf) gives the critical series criterion cited in the opening section.
+
+## Counting unknot diagrams
+
+**A bound on every shadow (Theorem 1.1).** On any knot shadow with $n>0$ crossings, choose a maximal set of pairwise noninterlacing chords. The draft constructs an unknot resolution and partitions the crossings into at least $\lceil\sqrt n\rceil$ nonempty blocks. Switching any collection of whole blocks preserves the unknot. The chosen chords each form a singleton block. Counting sign choices before quotienting by symmetries gives
+
+$$
+|\mathcal U(S)|\ge 2^{\lceil\sqrt n\rceil}.
+$$
+
+**Which crossings can vary independently?** Corollary 5.1 says that some coordinate face with free set $F$ consists entirely of unknots exactly when the chords of $F$ are pairwise noninterlacing. The quadratic Jones symbol detects this condition. The result concerns the existence of such a face. A constant $u_2$ on a particular face does not certify that face.
+
+## Jones growth and finite orders
+
+**The critical series (Theorem 2.1 and Corollary 2.2).** Let $\beta$ be the exponential growth constant of $B_n$ and $\tau$ that of all rooted knot diagrams. Then $\alpha\le\beta<\tau$, and
+
+$$
+\text{Jones detects the unknot}
+\quad\Longleftrightarrow\quad \alpha=\beta
+\quad\Longleftrightarrow\quad \sum_{n\ge 0}B_n\alpha^{-n}<\infty.
+$$
+
+Equivalently, the conditional probability $A_n/B_n$ must be at least $\exp(-o(n))$ along some unbounded sequence of sizes. Establishing this bound remains open.
+
+**Cancelling finite orders (Corollary 4.1 and Theorem 5.1).** Fix an order $d\ge 2$ and a finite list of diagrams. One auxiliary shadow with $O(\sqrt m)$ crossings suffices for all connected sums of $m$ diagrams from the list. For each sum one can choose a resolution of that shadow whose addition makes the sum pass $Z_d$. More generally, if $d=d(n)\ge 2$ satisfies $d^2\log(d+1)=o(\log n)$, the number of rooted diagrams passing $Z_d$ still has growth constant $\tau$. Thus even these growing orders miss the exponential gap between $\beta$ and $\tau$.
 
 ## Reproduce the results
 
-Run these commands from the repository root with Python 3.10 or later and assertions enabled. The first and third scripts use only the standard library. The second needs SymPy.
+Run these commands from the repository root with Python 3.10 or later and assertions enabled. Only the connected-sum script needs SymPy. The other four use the standard library.
 
 ~~~bash
 python3 Detection/01-limits/JVP_limit_check.py
 python3 -m pip install sympy
 python3 Detection/02-connected-sums/JVP_sums_check.py
 python3 Detection/03-critical-series/JVP_critical_check.py
+python3 Detection/04-shadow-count/shadow_count_check.py
+python3 Detection/05-jones-growth/JVP_growth_check.py
 ~~~
 
 - The first script checks 115,978 braid and pretzel resolutions. It separately tests all 24,832 exponent vectors in $[-8,8]^4$ whose three-braid closures are knots. Of these, 516 pass order three and 452 pass order four.
 - The second script checks the symbolic positivity formulas, the 218-summand cancellation, the cable identity and the interpolation matrices. It compares finite samples with direct Burau matrix products.
 - The third script enumerates all 64 and 4,096 resolutions of two three-braid shadows. It reduces all 36 and 1,172 Jones-unit resolutions to unknots by braid moves. The faces in Theorem 2.1 cover 32 and 1,062 of them, respectively.
+- The fourth script checks the combinatorial construction on all 23,713 rooted plane trees with one to ten edges, including 2,419,282 directed arcs and 4,106,063 single-leaf removals. The topological argument is in the draft.
+- The fifth script checks 225 double-twist parameter pairs and leading terms through order 12. It verifies that one shadow realizes all 31,609 targets for $R=6$, tests 816 additional targets at larger radii and checks the direction estimates for orders 2 through 10.
 
 These drafts are working manuscripts. The computations check specific calculations. The proofs for unbounded parameters are in the papers. See the [repository instructions](../README.md#rebuilding-the-papers) for building the PDFs.

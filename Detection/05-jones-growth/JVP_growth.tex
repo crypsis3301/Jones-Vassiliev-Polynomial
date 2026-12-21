@@ -1,0 +1,681 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amssymb,lmodern,microtype,geometry,booktabs,xcolor}
+\geometry{letterpaper,textwidth=6.14in,textheight=8.94in,centering,headsep=17pt}
+\definecolor{ink}{HTML}{19526C}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdftitle={Counting Jones units and cancelling finite Jones orders}]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{prop}[theorem]{Proposition}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\newcommand{\U}{\mathrm U}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\head}[1]{\par\smallskip\noindent\textbf{#1.}\enspace}
+\raggedbottom
+\linespread{1.04}
+\newcommand{\E}{\mathbb E}
+\newcommand{\de}{\varepsilon}
+\newcommand{\R}{\mathbb R}
+\title[Jones units and finite Jones orders]{Counting Jones units and cancelling finite Jones orders}
+\date{}
+\begin{document}
+\begin{abstract}
+We compare the number of unknot diagrams with the number having Jones
+polynomial one. For rooted diagrams on the sphere, equality of the two
+exponential growth constants is equivalent to Jones unknot detection.
+We give a quantitative gap if detection fails. The same dichotomy
+holds for the mean conditional probability on uniform rooted shadows.
+For finite orders the picture changes. We determine the crossing cost
+of prescribing the first \(d\) logarithmic Jones coefficients up to
+constants depending on \(d\). A single additional shadow of sublinear
+size can correct the truncated Jones vector of every word from a
+fixed finite alphabet. Consequently diagrams passing a slowly growing
+number of Jones tests have the full exponential growth constant of
+all diagrams. Those passing the full test have strictly smaller growth.
+\end{abstract}
+\maketitle
+
+\section{Two ways of sampling diagrams}
+
+For a knot \(K\) normalize \(V_{\U}=1\) on the unknot \(\U\).
+Use the coordinates
+\[
+ V_K(t)=\sum_{a\ge0}u_a(K)t^{-\lfloor a/2\rfloor}(t-1)^a,
+ \qquad L_a(K)=[h^a]\log V_K(e^h)
+\]
+from the finite Jones--Vassiliev expansion \cite[\S3]{CC} and its
+formal logarithm. Here \(u_0=1\), \(u_1=0\), and for \(d\ge2\) the
+following tests are equivalent by a triangular change of coordinates,
+\[
+ Z_d=\{u_1=\cdots=u_d=0\}
+     =\{L_1=\cdots=L_d=0\}
+     =\{V_K\equiv1\bmod (t-1)^{d+1}\}.
+\]
+Write \(Z_\infty=\{V_K=1\}\). Each \(L_a\) is additive under connected
+sum. We use only the coefficient algebra of \cite{CC}.
+
+\head{One fixed shadow}
+On the fair crossing cube of a shadow \(S\) with \(n\) crossings write
+\(X\) for the random knot and put
+\[
+ u=\Pr_S(X=\U),\qquad j=\Pr_S(Z_\infty),\qquad
+ Q_d(S)=\Pr_S(X=\U\mid Z_d).
+\]
+A descending resolution gives \(0<u\le j\). For independent copies
+\(X_i\) let \(Y_m=X_1\#\cdots\#X_m\). Then
+\begin{equation}\label{power}
+ \Pr(Y_m=\U\mid V_{Y_m}=1)=Q_\infty(S^{\#m})=(u/j)^m .
+\end{equation}
+Knot genus is additive. A product of integral Laurent polynomials
+equal to one has only unit factors, and \(V(1)=1,\ V'(1)=0\) force a
+knot unit to be one. These two facts give \eqref{power}.
+If the same random \(X\) is repeated, the conditional probability is
+\(u/j\) for all \(m\).
+
+In fact for fixed \(S\) there exists \(d_0(S)\) independent of \(m\)
+such that \(Z_{d_0}\) and \(Z_\infty\) agree on \(S^{\#m}\).
+Let \(P\) have simple roots at zero and at all the nonzero roots of
+the finite list of Jones polynomials on \(S\). For any product \(R\)
+of these polynomials, \(PR'/R\) is a polynomial of degree less than
+\(\deg P\), by partial fractions. Passing \(Z_d\) for
+\(d\ge\max(2,\deg P)\) forces that polynomial to vanish identically,
+so \(R=1\). We will see how a sublinear number of extra crossings can
+change the truncated test.
+
+\head{All shadows}
+Use knot diagrams on the oriented sphere, rooted at a directed edge.
+A root specifies a traversal and a starting gap in the Gauss word.
+Record the overpass and the writhe sign at each crossing, with labels
+numbered by first occurrence. In a shadow retain instead the local
+orientation of the two ordered passages, which specifies the cyclic
+order at the vertex. This retains all the planar embedding data.
+Rooting removes automorphism factors, so that each rooted shadow with
+\(n\) crossings gives \(2^n\) rooted diagrams. The empty word is counted
+once. We distinguish two experiments.
+\begin{enumerate}
+\item A uniformly random rooted diagram of size \(n\) is conditioned
+on \(V=1\). This gives weight proportional to \(j(S)\) to each shadow.
+\item First choose a uniform rooted shadow of size \(n\), then condition
+its fair resolutions on \(V=1\). This averages \(Q_\infty(S)\)
+with equal weight per shadow.
+\end{enumerate}
+The argument below is related to pattern insertion for random knot
+diagrams \cite{Chap}. We give the counting proof to specify the model,
+the rate comparison and the role of each conditioning law.
+
+\section{A single exponential growth criterion}
+
+Let \(A_n,B_n,T_n\) count rooted diagrams of size \(n\) giving,
+respectively, the unknot, Jones polynomial one and any knot.
+Let \(s_n=2^{-n}T_n\) count the shadows. Denote their exponential
+growth constants by \(\alpha,\beta,\tau,\sigma\), respectively,
+so \(\sigma=\tau/2\). All four limits of \(n\)-th roots exist.
+Indeed based word concatenation represents connected sum and is
+injective for prescribed input lengths. The counts are supermultiplicative
+and positive in all sizes by curls. The exponential upper bound
+from plane tree encoding is detailed in the proof of
+Theorem~\ref{rep:growth} below.
+
+\begin{theorem}\label{global}
+We have \(\alpha\le\beta<\tau\). The following are equivalent.
+\begin{enumerate}
+\item The Jones polynomial detects the unknot.
+\item \(\alpha=\beta\).
+\item Along some unbounded sequence of \(n\), the conditional probability
+\(A_n/B_n\) is at least \(\exp(-o(n))\).
+\item Along some unbounded sequence of \(n\), the uniform-shadow
+mean \(\E_S Q_\infty(S)\) is at least \(\exp(-o(n))\).
+\end{enumerate}
+If detection fails, there exist \(c,c'>0\) such that for all large \(n\)
+\[
+ \Pr_{S\text{ uniform}}\{Q_\infty(S)>e^{-cn}\}\le e^{-c'n}.
+\]
+More quantitatively, if \(h\) distinct rooted size-\(k\) diagrams
+with connected interlacement represent nontrivial knots of Jones
+polynomial one, then
+\begin{equation}\label{gap}
+ \alpha/\beta\le(1-h\beta^{-k})^2 .
+\end{equation}
+\end{theorem}
+
+\head{Decomposition}
+Connect two crossing labels by an edge if their occurrences alternate
+in the cyclic word. The components of this interlacement graph give
+diagrammatic connected summands. Indeed, for any connected component,
+both ends of any outside chord lie in a single gap between its
+successive endpoints. Otherwise the two sides of the outside chord
+would split the component into two nonempty parts with no edge between
+them. A nonempty gap therefore contains a word closed under pairing.
+Its arc and the complementary arc have no mutual crossings. A small
+regular neighborhood of the first arc, filled on every side away from
+the other arc, gives a separating two-point cut. Split and repeat.
+Consequently each summand of an unknot diagram is unknotted and
+each summand of a Jones-unit diagram is a Jones unit. The conditional
+ratio \(Q_\infty\) factors over the components, because their sign
+choices are independent. If detection fails, a smallest counterexample
+diagram has connected interlacement.
+
+\begin{proof}[Proof of Theorem~\ref{global}]
+Let \(A(z)=\sum A_n z^n\), \(B(z)=\sum B_n z^n\).
+Take \(h\ge1\) diagrams as in \eqref{gap}. Into each of the \(2n+1\)
+linear gaps of a based unknot word of size \(n\), including its two
+ends, insert an arbitrary ordered list of the \(h\) diagrams.
+All products have Jones polynomial one. Their nontrivial interlacement
+components are precisely the inserted ones, where nontrivial here
+means representing a nontrivial knot. They can therefore be erased
+uniquely, recovering the base word, insertion gaps and ordered lists.
+This is a counting injection even without a procedure for recognizing
+nontrivial knots. Coefficientwise,
+\begin{equation}\label{inj}
+ B(z)\ \ge\ \frac{1}{1-hz^k}
+    A\left(\frac{z}{(1-hz^k)^2}\right).
+\end{equation}
+For \(0<z<1/\beta\), the right side converges, so \(hz^k<1\)
+and \(z/(1-hz^k)^2\le 1/\alpha\). Let \(z\) tend up to \(1/\beta\)
+to obtain \eqref{gap}. In particular \(\alpha<\beta\) if detection
+fails. Applying exactly this argument with Jones-unit diagrams as
+bases and a fixed trefoil diagram as the inserted connected component
+gives \(\beta/\tau\le(1-\tau^{-3})^2<1\). Here the inserted components
+are recognized by having nonunit Jones polynomial. This proves the
+first three equivalences.
+
+For the last statement suppose detection fails and let \(H\) be the
+shadow of a connected counterexample diagram of size \(k\). Set
+\(q=Q_\infty(H)<1\). Call a component a copy of \(H\) when its
+unrooted shadow is \(H\), allowing the traversal to start anywhere.
+Let \(f_n\) count rooted shadows with fewer than \(\delta n\)
+such components. Insert \(r=\lfloor\delta n\rfloor\) copies of one
+fixed based word for \(H\), distributed among the \(2n+1\) gaps.
+An output has at most \(\lceil\delta n\rceil+r\) such components.
+Selecting which \(r\) to erase recovers at most one input including
+its gap multiplicities. Hence
+\[
+ f_n\binom{2n+r}{r}\le
+ s_{n+kr}\binom{\lceil\delta n\rceil+r}{r}.
+\]
+Use \(\binom{2n+r}{r}\ge(2n/r)^r\), bound the other binomial
+coefficient by \(2^{2r+1}\), and use \(\log s_n=n\log\sigma+o(n)\). Thus
+\[
+ \limsup_n\frac1n\log(f_n/s_n)
+ \le\delta\big(k\log\sigma+\log4-\log(2/\delta)\big)<0
+\]
+for sufficiently small fixed \(\delta>0\). Outside this exceptional
+set \(Q_\infty(S)\le q^{\delta n}\), which proves the tail bound
+and exponential decay of the mean. If detection holds the conditional
+ratio is identically one.
+\end{proof}
+
+The equivalence also holds if one asks only that a fraction
+\(\exp(-o(n))\) of all rooted shadows have conditional ratio
+at least \(\exp(-o(n))\) along a subsequence. Thus a general
+probabilistic proof can focus on a sufficiently numerous collection of
+shadows. The required comparison concerns two counts within the same
+conditioning event. An absolute lower bound on the number of unknots
+alone leaves the Jones-unit growth constant undetermined.
+
+\begin{corollary}[A single series at the unknot radius]\label{critical}
+Jones unknot detection is equivalent to
+\[
+ \sum_{n\ge0} B_n\,\alpha^{-n}<\infty .
+\]
+In the detection case the sum is at most \(\alpha/8\). In the
+opposite case its summands grow exponentially.
+\end{corollary}
+\begin{proof}
+There are two possible local orientations of a based single curl
+and two overpass choices. At the first crossing of a based word,
+use any one of these four curls and place arbitrary unknot words in
+the gap between its two letters and after the second letter.
+The first letter and its mate recover the two inputs.
+Thus \(A(z)\ge1+4zA(z)^2\) coefficientwise.
+Termwise differentiation for \(0<z<1/\alpha\) gives
+\(A'(z)\ge4A(z)^2+8zA(z)A'(z)\).
+Therefore \(8zA(z)<1\). Monotone convergence yields
+\(A(1/\alpha)\le\alpha/8\). If detection holds then \(B=A\).
+Otherwise \(\beta>\alpha\) by Theorem~\ref{global}, so
+\((B_n\alpha^{-n})^{1/n}\to\beta/\alpha>1\).
+\end{proof}
+
+\section{The crossing cost of cancelling Jones coefficients}
+
+The group property for knots modulo agreement of all finite-type
+invariants to a fixed order is classical in Goussarov theory
+\cite[Chapters 12 and 14]{CDM}. Our question concerns the crossing
+cost of prescribing the Jones coordinates and whether a single
+shadow can serve many different prescriptions.
+
+For \(d\ge2\), put
+\[
+ C_a(K)=a! L_a(K),\qquad
+ C^{(d)}(K)=(C_2(K),\ldots,C_d(K)),\qquad
+ w_d(v)=\max_{2\le a\le d}|v_a|^{1/a}.
+\]
+Write \(\Gamma_d\) for the additive group generated by all the
+vectors \(C^{(d)}(K)\). They have integer entries. Indeed,
+\(M_a=\sum_e e^a[t^e]V_K(t)\) is the \(a\)-th derivative of
+\(V_K(e^h)\) at zero, and logarithmic differentiation gives
+\[
+ C_a=M_a-\sum_{r=1}^{a-1}\binom{a-1}{r-1}C_rM_{a-r}.
+\]
+Here \(C_1=0\) and \(M_0=1\).
+
+\begin{theorem}[Crossing cost]\label{rep:cost}
+Every \(v\in\Gamma_d\) occurs as \(C^{(d)}(K)\) for some knot.
+The smallest crossing number of such a knot is bounded above and
+below by positive constants depending only on \(d\) times \(w_d(v)\).
+In fact, for each \(R\ge1\) a single shadow with \(O_d(R)\)
+crossings realizes every \(v\in\Gamma_d\) with \(w_d(v)\le R\).
+\end{theorem}
+
+For example, suppose \(r\le d\) is the first nonzero Jones order of
+\(K\). Among all knots \(F\) for which \(K^{\#m}\# F\) passes \(Z_d\),
+the minimum crossing number of \(F\) is
+\(\Theta_{K,d}(m^{1/r})\). Indeed its required vector is
+\(-m C^{(d)}(K)\). The product of the full Jones polynomials cannot
+be one, since the only Laurent unit among normalized knot Jones
+polynomials is one.
+
+\head{The lower bound}
+For links with at most \(k\) components and diagrams with at most
+\(n\) crossings, the coefficient of \(h^a\) in \(V(e^h)\) is
+\(O_{a,k}((n+1)^a)\). For \(a=0\) this follows from the value
+\((-2)^{\ell-1}\) on an \(\ell\)-component link. For the induction
+step, switch at most \(n\) crossings to obtain a descending unlink.
+Each jump is given, up to sign, by
+\[
+ V_+-V_-=(e^{2h}-1)V_-+
+               e^h(e^{h/2}-e^{-h/2})V_0.
+\]
+Only lower orders on at most \(k+1\) components occur on the right.
+Summing the bounds proves the induction. The formal logarithm now
+gives \(|C_a(K)|=O_a((n+1)^a)\). If \(v\ne0\) then \(n\ge1\), giving
+the desired lower bound. The zero vector costs zero crossings.
+
+\subsection*{Directions supplied by two twist boxes}
+
+For even integers \(x,y\), use a vertical two-strand braid of exponent
+\(-x\) and, to its right, a quarter-turn of a vertical two-strand
+braid of exponent \(-y\). Join adjacent ends horizontally and close
+the two top ends together and the two bottom ends together. Both
+braids before rotation have the connectivity of two vertical arcs.
+Tracing the closure gives one circle with antiparallel orientations
+in each box. Thus the oriented writhe is \(x+y\). Denote this knot
+by \(D(x,y)\). It has a diagram with \(|x|+|y|\) crossings and
+\begin{equation}\label{rep:double}
+ V_{D(x,y)}(t)=1-\frac{q-1}{q}(t^x-1)(t^y-1),
+ \qquad q=t+2+t^{-1}.
+\end{equation}
+
+To verify the formula, put \(t=A^{-4}\),
+\(\delta=-A^2-A^{-2}\). In the bracket let \(I\) be the two
+horizontal arcs and \(E\) the two vertical caps. For horizontal
+multiplication \(I\) is the identity and \(E^2=\delta E\).
+The numerator closure sends \(I\) to \(\delta\) and \(E\) to one.
+For vertical multiplication the roles are exchanged. Taking powers
+of \(AE+A^{-1}I\) vertically gives the braid of exponent \(s\) as
+\[
+ A^s E+\frac{(-A^{-3})^s-A^s}{\delta}\, I.
+\]
+The formula also holds for negative powers by multiplying by the
+inverse crossing. Rotation exchanges \(I,E\). Set
+\(a=(t^{-x}-1)/\delta\), \(b=(t^{-y}-1)/\delta\). The closure of
+\((E+aI)(I+bE)\), with its common scalar and writhe correction
+restored, evaluates to \(t^{x+y}(1+\delta a+\delta b+ab)\).
+This gives \eqref{rep:double} since \(\delta^2=q\).
+
+We record bounds that allow \(d\) to grow. Use
+\[
+ F_d=d\log(d+1),\qquad G_d=d^2\log(d+1).
+\]
+All vector norms below, except \(w_d\), are maximum norms and the
+matrix norm is the induced row-sum norm.
+
+\begin{lemma}\label{rep:directions}
+There are an even \(N_0=\exp(O(F_d))\) and a positive rational
+\(\varepsilon\le1\) with \(\varepsilon N_0=2\) such that for every
+positive multiple \(N\) of \(N_0\) the \(2(d-1)\) columns
+\[
+ b_{j,\pm}(N)=
+ \left(N^{-a} C_a(D(jN,\pm\varepsilon N))\right)_{a=2}^d,
+ \qquad 1\le j\le d-1,
+\]
+have norm at most \(\exp(O(F_d))\). Their convex hull contains a
+ball about zero of radius at least \(\exp(-O(F_d))\).
+\end{lemma}
+\begin{proof}
+Write \(P_a(x,y)=C_a(D(x,y))\). Formula~\eqref{rep:double} shows
+that this is a polynomial of total degree at most \(a\), each of
+whose monomials contains both variables. In particular
+\[
+ [x^{a-1}y]P_a=-3a/4.
+\]
+Only the linear term in the logarithm contributes to this coefficient.
+The sum of absolute coefficients of \(P_a\) is at most
+\(\exp(O(F_d))\) for \(a\le d\). Indeed for complex
+\(|x|,|y|\le1\) the right side of \eqref{rep:double} at \(t=e^h\)
+is uniformly within \(1/2\) of one on a sufficiently small fixed
+disk about \(h=0\). Apply Cauchy's estimate to its logarithm in
+\(h,x,y\), multiply by \(a!\) and count at most \((a+1)^2\) terms.
+
+Let \(A_{aj}=-(3a/4)j^{a-1}\). The matrix \(A\) is invertible,
+with \(\|A^{-1}\|\le\exp(O(F_d))\). In fact removing the row
+factors \(-3a/4\) and column factors \(j\) leaves the transpose
+of a Vandermonde matrix. The Lagrange polynomial at \(j\) has
+coefficient sum in absolute value at most
+\(\prod_{\ell\ne j}(1+\ell)/|j-\ell|\), with \(1\le\ell\le d-1\).
+For the two matrices \(B_\pm\) of displayed columns we have
+\[
+ \|\varepsilon^{-1}B_\pm\mp A\|
+      \le \exp(O(F_d))(\varepsilon+N^{-1}).
+\]
+Indeed every remaining monomial either has a second factor of
+\(y\) or loses at least one power of \(N\). The factors \(j^a\)
+are absorbed in the estimate.
+
+Take \(N_0=2\lceil\exp(c F_d)\rceil\) and
+\(\varepsilon=2/N_0\) with \(c\) a sufficiently large absolute
+constant. After applying \(A^{-1}/\varepsilon\), each column differs
+from the respective signed coordinate vector by at most
+\(1/(2(d-1))\) in maximum norm. For every linear functional with
+coefficient vector \(p\) the maximum on these perturbed columns is
+at least \(\|p\|_\infty-\|p\|_1/(2(d-1))\), hence at least
+\(\|p\|_1/(2(d-1))\). Separation gives the maximum-norm ball of
+radius \(1/(2(d-1))\) in their convex hull. Undo the transformation
+to obtain the claimed radius. The column bound follows from the
+coefficient estimate.
+\end{proof}
+
+\subsection*{Exact integral correction on one shadow}
+
+\begin{lemma}\label{rep:menu}
+Let \(\mathcal A\) be any fixed finite list of knot diagrams and
+let \(\Gamma_d(\mathcal A)\) be the group generated by their
+\(C^{(d)}\)-vectors. For \(R\ge1\) a single shadow realizes every
+\(v\in\Gamma_d(\mathcal A)\) with \(w_d(v)\le R\), using at most
+\begin{equation}\label{rep:budget}
+ \exp(O_{\mathcal A}(F_d)) R + \exp(O_{\mathcal A}(G_d))
+\end{equation}
+crossings. The choice of resolution may depend on \(v\).
+\end{lemma}
+\begin{proof}
+We first arrange that the small final error in rounding can be
+corrected integrally using only nonnegative numbers of diagrams.
+
+Form the integer matrix \(W\) with the vectors from \(\mathcal A\)
+and all vectors \(C^{(d)}(D(2i,2j))\), \(0\le i,j\le d\), as columns.
+All even-parameter double-twist vectors belong to the lattice
+\(\Lambda=W\Z^{p}\), where \(p\) is the number of columns. Indeed
+the vector polynomial in \(i,j\) has degree at most \(d\) in each
+variable. Its expansion in \(\binom{i}{r}\binom{j}{s}\) has
+coefficients given by forward differences at \((0,0)\), each an
+integral combination of the grid values. The binomial factors are
+integers also at negative integers. Lemma~\ref{rep:directions} thus
+gives \(\operatorname{rank} W=d-1\).
+
+The number of columns is \(O_{\mathcal A}((d+1)^2)\) and the entries
+have absolute value at most \(\exp(O_{\mathcal A}(F_d))\). For the
+grid this follows from the polynomial estimate. For the fixed list
+apply Cauchy's estimate near \(h=0\) to each logarithm.
+For any fixed constant \(c_1\), every \(r\in\Lambda\) with
+\(\|r\|_\infty\le\exp(c_1G_d)\) has an integral representation
+\(Wz=r\) with
+\begin{equation}\label{rep:small}
+ \|z\|_\infty\le\exp(O_{\mathcal A,c_1}(G_d)).
+\end{equation}
+To see this, take an invertible square submatrix \(W_0\) of
+\(d-1\) columns. Its absolute determinant \(D\) and all its minors
+are bounded by \(\exp(O_{\mathcal A}(G_d))\) by determinant expansion.
+In any representation reduce coefficients outside \(W_0\) modulo
+\(D\) into \([0,D-1]\). This is possible since \(D w\in W_0\Z^{d-1}\)
+for every integral column \(w\). Solve for the remaining coefficients
+by the adjugate formula, which gives \eqref{rep:small}.
+
+Take an integer \(B\) equal to the ceiling of the bound in
+\eqref{rep:small}. The constant \(c_1\) will be fixed by the last
+rounding error independently of \(B\). Reserve \(2B\) copies of
+the shadow of every column of \(W\), and begin with the residual
+\[
+ r=v-B\sum_{i=1}^p W_i.
+\]
+Uniformly in \(v\) we have \(w_d(r)\le R+\exp(O_{\mathcal A,c_1}(G_d))\),
+using subadditivity of \(w_d\). Choose the least \(N=2^s N_0\),
+\(s\ge0\), above a common bound of this size. Use the same scales
+\(N,N/2,\ldots,N_0\) for every target vector.
+
+At a scale \(M\) divide row \(a\) of the current residual by
+\(M^a\). At the first step the resulting vector has norm at most
+one. Express it as a nonnegative linear combination of the columns
+in Lemma~\ref{rep:directions}. The sum of coefficients can be taken
+at most the scaled norm divided by the radius in the lemma, by
+rescaling a point of the convex hull. Round each coefficient down
+to an integer and subtract these integer numbers of the corresponding
+\emph{unscaled} knot vectors from \(r\). The new residual belongs
+to \(\Lambda\) and satisfies
+\[
+ |r_a|\le 2(d-1)\max_{j,\pm}\|b_{j,\pm}(M)\|_\infty M^a
+      \le \exp(O(F_d)) M^a.
+\]
+At the next scale the scaled norm is at most
+\(2^d\exp(O(F_d))=\exp(O(F_d))\). Thus at every scale one can
+allocate in advance \(\lceil\exp(c_2 F_d)\rceil\) copies of each
+of these double-twist shadows with a sufficiently large absolute
+constant \(c_2\). The bound on rounding errors does not depend on
+the entering vector or on the number of scales.
+
+After \(M=N_0\), the residual has norm at most
+\(\exp(O(F_d))N_0^d\le\exp(c_1G_d)\) for an absolute \(c_1\),
+as required. Write it as \(Wz\) by \eqref{rep:small}. Use
+\(B+z_i\) of the \(2B\) reserved copies of column \(i\).
+Together with the selected copies at the various scales, these
+give exactly \(v\).
+
+Take the connected sum of \emph{all} allocated shadows in a fixed
+order. At each selected site choose the stated diagram, and at each
+unused site choose a descending unknot resolution. Additivity proves
+the simultaneous realization claim. The cost of the reserved copies
+is at most \(\exp(O_{\mathcal A}(G_d))\). Each double twist at scale
+\(M\) costs at most \(dM\) crossings. The scales sum to less than
+\(2N\), giving \eqref{rep:budget}.
+\end{proof}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{rep:cost}]
+For fixed \(d\), the subgroup \(\Gamma_d\subseteq\Z^{d-1}\) is
+finitely generated. Express its generators as integral combinations
+of knot vectors and collect the finitely many diagrams involved in
+a list \(\mathcal A_d\). Apply Lemma~\ref{rep:menu} to this list.
+The cost is \(O_d(R)\) for \(R\ge1\). A nonzero integral vector has
+\(w_d(v)\ge1\), so we can take \(R=w_d(v)\). Together with the
+lower bound this proves the theorem.
+\end{proof}
+
+\head{An explicit low-order construction}
+For clarity we illustrate the simultaneous realization in two coordinates.
+Use units \(A=-C_2/6,\ B=-C_3/36\). For \(D(2x,2y)\) formula
+\eqref{rep:double} gives
+\[
+ (A,B)=\bigl(xy,xy(x+y)/2\bigr).
+\]
+Every integer pair \((a,b)\) with \(|a|\le R^2,\ |b|\le R^3\)
+can be realized on one common shadow of \(O(R)\) crossings.
+For the octal expansion of \(|b|\), at scale \(s=2^i\) use as many
+copies of \(x=y=\operatorname{sgn}(b)s\) as the digit prescribes.
+They supply the required \(B\), with \(A\)-cost
+\(a_0\le7\sum_{2^i\le R}4^i=O(R^2)\).
+For a negative remaining \(A\)-target use \((x,y)=(s,-s)\)
+with the base-four digits, contributing \((-s^2,0)\).
+For a positive target use the mirror pair
+\((s,s),(-s,-s)\) contributing \((2s^2,0)\) for each unit of the
+base-four digit of half the even part. A residual \(+1\) is
+supplied by \((1,1),(-1,-1),(1,-1)\) together.
+Allocate the maximum number of copies per scale and resolve unused
+ones to unknots. The geometric series of lengths is \(O(R)\).
+This corrects every connected sum of \(m\) trefoils and their
+mirrors through order three with one \(O(\sqrt m)\)-crossing shadow.
+
+\section{Sublinear changes of a shadow and conditional rates}
+
+\begin{corollary}[One correction for all words]\label{rep:words}
+Fix a finite alphabet \(\mathcal A\) of diagrams. For all \(m\ge1\)
+and \(d\ge2\) there exists one shadow \(T_{m,d}\) with
+\begin{equation}\label{rep:size}
+ \ell_{m,d}\le
+ \exp(O_{\mathcal A}(F_d))\sqrt m + \exp(O_{\mathcal A}(G_d))
+\end{equation}
+crossings such that every connected sum \(Y\) of \(m\) members
+of \(\mathcal A\) has a resolution \(F\) of \(T_{m,d}\) for which
+\(Y\# F\) passes \(Z_d\).
+\end{corollary}
+\begin{proof}
+For each word the target vector \(-C^{(d)}(Y)\) belongs to
+\(\Gamma_d(\mathcal A)\). The fixed-list coefficient bound gives
+\[
+ w_d(-C^{(d)}(Y))\le
+ \max_{2\le a\le d}\bigl(m\exp(O_{\mathcal A}(F_d))\bigr)^{1/a}
+ \le \sqrt m\exp(O_{\mathcal A}(F_d)).
+\]
+Apply Lemma~\ref{rep:menu} to this common bound.
+\end{proof}
+
+\begin{theorem}\label{rep:shadow}
+Fix any shadow \(S\). For every sequence \(d_m\ge2\) with
+\(d_m^2\log(d_m+1)=o(\log m)\), including every fixed order,
+there are shadows \(T_m\) with \(\ell_m\le m^{1/2+o(1)}\)
+crossings such that, on \(P_m=S^{\#m}\# T_m\),
+\begin{align*}
+ \lim_{m\to\infty}\Pr_{P_m}(Z_{d_m})^{1/m}&=1,\\
+ \lim_{m\to\infty}Q_{d_m}(P_m)^{1/m}&=u,\qquad
+ \lim_{m\to\infty}Q_\infty(P_m)^{1/m}=u/j,\\
+ \lim_{m\to\infty}\Pr_{P_m}(V=1\mid Z_{d_m})^{1/m}&=j.
+\end{align*}
+\end{theorem}
+\begin{proof}
+Use the finite alphabet of all resolutions of \(S\) in
+Corollary~\ref{rep:words}. Equation~\eqref{rep:size} gives the
+claimed crossing bound. For every choice on the first \(m\)
+copies at least one of the \(2^{\ell_m}\) assignments on \(T_m\)
+passes the combined test, so
+\(\Pr_{P_m}(Z_{d_m})\ge2^{-\ell_m}\).
+Writing \(u_m',j_m'\) for the unknot and Jones-unit probabilities
+on \(T_m\), respectively, we have
+\[
+ 2^{-\ell_m}\le u_m'\le j_m'\le1,\qquad
+ \Pr_{P_m}(\U)=u^m u_m',\qquad
+ \Pr_{P_m}(V=1)=j^m j_m'.
+\]
+The last two identities follow from knot genus additivity and the
+Laurent unit argument. Taking roots proves all statements.
+\end{proof}
+
+There is a sharp distinction here between the two conditioning
+events. For \emph{every} appended shadow of \(o(m)\) crossings,
+the exponential rate of \(Q_\infty\) is unchanged, by the last
+display. For the truncated test the constructed shadow attains
+the smallest possible limiting root \(u\), since the unconditional
+unknot probability already has that root. In particular whenever
+\(u=j<1\) the full conditional rate is one, while the growing-order
+conditional probability on the modified shadows decays exponentially.
+
+\section{Counting all diagrams at finite order}
+
+In the rooted diagram model of Section 1 let \(a_{n,d}\) count those
+passing \(Z_d\). Recall \(\tau=\lim_n T_n^{1/n}\) and put
+\(\lambda_d=\lim_n a_{n,d}^{1/n}\).
+
+\begin{theorem}\label{rep:growth}
+For every fixed \(d\ge2\) one has \(\lambda_d=\tau\). More generally,
+for every \(d(n)\ge2\) with \(d(n)^2\log(d(n)+1)=o(\log n)\),
+\[
+ \lim_{n\to\infty}a_{n,d(n)}^{1/n}=\tau .
+\]
+Consequently the probability of passing these tests in the uniform
+rooted diagram model is \(\exp(-o(n))\).
+\end{theorem}
+\begin{proof}
+Use the based Gauss word with both the overpass data and the
+oriented crossing signs. These data determine the edge incidences
+and the cyclic order of half-edges at every crossing, hence the
+rooted map on the oriented sphere. Connected sum along root edges
+can realize concatenation of words, with the root preceding the
+first word. For prescribed lengths the two words are recovered by
+cutting at the prescribed position and relabeling. Thus both counts
+at fixed order are supermultiplicative, using additivity of \(C_a\).
+All sizes occur via curls. The counts have an exponential upper
+bound, for instance by encoding a spanning tree and the remaining
+edges of the planar map. A rooted plane tree with \(n\) vertices
+has at most \(4^n\) shapes. Distribute the remaining incident
+half-edges among the corners, with bounded choices per vertex by
+degree four. The remaining edges form a noncrossing pairing in
+the disk complementary to a thickening of the tree, with at most
+\(4^{n+1}\) possibilities. The root and crossing choices add at
+most a polynomial factor times \(2^n\). Hence the stated growth
+limits exist by supermultiplicativity.
+
+Fix \(L\ge1\). Use as alphabet all \(T_L\) rooted diagrams
+of size \(L\). Choose
+\(m=\lfloor(n-n^{3/4})/L\rfloor\) and apply
+Corollary~\ref{rep:words} with \(d=d(n)\). Since \(L\) is fixed,
+the correction has length at most \(n^{1/2+o(1)}\) and fits in the
+remaining \(n-mL\) crossings. For each word append one successful
+resolution of the correction and then enough curls to reach exactly
+\(n\) crossings. The first \(2mL\) letters still encode the ordered
+word, giving
+\[
+ a_{n,d(n)}\ge(T_L)^m,\qquad
+ \liminf_n a_{n,d(n)}^{1/n}\ge(T_L)^{1/L}.
+\]
+Let \(L\) tend to infinity and use the upper bound \(T_n\).
+\end{proof}
+
+\begin{corollary}\label{gaporder}
+For \(d=d(n)\) as in Theorem~\ref{rep:growth}, under the uniform
+rooted diagram law,
+\[
+ \lim_n\Pr(V=1\mid Z_d)^{1/n}=\beta/\tau<1,\qquad
+ \lim_n\Pr(\U\mid Z_d)^{1/n}=\alpha/\tau<1.
+\]
+In particular, the growth rate obtained by taking the diagram size
+to infinity first and then the order to infinity is \(\tau\).
+Reversing the two limits gives \(\beta\).
+\end{corollary}
+\begin{proof}
+Divide \(B_n\) and \(A_n\) by \(a_{n,d(n)}\) and take roots.
+The strict inequalities are from Theorem~\ref{global}.
+At each fixed size only finitely many Laurent polynomials occur,
+so sufficiently many coefficients give the full test.
+\end{proof}
+
+\head{Implication for the probabilistic strategy}
+An absolute count of unknots on each shadow gives lower estimates
+on \(A_n\). To prove detection by Theorem~\ref{global} one also
+needs an upper estimate on \(B_n\) at the same exponential scale.
+Even exact cancellation of all orders through a slowly diverging
+cutoff can leave this estimate exponentially too large.
+Corollary~\ref{critical} gives a possible target using the full Jones
+event. The convergence in that criterion remains unproved.
+
+\head{Checks}
+The accompanying \texttt{JVP\_growth\_check.py} checks the two-box
+formula by bracket multiplication, the leading directions by exact
+finite differences and the explicit simultaneous construction in
+orders two and three. The tests include 31,609 simultaneous targets in
+the box \(R=6\) and the scaled matrix estimates at selected scales
+through order ten. The asymptotic bounds use the proofs above.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{CC} A. Carmi and E. Cohen,
+\emph{On trivial Jones--Vassiliev polynomials}, \arx{2606.22410}, \S3.
+\bibitem{Chap} H. Chapman,
+\href{https://doi.org/10.1088/1751-8121/aa6e45}{\emph{Asymptotic laws for random knot diagrams}},
+J. Phys. A \textbf{50} (2017), \arx{1608.02638}.
+\bibitem{CDM} S. Chmutov, S. Duzhin and J. Mostovoy,
+\emph{Introduction to Vassiliev Knot Invariants}, Cambridge University
+Press, 2012.
+\end{thebibliography}
+\end{document}
