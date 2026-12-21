@@ -1,6 +1,6 @@
 # Jones–Vassiliev Polynomial
 
-Four research drafts explore what the finite Jones–Vassiliev expansion (JVP) tells us about knots. They study which coefficient lists occur, how the first two nonconstant coefficients vary across a knot shadow, what 4-moves can preserve, and how hard it is to compute Jones derivatives.
+Six research drafts explore what the finite Jones–Vassiliev expansion (JVP) tells us about knots. They study which coefficient lists occur, how the coefficients vary across a knot shadow, what 4-moves can preserve, and how hard it is to compute Jones derivatives. Two [detection drafts](Detection/README.md) give sharp finite-order tests for the unknot in specific families.
 
 | Draft | Manuscript | Verification programs |
 | --- | --- | --- |
@@ -8,6 +8,8 @@ Four research drafts explore what the finite Jones–Vassiliev expansion (JVP) t
 | [Sharp bounds on a shadow cube](02-shadow-bounds/) | [PDF](02-shadow-bounds/JVP_shadow_bounds.pdf) · [TeX](02-shadow-bounds/JVP_shadow_bounds.tex) | [Sieve](02-shadow-bounds/JVP_sieve.py) · [Descent](02-shadow-bounds/JVP_descent.py) · [Graph and braid tests](02-shadow-bounds/JVP_checks.py) |
 | [Integral Jones jets in every 4-move class](03-four-moves/) | [PDF](03-four-moves/JVP_four_moves.pdf) · [TeX](03-four-moves/JVP_four_moves.tex) | [Three-braid and determinant checks](03-four-moves/JVP_four_check.py) |
 | [Jones derivatives and Kirby Problem 1.90](04-kirby-1-90/) | [PDF](04-kirby-1-90/JVP_Kirby_190.pdf) · [TeX](04-kirby-1-90/JVP_Kirby_190.tex) | [Tensor, Pfaffian and graph checks](04-kirby-1-90/JVP_Kirby_check.py) |
+| [Finite-order tests for Jones triviality and unknot detection](Detection/README.md#finite-order-tests-on-shadows) | [PDF](Detection/01-limits/JVP_limits.pdf) · [TeX](Detection/01-limits/JVP_limits.tex) | [Shadow and three-braid checks](Detection/01-limits/JVP_limit_check.py) |
+| [Connected sums and finite-order Jones detection](Detection/README.md#connected-sums-and-cabling) | [PDF](Detection/02-connected-sums/JVP_sums.pdf) · [TeX](Detection/02-connected-sums/JVP_sums.tex) | [Positivity, cancellation and cable checks](Detection/02-connected-sums/JVP_sums_check.py) |
 
 **Status.** These are working manuscripts. The summaries below describe the claims and proofs in the drafts. The programs reproduce specified calculations. Independent review of the arguments and their priority remains welcome.
 
@@ -77,14 +79,22 @@ For $N\ge2$, after $u_1=\cdots=u_N=0$, the possible next coefficients in each cl
 
 The hardness results imply that the universal algorithms in parts (2), (3a), (4a) and (4b) would yield **FP = #P**. Part (3b) is outside the scope of this draft.
 
+## 5. Finite-order tests for Jones triviality and unknot detection
+
+The [first detection draft](Detection/README.md#finite-order-tests-on-shadows) gives a **sharp order-four unknot test** for knot closures of three-braids with at most four blocks of generator powers. For independent fair resolutions of any shadow, the probability that the first $d$ positive-order coefficients vanish while $V_K\ne 1$ is $O(d^{-1/2})$, uniformly in the number of crossings. The draft also gives a Seifert graph obstruction and bounds how often the same coefficient list can occur in a family of coherent twists.
+
+## 6. Connected sums and finite-order Jones detection
+
+The [second detection draft](Detection/README.md#connected-sums-and-cabling) gives a **sharp order-eight unknot test** for arbitrary connected sums of torus knots, three-strand weaving knots, a specified family of four-block three-braid closures and their mirrors. A sum of 218 knots passes through order seven. The draft also gives an exact probability limit equivalent to the general detection question, a criterion for deterministic detection on connected sums, and a comparison of ordinary Jones polynomials of cables that tests colored Jones coefficients.
+
 ## Reproducing the computations
 
-Run the following from the repository root with Python 3.11 or 3.12. Only the shadow programs require NumPy. All six programs use assertions, so leave Python optimization disabled. No knot tables or external data files are needed.
+Run the following from the repository root with Python 3.11 or 3.12. The programs in `02-shadow-bounds/` use NumPy. The connected-sum checks use SymPy. Leave Python optimization disabled so that all eight programs run their assertions. No knot tables or external data files are needed.
 
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
-python -m pip install numpy
+python -m pip install numpy sympy
 
 python 01-applications/JVP_check.py --full
 python 02-shadow-bounds/JVP_sieve.py
@@ -92,9 +102,11 @@ python 02-shadow-bounds/JVP_descent.py
 python 02-shadow-bounds/JVP_checks.py
 python 03-four-moves/JVP_four_check.py
 python 04-kirby-1-90/JVP_Kirby_check.py
+python Detection/01-limits/JVP_limit_check.py
+python Detection/02-connected-sums/JVP_sums_check.py
 ```
 
-Each program ends with **All checks passed.** The full run was tested with Python 3.12 and NumPy 2.3.5.
+The first six programs were tested with Python 3.12 and NumPy 2.3.5. The two detection programs were tested with Python 3.12 and SymPy 1.14.0.
 
 | Draft | What the programs check |
 | --- | --- |
@@ -102,13 +114,15 @@ Each program ends with **All checks passed.** The full run was tested with Pytho
 | Shadows | The sieve and descent programs share an enumeration and use different geometric certificates. Either verifies the finite part of the half-probability argument. The optional third program tests 1,899,616 graphs and 358 braid words. |
 | 4-moves | Two independent Jones calculations, initial commutators, and odd determinants of the logarithmic coordinate matrices through order 15. |
 | Kirby 1.90 | Tensor expansions, signed Pfaffian minors, spanning-tree parity and interpolation over the fields of orders 97, 193 and 241. The script checks identities on small examples. |
+| Finite-order tests | Seifert graph formulas on 115,978 resolutions and order-four detection on 24,832 three-braid exponent vectors. |
+| Connected sums | Symbolic positivity on three families, the 218-summand cancellation through order seven, the cable identity and interpolation matrices. |
 
 ## Rebuilding the papers
 
-Each TeX source contains its bibliography. To rebuild all four PDFs with [Tectonic](https://tectonic-typesetting.github.io/), run the following from the repository root.
+Each TeX source contains its bibliography. To rebuild all six PDFs with [Tectonic](https://tectonic-typesetting.github.io/), run the following from the repository root.
 
 ```bash
-for paper in 0*/*.tex
+for paper in 0*/*.tex Detection/*/*.tex
 do
     tectonic "$paper"
 done

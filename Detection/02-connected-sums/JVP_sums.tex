@@ -1,0 +1,624 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amssymb,lmodern,microtype,geometry,booktabs,xcolor}
+\geometry{letterpaper,textwidth=6.14in,textheight=8.94in,centering,headsep=17pt}
+\definecolor{ink}{HTML}{19526C}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdftitle={Connected sums and finite-order Jones detection}]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{prop}[theorem]{Proposition}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\newcommand{\U}{\mathrm U}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\head}[1]{\par\smallskip\noindent\textbf{#1.}\enspace}
+\raggedbottom
+\linespread{1.04}
+\title[Connected sums and finite-order Jones detection]{Connected sums and finite-order Jones detection}
+\date{}
+\begin{document}
+\begin{abstract}
+We study whether small probabilities of vanishing on knot shadows
+can force unknot detection. Attaching a two-strand braid shadow shows
+that a single counterexample would realize the inverse square root
+genus rate, even for arbitrarily slowly increasing finite-type orders.
+For independent connected sums we give a conditional probability
+criterion equivalent to strict separation of logarithmic Jones
+coefficients. We exhibit an additive detector of sharp order eight
+for arbitrary connected sums drawn from three infinite families.
+Finally, comparing cabling before and after connected sum gives a
+sum of squares and a finite deterministic test for colored Jones
+coefficients using ordinary Jones polynomials of auxiliary knots.
+\end{abstract}
+\maketitle
+
+\section{One knot or independent resolutions?}
+Let \(V_K(t)\) be the Jones polynomial of a knot, with
+\(V_{\U}=1\) for the unknot and \(V_{3_1}=t+t^3-t^4\) for the positive
+trefoil. In the Jones--Vassiliev polynomial (JVP) of Carmi and Cohen
+\cite[\S3]{CC}, let \(u_j=a_j\) for even \(j\) and \(u_j=b_j\) for
+odd \(j\). The knot expansion and the logarithmic coordinates are
+\[
+ V_K(t)=\sum_{j\ge0} u_j(K)t^{-\lfloor j/2\rfloor}(t-1)^j,
+ \qquad L_j(K)=[h^j]\log V_K(e^h).
+\]
+Here \(u_0=1\), \(u_1=0\), and the sum is finite. The expansion
+uses \(p=x-x^{-1}\), \(x^2=t\), and \(x^2=1+px\). We use no
+geometric descent assertion from \cite{CC}. Each change of coordinates
+through a given order is triangular with diagonal one. Denote by
+\(Z_d(K)\) agreement with the unknot through order \(d\). Thus
+\begin{equation}\label{test}
+ Z_d(K)\;\Longleftrightarrow\; u_1=\cdots=u_d=0
+ \;\Longleftrightarrow\; L_1=\cdots=L_d=0
+ \;\Longleftrightarrow\; V_K\equiv 1\bmod (t-1)^{d+1}.
+\end{equation}
+Each \(L_j\) has finite type at most \(j\). Indeed the skein relation
+makes every \(k\)-fold crossing difference of \(V(e^h)\) divisible by
+\(h^k\), and each product in the formal logarithm has total weight \(j\).
+Multiplicativity of \(V\) makes the \(L_j\) additive.
+
+\head{Repeating a fixed knot}
+For any \(m\ge1\),
+\begin{equation}\label{same}
+ L_j(K^{\#m})=mL_j(K),\qquad Z_d(K^{\#m})\iff Z_d(K).
+\end{equation}
+Equivalently \(V_K^m-1=(V_K-1)(1+V_K+\cdots+V_K^{m-1})\)
+and the second factor takes the value \(m\) at one. Thus the first
+nonzero order is preserved, including the possibility of infinite
+order. Seifert genus is additive under connected sum, so
+\(K^{\#m}=\U\) if and only if \(K=\U\).
+
+\head{Resolving copies independently}
+A shadow \(S\) is a generic immersion of an oriented circle in
+the sphere. Equip its \(n\) crossings with independent fair signs.
+Write \(X\) for its random knot and
+\[
+ u=\Pr(X=\U),\qquad j=\Pr(V_X=1).
+\]
+A descending resolution ensures \(0<u\le j\). Let
+\(Y_m=X_1\#\cdots\# X_m\) for independent copies \(X_i\).
+The diagram genus \(g(S)=(n-v+1)/2\), with \(v\) the number of
+Seifert circles, adds under the indicated shadow sum. This follows
+because the two marked Seifert circles merge when the diagrams are
+joined. The genus of a diagram can exceed the genus of its knot.
+
+\begin{prop}\label{prob}
+For each \(m\ge1\),
+\[
+ \Pr(Y_m\ne\U,\ V_{Y_m}=1)=j^m-u^m,\qquad
+ \Pr(Y_m=\U\mid V_{Y_m}=1)=(u/j)^m .
+\]
+If \(g(S)>0\) then \(j\le3/4\).
+\end{prop}
+\begin{proof}
+A product of integral Laurent polynomials is one only when every
+factor is a unit. For a knot the conditions \(V(1)=1\) and \(V'(1)=0\)
+force a unit \(\pm t^a\) to equal one. Genus additivity gives the
+corresponding assertion for the unknot. Independence gives the formulas.
+
+For the last bound call two crossings interlacing when their endpoints
+alternate on the parameter circle. Let \(M\) be their zero-diagonal
+adjacency matrix. With signs \(\varepsilon_i\), one has
+\begin{equation}\label{quadratic}
+ u_2=c_S-\frac34\sum_{i<k}M_{ik}\varepsilon_i\varepsilon_k .
+\end{equation}
+Indeed the mixed difference at \(i,k\) is
+\(4-4-4+(-2)^{\ell-1}\) by applying the Jones skein relation twice
+and using the value \((-2)^{b-1}\) for a \(b\)-component link at one.
+Smoothing both crossings in the oriented way gives \(\ell=1\) for
+interlacing and \(\ell=3\) otherwise. The mixed differences are
+therefore \(-3\) and zero. Mirror symmetry rules out linear terms.
+The binary rank of \(M\) is \(2g(S)\). To see this, attach untwisted
+orientable bands to a disk along the paired preimages of the crossings.
+The band cores closed across the disk have intersection matrix \(M\)
+and give a homology basis over \(\F_2\). The boundary follows the
+oriented smoothings and has \(v\) components. Its classes span the
+radical of dimension \(v-1\), giving the claimed rank. Choose an
+interlacing pair. On fixing all other signs, at least one of its four
+assignments must have \(u_2\ne0\) by its mixed difference.
+\end{proof}
+
+Thus even if \(j>u\), the unconditional probability of a nontrivial
+Jones-trivial resolution tends to zero exponentially. Conditional on
+Jones triviality, the probability of a nontrivial knot tends to one
+in exactly that case. Copying one sign vector instead restricts the
+cube to a diagonal of mass \(2^{-n(m-1)}\) under the fair product law.
+The independent bound need not hold on this diagonal.
+
+\section{The critical genus rate}
+
+For reference, \eqref{quadratic} gives
+\begin{equation}\label{sqrt}
+ \sup_z\Pr(u_2(X)=z)=O(g(S)^{-1/2})\qquad (g(S)>0).
+\end{equation}
+Deleting one vertex removes a row and column and lowers rank by at
+most two. A vertex cover has size at least \(g(S)\). The endpoints
+of a maximal matching cover the graph, so there are at least \(g(S)/2\)
+disjoint nonzero mixed coefficients. Fixing fewer variables leaves a
+quadratic term. Apply Kwan and Sauermann \cite[Theorem 1.1]{KS}.
+
+\begin{theorem}[Exact limit with a two-strand summand]\label{pad}
+Fix any shadow \(S\), and let \(T_\ell\) be the shadow of the closed
+two-strand braid with \(2\ell+1\) crossings. Let \(Y\) be a fair
+resolution of \(S\# T_\ell\). For \emph{any} integer sequence
+\(d_\ell\to\infty\), eventually
+\begin{equation}\label{padded}
+ \Pr(Y\ne\U,\ Z_{d_\ell}(Y))=
+ \frac{2\binom{2\ell+1}{\ell}}{2^{2\ell+1}}(j-u).
+\end{equation}
+Consequently
+\[
+ \lim_{\ell\to\infty}\sqrt{\ell}\,
+       \Pr(Y\ne\U,\ Z_{d_\ell}(Y))=\frac{2}{\sqrt\pi}(j-u).
+\]
+\end{theorem}
+\begin{proof}
+The added diagram genus is \(\ell\). Its resolution is \(T(2,b)\)
+for the odd sum \(b\) of the new signs. The two-strand formula
+\[
+ V_{T(2,b)}(t)=t^{(b-1)/2}\frac{1+t+t^2-t^{b+1}}{1+t}
+ \quad\text{gives}\quad u_2(T(2,b))=-3(b^2-1)/8.
+\]
+Passing order two therefore forces \(b^2=1+8u_2(X)/3\).
+There are only finitely many \(X\), so only finitely many possible
+pairs \((X,b)\) survive this restriction, independently of \(\ell\).
+On this fixed list, sufficiently many coefficients distinguish
+\(V\ne1\) from \(V=1\) by \eqref{test}. By the unit argument in
+Proposition~\ref{prob}, the latter requires \(V_X=1\) and
+\(|b|=1\). Both choices of \(b\) give the unknot. Counting their
+sign assignments gives \eqref{padded}, and Stirling's formula
+gives the limit.
+\end{proof}
+
+Thus an \(o(\ell^{-1/2})\) bound on the joint event in
+\eqref{padded} for every fixed \(S\) would imply Jones unknot
+detection. Conversely detection implies that this probability is
+eventually zero for every fixed \(S\). An \(O(\ell^{-1/2})\) bound is
+consistent with a counterexample. Even a hypothetical counterexample
+represented by just one vertex contributes a positive limiting constant.
+
+\head{A comparison with a known failure of detection}
+Write the Conway polynomial as \(\nabla_K(z)=\sum c_{2i}z^{2i}\).
+The multiplicative invariant \(W_K=\sum(-3)^ic_{2i}p^{2i}\)
+has the same second coordinate as the JVP. Indeed \(c_2\) has
+mixed difference one on interlacing pairs and zero otherwise by the
+Conway skein relation. Mirroring preserves it and it vanishes on the
+unknot, so \eqref{quadratic} gives \(u_2=-3c_2\). The Conway skein
+relation gives finite type at each order and the Seifert matrix
+bounds the degree by \(2g(S)\). Thus \(W\) satisfies \eqref{sqrt}
+and the probability of passing through \(d\ge2\) while \(W\ne1\)
+is \(O(d^{-1/2})\), since this event requires \(2g(S)>d\).
+Yet the Kinoshita--Terasaka knot is nontrivial with \(\nabla=1\)
+\cite{Wu}. These probabilistic bounds, finiteness and multiplicativity
+alone cannot imply detection.
+
+\head{Small random perturbations}
+The same obstruction occurs when independent signs are biased toward
+a fixed resolution. If every crossing flips with probability
+\(0<\alpha_m\le1/2\) in \(m\) copies of a fixed \(n\)-crossing
+diagram of positive diagram genus, the unchanged point has mass
+\((1-\alpha_m)^{nm}\). The two-variable argument in
+Proposition~\ref{prob} gives an upper bound
+\((1-\alpha_m^2)^m\) for exact Jones triviality of the sum.
+When \(\alpha_m\sqrt m\to\infty\) even this latter bound tends to
+zero, and the unchanged point is smaller still. Allowing
+\(\alpha_m\to0\) does not concentrate the product measure on the
+chosen diagram in this regime.
+
+\newpage
+\section{A probabilistic criterion for deterministic detection}
+
+Let \(\mathcal F\) be a finite set of knots containing \(\U\), with
+any distribution giving each member positive probability. For example,
+take the knot types of all resolutions of one shadow. For fixed \(d\ge2\)
+write \(v_d(K)=(L_2(K),\ldots,L_d(K))\in\Q^{d-1}\).
+As before let \(Y_m\) be the sum of \(m\) independent samples and
+write \(u=\Pr(X=\U)\).
+
+\begin{theorem}\label{sep}
+The following conditions are equivalent.
+\begin{enumerate}
+\item Every connected sum of members of \(\mathcal F\) passing
+\(Z_d\) is the unknot.
+\item There is a rational vector \(c\) with \(c\cdot v_d(K)>0\)
+for every nontrivial \(K\in\mathcal F\).
+\item The conditional probabilities satisfy
+\[
+ \limsup_{m\to\infty}\Pr(Y_m=\U\mid Z_d(Y_m))^{1/m}=1.
+\]
+\end{enumerate}
+If the conditions fail, the conditional probability in (3) decays
+exponentially. There then exists a counterexample to (1) using at most \(d\)
+distinct nontrivial summand types, with possible repetitions.
+\end{theorem}
+\begin{proof}
+A positive linear functional proves (1) by additivity.
+Conversely, if the nontrivial set is nonempty and its vector convex
+hull omits zero, strict separation from this compact hull gives
+a functional which can be approximated by a rational one. If the hull
+contains zero, a minimal convex representation of zero uses affinely
+independent vectors, hence at most \(d\) of them. Its coefficients
+are rational by solving a rational linear system. Clear denominators
+to obtain a nonempty sum of nontrivial knots with vanishing vector.
+This contradicts (1). The empty case is immediate.
+
+Write \(p_m=\Pr(Z_d(Y_m))\). By additivity \(p_{a+b}\ge p_a p_b\)
+and the conditional probability is \(u^m/p_m\). Under (1) it is one.
+Otherwise there is some \(k\) with \(p_k>u^k\), since the exceptional
+tuple has positive probability. Splitting into blocks of size \(k\)
+and taking unknots on the remainder gives
+\[
+ u^m/p_m\le (u^k/p_k)^{\lfloor m/k\rfloor}.
+\]
+This proves the last equivalence and the rate.
+\end{proof}
+
+\head{A first-moment certificate}
+Let \(\eta\) be the smallest atom of the law of \(X\) and set
+\[
+ M(c)=\mathbb E\,\exp(-c\cdot v_d(X)).
+\]
+A sufficient certificate for (1) is a single \(c\) with
+\(M(c)<u+\eta\). Indeed the unknots contribute \(u\). Any
+nontrivial knot with \(c\cdot v_d\le0\) would contribute at least
+\(\eta\) in addition. Conversely, if (2) holds, scaling a separating
+vector by a large positive number drives \(M\) down to \(u\).
+Thus the certificate is also necessary in the sense of existence.
+One can replace \(u\) in the sufficient condition by any rigorous
+lower bound for it.
+
+On an \(n\)-crossing fair shadow one may take \(\eta=2^{-n}\).
+Writing \(\mathcal A\) for any set of independently verified unknot
+assignments gives the more concrete sufficient condition
+\[
+ \sum_{\varepsilon\notin\mathcal A}
+ \exp\bigl(-c\cdot v_d(K_\varepsilon)\bigr)<1 .
+\]
+A single nonpositive dot product outside \(\mathcal A\) would
+contribute at least one. This criterion requires no prior recognition
+of the remaining assignments.
+
+\newpage
+\begin{prop}[A finite order independent of the number of summands]\label{span}
+Let \(R\) be the set of distinct nonzero complex roots of the
+Jones polynomials of \(\mathcal F\), with \(D=|R|\). A rational
+additive finite-type invariant of order at most \(D+1\) equals
+the Jones span on every connected sum of these knots. If the family
+is closed under mirroring, order \(D\) suffices.
+\end{prop}
+\begin{proof}
+For \(R=\varnothing\) use the zero invariant. Otherwise, put
+\(b_r=(1-r)^{-1}\) and let \(P(X)=\prod_{r\in R}(X-b_r)\).
+None of the \(b_r\) equals zero or one. The polynomial is rational
+by invariance under Galois conjugation. Choose a polynomial \(F\) of
+degree at most \(D+1\) having \(F(0)=F(1)=0\) and \(F(b_r)=1\)
+by setting \(F=1-PH\), with \(H\) the linear interpolant to
+\(1/P\) at zero and one. If \(R\) is closed under inversion, then
+\(b_{1/r}=1-b_r\), and there are no fixed roots since \(V(1)=1\)
+and \(V(-1)\) is odd. Thus \(P(0)=P(1)\) and \(H\) is constant.
+
+Write \(F=\sum_{j\ge1} f_j X^j\). A product of the Jones
+polynomials has the factorization
+\[
+ V(t)=t^a\prod_{r\in R}\bigl((t-r)/(1-r)\bigr)^{m_r}.
+\]
+Consequently
+\[
+ \sum_{j\ge1}f_j(-1)^{j-1}j[z^j]\log V(1+z)
+ =aF(1)+\sum_r m_r F(b_r)=\sum_r m_r=\Span V.
+\]
+The left side is globally defined and has the stated order, by
+triangular change of variable. The right side is its value on the
+specified sums.
+\end{proof}
+
+This proves a uniform finite test for \(V=1\) on that entire
+collection of sums. The test gives unknot detection there precisely
+when each generator with \(V=1\) is already known to be trivial.
+
+\section{A sharp order-eight detector on three infinite families}
+
+Write \(A=\sigma_1\), \(B=\sigma_2\) in the three-strand braid
+group. We use the following generators, their mirrors and the unknot.
+\begin{enumerate}
+\item Torus knots \(T(p,q)\), for coprime \(p,q\ge2\).
+\item Weaving knots \(F_n=\widehat{(A B^{-1})^n}\), for \(n\ge2\)
+with \(3\nmid n\).
+\item The four-block closures
+\[
+ W_k=\widehat{A^{1+4k}B^{1-4k}A^{-2k}B^{2k}},
+ \qquad k\in\Z\setminus\{0\}.
+\]
+\end{enumerate}
+The permutations of the two braid families are three-cycles.
+The notation \(W_k\) in this section refers to knots. Each of the three
+families has unbounded parameters. We allow both signs of crossings
+and an arbitrary number of factors.
+
+\begin{theorem}\label{sharp}
+On every connected sum \(K\) of these generators, the additive
+finite-type invariant
+\[
+ \mathcal D(K)=-3L_2(K)-L_4(K)-L_8(K)
+\]
+is nonnegative and vanishes exactly on \(\U\). Consequently
+\(Z_8(K)\) detects the unknot on this family. No test using only
+the JVP through order seven does so.
+\end{theorem}
+
+\newpage
+\begin{proof}
+Even logarithmic coefficients are mirror invariant. It suffices to
+prove positivity on the three lists and exhibit cancellation through
+order seven. We include the coefficient computations. For
+\(V(e^h)=1+\sum_{r\ge1}v_rh^r\), all the expansions below can be
+obtained up to \(r=8\) by
+\begin{equation}\label{rec}
+ L_r=v_r-\frac1r\sum_{i=1}^{r-1}iL_i v_{r-i}.
+\end{equation}
+This follows by differentiating the logarithm.
+
+\head{Torus knots}
+Use the torus formula \cite[Proposition 11.9]{Jo}
+\[
+ V_{T(p,q)}=t^{(p-1)(q-1)/2}
+ \frac{1-t^{p+1}-t^{q+1}+t^{p+q}}{1-t^2}.
+\]
+The monomial contributes only to \(L_1\). For the quotient alone
+start with \(v_0=1\) and use
+\[
+ 2v_r=\frac{(p+1)^{r+1}+(q+1)^{r+1}-(p+q)^{r+1}}{(r+1)!}
+       -\sum_{i=0}^{r-1}\frac{2^{r+1-i}v_i}{(r+1-i)!}.
+\]
+Put \(C=(p^2-1)(q^2-1)\), \(X=p^2-4\), \(Y=q^2-4\).
+Substitution in \eqref{rec} gives
+\[
+ -L_2=C/8,\qquad -L_4=C(3p^2q^2-p^2-q^2-1)/192,\quad
+ -L_8=\frac{C}{1935360}\sum_{i,j=0}^3 b_{ij} X^iY^j,
+\]
+where the coefficients in ascending order are
+\[
+ (b_{ij})=
+ \begin{pmatrix}
+ 1413669&1277225&382685&38001\\
+ 1277225&1144213&339857&33453\\
+ 382685&339857&100065&9765\\
+ 38001&33453&9765&945
+ \end{pmatrix}.
+\]
+All three contributions to \(\mathcal D\) are positive.
+
+\head{Weaving knots}
+Use Birman's formula \cite{Bi} for a three-braid knot of writhe \(w\),
+\[
+ V=t^{w/2}(t+t^{-1}+\tr\Psi(\beta)),\quad
+ \Psi(A)=\begin{pmatrix}-t&1\\0&1\end{pmatrix},\qquad
+ \Psi(B)=\begin{pmatrix}1&0\\t&-t\end{pmatrix}.
+\]
+The matrix for \(AB^{-1}\) has determinant one and trace
+\(1-t-t^{-1}\). Choose \(k=n\) or \(-n\) so \(k\equiv1\bmod3\).
+With \(\theta=\arccos((1-2\cosh h)/2)\) near \(2\pi/3\),
+\[
+ V_{F_n}(e^h)=2\cosh h+2\cos(k\theta).
+\]
+In expanding the last term use
+\(2\cos(k\theta)=-\cos(k\delta)-\sqrt3\sin(k\delta)\),
+\(\delta=\theta-2\pi/3=O(h^2)\).
+Equation \eqref{rec} gives
+\[
+ \mathcal D(F_n)=\frac{k-1}{60480}Q(k),\qquad
+ Q(k)=2800k^3-29120k^2+49252k+145785 .
+\]
+Here \(Q(4)=56073\), and both \(Q(7+x)\) and \(-Q(-2-x)\)
+have strictly positive coefficients. This covers the allowed integers.
+
+\newpage\head{Four-block knots}
+For a word \(A^mB^aA^nB^b\) put \(X_i=(-t)^i\) and
+\(\rho=t/(1+t)^2\). The trace is
+\begin{align*}
+ &X_{m+n}+X_{a+b}+\rho(X_{m+n}-1)(X_{a+b}-1)\\
+ &\hspace{15mm}{}-\rho(1-\rho)(X_m-1)(X_a-1)(X_n-1)(X_b-1).
+\end{align*}
+Indeed \(\Psi(A^i)=I+(X_i-1)P\) and
+\(\Psi(B^i)=I+(X_i-1)R\) for rank-one idempotents with
+\(\tr(PR)=\rho\). Grouping the two powers of each generator changes
+only the term using all four projectors, from \(\rho^2\) to \(\rho\).
+For \(W_k\) the writhe is two, and \eqref{rec} yields
+\[
+ L_2=0,\quad L_4=12k^4,\quad L_6=2k^4(10k^2+11),\quad
+ \mathcal D(W_k)=\frac{k^4}{60}(3456k^4-2200k^2-965)>0 .
+\]
+The last factor is positive at \(k^2=1\) and increasing thereafter.
+This proves the detection assertion by additivity.
+
+\head{Sharpness}
+For a knot \(J\), put \(P(J)=J\#\overline J\), with
+\(\overline J\) its mirror. This doubles even coordinates and kills
+odd ones. The same computations give the following table.
+\[
+\begin{array}{lrrrr}
+\toprule
+ J& L_2&12L_4&40L_6&\text{copies of }P(J)\\
+\midrule
+ W_1&0&144&1680&88\\
+ F_{10}&-9&-315&-2091&8\\
+ F_{11}&12&-588&9508&9\\
+ T(2,5)&-9&-1215&-54171&4\\
+\bottomrule
+\end{array}
+\]
+The weighted sum of each of the three coefficient columns is zero.
+The indicated connected sum of \(218\) individual knots therefore
+passes \(Z_7\). Its \(L_8=u_8=-193812\) is nonzero. This proves
+sharpness.
+\end{proof}
+
+\head{Why use several orders?}
+Let \(J_1,\ldots,J_s\) be any finite selection of nontrivial generators
+from these lists and put positive probability on each and on \(\U\).
+By Theorem~\ref{sep}, the probability of the unknot conditional on
+\(Z_8\) is one for every number of summands. If the selection includes
+all four types in the table and their mirrors, that conditional
+probability for \(Z_7\) decays exponentially. This holds for every
+choice of the positive weights.
+
+The condition in Theorem~\ref{sharp} concerns the initial segment of
+the ordinary JVP. The example shows why deciding individual factors
+at low order does not automatically decide their product at that order.
+Its size is not asserted to be minimal.
+
+\newpage
+\section{Cabling before and after connected sum}
+
+Let \(C_m(K)\) be the cable of winding \(m\ge2\) with one meridional
+turn relative to the preferred longitude. Then \(C_m(\U)=\U\).
+For a finite nonempty set \(S\) of windings define
+\[
+ H_S(K)=\mathop{\#}_{m\in S} C_m(K),\qquad
+ B_S(K)=V_{H_S(K)}^2-V_{H_S(K\#K)} .
+\]
+Both auxiliary knots are unknots when \(K=\U\), so a nonzero
+difference certifies nontriviality.
+
+Write \(J_n(K;t)\) for the reduced zero-framed colored Jones
+polynomial, with \(J_1=1,\ J_2=V\), and \(J_n(\U)=1\). We choose
+the variable convention in \cite{KT}. Simultaneous inversion of
+the variable does not affect the tests.
+
+\begin{theorem}\label{cables}
+Fix \(R\ge2\) and any \(\lfloor R/2\rfloor\) distinct windings
+\(m\ge2\). Let \(S\) consist of these windings. Then
+\[
+ B_S(K)\equiv 0\bmod (t-1)^{2R+1}
+ \;\Longleftrightarrow\;
+ J_n(K;t)\equiv1\bmod (t-1)^{R+1}\quad\text{for every }n\ge1.
+\]
+If the right side fails first at order \(r\le R\), the first
+nonzero term of \(B_S(K;e^h)\) has order \(2r\) and positive
+coefficient. In particular, the ordinary JVP lists through order
+\(2R\) of \(H_S(K)\# H_S(K)\) and \(H_S(K\#K)\) then differ.
+\end{theorem}
+
+\begin{proof}
+With \([j]=(t^{j/2}-t^{-j/2})/(t^{1/2}-t^{-1/2})\), the ordinary
+specialization of the cabling formula \cite[(3)]{KT} gives
+\[
+ F_m(K):=V_{C_m(K)}=a_m J_{m+1}(K)-b_m J_{m-1}(K),
+\]
+where
+\[
+ a_m=t^{(m-1)/2}\frac{[m+1]}{[2]},\qquad
+ b_m=t^{(m+1)/2}\frac{[m-1]}{[2]} .
+\]
+Indeed the two terms correspond to \(1/2,-1/2\) in that formula
+with \(p=1,q=m\) and color two. The identity \(a_m-b_m=1\)
+also follows by taking \(K=\U\). Reduced colored invariants are
+multiplicative under connected sum \cite[\S4]{BMT}. Expanding a
+square now gives the exact identity
+\begin{equation}\label{square}
+ F_m(K)^2-F_m(K\#K)
+   =a_m b_m\big(J_{m+1}(K)-J_{m-1}(K)\big)^2 .
+\end{equation}
+
+For completeness, \(P_j(n)=[h^j](J_n(K;e^h)-1)\) is an even
+polynomial in \(n\) of degree at most \(j\) and \(P_j(1)=0\).
+This follows from the cyclotomic expansion \cite[(11)--(12)]{GL}
+\[
+ J_n(K;t)=\sum_{k\ge0} H_{K,k}(t)
+           \prod_{i=1}^k(t^n+t^{-n}-t^i-t^{-i}),
+\]
+where the \(H_{K,k}\) are integral Laurent polynomials independent of
+\(n\) and \(H_{K,0}=1\). Each factor vanishes to order at least two,
+so only \(k\le j/2\) contribute at order \(j\), with the asserted
+degree and parity.
+
+If all \(P_j\) vanish up to \(R\), each right side of \eqref{square}
+is \(O(h^{2R+2})\), and so is the difference of products. Otherwise
+let \(P_r\) be the first nonzero polynomial, of degree \(2d\ge2\).
+The polynomial
+\[
+ D(m)=P_r(m+1)-P_r(m-1)
+\]
+is odd of degree \(2d-1\). It has at most \(d-1\) distinct positive
+roots, since \(D(m)/m\) is a nonzero polynomial of degree \(d-1\)
+in \(m^2\). Thus at least one of the chosen windings has
+\(D(m)\ne0\). All factors of the products defining \(B_S\) have
+constant term one. By \eqref{square}, lower orders vanish and telescoping gives
+\[
+ [h^{2r}] B_S(K;e^h)
+   =\sum_{m\in S}\frac{m^2-1}{4}D(m)^2>0 .
+\]
+This proves the equivalence.
+\end{proof}
+
+\head{A finite probabilistic method}
+If a colored coefficient is nonzero through \(R\), choosing one
+winding uniformly from \(M\) distinct candidates misses this witness
+through order \(2R\) with probability at most
+\((\lfloor R/2\rfloor-1)/M\). For \(M\ge\lfloor R/2\rfloor\)
+this is strictly less than one. The sum of squares implements the
+deterministic version of this argument, combining the candidates
+without cancellation.
+
+\begin{corollary}
+Let \(G\ge1\) be the genus of any Seifert surface for \(K\).
+If the normalized Alexander polynomial \(\Delta_K\ne1\), then
+any \(G\) distinct windings \(m\ge2\) give a nonzero difference
+through ordinary JVP order \(4G\) in Theorem~\ref{cables}.
+\end{corollary}
+\begin{proof}
+The Seifert matrix bounds the span of \(\Delta_K\) by \(2G\).
+Thus a nonzero \(\Delta_K-1\) has multiplicity at most \(2G\) at
+one, by clearing the negative powers using the symmetry of
+\(\Delta_K\). By the Melvin--Morton--Rozansky theorem
+\cite[Theorem 1.2]{GL}, the coefficient of \(n^j\) in \(P_j(n)\)
+for \(j>0\) equals \([h^j](1/\Delta_K(e^h))\). Some \(P_j\) with
+\(j\le2G\) is therefore nonzero. Apply Theorem~\ref{cables} with
+\(R=2G\).
+\end{proof}
+
+\head{The remaining problem}
+The comparison can see information absent from \(J_2(K)\) alone.
+For example the winding-two identity tests a multiple of
+\((J_3(K)-1)^2\). To deduce ordinary Jones unknot detection from
+this construction would require an additional implication from
+\(V_K=1\) to vanishing of the auxiliary differences, and a way to
+exclude nontrivial knots with every reduced color equal to one.
+Neither implication is established here.
+
+\head{Verification}
+The companion script \texttt{JVP\_sums\_check.py} uses Python and
+SymPy. It verifies the symbolic sign polynomials in Theorem~\ref{sharp},
+the cancellation example and the algebra of \eqref{square}. It also
+checks finite samples by direct Laurent matrix multiplication and
+tests the winding interpolation matrices. The finite samples are
+consistency checks.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{BMT} K. L. Baker, K. Motegi and T. Takata,
+\href{https://nyjm.albany.edu/j/2021/27-26p.pdf}{\emph{The Strong Slope Conjecture for cablings and connected sums}},
+New York J. Math. \textbf{27} (2021), 676--704.
+\bibitem{Bi} J. S. Birman,
+\href{https://doi.org/10.1007/BF01389053}{\emph{On the Jones polynomial of closed 3-braids}},
+Invent. Math. \textbf{81} (1985), 287--294.
+\bibitem{CC} A. Carmi and E. Cohen,
+\emph{On trivial Jones--Vassiliev polynomials}, \arx{2606.22410}, \S3.
+\bibitem{GL} S. Garoufalidis and T. T. Q. L\^e,
+\emph{Asymptotics of the colored Jones function of a knot}, \arx{math/0508100}.
+\bibitem{Jo} V. F. R. Jones,
+\emph{Hecke algebra representations of braid groups and link polynomials},
+Ann. of Math. \textbf{126} (1987), 335--388.
+\bibitem{KT} E. Kalfagianni and A. T. Tran,
+\emph{Knot cabling and the degree of the colored Jones polynomial}, \arx{1501.01574}.
+\bibitem{KS} M. Kwan and L. Sauermann,
+\emph{Resolution of the quadratic Littlewood--Offord problem}, \arx{2312.13826}.
+\bibitem{Wu} Z. Wu,
+\emph{On mapping cones of Seifert fibered surgeries}, \arx{1110.5934}, Theorem 1.6 and preceding discussion.
+\end{thebibliography}
+\end{document}
