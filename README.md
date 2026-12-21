@@ -1,6 +1,6 @@
 # Jones–Vassiliev Polynomial
 
-Nine research drafts explore what the finite Jones–Vassiliev expansion (JVP) tells us about knots. They study which coefficient lists occur, how the coefficients vary across a knot shadow, what 4-moves can preserve, and how hard it is to compute Jones derivatives. The [detection drafts](Detection/README.md) give sharp finite-order tests for specific families, bound the number of unknot resolutions on every shadow, and relate the general conjecture to the growth of diagram counts.
+Ten research drafts explore what the finite Jones–Vassiliev expansion (JVP) tells us about knots. They study which coefficient lists occur, how the coefficients vary across a knot shadow, what 4-moves can preserve, and how hard it is to compute Jones derivatives. The [detection drafts](Detection/README.md) give sharp finite-order tests for specific families, bound the number of unknot resolutions on every shadow, and relate the general conjecture to the growth of diagram counts.
 
 | Draft | Manuscript | Verification programs |
 | --- | --- | --- |
@@ -13,6 +13,7 @@ Nine research drafts explore what the finite Jones–Vassiliev expansion (JVP) t
 | [Unknot faces and the critical Jones series](Detection/README.md#unknot-faces-and-the-critical-jones-series) | [PDF](Detection/03-critical-series/JVP_critical.pdf) · [TeX](Detection/03-critical-series/JVP_critical.tex) | [Face and braid checks](Detection/03-critical-series/JVP_critical_check.py) |
 | [A square-root exponent for counting unknot diagrams](Detection/README.md#counting-unknot-diagrams) | [PDF](Detection/04-shadow-count/Shadow_unknot_count.pdf) · [TeX](Detection/04-shadow-count/Shadow_unknot_count.tex) | [Plane tree checks](Detection/04-shadow-count/shadow_count_check.py) |
 | [Counting Jones units and cancelling finite Jones orders](Detection/README.md#jones-growth-and-finite-orders) | [PDF](Detection/05-jones-growth/JVP_growth.pdf) · [TeX](Detection/05-jones-growth/JVP_growth.tex) | [Double twists and coefficient checks](Detection/05-jones-growth/JVP_growth_check.py) |
+| [Bigon signs and logarithmic averages on knot shadows](Detection/README.md#bigon-signs-and-logarithmic-averages) | [PDF](Detection/06-log-average/JVP_log_average.pdf) · [TeX](Detection/06-log-average/JVP_log_average.tex) · [Reduced shadows](Detection/06-log-average/REDUCED.md) | [Map and bigon checks](Detection/06-log-average/JVP_log_average_check.py) |
 
 **Status.** These are working manuscripts. The summaries below describe the claims and proofs in the drafts. The programs reproduce specified calculations. Independent review of the arguments and their priority remains welcome.
 
@@ -102,9 +103,13 @@ The [shadow-counting draft](Detection/README.md#counting-unknot-diagrams) constr
 
 The [growth draft](Detection/README.md#jones-growth-and-finite-orders) shows that Jones unknot detection is equivalent to equality of the exponential growth constants for rooted unknot diagrams and rooted diagrams with $V=1$. Corollary 2.2 gives the equivalent critical series in Section 7 above. Diagrams passing the first $d$ tests retain the growth constant of all rooted diagrams whenever $d^2\log(d+1)=o(\log n)$, even though the full Jones test has a strictly smaller growth constant.
 
+## 10. Bigon signs and logarithmic averages on knot shadows
+
+The [logarithmic-average draft](Detection/README.md#bigon-signs-and-logarithmic-averages) reduces Jones unknot detection to a comparison of sign correlations at parallel bigons. On a coordinate face of asymptotically linear dimension, the error of testing each component separately decreases exponentially in the order. The [reduced-shadow supplement](Detection/06-log-average/REDUCED.md) gives a finite probability threshold that would certify detection and explains why the full limit remains open.
+
 ## Reproducing the computations
 
-Run the following from the repository root with Python 3.11 or 3.12. The programs in `02-shadow-bounds/` use NumPy. The connected-sum checks use SymPy. Leave Python optimization disabled so that all eleven programs run their assertions. No knot tables or external data files are needed.
+Run the following from the repository root with Python 3.11 or 3.12. The programs in `02-shadow-bounds/` use NumPy. The connected-sum checks use SymPy. Leave Python optimization disabled so that all twelve programs run their assertions. No knot tables or external data files are needed.
 
 ```bash
 python3 -m venv .venv
@@ -122,6 +127,7 @@ python Detection/02-connected-sums/JVP_sums_check.py
 python Detection/03-critical-series/JVP_critical_check.py
 python Detection/04-shadow-count/shadow_count_check.py
 python Detection/05-jones-growth/JVP_growth_check.py
+python Detection/06-log-average/JVP_log_average_check.py
 ```
 
 The first six programs were tested with Python 3.12 and NumPy 2.3.5. The detection programs were tested with Python 3.12. Only the connected-sum checks require SymPy (tested with 1.14.0).
@@ -137,10 +143,11 @@ The first six programs were tested with Python 3.12 and NumPy 2.3.5. The detecti
 | Critical series | Jones polynomials and braid reductions on 4,160 resolutions, including a 12-crossing unknot isolated by the quadratic coefficient. |
 | Unknot counts | Contour and leaf removal calculations on all 23,713 rooted plane trees with one to ten edges. |
 | Jones growth | Double-twist formulas on 225 parameter pairs, leading terms through order 12 and a common shadow for 31,609 targets. |
+| Bigon signs | Rooted shadow counts through six crossings, all 256 resolutions of a marked braid and commutator examples through 1,194 crossings. |
 
 ## Rebuilding the papers
 
-Each TeX source contains its bibliography. To rebuild all nine PDFs with [Tectonic](https://tectonic-typesetting.github.io/), run the following from the repository root.
+Each TeX source contains its bibliography. To rebuild all ten PDFs with [Tectonic](https://tectonic-typesetting.github.io/), run the following from the repository root.
 
 ```bash
 for paper in 0*/*.tex Detection/*/*.tex

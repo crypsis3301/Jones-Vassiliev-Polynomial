@@ -1,0 +1,672 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amssymb,lmodern,microtype,geometry,booktabs,xcolor}
+\geometry{letterpaper,textwidth=6.36in,textheight=9.25in,centering,headsep=17pt}
+\definecolor{ink}{HTML}{19526C}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdftitle={Bigon signs and logarithmic averages on knot shadows}]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{prop}[theorem]{Proposition}
+\newcommand{\U}{\mathcal U}
+\newcommand{\J}{\mathcal J}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\ep}{\varepsilon}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\head}[1]{\par\smallskip\noindent\textbf{#1.}\enspace}
+\raggedbottom
+\linespread{1.01}
+\title[Logarithmic averages on shadow cubes]{Bigon signs and logarithmic averages on knot shadows}
+\date{}
+\begin{document}
+\begin{abstract}
+Sample a uniform rooted unknot diagram and forget its overpasses.
+We isolate a coordinate face on which the mean logarithm of the
+ratio of Jones-unit to unknot resolutions has an explicit limiting
+rate. With exponentially high probability the face has linear dimension
+and retains linearly many copies of any given fixed obstruction. On these faces the error
+of a componentwise finite-order test decreases exponentially with the
+order. A single test of arbitrarily slowly increasing order suffices
+after freezing a further sublinear number of crossings in mean.
+We reduce vanishing of the rate to a one-sided comparison of two
+crossing signs at parallel bigons. We exhibit a failure of the
+comparison at order two and an obstruction to all bounded-degree
+equations. The full comparison remains open.
+\end{abstract}
+\maketitle
+
+\section{Two signs that would suffice}
+
+A rooted knot shadow is an immersion of one circle in the oriented
+sphere with transverse double points, considered up to orientation
+preserving homeomorphism. A directed root edge fixes a starting gap
+and traversal direction. Write $\U(S)$ and $\J(S)$ for the
+resolutions of a shadow $S$ giving the unknot and the normalized
+Jones polynomial $V=1$, respectively. Set
+\[
+ U(S)=|\U(S)|,\quad J(S)=|\J(S)|,\quad R(S)=J(S)/U(S).
+\]
+A descending resolution gives $U(S)>0$. Signs $\ep_i=\pm1$ are
+writhe signs. Conditional averages use the uniform measure on
+the indicated set of resolutions. Write $A_n=\sum_{|S|=n} U(S)$
+and $\mu_n(S)=U(S)/A_n$. For background on rooted diagram counts see \cite{Chap}. All logarithms are natural. The question
+in Proposition 3.1 of \cite{Critical} is whether
+\begin{equation}\label{target}
+ \liminf_{n\to\infty}\frac{1}{n}\E_{\mu_n}\log R(S)=0 .
+\end{equation}
+
+The Jones--Vassiliev coordinates of \cite[\S3]{CC} are defined for
+knots by the finite expansion
+\[
+ V(t)=\sum_{a\ge0}u_a t^{-\lfloor a/2\rfloor}(t-1)^a .
+\]
+We use the algebra of this expansion and the ordinary skein relation.
+There is no assumption on the transport of a marked smoothing under
+Reidemeister III. Let $Z_d$ mean $u_1=\cdots=u_d=0$, equivalently
+$V\equiv1\pmod{(t-1)^{d+1}}$. Write $Z_d(S)$ for the set passing this test.
+
+\head{The quadratic symbol}
+Let $G(S)$ be the interlacement graph. Two crossings are adjacent
+when their two pairs of visits alternate on the circle. For the
+positive-minus-negative difference $\partial_i$,
+\begin{equation}\label{quad}
+ \partial_i\partial_j u_2=-3\,\mathbf 1_{ij\in E(G)},\qquad
+ u_2=c_S-\tfrac34\sum_{ij\in E(G)}\ep_i\ep_j .
+\end{equation}
+Indeed for $t=e^h$ the skein relation is
+$V_+-V_-=(e^{2h}-1)V_-+e^h(e^{h/2}-e^{-h/2})V_0$.
+Each difference contributes a factor of $h$. Thus $u_a$ has
+multilinear degree at most $a$, by triangularity. At $h=0$ an
+$\ell$-component link has value $(-2)^{\ell-1}$. The first
+difference of the first coefficient is $2-2=0$, so $u_1=0$.
+Two differences give $4-4-4+(-2)^{\ell-1}$, where smoothing both
+crossings yields $\ell=1$ for an edge and $3$ otherwise.
+Mirroring removes the linear part of $u_2$.
+
+A parallel bigon consists of two consecutive crossings of the same
+two coherently directed strands in an empty two-braid disk. Their
+chords interlace and have identical neighbors outside the pair. Write
+\[
+ \Delta_{ij}(S)=
+ \E_{\J(S)}\ep_i\ep_j-\E_{\U(S)}\ep_i\ep_j .
+\]
+
+\begin{theorem}\label{bigon}
+Jones unknot detection is equivalent to the inequality
+\begin{equation}\label{sign}
+ \Delta_{ij}(S)\le 0
+\end{equation}
+at every parallel bigon of every closed braid shadow with one
+component. It suffices to consider shadows that reduce by deleting
+adjacent equal unsigned generators to the word $1\,2\cdots(b-1)$
+on $b$ strands. One may further restrict to deletions for which
+the smaller shadow already satisfies $R=1$.
+\end{theorem}
+
+\begin{proof}
+Let $S^-$ be obtained by deleting a marked bigon. For
+$F=U,J$ let $p_F$ be the conditional probability of opposite signs.
+Reidemeister II gives exactly two extensions per resolution counted
+by $F(S^-)$, whence
+\begin{equation}\label{ratio}
+ p_F=\frac{2F(S^-)}{F(S)},\qquad
+ \Delta_{ij}=2p_U\left(1-\frac{R(S^-)}{R(S)}\right).
+\end{equation}
+In particular $p_U>0$.
+
+By Alexander's theorem represent any knot as a closed $b$-braid.
+After conjugation the permutation is that of
+$\delta=\sigma_1\cdots\sigma_{b-1}$, since both are $b$-cycles.
+The braid times $\delta^{-1}$ is pure. The pure braid group is
+normally generated by the squares of the standard generators.
+Indeed adjoining $\sigma_i^2=1$ to the Artin presentation gives
+the Coxeter presentation of the symmetric group. Thus the knot
+has a representative
+\[
+ \left(\prod_{l=1}^m g_l\sigma_{i_l}^{\pm2}g_l^{-1}\right)\delta .
+\]
+Here each inverse word is written out in reverse order with inverted
+letters. Forgetting signs gives a sequence of bigon deletions, first
+the middle square of each factor and then successive pairs of letters
+of the two remaining words. The terminal shadow has only unknot
+resolutions by successive braid destabilizations. All intermediate
+shadows have one component. If the initial knot violates detection,
+reverse the sequence and take the first insertion with $R(S)>1$.
+Equation \eqref{ratio} gives $\Delta_{ij}>0$ there. Conversely
+detection implies equality in \eqref{sign}.
+\end{proof}
+
+At the first failure every nontrivial Jones unit has equal signs
+on the marked pair. This assertion is about a diagram chosen by
+the braid construction. The proof makes no claim about simplifying
+a given minimal diagram by bigon deletions.
+
+\head{What the symbol forces}
+Both conditional laws give $u_2=0$. Hence
+\begin{equation}\label{sum}
+ \sum_{ij\in E(G)}\Delta_{ij}(S)=0.
+\end{equation}
+At a parallel bigon let $L$ be the sum of signs at the common
+outside neighbors. It is odd, since every chord has even degree
+by mod-two intersection of the two loops at its smoothing. For
+fixed exterior signs, writing $f_0$ for the value on the cancelling
+pair, \eqref{quad} gives
+\begin{equation}\label{candidate}
+ u_2(s,s)= f_0-\tfrac32(1+sL),\qquad s=\pm1 .
+\end{equation}
+There is at most one candidate among the two coherent choices.
+In particular at a first failure the only configurations to exclude
+are those surviving \eqref{candidate} and all higher equations.
+Equation \eqref{sum} allows a positive contribution at the bigon
+to be offset by other edges. Section~\ref{sec:failure} gives a
+finite example of exactly this cancellation for $Z_2$.
+
+\section{A face selected by the graph and the root}
+
+Read the shadow as a linear Gauss word with local crossing data.
+At each label retain the orientation of its two ordered passages,
+so the word records cyclic orders of the half-edges. For a connected
+component of $G$, every outside chord lies in a single cyclic gap
+of the component. Otherwise its two ends separate the component
+into two nonempty parts with no interlacement between them.
+A gap with contents is therefore a paired interval. Such an interval
+splits off as a diagrammatic connected summand. Indeed its arc,
+trimmed at the two ends, has a small regular neighborhood disjoint
+from the complementary arc. Fill the boundary circles on the side
+away from the latter arc to obtain a two-point cut. Repeating gives
+a decomposition over graph components.
+
+Write $H$ for a component shadow after removing the other components.
+The connected sum is an unknot exactly when all factors are unknots
+by genus additivity. A product of integral Laurent polynomials
+equal to one has only unit factors. The conditions $V(1)=1$ and
+$V'(1)=0$ force any such knot factor to be one. Thus $\U,\J$
+are Cartesian products and $\log R$ is additive.
+
+Call a component an \emph{interval component} if all its letters
+occupy one uninterrupted interval of the linear word. It inherits
+its root from the first letter. We do not wrap intervals around
+the root. Distinct interval components are disjoint. Write $\mathcal I(S)$
+for the list of these rooted shadows with multiplicities. Given the
+sampled unknot diagram, freeze all signs outside these intervals.
+For the resulting coordinate face put
+\begin{equation}\label{face}
+ D(S)=\sum_{H\in\mathcal I(S)} |H|,\qquad
+ W(S)=\sum_{H\in\mathcal I(S)} \log R(H).
+\end{equation}
+These are its dimension and the logarithm of its Jones-unit to
+unknot ratio. The latter does not depend on which unknot resolution
+supplied the frozen signs. In particular $0\le W(S)\le\log R(S)$.
+
+\head{Counting connected components}
+Let $\mathcal H$ be the collection of nonempty rooted shadows with
+connected interlacement, including the single crossing. Put
+\[
+ A(z)=\sum_{n\ge0}A_n z^n,\qquad
+ P(x)=\sum_{H\in\mathcal H}U(H)x^{|H|},\qquad
+ \rho=\alpha^{-1},\quad \alpha=\lim_n A_n^{1/n}.
+\]
+Here $A_0=1$. Based concatenation is injective at prescribed lengths,
+so the limit exists by supermultiplicativity. Tutte's count of
+rooted planar maps with $n$ edges is
+$2\cdot3^n\binom{2n}n/((n+1)(n+2))$ \cite{Tutte}.
+By the medial map correspondence these count rooted four-valent
+maps with $n$ vertices, allowing more than one traversing circle.
+There are $2^n$ crossing choices. Thus $\alpha\le24$.
+The component containing the first letter, of size $k$, has $2k$
+gaps after its successive letters, each carrying an arbitrary
+rooted unknot word. The decomposition is unique and gives
+\begin{equation}\label{eqA}
+ A(z)=1+P(zA(z)^2).
+\end{equation}
+There are two rooted shadows of a curl and two signs for each,
+so $P(x)\ge4x$ coefficientwise. In particular $A(z)\ge1+4zA(z)^2$
+and $\alpha\ge16$. For $0<z<\rho$ differentiation of
+\eqref{eqA} gives $2zA(z)P'(zA(z)^2)<1$. Consequently
+$a=A(\rho)\le1/(8\rho)$ is finite. Passing to the limit, with
+$x_*=\rho a^2$, gives
+\begin{equation}\label{budget}
+ P(x_*)=a-1,\qquad 2\sum_{H\in\mathcal H}|H|U(H)x_*^{|H|}\le a,
+ \qquad a\ge 3-\sqrt3 .
+\end{equation}
+The last bound follows from $a\ge1+4\rho a^2\ge1+a^2/6$.
+In particular $x_*>\rho$.
+
+\begin{theorem}\label{mean}
+For any real weight $w$ on $\mathcal H$ with $|w(H)|\le C|H|$,
+the sum $W_w(S)=\sum_{H\in\mathcal I(S)}w(H)$ satisfies
+\begin{equation}\label{meanformula}
+ \frac{W_w(S)}{n}\ \longrightarrow L_w=2\sum_{H\in\mathcal H}U(H)\rho^{|H|}w(H)
+\end{equation}
+in mean and in probability under $\mu_n$. For each fixed positive
+deviation the exceptional probability is exponentially small.
+\end{theorem}
+\begin{proof}
+Use a real parameter $t$ near zero and set
+$C_t(z)=\sum_{H\in\mathcal H}U(H)(e^{t w(H)}-1)z^{|H|}$.
+It is analytic jointly in a neighborhood of $t=0$, $|z|\le\rho$,
+by \eqref{budget}. Mark any subset of the interval components with
+weight $e^{tw(H)}-1$ each. Erase the marked intervals. The unique
+inverse inserts ordered lists of marked components into the
+$2m+1$ gaps of the remaining size-$m$ word, including both ends.
+Erasing intervals can expose new unmarked intervals, which does
+not affect this inverse. Hence as formal series
+\begin{equation}\label{mark}
+ F_t(z)=\sum_{n\ge0} A_n\E_{\mu_n} e^{tW_w} z^n
+ =\frac{1}{1-C_t(z)}\,
+ A\left(\frac{z}{(1-C_t(z))^2}\right).
+\end{equation}
+For real $t$ small, $g_t(z)=z/(1-C_t(z))^2$ is strictly increasing
+on a real neighborhood of $[0,\rho]$ and reaches $\rho$ at a unique
+nearby $r(t)$. Its derivative there is nonzero. The right side
+is analytic along $[0,r(t))$ and singular at $r(t)$, since $A$
+is singular at its positive radius and $g_t$ has a local analytic
+inverse. By Pringsheim's theorem applied to $F_t$ this is its
+radius, including for negative $t$. The implicit function theorem
+gives $r(0)=\rho$ and $-r'(0)/\rho=L_w$.
+
+By the root test and $A_n^{1/n}\to1/\rho$,
+$\limsup n^{-1}\log\E_{\mu_n} e^{tW_w}=\log(\rho/r(t))$.
+The right side is $tL_w+O(t^2)$. Applying Markov's inequality
+at small positive and negative $t$ proves the two deviation bounds.
+Finally $|W_w|\le Cn$ gives convergence in mean.
+\end{proof}
+
+\begin{corollary}\label{rate}
+The limiting dimension fraction is $2\rho P'(\rho)\ge 8\rho\ge1/3$.
+The limiting logarithmic ratio per original crossing is
+\begin{equation}\label{lambda}
+ \Lambda=2\sum_{H\in\mathcal H} U(H)\rho^{|H|}\log R(H).
+\end{equation}
+Condition \eqref{target}, the equality $\Lambda=0$, and Jones unknot
+detection are equivalent. If detection fails, the conditional
+unknot fraction on this face is exponentially small with exponentially
+high probability. The same holds on the whole cube.
+\end{corollary}
+\begin{proof}
+Use Theorem~\ref{mean} with $|H|$ and $\log R(H)$.
+The latter lies between zero and $|H|\log 2$. If any counterexample
+exists, at least one connected component has $R(H)>1$, making
+\eqref{lambda} positive. The assertion follows from
+$W\le\log R$ and concentration. Conversely detection makes all the
+ratios one.
+\end{proof}
+Even after omitting curls the limiting dimension fraction is positive.
+For instance each fixed rooted trefoil shadow contributes
+$2\cdot3\cdot6\rho^3$ through its six unknot resolutions.
+This face need not consist of unknots. Its purpose is to retain the
+conditional comparison on a smaller set of free crossings.
+
+\head{A rate using only two-sign marginals}
+For each connected shadow $H$ let $q(H)$ be the maximum of
+$(\Delta_{ij}(H))_+^2$ over interlacing pairs with identical
+neighbors outside the pair, and zero for an empty maximum. Here $x_+=\max(x,0)$.
+All candidates are read from \eqref{quad}. Let $L_q$ be its rate
+in Theorem~\ref{mean}. Then
+\begin{equation}\label{local}
+ 0\le L_q\le 2\Lambda,\qquad
+ L_q=0\quad\Longleftrightarrow\quad\text{Jones detects the unknot}.
+\end{equation}
+Indeed the relative entropy of the uniform unknot law with respect
+to the uniform Jones-unit law on $H$ is $\log R(H)$.
+Pinsker's inequality bounds the difference of the expectations of a
+sign product by $\sqrt{2\log R(H)}$. Conversely, at a first failure
+in Theorem~\ref{bigon}, the marked pair belongs to a single graph
+component. Its interlacement and identical outside neighborhoods
+survive restriction to that component. Both laws factor, so its
+positive bias is unchanged. This supplies a positive term in $L_q$.
+
+\section{Finite orders and the two limits}
+
+On each interval component separately impose $Z_d$. Denote the
+resulting log ratio on the face by $W_d$. Thus its summand is
+$w_d(H)=\log(|Z_d(H)|/U(H))$. Put $\Lambda_d=L_{w_d}$.
+A product may pass a single truncated test by cancellation, so the
+componentwise condition deserves explicit mention.
+
+\begin{theorem}\label{orders}
+For $d\ge2$,
+\begin{equation}\label{error}
+ 0\le\Lambda_d-\Lambda
+ \le (\log2)\,a^{1-2d}(1-8\rho a)
+ \le \frac{\log2}{\sqrt3}(3-\sqrt3)^{1-2d}.
+\end{equation}
+In particular for every sequence $d(n)\to\infty$, $W_{d(n)}/n$
+converges in mean and in probability to $\Lambda$, with
+exponentially small probability of each fixed positive deviation.
+The two iterated limits in $n$ and $d$ agree.
+\end{theorem}
+\begin{proof}
+On a $k$-crossing knot diagram the Jones breadth is at most $k$.
+Indeed if $s_A,s_B$ are the all-$A$ and all-$B$ state circle
+counts, the bracket span is at most $2k+2(s_A+s_B-2)$ in $A$.
+The all-$A$ state graph is connected. Changing smoothings first
+on a spanning tree merges $s_A-1$ circles, so
+$s_B\le k-s_A+2$. Writhe normalization and $t=A^{-4}$ give the
+claim. Consequently $V-1$ has at most $k+2$ distinct powers,
+including the possible extra constant. A nonzero sum of $s$
+distinct Laurent monomials has order at most $s-1$ at one by
+the Vandermonde matrix of $(t\,\dd/\dd t)^j$, $0\le j<s$.
+Thus $Z_d(H)=\J(H)$ for $k<d$.
+
+The error therefore comes only from $k\ge d$ and is at most
+$2(\log 2)\sum_{|H|\ge d}|H|U(H)\rho^{|H|}$.
+In \eqref{budget} remove the size-one contribution $8x_*$ and
+use $\rho^k=x_*^k a^{-2k}$. This gives the first upper bound.
+For the second use $a\ge3-\sqrt3$ and $\rho\ge1/24$.
+For each fixed $d$, eventually $W\le W_{d(n)}\le W_d$.
+Theorem~\ref{mean} and \eqref{error} now give the assertions.
+\end{proof}
+
+\head{An estimate uniform in the ambient size}
+Put $P_k=[x^k]P(x)$. The marking bijection in \eqref{mark}
+gives the exact mean number of interval components of size $k$
+as $(2(n-k)+1)A_{n-k}P_k/A_n$. Hence for every $n\ge1$,
+\begin{equation}\label{uniform}
+ \frac{\E_{\mu_n}(W_d-W)}{n}
+ \le 2(\log 2)\sum_{k\ge d}\frac{kP_k}{A_k}
+ \le 3(\log 2)\sum_{k\ge d}(k+1)(2k+1)
+              \left(\frac{2+\sqrt3}{4}\right)^k .
+\end{equation}
+Indeed $A_n\ge A_{n-k}A_k$. The curl recursion gives
+$A_k\ge4^k\binom{2k}k/(k+1)\ge16^k/((2k+1)(k+1))$.
+Equation \eqref{budget} gives $2kP_k x_*^k\le a\le3$ and
+$(16x_*)^{-1}\le(2+\sqrt3)/4<1$.
+
+The published check through 24 crossings
+\cite[Theorem 1]{TS} implies
+\begin{equation}\label{numeric}
+ 0\le\Lambda\le \frac{\log2}{\sqrt3}(3-\sqrt3)^{-49}
+ <3.56\cdot 10^{-6}.
+\end{equation}
+Here the first possible nonzero summand in \eqref{lambda} has
+size 25. This bounds the rate on the interval face only. The
+inequality $W\le\log R$ goes in the wrong direction for using
+\eqref{numeric} as an upper bound on the whole cube. Even on the
+face a small positive constant would still be exponential.
+
+\head{A bound on the original average}
+In the full cube, components of at most 24 crossings contribute
+zero. For every fixed $K$ for which detection has been verified
+through $K$, discarding just the interval components of sizes
+at most $K$ gives
+\[
+ \limsup_n\frac{\E_{\mu_n}\log R(S)}{n}
+ \le (\log2)\left(1-2\sum_{k\le K} k [x^k]P(x)\rho^k\right).
+\]
+There is a stronger estimate for this particular upper bound.
+Under the decomposition \eqref{eqA} all components, including those
+with occupied gaps, form an ordered tree. Give a node carrying a
+particular rooted unknot resolution of $H$ probability
+$x_*^{|H|}/a$, with $2|H|$ ordered children, and an empty leaf
+probability $1/a$. These probabilities sum to one by \eqref{budget}.
+In an independent list of $2n+1$ such symbols, condition on the sum
+of the sizes being $n$. Exactly one cyclic start gives a preorder tree,
+by the cycle lemma applied to the numbers of children minus one,
+which sum to $-1$. Every such list has probability $\rho^n/a$.
+The conditioning event has probability
+$(2n+1)A_n\rho^n/a=\exp(-o(n))$. The tree is uniform on rooted unknot
+diagrams of size $n$. Counts of symbols are unchanged by rotation,
+so exponential concentration for any bounded summand on the independent
+list survives conditioning. Applying this to the size on nodes
+of size at most $K$, zero elsewhere, proves
+\begin{equation}\label{whole}
+ \limsup_n\frac{\E_{\mu_n}\log R(S)}{n}
+ \le (\log2)\left(1-\frac{2}{a}\sum_{k\le K} k[x^k]P(x)x_*^k\right)
+ \le (\log2)(1-8\rho a)\le\frac{\log2}{\sqrt3}.
+\end{equation}
+The last two inequalities use only the curl term for $K\ge1$.
+There is no assumption that $2x_*P'(x_*)=a$. In particular
+\eqref{whole} does not justify dropping all large components.
+
+\begin{corollary}[A uniform test on the original shadow]\label{score}
+For a connected component $H$ define $q_d(H)$ by replacing
+$\J(H)$ by $Z_d(H)$ in $q(H)$. Define $T_d(S)=\sum_H q_d(H)$
+over \emph{all} its graph components with multiplicity, and
+$T_\infty$ using $q$. Then on every $n$-crossing shadow,
+\[
+ T_\infty(S)\le2\log R(S),\qquad
+ \frac{|T_d(S)-T_\infty(S)|}{n}\le\frac4d.
+\]
+Consequently \eqref{target} is equivalent to
+\begin{equation}\label{biaslimit}
+ \lim_{d\to\infty}\lim_{n\to\infty}
+ \frac{1}{n}\E_{\mu_n} T_d(S)=0 .
+\end{equation}
+The two limits can be reversed or taken along any $d(n)\to\infty$.
+\end{corollary}
+\begin{proof}
+Use the entropy bound in \eqref{local} componentwise. Both scores
+per component belong to $[0,4]$ and agree in sizes $k<d$.
+There are at most $n/d$ larger components. By the preceding tree
+argument, for each $d$, including infinity, the limiting mean per
+crossing is
+\[
+ \frac{2}{a}\sum_{H\in\mathcal H}U(H)x_*^{|H|}q_d(H).
+\]
+The empty node contributes zero. The uniform comparison yields the
+limit assertions. By Theorem~\ref{bigon} and \eqref{local}, a failure
+of detection forces a strictly positive term in the sum at infinity.
+The order here bounds the equations defining the conditioning set.
+The sign product being averaged always has degree two.
+\end{proof}
+
+\head{Numerical refinement}
+The script \texttt{JVP\_log\_average\_check.py} enumerates rooted shadows through six
+crossings. It lists the paired words, tries both local cyclic
+orders at every crossing, and keeps a rotation system precisely
+when its face count is $n+2$. A state sum counts Jones units, which
+are unknots in these sizes by \cite{TS}. It also verifies the
+distribution of $D$ from \eqref{mark} through this range.
+\[
+\begin{array}{crrr}
+ \toprule k&\text{Rooted shadows}&A_k&P_k\\ \midrule
+ 1&2&4&4\\
+ 2&8&32&0\\
+ 3&42&332&12\\
+ 4&260&4016&48\\
+ 5&1796&53828&260\\
+ 6&13396&775968&2304\\
+ \bottomrule
+\end{array}
+\]
+Let $P_{\le6}$ denote the truncation in this table. Iterating
+$y\mapsto1+P_{\le6}(y^2/24)$ from 1 gives $a>1.2773$ by
+\eqref{eqA}. Therefore $v=1-2\sum_{k=1}^6 k P_k a^{2k-1}\rho^k
+<0.5451$. Using this in \eqref{whole}, and removing these six
+sizes in the proof of \eqref{error} for the tail starting at 25,
+gives the distinct estimates
+\begin{equation}\label{refined}
+ \limsup_n\frac{\E_{\mu_n}\log R}{n}\le v\log 2<0.378,\qquad
+ \Lambda\le v a^{-49}\log2<2.34\cdot10^{-6}.
+\end{equation}
+
+\begin{corollary}[One global test]\label{single}
+Let $d(n)\to\infty$ arbitrarily slowly. There are deterministic
+cutoffs $K(n)\to\infty$ such that after freezing the interval
+components larger than $K(n)$, a single $Z_{d(n)}$ test on the
+whole remaining face agrees exactly with $V=1$. This additional
+freezing costs $o(n)$ crossings in mean. The limiting dimension
+fraction and log ratio per crossing are still $2\rho P'(\rho)$
+and $\Lambda$.
+\end{corollary}
+\begin{proof}
+Let $P_K^*$ have simple roots at zero and every nonzero complex root
+of the finitely many Jones polynomials on diagrams of size at most
+$K$. For a product $F$ of these Laurent polynomials,
+$P_K^* F'/F$ is a polynomial of degree less than $\deg P_K^*$,
+by partial fractions, regardless of multiplicities. If $F$ passes
+$Z_d$ for $d\ge\deg P_K^*$ this polynomial vanishes to order at least
+$d$ at one, so $F=1$. The frozen components are unknots.
+By the map count and breadth bound, $\deg P_K^*\le
+1+\sum_{k=1}^K k24^k$. Take $K(n)\le n$ maximal with this bound at
+most $d(n)$ for all sufficiently large $n$. For each fixed $K$,
+the fraction additionally frozen is eventually at most the fraction
+in intervals larger than $K$. The latter has limiting mean
+$2\sum_{|H|>K}|H|U(H)\rho^{|H|}$, which tends to zero.
+The lost log ratio is at most $\log 2$ times the number of
+additional frozen crossings, proving the result.
+\end{proof}
+
+\section{Where finite-degree reasoning stops}\label{sec:failure}
+
+\head{A marked bigon}
+Write $a_1=\sigma_1$, $b_1=\sigma_2$ in the three-braid group.
+Consider the unsigned word $11121122$ with the first two letters
+marked. The word reduces by adjacent equal deletions to $12$.
+The accompanying program evaluates all choices and certifies each
+unit resolution by braid relations, cyclic conjugation and free
+reduction to two letters. It gives
+\[
+\begin{array}{lrrr}
+\toprule
+ &\text{all}&\text{opposite at the bigon}&\text{equal at the bigon}\\
+\midrule
+ \U=\J&116&72&44\\
+ Z_2&118&72&46\\
+\bottomrule
+\end{array}
+\]
+The two extra resolutions are $a_1^3 b_1 a_1^{-2} b_1^2$ and its
+mirror. The former gives
+$2t-2t^2+3t^3-3t^4+2t^5-2t^6+t^7$.
+Replacing $\J$ by $Z_2$ in \eqref{sign} gives a positive difference
+$144(1/116-1/118)$. The sum rule \eqref{sum} still holds.
+This example leaves \eqref{sign} for the full test untouched.
+
+\begin{prop}\label{degree}
+For every integer $d\ge2$ there is a connected interlacement shadow
+of size $k=(14r^2-2)/3$, where $r$ is the smallest power of two
+strictly greater than $d$, with a nonunit resolution that satisfies
+every polynomial equation of degree at most $d$ in the crossing
+signs valid on all its unknot resolutions. In particular
+\[
+ \Lambda_d-\Lambda\ge 48^{-k}>0 .
+\]
+Every fixed order also violates the comparison in Theorem~\ref{bigon}
+when $\J$ is replaced by $Z_d$.
+\end{prop}
+
+\begin{proof}
+We construct $r$ binary controls $z_i\in\{-1,1\}$, allowing repeated
+occurrences of a control. Start with $w_1=b_1^{1+z_1}$ written
+as two letters. Form
+\[
+ w_{2r}=[w_r, g w'_r g^{-1}],\qquad g\in\{a_1^2,b_1^2\},
+ \qquad [x,y]=xyx^{-1}y^{-1},
+\]
+where $w'_r$ has fresh controls. Use full inverse words and leave
+all cancellations in the shadow. If any control is negative the
+braid is the identity, by induction. The length has
+$L_1=2$, $L_{2r}=4L_r+8$. Append $a_1^s b_1^t$ with fixed
+$s,t\in\{1,-1\}$. The closure is always a knot since $w_r$ is pure.
+Away from the all-positive control vector it is the unknot.
+
+To choose the conjugators evaluate the reduced Burau representation
+at the Jones variable $-1$, writing
+\[
+ X=\begin{pmatrix}1&1\\0&1\end{pmatrix},\qquad
+ Y=\begin{pmatrix}1&0\\-1&1\end{pmatrix}.
+\]
+We keep the all-positive matrix $Q$ nonscalar, starting with $Y^2$.
+It has determinant one and is the identity modulo two. At least
+one of $X^2,Y^2$ has its unique eigenline outside the eigenlines
+of $Q$, since a diagonal integral determinant-one matrix is scalar.
+Choose that matrix $G$ for $g$. If $Q$ commuted with $GQG^{-1}$,
+their eigenline sets over $\mathbb C$ would coincide. Indeed any
+commuting nonscalar two-by-two matrix is a linear combination of
+$I,Q$ with nonzero coefficient of $Q$. Thus $G^2$ would fix every
+eigenline of $Q$, which is impossible. The commutator cannot be
+$-I$ either, since anticommutation would give $\tr Q=0$, whereas
+$Q=I+2M$ and $\det Q=1$ imply $\tr Q\equiv2\pmod4$.
+
+For $Q=\left(\begin{smallmatrix}p&q\\ c&f\end{smallmatrix}\right)$
+the three-braid formula \cite{Birman} gives
+\[
+ |V(-1)|=|\tr(QX^s Y^t)-2|=|p+f-pst+cs-qt-2|.
+\]
+If this were at most one for all four choices, taking the two
+linear Walsh coefficients would give $|c|,|q|\le1$. Both are
+even, forcing a diagonal matrix. Hence a tail choice gives a
+nonunit. The total length $L_r+2$ is the asserted $k$.
+
+To see connected interlacement, follow the top lanes in order
+$1,3,2$ in the closure. Each length-two block returns the lanes to
+their original positions. The crossings of type $a_1$ in these
+blocks interlace the final $a_1$, and those of type $b_1$ interlace
+the final $b_1$. A block of type $a_1$ preceding one of type $b_1$
+gives an edge between the two groups, since the common lane 2
+encounters them in that order. Such a pair occurs already at $r=2$
+with $g=a_1^2$ and is retained at each later stage.
+
+Every crossing sign is a constant or a signed control. Substitution
+in an equation of degree at most $d$ therefore gives degree at
+most $d$ on the control cube. If it vanishes on the unknots, its
+only possible support is the all-positive point. A nonzero function
+supported there has degree $r$, by its full Walsh coefficient.
+The exceptional vertex thus satisfies every such equation, including
+the first $d$ JVP equations. It contributes at least
+$2\rho^k U(H)\log(1+1/J(H))\ge48^{-k}$ to the difference of the
+rates, since $J(H)\le2^k$ and $\rho\ge1/24$.
+
+Finally the unsigned word reduces by deleting adjacent equal pairs
+to $12$. The proof of \eqref{ratio} works for $Z_d$ because it is
+invariant under Reidemeister II. Along the reversed deletions there
+is a first strict excess over the unknot count. At that insertion
+the sign comparison for $Z_d$ fails.
+\end{proof}
+
+\begin{corollary}\label{sat}
+On the full cube let $B_d(S)$ be the common zero set of \emph{all}
+multilinear polynomials of degree at most $d$ over the rationals
+vanishing on $\J(S)$. For each fixed $d\ge2$, with exponentially
+high probability under $\mu_n$,
+\[
+ \log\frac{|B_d(S)|}{J(S)}\ge c_d n
+\]
+for some $c_d>0$. The same holds with $\J(S)$ replaced throughout
+by $\U(S)$.
+\end{corollary}
+\begin{proof}
+Fix the shadow $H$ in Proposition~\ref{degree} and let $M$ count
+its appearances as an interval component. Then $M/n$ concentrates
+at $2U(H)\rho^{|H|}>0$. In each copy of $H$ adjoin the exceptional
+vertex to its allowed set. Every degree-$d$ or lower equation
+vanishing on the original product still vanishes on this enlarged
+product. Indeed enlarge one factor at a time, freezing all others
+at arbitrary currently allowed values and applying
+Proposition~\ref{degree} to the resulting polynomial.
+Thus $|B_d(S)|/J(S)\ge(1+1/J(H))^M$. The same proof applies to
+unknots.
+\end{proof}
+
+\head{Scope of the reduction}
+The vanishing of $\Lambda$, equivalently \eqref{biaslimit}, remains
+the missing step. The single
+bigon comparison is sufficient even with a known smaller shadow,
+and \eqref{candidate} leaves at most one coherent choice per
+exterior assignment. Proposition~\ref{degree} shows that access
+to every equation of bounded degree valid on the unknot set still
+allows extra resolutions. A proof via the bigon must use information
+beyond that fixed degree or show how to take the limit in the sign
+comparison.
+
+\begin{thebibliography}{9}
+\bibitem{Birman} J. S. Birman, \emph{On the Jones polynomial of closed
+3-braids}, Invent. Math. \textbf{81} (1985), 287--294.
+\bibitem{CC} A. Carmi and E. Cohen, \emph{On trivial Jones--Vassiliev
+polynomials}, \href{https://arxiv.org/abs/2606.22410}{arXiv:2606.22410},
+\S3.
+\bibitem{Chap} H. Chapman, \emph{Asymptotic laws for random knot diagrams},
+J. Phys. A \textbf{50} (2017), 225001.
+\bibitem{Critical} \emph{Unknot faces and the critical Jones series},
+\href{https://github.com/crypsis3301/Jones-Vassiliev-Polynomial/tree/main/Detection/03-critical-series}{companion draft}, Proposition 3.1.
+\bibitem{TS} R. E. Tuzun and A. S. Sikora,
+\emph{Verification of the Jones unknot conjecture up to 24 crossings},
+J. Knot Theory Ramifications \textbf{30} (2021), 2150020.
+\bibitem{Tutte} W. T. Tutte, \emph{A census of planar maps},
+Canad. J. Math. \textbf{15} (1963), 249--271.
+\end{thebibliography}
+\end{document}
