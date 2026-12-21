@@ -1,0 +1,764 @@
+\documentclass[12pt,reqno]{amsart}
+\usepackage{amssymb,geometry,lmodern,microtype,xcolor,booktabs}
+\geometry{letterpaper,textwidth=6.10in,textheight=9.26in,centering,headsep=17pt}
+\usepackage{tikz}
+\definecolor{neg}{HTML}{9A421B}
+\tikzset{plus/.style={draw=ink,line width=1.1pt},
+minus/.style={draw=neg,line width=1.1pt,dashed},
+vert/.style={circle,fill=black,inner sep=1.6pt}}
+\definecolor{ink}{HTML}{15576C}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdftitle={Planar cut spaces and the logarithmic rank test}]{hyperref}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\U}{\mathrm U}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\K}{\widetilde{\mathrm{Kh}}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\head}[1]{\par\medskip\noindent{\bfseries\color{ink}#1.}\enspace}
+\linespread{1.20}
+\setlength{\parskip}{3pt plus .4pt}
+\raggedbottom
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cZ}{\mathcal Z}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\T}{\mathsf T}
+\newcommand{\sm}{\smallsetminus}
+\title[Planar cuts and the rank test]{Planar cut spaces and the logarithmic rank test\\ for the Jones polynomial}
+\date{}
+\begin{document}
+\begin{abstract}
+For every classical knot diagram we construct a cube of homologies
+of alternating graph minors. One differential on this cube computes
+reduced Khovanov rank over the field of two elements. The construction
+uses both checkerboard cut spaces and a local change of diagram with
+a cost controlled by the quadratic Jones--Vassiliev symbol.
+For a Jones unit the required rank is $(|\det R|-1)/2$ for an explicit integer matrix $R$. A planar example of
+determinant one shows that even perfect matchings respecting the
+available degrees can miss exponentially many classes. We also give
+bounds on the number of filtration pages needed without the local
+change. The rank assertion for Jones units remains open.
+\end{abstract}
+\maketitle
+
+\section{The deterministic question}
+
+Write $V_K(t)$ for the Jones polynomial with $V_{\U}=1$, and put
+$h(K)=\dim_{\F}\K(K;\F)$, the total reduced Khovanov dimension.
+We call $K$ a \emph{Jones unit} if $V_K=1$. By Kronheimer and
+Mrowka \cite{KM} and universal coefficients, $h(K)=1$ exactly on
+the unknot. Theorem~4.2 of \cite{Rad} formulates a conditional
+probability bound equivalent to $h(K)=1$ for all Jones units.
+Section~\ref{sec:prob} states the bound and explains the equivalence.
+
+Here is the reduction. Let $G$ be a signed Tait graph of a diagram
+of $K$, with negative edge set $M$. We can arrange that $M$ is
+a forest and its complement connects all vertices. For each
+$T\subseteq M$ take the all-positive plane minor
+\[
+ G_T=(G/T)\sm(M\sm T).
+\]
+Write $\tau(G)$ for the number of spanning trees. The construction in
+Sections~\ref{sec:spaces}--\ref{sec:collapse} gives maps $\Delta$
+on a vector space of dimension $\sum_T\tau(G_T)=\tau(G)$.
+Only the maps $T\to T\sm\{e\}$ occur. We prove
+\begin{equation}\label{main}
+ h(K)=\tau(G)-2\rk_{\F}\Delta .
+\end{equation}
+This places the outstanding question in a single differential. There
+are no corrections from longer paths in this cube.
+
+\newpage
+If $V_K=1$, we also have an integral projection $Q$ onto cuts
+with $R=I-2Q_{M,M}$ satisfying
+$\tau(G)=|\det R|$. Thus the missing assertion is
+\begin{equation}\label{goal}
+ \boxed{\displaystyle
+ V_K=1\quad\Longrightarrow\quad
+ 2\rk_{\F}\Delta=|\det(I-2Q_{M,M})|-1 .}
+\end{equation}
+In particular the right side can be computed over the integers
+before forming any chain group. The five-spoke wheel in
+Section~\ref{sec:wheel} illustrates why individual ranks and matching
+conditions do not settle the question. It has $V_K(-1)=1$ and
+$V_K(t)\ne1$.
+
+Spanning-tree models for Khovanov homology already exist
+\cite{CK}. The use of cut and relation spaces is closely related
+to the signed arrangement model of Dancso and Licata \cite{DL}.
+Our aim here is to identify a filtration, a cost for forcing its
+collapse and a test of the resulting rank claim in the setting of
+\cite{Rad}.
+
+\section{The two cut spaces}\label{sec:spaces}
+
+Let $E$ label the $n$ crossings of a rooted knot diagram $D$,
+with writhe signs $\eps_e$ and writhe $w=\sum_e\eps_e$.
+Let $A$ be its binary interlacement matrix. Distinct crossings
+are adjacent when their visits alternate along the traversal circle.
+For the second Jones--Vassiliev coefficient
+$f(F)=[z^2]V_{D^F}(e^z)$, where $D^F$ switches $F$, we have
+\[
+ -\tfrac13\big(f(\{e,k\})-f(\{e\})-f(\{k\})+f(\varnothing)\big)
+ =\eps_e\eps_k A_{e k}\qquad(e\ne k).
+\]
+Indeed the two skein differences give $4-4-4+(-2)^{c-1}$
+before converting signs, where the two oriented smoothings give
+$c=1$ for alternating visits and $c=3$ otherwise \cite{Rad}.
+This is the input from the radius-two switch cube.
+
+\head{The resolution spaces}
+In the smoothing cube let $\beta_e=0$ mean the oriented smoothing.
+The binary labelings of the resulting circles, with the marked circle
+fixed to zero, form the space
+\[
+ H_\beta=\ker(A+\diag\beta).
+\]
+In fact, record the change $x_e$ of the label at each original
+visit to $e$. The two changes agree. The total change strictly between
+the visits is $(Ax)_e$, which must equal $\beta_e x_e$. Conversely
+integrate the bits from the marked arc. Each change occurs twice and
+the equations give exactly the smoothing pairings.
+
+\newpage
+Let $d$ be the smoothing around the black regions. The plane Tait
+graph $G$ has these regions as vertices, with an edge between the
+two black sectors of each crossing. Let $B$ be a reduced oriented
+incidence matrix, with one row removed. Use its reduction modulo two
+unless stated otherwise. Put $r=r(E)$ and
+$r(S)=\rk B_S$ for $S\subseteq E$, with $B_S$ denoting the columns
+on $S$. Set $P=A+\diag d$. Differences of region labels give
+\[
+ \ker P=\cC=\operatorname{im} B^\T,\qquad
+ \ker(I+P)=\cZ=\ker B .
+\]
+Indeed the second checkerboard gives the cuts of the plane dual,
+which are the cycles of $G$. The kernels intersect trivially and
+their dimensions sum to $n$ by Euler's formula. Thus $P^2=P$.
+
+\begin{prop}[Splitting and cross-rank]\label{split}
+For $\beta=d\oplus\one_S$, write $\bar S=E\sm S$. Then
+\begin{align}
+ H_\beta&=U_S\oplus W_S,\qquad
+ U_S=\cC\cap\F^{\bar S},\qquad W_S=\cZ\cap\F^S, \label{split1}\\
+ \dim U_S&=r-r(S),\qquad\dim W_S=|S|-r(S),\\
+ \rk_{\F} A_{\bar S,S}&=r(S)+r(\bar S)-r.\label{cross}
+\end{align}
+Here a coordinate subspace is extended by zero off its support.
+\end{prop}
+\begin{proof}
+The equation $Px=x_S$ says exactly that $x_S$ is a cycle and
+$x_{\bar S}$ a cut. Restricting cuts to $S$ has rank $r(S)$.
+Cycles supported in $S$ form the kernel of $B_S$. For \eqref{cross},
+$x$ supported in $S$ maps to zero under $P_{\bar S,S}$ precisely
+when both $Px$ and $(I+P)x$ are supported in $S$. This gives a
+kernel of dimension $|S|-r(S)+r-r(\bar S)$. Off the diagonal
+$A$ and $P$ agree.
+\end{proof}
+
+\head{Signs}
+Write $M=\{e:\eps_e(-1)^{d_e}=-1\}$, $s=|M|$ and $B_+=E\sm M$.
+The cochain direction changes $\beta_e$ from zero to one for
+positive writhe and reverses it for negative writhe. Thus it adds
+edges of $B_+$ to $S$ and removes edges of $M$. We call these
+the positive and negative \emph{Tait} signs. The integer
+\[
+ \gamma=\rk_{\F} A_{B_+,M}=r(B_+)+r(M)-r
+\]
+is independent of the choice of checkerboard. The deficiency
+$s-\gamma$ is the sum of the negative cycle dimension and the
+rank missing from the positive graph.
+
+
+\newpage
+\section{A local change and a single differential}\label{sec:collapse}
+
+\begin{lem}[Cost of normalization]\label{norm}
+After choosing $s\le n/2$, at most $s-\gamma$ local replacements
+suffice to make $M$ a forest and $B_+$ connected and spanning.
+The diagram then has $n+3(s-\gamma)\le 5n/2$ crossings if all
+the specified replacements are used. The knot is unchanged.
+\end{lem}
+\begin{proof}
+Switching the checkerboard complements $M$, so the choice of $s$
+is possible. Select $\gamma$ independent columns of $A_{B_+,M}$
+with index set $I$. No nonzero cut or cycle is supported in $I$,
+since its image under $P$ would vanish on $B_+$. Thus $I$ is a
+forest and $E\sm I$ spans a connected graph.
+
+Replace each edge $uv\in M\sm I$ inside its crossing disk by a
+positive edge $uv$ in parallel with a path consisting of one
+negative edge $uz$ and a pair of parallel positive edges $zv$.
+Use a fresh $z$ for each disk.
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+\node[vert,label=left:$u$] (a) at (0,0) {};
+\node[vert,label=right:$v$] (b) at (2,0) {};
+\draw[minus] (a)--node[above]{$-$}(b);
+\node at (3.4,0.06) {$\longrightarrow$};
+\node[vert,label=left:$u$] (u) at (4.9,-.47) {};
+\node[vert,label=right:$v$] (v) at (8,-.47) {};
+\node[vert,label=above:$z$] (z) at (6.45,.55) {};
+\draw[plus] (u)--node[below]{$+$}(v);
+\draw[minus] (u)--node[above left,inner sep=1pt]{$-$}(z);
+\draw[plus] (z) to[bend left=17] node[above right,inner sep=1pt]{$+$}(v);
+\draw[plus] (z) to[bend right=17] node[below left,inner sep=1pt]{$+$}(v);
+\end{tikzpicture}
+\end{center}
+\noindent To check the tangle, choose terminals
+so that parallel unit edges give the integer tangle, with the
+positive Tait edge assigned fraction $1$. Reciprocal tangles
+exchange the two checkerboard operations of series and parallel
+by a quarter turn and a mirror. The network is the continued fraction
+\[
+ [1,-1,2]=1+\frac{1}{-1+1/2}=-1 .
+\]
+More explicitly the inner parallel pair represents $2$, the
+reciprocal of the series branch is the sum of $-1$ and $1/2$,
+and the outer edge adds $1$. The classification of rational tangles
+\cite{KL} gives the isotopy relative to the four boundary points.
+Changing the sign convention mirrors both tangles. The argument is
+local even if the terminals lie in the same exterior region.
+
+Each new negative edge has a private leaf in the negative graph.
+The positive edges connect all old vertices by $E\sm I$ and attach
+each new vertex. There are three extra crossings per replacement.
+\end{proof}
+
+\head{The two differentials}
+In the reduced quotient convention the state group is
+$\Lambda H_\beta^*$. A merge restricts to the hyperplane $x_e=0$.
+A split wedges a lift with the coordinate $x_e$. In circle variables
+this identifies the two merged variables and sends
+$1\mapsto X_1+X_2$, $X\mapsto X_1X_2$ on a split, setting the
+marked variable to zero. These are the reduced Khovanov maps
+over $\F$, so their sum squares to zero.
+
+\newpage
+Apply exterior duality to $W_S^*$ in \eqref{split1}. The unique
+nonzero top form over $\F$ identifies degree $\dim W_S-b$ in
+$\Lambda W_S^*$ with degree $b$ in $\Lambda W_S$. The state
+summands are now
+\[
+ C_S^{a,b}=\Lambda^a U_S^*\otimes\Lambda^b W_S,\qquad
+ U_S^*=\F^r/\langle b_e:e\in S\rangle ,
+\]
+where $b_e$ is the incidence column. Write $T=S\cap M$,
+$u=|T|$, $i=|S\cap B_+|$, $g=a-b$ and $q=g+u$.
+The cochain height before normalization is $i+s-u$.
+\begin{itemize}
+\item Addition uses the quotient on $U^*$ and the inclusion on
+$W$, taking exterior powers. It preserves $a,b$.
+\item Removal of a bridge of $G[S]$ lifts and wedges with $b_e$
+in the restored quotient. Other removals contract $W_S$ by the
+edge coordinate $x_e$. These maps change $(a,b)$ by $(1,0)$
+or $(0,-1)$, respectively.
+\end{itemize}
+Indeed adding an edge either kills one cut coordinate or creates
+one cycle coordinate. On dualizing the cycle factor a split
+becomes inclusion and a merge becomes contraction. Both parts of
+the differential preserve $q$.
+
+\begin{lem}[All-positive calculation]\label{pos}
+For a binary column configuration of rank $r'$ in its span,
+the all-adding complex has homology only where $i+a-b=r'$.
+The dimension in bidegree $(a,b)$ is
+$[X^aY^b]\mathcal T(X,Y)$, where the Tutte polynomial is
+\[
+ \mathcal T(X,Y)=
+ \sum_{S}(X-1)^{r'-r(S)}(Y-1)^{|S|-r(S)} .
+\]
+The dimension polynomial in $i$ is $x^{r'}\mathcal T(x^{-1},x)$.
+\end{lem}
+\begin{proof}
+Induct from the empty configuration. A coloop splits off a
+one-variable quotient $\Lambda\F\to\F$, leaving the source
+generator at $(i,a,b)=(0,1,0)$. A loop splits off the inclusion
+$\F\to\Lambda\F$, leaving the target generator at $(1,0,1)$.
+For an ordinary edge the states containing it give the contraction
+subcomplex with $i$ shifted up by one. The quotient is deletion.
+Indeed contraction quotients the column span by $b_e$, and projecting
+cycles off $e$ gives exactly the new relations since $b_e\ne0$.
+Both homologies lie on $i+a-b=r'$. The connecting map raises $i$
+at fixed $a,b$ and vanishes. The dimensions therefore obey
+deletion--contraction with loop factor $Y$ and coloop factor $X$,
+as does the displayed subset sum.
+\end{proof}
+
+\newpage
+\begin{thm}[The remaining differential]\label{collapse}
+Suppose $M$ is a forest and $B_+$ connects all vertices.
+For $T\subseteq M$ put $L_{i,T}=H^i_+(G_T)$, taking the
+all-adding homology of Lemma~\ref{pos}. Let $\Delta_i$ on
+$D_i=\bigoplus_T L_{i,T}$ be the sum of maps induced by negative
+edge removals. Set
+\[
+ b_i=\dim D_i,\qquad
+ \chi_i=\sum_T(-1)^{|T|}\dim L_{i,T},\qquad
+ j_0=(3w-n+2s-2r)/4 .
+\]
+Then $\Delta_i^2=0$, and
+\begin{align}
+ \dim L_{i,T}&=[x^i]\,x^{r-|T|}\mathcal T_{G_T}(x^{-1},x),
+ &\sum_i b_i&=\tau(G),\label{dimformula}\\
+ h_{j_0+i}(K)&=b_i-2\rk_{\F}\Delta_i,
+ &[t^{j_0+i}]V_K&=(-1)^{w+r+i}\chi_i .\label{rankformula}
+\end{align}
+Here $h_j$ sums reduced homology dimensions at Jones exponent $j$
+over the cohomological degrees. The Jones variable uses $V_{\U}=1$.
+\end{thm}
+\begin{proof}
+Filter by $u\le l$, so $d_0$ adds positive edges. For a fixed $T$,
+contracting the independent columns of $T$ identifies the quotient
+and the cycle spaces with those for $G_T$. The positive edges span
+the remaining rank $r-|T|$. By Lemma~\ref{pos} the first page
+has $q=r-i$. The first differential is induced by removal. A
+differential $d_k$ dropping $u$ by $k$ must change $i$ by $1-k$
+to raise height by one. Since it preserves $q$, it vanishes for
+$k\ge2$. This finite filtration gives the dimension of homology
+on page two. At $x=1$ the subset formula counts bases. Each tree
+of $G$ with negative part $T$ corresponds to one tree of $G_T$,
+giving \eqref{dimformula}.
+
+For the gradings let $v=t^{-1/4}$, $k_S=r+|S|-2r(S)$,
+and let $\ell=a+\dim W_S-b$ be the original exterior degree.
+In the normalized bracket the sign of this summand is
+$(-1)^{w+k_S}$, and its $v$-exponent is
+\[
+ -3w+n-2(i+s-u)-2k_S+4\ell
+ =-3w+n-2s-2r+4q .
+\]
+This follows by expanding $(-v^2-v^{-2})^{k_S}$ in exterior
+degrees. The exponent is constant along the differential, and
+the sign reverses. Substituting $q=r-i$ on the first page gives
+\eqref{rankformula}. Since $V_K(1)=1$ the shift $j_0$ is integral.
+\end{proof}
+
+
+
+\head{Without normalization}
+On an arbitrary diagram, put $c=r-i-q$. At fixed $T$ the positive
+complex has a fixed cut subspace of dimension
+$\alpha=r-r(B_+\cup T)$ and a fixed cycle subspace of dimension
+$\lambda=|T|-r(T)$. Indeed for the cuts, split the span of all
+columns as the span of $B_+\cup T$ plus a complement, which
+survives every quotient. For cycles project relations off $T$.
+The kernel consists of relations on $T$. A fixed linear right
+inverse on the span of $T$ lifts dependencies modulo that span
+back to relations. Both splittings respect additions. Applying
+Lemma~\ref{pos} to the remaining minor of rank $r-\alpha-r(T)$
+gives $-\lambda\le c\le\alpha$ on $E_1$.
+Since $d_k$ raises $c$ by $k-1$, the bounds $\lambda\le s-r(M)$
+and $\alpha\le r-r(B_+)$ force $d_k=0$ for $k>1+s-\gamma$.
+
+\newpage
+\section{An integral target from the same cuts}\label{sec:integral}
+
+Set $\sigma_e=\eps_e(-1)^{d_e}$, $\Sigma=\diag(\sigma)$.
+Use the integer incidence matrix $B$ and define
+\[
+ L=B\Sigma B^\T,\quad Q=B^\T L^{-1} B\Sigma,\quad
+ D_F=V_{D^F}(-1).
+\]
+The matrix $L$ is invertible modulo two because cuts and cycles
+intersect trivially. In particular its integer determinant is odd.
+The rational projection $Q$ has reduction $I+P$ modulo two.
+
+\begin{prop}\label{integer}
+We have $|D_\varnothing|=|\det L|$. If $|D_\varnothing|=1$,
+then $Q$ is integral and
+\begin{equation}\label{tree}
+ \det L\cdot\det\big(I+(x-1)Q_{M,M}\big)
+ =\sum_{T\subseteq M}(-x)^{|T|}\tau(G_T)
+\end{equation}
+for a normalized diagram. For all knot diagrams and all $e\ne f$,
+\begin{equation}\label{square}
+ \eps_e\eps_f(D_eD_f-D_\varnothing D_{ef})
+ =4\big(b_e^\T\operatorname{adj}(L)b_f\big)^2 .
+\end{equation}
+The integer being squared reduces to $A_{ef}$ modulo two.
+\end{prop}
+\begin{proof}
+At $v=\exp(\pi\mathrm i/4)$, only states with $k_S=0$ survive.
+These are the trees by \eqref{split1}. Their terms are a common
+phase $(-1)^wv^{-3w+n-2s}(-\mathrm i)^r$ times
+$\prod_{e\in S}\sigma_e$. By Cauchy--Binet the signed sum is
+$\det L$, since the maximal incidence minors are zero or $\pm1$.
+Scaling negative weights by $x$ and using the determinant lemma
+gives \eqref{tree}. At $x=-1$ this counts all trees.
+
+A switch at $e$ multiplies the common phase by
+$v^{6\eps_e-2\sigma_e}=(-1)^{1+d_e}$. Applying the same
+determinant lemma to a switch set $F$ gives
+\[
+ \det(I-2Q_{F,F})=\prod_{e\in F}(-1)^{1+d_e}\,
+ D_F/D_\varnothing .
+\]
+Subtract the two-edge identity from the product of the one-edge
+identities to obtain \eqref{square}. The parity follows from
+$Q\bmod2=I+P$. Integrality follows by the adjugate formula.
+\end{proof}
+
+Taking $x=-1$ proves the determinant claim in \eqref{goal}.
+For comparison, the abstract 14-coordinate example of \cite[\S5]{Rad}
+has $D_\varnothing=1$, $D_0=-15$, $D_1=-3$, $D_{01}=13$
+and opposite signs at $0,1$. The left side of \eqref{square} is
+$-32$. Thus even two-switch determinant data exclude that example.
+
+
+\head{What integrality buys}
+If $|D_\varnothing|=1$, then over every field and every $S$,
+\[
+ \rk Q_{\bar S,S}=r(S)+r(\bar S)-r.
+\]
+Indeed $Q$ is a projection onto the cuts. The image of the
+$S$-columns has dimension $r(S)$ since $L$ is unimodular and
+incidence ranks are field independent. Its part supported on
+$S$ consists of all cuts supported there, since $Q$ fixes them.
+This subtracts $r-r(\bar S)$. In particular the nonzero Smith
+factors of $Q_{\bar S,S}$ are all one.
+
+\newpage
+\section{What the individual ranks miss}\label{sec:wheel}
+
+Let $K$ be the knot given by the signed medial diagram of a five-spoke wheel.
+The spokes are positive and the rim is negative. Its medial
+projection has one component, as can also be checked by following
+the strands of the closed braid $(\sigma_1\sigma_2)^5$.
+Take rim vertices $1,\ldots,5$ in cyclic order, with center $0$.
+Apply Lemma~\ref{norm} just to edge $51$, changing $51$ to positive
+and adding negative $56$ and two positive copies of $61$.
+The normalized graph has $n=13$, $r=6$, $s=5$, $w=9$ and $j_0=3$.
+
+\begin{center}
+\begin{tikzpicture}[scale=.86,font=\small]
+\foreach \c in {0,5.3}{
+\begin{scope}[shift={(\c,0)}]
+\node[vert,label=below:$0$] (c) at (0,0) {};
+\foreach \i in {1,2,3,4,5}{
+\pgfmathtruncatemacro{\a}{72*\i-126}
+\node[vert,label={\a:$\i$}] (n\i) at (\a:1.49) {};
+\draw[plus] (c)--(n\i);
+}
+\foreach \i/\j in {1/2,2/3,3/4,4/5}{\draw[minus] (n\i)--(n\j);}
+\ifdim \c pt>0pt
+\node[vert,label=below:$6$] (z) at (0,-2.16) {};
+\draw[plus] (n5)--(n1);
+\draw[minus] (n5)--(z);
+\draw[plus] (z) to[bend left=16] (n1);
+\draw[plus] (z) to[bend right=16] (n1);
+\else
+\draw[minus] (n5)--(n1);
+\fi
+\end{scope}}
+\node at (2.65,0) {$\longrightarrow$};
+\end{tikzpicture}
+
+{\small Solid edges are positive and dashed edges are negative.}
+\end{center}
+The normalized diagram gives
+\[
+ V_K=t^4+t^6-t^{10},\qquad V_K(-1)=1,\qquad
+ \tau(G)=495,\qquad \rk_{\F}\Delta=244 .
+\]
+
+\head{Two possible pairing tests}
+At a fixed Jones exponent $j$, divide $D_{j-j_0}$ according to
+the parity of $|T|$. Its two dimensions differ by $|\chi_{j-j_0}|$
+in absolute value. The rank of a square-zero odd map cannot exceed
+the smaller dimension, because the image in each part lies in the
+kernel there. We test two additional upper bounds.
+\begin{enumerate}
+\item In homogeneous bases, join opposite parities whenever the
+corresponding entry of $\Delta$ in either direction is nonzero.
+Let $m_j$ be the maximum matching size.
+\item Group by $(T,a,b)$ at fixed $j$. Use each group's dimension
+as its vertex capacity and each individual block rank as its
+edge capacity. Orient the resulting bipartite network from odd to
+even regardless of the original direction. Let $f_j$ be the
+maximum integral flow.
+\end{enumerate}
+Both bound the rank from above. For the first, put a vertex cover
+of the support first in the basis. If the cover has size $c$, the
+matrix outside its rows and columns vanishes. In block form write
+$\Delta=\left(\begin{smallmatrix}A&B\\ C&0\end{smallmatrix}\right)$.
+Then $CB=0$, $CA=0$ by $\Delta^2=0$. The image in the cover
+lies in $\ker C$, and its projection off the cover has dimension
+$\rk C$. Hence $\rk\Delta\le c$. Apply bipartite matching duality.
+For the second bound a minimum cut may pay for vertices and for
+the uncovered blocks. We give the rank argument on the next page.
+
+\newpage
+Let $U$ be the paid vertex space of dimension $c$ and write the
+matrix as $\left(\begin{smallmatrix}A&B\\ C&D\end{smallmatrix}\right)$
+on $U$ and its complement. Then $\rk D$ is at most the total cost
+of the uncovered blocks. The subspace of $\operatorname{im}\Delta$
+lying in $U$ has dimension at most $c-\rk C$ since $\Delta^2=0$.
+The projection onto the complement has dimension at most
+$\rk C+\rk D$. This gives $\rk\Delta\le c+\rk D$. The minimum
+cut characterization of integral flow proves the bound.
+
+\begin{prop}[A planar failure of both pairing tests]\label{wheel}
+For the normalized wheel both tests attain the smaller parity
+dimension at every $j$. The actual differential misses it by one
+at each of $j=7,9$.
+\end{prop}
+\begin{proof}
+The finite computation is given in \texttt{JVP\_planar\_check.py}.
+Here $b=b_{j-j_0}$ and $\rho=\rk\Delta_{j-j_0}$.
+\begin{center}\small
+\begin{tabular}{rrrrrrr}
+\toprule
+$j$&$b$&$[t^j]V_K$&$m_j$&$f_j$&$\rho$&$h_j$\\
+\midrule
+3&30&0&15&15&15&0\\
+4&31&1&15&15&15&1\\
+5&68&0&34&34&34&0\\
+6&87&1&43&43&43&1\\
+7&78&0&39&39&38&2\\
+8&90&0&45&45&45&0\\
+9&60&0&30&30&29&2\\
+10&35&$-1$&17&17&17&1\\
+11&16&0&8&8&8&0\\
+\bottomrule
+\end{tabular}
+\end{center}
+For reproducibility, compute $P$ by projecting coordinate vectors
+along the cut basis to the cycle basis. Its diagonal gives $d$.
+For each $S$, use the free coordinate classes of
+$\F^E/\operatorname{row}(P+\diag\one_S)$ and all their exterior
+monomials. Form the positive and negative differential columns
+by the quotient and wedge rules. Extend a basis of positive
+boundaries to one of positive cycles by binary elimination.
+Reduce the negative images of the added vectors modulo boundaries
+in this basis to obtain $\Delta$. Match entries by augmenting paths
+and compute block capacities by a second binary elimination.
+The script also checks \eqref{dimformula} for each $T$, computes
+the full differential independently on $53{,}871$ generators and
+verifies that its square is zero. The matching refers to the
+specified bases. The block capacities are basis independent.
+\end{proof}
+
+\newpage
+\begin{cor}[Exponential loss in a zero coefficient]\label{power}
+For every odd $l\ge1$, on the connected sum of $l$ normalized
+wheels, at the single degree $7l$ both pairing tests allow
+complete cancellation, yet
+\[
+ [t^{7l}]V_{K^{\#l}}=0,\qquad h_{7l}(K^{\#l})\ge 2^l .
+\]
+\end{cor}
+\begin{proof}
+Connected sum at the marked arc makes the reduced complex a tensor
+product. The positive homology and induced differentials tensor
+likewise by the field K\"unneth formula. The summed graph is a
+one-vertex union and retains the forest and connectivity properties.
+The polynomial has only even powers. Tensoring the two classes
+at degree seven gives the lower bound.
+
+Split the tensor product by the individual degrees $(j_1,\ldots,j_l)$.
+Every tuple summing to $7l$ contains an odd degree. Use the first
+such position and the perfect support matching there, leaving all
+other basis vectors fixed. This pairs every generator. For the flow
+test repeat the integral pairing of blocks in that position for
+each choice of spectator basis vectors. This respects all capacities
+because an edge changes just one factor, and on the spectators it
+is the identity. Even if we group by total $(a,b)$, the individual
+edge maps are direct sums over spectator gradings and their ranks
+add. Thus the flows combine.
+\end{proof}
+
+This rules out saturation based solely on those local pairing
+conditions at a vanishing coefficient, even in the presence of
+integral complementary projections. It leaves open a proof using
+all coefficients of a Jones unit together.
+
+\head{A single central degree suffices for the global question}
+Write $\beta_{p,j}$ for the dimension in normalized cohomological
+degree $p=i+s-|T|-(n-w)/2$ and Jones degree $j=j_0+i$.
+Put $D(K)=K\#\overline K$, with $\overline K$ the mirror.
+Duality and the tensor product give
+\begin{equation}\label{center}
+ [t^0]V_{D(K)}=\sum_j([t^j]V_K)^2,\qquad
+ \beta_{0,0}(D(K))=\sum_{p,j}\beta_{p,j}(K)^2\ge h(K).
+\end{equation}
+Indeed mirroring pairs complementary exterior degrees and reverses
+both normalized gradings. Thus \eqref{goal} for all knots is
+equivalent to the implication
+\[
+ [t^0]V_{D(K)}=1\quad\Longrightarrow\quad
+ \beta_{0,0}(D(K))=1 .
+\]
+The first equality in \eqref{center} forces a signed monomial,
+hence $V_K=1$ by $V_K(1)=1$ and $V'_K(1)=0$. Conversely, detection
+makes $K$ and its double unknotted. On the normalized double only
+the two maps adjacent to $p=0$ at $j=0$ enter this last test.
+
+
+\newpage
+\section{The logarithmic test on the original diagrams}\label{sec:prob}
+
+Sample nonempty rooted reduced spherical knot shadows with mass
+$48^{-N}/W$ per shadow, where $N$ is its crossing count and $W$
+normalizes the law. From the descending resolution relative to the
+root switch each crossing independently with probability
+$p=1/\log(m+2)$. For $m$ independent outcomes $X_k$ form the sum
+$Y_m=X_1\#\cdots\# X_m$. Write
+\[
+ C=2\E[N2^N],\qquad d_m=\lceil(C+1)mp/\log 2\rceil,\qquad
+ H_m=h(Y_m)=\prod_k h(X_k).
+\]
+Denote by $J$ the event $V_{Y_m}=1$ and by $Z$ the event
+$V_{Y_m}\equiv1\bmod(t-1)^{d_m+1}$. The allowances are
+\[
+ a_m=m\exp\big(-(\log\log(m+2))^2\big)
+ \quad\text{or}\quad a_m=m^{1-\delta}\qquad(0<\delta<1).
+\]
+The question of \cite[Theorem 4.2]{Rad} is whether
+\begin{equation}\label{test}
+ \Pr(H_m\le e^{a_m}\mid Z)\ge e^{-a_m}
+ \qquad\text{for infinitely many }m.
+\end{equation}
+The normalized graphs in this paper are constructed \emph{after}
+sampling. Neither the measure nor the switch coordinates are
+transported to a new shadow.
+
+\head{Why a single failure matters}
+The number of rooted shadows of size $N$ is at most $4N12^N$
+by medial encoding and the planar map count \cite{Tu}. The two
+conditional laws given $J$ and $Z$ differ in total variation
+by at most $e^{-mp}$ for large $m$ \cite[Lemma 4.1]{Rad}.
+For clarity, let $R=N\one_{\{V_X\ne1\}}$ and $j=\Pr(V_X=1)$.
+Descending diagrams are unknots, so
+$\E 2^R\le j+p\E[N2^N]$ and $j\to1$. The event $J$ requires
+every factor to be a unit by Laurent factorization and normalization.
+On $Z\sm J$ we must have $\sum_k R_k\ge d_m$. Indeed after
+unit factors are removed, the Jones span is at most the remaining
+crossing count, and a nonzero Laurent polynomial with $l$ terms
+has multiplicity at most $l-1$ at one by Vandermonde. Apply this
+to $V-1$. Since $J\subseteq Z$, the distance is at most
+$2^{-d_m}(\E 2^R/j)^m\le e^{-mp}$.
+
+If a nontrivial unit exists, a fixed reduced diagram of it at
+$r_0$ switches has conditional probability at least $c p^{r_0}$
+in each independent factor given $J$. Its count has binomial mean
+$\mu\ge c m p^{r_0}\gg a_m$ and each copy contributes $h\ge3$,
+by odd parity and unknot detection. A binomial lower-tail estimate
+gives probability at most $e^{-\mu/8}+e^{-mp}$ in \eqref{test}.
+Conversely detection gives probability at least $1-e^{-mp}$.
+
+\newpage
+\head{A quantitative obstruction before normalization}
+On a diagram $D$ let $R_l(D)$ be the smaller total dimension of page
+$E_l$ for the two checkerboards, with $d_0$ the adding differential.
+Use the sampled diagram without any preliminary moves. Set
+$R_{l,m}=\prod_k R_l(X_k)$ and $L_m=\log(m/a_m)$.
+
+\begin{thm}\label{pages}
+Let $l=l(m)\ge1$ be an integer and $0<\eta<1$.
+\begin{enumerate}
+\item If $l\le(1-\eta)L_m/(2\log48)$ for all large $m$, then
+\[
+ \Pr(R_{l,m}\le e^{a_m}\mid Z)\le\exp(-\omega(a_m)),
+\]
+where the exponent divided by $a_m$ tends to $-\infty$.
+\item If $l\ge(1+\eta)L_m/(2\log4)$ for all large $m$, then
+\eqref{test} with $R_{l,m}$ in place of $H_m$ is equivalent to
+Jones unknot detection.
+\end{enumerate}
+\end{thm}
+\begin{proof}
+For the lower obstruction take the descending unknot resolution
+of the reduced shadow of a closed two-braid on $2k+1$ crossings.
+The parallel-edge Tait graph has $t$ positive and $s$ negative
+edges, $\{s,t\}=\{k,k+1\}$, since the first traversal alternates
+between the strands. For the other checkerboard we may first
+mirror the diagram. In fact simultaneous mirroring and checkerboard
+exchange complements $S$ and keeps $M$ fixed. The complexes are
+dual by the top exterior pairing with $u$ replaced by $s-u$.
+Their page dimensions agree. Thus it suffices to treat the parallel
+graph for both sign counts.
+
+For $T\ne\varnothing$ the cut part is zero and the relation space
+splits into a fixed $(|T|-1)$-space and one free cycle for each
+chosen positive edge, using any fixed edge of $T$ to close it.
+Lemma~\ref{pos} for $t$ loops puts all first-page generators at
+$i=t$, height $t+s-|T|$, with
+\[
+ q=|T|-t-b',\qquad 0\le b'\le |T|-1.
+\]
+At $T=M$ the class with $b'=0$ has no incoming maps. No $d_a$
+with $1\le a<s$ can leave it since the target has $q\le s-a-t$.
+At $T=\varnothing$, the cut generator at $i=0$ survives $d_0$
+since adding any edge kills it. It has height $s$ and no outgoing
+maps on later pages. Any possible source for $d_a$, $1\le a<s$,
+has height $t+s-a\ge t+1\ge s$, too high to hit it.
+Thus both classes survive to $E_s$. The final dimension is one,
+so $d_s\ne0$ and every page through $E_s$ has dimension at least
+three by parity. This gives $R_l\ge3$ whenever $l\le k$.
+
+\newpage
+Take $k=l$. The mass of one prescribed rooted example with no
+switches is $W^{-1}48^{-2l-1}(1-p)^{2l+1}\gg48^{-2l}$ in the
+first regime, since $l=O(\log m)$. Conditioning on $J$ only
+increases its per-factor probability. Its expected count is
+at least a constant times $m48^{-2l}\gg a_m$ with ratio tending to
+infinity. As above the binomial tail and the comparison with $Z$
+prove the first claim.
+
+For the second claim, $h(D)\le R_l(D)\le3^N$. The last inequality
+counts pairs $(\beta,x)$ with $(A+\diag\beta)x=0$, using at most
+$2^{N-|\operatorname{supp}x|}$ choices for each $x$. If $N<2l$
+one checkerboard has $s<l$, so $R_l(D)=h(D)$. Assuming detection,
+every factor given $J$ has $h=1$. Hence
+\[
+ \E[\log R_{l,m}\mid J]
+ \le \frac{m\log3}{j}\E[N\one_{\{N\ge2l\}}]
+ =O(m l^2 4^{-2l})=o(a_m)
+\]
+by the shadow count and the stated lower bound on $l$.
+Markov's inequality and the comparison with $Z$ give conditional
+probability tending to one. The converse follows from $H_m\le R_{l,m}$
+and \eqref{test}.
+\end{proof}
+
+The relevant scale for this unmodified filtration is therefore
+$(\log\log m)^2$ for the first allowance and $\log m$ for the
+power allowance, up to constants. Lemma~\ref{norm} removes the
+page obstruction. The remaining difficulty is the rank of the
+combined maps in \eqref{goal}. No estimate above proves that
+rank for Jones units.
+
+\head{Reproduction}
+Run \texttt{python3 JVP\_planar\_check.py} with Python 3.10 or
+later and assertions enabled. It uses only the standard library.
+Besides the wheel it checks the obstruction \eqref{square} in
+69 of 91 pairs of the binary example and the last nonzero
+differentials of the two-braid examples for $1\le k\le5$.
+
+\begingroup\small\raggedright
+\begin{thebibliography}{9}
+\bibitem{CK} A. Champanerkar and I. Kofman,
+\href{https://arxiv.org/abs/math/0607510}{\emph{Spanning trees and
+Khovanov homology}}, arXiv:math/0607510.
+\bibitem{DL} Z. Dancso and A. Licata,
+\href{https://arxiv.org/abs/1205.2784}{\emph{Odd Khovanov homology
+for hyperplane arrangements}}, arXiv:1205.2784.
+\bibitem{KL} L. H. Kauffman and S. Lambropoulou,
+\href{https://arxiv.org/abs/math/0311499}{\emph{On the classification
+of rational tangles}}, arXiv:math/0311499.
+\bibitem{KM} P. B. Kronheimer and T. S. Mrowka,
+\href{https://arxiv.org/abs/1005.4346}{\emph{Khovanov homology is
+an unknot-detector}}, Publ. Math. IHES \textbf{113} (2011), 97--208.
+\bibitem{Tu} W. T. Tutte, \emph{A census of planar maps},
+Canad. J. Math. \textbf{15} (1963), 249--271.
+\bibitem{Rad} \href{https://github.com/crypsis3301/Jones-Vassiliev-Polynomial/blob/dfb7f263aa488a0068369348bbd75cfd551280dc/Detection/15-radius/JVP_radius.pdf}{\emph{Quadratic Jones data and the logarithmic unknot test}},
+working manuscript, \S\S1--5.
+\end{thebibliography}
+\endgroup
+\end{document}
