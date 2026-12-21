@@ -1,6 +1,6 @@
 # Jones–Vassiliev Polynomial
 
-Twenty-two research drafts explore what the finite Jones–Vassiliev expansion (JVP) tells us about knots. They study which coefficient lists occur, how the coefficients vary across a knot shadow, what 4-moves can preserve, and how hard it is to compute Jones derivatives. The [detection drafts](Detection/README.md) give sharp finite-order tests for specific families, bound the number of unknot resolutions on every shadow, and relate the general conjecture to the growth of diagram counts.
+Twenty-three research drafts explore what the finite Jones–Vassiliev expansion (JVP) tells us about knots. They study which coefficient lists occur, how the coefficients vary across a knot shadow, what 4-moves can preserve, and how hard it is to compute Jones derivatives. The [detection drafts](Detection/README.md) give sharp finite-order tests for specific families, bound the number of unknot resolutions on every shadow, and relate the general conjecture to the growth of diagram counts.
 
 | Draft | Manuscript | Verification programs |
 | --- | --- | --- |
@@ -26,6 +26,7 @@ Twenty-two research drafts explore what the finite Jones–Vassiliev expansion (
 | [Planar cut spaces and the logarithmic rank test for the Jones polynomial](Detection/README.md#planar-cut-spaces-and-the-mirror-double) | [PDF](Detection/16-planar/JVP_planar.pdf) · [TeX](Detection/16-planar/JVP_planar.tex) | [JVP_planar_check.py](Detection/16-planar/JVP_planar_check.py) |
 | [What the Jones identity forces on a mirror double](Detection/README.md#what-the-jones-identity-forces-on-a-mirror-double) | [PDF](Detection/17-mirror/JVP_mirror.pdf) · [TeX](Detection/17-mirror/JVP_mirror.tex) | [JVP_mirror_check.py](Detection/17-mirror/JVP_mirror_check.py) |
 | [Simultaneous saddle maps and the seven-factor antisymmetrizer](Detection/README.md#simultaneous-saddle-maps-and-the-seven-factor-antisymmetrizer) | [PDF](Detection/18-antisymmetrizer/JVP_A7.pdf) · [TeX](Detection/18-antisymmetrizer/JVP_A7.tex) | [JVP_A7_check.py](Detection/18-antisymmetrizer/JVP_A7_check.py) |
+| [Planar cut products and the two pairing ranks for the Jones unknot problem](Detection/README.md#planar-cut-products-and-the-two-pairing-ranks) | [PDF](Detection/19-pairings/JVP_pairings.pdf) · [TeX](Detection/19-pairings/JVP_pairings.tex) | [JVP_pairings_check.py](Detection/19-pairings/JVP_pairings_check.py) |
 
 **Status.** These are working manuscripts. The summaries below describe the claims and proofs in the drafts. The programs reproduce specified calculations. Independent review of the arguments and their priority remains welcome.
 
@@ -179,9 +180,15 @@ The [draft](Detection/17-mirror/JVP_mirror.pdf) also derives an exact balance be
 
 [Corollary 4.5](Detection/18-antisymmetrizer/JVP_A7.pdf) reduces the test to two bilinear pairings on one copy of the planar complex. At least one pairing must have rank at most two. Proving this bound for every knot with Jones polynomial one would establish unknot detection. The bound remains open.
 
+## 23. Planar cut products and the two pairing ranks for the Jones unknot problem
+
+[Draft 19 in Detection](Detection/README.md#planar-cut-products-and-the-two-pairing-ranks) encodes all negative saddle maps and the image of the Bar–Natan differential using two polynomials built from the primal and dual cut spaces. [Theorem 5.2](Detection/19-pairings/JVP_pairings.pdf#page=13) bounds the smaller pairing rank by counting intervals compatible with the full Jones polynomial.
+
+The choice of monomial order matters. On a family of reduced unknot diagrams, six fixed orders together admit exponentially many intervals even though both ranks vanish. Changing the order in one local degree certifies rank zero throughout the family. The universal bound of two remains open.
+
 ## Reproducing the computations
 
-Run the following from the repository root with Python 3.11 or 3.12. The programs in `02-shadow-bounds/` use NumPy. The connected-sum and multiple-cut checks use SymPy. The final braid search needs a C++17 compiler. Keep assertions enabled in all twenty-three Python scripts and the C++ program. No knot tables or external data files are needed.
+Run the following from the repository root with Python 3.11 or 3.12. The programs in `02-shadow-bounds/` use NumPy. The connected-sum and multiple-cut checks use SymPy. The final braid search needs a C++17 compiler. Keep assertions enabled in all twenty-four Python scripts and the C++ program. No knot tables or external data files are needed.
 
 ```bash
 python3 -m venv .venv
@@ -211,6 +218,7 @@ python Detection/15-radius/JVP_radius_check.py --shell
 python Detection/16-planar/JVP_planar_check.py
 python Detection/17-mirror/JVP_mirror_check.py
 python Detection/18-antisymmetrizer/JVP_A7_check.py --full
+python Detection/19-pairings/JVP_pairings_check.py
 g++ -O3 -std=c++17 Detection/13-twists-and-cuts/JVP_width_one_braids.cpp -o /tmp/jvp_width_one_braids
 /tmp/jvp_width_one_braids
 ```
@@ -240,10 +248,11 @@ The first six programs were tested with Python 3.12 and NumPy 2.3.5. The detecti
 | Planar cut spaces | The normalized wheel on 13 edges, integral determinant identities, and filtration pages for closed two-braids through 11 crossings. |
 | Mirror double | Torsion identities on 120 examples, three-braid formulas, a 7,413-generator planar complex and weighted permutation traces. |
 | Seven-factor antisymmetrizer | Pairing ranks, permutation sums, formal changes of maps and marked filtrations. The full run includes a 16-crossing unknot with 1,465,737 generators. |
+| Planar cut products | Pairing ranks, interval bounds, the effect of changing monomial order and a signed determinant test that excludes the abstract binary example from plane graphs. |
 
 ## Rebuilding the papers
 
-Each TeX source contains its bibliography. To rebuild the default PDFs for all twenty-two manuscripts with [Tectonic](https://tectonic-typesetting.github.io/), run the following from the repository root.
+Each TeX source contains its bibliography. To rebuild the default PDFs for all twenty-three manuscripts with [Tectonic](https://tectonic-typesetting.github.io/), run the following from the repository root.
 
 ```bash
 for paper in 0*/*.tex Detection/*/*.tex

@@ -1,6 +1,6 @@
 # Jones–Vassiliev coefficients and unknot detection
 
-How many coefficients of the Jones–Vassiliev polynomial (JVP) suffice to recognize the unknot? The first two drafts give **sharp cutoffs of four and eight** for specific knot families. The third studies the critical series for Jones unknot detection. Its two companions give a lower bound on the number of unknot resolutions on every shadow and compare the growth rates of diagrams passing finite and full Jones tests. The sixth draft relates the logarithmic average to a comparison of crossing signs at a bigon. The seventh studies how the sampling law affects conditional limits on reduced shadows. The eighth treats two switches from a descending diagram and gives a geometric restriction at arbitrary switch distance. The ninth extends the geometric reduction to cuts spanned by any number of switched intervals. The tenth explains the role of minimality and gives examples where every cut fails despite agreement to arbitrarily high finite order. Drafts 11 and 12 bound the data needed at a cut and give a sublinear order bound at fixed switch count. Draft 13 separates internal turns from terminal twists and tests geometric realizability at width one. Draft 14 brings the asymptotic results together and identifies the topological input for each bound. Draft 15 reconstructs the reduced Khovanov dimension from quadratic data on the shadow cube and gives a rank criterion for the logarithmic limit. Draft 16 uses complementary planar cut spaces to reduce the computation to a single differential and identifies a test in one bidegree of a mirror double. Draft 17 proves a rank gap for the mirror double and derives constraints on its Bar–Natan torsion. Draft 18 reduces the seven-factor homotopy test to two pairings on a single planar complex. The general Jones unknot conjecture remains open.
+How many coefficients of the Jones–Vassiliev polynomial (JVP) suffice to recognize the unknot? The first two drafts give **sharp cutoffs of four and eight** for specific knot families. The third studies the critical series for Jones unknot detection. Its two companions give a lower bound on the number of unknot resolutions on every shadow and compare the growth rates of diagrams passing finite and full Jones tests. The sixth draft relates the logarithmic average to a comparison of crossing signs at a bigon. The seventh studies how the sampling law affects conditional limits on reduced shadows. The eighth treats two switches from a descending diagram and gives a geometric restriction at arbitrary switch distance. The ninth extends the geometric reduction to cuts spanned by any number of switched intervals. The tenth explains the role of minimality and gives examples where every cut fails despite agreement to arbitrarily high finite order. Drafts 11 and 12 bound the data needed at a cut and give a sublinear order bound at fixed switch count. Draft 13 separates internal turns from terminal twists and tests geometric realizability at width one. Draft 14 brings the asymptotic results together and identifies the topological input for each bound. Draft 15 reconstructs the reduced Khovanov dimension from quadratic data on the shadow cube and gives a rank criterion for the logarithmic limit. Draft 16 uses complementary planar cut spaces to reduce the computation to a single differential and identifies a test in one bidegree of a mirror double. Draft 17 proves a rank gap for the mirror double and derives constraints on its Bar–Natan torsion. Draft 18 reduces the seven-factor homotopy test to two pairings on a single planar complex. Draft 19 uses complementary cut spaces and the full Jones polynomial to bound the smaller pairing rank. The general Jones unknot conjecture remains open.
 
 | Draft | Manuscript | Verification |
 | --- | --- | --- |
@@ -22,6 +22,7 @@ How many coefficients of the Jones–Vassiliev polynomial (JVP) suffice to recog
 | [Planar cut spaces and the logarithmic rank test for the Jones polynomial](#planar-cut-spaces-and-the-mirror-double) | [PDF](16-planar/JVP_planar.pdf) · [TeX](16-planar/JVP_planar.tex) | [JVP_planar_check.py](16-planar/JVP_planar_check.py) |
 | [What the Jones identity forces on a mirror double](#what-the-jones-identity-forces-on-a-mirror-double) | [PDF](17-mirror/JVP_mirror.pdf) · [TeX](17-mirror/JVP_mirror.tex) | [JVP_mirror_check.py](17-mirror/JVP_mirror_check.py) |
 | [Simultaneous saddle maps and the seven-factor antisymmetrizer](#simultaneous-saddle-maps-and-the-seven-factor-antisymmetrizer) | [PDF](18-antisymmetrizer/JVP_A7.pdf) · [TeX](18-antisymmetrizer/JVP_A7.tex) | [JVP_A7_check.py](18-antisymmetrizer/JVP_A7_check.py) |
+| [Planar cut products and the two pairing ranks for the Jones unknot problem](#planar-cut-products-and-the-two-pairing-ranks) | [PDF](19-pairings/JVP_pairings.pdf) · [TeX](19-pairings/JVP_pairings.tex) | [JVP_pairings_check.py](19-pairings/JVP_pairings_check.py) |
 
 Write $U$ for the unknot and $Z_d(K)$ for the condition $u_1(K)=\cdots=u_d(K)=0$ in the [finite expansion](../README.md#the-common-expansion). Equivalently, $V_K(t)$ agrees with 1 modulo $(t-1)^{d+1}$. Vanishing at every order means **Jones triviality**, $V_K=1$. The open question is whether this forces $K=U$.
 
@@ -339,9 +340,26 @@ $$
 
 The open question is whether $V_K=1$ forces this minimum to be at most two. Theorem 5.2 gives a formal change of maps preserving the Euler polynomial and all proper faces up to separate isomorphisms while violating the bound. The modified maps do not come from the original planar saddles. Theorem 6.2 also gives genuine reduced unknot diagrams on which a homotopy must change a number of coordinates growing linearly with diagram size.
 
+## Planar cut products and the two pairing ranks
+
+[Draft 19](19-pairings/JVP_pairings.pdf) follows up on [Corollary 4.5 of Draft 18](#simultaneous-saddle-maps-and-the-seven-factor-antisymmetrizer). For each positive edge $e$ of the normalized Tait graph, let $v_e$ and $z_e$ be the primal and dual incidence forms over $\mathbb F_2$. Write $B$ for the set of positive edges. Theorem 2.1 and Corollary 2.3 use two polynomials
+
+$$
+F=\prod_{e\in B}(z_e+v_e),\qquad
+J=\sum_{e\in B}z_ev_e\prod_{g\in B\setminus\{e\}}(z_g+v_g).
+$$
+
+Specializing paired coordinates in $F$ gives the spaces on which all negative saddles act by coordinate projection. The same specializations in $J$ give the image of the vertical differential $\delta$.
+
+**[Theorem 5.2](19-pairings/JVP_pairings.pdf#page=13)** bounds the smaller pairing rank by the maximum number of Bar–Natan torsion intervals that fit the endpoint and step counts from these polynomials and satisfy the full Jones identity. For $V_K=1$ and free generator in Jones degree zero, the directed intervals form cycles. Opposite contributions can therefore cancel even when intervals remain. Proving an upper bound of two for every Jones unit would suffice for unknot detection.
+
+**[Theorem 6.1](19-pairings/JVP_pairings.pdf#page=15)** exhibits a family of reduced unknot diagrams with both ranks zero. Even with the free degree fixed to zero, the combined bounds from six monomial orders admit exponentially many intervals. Swapping indices 0 and 1 in the comparison at degree five of each summand gives an upper bound of zero for the entire family.
+
+**[Section 7](19-pairings/JVP_pairings.pdf#page=18)** computes ranks $(8,9)$ for an abstract binary example with Euler polynomial one. Its signed two-edge difference is $-8$, whereas a plane graph gives an integer square. This rules out the example as a knot counterexample. The general rank bound remains open.
+
 ## Reproduce the results
 
-Run these commands from the repository root with Python 3.10 or later and assertions enabled. The connected-sum and multiple-cut scripts need SymPy. The other fifteen Python scripts use the standard library. The final search needs a C++17 compiler with assertions enabled.
+Run these commands from the repository root with Python 3.10 or later and assertions enabled. The connected-sum and multiple-cut scripts need SymPy. The other sixteen Python scripts use the standard library. The final search needs a C++17 compiler with assertions enabled.
 
 ~~~bash
 python3 Detection/01-limits/JVP_limit_check.py
@@ -362,6 +380,7 @@ python3 Detection/15-radius/JVP_radius_check.py --shell
 python3 Detection/16-planar/JVP_planar_check.py
 python3 Detection/17-mirror/JVP_mirror_check.py
 python3 Detection/18-antisymmetrizer/JVP_A7_check.py --full
+python3 Detection/19-pairings/JVP_pairings_check.py
 g++ -O3 -std=c++17 Detection/13-twists-and-cuts/JVP_width_one_braids.cpp -o /tmp/jvp_width_one_braids
 /tmp/jvp_width_one_braids
 ~~~
@@ -383,5 +402,6 @@ g++ -O3 -std=c++17 Detection/13-twists-and-cuts/JVP_width_one_braids.cpp -o /tmp
 - Draft 16 compares the 495 generators of the normalized wheel calculation with the full 53,871-generator complex, checks determinant identities and tests the last nonzero differentials on two-braid diagrams.
 - Draft 17 checks 120 formal bar decompositions, the three-braid formulas for $1\le k\le 24$, five small planar fans and the seven-factor permutation orbit. The full 7,413-generator calculation leaves one class in bidegree $(0,0)$.
 - Draft 18 checks 875 choices of multiplicities and tensor exponents, solves the simultaneous homotopy equation on five models and verifies the two pairing ranks on normalized unknots and wheels. Omit `--full` to skip the 1,465,737-generator calculation.
+- Draft 19 checks both ranks and the interval bounds on six planar examples and one abstract binary example. It verifies the degree-five change of order and the signed determinant calculations. Use `--details` to print the bounds in each bidegree or `--quick` to skip the binary tensor calculation.
 
 These drafts are working manuscripts. The computations check specific calculations. The proofs for unbounded parameters are in the papers. See the [repository instructions](../README.md#rebuilding-the-papers) for building the PDFs.

@@ -1,0 +1,1153 @@
+\documentclass[12pt,reqno]{amsart}
+\usepackage{geometry,amssymb,lmodern,microtype,booktabs,xcolor,tikz}
+\geometry{letterpaper,textwidth=6.18in,textheight=9.26in,centering,headsep=17pt}
+\definecolor{ink}{HTML}{15576C}
+\definecolor{neg}{HTML}{9A421B}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,
+pdftitle={Planar cut products and the two pairing ranks}]{hyperref}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\Kh}{\widetilde{\mathrm{Kh}}}
+\newcommand{\HFK}{\widehat{\mathrm{HFK}}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\Cut}{\operatorname{Cut}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\U}{\mathrm U}
+\newcommand{\hh}{\mathsf h}
+\newcommand{\head}[1]{\par\medskip\noindent{\bfseries\color{ink}#1.}\enspace}
+\linespread{1.16}
+\setlength{\parskip}{3pt plus .4pt}
+\raggedbottom
+\newcommand{\A}{\mathcal A}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\tM}{\mathcal M}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\one}{\mathbf 1}
+\title[Planar cut products and the two pairing ranks]{Planar cut products and the two pairing ranks\\ for the Jones unknot problem}
+\date{}
+\begin{document}
+\begin{abstract}
+We give a simultaneous polynomial description of the saddle
+maps on all alternating minors of a normalized plane graph.
+Every horizontal map is a coordinate projection, and the image
+of the vertical differential is computed by a second polynomial
+of degree one higher. We determine the two ranks of the
+seven-factor criterion separately. We then bound their minimum
+by counting intervals subject to the Jones identity and capacities
+computed from simplicial complexes of leading monomials.
+The capacities depend on the chosen orders. On reduced unknot
+diagrams, six orders together admit exponentially many spurious
+bars, while one change of order certifies rank zero. We also
+show that the abstract binary example from the radius-two test
+obeys both polynomial formulas. The rank bound of two for
+all classical Jones units remains open.
+\end{abstract}
+\maketitle
+
+\section{The two ranks}
+
+Use $\F$ throughout. For a classical knot $K$, let
+$h(K)=\dim_{\F}\Kh(K;\F)$ and normalize the Jones polynomial by
+$V_{\U}=1$. Call $K$ a Jones unit if $V_K=1$. Does this force
+$h(K)<7$? Universally this is equivalent to Jones unknot
+detection. Indeed the triple connected sum of a Jones unit is
+again a unit, and its reduced dimension is $h(K)^3$. The proposed
+bound would imply $h(K)=1$, and then $K=\U$ by universal
+coefficients and \cite{KM}. The converse follows from the
+reduced homology of the unknot.
+
+Take a signed plane Tait graph $G$ of the diagram, with $m$
+positive edges $B$ and $s$ negative edges $M$. We use the
+checkerboard convention in which cochain arrows add positive
+edges and remove negative edges. These signs can differ from
+writhe signs. We arrange that $M$ is a forest and $B$ spans
+and connects all vertices, as in \cite[Lemma 3.1]{Pl}.
+Write $n=m+s$, $r=|V(G)|-1$, $w$ for the writhe and $n_-$
+for the number of crossings of negative writhe.
+
+\newpage
+\head{The complex}
+At $T\subseteq M$ contract $T$ and delete the other negatives.
+In the resulting graph $G_T$ take the positive homology
+$L_{i,T}$ at positive edge count $i$. The state spaces and
+positive arrows are recalled in Section~\ref{sec:joint}. On
+$L=\bigoplus_{i,T}L_{i,T}$ use cochain and Jones degrees
+\[
+ p=i+s-|T|-n_-,\qquad j=j_0+i,\qquad
+ j_0=(3w-n+2s-2r)/4.
+\]
+The differential $\Delta$ induced by removing negatives has degree
+$(1,0)$ and computes reduced Khovanov homology \cite[Theorem 3.3]{Pl}.
+The transferred reduced Bar--Natan complex over $\F[H]$ has
+differential $\Delta+H\delta$ for $\deg H=(0,-1)$,
+where $\delta=\bigoplus_T\delta_T$ has degree $(1,1)$ and is
+induced by the coefficient of $H$ in the positive differential.
+By \cite[Theorem 2.1]{A7},
+\[
+ \Delta^2=\delta^2=0,\quad \Delta\delta=\delta\Delta,\quad
+ \dim H_\Delta H_\delta L=1 .
+\]
+
+Restrict $y(\delta x)$, with $x\in L$ and $y\in L^*$,
+to obtain the two pairings
+\begin{align*}
+ P&\colon\ker(\Delta\delta)\times\ker\Delta^*\longrightarrow\F,\\
+ Q&\colon\ker\Delta\times\ker((\Delta\delta)^*)\longrightarrow\F.
+\end{align*}
+The star denotes transpose. In the reduced Bar--Natan normal
+form \cite[Theorem 3.16]{LZ} there is one free generator at
+$(0,f)$ and there are $u$ bars. A bar $(p,i,a)$ is the arrow
+$H^a$ from $(p,i)$ to $(p+1,i+a)$ with $a>0$. By
+\cite[Corollary 4.5]{A7},
+\[
+ \min\{\rk P,\rk Q\}=u=\frac{h(K)-1}{2}.
+\]
+
+\head{What the argument gives}
+Theorem~\ref{jointmodel} encodes all negative arrows by one
+product. Theorem~\ref{endpoint} locates the possible discrepancy
+between the ranks. Theorem~\ref{pack} gives a bound that uses
+all coefficients of $V_K$. Theorem~\ref{block} tests the loss
+in that bound on genuine diagrams. Section~\ref{binary} shows
+why the same approach cannot work from binary complementarity
+alone.
+\newpage
+
+\section{A common polynomial tensor for all the saddles}\label{sec:joint}
+
+Fix a normalized graph as above,
+with positives $B$ of size $m$ and negative forest $M$. Denote
+the incidence column space by $V$, with column $v_e$ at edge $e$.
+For $T\subseteq M$ put
+\[
+ V_T=V/\langle v_e:e\in T\rangle,\qquad
+ Z_T=\F^B/\operatorname{Cut}(G_T),
+\]
+where $G_T$ contracts $T$ and keeps the positives only. Write
+$v_{f,T}$ for the image of $v_f$ in $V_T$, and $z_{f,T}$ for
+the class of the positive edge $f$ in $Z_T$. Thus $Z_T^*$ is
+the space of relations among the $v_{f,T}$. For a set $S\subseteq B$
+use $z_{S,T}=\prod_{f\in S}z_{f,T}$ and the same convention for
+$v_{S,T}$, in ordinary symmetric algebras. Define
+\begin{equation}\label{joint}
+ C_{i,T}=\sum_{|S|=i}z_{S,T}\otimes v_{B\setminus S,T}
+ \ \in\operatorname{Sym}^i Z_T\otimes\operatorname{Sym}^{m-i}V_T .
+\end{equation}
+The second factor is evaluated by the linear dual of a symmetric
+power. In characteristic two replacing that dual by an ordinary
+symmetric power of the dual using a factorial pairing can lose rank.
+
+\begin{thm}\label{jointmodel}
+There are simultaneous identifications
+\[
+ L_{i,T}\ =\ \operatorname{im}\left(
+ (\operatorname{Sym}^{m-i}V_T)^*\xrightarrow{C_{i,T}}
+ \operatorname{Sym}^i Z_T\right).
+\]
+For $e\in T$ set $T'=T\setminus\{e\}$. The negative saddle
+$L_{i,T}\to L_{i,T'}$ is restriction of the ordinary quotient
+$\operatorname{Sym}^i Z_T\to\operatorname{Sym}^i Z_{T'}$.
+Equivalently it is induced on the domains by the transpose of
+$\operatorname{Sym}^{m-i}V_{T'}\to\operatorname{Sym}^{m-i}V_T$.
+The resulting formula uses the actual cut and cycle spaces in
+all degrees, without a girth assumption.
+\end{thm}
+
+\begin{proof}
+We first give a fact about any finite list $z_f$ of linear forms.
+The products $z_S$ with $|S|=i$ have exactly the relations generated
+by
+\begin{equation}\label{sqrelations}
+ \sum_{f\notin U}\chi_f[U\cup\{f\}],\qquad |U|=i-1,
+ \quad\chi|_U=0,\quad\sum_f\chi_fz_f=0 .
+\end{equation}
+Here $[S]$ denotes a formal basis vector. To prove this, induct
+on the length of the list. A zero form kills its own products
+by \eqref{sqrelations}. For $z_e\ne0$, reduce a proposed relation
+modulo $z_e$. The terms avoiding $e$ now form a relation on the
+shorter list in the quotient. Each generator of that relation
+lifts to \eqref{sqrelations} by allowing a coefficient at $e$.
+Subtract the lifts and divide the remaining relation by $z_e$.
+Induction on the list with $e$ deleted gives the required relations
+with $e$ included in $U$. The empty product case is immediate.
+
+Fix $T$ and suppress it. Let $r'=\dim V_T$,
+$\rho(S)=\dim\langle v_f:f\in S\rangle$ and
+$\nu(S)=|S|-\rho(S)$. In the planar exterior model the positive
+state at $S$ in exterior degrees $(a,b)$ is
+\[
+ \Lambda^a(V_T/\langle v_f:f\in S\rangle)
+ \otimes \Lambda^b W_S,\qquad
+ W_S=\ker(\F^S\to V_T).
+\]
+An addition quotients the first factor and includes the second,
+using exterior powers \cite[Section 3]{Pl}. Split positive addition into $D_x$ increasing rank and $D_y$
+increasing nullity. With coordinates
+$x=\rho(S)+a-r'\le0$, $y=\nu(S)-b\ge0$, these are commuting
+differentials of degrees $(1,0)$ and $(0,1)$.
+
+The $D_x$ homology is supported on $x=0$. Indeed $D_x$
+preserves the union $F$ of all circuits contained in $S$. At
+fixed $F$, $W_S=W_F$ and $S=F\cup I$, with $I$ independent
+after contracting $F$. Up to the constant cycle factor the complex
+therefore consists of
+\[
+ \bigoplus_{I\ \mathrm{independent}} \Lambda^a(U/\langle v_I\rangle)
+\]
+with quotient additions, where $U$ is the contracted column
+space and $\langle v_I\rangle$ here means the span of the
+individual columns. This complex is exact except at
+$|I|=\dim U-a$. To see this, omit loops, split a coloop as
+$\Lambda\F\to\F$ with homology its degree-one source, and use
+deletion--contraction on an ordinary element. The contraction
+complex is the subcomplex on sets containing the element, shifted
+up one, and the deletion complex is the quotient. The two
+supports agree by induction.
+
+Dually $D_y$ homology is supported on $y=0$. In fact use the
+dual list $z_f$, replace $S$ by $B\setminus S$, transpose
+the differentials, and exchange $a,b$. The quotient of $Z_T$
+by the $z_f$ outside $S$ is $W_S^*$, while the relation space on
+the complement is the dual of $V_T/\langle v_f:f\in S\rangle$.
+Thus the preceding argument applies in the exchanged coordinates.
+
+The positive homology at $(a,b)$ occurs in degree
+$i=r'-a+b$, that is, $x+y=0$. Every class there has a
+representative supported at the corner $(0,0)$. In a cocycle,
+the component of least $x$ is $D_y$-closed. If $x<0$ then
+$y>0$, so subtract a total boundary to remove that component
+and proceed upwards in $x$. Dually, projection of a cocycle to
+the corner modulo incoming $D_x$ is injective on homology.
+Indeed if the corner is an incoming $D_x$ boundary, subtract
+a total boundary to remove it. Successively the component of
+greatest remaining $x<0$ is $D_x$-closed and hence $D_x$-exact.
+These eliminations terminate because the diagram is finite.
+
+At the corner both exterior powers are top powers. Their product
+has a canonical nonzero generator over $\F$, denoted $[S]$.
+The incoming $D_x$ relations are exactly \eqref{sqrelations}
+for the list $z_f$. To check this, a penultimate cut wedge at
+$U$ is a linear functional on $V_T/\langle v_f:f\in U\rangle$
+via the top form. Its coefficients after addition evaluate that
+functional on the added columns, yielding precisely the cuts
+vanishing on $U$. All its nonzero terms have the same rank and
+nullity. Thus, summing the corners over $(a,b)$ at fixed $i$,
+the quotient by incoming $D_x$ embeds by $[S]\mapsto z_S$.
+By the transposed description, the kernel of outgoing $D_y$
+consists exactly of the vectors with coordinates
+$\ell(v_{B\setminus S})$, for
+$\ell\in(\operatorname{Sym}^{m-i} V_T)^*$.
+There are no outgoing $D_x$ maps at the corner. Consequently
+the image of these cocycles in the quotient is precisely the
+image of \eqref{joint}.
+
+Finally, removing a negative edge wedges with a restored column
+on a bridge or contracts a cycle by the edge coordinate otherwise.
+Each takes the top generator to the top generator at the same
+positive set $S$. This proves the quotient formula for all the
+arrows at once. The alternative description follows term by term
+from \eqref{joint}.
+\end{proof}
+
+\newpage
+\begin{prop}\label{jointdelta}
+On the same images the positive Bar--Natan operator is
+\[
+ \delta_T=D_{Z_T}+\sum_{f\in B}z_{f,T}
+ \quad\text{where}\quad D_{Z_T}(z)=z^2
+\]
+on linear forms, extended by the derivation rule. The sum acts by
+multiplication. In particular $\delta_T z_{S,T}=
+\sum_{f\notin S}z_{S\cup\{f\},T}$ as a formula on the ambient
+products, and it is compatible with all the quotients.
+\end{prop}
+\begin{proof}
+Compute the first-order differential by lifting a corner cocycle to
+the reduced Bar--Natan complex, applying its positive differential,
+dividing by $H$, and reducing modulo $H$. Changing the lift by $H$
+times a chain changes the result by an ordinary boundary.
+
+Use the state coordinates of the cut--cycle splitting, viewed as
+linear forms in the unmarked circle variables. Over $\F[H]$ any
+such linear form $X$ obeys $X^2=HX$, so invertible linear changes
+of variables are valid. A merge restricts to $x_f=0$ and a split
+multiplies a lift by $x_f+H$. Indeed $x_f$ is the sum of the two
+circle variables involved, with the marked variable set to zero.
+Multiplication by $x_f+H$ kills any ambiguity in the lift.
+
+For the cut factor of each state take a basis $u_1,\ldots,u_d$
+of its dual and lift its top generator by the zero-indicator
+polynomial $\prod_{a=1}^d(H+u_a)$. It restricts to $H^d$
+at zero and vanishes at every other assignment of values in
+$\{0,H\}$. Such evaluations distinguish the polynomials in the
+state algebra, since they do so after inverting $H$ and the
+algebra is free over $\F[H]$. Thus the lift is independent
+of the basis. Give the cycle factor the constant $1$ before
+exterior duality. This gives exactly the desired corner modulo $H$.
+
+When $f$ raises rank the cut space is restricted to a hyperplane,
+so the indicator becomes $H$ times the new indicator. When $f$
+raises nullity the cut space is unchanged. The split gives the
+new indicator multiplied by $H+x_f$, with $x_f$ in the cycle
+coordinates. At a fixed output state all terms with $x_f$ cancel.
+Indeed their sum is the common indicator times a linear form
+on the cycle space. The cocycle equation modulo $H$ forces this
+form to vanish, as multiplication by the top cut wedge is
+injective on the independent cycle factor. Thus after dividing
+by $H$ each addition contributes its new corner once. Passing
+to the polynomial representation proves the formula.
+\end{proof}
+
+Equivalently put $d_V=D_V+\sum_f v_{f,T}$ with $D_V(v)=v^2$.
+The product $\prod_{f\in B}(z_{f,T}+v_{f,T})$ is killed by
+$\delta_T+d_V$ by the derivation rule. Comparing degrees gives
+$(\delta_T\otimes1)C_{i,T}=(1\otimes d_V)C_{i+1,T}$.
+This is the dual formula on the domains.
+
+
+\newpage
+\head{Simultaneous coordinates}
+Choose coordinates on $Z_M$ consisting of a lift of a basis of
+$Z_\varnothing$ and a variable $x_e$ for every negative edge.
+For $x_e$ restrict to $B$ a cut dual to $v_e$ on the negative
+forest. The classes so obtained form a basis of the kernel of
+$Z_M\to Z_\varnothing$, because the negatives are independent and
+the positives span. The map $Z_M\to Z_T$ kills exactly the
+variables $x_e$ for $e\notin T$. Choose coordinates in
+$V_\varnothing$ including $y_e=v_e$, $e\in M$. The map to $V_T$
+kills the $y_e$ for $e\in T$.
+
+Abbreviate $z_f=z_{f,M}$ and $v_f=v_{f,\varnothing}$. Form
+two ordinary polynomials over $\F$,
+\begin{align}
+ F&=\prod_{f\in B}(z_f+v_f),\label{product}\\
+ J&=\sum_{f\in B}z_fv_f\prod_{g\in B\setminus\{f\}}(z_g+v_g).
+ \label{derivative}
+\end{align}
+Their total degrees are $m$ and $m+1$ when nonzero. At $T$
+make the two simultaneous substitutions
+\[
+ x_e=0\quad(e\notin T),\qquad y_e=0\quad(e\in T).
+\]
+Use the coefficient matrix of the part of first degree $i$,
+with row monomials in $Z_M$ and column monomials in
+$V_\varnothing$. The substitutions discard rows and columns.
+
+\begin{cor}\label{twoimages}
+The row-coordinate images of the two specialized matrices are
+$L_{i,T}$ and $I_{i,T}=\delta_T L_{i-1,T}$ respectively.
+In both systems every horizontal arrow is a coordinate projection.
+\end{cor}
+\begin{proof}
+The first assertion for $F$ is Theorem~\ref{jointmodel}. Applying
+the operator of Proposition~\ref{jointdelta} before specializing
+gives $J$, since $z_f^2+z_f(z_f+v_f)=z_fv_f$. The operator
+commutes with specialization. Thus the second matrix has the
+asserted image and inherits the same projections. The complementary
+operator in the other variables gives exactly the same $J$.
+\end{proof}
+
+In particular $\sum_{f\in B}z_fv_f=\sum_{e\in M}x_ey_e$ by
+the cut relations. This mixed quadratic expression becomes zero
+at every vertex. The individual terms in \eqref{derivative}
+have different remaining factors, so the same cancellation does
+not follow for $J$.
+
+\newpage
+\head{What planarity adds to the product}
+Take integral incidence columns $v_e$ of $G$ and integral dual
+incidence columns $z_e$ of $G^*$, dropping one row in each
+incidence matrix and orienting dual edges so that the two row
+spaces are orthogonal. The mod-two columns give the two lists
+above, up to choices of bases. Indeed the coedge space on all
+edges, obtained by quotienting by cuts, is generated by the
+positives since $M$ is a forest. Its relations on $B$ are exactly
+the cuts vanishing on $M$. Thus it is $Z_M$.
+
+\begin{prop}\label{unimod}
+For $\sigma_e=1$ on $B$ and $-1$ on $M$, the $n$ integral forms
+$v_e+\sigma_e z_e$ have determinant of absolute value
+$|V_K(-1)|$. In particular for a Jones unit they are an integral
+basis. Each is a sum of two signed differences of potentials at
+opposite corners of a radial face.
+\end{prop}
+\begin{proof}
+Write $A$ and $D$ for the two reduced incidence matrices, and
+$\Sigma=\operatorname{diag}(\sigma)$. The rows of $D$ are an
+integral basis of the cycle lattice. For instance, on the
+complement of a primal spanning tree they give a unimodular
+submatrix, since the complementary edges are a dual tree. Choose an
+integral right inverse $S$ of $D$. The matrix $[A^t\ S]$ is
+unimodular by the same tree argument. Multiplying the columns of the
+original matrix by their signs gives the first factor below. Then
+\[
+ \begin{pmatrix}A\Sigma\\D\end{pmatrix}
+ \begin{pmatrix}A^t&S\end{pmatrix}
+ =
+ \begin{pmatrix} A\Sigma A^t&A\Sigma S\\0&1_{\!n-r}\end{pmatrix}.
+\]
+The absolute determinant of $A\Sigma A^t$ is $|V_K(-1)|$ by
+the signed tree calculation in \cite[Proposition 4.1]{Pl}.
+The incidence interpretation gives the description by potentials.
+\end{proof}
+
+In these integral coordinates $v_e$ and $z_e$ for $e\in M$ can
+both be completed to integral bases, since each list is a
+forest in its graph. Modulo two these paired coordinates agree
+with $y_e,x_e$ above. Thus the positive factors of $F$, together
+with the signed negative forms, lift to a unimodular basis for
+a Jones unit. The forms are independent modulo two for every knot. We do not know how to turn the integral basis condition for units
+into a bound on the specialized ranks.
+\newpage
+
+\section{Locating the endpoints from planar cuts}\label{sec:odd}
+
+For a plane graph $F$, let $C(F),Z(F)$ be its binary cut and
+cycle spaces. Put
+\[
+ \mathcal D(F)=\{x\in Z(F):\mathbf{1}+x\in C(F)\}.
+\]
+This is an affine space over $C(F)\cap Z(F)$. Indeed every vector
+in that intersection has even weight, so $\mathbf{1}$ belongs to its
+orthogonal complement $C(F)+Z(F)$.
+
+\begin{lem}\label{affine}
+At the minor $G_T$ obtained by contracting $T$ and deleting
+$M\setminus T$, one has
+\[
+ \dim H^i_{\delta_T}L_{*,T}
+   =\#\{x\in\mathcal D(G_T): |x|=i\}.
+\]
+For the original knot graph $G$, let $d$ be the unique member of
+$\mathcal D(G)$. Put $T_0=M\cap\operatorname{supp}d$ and
+$c=j_0+|\operatorname{supp}d\setminus M|$. The single class of
+$H_\Delta H_\delta L$ is at $(p,j)=(0,c)$ and negative count
+$|T_0|$.
+\end{lem}
+\begin{proof}
+At Bar--Natan parameter one, an idempotent assignment surviving
+the positive differential is a two-coloring of medial arcs with
+the marked arc color fixed. At each crossing the colors change
+along both strands. Indeed both smoothings at a monochromatic
+crossing form an identity pair, while at every other admissible
+crossing just one smoothing is possible. The transfer of
+\cite[Theorem 2.1]{A7} preserves the negative set on the
+associated graded and preserves cochain degree. Thus it preserves
+the positive edge count as well.
+
+Apply this description to the connected plane graph $F=G_T$.
+An arc color is a value on an edge of the radial graph, joining
+a vertex $v$ to an incident face $a$. The sum around every radial
+face is zero, since opposite colors differ at the corresponding
+crossing. The radial faces span the cycle space on the sphere, so
+these values have the form $u_v+z_a$. At a graph edge $vw$ with
+incident faces $a,b$ the flip rule is
+\[
+ (u_v+u_w)+(z_a+z_b)=1 .
+\]
+The smoothing including this graph edge pairs the two corners
+along each common face, hence is chosen precisely when
+$u_v=u_w$. Consequently its indicator is $x_e=z_a+z_b$, a dual
+cut, and the complementary indicator is the primal cut $u_v+u_w$.
+Conversely any such pair of cuts gives the arc colors uniquely
+after fixing the marked color, since each potential is determined
+up to a constant. This argument allows repeated corners. The
+edgeless one-vertex case follows directly.
+
+For the full knot the two spaces are complementary and $d$ is
+the diagonal of the projection onto cycles along cuts. In fact
+that projection $R$ is symmetric and $x^t R x=d^t x$ when $d$
+denotes its diagonal. This expression vanishes for cuts and equals
+$\mathbf{1}^t x$ for cycles, proving the assertion. The color
+calculation with both signs leaves precisely the assignment that
+flips at all crossings. Its smoothing set is $d$. By the sign
+convention of \cite{Pl}, edges in $d$ have opposite Tait and
+writhe signs. The cochain degree is thus zero. The color
+assignment is supported on $T_0$ before transfer, and the filtered
+equivalence preserves its negative count and its degree on the
+iterated homology. This gives $j=c$.
+\end{proof}
+
+\newpage
+\head{The individual ranks}
+Write $f$ for the Jones degree of the free reduced Bar--Natan
+generator in cochain degree zero, and let $u$ be the number of
+positive bars. Write each such bar as $(p,i,a)$ in the convention
+that its endpoints have bidegrees $(p,i)$ and $(p+1,i+a)$ with
+$a>0$. For $P$ and $Q$ of \cite[Corollary 4.5]{A7} grade the former
+by the bidegree of $\delta x$ and the latter by the bidegree of
+$x$ in the evaluation $y(\delta x)$.
+
+\begin{thm}\label{endpoint}
+The graded ranks of $P$ count the terminal endpoints of the bars
+and those of $Q$ count the initial endpoints. There is just one
+possible correction, in degree $(0,f)$. Explicitly,
+\[
+ \rk P=u+\mathbf{1}_{f>c},\qquad \rk Q=u+\mathbf{1}_{f<c}.
+\]
+Moreover $-|T_0|\le f-c\le s-|T_0|$ and $a\le s+1$ for every bar.
+\end{thm}
+\begin{proof}
+Use horizontal and vertical coordinates $(p-j,j)$ and the
+decomposition of \cite[Theorem 3]{St} as in \cite[Theorem 4.4]{A7}.
+Squares and horizontal pairs have zero horizontal homology.
+Longer horizontal-ended even zigzags would leave two classes in
+$H_\Delta H_\delta L$, so are absent. Every odd zigzag leaves
+one, hence there is exactly one such zigzag.
+Each even zigzag with vertical end edges and $2a$ vertices gives
+one bar. Its sources are $(p,i+k)$ and its sinks $(p+1,i+k+1)$,
+$0\le k<a$. In $\Delta+H\delta$ the vertical arrows have
+coefficient $H$ and the intervening horizontal arrows have
+coefficient one. Eliminating the latter leaves $H^a$ from the
+first source to the last sink. The last sink contributes one to
+$P$ and the first source one to $Q$. Their negative counts differ
+by $a-1$.
+
+The lone odd zigzag has one endpoint unpaired vertically and one
+unpaired horizontally. The first gives the iterated color class at
+$(0,c)$ by Lemma~\ref{affine}, and the second the free generator
+at $(0,f)$ by elimination of the horizontal arrows. If both
+endpoints are sinks, a step along a reversed horizontal arrow and
+a forward vertical arrow raises $j$ by one. Thus $f>c$, and the
+horizontal survivor contributes one to $P$. If both are sources,
+the step lowers $j$ by one and the contribution is to $Q$.
+Equality means a single vertex. The two negative counts differ by
+$f-c$. All claimed bounds follow since the counts lie between
+zero and $s$.
+\end{proof}
+
+\head{A movable correction on reduced diagrams}
+Double one edge of a triangle, writing the edges as
+$01,01,02,12$. The cut and cycle equations give $d=(1,1,0,0)$. With the
+first edge negative, parallel Reidemeister II leaves a tree and
+$c=1$. With just the third edge negative, Reidemeister II at the
+degree-two vertex leaves two curls and $c=-1$. Both are normalized
+reduced unknot diagrams, with ranks $(0,1)$ and $(1,0)$
+respectively. For a one-vertex union realizing a based connected
+sum, the cuts and cycles are direct sums and $c$ is additive.
+Thus the same knot admits every integer value of $c$, by adjoining
+copies of these unknots. In particular $c=f$ can always be reached
+with at most $s$ copies. This freedom affects just the correction,
+leaving the actual bar endpoints unchanged.
+
+\newpage
+\section{The Jones constraint at every vertical step}\label{sec:steps}
+
+Put $I=\im\delta$ with its induced horizontal differential. Write
+$I_{i,T}=\delta_T L_{i-1,T}$ and $\ell_{i,T}=\dim L_{i,T}$.
+The dimensions of the spaces on which this differential acts are
+determined entirely by cuts and cycles. Starting at
+$\dim I_{0,T}=0$ we have
+\begin{align*}
+ \dim I_{i+1,T}&=\ell_{i,T}-\dim I_{i,T}
+                -\#\{x\in\mathcal D(G_T): |x|=i\},\\
+ \ell_{i,T}&=[z^i]z^{r-|T|}\mathcal T_{G_T}(z^{-1},z),
+\end{align*}
+by Lemma~\ref{affine} and \cite[Theorem 3.3]{Pl}. Let
+$\eta_j(a,b)=\mathbf{1}_{b<j\le a}-\mathbf{1}_{a<j\le b}$.
+
+\begin{thm}\label{steps}
+At each Jones degree $j$, the horizontal homology of $I$ has
+one class of degree $p+1$ from each bar $(p,i,a)$ with
+$i<j\le i+a$. It has one additional class of cochain degree
+$0$ if $c<j\le f$, or of degree $1$ if $f<j\le c$. In particular
+\[
+ \sum_{\rm bars} a+|f-c|
+  =\dim I-2\rk(\Delta\delta).
+\]
+For a Jones unit the signed multiplicities satisfy
+\[
+ \boxed{\displaystyle
+ \sum_{(p,i,a):\,i<j\le i+a}(-1)^{p+1}=\eta_j(0,f)
+ \qquad\text{for every }j .}
+\]
+\end{thm}
+\begin{proof}
+A square contributes a horizontal identity pair to $I$, and a
+horizontal pair contributes nothing. Every vertical arrow of a
+zigzag contributes its sink, with zero horizontal differential on
+the span of such sinks. Reading the degrees in
+Theorem~\ref{endpoint} proves the multiplicity formula.
+The image of $\Delta$ on $I$ is exactly $\im(\Delta\delta)$.
+
+For $\chi_I(t)=\sum_{p,j}(-1)^p\dim I^{p,j}t^j$, the sequences
+for the vertical cycles, boundaries and homology give
+\[
+ V_K(t)=t^c+(1-t^{-1})\chi_I(t).
+\]
+Indeed $H_\delta L$ has Euler polynomial $t^c$ by
+Lemma~\ref{affine}, and $L/\ker\delta$ contributes
+$-t^{-1}\chi_I(t)$. If $V_K=1$ the coefficient of $t^j$ in
+$\chi_I$ is $\eta_j(0,c)$. Subtract the odd zigzag contribution
+$\eta_j(f,c)$ to conclude.
+\end{proof}
+
+In particular, when $f=0$ each vertical step of a bar has to be
+balanced at that same Jones degree by a step of opposite parity.
+Writing $N_j^\pm$ for the two counts of bar steps, we have
+\[
+ \sum_{\rm bars}a=|f|+2\sum_j\min\{N_j^+,N_j^-\}.
+\]
+This is a constraint on all internal vertical arrows after removing
+the squares. It does not force the paired counts to vanish.
+
+\newpage
+\section{A bound by simplicial complexes of leading terms}
+The coefficient matrix of $F$ at $T$ keeps exactly the rows whose negative support is
+in $T$ and the columns whose negative support avoids $T$. Its image
+is $L_{i,T}$. Choose any common total order of the row monomials.
+Write $\chi_i=\sum_T(-1)^{|T|}\dim L_{i,T}$ and let
+$h_j$ be the total horizontal homology dimension at Jones degree
+$j$.
+For a row $\lambda$ with negative support $A$ let
+\[
+ \mathcal K_{i,\lambda}=\{U\subseteq M\setminus A:
+ \lambda\text{ is the leading monomial of some element of }
+ L_{i,A\cup U}\}.
+\]
+These are simplicial complexes, allowing the void complex. Indeed
+every quotient retaining the leading monomial preserves it as the
+leading monomial. Use augmented chains over $\F$, with the void
+complex contributing zero and $\{\varnothing\}$ contributing one
+class in degree $-1$.
+
+\begin{prop}\label{pivotbound}
+Write $b_k(\mathcal K)=\dim\widetilde H_k(\mathcal K;\F)$.
+For $a=0,1$ put
+\[
+ R_{i,a}=\sum_{\lambda}\ 
+ \sum_{|A|+k+1\equiv a\pmod 2} b_k(\mathcal K_{i,\lambda}).
+\]
+Then $\chi_i=R_{i,0}-R_{i,1}$ and
+$h_{j_0+i}\le R_{i,0}+R_{i,1}$. In particular every Jones unit
+satisfies
+\[
+ \min(\operatorname{rank}P,\operatorname{rank}Q)
+ \le \sum_i\min(R_{i,0},R_{i,1}).
+\]
+The order may be optimized separately at each $i$. The same bound
+holds with the roles of the two polynomial factors exchanged,
+indexing the transposed cube by $M\setminus T$.
+\end{prop}
+\begin{proof}
+Filter the row image by successive initial segments of the order.
+Each arrow preserves this filtration by Theorem~\ref{jointmodel}.
+The graded piece for $\lambda$ has one line for each indicated
+$U$, with identity on deletions of elements of $U$ and zero for
+deletions meeting $A$. It is the augmented chain complex
+of $\mathcal K_{i,\lambda}$, with negative count $|A|+k+1$.
+The two asserted equalities and inequalities follow from invariance
+of Euler characteristic and the homology bound for a filtered
+complex. A Jones unit satisfies $\sum_i|\chi_i|=1$, so subtract
+one and divide by two. Apply \cite[Corollary 4.5]{A7}. The transpose statement follows by the dual description.
+\end{proof}
+
+At $i=0$ this description is exact. There is only one row. It is
+present precisely when no positive edge becomes a loop upon
+contracting $T$, since its coefficient is the polynomial
+$\prod_{f\in B}v_{f,T}$. The forbidden subsets are precisely those
+containing the entire negative path joining the endpoints of a
+positive edge in one forest component. At $i=m$ the transposed
+description gives the same conclusion with the dual cut paths.
+\newpage
+
+\head{Two sets of capacities}
+Apply the same construction to $J$ with the total degree changed
+to $m+1$. By Corollary~\ref{twoimages} this bounds horizontal
+homology on $I=\im\delta$. For any collection of row orders
+and transposed column orders, let $l_{p,j}$ and $w_{p,j}$ be
+the respective minima of the bounds in bidegree $(p,j)$ for
+$F$ and $J$. The differentials in the transposed description
+are reversed, so the dimensions are read at the original
+indices. More explicitly, a transposed monomial of degree $k$
+at $U=M\setminus T$ is read at
+\[
+ i=d-k,\qquad p=i+|U|-n_-,\qquad j=j_0+i ,
+\]
+where $d=m$ for $F$ and $d=m+1$ for $J$. Taking minima in
+individual bidegrees is valid because every bound dominates
+the actual dimension in each bidegree. In particular,
+\begin{align}
+ \rk P&\le\sum_{p,j}\min\{l_{p,j},w_{p,j}\},\label{Pcap}\\
+ \rk Q&\le\sum_{p,j}\min\{l_{p,j},w_{p+1,j+1}\}.\label{Qcap}
+\end{align}
+Indeed each terminal endpoint uses the last step of a bar
+and each initial endpoint uses the first. The possible extra
+endpoint in Theorem~\ref{endpoint} uses the corresponding step
+of the odd zigzag.
+
+\head{Incorporating all Jones coefficients}
+For each candidate free degree $f$ with $l_{0,f}>0$ and
+$-|T_0|\le f-c\le s-|T_0|$, reserve one unit of $l_{0,f}$.
+Reserve one unit of $w_{0,j}$ for $c<j\le f$, or one unit
+of $w_{1,j}$ for $f<j\le c$. Discard infeasible choices.
+
+Consider a multiset of intervals $(p,i,a)$ with $1\le a\le s+1$.
+An interval uses one unit of each of $l_{p,i}$ and
+$l_{p+1,i+a}$ and one unit of $w_{p+1,j}$ for every
+$i<j\le i+a$. All uses together must fit in the remaining
+capacities. Impose the Laurent polynomial equation
+\begin{equation}\label{flow}
+ \sum_{(p,i,a)}(-1)^p(t^i-t^{i+a})=V_K(t)-t^f .
+\end{equation}
+Let $U$ be the largest number of intervals allowed over all
+these choices. This is a finite integer optimization using only
+the two products, the chosen orders, the diagram gradings and
+the Jones polynomial.
+
+\newpage
+\begin{thm}\label{pack}
+For every normalized knot diagram,
+\[
+ \boxed{\quad \min\{\rk P,\rk Q\}\le U .\quad}
+\]
+For a Jones unit, direct each interval from $i$ to $i+a$
+for $p$ even and in reverse for $p$ odd. If $f=0$ all intervals
+split into directed cycles. If $f\ne0$ they split into a directed
+path from $0$ to $f$ and directed cycles. In particular $U\le2$
+suffices for the seven-factor homotopy.
+\end{thm}
+\begin{proof}
+Use the actual free degree and bars. The horizontal dimensions
+of $L$ bound all endpoints, and Theorem~\ref{steps} accounts
+for all steps in $I$. Their Euler identity is \eqref{flow}, so
+this is a feasible choice with $u$ intervals. For a unit, the
+outdegree minus indegree is exactly $\mathbf{1}_{j=0}-\mathbf{1}_{j=f}$.
+If needed add one edge from $f$ to $0$, decompose the resulting
+balanced directed multigraph into cycles and remove the added
+edge. The last assertion follows from \cite[Theorem 4.4]{A7}.
+\end{proof}
+
+\begin{cor}[A test using only the second product]\label{second}
+On any normalized diagram of the mirror double $K\mathbin{\#}\bar K$
+compute the capacities for $J$. Then the number $u$ of bars of
+$K$ satisfies
+\[
+ 2u(u+1)\ \le\ \sum_{p,j}w_{p,j}-|c| .
+\]
+In particular a strict upper bound of $24$ on the right implies
+$u\le2$.
+\end{cor}
+\begin{proof}
+The mirror dualizes the reduced complex, so the free degrees add to zero. The reduced dimension of the double is
+$(1+2u)^2$, so it has $2u(u+1)$ bars. Each uses at least one
+step, in addition to the $|c|$ steps of the odd zigzag.
+\end{proof}
+
+The test concerns $u$ on the original knot. For a Jones unit the
+cutoff $24$ would suffice without any classification of knots
+of small Khovanov rank. The next section explains the difficulty
+with a fixed choice of orders for bounding the capacities.
+\newpage
+
+\section{Exponential loss and an exact choice of order}\label{sec:block}
+
+Here is a test on genuine saddles, including the complete Jones
+identity. Order monomials in each degree by the lexicographic
+order on their sorted lists of variable indices. The greatest
+monomial leads. Also use two variants that first compare the
+number of different negative variables, favoring larger support
+or smaller support, and break ties lexicographically. Use these
+three rules on each side, making six bounds.
+
+\head{One block}
+Start with three positive parallel edges $01$ and add the two
+networks below, using $a,b=2,3$ and $4,5$ respectively. Each
+network has negative edges $0a,ab$ and positive edges $b1,a1$.
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+\draw[ink,line width=1pt] (0,0)--(5,0)
+(0,0) to[bend left=11] (5,0) (0,0) to[bend right=11] (5,0);
+\foreach \a/\b/\h in {2/3/1,4/5/-1}{
+\draw[neg,dashed,line width=1.05pt] (0,0)--(2,1.28*\h)--(3.6,2*\h);
+\draw[ink,line width=1pt] (2,1.28*\h)--(5,0)--(3.6,2*\h);
+\fill (2,1.28*\h) circle(1.6pt) node[left=3pt] {$\a$};
+\fill (3.6,2*\h) circle(1.6pt) node[left=3pt] {$\b$};}
+\fill (0,0) circle(1.6pt) node[left] {$0$};
+\fill (5,0) circle(1.6pt) node[right] {$1$};
+\end{tikzpicture}
+
+{\small The block $D$. Negative edges are dashed.}
+\end{center}
+This normalized graph gives a reduced unknot diagram. A series
+Reidemeister II move at $b$ followed by a curl removal reduces
+each network to a negative edge $01$. Parallel cancellations
+leave one crossing. The graph before the moves has no loops or
+bridges. We have $s=4$, $m=7$, $n_-=6$, $j_0=-4$ and $c=0$.
+
+For reproducibility encode a linear form $\sum a_j X_j$ by
+$\sum a_j2^j$, starting at index zero. Use the first four
+indices on both sides for the paired negative variables in
+order $02,23,04,45$. A basis choice for the positive factors of
+\eqref{product}, in the order $01,01,01,31,21,51,41$, gives
+\[
+ (z_f)=(32,64,101,2,3,8,12),\qquad
+ (v_f)=(16,16,16,19,17,28,20).
+\]
+For example use the four negative columns and $01$ as primal
+basis. The dual list satisfies the cut relations for the last
+primal coordinate, with the remaining cut sums giving $x_e$.
+
+\newpage
+Let $D_N$ be the based connected sum of $N$ copies of $D$,
+with the graph a one-vertex union. Its two lists are direct
+sums. Use the same rule in each block, comparing the blocks
+successively. Within a block compare degree first, favoring
+larger degree, then apply the chosen rule. Compute capacities
+by taking the minimum over all six such orders in each bidegree.
+
+\begin{thm}\label{block}
+For $D_N$ the actual ranks are zero. Even with $f$ fixed to
+zero, the six bounds admit at least
+\[
+ 2\min\left\{\binom{N-2}{k},\binom{N-2}{k+1}\right\},
+ \qquad k=\lfloor(N-2)/2\rfloor,\qquad N\ge4
+\]
+intervals satisfying \eqref{flow}. This grows exponentially.
+On the other hand, for all $N$ a change to the primal lexicographic
+rule in just one local degree gives $U=0$.
+\end{thm}
+
+\begin{proof}
+We give the finite data for a single block and the tensor
+argument separately. Use a string such as $02566$ to denote a
+monomial, with repeated indices denoting powers. A mask for $T$
+or its complement uses the four paired indices.
+
+For each of the six orders the leading-term homology of $L$
+contains at least one class at each of
+\[
+ (0,0),\qquad(0,1),\qquad(1,1).
+\]
+The following three observations about leading monomials will
+also be used. In the dual computation use the complement mask
+and transpose the arrows. For $I$ on that side read the original
+degree with total degree eight.
+
+\begin{enumerate}
+\item In every primal order $02566$ leads in $L$ precisely
+at mask $5$, and leads there also in $I$. Its $I$ class is at
+$(1,1)$.
+\item In the dual order favoring larger support, $134$ leads
+in $L^*$ precisely at mask $10$, and leads there also for the
+image of $\delta^*$. Its class read on the $I$ side is at $(1,1)$.
+\item In the other two dual orders $004$ leads for the image of
+$\delta^*$ precisely at mask $1$, giving $(0,1)$ on the $I$ side.
+The monomial $44$ in $L^*$ gives a class at $(1,1)$ in the original
+$L$ grading and never leads in $\ker\delta^*$.
+\end{enumerate}
+
+\newpage
+These finite statements can be checked by expanding the seven
+factors above. At each mask keep the allowed rows and columns.
+Process columns by adding previously reduced columns with the
+same leading row until zero or a new leading row appears. The
+boundary of a pivot with support $A$ at mask $T$ consists of
+the masks $T\setminus\{e\}$ for $e\in T\setminus A$ at the
+same pivot. For the last assertion about $44$, process the
+image basis in increasing order of pivot, applying the vertical
+operator before testing independence. Its column increases the
+rank whenever present. The function \texttt{block\_test} in
+the accompanying script verifies these statements.
+
+For a direct sum of graph blocks, the leading monomials of $L$
+are products of the leading monomials on the factors. Each such
+complex is their tensor product by the projection formula. The
+three classes above and the field K\"unneth formula give
+\[
+ l_{0,0}\ge1,\quad
+ l_{p,N}\ge\binom Np,\quad
+ l_{p,N-1}\ge\binom{N-1}p.
+\]
+For the last bound take the class at $(0,0)$ in the first block.
+
+To treat the image of the vertical differential on a product
+$A\otimes C$, filter first by degree in $A$, with larger degree
+leading. The associated graded of this image, inside the product,
+is
+\begin{equation}\label{tensorstep}
+ (\im\delta_A)\otimes C+(\ker\delta_A)\otimes(\im\delta_C).
+\end{equation}
+Indeed split $A$ into vertical pairs and homology. For a pair
+$x\to y$, the image of $x\otimes v$ leads at $y\otimes v$.
+The images of $y\otimes v$ are already accounted for by using
+$x\otimes\delta_Cv$. An unpaired vector contributes exactly the
+second type. This proves \eqref{tensorstep}. It also applies
+on the dual side, where degree in the complementary variables
+increases. Upon refining by monomial order one may take echelon
+bases adapted to the two nested subspaces in each factor, by
+extending the smaller basis and eliminating its pivots.
+
+In cases 1 and 2 take the indicated first pivot and put any
+pivot of $L$ or its dual on the remaining factors. The indicated
+pivot occurs on exactly the same masks for the image as for the
+whole space, so its complex is a tensor product. Fix a second
+class at $(0,1)$ in the $L$ grading. The first two blocks thus
+give $(1,2)$ on the $I$ side.
+
+\newpage
+In case 3 take $004$ followed by $44$. The latter never leads
+in the vertical kernel, so \eqref{tensorstep} on the suffix
+excludes it from the leading terms of the vertical image of
+that suffix, even with arbitrary later factors. Applying
+\eqref{tensorstep} to the full product therefore gives exactly
+the first image pivot times the suffix pivots. This again gives
+$(1,2)$ for the first two blocks. The shift in the dual reading
+from $L$ to $I$ is applied only once, at the first factor.
+Consequently all six orders give
+\[
+ w_{p,N}\ge\binom{N-2}{p-1}.
+\]
+
+Reserve the free line at $(0,0)$. With $b$ the smaller binomial
+coefficient in the statement, take $b$ copies each of the two
+bars
+\[
+ (k,N-1,1),\qquad (k+1,N-1,1).
+\]
+The endpoint and step inequalities just proved accommodate all
+of them. Their Euler contributions cancel in pairs, even at
+every common length cutoff. This proves the lower bound on
+the number of admissible intervals. The actual knot is the
+unknot and $c=f=0$.
+
+Finally, use the primal lexicographic order, exchanging indices
+$0$ and $1$ in the comparison of sorted lists only at local
+degree five. The eight leading homology dimensions for one
+block, in degrees $0$ through $7$, become
+\[
+ (0,0,0,0,1,0,0,0)
+\]
+by the same finite elimination. Taking the product order
+leaves precisely one class for every $N$. No bar fits.
+\end{proof}
+
+The example concerns these chosen flags. It gives no obstruction
+to a theorem producing suitable orders from the plane embedding.
+It does show that a proof based on arbitrary fixed orders can
+lose exponentially much even when all the saddle maps are genuine.
+\newpage
+
+\section{The boundary of the binary argument}\label{binary}
+
+It matters that the complementary spaces are the two cut spaces
+of a plane graph. Consider the fourteen-coordinate example of
+\cite[Section 5]{Rad}. The symmetric matrix $A$ with zero diagonal
+has the following row masks, starting at bit zero,
+\[
+ \begin{split}
+ (10456,8916,9306,8533,175,7952,1295,\\
+ 4115,616,14626,2148,13857,2720,2575).
+ \end{split}
+\]
+Use $d=4079$ and put $\Pi=A+\operatorname{diag}d$.
+Here $\Pi^2=\Pi$ and the abstract cuts are the row space of
+$1+\Pi$, with the complementary cycles the row space of $\Pi$.
+Use a basis of the cuts as the rows of the binary representation.
+The negative writhe mask is $701$ and the negative coordinate
+mask is $M=4079\mathbin{\mathrm{xor}}701=3410$.
+The six negative columns are independent and the eight positive
+columns span rank seven.
+
+\begin{prop}\label{abs}
+The two products on these complementary lists give
+\[
+ V=1,\quad \dim L=1477,\quad
+ \dim H_\Delta L=17,\quad (\rk P,\rk Q)=(8,9).
+\]
+Here $V$ is the normalized Euler polynomial. The eight positive
+bars all have length one and $f=0$, so the Euler polynomial stays
+one at every length cutoff. Direct sums of these data give
+unbounded minimum rank.
+\end{prop}
+\begin{proof}
+The proof of Theorem~\ref{jointmodel} works on binary columns.
+For the vertical formula use the zero-indicator lift in
+Proposition~\ref{jointdelta}, which needs no embedding. The
+calculation uses the two displayed lists of masks and the same
+matrix reductions as in the planar examples. In detail
+$j_0=-4$ and the signed dimensions $\sum_T(-1)^{|T|}\dim L_{i,T}$
+are zero except for $-1$ at $i=4$. The horizontal homology
+dimensions in order of $i$ are
+\[
+ (0,2,2,2,5,2,2,2,0).
+\]
+The image of $\delta$ has dimension $692$ and its horizontal
+homology has dimension $10$. To check the ranks directly, compute
+the rank gained by adjoining $\delta(\ker(\Delta\delta))$ to
+$\im\Delta$, then repeat with both matrices transposed. The
+results are eight and nine.
+
+\newpage
+Reduction of $\Delta+\delta$ in decreasing Jones filtration,
+with targets before sources in case of ties, gives one unpaired
+generator at $(0,0)$ and the following starting bidegrees for
+positive bars.
+\[
+ (-3,-3),\ (-2,-3),\ (-1,-1),\ (0,-1),\
+ (0,0),\ (1,0),\ (2,2),\ (3,2).
+\]
+Each corresponding pivot increases Jones degree by one.
+Equivalently this elimination can be done homogeneously with
+$H$ keeping track of the filtration increase.
+All these finite calculations are included in the script.
+
+On direct sums the products multiply in disjoint variables and
+the two complexes tensor, so the horizontal dimension becomes
+$17^N$. For completeness, write $c=2$ in the single example.
+The iterated homology $H_\Delta H_\delta L$ is one-dimensional, as follows also by the coordinate
+argument below. The counting proof of Theorem~\ref{endpoint}
+therefore applies to the tensor powers and the minimum is
+$(17^N-1)/2$.
+\end{proof}
+
+\head{The color calculation without a plane graph}
+For the binary projection, the state space of linear colorings
+at $S$ is the sum of cuts supported off $S$ and cycles supported
+in $S$. At $H=1$ the state algebra is the algebra of functions
+on this space. The differential for a change of a single
+coordinate identifies the common colorings and gives zero on
+the others, by restriction or extension by zero. Fix a vector
+of colors and split it into its unique cut and cycle parts.
+It appears in no states if their supports overlap. Otherwise
+$S$ must avoid the cut support and contain the cycle support,
+with the remaining coordinates free. Thus iterated homology
+kills every such cube except the one with no free coordinates.
+That one corresponds to the all-ones vector. Its cycle part
+is $d$ and the same degree count as before gives $c=2$.
+The positive cancellation is filtered in the negative count
+as in \cite[Theorem 2.1]{A7}.
+
+\head{Why this example is excluded}
+Assign weights $X,Y$ at coordinates $0,1$ and the given Tait
+signs elsewhere. Summing products of weights over the binary
+column bases gives $1-6Y+8XY$. Thus the two-edge difference
+defined below is $0\cdot(-6)-1\cdot8=-8$. On a plane graph it
+must be a square. Equivalently the signed two-switch test in
+\cite[Proposition 4.1]{Pl} gives $-32$ after multiplying by four.
+The example violates the integral condition and gives no knot
+counterexample.
+
+\newpage
+\head{What all signed two-edge inequalities test}
+There is a precise limit to this particular determinant argument.
+For a binary matroid let $Z(w)=\sum_{\text{bases }S}\prod_{e\in S}w_e$
+and let $Z_e,Z_{ef}$ denote partial derivatives. Define
+\[
+ R_{ef}=Z_e Z_f-Z Z_{ef}.
+\]
+For fixed other weights, this expression is independent of
+$w_e,w_f$. In a plane graph changing the two signs in the
+signed tree sum tests this quantity, up to the explicit factor
+$4w_e w_f$. Any odd weight on an untested edge can be realized
+by signed parallel copies. One may start by adding opposite
+adjacent pairs that cancel by Reidemeister II and then switch
+signs on the expanded shadow. Each tree uses at most one edge
+of such a parallel class.
+
+\begin{prop}
+For a binary matroid the inequalities $R_{ef}(w)\ge0$ for all
+distinct $e,f$ and all vectors of signed odd integer weights
+are equivalent to regularity.
+\end{prop}
+\begin{proof}
+For a regular matroid use a totally unimodular representation
+$A$ with independent rows. With $L=A\operatorname{diag}(w)A^t$
+and columns $a_e$, Cauchy--Binet and the two-column determinant
+lemma give
+\[
+ Z=\det L,\qquad
+ R_{ef}=(a_e^t\operatorname{adj}(L)a_f)^2 .
+\]
+The identity extends by polynomiality to singular $L$. Rank zero
+is immediate. Conversely, nonnegativity extends to all real
+weights by homogeneity and approximation with odd integer vectors
+divided by a common positive scale. It passes to minors. For
+deletion of a non-coloop set its weight to zero. For contraction
+of a non-loop take the leading quadratic coefficient in its
+weight in the inequality, or divide by the square of that
+weight and send it to infinity. Loops and coloops use the same
+minor from the other operation.
+
+For the Fano matroid with columns $1,\ldots,7$ in binary take
+$e=1,f=2$ and set the other weights to $(-1,3,3,3,3)$. The four
+coefficients of $1,w_1,w_2,w_1w_2$ are $72,24,24,12$, giving
+$R_{12}=-288$. On the dual use $(-3,1,1,1,1)$ to obtain
+$-12,-8,-8,-8$ and $R_{12}=-32$. These counts follow by listing
+the triples with nonzero binary sum and their complements.
+Tutte's excluded-minor theorem \cite[Theorem 8.14]{COSW}
+now gives regularity.
+\end{proof}
+
+Thus these inequalities also hold on nonplanar graphic matroids.
+A proof using the plane embedding must exploit more than this
+family of determinant signs.
+\newpage
+\section*{Computational checks and conclusion}
+
+Run \texttt{python3 JVP\_pairings\_check.py} with Python 3.10
+or later and assertions enabled. The script uses the standard
+library. The option \texttt{-{}-quick} skips the binary example,
+and \texttt{-{}-details} prints the bidegree capacities.
+
+\begin{center}\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{lrrrrrrr}
+\toprule
+Diagram & $\dim L$ & $h$ & $\dim I$ & $\dim H_\Delta I$ &
+$(\rk P,\rk Q)$ & $(\sum l,\sum w)$ & $U$\\
+\midrule
+Triangle A & 5 & 1 & 1 & 1 & $(0,1)$ & $(1,1)$ & 0\\
+Triangle B & 5 & 1 & 1 & 1 & $(1,0)$ & $(1,1)$ & 0\\
+One network & 13 & 1 & 2 & 0 & $(0,0)$ & $(1,0)$ & 0\\
+Two networks & 105 & 1 & 36 & 0 & $(0,0)$ & $(3,2)$ & 1\\
+Wheel 4 & 183 & 5 & 75 & 3 & $(2,2)$ & $(7,3)$ & 3\\
+Wheel 5 & 495 & 7 & 216 & 4 & $(3,3)$ & $(9,6)$ & 4\\
+Binary example & 1477 & 17 & 692 & 10 & $(8,9)$ & $(38,16)$ & 12\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The triangle diagrams are those of Section~\ref{sec:odd}.
+For $k=1,2$ use $k$ networks and $k+1$ positive parallel edges
+as in Section~\ref{sec:block}. The wheels have positive spokes
+and a negative rim, with the final rim edge normalized by the
+replacement in \cite[Lemma 3.1]{Pl}. The wheels have nonconstant
+Jones polynomials. The last two columns use the six orders,
+without the degree-five modification.
+
+The products $F,J$ impose a common choice of coordinates on
+every minor. The Euler identity imposes a flow constraint on
+the intervals remaining after cancellation. What is still
+needed is a bound for actual plane graphs on the number of
+intervals that can survive together. One sufficient statement
+would be that for each Jones unit some normalized diagram and
+some choices of orders yield $U\le2$. The example in
+Section~\ref{sec:block} explains why optimizing those choices
+matters. No assertion of detection follows from the calculations.
+
+\begingroup\small\raggedright
+\begin{thebibliography}{9}
+\bibitem{KM} P. B. Kronheimer and T. S. Mrowka,
+\href{https://arxiv.org/abs/1005.4346}{\emph{Khovanov homology
+is an unknot-detector}}, Publ. Math. IHES \textbf{113} (2011).
+\bibitem{LZ} L. Lewark and C. Zibrowius,
+\href{https://arxiv.org/abs/2208.13612}{\emph{Rasmussen invariants
+of Whitehead doubles and other satellites}}, Theorem 3.16.
+\bibitem{St} J. Stelzig,
+\href{https://arxiv.org/abs/1812.00865}{\emph{On the structure
+of double complexes}}, Theorem 3.
+\bibitem{Rad} \href{https://github.com/crypsis3301/Jones-Vassiliev-Polynomial/blob/e85f5065c4002efdeae96fbaa4ac503b26f18cd9/Detection/15-radius/JVP_radius.pdf}{\emph{Quadratic Jones data and the logarithmic unknot test}},
+working manuscript.
+\bibitem{Pl} \href{https://github.com/crypsis3301/Jones-Vassiliev-Polynomial/blob/e85f5065c4002efdeae96fbaa4ac503b26f18cd9/Detection/16-planar/JVP_planar.pdf}{\emph{Planar cut spaces and the logarithmic rank test for the Jones polynomial}}, working manuscript.
+\bibitem{A7} \href{https://github.com/crypsis3301/Jones-Vassiliev-Polynomial/blob/e85f5065c4002efdeae96fbaa4ac503b26f18cd9/Detection/18-antisymmetrizer/JVP_A7.pdf}{\emph{Simultaneous saddle maps and the seven-factor antisymmetrizer}}, working manuscript.
+\bibitem{COSW} Y.-B. Choe, J. G. Oxley, A. D. Sokal and D. G. Wagner,
+\href{https://arxiv.org/abs/math/0202034}{\emph{Homogeneous multivariate polynomials with the half-plane property}}, Theorems 8.12 and 8.14.
+\end{thebibliography}
+\endgroup
+\end{document}
