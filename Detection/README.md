@@ -1,6 +1,6 @@
 # Jones–Vassiliev coefficients and unknot detection
 
-How many coefficients of the Jones–Vassiliev polynomial (JVP) suffice to recognize the unknot? The first two drafts give **sharp cutoffs of four and eight** for specific knot families. The third studies the critical series for Jones unknot detection. Its two companions give a lower bound on the number of unknot resolutions on every shadow and compare the growth rates of diagrams passing finite and full Jones tests. The sixth draft relates the logarithmic average to a comparison of crossing signs at a bigon. The seventh studies how the sampling law affects conditional limits on reduced shadows. The eighth treats two switches from a descending diagram and gives a geometric restriction at arbitrary switch distance. The ninth extends the geometric reduction to cuts spanned by any number of switched intervals. The tenth explains the role of minimality and gives examples where every cut fails despite agreement to arbitrarily high finite order. The last two drafts bound the JVP data needed at a cut and give a sublinear order bound at fixed switch count. The general Jones unknot conjecture remains open.
+How many coefficients of the Jones–Vassiliev polynomial (JVP) suffice to recognize the unknot? The first two drafts give **sharp cutoffs of four and eight** for specific knot families. The third studies the critical series for Jones unknot detection. Its two companions give a lower bound on the number of unknot resolutions on every shadow and compare the growth rates of diagrams passing finite and full Jones tests. The sixth draft relates the logarithmic average to a comparison of crossing signs at a bigon. The seventh studies how the sampling law affects conditional limits on reduced shadows. The eighth treats two switches from a descending diagram and gives a geometric restriction at arbitrary switch distance. The ninth extends the geometric reduction to cuts spanned by any number of switched intervals. The tenth explains the role of minimality and gives examples where every cut fails despite agreement to arbitrarily high finite order. Drafts 11 and 12 bound the data needed at a cut and give a sublinear order bound at fixed switch count. Draft 13 separates internal turns from terminal twists and tests geometric realizability at width one. The general Jones unknot conjecture remains open.
 
 | Draft | Manuscript | Verification |
 | --- | --- | --- |
@@ -16,8 +16,11 @@ How many coefficients of the Jones–Vassiliev polynomial (JVP) suffice to recog
 | [Minimality and the monomial cut criterion](#minimality-and-the-monomial-cut-criterion) | [PDF](10-minimality/JVP_minimality.pdf) · [TeX](10-minimality/JVP_minimality.tex) | [JVP_minimality_check.py](10-minimality/JVP_minimality_check.py) |
 | [Finite Jones data at a traversal cut](#finite-jones-data-at-a-traversal-cut) | [PDF](11-terminal-tests/JVP_terminal.pdf) · [TeX](11-terminal-tests/JVP_terminal.tex) | [JVP_terminal_check.py](11-terminal-tests/JVP_terminal_check.py) |
 | [Switch compression and a sublinear Jones test](#switch-compression-and-a-sublinear-jones-test) | [PDF](12-switch-compression/JVP_compression.pdf) · [TeX](12-switch-compression/JVP_compression.tex) | [JVP_compression_check.py](12-switch-compression/JVP_compression_check.py) |
+| [Two kinds of twists and a width-one obstruction in Jones detection](#internal-turns-and-terminal-twists) | [PDF](13-twists-and-cuts/JVP_twists_and_cuts.pdf) · [TeX](13-twists-and-cuts/JVP_twists_and_cuts.tex) | [JVP_width_one_check.py](13-twists-and-cuts/JVP_width_one_check.py) · [JVP_width_one_braids.cpp](13-twists-and-cuts/JVP_width_one_braids.cpp) |
 
 Write $U$ for the unknot and $Z_d(K)$ for the condition $u_1(K)=\cdots=u_d(K)=0$ in the [finite expansion](../README.md#the-common-expansion). Equivalently, $V_K(t)$ agrees with 1 modulo $(t-1)^{d+1}$. Vanishing at every order means **Jones triviality**, $V_K=1$. The open question is whether this forces $K=U$.
+
+For the main asymptotic results, see the [uniform approximation on all shadows](#finite-order-tests-on-shadows), the [growth criterion for detection](#jones-growth-and-finite-orders) and the [finite-order conditional limit for random sums](#how-many-orders-suffice-for-random-connected-sums).
 
 ## Finite-order tests on shadows
 
@@ -158,6 +161,41 @@ Thus $mp_m^3\to0$ suffices for convergence to one. At $p_m=1/\log(m+2)$ a single
 
 **A cut at arbitrary switch distance (Proposition 6.1 and Theorem 6.2).** Consider a counterexample with the fewest switches across all based diagrams. If just one switched interval spans a cut and there are switched intervals entirely on each side, restoring the spanning crossing must change the Jones polynomial. The proof can change the shadow, so the minimum over all diagrams matters.
 
+## How many orders suffice for random connected sums
+
+**A consequence of drafts 07 and 08.** Independently sample a nonempty rooted reduced shadow for each summand, assigning each shadow of size $N$ weight proportional to $48^{-N}$. Starting from descending, switch each crossing independently with probability $p_m$. For $0<p_m<1$ every knot has positive probability. Write $Y_m$ for the sum, $M=mp_m$ and $Q_{m,d}=\Pr(Y_m=U\mid Z_d(Y_m))$. Here $Z_d$ tests the polynomial of the **whole sum**.
+
+For $p_m\to0$, there is a constant $C$ depending only on the shadow distribution such that, for all sufficiently large $m$,
+
+$$
+\frac{1}{1+e^{CM}2^{-d}}\le\frac{Q_{m,d}}{Q_m}\le1.
+$$
+
+To see this, write $j=\Pr(V_X=1)$ for one summand and set $R=N$ when $V_X\ne1$, $R=0$ otherwise. The other factors can be dropped from the Jones product. By the breadth argument in [Proposition 5.1 of draft 07](07-reduced-sums/JVP_reduced_sums.pdf), passing $Z_d$ with a nonconstant polynomial requires $\sum_i R_i\ge d$. A nonconstant factor needs at least one switch, so
+
+$$
+\mathbb E[2^R]\le j+p_m\mathbb E[N2^N].
+$$
+
+The expectation on the right is finite by the exponential tail in draft 07. Also $j\ge\mathbb E[(1-p_m)^N]\to1$. Markov's inequality and independence bound the probability of passing $Z_d$ with $V\ne1$, divided by $j^m$, by $2^{-d}e^{CM}$ with $C=2\mathbb E[N2^N]$. The two conditional probabilities have the same numerator, which proves the comparison.
+
+**An example with a rare unknot event.** Take $p_m=m^{-1/2}$ and $d=\lceil (C+1)\sqrt m/\log 2\rceil$. By [Corollary 1.2 of draft 08](08-two-switches/JVP_two_switches.pdf), $1-Q_m=O(m^{-1/2})$. The comparison adds at most $e^{-\sqrt m}$ to this error. At the same time $\Pr(X=U)=1-\lambda p_m+O(p_m^2)$, where $\lambda>0$ is the expected number of single switches producing a nontrivial knot, as in draft 07. Thus
+
+$$
+\Pr(Y_m=U)=\exp\bigl(-(\lambda+o(1))\sqrt m\bigr),
+\qquad 1-Q_{m,d}=O(m^{-1/2}).
+$$
+
+**Arbitrarily slow growth of the order.** For any integer sequence $d_m\to\infty$, take $M_m=\min(\sqrt{d_m},\sqrt m)$ and $p_m=M_m/m$. Then $mp_m^3\le m^{-1/2}$ and $CM_m-d_m\log 2\to-\infty$. Again $Q_{m,d_m}\to1$ while $\Pr(Y_m=U)\to0$. The sampling law changes with the chosen order.
+
+**The logarithmic regime.** For $p_m=1/\log(m+2)$ and $d=\lceil (C+1)mp_m/\log 2\rceil$, the ratio $Q_{m,d}/Q_m$ tends to one. If counterexamples exist, let $r$ be their minimum ascending number. [Theorem 3.1 of draft 07](07-reduced-sums/JVP_reduced_sums.pdf) and the two-switch theorem give $r\ge3$ and a constant $c_r>0$ such that
+
+$$
+\log Q_{m,d}\sim\log Q_m\sim-c_r\,\frac{m}{(\log(m+2))^r}.
+$$
+
+Thus a subexponential lower bound in **the number of summands** holds even if detection fails. A positive limit superior would suffice for detection under this distribution. The [growth criterion](#jones-growth-and-finite-orders) uses a different size parameter, the crossing number of a uniformly chosen rooted diagram.
+
 ## Geometric descent at cuts of arbitrary width
 
 **What Theorem 1.1 rules out.** Suppose there is a nontrivial knot with $V=1$. Choose a based diagram with the fewest switches from descending among all such knots and all their diagrams. Follow the traversal to a gap. Write $I$ for the switches already visited twice, $K$ for those visited once, and $J$ for those still unvisited. All three sets must be nonempty. The width is $q=|K|$.
@@ -210,9 +248,17 @@ Both bounds refer to the same diagram. Cutting the projection along a tree descr
 
 **All motions at one cut (Theorem 6.2).** For fixed $r$, the same sublinear order on a bounded number of reference knots suffices to evaluate any specified motion. The input order bound gives no bound on how long a successful motion would have to be. The missing implication is still to force one eligible cut and one common successful motion from global minimality and the original Jones identity.
 
+## Internal turns and terminal twists
+
+**Internal turns (Theorem 3.1).** Freeze the diagram except for full turns between the two legs of each of $r\ge1$ posts. Put $d_r=\binom{2^r}{2}+r$. At most $(d_r-1)^r$ turn vectors realize a prescribed JVP list through order $d_r$, independently of the number of exterior crossings. On an integral line varying $s$ of the turns, the signed determinant alone allows at most $s$ parameters with $V=1$.
+
+**Terminal twists (Theorem 4.1).** Suppose one crossing change takes the unknot to a nontrivial knot with $V=1$. Twisting the same crossing disk any nonzero number of times then gives a prime knot of the same positive genus with $V=1$. The positive twist counts give pairwise distinct knots. The existence of such an initial crossing change is open.
+
+**The width-one obstruction (Sections 5–7).** The exact gluing equation can give one even when both side polynomials differ from one and both sets of test values generate the unit ideal. Each entry in the example is a knot polynomial. Realizing the specified pair by a single crossing change would give a counterexample. Linking forms exclude the two displayed knot representatives. At any eligible cut of width $q$, a Jones unit forces the sum of the two side matrix nullities to be at most $q$ over every field. At width one the two side determinants must be coprime.
+
 ## Reproduce the results
 
-Run these commands from the repository root with Python 3.10 or later and assertions enabled. The connected-sum and multiple-cut scripts need SymPy. The other ten use the standard library.
+Run these commands from the repository root with Python 3.10 or later and assertions enabled. The connected-sum and multiple-cut scripts need SymPy. The other eleven Python scripts use the standard library. The final search needs a C++17 compiler with assertions enabled.
 
 ~~~bash
 python3 Detection/01-limits/JVP_limit_check.py
@@ -228,6 +274,9 @@ python3 Detection/09-multiple-cuts/JVP_multiple_cuts_check.py
 python3 Detection/10-minimality/JVP_minimality_check.py
 python3 Detection/11-terminal-tests/JVP_terminal_check.py
 python3 Detection/12-switch-compression/JVP_compression_check.py
+python3 Detection/13-twists-and-cuts/JVP_width_one_check.py
+g++ -O3 -std=c++17 Detection/13-twists-and-cuts/JVP_width_one_braids.cpp -o /tmp/jvp_width_one_braids
+/tmp/jvp_width_one_braids
 ~~~
 
 - The first script checks 115,978 braid and pretzel resolutions. It separately tests all 24,832 exponent vectors in $[-8,8]^4$ whose three-braid closures are knots. Of these, 516 pass order three and 452 pass order four.
@@ -242,5 +291,6 @@ python3 Detection/12-switch-compression/JVP_compression_check.py
 - The tenth script computes the first nonzero terms at $1$ and $-1$ for $j=3,5,7,9$. It independently checks all eight bracket closures for $j=3,5$, 672 normalized factors for $j=3$ and $2\le m\le 5$, and all 992 eligible gaps in the switch words for $2\le m\le32$.
 - The eleventh script verifies 573 cycle openings on the 624 planar matchings of widths one through six. It checks $T(3,5)$ and the nine unknot diagrams with $0\le k\le8$ by the Kauffman bracket.
 - The twelfth script checks the multiplicity inequality for 19,682 integer polynomials. On two to six strands it verifies the full twist relation, six signed powers and the braid taking one strand around the others.
+- The thirteenth script checks 800 two-post diagrams, 16 single-crossing switches, both linking-form obstructions and three formal tuples of knot polynomials. The C++ search compares 220,925,210 marked four-braid tests through 15 letters with the three target pairs. No pair matched. This exclusion applies only to crossings marked in those braid words.
 
 These drafts are working manuscripts. The computations check specific calculations. The proofs for unbounded parameters are in the papers. See the [repository instructions](../README.md#rebuilding-the-papers) for building the PDFs.

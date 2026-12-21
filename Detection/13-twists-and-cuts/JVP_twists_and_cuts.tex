@@ -1,0 +1,633 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amssymb,lmodern,microtype,geometry,xcolor,booktabs,tikz}
+\geometry{letterpaper,textwidth=5.92in,textheight=9.12in,centering,headsep=17pt}
+\definecolor{ink}{HTML}{19526C}
+\definecolor{rust}{HTML}{A04920}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,
+pdftitle={Two kinds of twists and a width-one obstruction in Jones detection}]{hyperref}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\U}{\mathrm U}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\head}[1]{\par\medskip\noindent\textbf{#1.}\enspace}
+\DeclareMathOperator{\ord}{ord}
+\linespread{1.12}
+\setlength{\parskip}{2pt plus 0.5pt}
+\raggedbottom
+\title[Twists and cuts in Jones detection]{Two kinds of twists and a width-one obstruction\\ in Jones detection}
+\date{}
+\begin{document}
+\begin{abstract}
+For $r$ switches, varying internal post turns gives finite fibers
+already for a Jones--Vassiliev jet whose order depends only on $r$.
+Terminal twists have a different effect. A Jones-trivial edge from
+the unknot to a nontrivial knot would give infinitely many distinct
+prime knots of the same positive genus with Jones polynomial one.
+We also give an exact width-one gluing identity in which each
+entry is a knot polynomial and both sides fail the monomial test.
+Linking forms obstruct realizing the indicated crossing change on
+either of the two displayed knots. Detection remains open.
+\end{abstract}
+\maketitle
+\section{The question at a minimum}
+
+Normalize $V_{\U}=1$. A \emph{defect} is a nontrivial knot with
+$V=1$. In a based oriented diagram let $F$ be the crossings first
+visited as underpasses. Changing them gives the descending unknot.
+Let $L_T$ retain exactly $T\subseteq F$ relative to descending,
+and put $V_T=V_{L_T}$. A global minimum minimizes $r=|F|$ among
+all based diagrams of all defects. Then
+\[
+ T\subsetneq F,\quad V_T=1\quad\Longrightarrow\quad L_T=\U .
+\]
+The same implication holds for any auxiliary knot presented with
+fewer than $r$ switches. It does not supply its polynomial.
+
+At a traversal gap divide the switches into $I,K,J$ according as
+they have been visited twice, once or never. The cut is eligible
+when all three sets are nonempty. In \cite{MC} one keeps the upper
+tangle, omits $J$, and tests all binary endings of the $|K|$ live
+switches after a common pure framed motion $G$. The product $\PP(G)$
+of the normalized factors is monomial exactly when adjusting
+integral post turns makes all the tests Jones-trivial.
+Theorem 1.1 of \cite{MC} excludes this at a global minimum.
+Forcing success from $V_F=1$ would therefore prove detection.
+
+\head{Two alternatives}
+At a global minimum, either every $V_{F\setminus\{i\}}$ differs
+from one, or some edge runs from the unknot to a defect.
+Section~\ref{term} shows what the second alternative would imply.
+Sections~\ref{width}--\ref{link} identify a difficulty in trying
+to force a Jones-trivial face from a scalar gluing identity.
+
+\newpage
+\section{Internal turns and mixed differences}
+
+The finite expansion of \cite[\S3]{CC} on an $n$-crossing diagram is
+\[
+ V(t)=\sum_{j=0}^{3n}u_j\,t^{-\lfloor j/2\rfloor}(t-1)^j .
+\]
+Its coefficients through order $d$ are equivalent by a unitriangular
+change of basis to the coefficients through order $d$ of $V(e^h)$.
+We use only this algebraic part of the construction.
+
+In the height presentation of \cite{Two,MC}, the first visit to a
+switched crossing makes a narrow down-and-up detour. Its vertical
+legs form a post until the second visit. In the order $(L_i,R_i,M)$
+of legs and traveller, a plain ending $d_i$ caps the legs.
+A switched ending has a full twist of $R_i,M$ just before the cap.
+An internal turn twists $L_i,R_i$ together. The two legs have
+opposite orientations. No common cut is required.
+
+Put $t=v^{-4}$, $\delta=-v^2-v^{-2}$ and use the bracket generator
+$\sigma=v\id+v^{-1}e$, $e^2=\delta e$. Normalize the reduced bracket
+by $(-v^3)^{-\mathrm{wr}}$. The internal turn $v^6\sigma^2$ has
+eigenvalues $1,t^{-2}$ on $g_i=e/\delta$, $f_i=\id-g_i$.
+Insert $m_i$ inverse turns so the second eigenvalue becomes
+$y_i=t^{2m_i}$. For terminal signs $s_i=\pm1$ write
+\[
+ b_i=\frac{1-t^{3s_i}}{1+t^{s_i}},\qquad a_i=1-b_i,\qquad
+ a_S=\prod_{i\in S}a_i ,
+\]
+and similarly for other products. Let $V(\mathbf m)$ denote the
+fully switched polynomial with these turns.
+
+\begin{lem}\label{leading}
+With all other data fixed,
+\begin{align}
+ V(\mathbf m)&=\sum_{T\subseteq F}V_T y_T\prod_{i\notin T}a_i(1-y_i)
+              =\sum_{D\subseteq F} A_D y_D,\label{exp}\\
+ A_D&=a_{F\setminus D}\sum_{R\subseteq D}(-1)^{|D|-|R|}
+             a_{D\setminus R}V_R,\qquad \ord_{t=1}A_D=|D|.
+\end{align}
+\end{lem}
+\begin{proof}
+The switched row $l_i=v^{-6s_i}d_i\sigma_{R_i,M}^{-2s_i}$ satisfies
+$l_i g_i=a_i d_i$. Indeed the multiplier is
+$v^{-6s_i}(v^{-2s_i}+(1-t^{-s_i})/\delta)=a_i$.
+Thus $l_i(g_i+y_i f_i)=y_i l_i+(1-y_i)a_i d_i$.
+Sliding a plain cap along its post deletes the detour. Expanding
+at every site gives \eqref{exp}.
+
+Put $\Delta_S V=\sum_{R\subseteq S}(-1)^{|S|-|R|}V_R$. The skein
+relation $V_+-V_-=(t^2-1)V_-+t(t^{1/2}-t^{-1/2})V_0$ gains one
+order for each mixed difference. Thus $\ord_1\Delta_S V\ge |S|$
+and $[(t-1)^{|S|}]\Delta_S V$ is integral since all $V_R$ are knot
+Laurent polynomials.
+
+Now $A_D=a_{F\setminus D}\sum_{S\subseteq D} b_{D\setminus S}\Delta_S V$
+and $b_i'(1)=-3s_i/2$. Multiply the coefficient of $(t-1)^{|D|}$
+by $2^{|D|}$. The term $S=\varnothing$ gives $\prod_{i\in D}(-3s_i)$,
+an odd integer. All other terms are even. This proves the order.
+\end{proof}
+
+\newpage
+\section{A uniform finite test for internal turns}
+\begin{thm}\label{finite}
+Fix the diagram outside $r\ge1$ internal turns and put
+$d_r=\binom{2^r}{2}+r$. For any prescribed JVP list through
+order $d_r$ there are at most $(d_r-1)^r$ turn vectors.
+The polynomial equations have this bound even over $\C$.
+\end{thm}
+\begin{proof}
+In \eqref{exp} put $t=e^h$ and $\ell_D=2\sum_{i\in D}m_i$.
+By Lemma~\ref{leading}, the coefficient of $h^j$ for $j\ge1$ has
+degree at most $j-1$ in the parameters, since the empty term is
+constant in them. If the solution set were infinite it would contain
+an irreducible algebraic curve. Use its function field $K$ over $\C$.
+Choose a nonzero derivation $\partial$ over $\C$ by differentiating
+in a transcendence variable and extending to the finite separable
+extension. Its constants are $\C$, since a nonconstant element in
+the kernel would make $K$ algebraic over a field killed by $\partial$.
+
+Group the exponents $\ell_D$ by their classes in $K/\C$, including
+the prescribed target jet in the zero class. Choose representatives
+$L_j$ and absorb constant exponent differences into the coefficients.
+On the curve the equations become
+\[
+ \sum_{j=1}^p C_j(h)e^{hL_j}=0\pmod {h^{d_r+1}},\qquad
+ C_j\in\C[[h]],\qquad p\le 2^r .
+\]
+One nonzero class has coefficient of order at most $r$.
+Take a real linear functional on the real span of the classes of
+$2m_i$, nonzero on each nonzero class and positive on at least one.
+Some coordinate varies, so this is possible. The maximum is attained
+by taking the positive coordinates and freely including constant
+ones. The maximizing class has a unique smallest subset, the
+positive coordinates alone. Its leading term survives by
+Lemma~\ref{leading}. The target is in a different class.
+
+Apply $\partial^k$ for $0\le k<p$, keeping $h$ constant.
+The matrix on the unknowns $C_j(h)e^{hL_j}$ has entries
+\[
+ M_{kj}=e^{-hL_j}\partial^k e^{hL_j}\in K[h].
+\]
+Row $k$ has degree at most $k$ with top coefficients
+$(\partial L_j)^k$. Thus $\det M$ has degree $\binom p2$ with
+nonzero Vandermonde leading coefficient. Indeed distinct classes
+have distinct derivatives. Multiplying by the adjugate gives
+$(\det M) C_j(h)e^{hL_j}=0\bmod h^{d_r+1}$ for every $j$.
+In the maximizing class its order is at most $\binom p2+r\le d_r$,
+a contradiction.
+
+The solution set is therefore zero-dimensional or empty.
+The affine B\'ezout bound gives at most $(d_r-1)^r$ points.
+One may take $r$ generic linear combinations of the equations,
+at each step avoiding all positive-dimensional components of
+the preceding cut.
+\end{proof}
+
+\newpage
+\head{A shorter test on a line}
+At $t=-e^h$ and integral $\mathbf m$, one has
+$a_i(1-y_i)\to-4s_i m_i$. Hence
+\begin{equation}\label{det}
+ V(\mathbf m;-1)=\sum_{T\subseteq F}V_T(-1)
+                         \prod_{i\notin T}(-4s_i m_i).
+\end{equation}
+On a line $\mathbf m^0+z\mathbf w$ with integral base point and
+nonzero integral direction supported on $S$ the degree is exactly
+$|S|$. Rebase at $\mathbf m^0$ in \eqref{exp}. The leading coefficient
+is the signed determinant of the rebased knot with $S$ restored
+to plain endings, times $\prod_{i\in S}(-4s_iw_i)$. Knot determinants
+are odd. At most $|S|$ integers $z$ can therefore give $V=1$.
+
+\head{Implication for a cut}
+The same proof works on any subcollection of live posts with
+the others fixed, since every resolution is a knot and the
+empty resolution has value one at $t=1$. This bounds turn choices
+for a fixed motion of whole posts. It leaves the motion itself free.
+
+\section{Terminal twists and a consequence of a single edge}\label{term}
+
+At a switched ending the full twist is on $R_i,M$. These are the
+two strands of a crossing disk. The next result applies to any
+ordinary crossing change taking an unknot to a defect.
+
+\begin{center}
+\begin{tikzpicture}[x=.47in,y=.31in,line cap=round,line width=1pt]
+\foreach \off/\a/\b/\title in {0/0/1/Internal turn,5/1/2/Terminal twist}{
+\begin{scope}[xshift=\off cm]
+\foreach \x/\name in {0/L_i,1/R_i,2/M}{
+\node[above] at (\x,0) {$\name$};
+\draw[ink] (\x,0)--(\x,-.45) (\x,-2.45)--(\x,-2.8);
+\ifnum\x=\a\else\ifnum\x=\b\else\draw[ink] (\x,-.45)--(\x,-2.45);\fi\fi}
+\draw[ink] (\b,-.45)--(\a,-1.45);
+\draw[rust,preaction={draw=white,line width=4pt}] (\a,-.45)--(\b,-1.45);
+\draw[rust] (\b,-1.45)--(\a,-2.45);
+\draw[ink,preaction={draw=white,line width=4pt}] (\a,-1.45)--(\b,-2.45);
+\node[below] at (1,-2.87) {\small\title};
+\end{scope}}
+\end{tikzpicture}
+\end{center}
+\begin{thm}\label{inf}
+Suppose $K_0=\U$ and one full twist along a crossing disk gives
+$K_1\ne\U$ with $V_{K_1}=1$. Use the same sign convention for
+$n$ full twists to obtain $K_n$. Then
+\[
+ V_{K_n}=1\quad(n\in\Z),\qquad
+ g(K_n)=g(K_1)>0\quad(n\ne0).
+\]
+Every $K_n$ for $n\ne0$ is prime. The $K_n$ for $n=1,2,\ldots$ are pairwise distinct.
+\end{thm}
+
+\newpage
+\begin{proof}
+The two-strand full twist with opposite orientations has normalized
+eigenvalues $1,t^{2\epsilon}$ for a fixed $\epsilon=\pm1$.
+Thus $V_{K_n}=A+B t^{2\epsilon n}$ over the rational function field.
+The two given values force $A=1$, $B=0$.
+
+Let $C$ be the boundary of the crossing disk. By Kalfagianni and
+Lin \cite[Theorem 2.1]{KL}, for each $n\ne0$ the least genus of a
+Seifert surface for $K_0$ disjoint from $C$ is
+\[
+ \max\{g(K_0),g(K_n)\}=g(K_n).
+\]
+This minimum is independent of $n$,
+and $K_1$ has positive genus. Undoing the twists unknots $K_n$
+by a generalized crossing change. This is impossible for a composite
+knot by Scharlemann and Thompson, as stated in \cite[Corollary 8.7]{Ta}.
+
+For distinctness remove the rational twist ball and take the
+double cover branched over the exterior tangle. The filling for
+$n=0$ is the double branched cover of the unknot, hence $S^3$.
+The exterior cover is therefore a knot exterior in $S^3$,
+say that of $J$. Here we use the rational tangle description of
+Dehn filling as in \cite[\S3]{Si}. The knot $J$ is nontrivial.
+Otherwise the exterior tangle is rational, and $K_1$ is a rational
+knot of determinant one, hence the unknot by the rational knot
+classification.
+
+In the meridian and longitude basis of $J$, choose the lift of
+the zero filling to be $(1,0)$. On the boundary torus a half twist
+lifts to a Dehn twist about a curve intersecting the meridian once.
+Indeed the arcs defining the two basic rational pairings lift
+to curves intersecting once. The $n$th filling thus has primitive
+coordinates $(1+2cn,2\eta n)$ for fixed $c\in\Z$, $\eta=\pm1$.
+The homology order $|1+2cn|$ equals $|V_{K_n}(-1)|=1$ for
+every $n$. Hence $c=0$. The positive indices give distinct slopes
+of one sign. By Ni and Wu \cite[Theorem 1.2]{NW}, distinct surgeries
+on a nontrivial knot in $S^3$ giving orientation-preservingly
+homeomorphic manifolds must have opposite slopes. Isotopic branch
+knots would give such a homeomorphism.
+\end{proof}
+
+\head{Consequence at an arbitrary switch count}
+Suppose a global minimum has a face of ones containing its vertex,
+with at least two free switches $i,j$. Hold all other coordinates
+at the original vertex. The three other vertices are unknots by
+minimality. Vary $i$ as in Theorem~\ref{inf} with $j$ switched.
+If $j$ is restored, both initial knots at $i=0,1$ are unknots,
+so the same genus formula gives the unknot for every integer $i$.
+Thus all the positive-index defects have unknotting number one.
+Their ascending numbers
+are not asserted to remain fixed.
+
+\newpage
+\section{A width-one identity and the realization question}\label{width}
+
+Consider a cut with one live switch $k$ of positive terminal sign.
+Write $f=V_I$, $g=V_J$, $F_1=V_{I\cup\{k\}}$,
+$H=V_{J\cup\{k\}}$ and define
+\[
+ a=\frac{t(1+t^2)}{1+t},\quad b=1-a=\frac{1-t^3}{1+t},\quad
+ A=\frac{F_1-af}{b},\qquad B=\frac{H-ag}{b}.
+\]
+When $V_{\{k\}}=a+b t^{2h}$, width-one gluing gives
+\begin{equation}\label{scalar}
+ V_F=afg+b\,t^{-2h}AB .
+\end{equation}
+Indeed the inactive cap deletes the live switch and separates the
+two sides. The other summand factors through a line, with the
+singleton contribution counted twice in the two side measurements
+\cite[Proposition 6.1]{Two}. A successful motion on the upper
+side requires $f=1$, and the corresponding lower test requires
+$g=1$.
+
+\begin{prop}\label{formal}
+There are exact data with $h=0$, $F_1=1$, $V_F=1$ satisfying
+\eqref{scalar} with neither $f$ nor $g$ equal to one. Every
+individual knot polynomial in the data is realized by a knot.
+Both pairs of test values generate the integral Laurent unit ideal.
+\end{prop}
+\begin{proof}
+For the closure of a three-braid $w$ write $V(w)$, and put
+$x=\sigma_1$, $y=\sigma_2$, $Y=y^{-1}$. Take
+\[
+ f=V(xYxY),\qquad g=V(x^3Yx^3Y),\qquad H=V(x^5YxY).
+\]
+Changing the first $Y$ in $xYxY$ to $y$ gives $xyxY=yx$,
+an unknot closure. The trace formula in Section 9 gives
+\begin{align*}
+ f&=t^2-t+1-t^{-1}+t^{-2},\\
+ g&=t^8-2t^7+3t^6-4t^5+3t^4-3t^3+3t^2-t+1,\\
+ H&=t^8-2t^7+2t^6-3t^5+3t^4-2t^3+2t^2-t+1.
+\end{align*}
+Here $A=t^2-t+2-t^{-1}$ and
+\[
+ g-H=t^2(t-1)^2(t^2+t+1),\qquad g-1=A(g-H).
+\]
+Consequently $afg+bAB=g+A(H-g)=1$. The last expression
+also gives the integral identity $(1-A)g+AH=1$.
+The first side has $F_1=1$. The remaining entries are the unknot
+polynomial and $fg$, realized by connected sum. Finally
+$f(-1)=5$ and $g(-1)=21$.
+\end{proof}
+
+\newpage
+\head{What simultaneous realization would imply}
+Suppose there is \emph{any} pair of oriented knots differing at
+one crossing whose negative and positive diagrams have polynomials
+$g,H$, respectively. This would give a defect.
+
+Here are details of the gluing. Cut out a full twist site at the
+marked crossing of each pair $(f,1)$ and $(g,H)$. A crossing change
+is a full twist on oppositely directed strands. To see the plain
+and twisted fillings, retain the negative half twist in the exterior
+and insert a positive full twist for the positive choice. One of
+its two half twists cancels the existing negative crossing.
+Orient the twist box using the two oppositely
+directed local arcs, bending the arcs around the crossing disk.
+The box fillings are the row $d$ and the row
+$l=v^{-6}d\sigma_{R,M}^{-2}$ of Section 2.
+
+Arrange the exterior as a two-strand tangle from the pair $E,M$
+on the left to $L,R$ on the right, with boundary order $E,L,R,M$.
+The row $d$ joins the two points on each side. The orientation
+and the one-component plain closure force the horizontal pairing.
+Reverse the whole knot orientation if needed to match the boundary
+orientations. Include the exterior writhe correction in its
+bracket. In the two-strand algebra write the result as
+$\alpha g_0+\beta f_0$ where $g_0=e/\delta$ and $f_0=1-g_0$.
+The reduced plain closure reads $\alpha$. The positive closure
+reads $a\alpha+b\beta$ by the cap calculation of Section 2 and
+the fact that the horizontal identity closes to the unknot either
+way. The two tangles thus have coordinate pairs $(f,A)$ and $(g,B)$.
+
+Concatenation multiplies these coordinate pairs componentwise.
+The positive closure of the product has polynomial one by
+Proposition~\ref{formal}. Its negative closure is the connected sum
+of the two negative closures, as seen by separating the two
+tangles at their common pair of endpoints. Both summands are
+nontrivial. If the positive closure were unknotted, the composite
+negative closure would have unknotting number one, contradicting
+\cite{Sch}.
+
+\head{Logical scope}
+The data in Proposition~\ref{formal} disprove the inference from
+the scalar equation, the two unit ideals and separate realization
+of the polynomials to monomiality on one side. They do not give
+a common diagram, a minimum, or a counterexample. In particular
+we have not inferred geometric realizability from a linear
+combination of closures.
+
+\newpage
+\section{Linking forms exclude the two named knots}\label{link}
+
+\begin{prop}
+No negative-to-positive crossing change realizing $g,H$ can start
+at the displayed knot $\widehat{x^3Yx^3Y}$ or end at the displayed
+knot $\widehat{x^5YxY}$. This holds across all diagrams of each
+of those knots.
+\end{prop}
+\begin{proof}
+We give the sign convention, since the obstruction modulo seven
+uses the sign. For a connected checkerboard diagram let $v^{e_j}$
+be the bracket weight of the smoothing joining black regions at
+$j$, $e_j=\pm1$. Write $\eta_j$ for the oriented crossing sign.
+With one black region deleted, let $u_j$ be the incidence column of
+the corresponding edge and $G=\sum_j e_j u_j u_j^{\mathsf T}$.
+For the fixed orientation convention the discriminant pairing of
+$G$ gives the linking form of the double branched cover up to
+a single overall sign \cite{GL}. Use this same convention on all
+diagrams.
+
+At $v=e^{\pi i/4}$ only one-circle states survive. They correspond
+to spanning trees of the black graph, since the state circles bound
+a regular neighborhood of the spanning subgraph in the sphere.
+For $b_0$ black regions the signed tree expansion gives
+\[
+ V(-1)=(-v^3)^{-\sum\eta_j}v^{-\sum e_j}i^{b_0-1}\det G .
+\]
+Switching site $j$ multiplies the prefactor by
+$v^{6\eta_j+2e_j}=\eta_j e_j$ and changes $G$ by
+$-2e_j u_j u_j^{\mathsf T}$. Hence the ratio of new to old
+signed Jones evaluations is
+\[
+ \eta_j(e_j-2u_j^{\mathsf T}G^{-1}u_j).
+\]
+At a negative crossing going from $21$ to $17$ this requires
+$u_j^{\mathsf T}G^{-1}u_j=-2/21\bmod\Z$. For the reverse change
+from $17$ to $21$ the required class is $-2/17\bmod\Z$.
+
+For $\widehat{x^pYx^qY}$ shade so that the $x$ twist boxes give
+$p,q$ parallel edges from a common vertex to two others. The
+two $Y$ edges join the latter vertices. The $v$ smoothing at $x$
+separates black regions, and all the weights $e_j$ are $-1$.
+Deleting the common vertex gives
+\[
+ G=-\begin{pmatrix}p+2&-2\\-2&q+2\end{pmatrix}.
+\]
+For $(3,3)$ the first basis vector has self-pairing $-5/21$ and
+generates the order-$21$ group. The required ratio $2/5$ is $6$
+modulo seven, a nonsquare. For $(5,1)$ the generator has
+self-pairing $-3/17$ and $2/3=12$ modulo seventeen is a nonsquare.
+Thus neither required class occurs.
+\end{proof}
+
+\newpage
+\section{A necessary condition at every width}\label{allwidth}
+The same signed determinant calculation imposes a simultaneous
+restriction on the two sides of a cut. Let $D_T=V_T(-1)$.
+Use the black graph of the descending diagram, writing $G_0$ for
+its reduced matrix. Now $e_i,\eta_i$ refer to that diagram, so
+$s_i=-\eta_i$ is the sign after switching. Put the incidence columns
+for $F$ in a matrix $X$ and form
+\[
+ B=-\operatorname{diag}(e_i)+2X^{\mathsf T}G_0^{-1}X .
+\]
+It is integral since $\det G_0=\pm1$. For $T\subseteq F$ write $B_T$
+for its principal submatrix. The simultaneous rank update
+$G_0-2X_T\operatorname{diag}(e_i)_{i\in T}X_T^{\mathsf T}$ and
+the prefactor in Section~\ref{link} yield
+\begin{equation}\label{allD}
+ D_T=\det B_T\prod_{i\in T}s_i .
+\end{equation}
+Indeed $\det(1+UV)=\det(1+VU)$ gives the determinant ratio
+$\det B_T\prod_{i\in T}(-e_i)$, and the writhe and smoothing
+weights contribute $\prod_{i\in T}\eta_i e_i$.
+
+\begin{thm}\label{forms}
+If $V_F=1$, then at any eligible cut $I,K,J$ of width $q$ the
+matrix $A=B_{I\cup J}$ is $B_I\oplus B_J$. Its discriminant pairing
+is the negative of that of the integral $q$-by-$q$ matrix
+$C=(B^{-1})_{K,K}$, up to isometry. Moreover
+\[
+ \det C=D_I D_J\!\prod_{i\in K}s_i,\qquad
+ C_{ii}=s_i D_{F\setminus\{i\}},\qquad
+ \dim\ker B_I+\dim\ker B_J=\dim\ker C\le q
+\]
+where the last identity holds over every field. At width one,
+$\gcd(D_I,D_J)=1$.
+\end{thm}
+\begin{proof}
+For $i\in I$, $j\in J$, retaining just $i,j$ gives a connected
+sum, since away from those switches the earlier arc passes above
+the later arc. Thus $D_{\{i,j\}}=D_{\{i\}}D_{\{j\}}$.
+Formula \eqref{allD} on these three sets gives $B_{ij}^2=0$.
+
+The matrix $B$ is unimodular by \eqref{allD}, and $A$ is nonsingular
+over $\mathbb Q$ since knot determinants are odd. Complementary
+principal minors give the displayed determinant and diagonal
+identities. Over any field $B$ maps the kernel of $A$, extended
+by zero on $K$, bijectively to the kernel of $C$ supported on
+$K$, with inverse $B^{-1}$. A common prime divisor at width one
+would give total nullity at least two over its prime field.
+
+\newpage
+For an integral nonsingular matrix $A$ of size $a$, its discriminant
+pairing on $\Z^a/A\Z^a$ is given by $x^{\mathsf T}A^{-1}y\bmod\Z$. In the lattice with Gram matrix $B$,
+the coordinate lattice of $A$ is primitive and its integral
+orthogonal complement has basis $B^{-1}e_k^{\,0}$ for $k\in K$,
+where $e_k^{\,0}$ are the coordinate vectors. The complement is also
+primitive and has Gram matrix $C$.
+
+Orthogonal projection into the two rational spans maps the full
+lattice into the two dual lattices. Modulo the orthogonal sum the
+image in the two discriminant groups projects injectively to either
+one, by primitivity. Its order is the index
+$\sqrt{|\det A\det C|}=|\det A|=|\det C|$, so both projections
+are bijective. Pairings on its two coordinates sum to zero modulo
+$\Z$ by integrality of $B$. This proves the asserted anti-isometry.
+\end{proof}
+
+\head{Testing the formal tuple}
+The determinant condition in width one gives $\gcd(5,21)=1$
+in Proposition~\ref{formal}. It is the marked crossing and its
+linking class that exclude the two particular representatives.
+Theorem~\ref{forms} supplies a constraint on genuine simultaneous
+data at every width. A rank bound alone cannot pick a pure motion.
+
+\section{A face of Jones units at a minimum}\label{cube}
+Here is the full version of the edge implication. Suppose that
+a face of dimension $d\ge1$ through a minimum consists entirely
+of Jones units. Use the all-plain vertex on those $d$ sites as
+base, leaving all other sites as in the minimum. Use integer
+terminal twists $n_i$ with $n_i=1$ the specified change at $i$.
+Then
+\[
+ V(\mathbf n)=1\quad\text{for all }\mathbf n\in\Z^d,\qquad
+ L(\mathbf n)=\U\quad\Longleftrightarrow\quad \prod_{i=1}^d n_i=0 .
+\]
+Indeed the polynomial is affine in each $t^{2\epsilon_i n_i}$ by
+the two eigenvalues, so interpolation from the Boolean box proves
+the first assertion. Every proper Boolean support gives an unknot
+by minimality. On each nonempty proper subcollection the genus
+theorem \cite{KL} gives a spanning disk for the base unknot
+disjoint from those crossing circles. It remains a disk after
+any surgeries there. Conversely, if one full-support vector gave
+an unknot, then every subcollection with those same twist orders
+would give an unknot. The genus theorem would supply a disk
+disjoint from all circles, making the original defect an unknot.
+This is a contradiction. In fact every full-support filling has
+the same positive genus. Apply \cite[Theorem 2.1]{KL} in the reverse
+direction to undo the twists. Drilling the surgery cores recovers
+the original exterior with the same knot boundary, so the minimum
+surface genus in that exterior is fixed.
+
+\head{Where a cut could be absent}
+If the entire descending switch face consists of ones at a global
+minimum, the switches must be strictly nested. Interlaced visits
+are excluded by the mixed order-two symbol $-3$ in writhe-sign
+differences \cite[\S3]{Two}. A gap separating two nonempty sets
+with no live switch gives a connected sum of two smaller Jones
+units, hence an unknot. If two intervals were disjoint, a gap
+between them would therefore be eligible. It would have an
+all-one terminal face when the later switches are omitted, contrary
+to \cite[Corollary 1.2]{MC}. Thus every pair is nested. There is
+no eligible cut on that presentation. Ruling it out would require
+an additional argument.
+
+\newpage
+\section{Reproducible checks and scope}
+
+\head{Three strands}
+For a knot closure of a three-braid $w$ with exponent sum $2m$
+the trace formula \cite{Bi} is
+\[
+ V(w)=t^m(t+t^{-1}+\operatorname{tr} M_w),\quad
+ M_x=\begin{pmatrix}-t&1\\0&1\end{pmatrix},\qquad
+ M_y=\begin{pmatrix}1&0\\t&-t\end{pmatrix}.
+\]
+Directly $M_i(t^{-1})^{\mathsf T} S M_i(t)=S$ for both generators,
+with $S=\left(\begin{smallmatrix}1+t&-1\\-t&1+t\end{smallmatrix}\right)$.
+Taking traces and using $\det M_w=t^{2m}$ shows that
+$V(w)-t^m(t+t^{-1})$ is symmetric about degree $2m$.
+Both $g$ and $H$ force $m=2$ by coefficient comparison.
+It suffices to check $|m|\le9$ since otherwise $2m$ lies outside
+the possible support. Switching a braid letter changes $m$ by one,
+so no three-braid word of any length realizes this marked pair.
+
+\head{Four strands}
+The accompanying Python file checks the polynomials, two
+additional formal tuples and both linking obstructions. It checks
+\eqref{exp}, \eqref{det} and the leading coefficient parity on
+800 two-post diagrams by direct bracket evaluation. The C++ program excludes a marked
+crossing realizing the ordered pair $(g,H)$ in any closed four-braid
+word of length at most fifteen. It keeps all fourteen planar
+matchings at $t=4$ modulo $2^{31}-1$, where the targets are
+$41581,38557$. Cycle the marked letter to the end and reverse
+indices by conjugation if necessary. The two possible marked
+indices are 1 and 2. A knot closure has odd word length.
+The search retains new states at each distance through twelve
+letters, tracking length parity. The generators have inverses,
+so the graph with parity is bipartite and neighbors have distances
+differing by one. Only the preceding layer needs to be excluded
+when forming the next one. To reach fourteen unmarked letters
+append all ordered pairs of letters to the last layer. A shorter
+representative of the same parity has already been covered.
+There were $220\,925\,210$ tests and zero matches. Modular
+inequality suffices for exclusion. This search concerns a crossing
+in the word, with no claim about arbitrary diagrams.
+Run \texttt{python3 JVP\_width\_one\_check.py} and compile
+\texttt{JVP\_width\_one\_braids.cpp} with C++17 and optimization
+enabled. Leave assertions on in both programs.
+
+\head{What is missing}
+These tests leave open simultaneous realization on other knots.
+More generally, termination recovers the full scalar values.
+The finite parameter result does not force a successful motion,
+and the terminal family theorem does not force a Jones-trivial
+neighbor at a global minimum.
+
+\begingroup\small\linespread{1}\selectfont
+\begin{thebibliography}{9}
+\bibitem{Bi} J. S. Birman, \emph{On the Jones polynomial of closed 3-braids},
+Invent. Math. \textbf{81} (1985), 287--294.
+\bibitem{CC} A. Carmi and E. Cohen, \emph{On trivial Jones--Vassiliev polynomials},
+\href{https://arxiv.org/abs/2606.22410}{arXiv:2606.22410}, \S3.
+\bibitem{GL} C. McA. Gordon and R. A. Litherland, \emph{On the signature of a link},
+Invent. Math. \textbf{47} (1978), 53--69.
+\bibitem{KL} E. Kalfagianni and X.-S. Lin, \emph{Knot adjacency, genus and essential tori},
+\href{https://arxiv.org/abs/math/0403024}{arXiv:math/0403024}.
+\bibitem{NW} Y. Ni and Z. Wu, \emph{Cosmetic surgeries on knots in $S^3$},
+\href{https://arxiv.org/abs/1009.4720}{arXiv:1009.4720}.
+\bibitem{Sch} M. Scharlemann, \emph{Unknotting number one knots are prime},
+Invent. Math. \textbf{82} (1985), 37--55.
+\bibitem{Si} A. S. Sikora, \emph{Tangle equations, the Jones conjecture, slopes of surfaces
+in tangle complements, and $q$-deformed rationals},
+\href{https://arxiv.org/abs/2005.08162}{arXiv:2005.08162}.
+\bibitem{Ta} S. A. Taylor, \emph{Boring split links and unknots},
+\href{https://personal.colby.edu/~sataylor/math/BoringThesis.pdf}{thesis}, Corollary 8.7.
+\bibitem{Two} \emph{Two switches from a descending diagram and the logarithmic limit},
+\href{https://github.com/crypsis3301/Jones-Vassiliev-Polynomial/tree/main/Detection/08-two-switches}{companion draft 08}.
+\bibitem{MC} \emph{Geometric descent at cuts of arbitrary width in the shadow cube},
+\href{https://github.com/crypsis3301/Jones-Vassiliev-Polynomial/tree/main/Detection/09-multiple-cuts}{companion draft 09}.
+\end{thebibliography}
+\endgroup
+\end{document}

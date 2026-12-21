@@ -1,6 +1,6 @@
 # Jones–Vassiliev Polynomial
 
-Sixteen research drafts explore what the finite Jones–Vassiliev expansion (JVP) tells us about knots. They study which coefficient lists occur, how the coefficients vary across a knot shadow, what 4-moves can preserve, and how hard it is to compute Jones derivatives. The [detection drafts](Detection/README.md) give sharp finite-order tests for specific families, bound the number of unknot resolutions on every shadow, and relate the general conjecture to the growth of diagram counts.
+Seventeen research drafts explore what the finite Jones–Vassiliev expansion (JVP) tells us about knots. They study which coefficient lists occur, how the coefficients vary across a knot shadow, what 4-moves can preserve, and how hard it is to compute Jones derivatives. The [detection drafts](Detection/README.md) give sharp finite-order tests for specific families, bound the number of unknot resolutions on every shadow, and relate the general conjecture to the growth of diagram counts.
 
 | Draft | Manuscript | Verification programs |
 | --- | --- | --- |
@@ -20,6 +20,7 @@ Sixteen research drafts explore what the finite Jones–Vassiliev expansion (JVP
 | [Minimality and the monomial cut criterion](Detection/README.md#minimality-and-the-monomial-cut-criterion) | [PDF](Detection/10-minimality/JVP_minimality.pdf) · [TeX](Detection/10-minimality/JVP_minimality.tex) | [Laurent and bracket checks](Detection/10-minimality/JVP_minimality_check.py) |
 | [Finite Jones data at a traversal cut](Detection/README.md#finite-jones-data-at-a-traversal-cut) | [PDF](Detection/11-terminal-tests/JVP_terminal.pdf) · [TeX](Detection/11-terminal-tests/JVP_terminal.tex) | [Matching and cut checks](Detection/11-terminal-tests/JVP_terminal_check.py) |
 | [Switch compression and a sublinear Jones test](Detection/README.md#switch-compression-and-a-sublinear-jones-test) | [PDF](Detection/12-switch-compression/JVP_compression.pdf) · [TeX](Detection/12-switch-compression/JVP_compression.tex) | [Multiplicity and full twist checks](Detection/12-switch-compression/JVP_compression_check.py) |
+| [Two kinds of twists and a width-one obstruction in Jones detection](Detection/README.md#internal-turns-and-terminal-twists) | [PDF](Detection/13-twists-and-cuts/JVP_twists_and_cuts.pdf) · [TeX](Detection/13-twists-and-cuts/JVP_twists_and_cuts.tex) | [JVP_width_one_check.py](Detection/13-twists-and-cuts/JVP_width_one_check.py) · [JVP_width_one_braids.cpp](Detection/13-twists-and-cuts/JVP_width_one_braids.cpp) |
 
 **Status.** These are working manuscripts. The summaries below describe the claims and proofs in the drafts. The programs reproduce specified calculations. Independent review of the arguments and their priority remains welcome.
 
@@ -121,6 +122,8 @@ The [reduced-sums draft](Detection/README.md#conditional-limits-on-reduced-knot-
 
 The [two-switch draft](Detection/README.md#two-switches-and-the-logarithmic-limit) gives a proof of Jones unknot detection through ascending number two, including nested and interlaced visits. It strengthens the preceding conditional limit to $mp_m^3\to0$ and gives a restriction on a smallest counterexample at any switch distance. For $p_m=1/\log(m+2)$, convergence to one on every fixed reduced shadow is still equivalent to full detection.
 
+A [consequence of drafts 07 and 08](Detection/README.md#how-many-orders-suffice-for-random-connected-sums) gives a finite-order version under the full-support shadow distribution. With $p_m=m^{-1/2}$, the unconditional unknot probability decays as $\exp(-(\lambda+o(1))\sqrt m)$ for some $\lambda>0$, yet conditioning on the first $\lceil C\sqrt m\rceil$ JVP coefficients vanishing makes it tend to one for sufficiently large fixed $C$.
+
 ## 13. Geometric descent at cuts of arbitrary width in the shadow cube
 
 The [multiple-cut draft](Detection/README.md#geometric-descent-at-cuts-of-arbitrary-width) asks when part of a diagram can be replaced using fewer switches from descending. Theorem 1.1 gives a sufficient test at any cut with switched intervals on both sides and at least one spanning the cut. If a single braid and a common choice of twists make every auxiliary closure pass the full Jones test, the diagram cannot realize the fewest switches among all counterexamples. At width two the draft gives a finite search for such a simplification and an example showing why the two endpoint values alone are insufficient.
@@ -137,9 +140,13 @@ The [terminal tests draft](Detection/README.md#finite-jones-data-at-a-traversal-
 
 The [compression draft](Detection/README.md#switch-compression-and-a-sublinear-jones-test) proves that $O_r(n^{3/4})$ JVP coefficients decide whether $V=1$ on diagrams with $n$ crossings and at most $r$ switches from descending, for fixed $r$. The same order on finitely many smaller test knots determines the Jones values of any specified motion at a cut. Finding a motion that makes all the required closures trivial remains open.
 
+## 17. Two kinds of twists and a width-one obstruction in Jones detection
+
+The [twists and cuts draft](Detection/README.md#internal-turns-and-terminal-twists) bounds the number of internal turn vectors realizing a prescribed finite JVP list. Twisting at a crossing disk gives a different conclusion. A single crossing change from the unknot to a nontrivial knot with $V=1$ would produce infinitely many distinct prime counterexamples of the same genus. The draft also gives an exact width-one identity and explains why its polynomial data need a common geometric realization.
+
 ## Reproducing the computations
 
-Run the following from the repository root with Python 3.11 or 3.12. The programs in `02-shadow-bounds/` use NumPy. The connected-sum and multiple-cut checks use SymPy. Leave Python optimization disabled so that all eighteen programs run their assertions. No knot tables or external data files are needed.
+Run the following from the repository root with Python 3.11 or 3.12. The programs in `02-shadow-bounds/` use NumPy. The connected-sum and multiple-cut checks use SymPy. The final braid search needs a C++17 compiler. Keep assertions enabled in all nineteen Python scripts and the C++ program. No knot tables or external data files are needed.
 
 ```bash
 python3 -m venv .venv
@@ -164,9 +171,12 @@ python Detection/09-multiple-cuts/JVP_multiple_cuts_check.py
 python Detection/10-minimality/JVP_minimality_check.py
 python Detection/11-terminal-tests/JVP_terminal_check.py
 python Detection/12-switch-compression/JVP_compression_check.py
+python Detection/13-twists-and-cuts/JVP_width_one_check.py
+g++ -O3 -std=c++17 Detection/13-twists-and-cuts/JVP_width_one_braids.cpp -o /tmp/jvp_width_one_braids
+/tmp/jvp_width_one_braids
 ```
 
-The first six programs were tested with Python 3.12 and NumPy 2.3.5. The detection programs were tested with Python 3.12. The connected-sum and multiple-cut checks were tested with SymPy 1.14.0.
+The first six programs were tested with Python 3.12 and NumPy 2.3.5. The detection scripts were tested with Python 3.12 and the four-braid search with GCC 14.2. The connected-sum and multiple-cut checks were tested with SymPy 1.14.0.
 
 | Draft | What the programs check |
 | --- | --- |
@@ -186,10 +196,11 @@ The first six programs were tested with Python 3.12 and NumPy 2.3.5. The detecti
 | Minimality | Leading terms at $1$ and $-1$, eight independent bracket closures, 672 normalized factors and 992 eligible gaps in the switch words. |
 | Terminal tests | All 624 planar matchings through width six, 573 choices of a block to open, and ten three-braid diagrams. |
 | Switch compression | A multiplicity inequality on 19,682 polynomials and full twists on two to six strands. |
+| Twists and cuts | Internal turns on 800 diagrams, signed determinant checks, three gluing identities and 220,925,210 tests of marked four-braid data through 15 letters. |
 
 ## Rebuilding the papers
 
-Each TeX source contains its bibliography. To rebuild all sixteen PDFs with [Tectonic](https://tectonic-typesetting.github.io/), run the following from the repository root.
+Each TeX source contains its bibliography. To rebuild all seventeen PDFs with [Tectonic](https://tectonic-typesetting.github.io/), run the following from the repository root.
 
 ```bash
 for paper in 0*/*.tex Detection/*/*.tex
