@@ -1,0 +1,849 @@
+\documentclass[12pt,reqno]{amsart}
+\usepackage[letterpaper,textwidth=6.18in,textheight=9.28in,centering,headsep=16pt]{geometry}
+\usepackage{lmodern,amssymb,booktabs,microtype,xcolor,tikz}
+\definecolor{ink}{HTML}{11576B}
+\definecolor{neg}{HTML}{993714}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,
+pdftitle={Monomial orders and the planar Jones rank bound}]{hyperref}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\gr}{\operatorname{gr}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\hd}[1]{\par\medskip\noindent{\bfseries\color{ink}#1.}\enspace}
+\newcommand{\J}{\mathcal J}
+\newcommand{\T}{\mathcal T}
+\newcommand{\Q}{\mathcal Q}
+\linespread{1.12}
+\setlength{\parskip}{3pt plus 1pt}
+\raggedbottom
+\title[Monomial orders and the planar Jones rank bound]{Monomial orders and the planar Jones rank bound}
+\date{}
+\begin{document}
+\begin{abstract}
+We study the interval bound $U$ on the smaller of two pairing
+ranks in the seven-factor test for Jones unknot detection.
+We construct a reduced twelve-crossing diagram of the unknot.
+For the plane one-vertex union of $N$ copies, every collection of
+multiplicative monomial orders gives $U\ge N$. This holds even
+with arbitrary orders on the transposed side and exact information
+about all intermediate steps. The same obstruction applies to
+orders defined by scores that add across the planar sectors.
+The true ranks have minimum zero.
+The proof uses a single acyclic Jones degree, a computation on ten
+rows and forty-six columns, and an explicit feasible path through
+the Jones degrees. We isolate the additional freedom available to
+arbitrary total orders and give a geometric order that works for
+a separate family of planar networks.
+\end{abstract}
+\maketitle
+
+\section{The limitation of monomial orders}
+In the notation of \cite[Theorem 5.2]{P}, the two pairing ranks
+satisfy
+\[
+ \min\{\rk P,\rk Q\}=u=\frac{h(K)-1}{2}\le U,
+ \qquad h(K)=\dim_{\F}\widetilde{\mathrm{Kh}}(K;\F).
+\]
+The question is whether the planar embedding can guide the choice
+of orders so that $U\le2$ whenever the Jones polynomial $V_K$
+is one. We keep the normalized signed checkerboard graph fixed
+when choosing orders.
+
+The distinction between two types of orders is essential. In a
+\emph{term order} on monomials, multiplication by a common
+monomial preserves the comparison. We even allow a different term
+order in each total degree. The construction in \cite[Section 5]{P}
+also allows an arbitrary total order in a fixed degree, common to
+all cube vertices. Such an order can reverse a comparison when the
+same variables from other summands are appended to both words.
+
+\newpage
+\begin{thm}\label{main}
+There is a normalized, reduced plane unknot diagram $D$ with
+twelve crossings and the following property. On its based
+connected sum $D_N$ of $N$ copies, take the indicated one-vertex
+union of signed graphs. Use any collection of term orders on the
+row monomials of the first polynomial $F$. Allow arbitrary total
+orders on its transposed side and on both sides of the second
+polynomial $\J$. Even after taking the minimum of all these
+bounds separately in each bidegree,
+\[
+ \boxed{\qquad U(D_N)\ge N,\qquad u(D_N)=0.\qquad}
+\]
+The inequality persists if all step capacities are replaced by
+their exact horizontal homology dimensions.
+\end{thm}
+
+A direct consequence is that a rule choosing a variable order from
+a rooted planar traversal, followed by a lexicographic order, cannot
+give the desired bound on every normalized diagram. The same holds
+for orders defined by weights with multiplicative tie breaking.
+The counterexample already works at $N=3$, hence at 36 crossings.
+
+\hd{Scope}
+The diagram is a genuine unknot, so there is no counterexample
+here to Jones detection or to the rank inequality for the actual
+pairings. The example concerns a fixed diagram and checkerboard.
+It does not address a choice of a different diagram for each knot.
+For example, the crossingless unknot has $U=0$.
+
+Two further qualifications matter. The optimization in \cite{P}
+allows a candidate free degree $f$. Our path uses $f=-N$, although
+the actual free degree of the unknot is zero. Fixing the actual
+free degree changes the problem. Also, the unrestricted total
+orders permitted in \cite{P} are strictly more general than term
+orders. We prove parts of the obstruction for this larger class
+and locate the precise remaining case for the path at $N=3$.
+
+\hd{Organization}
+Section~\ref{bound} recalls the finite optimization.
+Sections~\ref{block}--\ref{power} prove Theorem~\ref{main}.
+Section~\ref{total} treats unrestricted orders.
+Section~\ref{positive} gives a positive example and a direct
+rule for an entire sequence of plane graphs.
+
+\newpage
+\section{The polynomial construction and the bound}\label{bound}
+We recall the ingredients of \cite{P} used in this note.
+Take a signed plane graph with $m$ positive Tait edges and
+$s$ negative Tait edges. The negative set $M$ is a forest
+and the positive edges connect all vertices. We work over $\F$.
+Write $r$ for the number of vertices less one, $n=m+s$, $w$ for
+the writhe, and $n_-$ for the number of negative writhe signs.
+
+For a positive edge $e$, let $v_e$ be the primal incidence column
+and $z_e$ the dual incidence column, each read as a linear form
+in its own variables. Use bases containing the respective negative
+columns $y_a$ and $x_a$, $a\in M$. Equivalently, the dual space
+is the edge space modulo cuts. Form
+\[
+ F=\prod_{e>0}(z_e+v_e),\qquad
+ \J=\sum_{e>0}z_ev_e\prod_{\substack{g>0\\g\ne e}}(z_g+v_g).
+\]
+Here $e>0$ means positive Tait sign. At $T\subseteq M$ set
+$x_a=0$ for $a\notin T$ and $y_a=0$ for $a\in T$.
+For either polynomial of total degree $d$, take the matrix
+of the part of bidegree $(i,d-i)$, with rows indexed by
+monomials in the dual incidence variables and columns by
+monomials in the primal incidence variables. Its column space
+in the row coordinates is denoted by $L_{i,T}$ for $F$ and
+$I_{i,T}$ for $\J$.
+
+Removing $a\in T$ acts by setting $x_a=0$. The sum of these
+projections is the horizontal differential $\Delta$. Its
+cochain degree is one and it preserves Jones degree. The two
+gradings at a vertex are
+\[
+ p=i+s-|T|-n_-,\qquad j=j_0+i,\qquad
+ j_0=(3w-n+2s-2r)/4.
+\]
+At fixed $j$ we use ordinary cochain notation $H^p$. In
+particular $H_\Delta L$ is reduced Khovanov homology, and $I$
+is the image of the transferred vertical Bar--Natan differential
+\cite[Theorem 2.1 and Corollary 2.3]{P}.
+
+\newpage
+\hd{Leading monomials}
+Choose an increasing row order, with the greatest nonzero term
+leading. The filtration by vectors supported on initial segments
+is preserved by $\Delta$. Its associated graded complex has a
+line at each leading row at each mask. The differential retains
+the row label whenever it survives a deletion. Thus it can be
+computed from the pivot masks alone. In each bidegree the
+homology dimension of this graded complex bounds the true
+homology dimension from above.
+
+One can instead transpose all the matrices and index the vertices
+by $M\setminus T$. This gives the dual complex with arrows
+reversed. Always record dimensions in the original bidegrees.
+Take the minimum in each bidegree over the chosen orders on
+either side. Write $l_{p,j}$ for the bounds from $F$ and $w_{p,j}$
+for those from $\J$. The first bounds endpoints of bars and the
+second bounds their individual steps.
+
+\hd{The interval problem}
+For a knot, let $d_0$ be the unique binary cycle whose complement
+is a cut. Write $T_0=M\cap\supp d_0$ and
+$c=j_0+|\supp d_0\setminus M|$. For a candidate $f$ with
+$-|T_0|\le f-c\le s-|T_0|$, reserve one unit of $l_{0,f}$.
+For $c<j\le f$ reserve one unit of $w_{0,j}$, or, if $f<c$,
+reserve one unit of $w_{1,j}$ for $f<j\le c$.
+
+An interval $(p,i,a)$ with $1\le a\le s+1$ uses one unit of
+each of
+\[
+ l_{p,i},\quad l_{p+1,i+a},\quad
+ w_{p+1,j}\quad(i<j\le i+a).
+\]
+All reservations and uses must fit simultaneously. The full
+Jones constraint is
+\begin{equation}\label{euler}
+ t^f+\sum_{(p,i,a)}(-1)^p(t^i-t^{i+a})=V_K(t).
+\end{equation}
+The largest number of intervals, including multiplicity, over all
+feasible choices is $U$. Actual Bar--Natan bars are feasible
+\cite[Theorem 5.2]{P}. For an unknot with $c<0$ the true
+horizontal homology of $I$ consists of one class at $(0,j)$
+for every $c<j\le0$, by \cite[Theorem 4.1]{P}. We use only these
+unavoidable steps.
+
+
+\newpage
+\section{A reduced plane diagram with two spanning trees}\label{block}
+Use vertices $0,\ldots,6$. The edge lists in order are
+\[
+ M=(34,24,16,13,02,35),\qquad B=(03,12,25,24,35,46).
+\]
+Both lists are spanning trees. Thus there are no extra basis
+vectors to choose on either side. Indices of variables start at
+zero and follow the order of $M$.
+
+\begin{center}
+\begin{tikzpicture}[scale=1.02,
+  plusEdge/.style={line width=1.15pt,ink},
+  minus/.style={line width=1.15pt,neg,dashed},
+  dot/.style={circle,fill=black,inner sep=1.45pt}]
+\coordinate (v0) at (0,-1.55);
+\coordinate (v1) at (0,.72);
+\coordinate (v2) at (-3,0);
+\coordinate (v3) at (3,0);
+\coordinate (v4) at (0,3.12);
+\coordinate (v5) at (0,-.45);
+\coordinate (v6) at (0,1.93);
+\draw[minus] (v3)--(v4) (v2) to[bend left=10] (v4)
+ (v1)--(v6) (v1)--(v3) (v0)--(v2) (v3) to[bend left=8] (v5);
+\draw[plusEdge] (v0)--(v3) (v1)--(v2) (v2)--(v5)
+ (v2) to[bend right=5] (v4) (v3)--(v5) (v4)--(v6);
+\foreach \i/\dir in {0/below,1/right,2/left,3/right,4/above,5/above,6/right}
+ \node[dot,label={\dir:\small$\i$}] at (v\i) {};
+\end{tikzpicture}
+
+{\small Solid edges are positive. Dashed edges are negative.}
+\end{center}
+
+There are no loops or bridges, so the medial diagram is reduced.
+Cancel the two opposite parallel pairs $24$ and $35$ by
+Reidemeister II, then remove the pendant edge $25$ by
+Reidemeister I. The opposite series pairs at $0$ and $6$
+cancel, identifying $2$ with $3$ and $1$ with $4$.
+Of the three parallel edges now left, cancel two of opposite
+sign and remove the last curl. This proves that $D$ is an unknot.
+
+The graph is bipartite with one part $\{2,3,6\}$. Hence
+$d_0=0$. The writhe signs agree with the Tait signs in the
+convention of \cite{P}. Thus $n_-=6$, $w=0$, $c=j_0=-3$,
+$p=i-|T|$ and $j=i-3$.
+
+\newpage
+\hd{Explicit matrices}
+Encode a linear form $\sum b_i x_i$ by the integer $\sum b_i2^i$,
+and similarly on the $y$ side. The positive lists are
+\begin{equation}\label{lists}
+ (z_e)=(16,12,25,7,57,4),\qquad
+ (v_e)=(19,11,35,2,32,13).
+\end{equation}
+For $v_e$ take the path in the negative tree joining the endpoints
+of $e$. For $z_e$ take the negative edges whose paths in the
+positive tree use $e$. In matrix notation these lists satisfy
+$ZV^t=1_6$. A mask $T$ is encoded by $\sum_{a\in T}2^a$.
+A string $034$ denotes the monomial $x_0x_3x_4$, or the analogous
+column monomial when used on the column side.
+
+Write $A$ for the horizontal complex at $i=2$ and $B_0$ for
+the one at $i=3$. Their Jones degrees are $-1$ and $0$.
+The following table gives the dimensions and the ranks of
+the differentials leaving each mask size, summed over that size.
+\begin{center}
+\begin{tabular}{lrrrrrrr}
+\toprule
+$|T|$&0&1&2&3&4&5&6\\
+\midrule
+$\dim A$&0&0&10&17&9&2&0\\
+$\rk\Delta_A$&0&0&0&10&7&2&0\\
+$\dim B_0$&0&4&14&19&8&0&0\\
+$\rk\Delta_{B_0}$&0&0&4&10&8&0&0\\
+\bottomrule
+\end{tabular}
+\end{center}
+In particular $A$ is acyclic and $B_0$ has its single class
+in cochain degree zero.
+
+\begin{lem}\label{small}
+The following assertions hold for the specialized matrices of $A$.
+\begin{enumerate}
+\item The ten live rows are
+$02,03,04,13,14,15,23,24,25,34$. A row unit vector belongs
+to the image precisely at the mask given by its two indices.
+The image at each of these ten masks is one-dimensional.
+\item Summing all ten coordinates of $\Delta_A:A^{-1}\to A^0$
+gives zero except on the one-dimensional summand at mask $25$.
+Its generator maps to $03+04+34$.
+\item Each of the 46 live columns, taken alone at every mask,
+gives a subcomplex with homology concentrated in degree zero.
+Its dimension there is one in 44 cases and two in the other two.
+\end{enumerate}
+\end{lem}
+
+\newpage
+\begin{proof}
+Here and below a row or column is live if it occurs at some mask.
+We give the finite reduction in detail so it can be reproduced
+independently. Start with the pair of empty words and, for each
+entry of \eqref{lists}, append each set bit of $z_e$ to the row
+word in turn or each set bit of $v_e$ to the column word. Sort
+the words, cancel equal pairs modulo two, and discard pairs with
+overlapping supports. At the end the part with row length two
+has 109 pairs. For each column $y$ form the vector
+\[
+ c_y(T)=\sum_{\substack{(x,y)\ \mathrm{retained}\\
+                  \supp x\subseteq T,\ \supp y\cap T=\varnothing}}
+                 e_x .
+\]
+The ranks in the table are obtained by eliminating these columns
+separately at each mask and projecting the resulting bases on
+deletions. For the unit test adjoin $e_x$ to the columns at $T$.
+The masks where rank is unchanged, in the row order of the
+lemma, are respectively the single masks
+\[
+ 5,\ 9,\ 17,\ 10,\ 18,\ 34,\ 12,\ 20,\ 36,\ 24 .
+\]
+At size three, checking the parity of $c_y(T)$ gives only the
+stated odd vector, at $25$. Each term of such a vector projects
+to its own size-two mask. For the last test keep just the masks
+with $c_y(T)\ne0$ and use one generator per retained mask.
+The boundary is the sum of its retained one-edge deletions.
+Computing dimensions minus incoming and outgoing ranks gives
+the stated distribution. The accompanying program performs
+all three reductions.
+\end{proof}
+
+\hd{A filtration observation}
+Let $C$ be an acyclic complex with a finite filtration by
+subcomplexes. If some filtration stage $E$ has $H^0(E)\ne0$,
+then
+\[
+ H^0(\gr C)\ne0,\qquad H^{-1}(\gr C)\ne0.
+\]
+Indeed $H^{-1}(C/E)\cong H^0(E)$. A nonzero homology group of
+a filtered complex requires nonzero homology in that degree in
+at least one of its graded pieces, by the exact sequences for
+the filtration. Apply this to $E$ and $C/E$ separately.
+
+\newpage
+\section{Amplification by connected sum}\label{power}
+Take the one-vertex union at vertex $4$, embedding the copies
+in separate sectors. This realizes a connected sum of the
+medial diagrams. Both signed spanning trees remain spanning
+trees, the graph is still bipartite, and no loop or bridge
+appears. The data for $D_N$ are
+\[
+ s=m=n_-=6N,\quad T_0=\varnothing,\quad c=j_0=-3N .
+\]
+The variable lists are direct sums and $F$ is the product of
+the individual polynomials in disjoint variables. At fixed
+total row degree there is a direct sum over the vector of local
+row degrees. Indeed a row of local degrees $(i_a)$ only meets
+columns of local degrees $(6-i_a)$. Each such summand is a
+tensor product of complexes. The same direct sum persists after
+passing to leading monomials, even for interleaved orders,
+because distinct summands have disjoint row and column labels.
+
+Choose $k$ copies in local degree two and the rest in degree
+three. By permutation of factors the corresponding summand is
+\[
+ C_k=A^{\otimes k}\otimes B_0^{\otimes(N-k)},\qquad j=-k .
+\]
+For $k\ge1$ it is acyclic. Write a row as $\alpha\beta$ with
+$\alpha$ from the $A$ factors and $\beta$ from the $B_0$ factors.
+
+\begin{lem}\label{least}
+Suppose that on this summand there is a single $\alpha_*$ such
+that $\alpha_*\beta$ is the least row among all $\alpha\beta$
+for every fixed $\beta$. Then the leading homology of $C_k$
+is nonzero in cochain degrees $-1$ and $0$.
+\end{lem}
+\begin{proof}
+Put $E=B_0^{\otimes(N-k)}$. At the tuple of masks specified
+by $\alpha_*$ the first $k$ factors give a single unit vector
+in degree zero, by Lemma~\ref{small}. It is a cycle. Consider
+the increasing initial segments of the entire row order.
+They induce a filtration on this copy of $E$ using just the
+labels $\alpha_*\beta$. Take the first segment for which this
+copy contains a cycle representing a nonzero class in $H^0(E)$.
+Write $E'$ for the previous stage on this copy.
+
+\newpage
+Let $W$ be the subcomplex of $C_k$ at the chosen segment.
+Projection onto the specified tuple of masks, followed by reduction
+modulo $E'$, defines a chain map
+\[
+ W\longrightarrow E/E'.
+\]
+To verify this claim it suffices to check the incoming arrows
+from the first $k$ factors. Fix a row $\beta$ of the free factors
+and extract its coefficient in such a source vector. This
+coefficient lies in the tensor product of the first $k$ image
+spaces. If its $\alpha_*$ coordinate is nonzero, some other
+$\alpha$ coordinate must also be nonzero. Indeed a pure unit
+$\alpha_*$ belongs to a tensor product of subspaces only when
+each of its unit factors belongs to the corresponding subspace.
+This fails at the incoming mask by Lemma~\ref{small}.
+
+Since $\alpha_*\beta$ precedes $\alpha\beta$, that coefficient
+can occur only for $\beta$ already allowed at the previous stage
+on the specified tuple. The entire incoming image therefore
+lies in $E'$. This proves the chain map assertion. Our chosen
+cycle has nonzero image in $H^0(E/E')$, by exactness and the
+choice of the first segment. It follows that $H^0(W)\ne0$.
+The filtration observation proves the lemma.
+\end{proof}
+
+Multiplicativity implies the hypothesis of Lemma~\ref{least}.
+It also holds for arbitrary local orders combined by a product
+order whenever the least tuple of the active factors does not
+depend on the remaining monomials. For a term order one can
+additionally see the loss by taking products of echelon bases.
+The leading monomial of each product is the product of its
+leading monomials, and the resulting pivots are distinct.
+
+\hd{The transposed side}
+For a fixed set of column labels, their spans at all masks
+form a subcomplex of the original complex. Indeed projection
+takes a column to the corresponding column or zero. If the
+labels are taken in decreasing transposed order, the successive
+quotients of these spans have the same homology dimensions as
+the leading pieces on the transposed side, in the original
+degrees. To see this, identify the transpose image with the dual
+of the original image by evaluation on columns. Restricting a
+functional to be supported on the smaller labels annihilates
+the span of the larger columns. Dualizing the filtration
+therefore gives exactly the stated order of spans.
+
+
+\newpage
+\begin{lem}\label{dual}
+Every total order on the transposed side of $C_k$, $1\le k\le N$,
+gives nonzero leading homology in original degrees $-1$ and $0$.
+\end{lem}
+\begin{proof}
+For a cochain $b$ of $B_0$, denote its component at mask $T$
+by $b_T$ and extract monomial coefficients by square brackets.
+A functional to the field in degree zero is
+\[
+ \phi(b)=[222]b_{22}+[034]b_{25}+[444]b_{25}+[134]b_{26}.
+\]
+It vanishes on boundaries. For clarity, applying this formula
+to the columns of row degree three gives the following complete
+list of nonzero evaluations.
+\begin{center}
+\begin{tabular}{cl}
+\toprule
+Mask & Column labels\\
+\midrule
+22 & $005,\ 055$\\
+25 & $125,\ 255$\\
+26 & $005,\ 025,\ 055,\ 255$\\
+\bottomrule
+\end{tabular}
+\end{center}
+These entries follow by the word expansion of Lemma~\ref{small}
+with row length three. For any column at a size-four mask the
+number of retained deletions in the table is even. Equivalently,
+one may evaluate $\phi$ directly on the differential of each
+such column. This checks the chain map identity.
+
+Put $S=\{005,025,055,125,255\}$. For each label in $S$ its
+single-column subcomplex contains a cycle pairing to one with
+$\phi$. Use $134$ at mask 26 for $005,025,055$, and $034$ at
+mask 25 for $125,255$. Each is a unit supported on all three
+indices of its mask, so every deletion kills it.
+
+Take the decreasing column prefix ending at the first column
+whose $N-k$ free labels are all in $S$. Denote the resulting
+subcomplex by $W$. Contraction by $\phi^{\otimes(N-k)}$ kills
+the earlier columns. Its image in $A^{\otimes k}$ is exactly
+the tensor product of the single-column subcomplexes given by
+the last column's $k$ active labels. In fact, tensoring with
+the indicated free cycles gives a chain section into $W$.
+Thus $H^0(W)\ne0$ by Lemma~\ref{small} and the field
+K\"unneth formula. The filtration observation finishes the proof.
+\end{proof}
+
+\newpage
+\begin{proof}[Proof of Theorem~\ref{main}]
+Lemmas~\ref{least} and \ref{dual} apply separately to every
+choice of the $k$ active factors. Since these summands are
+independent even after filtration, taking minima over the allowed
+orders preserves the estimates
+\begin{equation}\label{floor}
+ l_{-1,-k},\,l_{0,-k}\ \ge\ \binom Nk\quad(1\le k\le N),
+ \qquad l_{0,0}\ge1 .
+\end{equation}
+The last bound comes from the actual unknot class.
+The exact step dimensions give $w_{0,j}\ge1$ for
+$-3N<j\le0$.
+
+Choose the candidate $f=-N$. The free line uses $l_{0,-N}$.
+The difference $f-c=2N$ is allowed since $|T_0|=0$ and
+$s=6N$. The reservation for the free class uses the steps
+$-3N<j\le-N$. Now take
+\[
+                 (-1,-k,1),\qquad k=1,\ldots,N .
+\]
+The initial endpoints are at $(-1,-k)$ and the terminal
+endpoints at $(0,1-k)$. None of these terminal endpoints uses
+the reserved free line. Their steps occupy $-N<j\le0$ exactly
+once, and \eqref{euler} holds because
+\[
+ \boxed{\displaystyle t^{-N}+
+          \sum_{k=1}^{N}(t^{1-k}-t^{-k})=1 .}
+\]
+Thus $U\ge N$. The diagram is the unknot and has actual
+minimum pairing rank zero.
+\end{proof}
+
+For $N=3$ the three intervals go from $-3$ to $-2$, from
+$-2$ to $-1$, and from $-1$ to $0$ in increasing Jones degree.
+The Euler signs reverse their directions in the directed
+flow of \cite[Theorem 5.2]{P}. The path then runs from $0$
+to the candidate $-3$.
+
+The large endpoint bounds in \eqref{floor} do not by themselves
+give exponential growth of $U$. In fact with the exact step
+dimensions this example has at most $3N$ intervals, since each
+uses at least one step. If the true $f=0$ is also supplied, all
+$3N$ steps are reserved and no interval fits.
+
+\newpage
+\hd{Orders defined from the embedding}
+The proof rules out a larger class of orders that includes
+geometric choices without multiplicativity. The following
+condition concerns only the negative row labels in the plane
+one-vertex union. It imposes no restriction on the order within
+a single sector.
+
+\begin{cor}\label{sector}
+In each row degree, assign each sector $a$ an arbitrary
+vector-valued score $s_a$ on its local monomials. For a monomial
+$u=\prod_{a=1}^N u_a$, compare the vectors
+\[
+                   \sum_{a=1}^N s_a(u_a)
+\]
+lexicographically. Break ties by a fixed lexicographic order
+of the sectors with any local total orders, or by a term order.
+Theorem~\ref{main} holds for the resulting orders, including
+minima over all such choices.
+\end{cor}
+\begin{proof}
+In the comparison of $\alpha\beta$ and $\alpha'\beta$ in
+$C_k$, the sectors of $\beta$ contribute the same vector to
+both scores. They also have no effect on the tie breakers.
+Thus the least active tuple is independent of $\beta$.
+Apply Lemma~\ref{least} in place of multiplicativity.
+\end{proof}
+
+For example, root the plane graph at $4$ and use the cyclic
+order of its sectors, starting from a chosen corner. In a
+monomial $u$, mark each negative edge whose variable divides
+$u$. The number of marked edges is additive over the sectors.
+So is the graphic rank of the marked subgraph, since a forest
+in each sector gives a forest in the union. The dimension of
+its cycle space is additive as well. One can also include
+fixed positive edges in the subgraph, for instance all the
+positive edges. In the planar embedding the number of bounded
+faces then equals the cycle space dimension by Euler's formula.
+These tests, in any lexicographic sequence with the indicated
+tie breakers, therefore satisfy Corollary~\ref{sector}.
+
+A successful order on this presentation would have to use
+information from other sectors to change some comparisons
+\emph{within} the chosen sectors. The next section makes that
+requirement precise at $N=3$.
+
+\newpage
+\section{What remains for arbitrary total orders}\label{total}
+The obstruction has two parts that require no compatibility with
+multiplication. Lemma~\ref{dual} already treats every transposed
+order. In Lemma~\ref{least} the requirement is automatic at $k=N$.
+The following argument also removes it for $k=1$.
+
+\begin{prop}\label{one}
+For every total order on the primal rows of
+$A\otimes E$, $E=B_0^{\otimes(N-1)}$, the leading homology is
+nonzero in cochain degrees $-1$ and $0$.
+\end{prop}
+\begin{proof}
+At the ten size-two masks in the first factor there are ten
+copies of $E$ in cochain shift zero. Choose the earliest initial
+segment of the row order at which any of these copies contains
+a cycle $v$ nonzero in $H^0(E)$. Only one copy can acquire such
+a cycle at that step, because the newly admitted label has just
+one first-factor row. Write $W$ for the subcomplex of the whole
+tensor product at that segment.
+
+Suppose the cycle in this copy bounds in $W$. In the equation
+for a primitive, take the part landing in $A^0\otimes E^0$ and
+sum the ten $A^0$ coordinates. By Lemma~\ref{small}(2) we get
+\[
+                   v=\Delta_E b+z,
+\]
+where $z$ is the coefficient in $E^0$ of the single generator
+at the decimal mask $25$ in $A^{-1}$. Thus $z$ is a cycle
+representing the same nonzero class as $v$. That generator is
+the vector $03+04+34$ in row coordinates. Every row appearing
+in $z$ must therefore already be allowed with each of the three
+first-factor labels $03,04,34$. In particular $z$ belongs to
+all three corresponding copies of $E$ at this segment. This
+contradicts the uniqueness of the first copy. The cycle cannot
+bound. Apply the filtration observation.
+\end{proof}
+
+\begin{cor}\label{arbitrary}
+For arbitrary orders on both sides, $U(D_N)\ge2$ for $N\ge2$.
+\end{cor}
+\begin{proof}
+Use $f=-N$ as before and the two intervals
+$(-1,-N,N-1)$ and $(-1,-1,1)$. Only the endpoint bounds at
+$k=N,1,0$ are needed. Their steps and Euler contributions
+telescope as in the main proof.
+\end{proof}
+
+\newpage
+\hd{A finite question at 36 crossings}
+For $N=3$ the only missing primal estimate for our three-interval
+path is on
+\[
+                       A\otimes A\otimes B_0 .
+\]
+The following is an exact test for the loss of a specified
+cochain degree in this summand. It also describes the limitation
+of the counterexample proved here.
+
+For an acyclic cochain complex $C$ write $W_R$ for the subcomplex
+supported on a set $R$ of row labels. For a fixed increasing order
+let $R_j$ be its first $j$ rows. Then
+\begin{align*}
+ H^{-1}(\gr C)=0
+ &\ \Longleftrightarrow\
+ H^{-1}(W_{R_j})=H^0(W_{R_j})=0\quad\text{for all }j,\\
+ H^{0}(\gr C)=0
+ &\ \Longleftrightarrow\
+ H^{0}(W_{R_j})=H^1(W_{R_j})=0\quad\text{for all }j .
+\end{align*}
+Indeed vanishing in degree $a$ on the graded pieces implies
+vanishing in degree $a$ on each stage and its quotient in $C$.
+Acyclicity then implies vanishing in degree $a+1$ on that stage.
+Conversely the sequence for two consecutive stages gives the
+claim. In particular one can test the existence of such an order
+by retaining subsets satisfying the indicated two vanishings and
+asking for a path from the empty to the full set adding one row
+at a time.
+
+The complex displayed above has $10^2\cdot25=2500$ live row
+labels. Lemma~\ref{least} shows that any order removing either
+degree must change the least active pair when the free monomial
+varies. This requires some comparison
+\[
+          \alpha\beta<\alpha'\beta,\qquad
+          \alpha\beta'>\alpha'\beta'
+\]
+with the same two active labels. If no such path of subsets
+exists for either degree, the obstruction at $N=3$ extends to
+every total order. We have not proved that assertion. Conversely
+removing a degree in this summand would remove one source of the
+lower estimate. Other local degree choices could still contribute
+in the same bidegree.
+
+
+\newpage
+\section{A geometric order for a family of planar networks}\label{positive}
+There is a direct order for the entire sequence of networks
+used in \cite[Section 6]{P}. Start with a positive edge $01$.
+For each $l=1,\ldots,k$ add one positive parallel edge $01$
+and a fresh pair of vertices $a_l,b_l$ with negative edges
+$0a_l,a_lb_l$ and positive edges $b_l1,a_l1$. Use separate
+planar sectors for the networks.
+
+\begin{center}
+\begin{tikzpicture}[scale=.92, plusEdge/.style={line width=1.1pt,ink},
+ minus/.style={line width=1.1pt,dashed,neg}]
+\draw[plusEdge] (0,0) -- (5,0) (0,0) to[bend right=13] (5,0)
+ (2,1.35) -- (5,0) -- (3.65,1.95);
+\draw[minus] (0,0) -- (2,1.35) -- (3.65,1.95);
+\foreach \x/\y/\dir/\id in {0/0/left/0,5/0/right/1,2/1.35/above left/a_l,3.65/1.95/above/b_l}
+ \fill (\x,\y) circle(1.65pt) node[\dir] {$\id$};
+\end{tikzpicture}
+
+{\small One added network and the initial edge.}
+\end{center}
+
+These are normalized reduced unknot diagrams for $k\ge1$.
+In each network a series cancellation at $b_l$ and a curl removal
+leave a negative edge $01$ that cancels the added positive edge.
+
+Write $A_l,B_l$ for the negative row variables and $a,b$ for
+the corresponding two column variables in the current network.
+Let $Y$ be the column of the initial edge. Take one further
+row variable $C_l$ for each network. The initial factor has
+row form $\sum_l C_l$ and column form $Y$. The three added
+positive factors have the following forms, with $l$ suppressed.
+\[
+\begin{array}{c|ccc}
+ &01& b_l1&a_l1\\ \hline
+ z & A+C&B&A+B\\
+ v & Y&Y+a+b&Y+a
+\end{array}
+\]
+These row coordinates satisfy the incidence relations. In the
+primal tree of negative edges plus the initial edge, the sum of
+row forms over each fundamental cut is zero, including the
+corresponding negative coedge when present. The listed forms
+together with the negative coedges span the required $3k$
+dimensions.
+
+\newpage
+\begin{prop}\label{order}
+For a row monomial with exponents $\alpha_l,\beta_l,\gamma_l$
+of $A_l,B_l,C_l$, compare lexicographically the successive lists
+\[
+    (\mathbf1_{\beta_l=0},\,\beta_l,\,-\alpha_l,\,-\gamma_l),
+    \qquad l=k,k-1,\ldots,1,
+\]
+with greatest leading. The leading homology for $F$ has just
+one class for every $k$. In particular $U=0$.
+\end{prop}
+\begin{proof}
+Process the last network first. Fix the older mask, keeping
+the older variables implicit. Let $P(C)$ be the old polynomial
+with $C$ added to the row form of the initial edge. Write
+\[
+ R=(A+C+Y)P(C),\qquad h=Y+a .
+\]
+If the first new negative edge is present, set $a=0$ and take
+$h=Y$ as a column variable. Otherwise set $A=0$ and use
+$h=Y+a$ as an independent variable beside $Y$. At the second
+negative edge the two products, with that edge present and
+absent respectively, are
+\[
+ (B+h)(A+B+h)R,\qquad (h+b)(A+h)R .
+\]
+Setting $B=0$ on the first maps its image onto the second
+image. Indeed their resulting polynomials are $h(A+h)R$ and
+$(h+b)(A+h)R$, and multiplying by a nonzero polynomial in
+column variables alone leaves the row image unchanged.
+This follows by dualizing the injective multiplication map in
+the relevant homogeneous degree.
+
+The kernel contains the row image of $B(A+B)R|_{h=0}$ by
+taking the coefficient of $h^0$. To see equality use the
+positive graph at the present mask. Its edge $b_l1$ is an
+ordinary edge. Deleting it gives the absent graph with its
+pendant bridge $b_l1$ contracted. This bridge has factor one
+in the dimension polynomial. Contracting $b_l1$ in the present
+graph turns $a_l1$ into a loop. The remaining graph is the old
+one with the extra parallel positive edge, and with $0$ and
+$1$ identified exactly when the first new negative edge was
+present. Its polynomial is $R|_{h=0}$.
+
+\newpage
+More explicitly, for an ordinary positive edge of a connected
+positive graph the dimension polynomial
+$x^r\T(x^{-1},x)$ is the deletion polynomial plus $x$ times
+the contraction polynomial, and a loop multiplies it by $x$.
+Here $r$ is the rank of the positive graph in question and
+$\T$ its Tutte polynomial \cite[Section 3]{Pl}. The dimension
+difference is therefore exactly the dimension of the image of
+$R|_{h=0}$ shifted by two. Multiplication by $B(A+B)$ on row
+forms is injective, proving the kernel assertion.
+
+Since $B$-free monomials lead, every pivot in the target has
+a matching $B$-free pivot at the source. For each such label
+the leading complex is a cone along the second negative edge.
+Its contraction inserts that edge when absent. The kernel
+pivots have the form $B^2$ times the pivots of $R|_{h=0}$,
+because $B^2$ leads over $AB$.
+
+It remains to process the first negative edge, ignoring the
+common $B^2$ factor. The present and absent polynomials are now
+\[
+      (A+C)P(C)|_{Y=0},\qquad (C+Y)P(C).
+\]
+Setting $A=0$ injects the source image into the target with
+image equal to the column span of the coefficient matrix of
+$CP(C)|_{Y=0}$. Setting $C=0$ on the target maps onto the
+old image, since the specialization is $YP(0)$. Its kernel
+is exactly the indicated image by deletion--contraction on the
+extra parallel positive edge. That edge is ordinary since the
+initial edge remains and the old negative forest does not connect
+$0$ to $1$.
+
+The order favors $A$-free terms and then $C$-free terms.
+Consequently all pivots divisible by $C$ in the target pair
+with the source pivots and give cones. The surviving pivots,
+with $B^2$ stripped off, are precisely those of the old problem.
+The cone contractions commute with deletions of older edges on
+each fixed label. Induction from the single positive bridge gives
+one class at $i=2k$, $|T|=k$. After reserving the free line
+there are no endpoints left.
+\end{proof}
+
+\newpage
+\section{Verification and implications}
+The file \texttt{JVP\_orders\_check.py} uses Python 3.10 or later
+and the standard library. Run with assertions enabled.
+\begin{verbatim}
+python3 JVP_orders_check.py --full
+\end{verbatim}
+The program checks a plane rotation of the underlying simple
+graph, the two spanning trees, the paired coordinates, the
+actual projected differentials and the finite statements in
+Lemmas~\ref{small} and \ref{dual}. It computes the horizontal
+homology for $F$ and $\J$ independently and checks the interval
+reservations for $1\le N\le100$. These last checks illustrate
+the general proof without forming the product cubes.
+
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+Example & Space dimension & Homology dimension & Computation\\
+\midrule
+Twelve crossings, $F$ &239&1&actual\\
+Twelve crossings, $\J$ &71&3&actual\\
+One network &13&1&leading\\
+Two networks &105&1&leading\\
+Three networks &725&1&leading\\
+Four networks &4625&1&leading\\
+\bottomrule
+\end{tabular}
+\end{center}
+Omitting \texttt{-{}-full} skips only the last network.
+
+The example shows why the free degree is consequential.
+The optimization accepts a different free class and treats
+part of the actual reservation as a path of short bars.
+Even exact step counts leave this ambiguity. To address it
+one could seek a geometric restriction on the possible free
+line, or control which endpoints and steps can arise from the
+same differential. The proof above rules out a universal
+solution by multiplicative orders on fixed normalized diagrams.
+It leaves the broader total-order problem and Jones unknot
+detection open.
+
+\begingroup\small\raggedright
+\begin{thebibliography}{9}
+\bibitem{P}
+\href{https://github.com/crypsis3301/Jones-Vassiliev-Polynomial/blob/97e4f5f4fc3f2113ca211651965aeee8bcd506cc/Detection/19-pairings/JVP_pairings.pdf}
+{\emph{Planar cut products and the two pairing ranks for the Jones unknot problem}},
+working manuscript, especially Theorems 2.1, 4.1 and 5.2.
+\bibitem{Pl}
+\href{https://github.com/crypsis3301/Jones-Vassiliev-Polynomial/blob/97e4f5f4fc3f2113ca211651965aeee8bcd506cc/Detection/16-planar/JVP_planar.pdf}
+{\emph{Planar cut spaces and the logarithmic rank test for the Jones polynomial}},
+working manuscript, Section 3.
+\end{thebibliography}
+\endgroup
+\end{document}

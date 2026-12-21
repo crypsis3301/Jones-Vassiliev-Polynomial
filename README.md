@@ -1,6 +1,6 @@
 # Jones–Vassiliev Polynomial
 
-Twenty-three research drafts explore what the finite Jones–Vassiliev expansion (JVP) tells us about knots. They study which coefficient lists occur, how the coefficients vary across a knot shadow, what 4-moves can preserve, and how hard it is to compute Jones derivatives. The [detection drafts](Detection/README.md) give sharp finite-order tests for specific families, bound the number of unknot resolutions on every shadow, and relate the general conjecture to the growth of diagram counts.
+Twenty-four research drafts explore what the finite Jones–Vassiliev expansion (JVP) tells us about knots. They study which coefficient lists occur, how the coefficients vary across a knot shadow, what 4-moves can preserve, and how hard it is to compute Jones derivatives. The [detection drafts](Detection/README.md) give sharp finite-order tests for specific families, bound the number of unknot resolutions on every shadow, and relate the general conjecture to the growth of diagram counts.
 
 | Draft | Manuscript | Verification programs |
 | --- | --- | --- |
@@ -27,6 +27,7 @@ Twenty-three research drafts explore what the finite Jones–Vassiliev expansion
 | [What the Jones identity forces on a mirror double](Detection/README.md#what-the-jones-identity-forces-on-a-mirror-double) | [PDF](Detection/17-mirror/JVP_mirror.pdf) · [TeX](Detection/17-mirror/JVP_mirror.tex) | [JVP_mirror_check.py](Detection/17-mirror/JVP_mirror_check.py) |
 | [Simultaneous saddle maps and the seven-factor antisymmetrizer](Detection/README.md#simultaneous-saddle-maps-and-the-seven-factor-antisymmetrizer) | [PDF](Detection/18-antisymmetrizer/JVP_A7.pdf) · [TeX](Detection/18-antisymmetrizer/JVP_A7.tex) | [JVP_A7_check.py](Detection/18-antisymmetrizer/JVP_A7_check.py) |
 | [Planar cut products and the two pairing ranks for the Jones unknot problem](Detection/README.md#planar-cut-products-and-the-two-pairing-ranks) | [PDF](Detection/19-pairings/JVP_pairings.pdf) · [TeX](Detection/19-pairings/JVP_pairings.tex) | [JVP_pairings_check.py](Detection/19-pairings/JVP_pairings_check.py) |
+| [Monomial orders and the planar Jones rank bound](Detection/README.md#monomial-orders-and-the-planar-jones-rank-bound) | [PDF](Detection/20-orders/JVP_orders.pdf) · [TeX](Detection/20-orders/JVP_orders.tex) | [JVP_orders_check.py](Detection/20-orders/JVP_orders_check.py) |
 
 **Status.** These are working manuscripts. The summaries below describe the claims and proofs in the drafts. The programs reproduce specified calculations. Independent review of the arguments and their priority remains welcome.
 
@@ -186,9 +187,15 @@ The [draft](Detection/17-mirror/JVP_mirror.pdf) also derives an exact balance be
 
 The choice of monomial order matters. On a family of reduced unknot diagrams, six fixed orders together admit exponentially many intervals even though both ranks vanish. Changing the order in one local degree certifies rank zero throughout the family. The universal bound of two remains open.
 
+## 24. Monomial orders and the planar Jones rank bound
+
+[Draft 20 in Detection](Detection/README.md#monomial-orders-and-the-planar-jones-rank-bound) shows how far the interval bound $U$ in Draft 19 can exceed the smaller pairing rank. [Theorem 1.1](Detection/20-orders/JVP_orders.pdf#page=2) constructs a reduced twelve-crossing unknot diagram whose connected sum of $N$ copies has $U\ge N$ for every multiplicative row order, while the smaller rank is zero.
+
+Already at 36 crossings, no such order gives $U\le 2$ on this fixed presentation. The obstruction also applies to [scores that add across planar sectors](Detection/20-orders/JVP_orders.pdf#page=12). Whether arbitrary total orders can always give the bound remains open.
+
 ## Reproducing the computations
 
-Run the following from the repository root with Python 3.11 or 3.12. The programs in `02-shadow-bounds/` use NumPy. The connected-sum and multiple-cut checks use SymPy. The final braid search needs a C++17 compiler. Keep assertions enabled in all twenty-four Python scripts and the C++ program. No knot tables or external data files are needed.
+Run the following from the repository root with Python 3.11 or 3.12. The programs in `02-shadow-bounds/` use NumPy. The connected-sum and multiple-cut checks use SymPy. The final braid search needs a C++17 compiler. Keep assertions enabled in all twenty-five Python scripts and the C++ program. No knot tables or external data files are needed.
 
 ```bash
 python3 -m venv .venv
@@ -219,6 +226,7 @@ python Detection/16-planar/JVP_planar_check.py
 python Detection/17-mirror/JVP_mirror_check.py
 python Detection/18-antisymmetrizer/JVP_A7_check.py --full
 python Detection/19-pairings/JVP_pairings_check.py
+python Detection/20-orders/JVP_orders_check.py --full
 g++ -O3 -std=c++17 Detection/13-twists-and-cuts/JVP_width_one_braids.cpp -o /tmp/jvp_width_one_braids
 /tmp/jvp_width_one_braids
 ```
@@ -249,10 +257,11 @@ The first six programs were tested with Python 3.12 and NumPy 2.3.5. The detecti
 | Mirror double | Torsion identities on 120 examples, three-braid formulas, a 7,413-generator planar complex and weighted permutation traces. |
 | Seven-factor antisymmetrizer | Pairing ranks, permutation sums, formal changes of maps and marked filtrations. The full run includes a 16-crossing unknot with 1,465,737 generators. |
 | Planar cut products | Pairing ranks, interval bounds, the effect of changing monomial order and a signed determinant test that excludes the abstract binary example from plane graphs. |
+| Monomial orders | The twelve-crossing diagram, ten rows, 46 columns and interval reservations for $1\le N\le 100$. The full run also tests the geometric order on one to four networks. |
 
 ## Rebuilding the papers
 
-Each TeX source contains its bibliography. To rebuild the default PDFs for all twenty-three manuscripts with [Tectonic](https://tectonic-typesetting.github.io/), run the following from the repository root.
+Each TeX source contains its bibliography. To rebuild the default PDFs for all twenty-four manuscripts with [Tectonic](https://tectonic-typesetting.github.io/), run the following from the repository root.
 
 ```bash
 for paper in 0*/*.tex Detection/*/*.tex
