@@ -1,0 +1,447 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amssymb,lmodern,microtype,geometry,xcolor,booktabs,tikz}
+\geometry{letterpaper,textwidth=6.45in,textheight=9.4in,centering,headsep=17pt}
+\definecolor{ink}{HTML}{19526C}
+\definecolor{rust}{HTML}{A04920}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,
+pdftitle={Minimality and the monomial cut criterion}]{hyperref}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\U}{\mathrm{U}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\B}{\mathcal B}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\DetLess}{\mathsf D_{<r}}
+\newcommand{\head}[1]{\par\medskip\noindent\textbf{#1.}\enspace}
+\DeclareMathOperator{\br}{br}
+\DeclareMathOperator{\ad}{ad}
+\linespread{1.065}
+\setlength{\parskip}{2pt plus 0.5pt}
+\raggedbottom
+\title{Minimality and the monomial cut criterion}
+\date{}
+\begin{document}
+\begin{abstract}
+We explain the quantifiers in Theorem 1.1 of the multiple-cut draft.
+Forcing a successful cut for a minimum counterexample would prove Jones
+unknot detection. We identify exactly what the induction hypothesis
+gives and construct reduced diagrams realizing their ascending number
+where every eligible cut fails. At each eligible cut in these examples,
+a completion makes all normalized factors agree with one at both
+$1$ and $-1$ through a prescribed finite order. The full Jones polynomials
+of the examples are nonconstant.
+\end{abstract}
+\maketitle
+\section{What Theorem 1.1 says}
+
+For a based oriented diagram $D$ of a knot $L$, let $F$ consist of the
+crossings first visited as underpasses. Switching them gives a descending
+unknot. Write $r(D)=|F|$ and $a(L)=\min_{D\text{ of }L}r(D)$ for the
+ascending number \cite{Oz}. For $T\subseteq F$, let $L_T$ retain just
+the switches of $T$ relative to descending, and put $V_T=V_{L_T}(t)$.
+Thus $L_\varnothing=\U$ and $L_F=L$. A \emph{defect} is a knot
+$L\ne\U$ with $V_L=1$. If defects exist, there is a least integer
+\[
+ r_*=\min\{a(L):L\ne\U,\ V_L=1\}.
+\]
+A \emph{global minimum} is a diagram of a defect with $r(D)=r_*$.
+This minimum ranges over all shadows, roots, orientations and defects.
+Minimizing the crossing number is a separate problem.
+
+\head{The answer to the minimality question}
+Theorem 1.1 of \cite{MC} says that a global minimum fails the
+monomial test at \emph{every} eligible cut for \emph{every} allowed
+motion. It leaves open the possibility that such a diagram exists.
+One successful test would disqualify the proposed minimum.
+
+\head{Which diagrams are tested}
+Stop the traversal at a gap. Partition $F=I\sqcup K\sqcup J$
+according as a switch has been visited twice, once or zero times.
+The gap is eligible if all three sets are nonempty. The $q=|K|$
+open intervals are called live. In the height presentation of
+\cite[\S2]{MC}, the strand travels downwards, leaving a pair of legs
+(a post) at each first switched visit until its second visit.
+Keep the upper part $Z$ through the gap. Omit $J$ and complete
+the live posts in reverse order of first visit, after a common pure
+framed braid $G$ of the posts and the traveller. Such a motion
+returns each post to its labelled position and allows full internal
+turns. Write $W_T$ for the Jones polynomial when the switched
+terminations are exactly $T\subseteq K$. Each test uses at most
+$|I|+q<r(D)$ switches, possibly on a new shadow.
+
+\head{The test}
+Fix terminal signs $s_i=\pm1$, put $b_i=(1-t^{3s_i})/(1+t^{s_i})$
+and $b_R=\prod_{i\in R}b_i$. Form
+\[
+ \Delta_R W=\sum_{T\subseteq R}(-1)^{|R|-|T|}W_T,\qquad
+ P_C(G)=\sum_{R\subseteq C}\frac{\Delta_R W}{b_R},\qquad
+ \PP(G)=\prod_{C\subseteq K} P_C(G).
+\]
+Success means $\PP(G)=c\,t^n$ for some $c\in\Q^\times$ and $n\in\Z$.
+Here $P_\varnothing=W_\varnothing=V_I$ is independent of $G$.
+At width one with live switch $i$ the product is simply
+\[
+ \PP(G)=V_I\left(V_I+\frac{W_{\{i\}}-V_I}{b_i}\right).
+\]
+Even this formula involves a new closure with $J$ omitted. It explains
+why substituting $V_F=1$ into the test does not determine its value.
+
+\newpage
+\section{What global minimality supplies}
+
+Write $\DetLess$ for the assertion that $V_X=1$ implies $X=\U$
+whenever $a(X)<r$. At a global minimum with $r=r_*$, this assertion
+holds by definition. It applies to the auxiliary knots even when the
+test changes the shadow.
+
+\head{Why one product suffices}
+Proposition 3.2 of \cite{MC} proves that success is equivalent to
+the existence of integers $h_i$ with
+\[
+ P_C(G)=t^{2\sum_{i\in C}h_i}\quad(C\subseteq K),\qquad
+ h_i=-\tfrac12 P_{\{i\}}'(-1).
+\]
+Adding $h_i$ full turns at post $i$ multiplies each factor containing
+$i$ by $t^{-2h_i}$. The same turns therefore make \emph{all} adjusted
+$W_T$ equal to one. For instance, at width two the four factors
+$(1,t^4,t^{-2},t^2)$ are cancelled by $(h_1,h_2)=(2,-1)$.
+The exponent on the double factor must equal the sum of the two
+singleton exponents. Necessity here uses the special form of these
+rational functions. For arbitrary rational functions a monomial
+product could arise by cancellation.
+
+Let $H$ be the planar upper tangle formed by the $q$ creations alone.
+For boundary order $E,L_1,R_1,\ldots,L_q,R_q,M$, its cups are
+$(E,L_1),(R_1,L_2),\ldots,(R_q,M)$, with $E$ the exterior return and
+$M$ the traveller. Write $\B_q$ for the group of allowed motions.
+
+\begin{prop}\label{orbit}
+Assume $\DetLess$ and $r(D)=r$. At each eligible gap,
+\[
+ \bigl(\exists G\in\B_q\text{ with }\PP(G)\text{ monomial}\bigr)
+ \quad\Longleftrightarrow\quad
+ Z\in\B_q H\quad\text{relative to the marked boundary}.
+\]
+Either condition gives $a(L)\le q+|J|=r-|I|$. Consequently every
+diagram realizing $a(L)=r$ fails all these tests under $\DetLess$,
+regardless of $V_L$.
+\end{prop}
+\begin{proof}
+For a successful $G$, absorb the motion and the adjusting turns into
+$Z$. Each adjusted closure is an unknot by $\DetLess$. The marked
+disk lemma \cite[Lemma 4.1]{MC}, using the genus theorem of
+Kalfagianni and Lin \cite[Theorem 2.1]{KL}, identifies the adjusted
+upper tangle with $H$ relative to its boundary. Undoing the motion
+puts $Z$ in the stated orbit. Conversely, an inverse motion taking
+$Z$ to $H$ makes all nested tests one, so every factor is one.
+By \cite[Lemma 2.1]{MC} the orbit has upper presentations using only
+the $q$ creations and descending paths. Reattach the original lower
+part, including $J$. This preserves $L$ and removes $|I|$ switches.
+\end{proof}
+
+Without $\DetLess$, a nontrivial adjusted closure would itself be
+a smaller defect. These are the two alternatives of Theorem 1.1.
+
+\begin{cor}\label{logic}
+The following assertion is equivalent to Jones unknot detection,
+assuming the descent theorem of \cite{MC}.
+\emph{If defects exist, at least one globally minimum diagram admits
+an eligible gap and a motion with monomial product.}
+\end{cor}
+\begin{proof}
+If defects exist, take $r=r_*$. Every globally minimum diagram
+realizes $a(L)=r$ and $\DetLess$ holds. Proposition~\ref{orbit}
+excludes success on all of them. If detection holds, the assertion
+is vacuous.
+\end{proof}
+
+Thus even the freedom to choose the most convenient minimum diagram
+leaves the full problem. Given $\DetLess$, forcing success for a
+defect of ascending number $r$ would complete the induction step.
+
+\newpage
+\section{Necessary conditions and a finite-order obstruction}
+
+\head{Two separate requirements}
+First the diagram needs an eligible gap. The switched intervals of
+a global minimum have connected union. Indeed, a gap separating
+two nonempty groups with no live interval splits the knot as a
+connected sum \cite[\S1]{Two}. A product of knot polynomials equal
+to one forces each factor to be one, by Laurent invertibility,
+$V(1)=1$ and $V'(1)=0$. A nontrivial summand would be a smaller
+defect. For connected union, there is an eligible gap precisely
+when the intervals have no common point. In that case the earliest
+second visit precedes the last first visit, and the gap just after
+that second visit works. A common point precludes any disjoint
+pair of intervals on opposite sides.
+
+Second, even if a gap exists, success requires $V_I=1$ by the
+empty factor. There is a useful constraint on the entire face.
+Changing the $r-|T|$ other crossings takes $L$ to $L_T$, which
+can itself be unknotted with at most $|T|$ changes. Thus
+\[
+ u(L)-r+|T|\le u(L_T)\le |T|,
+\]
+where $u$ is unknotting number. If $u(L)=r$, every subset realizes
+$u(L_T)=|T|$. At a global minimum, each proper $T$ with $V_T=1$
+gives $L_T=\U$ by $\DetLess$, hence $|T|\le r-u(L)$. In particular
+a successful cut would require $u(L)\le r-|I|<a(L)$.
+
+\head{How much finite information suffices}
+Agreement through order $d$ at $\epsilon=\pm1$ means that the
+difference vanishes to order at least $d+1$ there. At $1$, agreement
+of a knot polynomial with one is exactly vanishing of the first $d$
+positive-order JVP coefficients, by the triangular basis
+$t^{-\lfloor k/2\rfloor}(t-1)^k$ of \cite[\S3]{CC}.
+
+\begin{thm}\label{finite}
+For every $m\ge2$ and $d\ge0$ there is a based diagram on a reduced
+shadow with $r(D)=a(L)=2m$ and $V_L\ne1$ having the following properties.
+\begin{enumerate}
+\item The switched intervals have connected union and admit every
+eligible width $1,\ldots,2m-2$.
+\item Every $V_T$ on the entire $2^{2m}$-vertex switch face agrees
+with one through order $d$ at both $1$ and $-1$.
+\item At each eligible gap there is a common motion $G_0$ for which
+all $W_T$, all $P_C(G_0)$ and $\PP(G_0)$ agree with one through
+order $d$ at both points.
+\item At every eligible gap, $\PP(G)$ fails to be a monomial for
+every allowed $G$.
+\end{enumerate}
+\end{thm}
+
+\begin{center}
+\begin{tikzpicture}[x=.43in,y=.205in, line cap=round]
+\draw[gray!60,->](-.45,0)--(11.65,0);
+\foreach \a/\b/\h/\name/\col in {0/11/5/A_3/ink,1/8/4/A_1/ink,2/7/3/B_1/ink,3/6/2/A_2/ink,4/5/1/B_2/rust,9/10/1/B_3/rust}{
+ \draw[\col,line width=.95pt,rounded corners=2pt] (\a,0)--(\a,\h)--(\b,\h)--(\b,0);
+ \foreach \p in {\a,\b} {
+ \fill[\col] (\p,0) circle (1.6pt);
+ \node[below=2pt,text=\col] at (\p,0) {$\name$};}}
+\draw[rust,densely dashed,thick] (5.5,-.35)--(5.5,5.55) node[above] {cut};
+\end{tikzpicture}
+
+For $m=3$ the widest cut has $I=\{B_2\}$, $J=\{B_3\}$ and
+$K=\{A_3,A_1,B_1,A_2\}$.\\
+Both sides alone give unknots. Keeping $A_2$ with $B_2$ exposes the obstruction.
+\end{center}
+
+\newpage
+\section{A two-switch knot with prescribed orders at both points}
+
+Take the nested two-post construction of \cite[\S\S2--3]{Two}
+with visit order $ABBA$, both terminal signs positive and no internal
+turns. Write $A,B$ also for the positive meridians of the traveller
+about the two posts, in the conventions of \cite[\S6]{MC}.
+Between the two creations and the two terminations use the word
+\[
+ w_1=B^2,\qquad w_{j+1}=A^2w_jA^{-2}w_j^{-1}.
+\]
+Call the resulting knot $X_j$ and its polynomial $v_j$. The motion
+is realized by descending paths \cite[Lemma 2.1]{MC}. For $j\ge2$
+both exponent sums vanish. Removing either post leaves zero winding
+around the other, so its path contracts in the once-punctured plane.
+The empty and both singleton resolutions are unknots.
+
+\begin{lem}\label{orders}
+For odd $j\ge3$ the leading terms are
+\begin{align*}
+ v_j-1&=\tfrac49\,6^j(t-1)^{j+2}+O((t-1)^{j+3}),\\
+ v_j-1&=16(-6)^j(t+1)^j+O((t+1)^{j+1}).
+\end{align*}
+In particular $\br(X_j)=3$ and $a(X_j)=2$.
+\end{lem}
+\begin{proof}
+Put $S=1+t+t^{-1}$, $c=-1/S$, $b=(1-t^3)/(1+t)$, $z=(c,1)^\top$
+and $e_2=(0,1)^\top$.
+In the two measurement coordinates of \cite[\S6]{MC} the initial
+column is $z$ and the meridian matrices are
+\[
+ M(A)=\begin{pmatrix}t^2&0\\1-t&t^{-1}\end{pmatrix},\qquad
+ M(B)=\begin{pmatrix}t^{-1}&1-t\\0&t^2\end{pmatrix}.
+\]
+The double factor is $\chi_j=e_2^\top M(w_j)z$. The other three
+resolutions give one, hence $v_j-1=b^2(\chi_j-1)$ by the transform.
+
+Write $x=t^6-1$. Direct squaring gives
+\[
+ M(i)^2=t^{-2}(\id+xQ_i),\qquad
+ Q_A=\begin{pmatrix}1&0\\ c&0\end{pmatrix},\quad
+ Q_B=\begin{pmatrix}0&c\\0&1\end{pmatrix}.
+\]
+Scalar factors cancel for $j\ge2$. Treat $x,c$ as independent in
+the remaining commutator. Since $Q_i^2=Q_i$, the inverse of
+$\id+xQ_i$ is $\id-xQ_i/(1+x)$. All coefficients of the series in
+$x$ are polynomials in $c$. Taking a commutator with $\id+xQ_A$
+sends a leading perturbation $x^k Y$ to $x^{k+1}[Q_A,Y]$ modulo
+$x^{k+2}$. Thus the first possible coefficient at order $j$ is
+$\ad_{Q_A}^{j-1}Q_B$, where $\ad_Q Y=QY-YQ$. For odd $j\ge3$
+this equals $Q_AQ_B+Q_BQ_A-2Q_AQ_BQ_A$ by idempotence.
+Its pairing with $e_2^\top$ and $z$ is $2c^2(1-c^2)$.
+
+At $c=\pm1$, both $Q_i$ fix $z$. Every commutator fixes $z$ there,
+so \emph{each} coefficient of $\chi_j-1$ is divisible by $1-c^2$.
+Consequently
+\[
+ v_j-1=b^2 x^j(1-c^2)\bigl(2c^2+O(x)\bigr).
+\]
+At $1$, $b\sim-3(t-1)/2$ and $c=-1/3$. At $-1$ the double pole
+$b^2\sim4/(t+1)^2$ cancels against $1-c^2\sim2(t+1)^2$.
+Using $x'(\pm1)=\pm6$ gives both expansions.
+
+Thus $X_j$ is nontrivial with determinant $|v_j(-1)|=1$. A
+nontrivial two-bridge knot has determinant greater than one
+\cite{Sch}. Hence $3\le\br(X_j)\le a(X_j)+1\le3$, by
+\cite[Theorem 2.2]{Oz} and the displayed two-switch presentation.
+\end{proof}
+
+\newpage
+\section{All cuts in one minimum presentation}
+
+\begin{proof}[Proof of Theorem~\ref{finite}]
+Choose odd $j\ge3$ with $j>d$. First take a reduced diagram of the
+block $X_j$ retaining the two marked switches in order $ABBA$.
+Here is why this is possible. Split the shadow into the components
+of its chord interlacement graph as diagrammatic summands
+\cite[\S1]{RS}, inheriting the linear visit order on each summand.
+Other summands lie in gaps of a component and can be deleted there.
+The two switches must lie in one component. Otherwise the double
+resolution would be a connected sum of the two singleton resolutions,
+both unknots. All other summands are descending. Retaining the common
+component preserves all four knot types, and it has no isolated chord
+since it is connected and contains two distinct crossings.
+
+Take a diagrammatic connected sum of $m$ copies. Insert block $1$
+between the first $A_m$ and first $B_m$ of the outer block $m$.
+For $1\le i<m-1$ insert block $i+1$ between the visits to $B_i$.
+Each insertion uses a small disk on an arc and the root of the
+inserted diagram. The new shadow stays reduced since all previous
+interlacements persist. The switch word is
+\[
+ A_m\ \underbrace{A_1 B_1\cdots A_{m-1}B_{m-1}}_{U}\
+ \underbrace{B_{m-1}A_{m-1}\cdots B_1 A_1}_{U^{\rm rev}}\
+ B_m B_m A_m .
+\]
+By Schubert's bridge formula and \cite[Corollary 2.6]{Oz},
+$\br(L)=2m+1$ and $a(L)=2m$. For each $T\subseteq F$ we have
+\[
+ V_T=v_j^{\ell(T)},\qquad
+ \ell(T)=\#\{i:\{A_i,B_i\}\subseteq T\}.
+\]
+This proves the claimed agreement on the face, with $V_F=v_j^m\ne1$.
+
+The interval of $A_m$ contains all the others. The eligible gaps
+are just those after one or more letters of $U^{\rm rev}$ and before
+the first $B_m$, allowing intervening unmarked visits. The widths
+run from $2m-2$ down to one. The live intervals are nested. With
+$J$ restored to descending, the lower paths thus give one allowed
+motion $G_0$ with $W_T=V_{I\cup T}$ simultaneously for $T\subseteq K$
+by \cite[Lemma 2.1]{MC}.
+
+The transform factors over the blocks because the $W_T$ multiply
+in disjoint variables and the alternating sums separate. For a block
+let $E$ be its switches outside $I$. If $E$ is empty the block
+contributes $v_j$. If $E\ne\varnothing$, its polynomial is
+$1+(v_j-1)\mathbf1_{E\subseteq T}$. Its contribution to $P_C(G_0)$
+is $1+(v_j-1)/b_E$ when $E\subseteq C$ and one otherwise.
+Each $b_i$ has a simple zero at $1$ and a simple pole at $-1$.
+Since $|E|\le2$, Lemma~\ref{orders} gives agreement modulo
+$(t-1)^j$ and $(t+1)^j$ for every factor and their product.
+
+Once $I$ contains a complete block, $P_\varnothing=V_I\ne1$
+for every $G$. At the only remaining switch gap $I=\{B_{m-1}\}$,
+$J=\{B_m\}$ and $i=A_{m-1}$ is live. Here
+\[
+ P_{\{i\}}(G_0)=1+\frac{v_j-1}{b_i}.
+\]
+It has value one and derivative zero at $1$, yet differs from one.
+No monomial has these properties. On a singleton projection, deleting
+the inactive posts leaves one active line. Pure motions act on it
+by even powers of $t$ \cite[\S\S3,6]{MC}. Hence changing $G_0$
+cannot make this factor monomial. The normalized active gluing
+is independent of the terminal signs by \cite[Lemma 3.1]{MC}.
+Proposition 3.2 of \cite{MC} excludes success in both cases.
+\end{proof}
+
+\newpage
+\section{What remains for the exact problem}
+
+Theorem~\ref{finite} allows $d$ to be any prescribed function of the
+ascending number. Even with $a(L)=4$ fixed, the two orders can grow
+without bound. Every positive-order JVP coefficient through $d$
+vanishes at every vertex of the chosen switch face. All its mixed
+differences there vanish as well. The other crossing coordinates of
+the shadow are held fixed. In particular this gives no vanishing
+claim for a complete row of the quadratic symbol on the full cube.
+At the widest cut with $j=3$ and $s_i=+1$, the obstructing singleton
+is $1-64(t-1)^4+O((t-1)^5)$, since $96/(-3/2)=-64$.
+
+There is no conflict with the expansion ending by order $3c(L)$,
+where $c(L)$ is the crossing number. Our crossing numbers are
+unbounded as $j$ grows, since the first nonzero order is $j+2$.
+The examples concern minimality for a given knot. None is a defect.
+
+For the exact question, global minimality supplies the implication
+\[
+ a(X)<r_*,\quad V_X=1\quad\Longrightarrow\quad X=\U .
+\]
+To use this implication one must first produce the simultaneous
+Jones identities for the smaller closures. The single identity
+$V_F=1$ concerns the original lower tangle with $J$ present.
+Even $V_F=V_{F\setminus K}=1$ can coexist with a singleton factor
+$1-t+t^{-3}$ at a specified cut \cite[\S7]{MC}. A proof would need
+a further consequence of exact Jones triviality that controls
+the choice of gap and the smaller closures, including the case of
+a common point of the switched intervals. We do not have such an
+implication.
+
+\head{Reproducible checks}
+The accompanying \texttt{JVP\_minimality\_check.py} computes the
+Laurent polynomial $v_j-1$ by the measurement matrices, using
+integer arithmetic and exact division. The entries in the table are
+the orders and leading coefficients in the two local parameters.
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+&\multicolumn{2}{c}{$t-1$}&\multicolumn{2}{c}{$t+1$}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+$j$ & Order & Coefficient & Order & Coefficient\\
+\midrule
+3 & 5 & 96 & 3 & $-3\,456$\\
+5 & 7 & $3\,456$ & 5 & $-124\,416$\\
+7 & 9 & $124\,416$ & 7 & $-4\,478\,976$\\
+9 & 11 & $4\,478\,976$ & 9 & $-161\,243\,136$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For $j=3,5$ the program independently evaluates all four resolutions
+by the six-point Kauffman bracket, comparing complete polynomials.
+It checks all 992 eligible switch gaps for $2\le m\le32$. For $j=3$
+and $2\le m\le5$ it compares 672 normalized factors from the subset
+transform and the block formula after clearing denominators, with
+positive terminal signs. The proof for all motions uses the singleton
+projection.
+
+\begingroup\small
+\begin{thebibliography}{9}
+\bibitem{CC} A. Carmi and E. Cohen, \emph{On trivial Jones--Vassiliev
+polynomials}, \href{https://arxiv.org/abs/2606.22410}{arXiv:2606.22410}.
+\bibitem{KL} E. Kalfagianni and X.-S. Lin, \emph{Knot adjacency,
+genus and essential tori}, \href{https://arxiv.org/abs/math/0403024}{arXiv:math/0403024}.
+\bibitem{Oz} M. Ozawa, \emph{Ascending number of knots and links},
+\href{https://arxiv.org/abs/0705.3337}{arXiv:0705.3337}.
+\bibitem{Sch} H. Schubert, \emph{Knoten mit zwei Br\"ucken},
+\href{https://doi.org/10.1007/BF01473875}{Math. Z. \textbf{65} (1956), 133--170}.
+\bibitem{RS} \emph{Conditional limits on reduced knot shadows},
+\href{https://github.com/crypsis3301/Jones-Vassiliev-Polynomial/tree/main/Detection/07-reduced-sums}{companion draft 07}.
+\bibitem{Two} \emph{Two switches from a descending diagram and the
+logarithmic limit}, \href{https://github.com/crypsis3301/Jones-Vassiliev-Polynomial/tree/main/Detection/08-two-switches}{companion draft 08}.
+\bibitem{MC} \emph{Geometric descent at cuts of arbitrary width in the
+shadow cube}, \href{https://github.com/crypsis3301/Jones-Vassiliev-Polynomial/tree/main/Detection/09-multiple-cuts}{companion draft 09}.
+\end{thebibliography}
+\endgroup
+\end{document}

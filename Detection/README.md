@@ -1,6 +1,6 @@
 # Jones–Vassiliev coefficients and unknot detection
 
-How many coefficients of the Jones–Vassiliev polynomial (JVP) suffice to recognize the unknot? The first two drafts give **sharp cutoffs of four and eight** for specific knot families. The third studies the critical series for Jones unknot detection. Its two companions give a lower bound on the number of unknot resolutions on every shadow and compare the growth rates of diagrams passing finite and full Jones tests. The sixth draft relates the logarithmic average to a comparison of crossing signs at a bigon. The seventh studies how the sampling law affects conditional limits on reduced shadows. The eighth treats two switches from a descending diagram and gives a geometric restriction at arbitrary switch distance. The ninth extends the geometric reduction to cuts spanned by any number of switched intervals. The general Jones unknot conjecture remains open.
+How many coefficients of the Jones–Vassiliev polynomial (JVP) suffice to recognize the unknot? The first two drafts give **sharp cutoffs of four and eight** for specific knot families. The third studies the critical series for Jones unknot detection. Its two companions give a lower bound on the number of unknot resolutions on every shadow and compare the growth rates of diagrams passing finite and full Jones tests. The sixth draft relates the logarithmic average to a comparison of crossing signs at a bigon. The seventh studies how the sampling law affects conditional limits on reduced shadows. The eighth treats two switches from a descending diagram and gives a geometric restriction at arbitrary switch distance. The ninth extends the geometric reduction to cuts spanned by any number of switched intervals. The tenth explains the role of minimality and gives examples where every cut fails despite agreement to arbitrarily high finite order. The general Jones unknot conjecture remains open.
 
 | Draft | Manuscript | Verification |
 | --- | --- | --- |
@@ -13,6 +13,7 @@ How many coefficients of the Jones–Vassiliev polynomial (JVP) suffice to recog
 | [Conditional limits on reduced knot shadows](#conditional-limits-on-reduced-knot-shadows) | [PDF](07-reduced-sums/JVP_reduced_sums.pdf) · [TeX](07-reduced-sums/JVP_reduced_sums.tex) | [JVP_reduced_sums_check.py](07-reduced-sums/JVP_reduced_sums_check.py) |
 | [Two switches from a descending diagram and the logarithmic limit](#two-switches-and-the-logarithmic-limit) | [PDF](08-two-switches/JVP_two_switches.pdf) · [TeX](08-two-switches/JVP_two_switches.tex) | [JVP_two_switches_check.py](08-two-switches/JVP_two_switches_check.py) |
 | [Geometric descent at cuts of arbitrary width in the shadow cube](#geometric-descent-at-cuts-of-arbitrary-width) | [PDF](09-multiple-cuts/JVP_multiple_cuts.pdf) · [TeX](09-multiple-cuts/JVP_multiple_cuts.tex) | [JVP_multiple_cuts_check.py](09-multiple-cuts/JVP_multiple_cuts_check.py) |
+| [Minimality and the monomial cut criterion](#minimality-and-the-monomial-cut-criterion) | [PDF](10-minimality/JVP_minimality.pdf) · [TeX](10-minimality/JVP_minimality.tex) | [JVP_minimality_check.py](10-minimality/JVP_minimality_check.py) |
 
 Write $U$ for the unknot and $Z_d(K)$ for the condition $u_1(K)=\cdots=u_d(K)=0$ in the [finite expansion](../README.md#the-common-expansion). Equivalently, $V_K(t)$ agrees with 1 modulo $(t-1)^{d+1}$. Vanishing at every order means **Jones triviality**, $V_K=1$. The open question is whether this forces $K=U$.
 
@@ -173,9 +174,17 @@ for some integers $a,b$. For example, $(1,t^4,t^{-2},t^2)$ passes. Choose $a=2$ 
 
 **What remains open.** A reduced 14-crossing example in Section 7 has $V_F=V_{F\setminus K}=1$ for $F=I\cup K\cup J$, yet a singleton factor is $1-t+t^{-3}$ on each side. Pure motions only multiply such a factor by a monomial. The example rules out inferring the test from those two values alone. A general proof would still need to force a successful reduction or handle diagrams with no eligible cut.
 
+## Minimality and the monomial cut criterion
+
+**What a global minimum gives (Proposition 2.1).** Assume the Jones polynomial detects the unknot for all knots of ascending number below $r$. On any diagram with $r$ switches, a monomial product at a cut is then equivalent to the upper tangle being obtainable from the plain cups by a pure framed braid, with the boundary markings fixed. This removes all switches in $I$. Consequently every diagram realizing its own knot’s ascending number $r$ fails the test under that hypothesis, regardless of its Jones polynomial.
+
+**What would prove detection (Corollary 2.2).** A minimum counterexample automatically supplies detection below $r$. Proving that even one choice of minimum counterexample admits a successful cut would therefore settle the conjecture. This implication remains open.
+
+**How far finite orders can go (Theorem 3.1).** Fix any order $d$ and any even $r\ge4$. There is a reduced diagram realizing ascending number $r$ where the entire face of the $r$ switches agrees with the unknot through order $d$ at both $t=1$ and $t=-1$. Every width from $1$ to $r-2$ occurs. Each eligible gap has a completion with this same agreement for every normalized factor and their product. No motion at any of these gaps gives an exact monomial. The examples have $V\ne1$. They rule out replacing the exact identity by a truncation depending only on ascending number in this test. The crossing-number bound on the JVP expansion still applies.
+
 ## Reproduce the results
 
-Run these commands from the repository root with Python 3.10 or later and assertions enabled. The connected-sum and multiple-cut scripts need SymPy. The other seven use the standard library.
+Run these commands from the repository root with Python 3.10 or later and assertions enabled. The connected-sum and multiple-cut scripts need SymPy. The other eight use the standard library.
 
 ~~~bash
 python3 Detection/01-limits/JVP_limit_check.py
@@ -188,6 +197,7 @@ python3 Detection/06-log-average/JVP_log_average_check.py
 python3 Detection/07-reduced-sums/JVP_reduced_sums_check.py
 python3 Detection/08-two-switches/JVP_two_switches_check.py
 python3 Detection/09-multiple-cuts/JVP_multiple_cuts_check.py
+python3 Detection/10-minimality/JVP_minimality_check.py
 ~~~
 
 - The first script checks 115,978 braid and pretzel resolutions. It separately tests all 24,832 exponent vectors in $[-8,8]^4$ whose three-braid closures are knots. Of these, 516 pass order three and 452 pass order four.
@@ -199,5 +209,6 @@ python3 Detection/09-multiple-cuts/JVP_multiple_cuts_check.py
 - The seventh script checks the crossing-switch formulas on 16,080 rooted three-braid words, counting roots and words with multiplicity. It also compares the full and order-two conditional probabilities for two summands on the shadow $11121122$ with switch probability $1/5$.
 - The eighth script checks the transfer formula on 760 braid presentations, tests 58 cases from the final list and verifies the cut identity on 600 rooted examples with three to ten switches. It compares complete Laurent polynomials.
 - The ninth script checks the six- and fourteen-crossing examples, recovers a braid from eight polynomials, verifies 2,186 word identities and computes ranks through five live intervals. It also checks the leading coefficients of the commutators in Section 8.
+- The tenth script computes the first nonzero terms at $1$ and $-1$ for $j=3,5,7,9$. It independently checks all eight bracket closures for $j=3,5$, 672 normalized factors for $j=3$ and $2\le m\le 5$, and all 992 eligible gaps in the switch words for $2\le m\le32$.
 
 These drafts are working manuscripts. The computations check specific calculations. The proofs for unbounded parameters are in the papers. See the [repository instructions](../README.md#rebuilding-the-papers) for building the PDFs.
