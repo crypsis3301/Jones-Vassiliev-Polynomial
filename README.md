@@ -1,6 +1,6 @@
 # Jones–Vassiliev Polynomial
 
-Twenty research drafts explore what the finite Jones–Vassiliev expansion (JVP) tells us about knots. They study which coefficient lists occur, how the coefficients vary across a knot shadow, what 4-moves can preserve, and how hard it is to compute Jones derivatives. The [detection drafts](Detection/README.md) give sharp finite-order tests for specific families, bound the number of unknot resolutions on every shadow, and relate the general conjecture to the growth of diagram counts.
+Twenty-one research drafts explore what the finite Jones–Vassiliev expansion (JVP) tells us about knots. They study which coefficient lists occur, how the coefficients vary across a knot shadow, what 4-moves can preserve, and how hard it is to compute Jones derivatives. The [detection drafts](Detection/README.md) give sharp finite-order tests for specific families, bound the number of unknot resolutions on every shadow, and relate the general conjecture to the growth of diagram counts.
 
 | Draft | Manuscript | Verification programs |
 | --- | --- | --- |
@@ -24,6 +24,7 @@ Twenty research drafts explore what the finite Jones–Vassiliev expansion (JVP)
 | [Conditional unknot detection at growing Jones–Vassiliev orders](Detection/README.md#how-many-orders-suffice-for-random-connected-sums) | [Short PDF](Detection/14-asymptotics/JVP_asymptotics.pdf) · [Full PDF](Detection/14-asymptotics/JVP_asymptotics_full.pdf) · [TeX](Detection/14-asymptotics/JVP_asymptotics.tex) | [Two-switch checks from draft 08](Detection/08-two-switches/JVP_two_switches_check.py) |
 | [Quadratic Jones data and the logarithmic unknot test](Detection/README.md#quadratic-data-and-the-logarithmic-rank-test) | [PDF](Detection/15-radius/JVP_radius.pdf) · [TeX](Detection/15-radius/JVP_radius.tex) | [JVP_radius_check.py](Detection/15-radius/JVP_radius_check.py) |
 | [Planar cut spaces and the logarithmic rank test for the Jones polynomial](Detection/README.md#planar-cut-spaces-and-the-mirror-double) | [PDF](Detection/16-planar/JVP_planar.pdf) · [TeX](Detection/16-planar/JVP_planar.tex) | [JVP_planar_check.py](Detection/16-planar/JVP_planar_check.py) |
+| [What the Jones identity forces on a mirror double](Detection/README.md#what-the-jones-identity-forces-on-a-mirror-double) | [PDF](Detection/17-mirror/JVP_mirror.pdf) · [TeX](Detection/17-mirror/JVP_mirror.tex) | [JVP_mirror_check.py](Detection/17-mirror/JVP_mirror_check.py) |
 
 **Status.** These are working manuscripts. The summaries below describe the claims and proofs in the drafts. The programs reproduce specified calculations. Independent review of the arguments and their priority remains welcome.
 
@@ -165,9 +166,15 @@ The [radius-two draft](Detection/README.md#quadratic-data-and-the-logarithmic-ra
 
 The [mirror-double criterion](Detection/16-planar/JVP_planar.pdf) reduces detection to one bidegree. For the sum of a knot and its mirror, a central Jones coefficient of one would have to force reduced Khovanov dimension one in bidegree $(0,0)$. This implication remains open. A wheel calculation shows why perfect matchings at individual vanishing coefficients do not suffice.
 
+## 21. What the Jones identity forces on a mirror double
+
+[Draft 17 in Detection](Detection/README.md#what-the-jones-identity-forces-on-a-mirror-double) studies the central reduced Khovanov dimension of the connected sum of a knot and its mirror. When the knot has Jones polynomial one, this dimension is either one or at least seven. The gap uses Floer homology results from preprints by Nahm and Wang. An upper bound of six would therefore prove Jones unknot detection.
+
+The [draft](Detection/17-mirror/JVP_mirror.pdf) also derives an exact balance between even and odd Bar–Natan torsion generators at every length cutoff. A formal change to the maps of a planar unknot diagram preserves these balances while allowing arbitrarily large central dimension. The genuine saddle maps exclude that change. The upper bound remains open.
+
 ## Reproducing the computations
 
-Run the following from the repository root with Python 3.11 or 3.12. The programs in `02-shadow-bounds/` use NumPy. The connected-sum and multiple-cut checks use SymPy. The final braid search needs a C++17 compiler. Keep assertions enabled in all twenty-one Python scripts and the C++ program. No knot tables or external data files are needed.
+Run the following from the repository root with Python 3.11 or 3.12. The programs in `02-shadow-bounds/` use NumPy. The connected-sum and multiple-cut checks use SymPy. The final braid search needs a C++17 compiler. Keep assertions enabled in all twenty-two Python scripts and the C++ program. No knot tables or external data files are needed.
 
 ```bash
 python3 -m venv .venv
@@ -195,6 +202,7 @@ python Detection/12-switch-compression/JVP_compression_check.py
 python Detection/13-twists-and-cuts/JVP_width_one_check.py
 python Detection/15-radius/JVP_radius_check.py --shell
 python Detection/16-planar/JVP_planar_check.py
+python Detection/17-mirror/JVP_mirror_check.py
 g++ -O3 -std=c++17 Detection/13-twists-and-cuts/JVP_width_one_braids.cpp -o /tmp/jvp_width_one_braids
 /tmp/jvp_width_one_braids
 ```
@@ -222,10 +230,11 @@ The first six programs were tested with Python 3.12 and NumPy 2.3.5. The detecti
 | Twists and cuts | Internal turns on 800 diagrams, signed determinant checks, three gluing identities and 220,925,210 tests of marked four-braid data through 15 letters. |
 | Quadratic Jones data | Two 13-crossing diagrams, 152 small resolutions, isolated unknot diagrams and the abstract 14-coordinate cube. The full run checks 1,490,944 directed squares. |
 | Planar cut spaces | The normalized wheel on 13 edges, integral determinant identities, and filtration pages for closed two-braids through 11 crossings. |
+| Mirror double | Torsion identities on 120 examples, three-braid formulas, a 7,413-generator planar complex and weighted permutation traces. |
 
 ## Rebuilding the papers
 
-Each TeX source contains its bibliography. To rebuild the default PDFs for all twenty manuscripts with [Tectonic](https://tectonic-typesetting.github.io/), run the following from the repository root.
+Each TeX source contains its bibliography. To rebuild the default PDFs for all twenty-one manuscripts with [Tectonic](https://tectonic-typesetting.github.io/), run the following from the repository root.
 
 ```bash
 for paper in 0*/*.tex Detection/*/*.tex

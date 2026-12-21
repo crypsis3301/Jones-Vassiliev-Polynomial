@@ -1,0 +1,696 @@
+\documentclass[12pt,reqno]{amsart}
+\usepackage{geometry,amssymb,lmodern,microtype,booktabs,xcolor,tikz}
+\geometry{letterpaper,textwidth=6.18in,textheight=9.26in,centering,headsep=17pt}
+\definecolor{ink}{HTML}{15576C}
+\definecolor{neg}{HTML}{9A421B}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,
+pdftitle={What the Jones identity forces on a mirror double}]{hyperref}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\Kh}{\widetilde{\mathrm{Kh}}}
+\newcommand{\HFK}{\widehat{\mathrm{HFK}}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\Cut}{\operatorname{Cut}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\U}{\mathrm U}
+\newcommand{\hh}{\mathsf h}
+\newcommand{\head}[1]{\par\medskip\noindent{\bfseries\color{ink}#1.}\enspace}
+\linespread{1.24}
+\setlength{\parskip}{3pt plus .4pt}
+\raggedbottom
+\title[The Jones identity on a mirror double]{What the Jones identity forces\\ on a mirror double}
+\date{}
+\begin{document}
+\begin{abstract}
+We study the central reduced Khovanov group of the connected
+sum of a knot and its mirror. For a knot with Jones polynomial one,
+every initial range of torsion lengths in the reduced Bar--Natan
+homology of this sum has at least as many odd as even generators
+in Jones degree zero. We compute the difference exactly.
+Using recent Floer rank theorems, a failure of the central rank
+assertion would require dimension at least seven. We also exhibit
+a formal change of maps on a planar unknot diagram preserving all
+the filtered Euler polynomials and every proper face up to separate
+isomorphism. Its central dimension grows without bound. The change
+is excluded by the actual saddle maps. The full assertion remains open.
+\end{abstract}
+\maketitle
+
+\section{The rank to be proved}
+
+Use the Jones normalization $V_{\U}=1$. Let
+$\beta_{p,j}(K)=\dim_{\F}\Kh^{p,2j}(K;\F)$, in cohomological
+degree $p$ and Jones exponent $j$, so that
+$V_K(t)=\sum_{p,j}(-1)^p\beta_{p,j}(K)t^j$. Set
+\[
+ D(K)=K\#\overline K,\qquad
+ B(K)=\beta_{0,0}(D(K)),\qquad
+ h(K)=\sum_{p,j}\beta_{p,j}(K).
+\]
+Write $\|P\|_2^2=\sum_j([t^j]P)^2$ for a Laurent polynomial
+with integer coefficients. Duality and the reduced connected-sum
+formula give
+\begin{equation}\label{basic}
+ [t^0]V_{D(K)}=\|V_K\|_2^2,\qquad
+ B(K)=\sum_{p,j}\beta_{p,j}(K)^2\ge h(K).
+\end{equation}
+Indeed the central group is the direct sum of the endomorphism
+spaces of the individual bidegrees of $K$. In the first identity
+the Euler signs are taken before squaring. In the second identity
+the squaring precedes any cancellation.
+
+\newpage
+Since $V_K(1)=1$ and $V'_K(1)=0$, we have $\|V_K\|_2^2=1$
+exactly for $V_K=1$. By unknot detection for reduced Khovanov
+homology \cite{KM} and universal coefficients, $h(K)=1$ exactly
+for $K=\U$. Hence Jones unknot detection is equivalent to
+\begin{equation}\label{target}
+ \boxed{\displaystyle [t^0]V_{D(K)}=1\ \Longrightarrow\ B(K)=1.}
+\end{equation}
+In the complex of \cite[\S3]{Pl}, this asks whether the two maps
+at Jones exponent zero satisfy
+\[
+ \rk d^{-1,0}+\rk d^{0,0}=\dim C^{0,0}-1 .
+\]
+All complexes in this paper are reduced, with the marked circle
+in the quotient convention. We call $K$ a \emph{Jones unit} when
+$V_K=1$.
+
+\head{Outline}
+Theorem~\ref{balance} expresses the discrepancy in \eqref{target}
+as a count of torsion generators, and the global hypothesis gives
+a signed inequality at every length cutoff. Theorem~\ref{gap} gives
+a gap between dimensions one and seven using the preprints of Nahm
+and Wang. Proposition~\ref{alt} turns that gap into a test on a single permutation cycle. Theorem~\ref{fan} shows why even very detailed local rank
+data cannot supply the missing upper bound without information
+about how the maps on different faces fit together.
+
+\section{Bar--Natan homology by length}\label{sec:bn}
+
+Use $R=\F[H]$ with $\deg H=(0,-1)$ in our $(p,j)$ grading.
+Denote a generator of a free summand by its bidegree.
+The reduced Bar--Natan normal form \cite[Theorem 3.16]{LZ} gives,
+up to bigraded chain homotopy, one free generator at $(0,f)$ and
+a finite sum of two-term complexes
+\begin{equation}\label{bar}
+ I(p,j,b)\colon\quad
+ R_{p,j}\xrightarrow{\ H^b\ }R_{p+1,j+b},\qquad b>0.
+\end{equation}
+Here $f$ is half the Rasmussen invariant over $\F$.
+We call \eqref{bar} a bar of length $b$. Its homology is $R/(H^b)$
+with generator in $(p+1,j+b)$. We count this generator once,
+in its top Jones degree, and do not count its nonzero $H$-multiples
+as new generators. Specializing $H=0$ gives the two Khovanov classes
+at the indicated endpoints.
+
+\newpage
+For an integer $c\ge0$ retain the free generator and the two endpoints
+of each bar of length strictly greater than $c$. Let
+$\beta^{(c)}_{p,j}$ count the retained generators. Put
+\begin{align*}
+ F_c(K;z,t)&=\sum_{p,j}\beta^{(c)}_{p,j}(K) z^p t^j,
+ &V_c(K;t)&=F_c(K;-1,t),\\
+ B_c(K)&=\sum_{p,j}(\beta^{(c)}_{p,j}(K))^2,
+ &E_c(K)&=\|V_c(K)\|_2^2.
+\end{align*}
+In particular $V_0=V_K$, $B_0=B(K)$ and eventually $F_c=t^f$.
+The polynomials $V_c$ are Euler polynomials at torsion cutoffs.
+The index $c$ is unrelated to JVP order.
+
+\begin{lem}\label{tensor}
+For each cutoff $c$,
+\[
+ F_c(K\# L)=F_c(K)F_c(L),\qquad
+ F_c(\overline K;z,t)=F_c(K;z^{-1},t^{-1}).
+\]
+Consequently $F_c(D(K))$ is the product of $F_c(K)$ and its
+reciprocal in both variables.
+\end{lem}
+\begin{proof}
+In the Frobenius algebra $R[X]/(X^2-HX)$ the trace takes $1$ to
+zero and $X$ to one. The marked quotient has $X=0$. The marked
+merge evaluates $a$ at zero and the marked split inserts $X+H$.
+These are adjoint since $\epsilon((X+H)a)=a(0)$. The other
+merges and splits are adjoint by the Frobenius pairing.
+Reversing the resolution cube thus dualizes the reduced complex,
+and gluing along the marked arcs tensors the two complexes over
+$R$. The grading shifts are additive with the reduced unknot
+at $(0,0)$.
+
+Duality takes $I(p,j,b)$ to $I(-p-1,-j-b,b)$. For the tensor
+product take two bars of lengths $b\le d$ starting at $(p,i)$
+and $(q,j)$. They give two bars of length $b$, starting at
+\[
+ (p+q,i+j),\qquad (p+q+1,i+j+d).
+\]
+Indeed, for generators $x,y$ of the first bar and $u,v$ of the
+second, replace $yu$ by $yu+H^{d-b}xv$, writing products for
+tensors. The two arrows are now multiplication by $H^b$.
+The four endpoints survive the cutoff precisely when both original
+bars do. Tensoring with a free summand simply shifts degrees.
+\end{proof}
+
+\newpage
+\section{The global constraint at every cutoff}
+
+For $D(K)$ let $N_{b,p}$ count the length-$b$ torsion generators
+in bidegree $(p,0)$ in the convention of \eqref{bar}. Denote the
+sums over even and odd $p$ by $N_b^+$ and $N_b^-$, respectively.
+All counts refer to the double, while $B_c$ and $E_c$ refer to $K$.
+
+\begin{thm}[Central balance]\label{balance}
+For every knot $K$ and every positive integer $b$,
+\begin{align}
+ B_{b-1}-B_b&=2N_{b,0},\label{Bstep}\\
+ E_{b-1}-E_b&=2(N_b^+-N_b^-).\label{Estep}
+\end{align}
+In particular, for $V_K=1$ and any $c\ge1$,
+\begin{equation}\label{prefix}
+ \boxed{\displaystyle
+ \sum_{b\le c}(N_b^--N_b^+)
+ =\frac{\|V_c(K)\|_2^2-1}{2}\ \ge0 .}
+\end{equation}
+The balance is exact for large $c$. Moreover
+\begin{equation}\label{targetcount}
+ B(K)=1+2\sum_{b\ge1}N_{b,0},\qquad
+ \sum_{b\le c}N_b^-\ \ge\ \sum_{b\le c}N_{b,0}
+ =\frac{B(K)-B_c(K)}2
+\end{equation}
+where the identity for $B(K)$ holds for all knots.
+\end{thm}
+\begin{proof}
+The double is self-dual. By uniqueness of the normal form, for
+each length $b$ the number of sources at $(p,0)$ equals the number
+of targets at $(-p,0)$. When passing from cutoff $b-1$ to $b$,
+the lost central endpoints therefore have generating polynomial
+\[
+ [t^0]\big(F_{b-1}(D(K))-F_b(D(K))\big)
+ =\sum_p N_{b,p}(z^p+z^{-p}).
+\]
+Take the constant coefficient in $z$ and then, separately, evaluate
+at $z=-1$. Lemma~\ref{tensor} gives \eqref{Bstep} and
+\eqref{Estep}. Now $V_c(K;1)=1$, as every bar contributes zero at
+one. Its squared norm is a positive integer, with equality to one
+only for a monomial. Sum \eqref{Estep} using $E_0=1$ for a unit.
+Finally $B_c=E_c=1$ past the last bar, and $N_b^+\ge N_{b,0}$.
+\end{proof}
+
+\newpage
+\head{The first possible failure}
+If $b$ is the shortest bar length of $K$ and there are $d$ such
+bars, then $N_{b,0}\ge d$. Indeed each bar tensored with its
+own dual gives one target at $(0,0)$ of the same length.
+Equivalently these are diagonal projections in the endomorphism
+complex. A nontrivial Jones unit must therefore already have
+\[
+ N_b^-\ge N_b^+\ge N_{b,0}\ge d>0
+\]
+at its shortest length. Equality of the total counts of odd and even
+torsion generators gives no upper bound on either count.
+
+\begin{cor}[Two possibilities for a Jones unit]\label{dicho}
+If some $V_c(K)$ has more than one term, then the odd excess
+\eqref{prefix} at this cutoff on $D(K^{\#m})$ grows exponentially
+in $m$. Otherwise, for every length and every top Jones degree
+on $D(K)$, the numbers of even and odd torsion generators agree.
+\end{cor}
+\begin{proof}
+Let $P=V_c(K)$ have span $w>0$. Its value at one is one, so
+$\|P\|_2^2\ge3$ by parity. Some point on the unit circle has
+$|P|^2\ge3$ by Parseval. The Cauchy--Schwarz inequality at that
+point gives
+\[
+ (mw+1)\|P^m\|_2^2\ge3^m .
+\]
+Apply Lemma~\ref{tensor} and \eqref{prefix} to $K^{\#m}$.
+
+If every $V_c(K)$ is monomial, every $V_c(D(K))$ is one. Write
+$U_b(t)$ for the signed count of sources of length $b$ on $D(K)$,
+using their cohomological signs and Jones exponents. Then
+\[
+ 0=V_{b-1}(D(K))-V_b(D(K))=(1-t^b)U_b(t).
+\]
+Thus $U_b=0$, giving the same parity balance on the targets after
+shifting the degree and reversing the sign.
+\end{proof}
+
+\head{A useful distinction}
+The global identity forces all prefix inequalities simultaneously.
+The proof gives no assertion that $V_c(K)=1$ at intermediate cutoffs.
+Even imposing that extra restriction on a formal complex leaves
+room for many central classes, as Section~\ref{sec:fan} will show.
+
+\newpage
+\section{A gap in the required rank}\label{sec:gap}
+
+The following use of Floer homology depends on the preprints
+of Nahm \cite[Theorem 1.1]{Nahm} and Wang \cite[Theorem 1.1]{Wang}.
+The balance theorem and the calculations in the other sections
+are independent of these two inputs.
+
+\begin{thm}\label{gap}
+For a Jones unit $K$, either $K=\U$ and $B(K)=1$, or
+\[
+ B(K)\ge h(K)\ge7,\qquad
+ \sum_b N_b^-=\sum_b N_b^+\ge\sum_bN_{b,0}\ge3.
+\]
+In particular, an upper bound $B(K)\le6$ on Jones units suffices
+for detection. So does a bound of two on the total number of odd
+torsion generators in Jones degree zero of their doubles.
+\end{thm}
+
+\begin{proof}
+First, the symmetrized Alexander polynomial
+$\Delta_K(t)=a_0+\sum_{i>0}a_i(t^i+t^{-i})$ has
+\begin{equation}\label{moment}
+ \sum_{i>0}i^2a_i=0.
+\end{equation}
+Here is a verification of the JVP input. The coefficient
+$[z^2]V_K(e^z)$ is $-3$ times the second Conway coefficient.
+Indeed use
+$V_+-V_-=(t^2-1)V_-+t(t^{1/2}-t^{-1/2})V_0$.
+For two-component links the linear coefficient at $t=e^z$ changes
+by $-3$ at a positive-minus-negative mixed crossing and by zero
+at a self-crossing, since an $l$-component link has value
+$(-2)^{l-1}$ at one. Thus it is $-3$ times linking number by
+comparison with the unlink. At a knot crossing the quadratic
+difference is exactly that linear coefficient of the smoothing.
+The Conway skein relation gives the same difference for $-3$
+times the second Conway coefficient, and both vanish on the unknot.
+Now substitute $t^{1/2}-t^{-1/2}$ into the Conway polynomial.
+The coefficient of $z^2$ in $\Delta_K(e^z)$ is the left side
+of \eqref{moment}, proving the claim.
+
+Let $g>0$ be the Seifert genus. Put $r_i=\dim_{\F}\HFK(K,i;\F)$
+in Alexander degree $i$. We use symmetry $r_{-i}=r_i$,
+genus detection $r_g>0$, vanishing for $i>g$, and the Euler
+identity $r_i\ge|a_i|$, $r_i\equiv a_i\pmod2$
+\cite{OS,OSg}. In particular $r_0$ is odd.
+Nahm's spectral sequence, together with mirror duality, gives
+$h(K)\ge\sum_i r_i$. Wang gives $r_{g-1}\ge r_g$.
+
+\newpage
+For $g=1$, \eqref{moment} forces $a_1=0$, so $r_1\ge2$ and
+$r_0\ge3$. For $g\ge2$, total rank at most five would require
+$r_0=r_g=r_{g-1}=1$ and no further positive degrees. But
+$\pm g^2\pm(g-1)^2$ cannot vanish. Odd parity gives the lower
+bound seven. Apply \eqref{basic} and Theorem~\ref{balance}.
+\end{proof}
+
+\begin{cor}[The smallest remaining case]\label{small}
+If a nontrivial Jones unit has $B(K)=7$, all its nonzero reduced
+Khovanov bidegrees have dimension one. If moreover $g\ge2$, its
+Alexander polynomial must have the form
+\begin{align*}
+ \Delta_K(t)&=-1+(t^n+t^{-n})+(t^{g-1}+t^{1-g})-(t^g+t^{-g}),\\
+ n&\ge3\text{ odd},\qquad g=(n^2+1)/2 .
+\end{align*}
+\end{cor}
+\begin{proof}
+All the dimension inequalities in the proof of Theorem~\ref{gap}
+are equalities. Equality of $\sum\beta^2$ and $\sum\beta$ gives
+the first claim. The top rank is one, since otherwise the top
+and next ranks already give total dimension at least nine.
+For $g\ge2$, the remaining possibilities are $r_0=3$ with
+$r_g=r_{g-1}=1$, or $r_0=1$ with total positive rank three.
+The first violates \eqref{moment}. In the second, $r_{g-1}=2$
+would require $g^2=2(g-1)^2$, also impossible. Thus three positive
+degrees each have rank one. Equation~\eqref{moment} makes the
+largest square the sum of the other two. Normalization
+$\Delta_K(1)=1$ forces the stated signs, and $n<g-1$ gives
+$n\ge3$.
+\end{proof}
+
+\head{An asymptotic version}
+For a fixed knot the exact limit is
+\[
+ \lim_{m\to\infty} B(K^{\#m})^{1/m}=h(K)^2 .
+\]
+In fact the nonnegative dimensions of $K^{\#m}$ sum to $h(K)^m$
+and lie in a rectangle with $O_K((m+1)^2)$ lattice points.
+Apply Cauchy--Schwarz to \eqref{basic} and use the trivial upper
+bound $h(K)^{2m}$. Thus for a Jones unit the limit is either
+one or at least $49$. A strict upper bound below $49$ on the
+liminf for every unit would suffice.
+
+
+\newpage
+\section{One explicit class and the limits of Jones traces}\label{sec:trace}
+
+There is a way to replace an unknown dimension by the vanishing
+of a specified cycle. Let $W=\Kh(K;\F)$ and, for $d\ge2$, define
+\[
+ \mathcal A_d=\sum_{\sigma\in S_d}P_\sigma
+ \quad\text{on } W^{\otimes d},
+\]
+where $P_\sigma$ permutes the factors. This operator is a class in
+bidegree $(0,0)$ on $D(K^{\#d})$ by the endomorphism description
+in \eqref{basic}. On the reduced cochain complex use the same sum
+of permutation maps. It commutes with the differential over $\F$,
+and corresponds to a cycle under the identification with the tensor
+product and its dual. Thus its vanishing asks for one explicit
+chain homotopy.
+
+\begin{prop}\label{alt}
+Using the inputs of Theorem~\ref{gap}, detection is equivalent to
+$\mathcal A_7=0$ for every Jones unit. For a Jones unit all the
+weighted permutation traces described below vanish on the
+alternating sum, regardless of the dimension of $W$.
+\end{prop}
+\begin{proof}
+Over $\F$, $\mathcal A_d=0$ precisely when $h(K)<d$. If a
+basis tensor repeats a label, the stabilizing transposition pairs
+its equal images. If $d$ distinct labels are available, their
+images are distinct basis tensors. Apply Theorem~\ref{gap}.
+
+For the trace assertion lift a homogeneous basis to a free
+abelian group with parity given by $p$. Lift the permutation
+action using the Koszul signs for exchanging odd vectors.
+Let $T_{\mathbf a}$ multiply a tensor of Jones degrees $j_i$ by
+$t^{\sum_i a_i j_i}$, with integral $a_i$. The signed trace
+on this free group satisfies
+\[
+ \operatorname{str}(T_{\mathbf a}P_\pi)=
+ \prod_{\text{cycles }C\text{ of }\pi} V_K(t^{\sum_{i\in C}a_i}).
+\]
+Only constant labels around a cycle contribute. An odd label
+on a cycle of size $l$ contributes the product of the permutation
+sign $(-1)^{l-1}$ and the parity sign $(-1)^l$, hence one minus
+sign per odd cycle. If $V_K=1$ the product is always one.
+Consequently every such trace, also after any permutation of the
+factors, vanishes on $\sum_\sigma\operatorname{sgn}(\sigma)P_\sigma$,
+which reduces modulo two to $\mathcal A_d$.
+\end{proof}
+
+Thus even retaining all Taylor coefficients of these scalar
+expressions gives no chain homotopy. The trace calculation uses
+the graded dimensions alone. It places no restriction on other
+geometric maps one might apply to the cycle.
+
+\newpage
+\section{The next possible central Jones coefficient}
+
+For a knot $\|V_K\|_2^2$ is odd since $V_K(1)=1$. The smallest
+value beyond one is three. Even this small relaxation gives no
+finite upper bound on $B(K)$.
+
+\begin{prop}\label{torus}
+Set $K_k=T(3,3k+1)$ for $k\ge1$. Then
+\begin{align*}
+ V_{K_k}&=t^{3k}(1+t^2-t^{3k+2}),\\
+ [t^0]V_{D(K_k)}&=3,\qquad
+ [t^0]F_0(D(K_k);z,t)=4k+1+(2k-1)(z+z^{-1}).
+\end{align*}
+For any fixed $L\ge1$ there are arbitrarily large $k$ with
+$V_{K_k}(-1)=1$ and $V_{K_k}\equiv1\bmod(t^L-1)$.
+At cutoff one the odd excess on $D(K_k)$ is $k-1$.
+\end{prop}
+\begin{proof}
+By Sch\"utz \cite[Definition 3.2 and Theorem 5.3(2)]{Sch},
+setting $X=0$ over $\F$ sends the differential $(2X-H)^b$
+to $H^b$. With $q^2=t$ we obtain the free generator $(0,3k)$
+and the bars
+\begin{align*}
+ I(4m+2,3k+3m+2,1)&\qquad(0\le m<k),\\
+ I(4m,3k+3m,2)&\qquad(1\le m\le k).
+\end{align*}
+The $4k+1$ endpoints including the free generator are distinct
+in bidegree. In Jones degree alone there are three singletons
+at $3k,3k+2,6k+2$ and $2k-1$ pairs with consecutive cohomological
+degrees. This gives both formulas by cancellation and duality.
+Only length-two bars remain at cutoff one, whence
+\[
+ V_1=t^{3k}\left(1+\sum_{m=1}^kt^{3m}(1-t^2)\right).
+\]
+Its squared norm is $2k+1$. Formula \eqref{Estep} gives
+$N_1^--N_1^+=k-1$. Finally
+$V_{K_k}-1=(t^{3k}-1)(1-t^{3k+2})$. Take $k$ divisible by $2L$.
+\end{proof}
+
+These are classical knots with increasingly large central rank.
+They show why a finite list of root-of-unity evaluations, even
+together with the first nonunit squared norm, cannot give the
+desired bound. They do not satisfy the global Jones identity.
+
+\newpage
+\section{The actual maps and a formal change}\label{sec:fan}
+
+We now keep the entire Jones identity. We use a genuine planar
+unknot and compare its differential with a formal one on the same
+graded spaces. The second differential is not claimed to arise
+from any knot.
+
+\head{The graph}
+Fix $s\ge2$ and even $L\ge4$. Put $m=s(L-1)$. On the path
+$0,1,\ldots,m$, add spokes $f_a$ joining $0$ to $a(L-1)$ for
+$1\le a\le s$. Embed the spokes on one side in nested order.
+These path edges and spokes form a positive Tait graph $G_+$.
+Double each spoke by an adjacent negative parallel edge $e_a$.
+Write $M=\{e_1,\ldots,e_s\}$. The signed graph $G$ is normalized
+in the sense of \cite{Pl}. It has no loops or bridges, and the
+outer cycle through the path and last spoke shows that it is
+2-connected. Its diagram is an unknot. The $s$ pairs cancel by
+Reidemeister II, leaving a tree removed by Reidemeister I.
+\begin{center}
+\begin{tikzpicture}[x=0.98cm,y=1cm,font=\small]
+\foreach \i in {0,...,9}{\coordinate (v\i) at (\i,0);}
+\draw[ink,line width=1pt] (v0)--(v9);
+\foreach \i/\y in {3/1.08,6/2.06,9/3.04}{
+\draw[ink,line width=1pt] (v0) .. controls (.4,\y) and (\i-.4,\y) .. (v\i);
+\draw[neg,dashed,line width=1pt] (v0) .. controls (.4,\y+.32) and (\i-.4,\y+.32) .. (v\i);
+}
+\foreach \i in {0,...,9}{\fill (v\i) circle (1.55pt) node[below=2pt] {$\i$};}
+\end{tikzpicture}
+
+{\small The case $s=3$, $L=4$. Dashed edges have negative Tait sign.}
+\end{center}
+
+\head{The alternating-minor complex}
+We recall the construction used below from \cite[\S3]{Pl}.
+For a negative subset $T\subseteq M$, contract $T$ and delete
+the remaining negative edges. On each positive subset $S$ use
+the exterior algebra of the incidence column space modulo the
+selected columns, tensored with the exterior algebra of the
+relation space of those columns. Denote the two exterior degrees
+by $a,b$. Positive additions use quotient and inclusion on the
+respective factors. Take their homology at $i=|S|$ to obtain
+$L_{i,T}$. The remaining differential removes one negative edge.
+When this edge lies in a cycle it contracts the relation factor by
+its edge coordinate. At a bridge it wedges a lift with the restored
+column. The total cohomology computes reduced Khovanov homology.
+The normalized gradings are $p=i-|T|$ and $j=i$ here.
+Indeed the only generator at $i=0$ is at $T=\varnothing$, since
+each contracted spoke creates a loop. It survives and the unknot
+is supported at $(0,0)$.
+
+\newpage
+\begin{lem}[Genuine low-degree maps]\label{koszul}
+Put $Z=\F^{E(G_+)}/\Cut(G_+)$, with $z_a$ the class of $f_a$.
+The $z_a$ form a basis. For $0\le i\le L-2$ one has
+\begin{equation}\label{sym}
+ L_{i,T}=\Sym^{i-|T|} Z,\qquad
+ \Delta_{T,T\setminus\{e_a\}}(v)=z_a v,
+\end{equation}
+where negative powers mean the zero space. The two exterior
+degrees are $(m-i,|T|)$ on each nonzero summand.
+\end{lem}
+\begin{proof}
+We give the identification so that the simultaneous bases in
+\eqref{sym} are explicit. First let $P$ be any connected positive
+graph of rank $r$ and girth at least $d+2$. Write $W$ for its
+edge space modulo cuts. All sets of at most $d+1$ edges are
+independent. By the all-positive calculation of \cite[Lemma 3.2]{Pl},
+the homology in degree $d$ is in exterior degrees $(r-d,0)$.
+At each $d$-set $S$ the top exterior power of the quotient gives
+a canonical generator $[S]$ and the outgoing differential is zero
+in this bidegree. The relations from each $(d-1)$-set $U$ are
+\[
+ \sum_{e\notin U}\chi_e [U\cup\{e\}],\qquad
+ \chi\in\Cut(P),\quad\chi|_U=0 .
+\]
+Indeed the penultimate exterior power of the quotient at $U$
+identifies with its dual, and the coefficient after adding $e$
+is evaluation on its incidence column.
+
+The assignment $[S]\mapsto\prod_{e\in S}[e]$ in $\Sym^d W$
+kills these relations. It is onto. Given a repeated factor in a
+monomial, the support has size less than $d$ and is a forest.
+Edge classes outside this support span $W$, since cuts restrict
+surjectively to a forest. Replacing one repeated factor therefore
+increases the support until all factors are distinct. For dimensions,
+the Tutte subset formula gives
+\[
+ [X^{r-d}]\mathcal T_P(X,0)
+ =[y^d](1-y)^r\big(1+y/(1-y)\big)^{|E(P)|}
+ =\dim\Sym^d W .
+\]
+Only subsets of rank at most $d$ enter, and each is independent
+by girth. The case $d=0$ is understood directly. This proves
+the identification.
+
+\newpage
+In the fan, the girth of $G_+$ is $L$. The path is a spanning
+tree, proving the assertion about the basis. Contracting $T$
+makes the corresponding positive spokes into $|T|$ loops.
+Each loop contributes one positive edge and one exterior relation
+generator to the all-positive homology. If $i<|T|$ the group is
+zero. Otherwise remove these loops and apply the preceding argument
+with $d=i-|T|$ to the graph obtained by contracting the corresponding
+positive spokes of $G_+$. Its girth is at least $L-|T|$ since a
+cycle lifts using at most $|T|$ contracted edges. The edge space
+modulo cuts identifies with $Z$ by inclusion of the remaining
+edges. Indeed cuts vanishing on the contracted forest are exactly
+the cuts of the contraction, and restriction of cuts to the forest
+is onto.
+
+A representative at $T$ includes every forced loop. Removing $e_a$
+contracts the relation $e_a+f_a$ and restores the positive edge
+$f_a$ to the independent positive set. On the squarefree monomials
+above this is multiplication by $z_a$. This proves both the map
+and the common choice of coordinates in \eqref{sym}.
+\end{proof}
+
+\begin{thm}[Proper faces do not fix the joint rank]\label{fan}
+On this planar complex there is a formal differential $\Delta'$
+with the following properties.
+\begin{enumerate}
+\item The graded spaces, the direction of every edge, and the
+rank of every individual homogeneous edge map agree with those
+of $\Delta$. On every proper coordinate face of the negative
+cube the two systems are isomorphic by homogeneous basis changes
+that may depend on the face.
+\item The full Euler polynomial is one. The resulting formal
+homology admits a lift to a free $R$-complex with $V_c=1$
+at every cutoff. Nevertheless its formal mirror double has
+dimension $2L-3$ in $(0,0)$.
+\end{enumerate}
+\end{thm}
+\begin{proof}
+In each strand $1\le i\le L-2$ of \eqref{sym}, the multidegree
+of a monomial times $\prod_{e_a\in T}z_a$ is preserved by the
+differential. The $s$ pure powers therefore split off as a direct
+summand consisting of the $s$ columns
+\[
+ z_a^{i-1}\in L_{i,\{e_a\}}\ \longmapsto\
+ z_a^i\in L_{i,\varnothing}\qquad(1\le a\le s).
+\]
+There is no term above these sources in that summand. Change only
+the last column, replacing its image by $\sum_{a=1}^{s-1}z_a^i$.
+Leave all other summands and all higher strands unchanged.
+
+\newpage
+This still squares to zero. Every proper subset of the new columns
+is independent. A face missing the empty subset sees no changes.
+A proper face containing it sees only a proper subset of the columns.
+For each $i$ a change of basis on the pure powers at the empty
+subset restores those columns while fixing the complement.
+These changes preserve $(a,b)$ and both normalized gradings.
+Globally the rank drops by one in each modified strand.
+The new homology series is
+\begin{equation}\label{fake}
+ 1+\sum_{i=1}^{L-2}(z^{i-1}+z^i)t^i .
+\end{equation}
+All bidegrees have multiplicity one. The Euler polynomial is one,
+and \eqref{basic} yields $2L-3$ for the formal double.
+
+For the asserted lift keep $(0,0)$ free. For odd $i$ from $1$
+through $L-3$, take bars $I(i-1,i,1)$ and $I(i,i,1)$.
+These pair the terms in columns $i$ and $i+1$ of \eqref{fake}.
+They cancel in the Euler polynomial at every cutoff. This is a
+lift of the graded homology data only.
+\end{proof}
+
+\head{Why the modification is excluded for an actual diagram}
+All the true maps in \eqref{sym} multiply by the same edge classes
+in one common polynomial algebra. The images $z_a^i$ of the $s$
+specified sources are independent in that algebra. A different
+choice of basis on each face loses this simultaneous assertion.
+Theorem~\ref{fan} therefore gives a limitation of the specified
+data and no example of a nontrivial knot with Jones polynomial one.
+
+\section{The remaining question}
+
+The central target is equivalent to the absence of length-$b$
+torsion targets in $(0,0)$ for every $b$ on a Jones-unit double.
+In view of Theorem~\ref{gap}, it is enough to show
+\[
+ \boxed{\displaystyle V_K=1\quad\Longrightarrow\quad
+ \sum_{b\ge1}N_{b,0}\le2 .}
+\]
+The prefix inequalities go in the opposite direction. They require
+odd partners for any surviving diagonal projections. The formal
+example has all those partners. An upper bound for actual knots
+must use additional compatibility of the maps. Lemma~\ref{koszul}
+exhibits one such compatibility in the low degrees of the fan.
+We do not have its analogue controlling the central maps of an
+arbitrary Jones unit.
+
+
+\newpage
+\section*{Reproduction}
+
+Run \texttt{python3 JVP\_mirror\_check.py} with Python 3.10 or later
+and assertions enabled. The script uses only the standard library.
+It checks the full bidegree tensor and dual formulas and the two
+balance identities for 120 seeded examples with repeated bidegrees.
+It verifies the three-braid calculation from the cited normal
+form for $1\le k\le24$. On five small fans the script constructs
+the cut relations of every indicated minor and checks the ranks
+of their images in symmetric powers. It then compares the actual
+and modified low strands, including a larger formal example. For $(s,L)=(2,4)$ it also
+builds all 1,024 smoothing states directly from the cut and cycle
+spaces. The differential on 7,413 generators squares to zero and
+has rank 3,706, leaving one class in $(0,0)$.
+
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+$s$&$L$&True $B$&Formal $B$&Formal $\sum_b N_{b,0}$\\
+\midrule
+2&4&1&5&2\\
+2&6&1&9&4\\
+3&4&1&5&2\\
+3&6&1&9&4\\
+4&4&1&5&2\\
+4&10&1&17&8\\
+\bottomrule
+\end{tabular}
+\end{center}
+It also checks weighted traces through four factors and the
+seven-factor orbit on the formal example of dimension nine.
+The computations are finite consistency checks. The proofs of the
+general statements do not depend on the code.
+
+\begingroup\small\raggedright
+\begin{thebibliography}{9}
+\bibitem{KM} P. B. Kronheimer and T. S. Mrowka,
+\href{https://arxiv.org/abs/1005.4346}{\emph{Khovanov homology
+is an unknot-detector}}, Publ. Math. IHES \textbf{113} (2011),
+97--208.
+\bibitem{LZ} L. Lewark and C. Zibrowius,
+\href{https://arxiv.org/abs/2208.13612}{\emph{Rasmussen invariants
+of Whitehead doubles and other satellites}}, arXiv:2208.13612.
+\bibitem{Nahm} G. Nahm,
+\href{https://arxiv.org/abs/2505.01914}{\emph{Spectral sequences
+in unoriented link Floer homology}}, preprint, arXiv:2505.01914.
+\bibitem{OS} P. Ozsv\'ath and Z. Szab\'o,
+\href{https://arxiv.org/abs/math/0209056}{\emph{Holomorphic disks
+and knot invariants}}, arXiv:math/0209056.
+\bibitem{OSg} P. Ozsv\'ath and Z. Szab\'o,
+\href{https://arxiv.org/abs/math/0311496}{\emph{Holomorphic disks
+and genus bounds}}, arXiv:math/0311496.
+\bibitem{Sch} D. Sch\"utz,
+\href{https://arxiv.org/abs/2501.11547}{\emph{On the Khovanov
+homology of 3-braids}}, arXiv:2501.11547.
+\bibitem{Wang} J. Wang,
+\href{https://arxiv.org/abs/2612.31249}{\emph{On the top and
+next-to-top terms of knot Floer homology}}, preprint,
+arXiv:2612.31249, 18 December 2026.
+\bibitem{Pl} \href{https://github.com/crypsis3301/Jones-Vassiliev-Polynomial/blob/657d974f5282081de6f03208e722f8c87e84f488/Detection/16-planar/JVP_planar.pdf}{\emph{Planar cut spaces and the logarithmic rank test for the Jones polynomial}},
+working manuscript, \S\S3, 5.
+\end{thebibliography}
+\endgroup
+\end{document}
