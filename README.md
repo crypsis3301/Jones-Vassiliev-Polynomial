@@ -1,0 +1,115 @@
+# Jones–Vassiliev Polynomial
+
+Four research drafts explore what the finite Jones–Vassiliev expansion (JVP) tells us about knots. They study which coefficient lists occur, how the first two nonconstant coefficients vary across a knot shadow, what 4-moves can preserve, and how hard it is to compute Jones derivatives.
+
+| Draft | Manuscript | Verification programs |
+| --- | --- | --- |
+| [Branched covers and modular knot polynomials](01-applications/) | [PDF](01-applications/JVP_applications.pdf) · [TeX](01-applications/JVP_applications.tex) | [Braid and coefficient checks](01-applications/JVP_check.py) |
+| [Sharp bounds on a shadow cube](02-shadow-bounds/) | [PDF](02-shadow-bounds/JVP_shadow_bounds.pdf) · [TeX](02-shadow-bounds/JVP_shadow_bounds.tex) | [Sieve](02-shadow-bounds/JVP_sieve.py) · [Descent](02-shadow-bounds/JVP_descent.py) · [Graph and braid tests](02-shadow-bounds/JVP_checks.py) |
+| [Integral Jones jets in every 4-move class](03-four-moves/) | [PDF](03-four-moves/JVP_four_moves.pdf) · [TeX](03-four-moves/JVP_four_moves.tex) | [Three-braid and determinant checks](03-four-moves/JVP_four_check.py) |
+| [Jones derivatives and Kirby Problem 1.90](04-kirby-1-90/) | [PDF](04-kirby-1-90/JVP_Kirby_190.pdf) · [TeX](04-kirby-1-90/JVP_Kirby_190.tex) | [Tensor, Pfaffian and graph checks](04-kirby-1-90/JVP_Kirby_check.py) |
+
+**Status.** These are working manuscripts. The summaries below describe the claims and proofs in the drafts. The programs reproduce specified calculations. Independent review of the arguments and their priority remains welcome.
+
+## The common expansion
+
+Normalize the Jones polynomial of the unknot to one. Set $x^2=t$ and $p=x-x^{-1}$. The relation $x^2=px+1$ gives a free module with basis $1,x$ over $\mathbb Z[p]$. For a knot $K$ of crossing number $c(K)$ this gives
+
+$$
+V_K(t)=\sum_{r=0}^{3c(K)}u_r(K)\,t^{-\lfloor r/2\rfloor}(t-1)^r.
+$$
+
+Each $u_r$ is an integral finite-type invariant of order at most $r$. In the two-coordinate notation, $u_{2k}=a_{2k}$ and $u_{2k+1}=b_{2k+1}$. A **jet of order $N$** records the polynomial modulo $(t-1)^{N+1}$. It carries exactly the information in $u_0,\ldots,u_N$, since the change of coordinates is triangular with diagonal entries one.
+
+On a shadow with fixed crossing sites, $u_r$ is a multilinear function of the crossing signs of degree at most $r$. Its degree-$r$ Fourier coefficients are the order-$r$ alternating crossing differences divided by $2^r$. The second paper uses this description for $r=2,3$.
+
+The algebra comes from Section 3 of A. Carmi and E. Cohen, [*On trivial Jones–Vassiliev polynomials*](https://arxiv.org/abs/2606.22410). None of these drafts uses Proposition 5.12(G). The Reidemeister III step there changes the marked smoothing pattern, so the required antiparallel nugatory condition needs separate justification. Whether the Jones polynomial detects the unknot remains open in this project.
+
+## 1. Branched covers and modular knot polynomials
+
+**First homology.** Fix a knot $K$ and $n\ge 2$. Among knots $K'$ that agree with $K$ on all rational finite-type invariants through order $n$, a finite abelian group $G$ occurs as $H_1(\Sigma_2(K'),\mathbb Z)$ exactly when
+
+$$
+|G|\equiv \pm\det(K)\pmod{2^{n+2}}.
+$$
+
+Here $\Sigma_2(K')$ is the double cover of the three-sphere branched over $K'$. The same criterion applies when only the first $n$ JVP coefficients are fixed. The construction also permits a prescribed nonsingular symmetric linking pairing on $G$. For example, at order three relative to the unknot, group order 17 fails the criterion and 33 passes it. This gives a counterexample and a replacement for [Stoimenow’s Question 5.4](https://arxiv.org/abs/math/9909050). One consequence is that a rational-valued finite-type invariant determined solely by this homology group is constant.
+
+**Finite lists.** Write $h=t-1$, $E=(t^2+t+1)(t^2+1)$, $T=t+t^3-t^4$ and $\Lambda=\mathbb Z[t^{\pm1}]$. The attainable jets through order $N\ge2$ are the reductions of
+
+$$
+(1+h^2E\Lambda)\ \cup\ (T+h^2E\Lambda)
+$$
+
+modulo $h^{N+1}$. The draft gives a version with prescribed finite-type data. It also exhibits a Laurent polynomial whose every finite jet is attainable although no knot realizes the full polynomial.
+
+**Modular examples.** For every $m>1$ with prime factors in $\{2,3,5\}$, four-braid closures give $V_K\ne1$ over the integers and $V_K\equiv1\pmod m$ coefficientwise. This includes the modulus six singled out by [Pagel](https://doi.org/10.5802/crmath.106). The first nonzero JVP coefficient after the constant term can occur at any prescribed order $q\ge7$, or $q\ge3$ if $5\nmid m$. All finite-type invariants of lower order agree with those of the unknot. A separate construction bounds the minimum crossing number for these modular examples by $O((\log m)^{1.441})$.
+
+## 2. Sharp bounds on a shadow cube
+
+Choose each crossing of an $n$-crossing knot shadow independently and uniformly, with $n\ge3$. A reduced shadow has no nugatory crossings. A monogon-free shadow excludes only arcs that return to their starting crossing without meeting another crossing.
+
+- On a reduced shadow, $(a_2,b_3)$ takes at least $n$ distinct values. This gives at least $n$ Jones polynomials and knot types, or at least $\lfloor n/2\rfloor+1$ classes after identifying mirrors. Odd two-strand braid shadows attain both bounds.
+- Put $B_n=\frac12(1+2^{-(n-2)}\binom{n-2}{\lfloor(n-2)/2\rfloor})$. The largest possible unknot probability is $B_n$ on reduced shadows and $\max(B_n,9/16)$ on monogon-free shadows. The two answers first differ at **43 crossings**. Thus the twist bound proposed in [Ducharme and Peters, Conjecture 5.6](https://arxiv.org/abs/1912.06286v2) holds for reduced shadows and fails for their larger class.
+- The same maxima hold for the probability of the most frequent Jones polynomial and the most frequent pair $(a_2,b_3)$. For $a_2$ alone, the monogon-free maximum is $\max(B_n,19/32)$. A graph concentration theorem gives the reduced bound and characterizes equality.
+- On any shadow, a fixed nontrivial knot, even grouped with its mirror, occurs with probability strictly below $1/2$. This addresses Conjecture 3.24 of the same preprint. The proof uses finite enumeration in binary ranks four and six. The preceding sharp bounds have proofs independent of that enumeration.
+
+## 3. Integral Jones jets in every 4-move class
+
+A 4-move inserts or deletes four consecutive half-twists. Nakanishi’s 1979 conjecture asks whether every knot can be unknotted by 4-moves and isotopy.
+
+For any knots $K,J$ and fixed $N$, the draft constructs a connected sum $L$ of closed three-braid knots with
+
+$$
+K\mathbin{\#}L\sim_4 K,\qquad V_{K\mathbin{\#}L}(t)\equiv V_J(t)\pmod{(t-1)^{N+1}}.
+$$
+
+The proof combines [Przytycki’s result on three-braids](https://arxiv.org/abs/1512.09162) with an integral generation argument using braid commutators and a 2-adic determinant. Every 4-move class therefore realizes every attainable finite JVP list. Any 4-move invariant determined by a fixed initial list is constant. More generally, any 4-move invariant that factors through the JVP into a Hausdorff space and is continuous at the unknot in the coefficientwise topology is constant.
+
+For $N\ge2$, after $u_1=\cdots=u_N=0$, the possible next coefficients in each class are exactly $6\mathbb Z$. Choosing $u_{N+1}=6$ forces $\det(K_N)\ge2^{N+2}-1$ and $c(K_N)\ge N+3$ for the resulting representative $K_N$. The representative can change with $N$. Nakanishi’s full conjecture remains open.
+
+## 4. Jones derivatives and Kirby Problem 1.90
+
+[Kirby’s problem list](https://aimath.org/~farmer/tmp/kirbyproblems.pdf) records questions of Przytycka and Przytycki about Taylor coefficients at points where polynomial evaluation is easy. The draft gives two different answers.
+
+- **At $t=-1$**, a rotated version of the two-term module and a planar matching computation give all coefficients through fixed order $j$ in $O_j(N^3+N^j)$ field operations and polynomial bit time. Here $N=1+n+\ell$ for $n$ crossings and $\ell$ link components. The method handles singular Pfaffian matrices. This addresses part (1).
+- **At a primitive cube root of unity**, exact computation of every fixed positive-order Jones derivative is #P-hard under polynomial-time Turing reductions, even on alternating knots. The proof recovers planar two-terminal reliability by interpolating a graph component count. The same hardness applies to both first partial derivatives of the HOMFLY polynomial at $(e^{-\pi i/6},-\sqrt 3)$ and the $a$-derivative of the framed Kauffman polynomial at $(i,\sqrt 3)$ in the conventions of Problem 1.90.
+
+The hardness results imply that the universal algorithms in parts (2), (3a), (4a) and (4b) would yield $\mathrm{FP}=\#\mathrm P$. Part (3b) is outside the scope of this draft.
+
+## Reproducing the computations
+
+Run the following from the repository root with Python 3.11 or 3.12. Only the shadow programs require NumPy. All six programs use assertions, so leave Python optimization disabled. No knot tables or external data files are needed.
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install numpy
+
+python 01-applications/JVP_check.py --full
+python 02-shadow-bounds/JVP_sieve.py
+python 02-shadow-bounds/JVP_descent.py
+python 02-shadow-bounds/JVP_checks.py
+python 03-four-moves/JVP_four_check.py
+python 04-kirby-1-90/JVP_Kirby_check.py
+```
+
+Each program ends with **All checks passed.** The full run was tested with Python 3.12 and NumPy 2.3.5.
+
+| Draft | What the programs check |
+| --- | --- |
+| Applications | The full run compares the trace formula with a direct Temperley–Lieb computation for moduli 6, 5 and 30. The first nonzero pairs $(q,u_q)$ are $(3,144)$, $(4,-960)$ and $(7,23040)$, respectively. |
+| Shadows | The sieve and descent programs share an enumeration and use different geometric certificates. Either verifies the finite part of the half-probability argument. The optional third program tests 1,899,616 graphs and 358 braid words. |
+| 4-moves | Two independent Jones calculations, initial commutators, and odd determinants of the logarithmic coordinate matrices through order 15. |
+| Kirby 1.90 | Tensor expansions, signed Pfaffian minors, spanning-tree parity and interpolation over the fields of orders 97, 193 and 241. The script checks identities on small examples. |
+
+## Rebuilding the papers
+
+Each TeX source contains its bibliography. To rebuild all four PDFs with [Tectonic](https://tectonic-typesetting.github.io/), run the following from the repository root.
+
+```bash
+for paper in 0*/*.tex
+do
+    tectonic "$paper"
+done
+```

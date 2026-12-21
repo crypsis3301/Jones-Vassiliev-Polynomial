@@ -1,0 +1,682 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amssymb,lmodern,microtype,geometry,booktabs,xcolor}
+\geometry{letterpaper,textwidth=6.18in,textheight=8.96in,centering,headsep=17pt}
+\definecolor{ink}{HTML}{19526C}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,
+  pdftitle={Jones derivatives at minus one and at a cube root of unity}]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{prop}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\E}{\mathbb E}
+\newcommand{\C}{\mathbb C}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\FP}{\mathrm{FP}}
+\newcommand{\hard}{\#\mathrm P}
+\newcommand{\pf}{\operatorname{Pf}}
+\newcommand{\PM}{\operatorname{PM}}
+\newcommand{\head}[1]{\par\smallskip\noindent\textbf{#1.}\enspace}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\raggedbottom
+\setlength{\parindent}{1.1em}
+\linespread{1.04}
+\title[Jones derivatives and Kirby Problem 1.90]{Jones derivatives at minus one and at a cube root\\
+of unity, with applications to Kirby Problem 1.90}
+\date{}
+\begin{document}
+\begin{abstract}
+We study two points where the Jones polynomial admits efficient exact
+evaluation. At \(-1\), a finite expansion in local Boolean functions and
+a planar matching computation give all Taylor coefficients through any
+fixed order \(j\) in \(O_j(n^3+n^j)\) field operations. No nonvanishing
+hypothesis is imposed on the determinant. At a primitive cube root of
+unity, every fixed positive derivative is \(\#\mathrm P\)-hard even on
+alternating knots. The proof recovers planar two-terminal reliability
+by interpolating in two edge classes with independent control of the
+parity of the spanning-tree count. The latter result also implies
+hardness for particular derivatives of the HOMFLY and Kauffman
+polynomials. We specify the parts of the problem that these results
+address and the role of the finite Jones--Vassiliev expansion.
+\end{abstract}
+\maketitle
+\section{Results and conventions}
+Kirby's list dated 22 December 1995 \cite[pp.~68--70]{Ki} records
+several conjectures of Przytycka and Przytycki as Problem 1.90.
+Part (1) asks for polynomial-time Taylor truncation of the Jones
+polynomial at \(-1\), with a proposed time bound \(n^{3+2j}\) for
+coefficient \(j\). Part (2) asks whether fixed derivatives are
+tractable at the listed easy points. Parts (3) and (4) ask related
+questions for the two-variable skein and Kauffman polynomials.
+
+Let \(D\) be a link diagram with \(n\) crossings, \(w(D)\) its writhe,
+and \(V_D(t)\) the Jones polynomial with unknot value one. Use
+\[
+ t=A^{-4},\qquad x=A^{-2},\qquad \delta=-A^2-A^{-2},\qquad
+ V_D(t)=(-A^3)^{-w(D)}\langle D\rangle ,
+\]
+with the bracket of one circle equal to one. Fix a branch of \(x\)
+for links. We measure size by \(N=1+n+\ell\), where \(\ell\) is the
+number of components. In particular \(N=O(n+1)\) for bounded \(\ell\).
+
+\begin{theorem}\label{easy}
+For every fixed \(j\ge0\), all coefficients through order \(j\)
+at \(t=-1\) can be computed in \(O_j(N^3+N^j)\) arithmetic
+operations over a fixed number field and in polynomial bit time.
+For \(j\ge1\) a bit bound is
+\(\widetilde O_j(N^4+N^{j+1})\).
+\end{theorem}
+
+\begin{theorem}\label{hard}
+Let \(\omega=e^{2\pi\ii/3}\). For each fixed integer \(j\ge1\),
+computing \(V_D^{(j)}(\omega)\) exactly is \(\hard\)-hard under
+polynomial-time Turing reductions, even when \(D\) is an alternating
+diagram of a single knot. The same holds at \(\bar\omega\).
+\end{theorem}
+
+The comparison with \(n^{3+2j}\) in (1)(b) uses the arithmetic model,
+as in the determinant example in the problem. For \(j\ge1\) even the
+displayed bit bound is below that exponent. At \(j=0\) we assert a
+cubic arithmetic bound and polynomial bit time. The hardness statement
+is unconditional. Excluding a polynomial-time algorithm from it
+requires \(\FP\ne\hard\), as usual for exact counting problems.
+We do not claim a classification at every root in part (2).
+
+\head{Where the finite expansion enters}
+In the coordinates of Carmi and Cohen \cite[\S3]{CC} the Laurent
+ring in \(x\) is free on \(1,x\) over \(\Z[p]\), \(p=x-x^{-1}\).
+At \(t=-1\) the useful variable is the rotated coordinate
+\[
+ X=-\ii x,\qquad p_-=X-X^{-1}=-\ii(x+x^{-1})=\ii\delta,
+ \qquad X^2=-t .
+\]
+The same monic relation \(X^2=p_-X+1\) gives a free module after
+adjoining \(\ii\). For knots,
+\begin{equation}\label{trans}
+ V_K(t)=\sum_{r\ge0}d_r X^{r\bmod2}p_-^r
+       =\sum_{r\ge0}d_r(-t)^{-\lfloor r/2\rfloor}(-t-1)^r ,
+ \qquad d_r\in\Z .
+\end{equation}
+Indeed apply the ordinary two-term basis to the Laurent polynomial
+\(V_K(-X^2)\) and use the simultaneous sign change of \(X,p_-\).
+The bracket of an \(n\)-crossing knot has normalized \(A\)-exponents
+of absolute value at most \(6n\) by the state formula. Thus the sum
+ends by \(3n\), since each multiplication by \(X^{\pm1}\) raises the
+\(p_-\)-degree by at most one. Conversion to the Taylor coefficients
+at \(-1\) is triangular with diagonal \((-1)^r\).
+
+The \(d_r\) are coordinates centered at the determinant point.
+We make no assertion that they have Vassiliev order \(r\).
+The essential algorithmic observation is that the error in the
+four-port planar matching identity for a crossing is a unit times
+\(p_-\). This supplies a second finite expansion with local terms that
+are efficient to evaluate. At the cube root it is the identity
+\(p^2+4=t+2+t^{-1}\) that identifies the relevant graph parameter.
+All arguments use unmarked diagrams and avoid Proposition 5.12(G)
+of \cite{CC}.
+
+\section{A finite expansion at the determinant point}\label{sec:tensor}
+\subsection{A two-state convention}
+Cut the diagram on an exterior strand, drawing a one-input,
+one-output tangle with the ends on its top and bottom. Put a bit
+on every wire. With \(s=\ii A\) use the following matrix for both a
+cup and a cap, reading the two ends from left to right.
+\[
+ C=\begin{pmatrix}0&s\\s^{-1}&0\end{pmatrix}.
+\]
+Here \(C^2=I\) straightens a bend pair, and a closed circle has value
+\(\sum C_{ij}^2=s^2+s^{-2}=\delta\).
+A crossing is \(a\) times the through pairing plus \(b\) times the
+cup-cap pairing, with \((a,b)=(A,A^{-1})\) or the reverse according
+to its bracket convention. Set both cut bits to zero. Expanding all
+crossings leaves one through strand and some circles. Consequently
+the contraction equals the bracket with unknot value one, including
+when \(\delta=0\). There is no division by a loop value.
+
+Order the ports clockwise from top left, so the bottom pair is
+read right to left in this order. The only possibly nonzero entries
+of the four-bit tensor \(F\) are
+\begin{equation}\label{gate}
+\begin{aligned}
+ F_{0000}=F_{1111}&=a,& F_{0101}=F_{1010}&=b,\\
+ F_{0110}&=a+bs^2,&F_{1001}&=a+bs^{-2}.
+\end{aligned}
+\end{equation}
+The planar matching identity is
+\[
+ F_{0000}F_{1111}=F_{1100}F_{0011}-F_{1010}F_{0101}
+                         +F_{1001}F_{0110}.
+\]
+The right side minus the left side is \(ab\delta=\delta\).
+Choose \(A_0=e^{-\pi\ii/4}\), so \(x=\ii\) at \(A_0\). The identity
+holds there. Exactly one of the last two entries of \eqref{gate}
+vanishes identically, and the other equals \(2a\) at \(A_0\).
+
+\head{Size of the contraction}
+Use one small box for each crossing, with two upper and two lower
+ports. A wire between boxes may have several bends. Its contracted
+two-port tensor is a product of \(C,C^{\mathsf T}\) and identities,
+so it is diagonal or antidiagonal with nonzero entries Laurent
+monomials in \(s\). Keep just this tensor per wire. For \(n>0\), remove any
+crossingless circles before cutting and multiply the final series
+by \(\delta\) for each. For \(n=0\), evaluate \(\delta^{\ell-1}\)
+directly. Thus there are \(O(N)\)
+constant-size tensors. One can obtain the boxes and wire turns in
+polynomial time with \(O(N^2)\) elementary work, for example by
+subdividing to a simple plane graph, taking a straight-line plane
+drawing preserving its embedding \cite{Grid}, and adjusting the
+ports inside disjoint disks. A generic height direction and a
+constant number of bends per local adjustment suffice. Equivalently
+one can start with a polygonal diagram of linear size.
+
+\subsection{An explicit matching representation}
+By a port of a weighted planar graph we mean a boundary vertex
+available to be matched outside the graph. Its bit is one when it
+is matched outside. For a prescribed bit string its local value is
+the sum of weights of perfect matchings after deleting the ports
+with bit one. Joining two ports by a unit edge contracts their bits
+by equality. Inserting a degree-two vertex between them contracts
+by inequality. Thus a bit may be complemented at will. We include
+the elementary construction to fix signs, which matter over the
+complex numbers. See also \cite[\S\S2,5]{CG}.
+
+At \(A_0\), let \(\beta\in\{0110,1001\}\) be the index with nonzero
+value \(2a\). Put \(H(\tau)=F(\tau\mathbin{\oplus}\beta)/(2a)\).
+Then \(H(0000)=1\), its two diagonal pair entries and its four-bit
+entry vanish, and its consecutive pair entries \(h_{ij}\) obey
+\[
+ h_{12}h_{34}+h_{23}h_{41}=(a^2+b^2)/(2a)^2=0 .
+\]
+Draw an inner square with edge weights \(h_{ij}\).
+Attach one exterior port to each corner by a unit edge. A retained
+port covers its corner. Hence the deleted ports select the corners
+that must match on the square. The displayed cancellation verifies
+the four-bit entry. Complement the two indicated port bits and
+restore the scalar \(2a\). This realizes \(F(A_0)\).
+
+A diagonal two-port tensor is realized after scalar normalization by
+the same construction with two corners joined by one edge. An
+antidiagonal one uses a bit complement. A pin to zero is an exterior
+port with a single private leaf. Thus one graph \(\Gamma\) of size
+\(O(N)\), times a known scalar, realizes the whole contraction at
+\(A_0\). We keep the connecting edges distinguished. Even with a
+complement at one end we can read the original logical bit as the
+indicator of use of one of the edges, or one minus that indicator.
+
+\subsection{Boolean expansion of the perturbation}
+Write \(y=A/A_0\). For every local tensor \(T_v\), its support at
+\(A_0\) equals its support as a Laurent polynomial. This follows from
+\eqref{gate} and the monomial description of the wires. On this
+support put
+\[
+ R_v(y,b)=T_v(A_0 y,b)/T_v(A_0,b).
+\]
+Extend by one off the support. Each entry is Laurent in \(y\), with
+\(R_v(1,b)=1\). Consequently \(R_v=1+(y-1)U_v\), with \(U_v\) Laurent
+in \(y\) and a multilinear polynomial in at most four local bits.
+Include the writhe factor as a zero-port scalar. If \(B(b)\) is the
+product of the base weights, including the writhe normalization, then
+multiplying out the ratios gives the finite identity
+\begin{equation}\label{local}
+ V_D\bigl(-y^{-4}\bigr)=
+ \sum_{S\subseteq\mathcal V}(y-1)^{|S|}
+ \sum_b B(b)\prod_{v\in S}U_v(y,b_v).
+\end{equation}
+Here \(\mathcal V\) indexes the local tensors and \(b_v\) is the
+restriction of a global bit assignment to their ports. Formula
+\eqref{local} uses internal wire bits, distinct from the crossing
+choices on a shadow cube.
+
+To order \(j\) only \(|S|\le j\) occur. Expand each local function
+in multilinear monomials, using \(b^2=b\) for bits. The total number
+of terms is \(O_j(N^j)\) for \(j\ge1\). Each requires a base sum with
+at most \(4j\) bits forced to one. Converting complements by
+\(1-b\) costs only a factor depending on \(j\). Hence each sum requires
+the total matching weight with at most \(4j\) specified connecting
+edges forced. Repeated edges can be collapsed, and conflicting edges
+give zero. The square construction works here because the bit
+conditions are imposed on the exterior of each local graph, leaving
+the internal cancellation intact.
+
+\section{Computing the coefficients}
+\subsection{One Pfaffian and its small minors}
+Kasteleyn's algorithm \cite[\S2]{CG} provides a skew-symmetric
+matrix \(M\) of size \(O(N)\) whose Pfaffian is the weighted planar
+perfect matching sum up to one common sign. That sign is the
+permutation and orientation sign of any one perfect matching in the
+underlying graph. It may be found by an ordinary unweighted matching
+algorithm or by evaluating the signed Pfaffian once with all edge
+weights one. In the latter case all matchings have the same sign
+and the resulting integer has polynomial bit length. If there is
+no matching, the contraction and all forced sums vanish.
+
+For disjoint forced edges \(e_1,\ldots,e_h\), let \(D\) be their
+\(2h\) endpoints. In the Pfaffian expansion bring the ordered pairs
+of endpoints to the front, multiply the sign of that permutation by
+the signed edge weights and use \(\pf M_{\bar D,\bar D}\) on the
+remaining indices in their original order. The same global sign
+converts this into the forced matching sum. This argument never
+requires a new orientation of a graph with holes.
+
+\begin{lemma}\label{minor}
+Given a skew matrix \(M\) of even size \(m\), one can preprocess it
+in \(O(m^3)\) field operations so that all queries
+\(\pf M_{\bar D,\bar D}\), \(|D|\le b\) even, cost \(O_b(1)\) field
+operations each. Singular matrices are allowed.
+\end{lemma}
+\begin{proof}
+Skew elimination using simultaneous row and column permutations
+and two-by-two pivots gives an invertible principal block \(H\)
+of size \(\operatorname{rank} M\). Record the permutation sign.
+In this order write
+\[
+ M=\begin{pmatrix}H&B\\-B^{\mathsf T}&C\end{pmatrix},\qquad
+ C+B^{\mathsf T}H^{-1}B=0.
+\]
+If the nullity exceeds \(b\), all queried Pfaffians vanish. Otherwise
+precompute \(\pf H,H^{-1},H^{-1}B\). Adjoin the columns of the unit
+vectors at \(D\) as \(E_D\), forming
+\[
+ \begin{pmatrix} M&E_D\\-E_D^{\mathsf T}&0\end{pmatrix}.
+\]
+Expansion along the new indices gives the desired minor up to the
+known permutation sign. More explicitly, in original order bring
+each \(D\)-index immediately before its corresponding new index,
+put those pairs first in the order of the columns, and keep the
+remaining old indices in order. The sign of this permutation is
+the expansion sign. In the reordered basis the Pfaffian equals
+\(\pf H\) times the Pfaffian of the skew Schur complement on the
+remaining and new indices, by block elimination of determinant one.
+The latter matrix has size at most \(2b\). Its entries are zero,
+unit-vector entries or entries of the precomputed arrays up to sign.
+The two permutation signs are tracked separately. The expansion
+sign uses only the positions of the selected indices.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{easy}]
+Use Lemma~\ref{minor} with \(b=8j\) for the terms of \eqref{local}.
+Computing the first \(j\) coefficients of a local ratio is elementary
+binomial arithmetic. The change \(t+1=1-y^{-4}\) has derivative
+four at \(y=1\), so the triangular change of Taylor coordinates has
+constant cost for fixed \(j\). This proves the field-operation bound.
+
+Here are details of an exact bit implementation. Work at \(A_0\)
+in the eighth cyclotomic field. The local constants involve roots
+of unity and powers of two in denominators. At fixed truncation
+order any additional small integer denominators can be avoided by
+omitting finitely many primes. The desired coefficients in \(y-1\)
+are in \(\Z[A_0]\) and have \(O_j(N)\) bits in its power basis.
+Indeed the bracket state sum has at most \(2^n\) terms before
+expanding the loop factors, each with coefficient norm at most
+\(2^{n+\ell}\), and normalized exponents of size \(O(N)\).
+Fixed binomial coefficients in those exponents cost just
+\(O_j(\log N)\) more bits.
+
+One may compute modulo successive odd primes, representing
+\(\Z[A_0]/p\) by the factors of \(X^4+1\) over \(\mathbb F_p\).
+They have degree at most two. For instance distinct roots in
+\(\mathbb F_{p^2}\) can be found by exhaustive search in
+\(O(p^2\log^{O(1)}p)\) bit operations. Use the field algorithm on
+each factor and recombine. Ranks may change modulo a prime,
+which is harmless since the algorithm works at every rank.
+The global matching sign can be fixed once using an unweighted
+perfect matching found in cubic time \cite{Match}. The first
+\(O_j(N)\) eligible primes have size \(\widetilde O_j(N)\) and
+suffice for signed reconstruction. The Chinese remainder theorem
+and the final triangular conversion give the claimed bit bound.
+\end{proof}
+
+\section{A derivative that counts components}\label{sec:components}
+Let \(G\) be a connected plane multigraph with \(v\) vertices and
+\(m\) edges. Write \(k(F)\) for the number of components of the
+spanning subgraph with edge set \(F\), including isolated vertices.
+Form its alternating medial diagram by choosing the crossing at
+each edge so that the \(A\)-smoothing joins the two black vertex
+regions. This choice is alternating since successive crossings along
+a strand encounter opposite sides of a black region. Orient its
+components and compute the writhe \(w\) by traversal.
+
+For \(F\subseteq E(G)\), use the \(A\)-smoothing at edges of \(F\)
+and the other smoothing elsewhere. The circles bound the regular
+neighborhood of \((V(G),F)\) in the sphere, so there are
+\(2k(F)-v+|F|\) of them by Euler characteristic. Put
+\[
+ q=\delta^2=t+2+t^{-1},\qquad z=A^2\delta=-1-t^{-1},\qquad
+ r=\frac z{1+z}=1+t .
+\]
+It follows directly that, where these expressions are defined,
+\begin{align}
+ V_D(t)&=C_D(t)\,\Phi_G(q(t),r(t)),\label{state}\\
+ C_D(t)&=(-A^3)^{-w} A^{-m}\delta^{-v-1}(1+z)^m,\nonumber\\
+ \Phi_G(q,r)&=\sum_{F\subseteq E}q^{k(F)}
+                    r^{|F|}(1-r)^{m-|F|}.\nonumber
+\end{align}
+The negative powers in \(C_D\) simply factor the state sum.
+We will differentiate only where \(C_D\ne0\) and is regular.
+
+Let \(\omega=e^{2\pi\ii/3}\) and \(\zeta=1+\omega=e^{\pi\ii/3}\).
+At \(t=\omega\), \(q=1,\ r=\zeta,\ q'=1-\omega^{-2}\ne0\).
+Since \(\Phi_G(1,r)=1\) identically, the derivative through \(r\)
+drops out. Define the component polynomial
+\[
+ \kappa_G(r)=\sum_F k(F)r^{|F|}(1-r)^{m-|F|}.
+\]
+Then
+\begin{equation}\label{component}
+ \boxed{\displaystyle
+ \kappa_G(\zeta)=
+ \frac{V'_D(\omega)-C'_D(\omega)}
+ {C_D(\omega)(1-\omega^{-2})}.}
+\end{equation}
+All prefactors and their derivatives are elementary in a fixed
+cyclotomic field. The value of \(V_D\) at this point contains no
+information about \(\kappa_G\) once \(C_D\) is known. Its first
+derivative does. For complex \(r\), the expectation language used
+below abbreviates a polynomial identity valid first for real
+probabilities and hence everywhere.
+
+\begin{lemma}\label{odd}
+The medial diagram above is a knot if and only if the number of
+spanning trees of \(G\) is odd.
+\end{lemma}
+\begin{proof}
+At \(t=-1\) use the unfactored state sum. Exactly the one-circle
+states survive. Since their circle count is \(k(F)\) plus the cycle
+rank of \(F\), they correspond to spanning trees. All have
+\(|F|=v-1\), hence their contributions agree up to the same unit
+of \(\Z[A_0]\). Reducing modulo \(1-A_0\) maps \(A_0\) to one and
+the residue field is \(\mathbb F_2\). The normalized bracket reduces
+to the same residue as \(V_D(1)=(-2)^{\ell-1}\), using the branch
+\(x=1\) there. This is odd exactly when \(\ell=1\).
+\end{proof}
+
+\section{Hardness on a single alternating component}
+\subsection{Two-terminal replacements}
+Give each edge of a two-terminal network \(H\) probability \(\zeta\).
+Write \(u_H\) for its connection polynomial evaluated there, and
+\(h_H\) for the expected number of components meeting neither
+terminal. Let \(T_H\) count spanning trees and \(F_H\) count spanning
+forests with exactly two components, one containing each terminal.
+For a single edge these four values are \((\zeta,0,1,1)\).
+
+Denote by \(S\) appending one edge in series, and by \(P\) adding one
+edge in parallel across the current terminals. In the following table
+\(u,h,T,F\) are the old values.
+\[
+\begin{array}{@{}ccccc@{}}
+\toprule
+ &u'&h'&T'&F'\\
+\midrule
+ S &\zeta u&h+(1-u)(1-\zeta)&T&F+T\\
+ P &1-(1-u)(1-\zeta)&h&T+F&F\\
+\bottomrule
+\end{array}
+\]
+Indeed the old terminal made internal by \(S\) becomes part of a
+new internal component precisely when both connections fail. The
+last two columns follow by including or omitting the new edge.
+
+Use two families \(H_i^T,H_j^F\). Start with a single edge and
+perform \(S\) once for the first family and \(P\) once for the second.
+Then perform \(i\), respectively \(j\), rounds of \(S,S,P,P\).
+Set
+\[
+ \alpha=\zeta^2=\omega,\qquad \beta=1-\zeta^{-2}=2+\omega .
+\]
+Since \(1-\zeta=\zeta^{-1}\), each round sends \(u\) to
+\(u+\beta\) and acts trivially on \((T,F)\bmod2\). Thus
+\begin{equation}\label{grid}
+\begin{array}{@{}ccc@{}}
+\toprule
+\text{Network}&u&(T,F)\bmod2\\
+\midrule
+ H_i^T&\alpha+i\beta&(1,0)\\
+ H_j^F&\beta+j\beta&(0,1)\\
+\bottomrule
+\end{array}
+\end{equation}
+In particular the two initial probabilities are different.
+Using two interpolation variables allows this difference.
+
+Choose a spanning tree \(B\) of a connected plane graph \(G\).
+Replace its edges with copies of \(H_i^T\) and all other edges with
+\(H_j^F\), each in its own edge neighborhood. Call the resulting plane
+graph \(G_{ij}\). A spanning tree of the replacement graph restricts
+in each network to a spanning tree or a separating two-forest, since
+each internal component must meet a terminal. The networks in the
+tree state project to a spanning tree of \(G\), and conversely these
+choices assemble into a spanning tree. Thus the tree count is
+\[
+ \sum_{B'\text{ spanning tree of }G}
+     \prod_{e\in B'}T_{H_e}\prod_{e\notin B'}F_{H_e}.
+\]
+Modulo two only \(B'=B\) contributes, by \eqref{grid}. Consequently
+every oracle query constructed from \(G_{ij}\) is an alternating
+\emph{knot} by Lemma~\ref{odd}.
+
+Let \(\kappa_G(u,v)\) denote the component polynomial with probability
+\(u\) on \(B\) and \(v\) on its complement. Separating components
+internal to the networks from those meeting original vertices gives
+\begin{equation}\label{internal}
+ \kappa_{G_{ij}}(\zeta)
+ =|B|h_{H_i^T}+(m-|B|)h_{H_j^F}
+       +\kappa_G(\alpha+i\beta,\beta+j\beta).
+\end{equation}
+The internal counts need not be independent of the terminal
+connections. Linearity of expectation suffices, and distinct networks
+have independent terminal connections.
+
+\subsection{Recovering reliability}
+By \eqref{component} and \eqref{internal}, a derivative oracle gives
+the rectangular grid for \(0\le i\le|B|\) and \(0\le j\le m-|B|\).
+Its coordinates in each variable are distinct since \(\beta\ne0\).
+The bidegree is bounded by \((|B|,m-|B|)\). Two successive univariate
+interpolations therefore give \(\kappa_G(1/2,1/2)=\kappa_G(1/2)\).
+There are \(O((m+1)^2)\) queries, each on \(O((m+1)^2)\) crossings.
+All operations have polynomial bit complexity. The grid coordinates
+have logarithmic bit size, products in Lagrange interpolation have
+polynomial bit size, and the state sum on an \(M\)-crossing diagram
+bounds the bit size of its first derivative at the fixed root by
+\(O(M+\log(M+1))\).
+
+Let \(s,t\) be distinct cofacial vertices of \(G\), and let \(G+e\)
+add one edge between them in the common face. This operation preserves
+planarity, allowing parallel edges. At probability \(1/2\) the extra
+edge reduces the component count by one exactly when it is present
+and its endpoints were disconnected. Therefore two applications of
+the interpolation compute the two-terminal reliability
+\[
+ R_{st}(G;1/2)=
+ 1-2\bigl(\kappa_G(1/2)-\kappa_{G+e}(1/2)\bigr).
+\]
+Provan's theorem \cite{Provan} gives \(\hard\)-hardness of undirected
+source-sink planar reliability. Source-sink planarity places the
+terminals on one face. Disconnected inputs either have reliability
+zero or reduce to the component containing both terminals.
+
+For clarity, one can also reduce arbitrary rational edge
+probabilities to the fair case. If \(D_0\) is the product of input
+denominators, approximate each probability to within
+\(1/(3mD_0)\) by a dyadic with odd numerator in \((0,1)\).
+Such a probability is obtained from one fair edge by successively
+applying \(u\mapsto u/2\) or \(u\mapsto(1+u)/2\), using its bits
+from right to left. These series and parallel replacements preserve
+the embedding and use polynomially many edges. By coupling, the
+total reliability error is at most \(1/(3D_0)\). Multiplication by
+\(D_0\) and rounding recovers the exact numerator. This proves
+Theorem~\ref{hard} for the first derivative.
+
+\subsection{Higher derivatives}
+If \(T\) is the trefoil with \(P(t)=V_T(t)=t+t^3-t^4\), then
+\(P(\omega)=1\) and \(P'(\omega)\ne0\). Also \(V_K(\omega)=1\)
+for knots. For instance use \(A=e^{-\pi\ii/6}\), so \(\delta=-1\).
+Changing a smoothing reverses the parity of the number of circles,
+so the bracket factors as the all-\(A\) state sign times
+\((A-A^{-1})^n\). Including the writhe, switching a crossing
+preserves the value since both the state sign and the normalization
+flip. Reduce to an unknot.
+
+For \(j\ge1\) query the \(j\)th derivative on \(K\#T^{\#d}\) for
+\(d=0,\ldots,j-1\). These knots have alternating diagrams when \(K\)
+does. Subtract the known \((P^d)^{(j)}(\omega)\). By Leibniz's rule
+the remainder is a polynomial in \(d\) of degree at most \(j-1\)
+whose coefficient of \(d^{j-1}\) is
+\[
+ j V'_K(\omega)P'(\omega)^{j-1}.
+\]
+Indeed \((P^d)^{(r)}(\omega)\) has leading term \(d^rP'(\omega)^r\)
+by the binomial theorem. This recovers the first derivative.
+Conjugation handles \(\bar\omega\), completing the proof of
+Theorem~\ref{hard}.
+
+\newpage
+\section{Consequences for the two skein polynomials}
+Use precisely the skein conventions of \cite[Problem 1.90]{Ki}.
+The following reductions use only fixed algebraic evaluation points.
+
+\begin{corollary}\label{skeincor}
+Computing any one of the first partial derivatives in the table is
+\(\hard\)-hard even on alternating diagrams of knots.
+\[
+\begin{array}{@{}lcl@{}}
+\toprule
+ \text{Polynomial}&\text{Point}&\text{Partial derivative}\\
+\midrule
+ P_D(a,z)&(e^{-\pi\ii/6},-\sqrt3)&\partial_z\text{ or }\partial_a\\
+ \Lambda_D(a,u)&(\ii,\sqrt3)&\partial_a\\
+\bottomrule
+\end{array}
+\]
+Thus the universal assertions (3)(a), (4)(a) and (4)(b) would each
+imply \(\FP=\hard\). The Alexander specialization in part (3)(b)
+is a separate question.
+\end{corollary}
+\begin{proof}
+\head{HOMFLY}
+Use \(aP_++a^{-1}P_-=zP_0\) with unknot value one. The Jones
+specialization is
+\[
+ a(t)=\ii t^{-1},\qquad z(t)=\ii(x-x^{-1}),\qquad x^2=t .
+\]
+Indeed this gives the Jones skein relation multiplied by \(\ii\).
+On the curve \(z=-(a+a^{-1})\) one has \(P_D=(-1)^{\ell-1}\)
+by substitution and skein uniqueness. Thus on that curve
+\(P_a=(1-a^{-2})P_z\). Choosing \(x=\zeta\) at \(t=\omega\)
+gives the point in the table, with \(1-a^{-2}\ne0\). Furthermore
+\[
+ z(t)+a(t)+a(t)^{-1}
+ =\ii(x-x^{-1})(1-x-x^{-1})
+\]
+has a simple zero there. Therefore \(V'_D(\omega)\) is a known
+nonzero scalar times either partial derivative.
+
+\head{Framed Kauffman polynomial}
+Use \(\Lambda_++\Lambda_-=u(\Lambda_0+\Lambda_\infty)\)
+with positive curl multiplier \(a\), negative curl multiplier
+\(a^{-1}\), and unknot value one. The bracket satisfies
+\[
+ \langle D\rangle=\Lambda_D(-A^3,A+A^{-1}).
+\]
+At \(A=e^{-\pi\ii/6}\) this is \((a,u)=(\ii,\sqrt3)\). We claim
+\begin{equation}\label{const}
+ \Lambda_D(\ii,u)=\ii^{w(D)}(-1)^{\ell-1}
+\end{equation}
+identically in \(u\). The expression is independent of orientation
+because reversing a component changes the writhe by a multiple of
+four. It has the correct curl factors and value on a circle. The two
+crossing terms cancel. To check cancellation of the smoothing terms,
+remove the crossing disk. The outside diagram contains two arcs and
+possibly closed components. Passing from the oriented smoothing to
+the other smoothing requires reversing one outside arc. Its intersections
+with closed components are even in number. If the incoming crossing
+is a self-crossing, the outside arcs have nonalternating ends and
+intersect evenly. The smoothed component counts differ by one.
+If the crossing joins two components, the outside arcs alternate and
+intersect oddly, and the smoothed component counts agree. In either
+case the two expressions have opposite signs. This proves \eqref{const}
+by the usual descending skein reduction over \(\C(u)\).
+
+Hence \(\Lambda_u(\ii,\sqrt3)=0\). Differentiate
+\(V_D(t)=(-A^3)^{-w}\Lambda_D(-A^3,A+A^{-1})\). The derivative
+of the normalization contributes a known value by \eqref{const},
+and the remaining coefficient of \(\Lambda_a\) is nonzero. This
+proves the second row, for the framed polynomial of the diagram.
+
+The point is on the locus \((-q^3,q+q^{-1})\), \(q^{24}=1\),
+with \(q=e^{-\pi\ii/6}\), in (4)(a). It also has \(a=\ii\) as in
+(4)(b). An algorithm outputting the latter partial derivative
+symbolically in \(u\) would in particular allow evaluation at
+\(\sqrt3\). Reversing the curl convention or conjugating the
+specialization gives the corresponding conclusion at \(-\ii\).
+\end{proof}
+
+\newpage
+\section{Checks and limitations}
+\head{A small example of the parity constraint}
+Consider two vertices joined by two parallel edges. The medial
+diagram is the two-crossing Hopf link. The graph has two spanning trees.
+Choose one edge for \(B\) and replace it by a two-edge path. Replace
+the other by a parallel pair. The resulting graph has five spanning
+trees, one using both path edges and four using one edge of each
+type. Its medial diagram is a knot. The two original vertices are
+disconnected precisely when neither network connects them, so
+\[
+ \kappa_G(u,v)=1+(1-u)(1-v).
+\]
+The path contributes one extra internal component exactly when its
+two edges are absent. Thus the derivative query on this first
+replacement measures
+\[
+ \kappa_{G_{00}}(\zeta)=1+(1-\alpha)(1-\beta)+(1-\zeta)^2.
+\]
+Subtracting the last term recovers the first grid value. Three
+further queries give the bidegree \((1,1)\) interpolation and hence
+\(\kappa_G(1/2)=5/4\). A third parallel edge changes this to \(9/8\),
+so the reliability identity returns \(3/4\), as expected.
+
+\head{Independent checks}
+The accompanying \texttt{JVP\_Kirby\_check.py} tests the identities
+over each of the fields of orders \(97,193,241\). In each field it
+compares 62 two-strand closures through order four with their direct
+bracket computations and checks 619 Pfaffian minors, including
+singular cases. It tests the tree parities and the interpolation
+on small graphs. For replacements through 14 edges it enumerates
+the entire bracket sum independently. For larger ones it fills the
+grid from the component polynomial of the original graph. These
+tests check parts of the proof and do not implement a general
+diagram solver.
+
+\head{Scope}
+
+The result at \(-1\) is for each fixed order. Formula~\eqref{trans}
+terminates but allowing the order to grow with crossing number
+removes the polynomial-time conclusion. The hardness results concern
+exact output in a fixed algebraic field. They do not address numerical
+approximation or exclude polynomial time unconditionally.
+
+\begin{thebibliography}{99}
+\bibitem{CC} A. Carmi and E. Cohen,
+\emph{On trivial Jones--Vassiliev polynomials}, \arx{2606.22410}, \S3.
+\bibitem{CG} J.-Y. Cai and A. Gorenstein,
+\href{https://theoryofcomputing.org/articles/v010a007/}{\emph{Matchgates revisited}},
+Theory Comput. \textbf{10} (2014), 167--197.
+\bibitem{Grid} H. de Fraysseix, J. Pach and R. Pollack,
+\emph{How to draw a planar graph on a grid}, Combinatorica
+\textbf{10} (1990), 41--51.
+\bibitem{Match} H. N. Gabow, \emph{An efficient implementation of
+Edmonds' algorithm for maximum matching on graphs}, J. ACM
+\textbf{23} (1976), 221--234.
+\bibitem{Ki} R. Kirby (ed.),
+\href{https://aimath.org/~farmer/tmp/kirbyproblems.pdf}{\emph{Problems in
+low-dimensional topology}}, Berkeley, 22 December 1995,
+Problem 1.90 (T. Przytycka and J. H. Przytycki), 68--70.
+\bibitem{Provan} J. S. Provan,
+\href{https://doi.org/10.1137/0215050}{\emph{The complexity of reliability
+computations in planar and acyclic graphs}}, SIAM J. Comput.
+\textbf{15} (1986), 694--702.
+\end{thebibliography}
+\end{document}
