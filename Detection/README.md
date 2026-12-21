@@ -1,6 +1,6 @@
 # Jones–Vassiliev coefficients and unknot detection
 
-How many coefficients of the Jones–Vassiliev polynomial (JVP) suffice to recognize the unknot? The first two drafts give **sharp cutoffs of four and eight** for specific knot families. The third studies the critical series for Jones unknot detection. Its two companions give a lower bound on the number of unknot resolutions on every shadow and compare the growth rates of diagrams passing finite and full Jones tests. The sixth draft relates the logarithmic average to a comparison of crossing signs at a bigon. The seventh studies how the sampling law affects conditional limits on reduced shadows. The eighth treats two switches from a descending diagram and gives a geometric restriction at arbitrary switch distance. The general Jones unknot conjecture remains open.
+How many coefficients of the Jones–Vassiliev polynomial (JVP) suffice to recognize the unknot? The first two drafts give **sharp cutoffs of four and eight** for specific knot families. The third studies the critical series for Jones unknot detection. Its two companions give a lower bound on the number of unknot resolutions on every shadow and compare the growth rates of diagrams passing finite and full Jones tests. The sixth draft relates the logarithmic average to a comparison of crossing signs at a bigon. The seventh studies how the sampling law affects conditional limits on reduced shadows. The eighth treats two switches from a descending diagram and gives a geometric restriction at arbitrary switch distance. The ninth extends the geometric reduction to cuts spanned by any number of switched intervals. The general Jones unknot conjecture remains open.
 
 | Draft | Manuscript | Verification |
 | --- | --- | --- |
@@ -12,6 +12,7 @@ How many coefficients of the Jones–Vassiliev polynomial (JVP) suffice to recog
 | [Bigon signs and logarithmic averages on knot shadows](#bigon-signs-and-logarithmic-averages) | [PDF](06-log-average/JVP_log_average.pdf) · [TeX](06-log-average/JVP_log_average.tex) · [Reduced shadows](06-log-average/REDUCED.md) | [JVP_log_average_check.py](06-log-average/JVP_log_average_check.py) |
 | [Conditional limits on reduced knot shadows](#conditional-limits-on-reduced-knot-shadows) | [PDF](07-reduced-sums/JVP_reduced_sums.pdf) · [TeX](07-reduced-sums/JVP_reduced_sums.tex) | [JVP_reduced_sums_check.py](07-reduced-sums/JVP_reduced_sums_check.py) |
 | [Two switches from a descending diagram and the logarithmic limit](#two-switches-and-the-logarithmic-limit) | [PDF](08-two-switches/JVP_two_switches.pdf) · [TeX](08-two-switches/JVP_two_switches.tex) | [JVP_two_switches_check.py](08-two-switches/JVP_two_switches_check.py) |
+| [Geometric descent at cuts of arbitrary width in the shadow cube](#geometric-descent-at-cuts-of-arbitrary-width) | [PDF](09-multiple-cuts/JVP_multiple_cuts.pdf) · [TeX](09-multiple-cuts/JVP_multiple_cuts.tex) | [JVP_multiple_cuts_check.py](09-multiple-cuts/JVP_multiple_cuts_check.py) |
 
 Write $U$ for the unknot and $Z_d(K)$ for the condition $u_1(K)=\cdots=u_d(K)=0$ in the [finite expansion](../README.md#the-common-expansion). Equivalently, $V_K(t)$ agrees with 1 modulo $(t-1)^{d+1}$. Vanishing at every order means **Jones triviality**, $V_K=1$. The open question is whether this forces $K=U$.
 
@@ -154,9 +155,27 @@ Thus $mp_m^3\to0$ suffices for convergence to one. At $p_m=1/\log(m+2)$ a single
 
 **A cut at arbitrary switch distance (Proposition 6.1 and Theorem 6.2).** Consider a counterexample with the fewest switches across all based diagrams. If just one switched interval spans a cut and there are switched intervals entirely on each side, restoring the spanning crossing must change the Jones polynomial. The proof can change the shadow, so the minimum over all diagrams matters.
 
+## Geometric descent at cuts of arbitrary width
+
+**What Theorem 1.1 rules out.** Suppose there is a nontrivial knot with $V=1$. Choose a based diagram with the fewest switches from descending among all such knots and all their diagrams. Follow the traversal to a gap. Write $I$ for the switches already visited twice, $K$ for those visited once, and $J$ for those still unvisited. All three sets must be nonempty. The width is $q=|K|$.
+
+Keep the part up to the gap, omit $J$ and complete the open intervals in reverse order of first visit. Choose a common pure braid $G$ before these completions. Using a plain or switched ending for each open interval gives $2^q$ auxiliary knots. Each uses at most $|I|+q$ switches. The draft forms normalized factors $P_D$ from mixed differences of their Jones polynomials. If the product of all factors is a nonzero monomial, one common set of full turns makes every auxiliary polynomial equal to one.
+
+**Why this gives a descent.** A nontrivial adjusted closure would already be a smaller counterexample. If all are unknots, the spanning-disk argument in Lemma 4.1 identifies the upper tangle relative to its marked boundary. Reattaching the original lower part then gives the original knot with at most $q+|J|$ switches. Either outcome contradicts the choice of a minimum diagram.
+
+**Two open intervals.** For $K=\{A,B\}$ the condition is equivalent to
+
+$$
+(P_{\varnothing},P_A,P_B,P_{AB})=(1,t^{2a},t^{2b},t^{2(a+b)})
+$$
+
+for some integers $a,b$. For example, $(1,t^4,t^{-2},t^2)$ passes. Choose $a=2$ and $b=-1$. Their turns contribute $t^{-4}$ and $t^2$ separately and $t^{-2}$ together, cancelling all three powers. Proposition 6.1 uses eight Jones polynomials to search for a simplifying braid at width two.
+
+**What remains open.** A reduced 14-crossing example in Section 7 has $V_F=V_{F\setminus K}=1$ for $F=I\cup K\cup J$, yet a singleton factor is $1-t+t^{-3}$ on each side. Pure motions only multiply such a factor by a monomial. The example rules out inferring the test from those two values alone. A general proof would still need to force a successful reduction or handle diagrams with no eligible cut.
+
 ## Reproduce the results
 
-Run these commands from the repository root with Python 3.10 or later and assertions enabled. Only the connected-sum script needs SymPy. The other seven use the standard library.
+Run these commands from the repository root with Python 3.10 or later and assertions enabled. The connected-sum and multiple-cut scripts need SymPy. The other seven use the standard library.
 
 ~~~bash
 python3 Detection/01-limits/JVP_limit_check.py
@@ -168,6 +187,7 @@ python3 Detection/05-jones-growth/JVP_growth_check.py
 python3 Detection/06-log-average/JVP_log_average_check.py
 python3 Detection/07-reduced-sums/JVP_reduced_sums_check.py
 python3 Detection/08-two-switches/JVP_two_switches_check.py
+python3 Detection/09-multiple-cuts/JVP_multiple_cuts_check.py
 ~~~
 
 - The first script checks 115,978 braid and pretzel resolutions. It separately tests all 24,832 exponent vectors in $[-8,8]^4$ whose three-braid closures are knots. Of these, 516 pass order three and 452 pass order four.
@@ -178,5 +198,6 @@ python3 Detection/08-two-switches/JVP_two_switches_check.py
 - The sixth script checks the interval counts on rooted shadows through six crossings. On an eight-crossing braid it certifies 116 unknots and finds 118 quadratic zeros. It also checks the balanced commutator construction for up to 16 controls.
 - The seventh script checks the crossing-switch formulas on 16,080 rooted three-braid words, counting roots and words with multiplicity. It also compares the full and order-two conditional probabilities for two summands on the shadow $11121122$ with switch probability $1/5$.
 - The eighth script checks the transfer formula on 760 braid presentations, tests 58 cases from the final list and verifies the cut identity on 600 rooted examples with three to ten switches. It compares complete Laurent polynomials.
+- The ninth script checks the six- and fourteen-crossing examples, recovers a braid from eight polynomials, verifies 2,186 word identities and computes ranks through five live intervals. It also checks the leading coefficients of the commutators in Section 8.
 
 These drafts are working manuscripts. The computations check specific calculations. The proofs for unbounded parameters are in the papers. See the [repository instructions](../README.md#rebuilding-the-papers) for building the PDFs.

@@ -1,6 +1,6 @@
 # Jones–Vassiliev Polynomial
 
-Twelve research drafts explore what the finite Jones–Vassiliev expansion (JVP) tells us about knots. They study which coefficient lists occur, how the coefficients vary across a knot shadow, what 4-moves can preserve, and how hard it is to compute Jones derivatives. The [detection drafts](Detection/README.md) give sharp finite-order tests for specific families, bound the number of unknot resolutions on every shadow, and relate the general conjecture to the growth of diagram counts.
+Thirteen research drafts explore what the finite Jones–Vassiliev expansion (JVP) tells us about knots. They study which coefficient lists occur, how the coefficients vary across a knot shadow, what 4-moves can preserve, and how hard it is to compute Jones derivatives. The [detection drafts](Detection/README.md) give sharp finite-order tests for specific families, bound the number of unknot resolutions on every shadow, and relate the general conjecture to the growth of diagram counts.
 
 | Draft | Manuscript | Verification programs |
 | --- | --- | --- |
@@ -16,6 +16,7 @@ Twelve research drafts explore what the finite Jones–Vassiliev expansion (JVP)
 | [Bigon signs and logarithmic averages on knot shadows](Detection/README.md#bigon-signs-and-logarithmic-averages) | [PDF](Detection/06-log-average/JVP_log_average.pdf) · [TeX](Detection/06-log-average/JVP_log_average.tex) · [Reduced shadows](Detection/06-log-average/REDUCED.md) | [Map and bigon checks](Detection/06-log-average/JVP_log_average_check.py) |
 | [Conditional limits on reduced knot shadows](Detection/README.md#conditional-limits-on-reduced-knot-shadows) | [PDF](Detection/07-reduced-sums/JVP_reduced_sums.pdf) · [TeX](Detection/07-reduced-sums/JVP_reduced_sums.tex) | [Crossing switches and conditional probabilities](Detection/07-reduced-sums/JVP_reduced_sums_check.py) |
 | [Two switches from a descending diagram and the logarithmic limit](Detection/README.md#two-switches-and-the-logarithmic-limit) | [PDF](Detection/08-two-switches/JVP_two_switches.pdf) · [TeX](Detection/08-two-switches/JVP_two_switches.tex) | [Braid and cut identities](Detection/08-two-switches/JVP_two_switches_check.py) |
+| [Geometric descent at cuts of arbitrary width in the shadow cube](Detection/README.md#geometric-descent-at-cuts-of-arbitrary-width) | [PDF](Detection/09-multiple-cuts/JVP_multiple_cuts.pdf) · [TeX](Detection/09-multiple-cuts/JVP_multiple_cuts.tex) | [Motion, rank and cut checks](Detection/09-multiple-cuts/JVP_multiple_cuts_check.py) |
 
 **Status.** These are working manuscripts. The summaries below describe the claims and proofs in the drafts. The programs reproduce specified calculations. Independent review of the arguments and their priority remains welcome.
 
@@ -117,9 +118,13 @@ The [reduced-sums draft](Detection/README.md#conditional-limits-on-reduced-knot-
 
 The [two-switch draft](Detection/README.md#two-switches-and-the-logarithmic-limit) gives a proof of Jones unknot detection through ascending number two, including nested and interlaced visits. It strengthens the preceding conditional limit to $mp_m^3\to0$ and gives a restriction on a smallest counterexample at any switch distance. For $p_m=1/\log(m+2)$, convergence to one on every fixed reduced shadow is still equivalent to full detection.
 
+## 13. Geometric descent at cuts of arbitrary width in the shadow cube
+
+The [multiple-cut draft](Detection/README.md#geometric-descent-at-cuts-of-arbitrary-width) asks when part of a diagram can be replaced using fewer switches from descending. Theorem 1.1 gives a sufficient test at any cut with switched intervals on both sides and at least one spanning the cut. If a single braid and a common choice of twists make every auxiliary closure pass the full Jones test, the diagram cannot realize the fewest switches among all counterexamples. At width two the draft gives a finite search for such a simplification and an example showing why the two endpoint values alone are insufficient.
+
 ## Reproducing the computations
 
-Run the following from the repository root with Python 3.11 or 3.12. The programs in `02-shadow-bounds/` use NumPy. The connected-sum checks use SymPy. Leave Python optimization disabled so that all fourteen programs run their assertions. No knot tables or external data files are needed.
+Run the following from the repository root with Python 3.11 or 3.12. The programs in `02-shadow-bounds/` use NumPy. The connected-sum and multiple-cut checks use SymPy. Leave Python optimization disabled so that all fifteen programs run their assertions. No knot tables or external data files are needed.
 
 ```bash
 python3 -m venv .venv
@@ -140,9 +145,10 @@ python Detection/05-jones-growth/JVP_growth_check.py
 python Detection/06-log-average/JVP_log_average_check.py
 python Detection/07-reduced-sums/JVP_reduced_sums_check.py
 python Detection/08-two-switches/JVP_two_switches_check.py
+python Detection/09-multiple-cuts/JVP_multiple_cuts_check.py
 ```
 
-The first six programs were tested with Python 3.12 and NumPy 2.3.5. The detection programs were tested with Python 3.12. Only the connected-sum checks require SymPy (tested with 1.14.0).
+The first six programs were tested with Python 3.12 and NumPy 2.3.5. The detection programs were tested with Python 3.12. The connected-sum and multiple-cut checks were tested with SymPy 1.14.0.
 
 | Draft | What the programs check |
 | --- | --- |
@@ -158,10 +164,11 @@ The first six programs were tested with Python 3.12 and NumPy 2.3.5. The detecti
 | Bigon signs | Rooted shadow counts through six crossings, all 256 resolutions of a marked braid and commutator examples through 1,194 crossings. |
 | Reduced sums | 154,336 single switches, 83,176 sets of switches on disjoint visit intervals, and the conditional probabilities for all 65,536 ordered pairs on one eight-crossing shadow. |
 | Two switches | Exact Laurent polynomial comparisons for 760 braid presentations, 58 cases from the final list and 600 cuts of rooted three-braid diagrams. |
+| Multiple cuts | Two reduced braid shadows, recovery of a braid motion from eight Jones polynomials, 2,186 word identities and projection ranks through five live intervals. |
 
 ## Rebuilding the papers
 
-Each TeX source contains its bibliography. To rebuild all twelve PDFs with [Tectonic](https://tectonic-typesetting.github.io/), run the following from the repository root.
+Each TeX source contains its bibliography. To rebuild all thirteen PDFs with [Tectonic](https://tectonic-typesetting.github.io/), run the following from the repository root.
 
 ```bash
 for paper in 0*/*.tex Detection/*/*.tex
