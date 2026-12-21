@@ -1,6 +1,6 @@
 # Jones–Vassiliev Polynomial
 
-Fourteen research drafts explore what the finite Jones–Vassiliev expansion (JVP) tells us about knots. They study which coefficient lists occur, how the coefficients vary across a knot shadow, what 4-moves can preserve, and how hard it is to compute Jones derivatives. The [detection drafts](Detection/README.md) give sharp finite-order tests for specific families, bound the number of unknot resolutions on every shadow, and relate the general conjecture to the growth of diagram counts.
+Sixteen research drafts explore what the finite Jones–Vassiliev expansion (JVP) tells us about knots. They study which coefficient lists occur, how the coefficients vary across a knot shadow, what 4-moves can preserve, and how hard it is to compute Jones derivatives. The [detection drafts](Detection/README.md) give sharp finite-order tests for specific families, bound the number of unknot resolutions on every shadow, and relate the general conjecture to the growth of diagram counts.
 
 | Draft | Manuscript | Verification programs |
 | --- | --- | --- |
@@ -18,6 +18,8 @@ Fourteen research drafts explore what the finite Jones–Vassiliev expansion (JV
 | [Two switches from a descending diagram and the logarithmic limit](Detection/README.md#two-switches-and-the-logarithmic-limit) | [PDF](Detection/08-two-switches/JVP_two_switches.pdf) · [TeX](Detection/08-two-switches/JVP_two_switches.tex) | [Braid and cut identities](Detection/08-two-switches/JVP_two_switches_check.py) |
 | [Geometric descent at cuts of arbitrary width in the shadow cube](Detection/README.md#geometric-descent-at-cuts-of-arbitrary-width) | [PDF](Detection/09-multiple-cuts/JVP_multiple_cuts.pdf) · [TeX](Detection/09-multiple-cuts/JVP_multiple_cuts.tex) | [Motion, rank and cut checks](Detection/09-multiple-cuts/JVP_multiple_cuts_check.py) |
 | [Minimality and the monomial cut criterion](Detection/README.md#minimality-and-the-monomial-cut-criterion) | [PDF](Detection/10-minimality/JVP_minimality.pdf) · [TeX](Detection/10-minimality/JVP_minimality.tex) | [Laurent and bracket checks](Detection/10-minimality/JVP_minimality_check.py) |
+| [Finite Jones data at a traversal cut](Detection/README.md#finite-jones-data-at-a-traversal-cut) | [PDF](Detection/11-terminal-tests/JVP_terminal.pdf) · [TeX](Detection/11-terminal-tests/JVP_terminal.tex) | [Matching and cut checks](Detection/11-terminal-tests/JVP_terminal_check.py) |
+| [Switch compression and a sublinear Jones test](Detection/README.md#switch-compression-and-a-sublinear-jones-test) | [PDF](Detection/12-switch-compression/JVP_compression.pdf) · [TeX](Detection/12-switch-compression/JVP_compression.tex) | [Multiplicity and full twist checks](Detection/12-switch-compression/JVP_compression_check.py) |
 
 **Status.** These are working manuscripts. The summaries below describe the claims and proofs in the drafts. The programs reproduce specified calculations. Independent review of the arguments and their priority remains welcome.
 
@@ -127,9 +129,17 @@ The [multiple-cut draft](Detection/README.md#geometric-descent-at-cuts-of-arbitr
 
 The [minimality note](Detection/README.md#minimality-and-the-monomial-cut-criterion) explains why forcing one successful cut for a smallest counterexample would prove Jones unknot detection. Theorem 3.1 gives reduced diagrams realizing any even ascending number $r\ge4$ with cuts of every width from $1$ to $r-2$. At every cut the normalized factors can agree with one to any prescribed finite order at both $1$ and $-1$, yet every braid fails the exact monomial test. The knots have nonconstant Jones polynomials.
 
+## 15. Finite Jones data at a traversal cut
+
+The [terminal tests draft](Detection/README.md#finite-jones-data-at-a-traversal-cut) recovers every completion from a finite list of knots using fewer switches. The input order is bounded independently of the length of the proposed motion. If the original Jones polynomial is one, these smaller polynomials generate the unit ideal. The draft also constructs reduced unknot diagrams on which every choice of root and direction minimizing the switch count fails the monomial test at the only eligible gap.
+
+## 16. Switch compression and a sublinear Jones test
+
+The [compression draft](Detection/README.md#switch-compression-and-a-sublinear-jones-test) proves that $O_r(n^{3/4})$ JVP coefficients decide whether $V=1$ on diagrams with $n$ crossings and at most $r$ switches from descending, for fixed $r$. The same order on finitely many smaller test knots determines the Jones values of any specified motion at a cut. Finding a motion that makes all the required closures trivial remains open.
+
 ## Reproducing the computations
 
-Run the following from the repository root with Python 3.11 or 3.12. The programs in `02-shadow-bounds/` use NumPy. The connected-sum and multiple-cut checks use SymPy. Leave Python optimization disabled so that all sixteen programs run their assertions. No knot tables or external data files are needed.
+Run the following from the repository root with Python 3.11 or 3.12. The programs in `02-shadow-bounds/` use NumPy. The connected-sum and multiple-cut checks use SymPy. Leave Python optimization disabled so that all eighteen programs run their assertions. No knot tables or external data files are needed.
 
 ```bash
 python3 -m venv .venv
@@ -152,6 +162,8 @@ python Detection/07-reduced-sums/JVP_reduced_sums_check.py
 python Detection/08-two-switches/JVP_two_switches_check.py
 python Detection/09-multiple-cuts/JVP_multiple_cuts_check.py
 python Detection/10-minimality/JVP_minimality_check.py
+python Detection/11-terminal-tests/JVP_terminal_check.py
+python Detection/12-switch-compression/JVP_compression_check.py
 ```
 
 The first six programs were tested with Python 3.12 and NumPy 2.3.5. The detection programs were tested with Python 3.12. The connected-sum and multiple-cut checks were tested with SymPy 1.14.0.
@@ -172,10 +184,12 @@ The first six programs were tested with Python 3.12 and NumPy 2.3.5. The detecti
 | Two switches | Exact Laurent polynomial comparisons for 760 braid presentations, 58 cases from the final list and 600 cuts of rooted three-braid diagrams. |
 | Multiple cuts | Two reduced braid shadows, recovery of a braid motion from eight Jones polynomials, 2,186 word identities and projection ranks through five live intervals. |
 | Minimality | Leading terms at $1$ and $-1$, eight independent bracket closures, 672 normalized factors and 992 eligible gaps in the switch words. |
+| Terminal tests | All 624 planar matchings through width six, 573 choices of a block to open, and ten three-braid diagrams. |
+| Switch compression | A multiplicity inequality on 19,682 polynomials and full twists on two to six strands. |
 
 ## Rebuilding the papers
 
-Each TeX source contains its bibliography. To rebuild all fourteen PDFs with [Tectonic](https://tectonic-typesetting.github.io/), run the following from the repository root.
+Each TeX source contains its bibliography. To rebuild all sixteen PDFs with [Tectonic](https://tectonic-typesetting.github.io/), run the following from the repository root.
 
 ```bash
 for paper in 0*/*.tex Detection/*/*.tex

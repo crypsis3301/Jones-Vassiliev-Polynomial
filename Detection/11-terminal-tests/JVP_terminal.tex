@@ -1,0 +1,548 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amssymb,lmodern,microtype,geometry,xcolor,booktabs,tikz}
+\geometry{letterpaper,textwidth=6.45in,textheight=9.4in,centering,headsep=17pt}
+\definecolor{ink}{HTML}{19526C}
+\definecolor{rust}{HTML}{A04920}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,
+pdftitle={Finite Jones data at a traversal cut}]{hyperref}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\U}{\mathrm{U}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\head}[1]{\par\medskip\noindent\textbf{#1.}\enspace}
+\DeclareMathOperator{\ord}{ord}
+\linespread{1.065}
+\setlength{\parskip}{2pt plus 0.5pt}
+\raggedbottom
+\title{Finite Jones data at a traversal cut}
+\date{}
+\begin{document}
+\begin{abstract}
+At a cut of width $q$, a fixed finite list of smaller knot closures
+determines the Jones values for every motion, including motions of
+unbounded length. For an upper tangle diagram with $c$ crossings,
+JVP coefficients through $c+2q+\lfloor q/2\rfloor$ suffice on this list.
+If the original Jones polynomial is one, the smaller values generate
+the unit ideal over the integral Laurent ring. We distinguish this
+conclusion from simultaneous triviality by examples, including
+reduced diagrams of the unknot with arbitrarily large minimum switch
+count on their fixed projections. The implication needed for a
+globally minimum counterexample remains open.
+\end{abstract}
+\maketitle
+
+\section{The question}
+
+Normalize the Jones polynomial by $V_{\U}=1$. In a based oriented
+diagram, let $F$ be the crossings first visited as underpasses.
+Retaining just the switches of $T\subseteq F$ relative to descending
+gives a knot with polynomial $V_T$. The least $|F|$ over all based
+diagrams of a knot $L$ is its ascending number $a(L)$ \cite{Oz}.
+For the detection problem one supposes that some $L\ne\U$ has
+$V_L=1$ and minimizes $r=|F|$ over all such knots and diagrams.
+
+At a gap in the traversal, let $I,K,J$ denote the switches visited
+twice, once and zero times, respectively. All three sets must be
+nonempty for an eligible cut. Put $q=|K|$. The upper tangle $Z$
+retains $I$ and the first visits to $K$. In the descending height
+presentation of \cite[\S2]{MC}, the first visit leaves two ordered
+vertical legs, called a post, until the second visit. The boundary order
+and the upper pairing are
+\[
+ E,L_1,R_1,\ldots,L_q,R_q,M,\qquad
+ (E,L_1),(R_1,L_2),\ldots,(R_q,M).
+\]
+Here $E$ is the exterior return and $M$ the descending traveller.
+
+Omit $J$. Apply a pure framed motion $G$ of the posts and traveller,
+then terminate the posts in reverse order of creation. Fix a sign
+$s_i=\pm1$ at each termination. For $T\subseteq K$ let $W_T(G)$
+be the knot polynomial with precisely those endings switched.
+All tests use at most $|I|+q<r$ switches by \cite[Lemma 2.1]{MC}.
+Write $b_i=(1-t^{3s_i})/(1+t^{s_i})$, $b_R=\prod_{i\in R}b_i$ and
+\[
+ P_C=\sum_{R\subseteq C}b_R^{-1}
+      \sum_{T\subseteq R}(-1)^{|R|-|T|}W_T,\qquad
+ \PP(G)=\prod_{C\subseteq K}P_C .
+\]
+By \cite[Proposition 3.2]{MC}, a nonzero monomial product is
+equivalent to $P_C=t^{\sum_{i\in C}m_i}$ for one list of even integers
+$m_i$. Adding the corresponding full turns makes every $W_T$ one.
+At a global minimum this is impossible by \cite[Theorem 1.1]{MC}.
+The question is whether $V_F=1$ and minimality can force it.
+
+\newpage
+\section{What termination gives on a single diagram}
+
+For a knot the finite Jones--Vassiliev expansion \cite[\S3]{CC} is
+\[
+ V(t)=\sum_{j=0}^{3n}u_j t^{-\lfloor j/2\rfloor}(t-1)^j
+\]
+on an $n$-crossing diagram. Through any order $d$, its coefficients
+are equivalent to the Taylor coefficients through $d$ at one by
+unitriangularity. We need only this algebraic change of basis.
+
+\head{The support interval}
+Use $t=v^{-4}$, $\delta=-v^2-v^{-2}$, $\sigma_i=v\id+v^{-1}e_i$,
+with $e_i$ the adjacent cup and cap. A closed bracket gives the
+first circle value one and every further circle value $\delta$.
+A diagram of writhe $w$ uses normalization $(-v^3)^{-w}$.
+For $s_A,s_B$ circles in the all-$v$ and all-$v^{-1}$ states, respectively,
+the Jones exponents are in
+\[
+ \left[(3w-n-2s_A+2)/4,\ (3w+n+2s_B-2)/4\right].
+\]
+Indeed each change from an extreme state costs two powers of $v$
+and adds at most one circle. The interval has length at most $n$
+for a connected projection. More generally, with $p$ connected
+projection components, $s_A+s_B\le n+2p$. Attach the $n$ crossing
+bands to the $s_A$ state disks and cap the resulting $s_B$ boundary
+circles. The closed surface has Euler characteristic at most $2p$.
+The unnormalized reduced bracket thus has $v$-span at most
+$4(n+p-1)$, in one residue class modulo four by the circle parity
+change at each smoothing.
+
+\begin{prop}\label{one}
+For knots in a common specified support interval of length $N$,
+the JVP through order $\max(2,N-4)$ determines the Jones polynomial.
+Alternatively, orders through $d\ge2$ at both $1$ and $-1$ suffice
+if $N\le2d+5$.
+\end{prop}
+\begin{proof}
+A difference $D$ vanishes at both primitive cube roots and at
+$i,-i$ if it vanishes to order at least three at $1$. Indeed the
+values at a primitive cube root are one, and at $i$ are $\pm1$
+\cite[\S2]{KKS}. A nonzero difference $\pm2$ is not divisible by
+$(i-1)^3$ in $\Z[i]$. Hence in the first test the multiplicity
+count is at least $\max(2,N-4)+1+4>N$, and in the second it is
+at least $2d+2+4>N$. Shift by a Laurent unit and count zeros.
+\end{proof}
+
+\head{Application to a proposed motion}
+The required exponents are $m_i=P_{\{i\}}'(1)$, obtained from
+the order-two jets since $b_i'(1)=-3s_i/2$. Reject non-even
+candidates. Inverting the transform gives the model values
+\[
+ W_T^*=\prod_{i\in T}\bigl(1+b_i(t^{m_i}-1)\bigr).
+\]
+These are knot polynomials from plain creations with internal turns
+\cite[\S3]{MC}. Reject any model outside its test diagram's support
+interval. Proposition~\ref{one} now decides equality of all $W_T$
+with their models. The bound uses the actual test diagrams. A long
+motion need not fit the crossing budget of the original knot.
+
+One may instead compare the factors $P_C$ with their target powers
+through the same order $d\ge2$ at both points, after the support check.
+If equality first fails on a minimal subset $C$, inversion gives
+\[
+ W_C-W_C^*=b_C\bigl(P_C-t^{\sum_{i\in C}m_i}\bigr).
+\]
+With $s=|C|$, the orders at $1,-1$ are at least $d+1+s$ and
+$\max(0,d+1-s)$. Their sum is at least $2d+2$. The four extra roots
+in Proposition~\ref{one} again suffice when $N\le2d+5$.
+
+\newpage
+\section{One finite list for every motion}
+
+Put $R=\Z[v^{\pm1}]$, $\rho=1-v^{-4}=1-t$ and
+$b(q)=q+\lfloor q/2\rfloor$. We work on the marked disk with
+the $2q+2$ endpoints of Section 1. A lower diagram gives a row
+acting by reduced bracket gluing against $Z$. We view rows as
+reflected pictures on the same disk as upper cup diagrams. Reflection
+replaces $v$ by $v^{-1}$, which changes $\rho$ by a unit.
+
+\begin{thm}\label{span}
+For each $q\ge1$ there is a finite list $\mathcal G_q$ of allowed
+motions, independent of $Z$ and the actual lower tangle, with the
+following properties.
+\begin{enumerate}
+\item The $R$-span of the terminal rows for $G\in\mathcal G_q$ and
+$T\subseteq K$ contains $\rho^{b(q)}$ times every planar matching.
+\item For a diagram of $Z$ with $c$ crossings in the marked disk,
+the JVP coefficients of these test knots through
+\[
+ \boxed{\quad c+2q+\lfloor q/2\rfloor\quad}
+\]
+determine the exact bracket of $Z$ against every lower diagram.
+In particular they determine $W_T(G)$ and $\PP(G)$ for any
+specified $G$, with no length restriction.
+\item Over $\Z[t^{\pm1}]$ the original $V_F$ belongs to the ideal
+generated by the test values on this finite list. In particular,
+if $V_F=1$, that ideal is the whole ring.
+\end{enumerate}
+\end{thm}
+
+This refines the generic reconstruction of \cite[\S5]{MC} by
+keeping the terminal order fixed and controlling the possible loss
+at $t=1$. The closure ideal using arbitrary planar matchings is
+classical \cite[Theorem 5.1]{PSW}. Here its generators can be chosen
+among knot closures with the smaller switch count.
+There is no bound here on the length of a motion achieving success.
+The input needed to evaluate any candidate is bounded.
+
+\head{The finite list}
+In the reflected picture allow up to $\lfloor q/2\rfloor$
+moves of the following kind. Group three successive nonempty
+intervals of whole objects (posts and traveller) into packets,
+ignoring the objects outside them. Exchange the first two packets
+negatively, make a positive full turn of the last two packets
+in their new positions, and undo the exchange. All motions are
+by translation without internal rotation. This is a pure motion.
+Take all such words, including the empty word, and reflect back
+for the lower tests.
+
+\head{From binary endings to cups}
+Let $H_S$ consist of the standard upper cups on the posts in
+$S$, in their original order, with every omitted post paired
+internally. For $S=\varnothing$ this includes the long arc $EM$.
+At one termination on $(L_i,R_i,M)$ let $d$ cap $L_i,R_i$.
+Before writhe normalization the other ending is
+\[
+ d\sigma_2^{-2s}=v^{-2s}d+(1-t^{-s})d e_2.
+\]
+The second diagram $d e_2$ is the reflected creation, capping
+$R_i,M$ and continuing $L_i$. The coefficient $1-t^{-s}$ is
+associated to $\rho$. Expanding independently at the $q$ sites
+therefore supplies $\rho^q G H_S$ for every allowed word in the
+reflected list. Here and below a motion is written on the left
+of the cups on which it acts.
+
+\newpage
+\section{Opening a cycle in a planar matching}
+
+On six points numbered $0,\ldots,5$ let $H=(01)(23)(45)$ and
+$C=(05)(14)(23)$. Use the two posts $(1,2),(3,4)$ and traveller
+$5$. Let $A$ be the packet move of Section 3 for these three objects.
+With $X=\sigma_2\sigma_1\sigma_3\sigma_2$ we have
+$A=X(\sigma_4\sigma_3^2\sigma_4)X^{-1}$, with rightmost factor
+acting first. The six-point calculation is
+\begin{align}
+ AH={}&(v^4-v^{-4}+v^{-8})H
+   +v^2\rho\,H_{\{1\}}+v^2\rho^2 H_{\{2\}}
+    +\rho^2 H_\varnothing-v^{-6}\rho C .\label{six}
+\end{align}
+For direct verification begin with coefficient one on $H$. For each
+letter $\sigma_i^\epsilon$ in time order, a pairing with $i,i+1$
+already paired is multiplied by $-v^{-3\epsilon}$. Every other
+pairing contributes itself with coefficient $v^\epsilon$ and the
+pairing obtained by joining $i,i+1$ and their former partners with
+coefficient $v^{-\epsilon}$. These are the five coefficients after
+the twelve letters. In particular the first coefficient is
+$t^{-1}-t\rho$.
+
+\begin{center}
+\begin{tikzpicture}[x=.395in,y=.27in, line cap=round]
+\foreach \a in {0,8}{
+ \draw[gray!55] (\a-.25,0)--(\a+5.25,0);
+ \foreach \i in {0,...,5} {
+  \fill[ink] (\a+\i,0) circle(1.6pt);
+  \node[below=1pt] at (\a+\i,0) {$\i$};}}
+\foreach \p in {0,2,4,10}
+  \draw[ink,thick] (\p,0) .. controls + (0,.96) and +(0,.96) .. (\p+1,0);
+\draw[rust,thick] (8,0) .. controls +(0,3.1) and +(0,3.1) .. (13,0);
+\draw[ink,thick] (9,0) .. controls +(0,2) and +(0,2) .. (12,0);
+\node at (2.5,-1.35) {Open configuration $H$};
+\node at (10.5,-1.35) {Closed configuration $C$};
+\end{tikzpicture}
+\end{center}
+
+\begin{lem}\label{opening}
+For any planar matching $p$, $\rho^{\lfloor q/2\rfloor}p$
+is an $R$-linear combination of the $G H_S$ above.
+\end{lem}
+\begin{proof}
+Write $R_0=E$, $L_0=M$ and join $L_i,R_i$ conceptually by short
+edges on the other side of the boundary, including $i=0$. A matching
+pairs every $R_i$ to some $L_{\pi(i)}$ by parity. The cycles of
+$\pi$ form a noncrossing partition in increasing cyclic order.
+Indeed the boundary interval from $R_i$ to $L_{\pi(i)}$ contains
+only complete intervening posts and is internally paired. Thus the
+cycle skips only whole blocks, and cannot return to a skipped post.
+Call the block containing $0$ the main block.
+
+Let $a$ count the other blocks of size at least two, and $h$ the
+sum of their sizes. We show that $\rho^a p$ is generated with at most
+$a$ moves, by induction on $(a,h)$ in lexicographic order. If
+$a=0$ we already have an $H_S$. Otherwise choose an outermost
+nonsingleton block $B$ off the main block, with endpoints
+$i=\min B$ and $j=\max B$. Its interval lies in one gap of the main
+block. Merge $B$ into that block in cyclic order, leaving the other
+blocks unchanged, to obtain $p^\circ$. This operation is planar by
+the outermost choice.
+
+\newpage
+Take the three packets to be the posts $i,\ldots,j-1$, post $j$,
+and all later posts together with $M$. In $p^\circ$ the first packet
+has exactly two legs paired outside it, namely $L_i$ and
+$R_{\max(B\setminus\{j\})}$. The last packet has just one, the
+next main-block left leg or $M$. The preceding main-block right
+leg plays the role of point $0$. With these six effective ends the
+opened diagram is $H$ and the original is $C$. The internal cups
+are carried along without rotation and slide through the packet
+crossings. This proves that \eqref{six} applies with all other
+pairings unchanged.
+
+Solve \eqref{six} for $\rho p$. The two terms using $p^\circ$
+and $A p^\circ$ start with $a-1$ nontrivial blocks off the main
+block and cost at most one further motion. Each remaining term has
+a coefficient divisible by $\rho$. In these three diagrams either
+$j$ is a singleton with $B\setminus\{j\}$ on the main block, or
+$B\setminus\{j\}$ is a separate block with $j$ on the main block,
+or both pieces are separate. Thus $(a,h)$ decreases in each case.
+Multiplication by $\rho^{a-1}$ and induction give the claim.
+Finally $2a\le q$.
+\end{proof}
+
+\section{Recovering all closures}
+
+\begin{proof}[Proof of Theorem~\ref{span}]
+The terminal expansion and Lemma~\ref{opening} give the first
+assertion. For a planar matching $p$ write $B_p$ for its reduced
+bracket gluing to $Z$. We have explicit identities
+\[
+ \rho^{b(q)} B_p=\sum_{G,T} f_{p,G,T}(v) W_T(G),
+ \qquad f_{p,G,T}\in R.
+\]
+The coefficients include the signed writhe monomials converting
+the test polynomials to reduced brackets. They are read from the
+test diagrams. A jet at $t=1$ gives a jet at $v=1$ of the same
+order. Since $\rho$ has a simple zero, input through $c+q+b(q)$
+recovers $B_p$ through $c+q$.
+
+The projection of $Z$ closed by $p$ has $c$ crossings and at most
+$q+1$ components, since $Z$ consists of $q+1$ arcs. The bracket
+interval in Section 2 has length at most $4(c+q)$ in $v$. Its
+residue class modulo four is known from the all-$v$ state. There
+are at most $c+q+1$ possible exponents. The first $c+q+1$ values
+of $(v\,d/dv)^j$ at one determine their coefficients by Vandermonde
+inversion. Expanding an arbitrary lower tangle in planar matchings
+now gives its gluing exactly. This includes any longer motion.
+
+Let $\mathcal I$ be the ideal generated by the finite test knots
+over $\Z[t^{\pm1}]$. Expanding the original lower diagram gives
+$\rho^{b(q)} V_F\in\mathcal I R$. Taking the component in degree
+zero modulo four in $v$ puts the same element in $\mathcal I$.
+In the quotient by $\mathcal I$, $\rho$ is invertible since
+$W_\varnothing=V_I=1+\rho f$ for a Laurent polynomial $f$.
+Hence $V_F\in\mathcal I$. The same argument over $R$ gives
+equality with the reduced bracket closure ideal, since each test
+is itself a closure.
+\end{proof}
+
+\newpage
+\head{Relating the budget to the original drawing}
+The integer $c$ counts crossings in an upper tangle drawing. One
+can use any disk chart for the marked boundary. A change of chart
+acts invertibly on the matching module over $R$ by carrying tangles
+by the boundary map and expanding the crossings. Thus the inclusion
+of $\rho^{b(q)}$ times the module is unchanged. The list of test knots
+is still taken with the original marking.
+
+Here is one coarse bound from an $n$-crossing host diagram. Project
+the upper part from above with its cut endpoints on a plane below
+it. Completed switches retain their ordinary crossing picture.
+In each live switch disk, the endpoints are the two ends of the
+first arc cut short, since its second visit has been omitted. There
+are at most $n$ crossings in this interior drawing. The exterior
+return comes straight from the root. With $q+1$ arcs, subdivision
+at all crossings gives at most $2n+q+1$ planar edges. Route the
+$2q+2$ endpoints to the outside behind the drawing, using disjoint
+parallel tracks along a tree dual to the faces. To construct the
+tracks, root a dual spanning tree in the exterior face, attach
+each endpoint in an incident sector, and thicken the tree. Within
+each face connect the incoming groups to the outgoing edge in
+their planar order. The boundary order can be chosen at the exit.
+Each track crosses each original edge at most once. The tracks
+are extensions in a boundary collar, so this just chooses a disk
+chart. In particular one may take
+\[
+ c\le n+(2q+2)(2n+q+1).
+\]
+No simultaneous minimality of the upper drawing and the original
+knot diagram is assumed.
+
+\head{A restriction at every cut}
+If $V_F=1$, the test values cannot have a common nonzero root over
+any field, including in positive characteristic. Their values at
+$-1$ have greatest common divisor one. At width one the finite
+list needs only the identity motion, so in particular
+\[
+ (V_I,V_{I\cup K})=\Z[t^{\pm1}]
+\]
+when one uses the original descending lower paths with $J$ omitted
+as reference. Indeed a common pure motion can be absorbed into the
+upper diagram, since it acts by an automorphism of the matching
+module. At any width a common such change of reference is allowed.
+
+\head{Why the ideal condition is insufficient}
+On the standard positive three-braid $(\sigma_1\sigma_2)^5$ for
+$T(3,5)$, start at the top left. Number crossings and visits from
+zero. The switched intervals for crossings $3,4,5,9$ are
+$[2,9],[3,16],[10,17],[6,13]$. The diagram realizes ascending number
+four by \cite[Theorem 2.9]{Oz}. The only eligible gap is before visit
+10, with $I=\{3\}$, $J=\{5\}$ and two nested live intervals.
+The original lower paths with $J$ omitted give the two values
+\[
+ f=V_I=t+t^3-t^4,\qquad
+ g=V_{I\cup\{4\}}=t^2+t^4-t^5+t^6-t^7.
+\]
+The descending braid has signs $+++---+++-$. For these and the
+examples below, one may check each closure with exponent sum $w$
+by \cite{Bir}
+\[
+ V_{\widehat\beta}=(-t^{1/2})^w(t+t^{-1}+\operatorname{tr}\psi(\beta)),\quad
+ \psi(\sigma_1)=\begin{pmatrix}-t&1\\0&1\end{pmatrix},\quad
+ \psi(\sigma_2)=\begin{pmatrix}1&0\\t&-t\end{pmatrix}.
+\]
+Since $g-tf=t^6(1-t)$ and $f(1)=1$, they generate the unit ideal.
+Yet the fixed empty factor $f\ne1$ forbids success for every motion.
+Here $V_F=t^4+t^6-t^{10}$, so the example tests only the ideal
+condition together with ascending minimality.
+
+\newpage
+\section{Exact Jones units on a fixed diagram}
+
+\begin{prop}\label{fixed}
+There are reduced diagrams of the unknot with $14+12k$ crossings,
+$k\ge0$, whose least number of switches over all roots and directions
+of that diagram is $r=4+2k$. At a minimizing basing the only eligible
+gap has width $r-2$, and no motion succeeds there.
+\end{prop}
+\begin{proof}
+Use $x=\sigma_1$, $y=\sigma_2$, $X=x^{-1}$, $Y=y^{-1}$ and the word
+\[
+ w=yyXyXXyXXYxyxx .
+\]
+Cycle the first four letters to the end. The braid relation and
+cancellation give
+\[
+ X^2yX^2Yxyx^2y^2Xy
+ =X^2yXyxy^2Xy=X^2y^2xyXy=X^2yxy^2=Xyxy=yx.
+\]
+For instance use $XYx=yXY$ in the first step and $Xyx=yxY$
+in the second. The closure of $yx$ is the unknot.
+
+Start at the top left and advance by $g$ visits. For $0\le g<28$
+the forward switch counts, in order, are
+\[
+ (8,7,8,7,8,7,6,5,4,5,6,5,6,5,6,5,6,7,8,7,8,7,8,7,8,9,8,9).
+\]
+They can be read by adding one when the root passes an overpass
+and subtracting one at an underpass. Reversal replaces every count
+by its complement in 14. Thus only the forward gap $g=8$ minimizes.
+Here the switches $1,4,7,3$ have intervals respectively
+\[
+ [2,11],\ [4,13],\ [6,23],\ [12,21].
+\]
+Only the gap before visit 12 is eligible, with $I=\{1\}$ and
+$J=\{3\}$. The descending word is
+$yYXYxXyxXYxyxx$. Switching just $1$ or just $3$ gives
+$V_I=V_J=t+t^3-t^4$ by the preceding formula. Either empty factor
+therefore obstructs success on its side.
+
+\begin{center}
+\begin{tikzpicture}[x=.225in,y=.22in,line cap=round]
+\draw[gray!65,->] (0,0)--(24,0);
+\foreach \a/\b/\h/\name/\col in {2/11/1.1/1/rust,4/13/2.25/4/ink,6/23/3.4/7/ink,12/21/1.1/3/rust}{
+\draw[\col,thick,rounded corners=2pt] (\a,0)--(\a,\h)--(\b,\h)--(\b,0);
+\foreach \p in {\a,\b} {
+ \fill[\col] (\p,0) circle (1.5pt);
+ \node[below=1pt,text=\col] at (\p,0) {$\name$};}}
+\draw[rust,thick,densely dashed] (11.5,-.25)--(11.5,3.9) node[above] {cut};
+\end{tikzpicture}
+
+The labels are crossing numbers. The horizontal coordinate counts visits.
+\end{center}
+
+Now prepend $(D_0D_1)^k$, where
+\[
+ D_0=yXYXyx,\qquad D_1=yxYXYx .
+\]
+Both are identity braids by $XYX=YXY$. At the inherited root
+just before the first visit to old crossing 13, the three top
+positions of the inserted braid are visited in order middle, right,
+left. The three passes through a single twelve-letter block have
+over/under strings
+\[
+ ++++++++,\qquad -+-+----,\qquad ----+-+- .
+\]
+\newpage
+The block starts with two switches, at positions 7 and 10, numbered
+from zero. As the root passes its three strings the contribution
+goes from 2 to 10 to 6 to 2 and stays between the adjacent endpoint
+values on each pass. Hence it always contributes at least two
+switches, also in reverse since the block has twelve crossings.
+Forgetting the new visits gives an old gap, so the total minimum
+is at least $4+2k$. The inherited root attains equality and is
+unique, as no new visit splits that old gap.
+
+Retain the old labels and write $C$ for the list of the $2k$ new
+switches in block order. Their two passes have the same order.
+The switched visit sequence is
+\[
+ 1,\ 4,\ 7,\ C,\ 1,\ 3,\ 4,\ C,\ 3,\ 7.
+\]
+The second $1$ and first $3$ remain consecutive visits. Thus the
+unique eligible gap again separates these visits and has width
+$2+2k$. In each of the two side tests with no live switches the
+inserted blocks revert to $D_0D_0$. They cancel, preserving both
+nonconstant side values.
+
+Finally, the old chord interlacement graph is connected. Crossing
+2 interlaces all other old crossings except $4,5,10$, each of which
+interlaces 0, as does 2. Each new chord joins two of the three
+inserted passages. In the cyclic order of top positions left,
+middle, right, the old strand sections between successive passages
+contain one endpoint of old crossing 2 for the first two sections,
+or one endpoint of old crossing 3 for the last. Thus every new chord
+interlaces an old chord. No chord is isolated, so the diagram has
+no nugatory crossing.
+\end{proof}
+
+\head{What remains}
+Proposition~\ref{fixed} combines the exact identity $V_F=1$, full
+termination on the diagram, and minimization over its basings. Its
+knots have ascending number zero. The torus example realizes its
+knot's ascending number and satisfies the unit ideal condition, but
+has $V_F\ne1$. Neither is a global minimum among nontrivial Jones
+units. Theorem~\ref{span} recovers the data needed to evaluate any
+motion. A Laurent combination equal to one does not provide a
+single motion making every adjusted closure one. We have no proof
+of existence of such a motion, or of an eligible gap in the
+common-intersection case. By \cite[Corollary 2.2]{Min} the full
+proposed implication would establish Jones unknot detection.
+
+\head{Checks}
+The accompanying \texttt{JVP\_terminal\_check.py} verifies the
+packet formula on all outermost block choices in all 624 planar
+matchings through $q=6$, giving 573 openings. It checks the
+three-braid examples by direct bracket closure, including the
+switch counts, gaps and side polynomials for $0\le k\le8$.
+
+\begingroup\small\raggedright
+\begin{thebibliography}{9}
+\bibitem{Bir} J. S. Birman, \emph{On the Jones polynomial of closed
+3-braids}, Invent. Math. \textbf{81} (1985), 287--294.
+\bibitem{CC} A. Carmi and E. Cohen, \emph{On trivial Jones--Vassiliev
+polynomials}, \href{https://arxiv.org/abs/2606.22410}{arXiv:2606.22410}, \S3.
+\bibitem{KKS} T. Kanenobu, K. Kishimoto and T. Sumi,
+\emph{Jones polynomial of a knot with small span}, Kobe J. Math.
+\textbf{42} (2025), 25--31.
+\bibitem{Oz} M. Ozawa, \emph{Ascending number of knots and links},
+\href{https://arxiv.org/abs/0705.3337}{arXiv:0705.3337}.
+\bibitem{PSW} J. H. Przytycki, D. S. Silver and S. G. Williams,
+\emph{3-Manifolds, tangles and persistent invariants},
+Math. Proc. Cambridge Philos. Soc.,
+\href{https://arxiv.org/abs/math/0405465}{arXiv:math/0405465}.
+\bibitem{MC} \emph{Geometric descent at cuts of arbitrary width in the
+shadow cube}, \href{https://github.com/crypsis3301/Jones-Vassiliev-Polynomial/tree/main/Detection/09-multiple-cuts}{companion draft 09}.
+\bibitem{Min} \emph{Minimality and the monomial cut criterion},
+\href{https://github.com/crypsis3301/Jones-Vassiliev-Polynomial/tree/main/Detection/10-minimality}{companion draft 10}.
+\end{thebibliography}
+\endgroup
+\end{document}

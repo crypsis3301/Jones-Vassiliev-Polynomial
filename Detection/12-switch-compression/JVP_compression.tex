@@ -1,0 +1,496 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amssymb,lmodern,microtype,geometry,xcolor,booktabs}
+\geometry{letterpaper,textwidth=6.45in,textheight=9.4in,centering,headsep=17pt}
+\definecolor{ink}{HTML}{19526C}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,
+pdftitle={Switch compression and a sublinear Jones test}]{hyperref}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\head}[1]{\par\medskip\noindent\textbf{#1.}\enspace}
+\DeclareMathOperator{\ord}{ord}
+\DeclareMathOperator{\spn}{span}
+\linespread{1.045}
+\setlength{\parskip}{2pt plus 0.5pt}
+\raggedbottom
+\title{Switch compression and a sublinear Jones test}
+\date{}
+\begin{document}
+\begin{abstract}
+On a based diagram with $n$ crossings and at most $r$ switches from
+descending, the first $O_r(n^{3/4})$ Jones--Vassiliev coefficients
+suffice to test the identity $V=1$. We cut the projection along a tree
+and encode the descending portions by $O_r(\sqrt n)$ powers of simple
+loops. After clearing fixed denominators the resulting bracket has
+subexponential coefficient norm. We apply the same bound to the
+monomial criterion at a prescribed cut. Using a finite family of
+reference closures gives an input order bound independent of the
+length of any subsequent motion.
+\end{abstract}
+\maketitle
+\section{The statement and the multiplicity estimate}
+
+Traverse an oriented knot diagram from a specified root. At every
+crossing first met as an underpass record a \emph{switch}. Changing
+all recorded crossings gives a descending diagram. Normalize the
+Jones polynomial $V$ by $V_{\mathrm{unknot}}=1$.
+
+\begin{thm}\label{main}
+For every fixed $r$ there is a constant $C_r$ such that every
+based diagram with $n\ge1$ crossings and at most $r$ switches satisfies
+\[
+ V=1\qquad\text{or}\qquad \ord_{t=1}(V-1)\le C_r n^{3/4}.
+\]
+This holds simultaneously for all subsets of the recorded switches
+retained relative to descending.
+\end{thm}
+
+The two bounds on the diagram are simultaneous. Taking the minimum
+crossing number and the minimum switch count on different diagrams
+would require another argument. In the finite expansion \cite[\S3]{CC}
+\[
+ V(t)=\sum_{k\ge0}u_k t^{-\lfloor k/2\rfloor}(t-1)^k ,
+\]
+each basis element has leading coefficient one in order $k$ at $1$.
+Thus testing $u_1,\ldots,u_{\lceil C_r n^{3/4}\rceil}$ suffices for
+the polynomial identity. This is a bound on the first possible
+witness to $V\ne1$. Higher nonzero coefficients may occur.
+
+\head{The analytic input}
+For a nonzero integral Laurent polynomial $P$ let $N=\spn P$ denote
+the difference of its largest and smallest exponents. Let $\|P\|_1$
+be the sum of the absolute coefficients. With $m=\ord_1 P$ we have
+\begin{equation}\label{kras}
+ m^2\le(2N+1)\log\|P\|_1 .
+\end{equation}
+Indeed shift by a monomial to obtain $\sum_{i=0}^N a_i v^i$ with
+$|a_0|\ge1$. For $m\ge1$, Krasikov's Theorem 3, (13) \cite{Kra},
+applied to the monomial basis at one gives
+\[
+ \|P\|_1^2\ge\sum_i |a_i|^2
+ \ge |a_0|^2\frac{(N-m)!(N+m)!}{N!^2}
+ \ge\exp(2m^2/(2N+1)).
+\]
+The basis hypothesis holds since the $k$th derivatives at one are
+falling factorials of the exponent, of degree $k$. For $m=0$ the
+claim follows from integrality.
+
+\newpage
+\section{A tree on the projection sphere}
+
+Suppose there are $s$ switches, $1\le s\le r$. Excise small open
+disks about the root and the $s$ switches, disjoint and meeting
+only their prescribed branches. In the remaining planar surface
+$\Sigma$ the traversal consists of $2s+1$ directed proper arcs.
+Their interiors have $n-s$ ordinary double points in total, including
+self-intersections. Mark their endpoints on the boundary circles.
+
+\begin{lem}\label{tree}
+Up to an orientation preserving homeomorphism of the marked surface,
+the arcs can be described up to individual homotopy relative to their
+endpoints by a finite list of types depending only on $r$, together
+with $O_r(\sqrt n)$ powers of based simple loops from a fixed finite
+list for each type. The sum of the absolute exponents is $O_r(n)$.
+\end{lem}
+\begin{proof}
+Choose an embedded tree $T$ with one leaf on each boundary circle
+away from the marks, no other leaves, and interior in the interior
+of $\Sigma$. Require transverse intersections with the arcs, away
+from their double points and the vertices of $T$. Minimize the number
+of such intersections, called hits. Suppress degree-two vertices.
+There are at most $2s-1$ edges.
+
+The minimum number of hits is $O_r(n)$. The arcs subdivide $\Sigma$
+into $O_r(n)$ regions, since cutting at the double points leaves
+$O_r(n)$ pieces. Connect points near each inner boundary to a point
+near the outer one along simple paths of the dual adjacency graph
+of the regions. Each path costs $O_r(n)$ hits. Realize the paths in
+general position, with short end segments to the boundary points.
+Subdivide their union at mutual intersections, take a spanning tree
+and prune extraneous leaves. This gives a competitor.
+
+On each arc read the successive hit edges in order. Suppose two
+consecutive hits $x,y$ are on different edges. Let $h$ count
+preimages of double points strictly between them on that arc.
+The tree path from $x$ to $y$ has a first branch vertex $z$ after
+$x$. We claim that the open tree segment $xz$ has at most $h+4$
+hits. Delete its interior and join $x$ directly to $y$ beside the
+intervening arc segment. The latter has interior disjoint from $T$.
+More precisely, take a sufficiently close parallel copy, bending
+near each endpoint on the side from which the segment meets the
+tree. Outside small disjoint crossing disks and the endpoint disks
+the copy misses the arcs. Each passage through a crossing disk costs
+at most one intersection with the other branch. At the endpoints
+at most two extra crossings per disk suffice. Erase self-loops of
+the copy and smooth in small neighborhoods away from the arcs.
+The new simple connector meets $T$ only at its ends. It joins the
+two components left by deletion. Prune any new interior leaves and
+perturb near the joins. Minimality proves the claim.
+
+Put $R=\lceil\sqrt n\rceil$. For $h\le R$, $x$ is among the first
+or last $R+5$ hits of its edge. All such changes number at most
+$2(2s-1)(R+5)$. The other changes number at most $2(n-s)/R$ since
+the open arc segments are disjoint in the parameter. Including the
+initial runs on the arcs gives $O_r(\sqrt n)$ maximal runs of a
+single edge.
+
+Cutting along $T$ gives a disk. Indeed a neighborhood of the tree
+and the capped boundary disks is itself a disk in the sphere.
+Choose a basepoint off the tree in the cut disk. Insert paths to
+and from this point between successive hits. All choices are
+homotopic there. Crossing one edge gives a based loop, simple
+because paths to the two copies of the hit may be chosen with
+disjoint interiors. Moving the hit along the edge preserves its class.
+Reversing the crossing gives its inverse. Thus each run becomes
+one integral power, with the asserted total exponent bound.
+The remaining paths just connect marked endpoints to the basepoint.
+The planar tree, cyclic orders at vertices, marked boundary orders
+including the leaves, and traversal data have finitely many types.
+Matching boundary data on the cut disks extends to a homeomorphism
+of the disks, which glues to the required homeomorphism.
+\end{proof}
+
+\section{From paths to knot diagrams}
+
+\head{Why homotopy suffices}
+Use the root disk as the exterior, with a return strand there.
+Between visits to the switch disks the moving strand, called the
+traveller, descends strictly in height. At intersections outside
+the disks the earlier branch is above the later one as required.
+At each switch give the first branch a narrow downward and upward
+detour inside its disk, with its bottom join below the time of
+the second visit. The second branch passes over the join. This is
+obtained by lowering a short portion of the first branch below
+the second inside the cylinder, realizing the required underpass.
+The two vertical legs between visits are called a post. This local
+model is also described in \cite[\S2]{Two}. With the switch restored
+to descending one simply omits the detour.
+
+At a height between visits only the traveller and fixed vertical
+strands are present. A homotopy of one arc in $\Sigma$ gives an
+isotopy of that portion of the knot by assigning strictly decreasing
+height along the arc throughout the homotopy. Its interior avoids
+the cylinders and the exterior return. Different arc interiors use
+disjoint height ranges. An orientation preserving homeomorphism
+from Lemma~\ref{tree} extends across the disks respecting the local
+marks and acts on every level sphere. This preserves knot type,
+since orientation preserving homeomorphisms of the sphere are
+isotopic to the identity. Standard local pictures can therefore
+be fixed once for each type, including the order of the post legs.
+
+\begin{cor}\label{count}
+For fixed $r$ the number of knot types represented by diagrams
+with at most $n$ crossings and at most $r$ switches is at most
+$\exp(O_r(\sqrt n\log(n+2)))$.
+\end{cor}
+\begin{proof}
+The finite choices of types, endpoints and local crossings, followed
+by $O_r(\sqrt n)$ letters with a bounded alphabet and exponents
+of size $O_r(n)$, determine the knot. Zero switches give the unknot.
+\end{proof}
+
+\head{One simple loop}
+Each loop in Lemma~\ref{tree} moves the traveller about a collection
+of fixed vertical strands, omitting posts absent at that height.
+If there are $h$ enclosed strands, the braid of this motion is, up
+to a fixed change of positions, the product
+\begin{equation}\label{motion}
+ F_{h+1}F_h^{-1},
+\end{equation}
+or its inverse. Here $F_a$ is a positive full twist on $a$ strands,
+$F_0=F_1=\id$. To see this, carry the simple loop to a circle with
+the enclosed points in a smaller concentric disk. Rotate the whole
+configuration inside the circle once while counter-rotating the
+inside cluster about the same center. This fixes the cluster and
+moves the traveller around the circle. The two rotations can be
+performed successively by deforming their time parameters. The
+outer twist commutes with the inner one, so a $k$th power uses
+just two signed twist powers. The changes of positions and their
+inverses are chosen from a finite list since the loop types and
+subsets of present posts are finite.
+
+\newpage
+\section{Clearing the twist denominators}
+
+Use the bracket variable $v$, with $t=v^{-4}$, a circle factor
+$\delta=-v^2-v^{-2}$, and braid generator
+$\sigma_i=v\id+v^{-1}e_i$ where $e_i$ is the adjacent cup and
+cap. Writhe normalization is a signed monomial \cite{Kau}.
+In the Temperley--Lieb algebra on $a$ strands use the basis of
+planar matchings of the top and bottom endpoints. Composition
+stacks matchings and removes closed circles with factor $\delta$.
+
+\begin{lem}\label{twist}
+For each fixed $a$ there is a nonzero Laurent polynomial
+$d_a\in\Z[v^{\pm1}]$ such that all coefficients of $d_a F_a^k$
+in the matching basis are integral Laurent polynomials of bounded
+$\ell^1$ norm, uniformly over $k\in\Z$.
+\end{lem}
+\begin{proof}
+Filter the matching space by at most $j$ strands joining top to
+bottom, for $j=a,a-2,\ldots\ge0$. Multiplication cannot increase
+this number. On the quotient of exact through degree $j$, left
+multiplication by $F_a$ has scalar
+\[
+ \lambda_j=v^{j(j+2)-3a}.
+\]
+Indeed an adjacent return pair at the top of a matching pulls
+through a full twist with factor $v^{-6}$ and leaves the full twist
+on the other strands. The pair travels as a bundle around the
+remaining strands, and its closing arc slides back along the bundle
+cancelling the outward and returning crossings in pairs. Its two
+internal crossings contribute $(-v^{-3})^2$ by
+$\sigma_i e_i=-v^{-3}e_i$. Repeat on innermost pairs. On the $j$
+remaining strands the only term preserving through degree uses
+$v\id$ at each of $j(j-1)$ crossings. Multiplying the factors
+gives the displayed scalar.
+
+Consequently $\prod_j(F_a-\lambda_j\id)=0$ since each successive
+factor lowers the filtration. The roots are distinct over $\Q(v)$.
+Lagrange interpolation, also valid for negative powers because all
+roots are nonzero, gives
+\[
+ F_a^k=\sum_j\lambda_j^k
+       \prod_{\ell\ne j}\frac{F_a-\lambda_\ell\id}{\lambda_j-\lambda_\ell}.
+\]
+Take $d_a$ to be the product of the pairwise differences in any
+fixed order. Only the monomial shifts $\lambda_j^k$ vary with $k$.
+\end{proof}
+
+\begin{prop}\label{norm}
+For any diagram as in Theorem~\ref{main} there is a nonzero
+$D\in\Z[v^{\pm1}]$ with
+\[
+ \spn D=O_r(\sqrt n),\qquad
+ \|D\|_1+\|D V(v^{-4})\|_1\le\exp(O_r(\sqrt n)).
+\]
+\end{prop}
+\begin{proof}
+By Lemma~\ref{tree} and \eqref{motion} use $O_r(\sqrt n)$ full
+twist powers and fixed connecting tangles. At any level there are
+at most $2r+2$ strands including the exterior return. Multiply
+the corresponding $d_a$ for the powers to get $D$. Every cleared
+piece has bounded coefficient norm by Lemma~\ref{twist} and the
+finite choice of connectors. In stacking two matching expansions,
+each pair of terms produces one matching and at most $2r+2$
+circles, costing at most $2^{2r+2}$ in norm. On closure one circle
+is assigned value one. Summing absolute coefficients therefore
+costs at most a constant per piece. A writhe correction does not
+change this norm. The same product estimate gives the bounds on
+$D$ itself.
+\end{proof}
+
+\newpage
+\section{Testing identities}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+In the original diagram each bracket state has at most $n+1$
+circles, as smoothing a double point increases component count
+by at most one. The smoothing weights have exponents bounded
+in absolute value by $n$, the circles add at most $2n$, and writhe
+normalization adds at most $3n$. Hence $V(v^{-4})$ has exponents
+in $[-6n,6n]$. If $V\ne1$, apply \eqref{kras} to the nonzero
+integer Laurent polynomial
+\[
+ P(v)=D(v)(V(v^{-4})-1).
+\]
+Its span is at most $12n+O_r(\sqrt n)$ by the original diagram.
+Its log norm is $O_r(\sqrt n)$ by the compressed presentation.
+Thus $\ord_{v=1}P=O_r(n^{3/4})$. Since $v^{-4}-1$ has a simple
+zero at one, the order of $V-1$ there is no greater. The argument
+applies to every subset because the same projection has at most
+$r$ switches in each case.
+\end{proof}
+
+\head{The monomial test}
+At a traversal gap separate switches into those visited twice,
+once and zero times. Denote the once-visited set by $K$.
+In the test of \cite[\S1]{MC}, omit the unvisited switches,
+apply a prescribed pure motion $G$ of the open posts and traveller,
+and terminate the posts in reverse order of first visit. Take
+$W_T$ to be the Jones polynomial with switched endings exactly on
+$T\subseteq K$. Use one common projected test diagram with $N\ge1$
+crossings and at most $r$ switches, counting the crossings used to
+implement $G$. The signs $s_i=\pm1$ of the switched terminations
+are fixed. Set
+\[
+ b_i=\frac{1-t^{3s_i}}{1+t^{s_i}},\quad
+ \Delta_R W=\sum_{T\subseteq R}(-1)^{|R|-|T|}W_T,\quad
+ P_C=\sum_{R\subseteq C}\frac{\Delta_R W}{\prod_{i\in R}b_i}.
+\]
+The monomial criterion \cite[Proposition 3.2]{MC} says that
+$\prod_{C\subseteq K}P_C$ is a nonzero rational multiple of a
+power of $t$ exactly when $P_C=t^{\sum_{i\in C}k_i}$ for all $C$
+and some even integers $k_i$. We use this criterion as input.
+
+\begin{cor}\label{test}
+For fixed $r$, the criterion for this completion is decided by
+the Jones jets through order $\lceil C'_r N^{3/4}\rceil$ of the
+$W_T$, for a suitable constant $C'_r$.
+\end{cor}
+\begin{proof}
+The singleton exponents are forced to be $k_i=P_{\{i\}}'(1)$.
+Indeed $P_{\{i\}}=W_\varnothing+(W_{\{i\}}-W_\varnothing)/b_i$,
+with $b_i'(1)=-3s_i/2$. Knot polynomials have value one and
+derivative zero at one. A non-even candidate rules out success.
+We have $|k_i|\le N$ by the quadratic formula in Section~7. For $C\subseteq K$, put $B_C=\prod_{i\in C}(1-t^{3s_i})$.
+The desired identity is equivalent to the vanishing of
+\[
+ H_C=\sum_{R\subseteq C}\Delta_R W
+   \prod_{i\in R}(1+t^{s_i})B_{C\setminus R}
+    - B_C t^{\sum_{i\in C}k_i}.
+\]
+Each $H_C(v^{-4})$ has exponents $O_r(N)$ in absolute value.
+Multiply it by the product of the denominators in
+Proposition~\ref{norm} for all $W_T$. There are at most $2^r$
+such polynomials, so the cleared span is $O_r(N)$ and the log norm
+is $O_r(\sqrt N)$ if the result is nonzero. Inequality~\eqref{kras}
+then bounds the order of every nonzero $H_C$ by $O_r(N^{3/4})$.
+The formulas require only multiplication and addition of jets
+after determining the singleton exponents from order two.
+\end{proof}
+
+\newpage
+\newpage
+\section{A sublinear input bound for all motions}
+
+The cost of evaluating a long candidate motion directly in
+Corollary~\ref{test} depends on its own diagram. A different use
+of the estimate removes this dependence from the input data.
+
+\begin{lem}\label{compare}
+For two knots admitting diagrams with at most $n$ crossings and at
+most $r$ switches on each such diagram, either their Jones polynomials
+are equal or the order of their difference at one is $O_r(n^{3/4})$.
+\end{lem}
+\begin{proof}
+For positive $n$, take denominators $D_1,D_2$ as in
+Proposition~\ref{norm}, using $D_i=1$ for a crossingless knot.
+The nonzero polynomial $D_1D_2(V_1-V_2)$ in $v$ has span
+$O_r(n)$ and log norm $O_r(\sqrt n)$ by the same two estimates.
+Apply \eqref{kras}. The case $n=0$ is immediate.
+\end{proof}
+
+\begin{thm}\label{all}
+Fix $r$ and an eligible cut in an $n$-crossing based diagram with
+at most $r$ switches. One can choose a list of $O_r(1)$ test knots,
+each with fewer switches than the original diagram, such that their
+JVP coefficients through order $O_r(n^{3/4})$, together with the
+test markings and writhe corrections, determine $W_T(G)$ and
+$\mathcal P(G)=\prod_C P_C(G)$ for every specified motion $G$.
+The input order bound is independent of the length of $G$.
+\end{thm}
+\begin{proof}
+Use the finite list of packet motions of \cite[Theorem 3.1]{Term}.
+Its size depends only on the width. We first justify a choice of
+coordinates at the cut in which every reference test has one
+presentation with $O_r(n)$ crossings and fewer switches.
+
+Keep the upper traversal. In the projection sphere mark disjoint
+small disks for the root, the cut point, and the switched crossings,
+with the branch endpoints marked on their rims. Connect these disks
+by a tree in the complement of their interiors, meeting the upper
+arcs $O_r(n)$ times. The dual-graph construction in
+Lemma~\ref{tree} applies without minimization. Cut along that tree.
+There are only finitely many types of marked cut disks if one records
+the tree and boundary marks and forgets the hits of the upper arcs.
+For each type fix a standard placement of the live posts and traveller,
+with the prescribed ordering of the legs. Changing this placement
+transports all motions and the boundary marking together.
+
+For these fixed placements realize the reference motions and
+terminations by descending traveller paths via
+\cite[Lemma 2.1]{MC}. Perturb the finitely many paths to avoid
+unused disks and cross the reference tree transversely, so they
+have $O_r(1)$ pieces in the cut disk. Each piece may run just inside
+the disk boundary between its endpoints. Indeed this preserves its
+homotopy in the cut disk. Use separate parallel tracks with short
+connections at their ends, arranged with $O_r(1)$ mutual crossings.
+Pull the paths back to the actual cut disk. In a sufficiently thin
+collar, the upper arcs consist only of end segments at the boundary
+marks and at the two copies of each tree hit. A track crosses at
+most $O_r(n)$ such segments. The paths therefore add $O_r(n)$
+crossings in all. The local pictures at the marked disks cost
+$O_r(1)$ more. Every extra crossing is descending because of the
+assigned heights. Omitting the unvisited switches makes the switch
+count strictly smaller.
+
+Lemma~\ref{compare} determines each reference polynomial within
+these bounds. One may, for example, enumerate the finite diagrams
+within the bounds and compare their jets. The exact linear gluing
+identities of \cite[Theorem 3.1]{Term} now determine all the desired
+values, without requiring a crossing bound on the new motion.
+\end{proof}
+
+\newpage
+\section{Scope and verification}
+
+\head{The quadratic estimate}
+For completeness, let $\epsilon_i$ be the writhe signs in the
+diagram. Write $i\sim j$ if the visits alternate along the knot.
+The coefficient $u_2$ is a constant on the shadow plus
+$-\tfrac34\sum_{i\sim j}\epsilon_i\epsilon_j$, counting unordered
+pairs \cite[\S3]{Two}. Indeed, in the convention
+\[
+ V_+-V_-=(t^2-1)V_-+t(t^{1/2}-t^{-1/2})V_0 ,
+\]
+every difference gains one order. At one an $\ell$-component link
+has value $(-2)^{\ell-1}$ by crossing changes and unlink normalization.
+The linear term for a knot is unchanged by every crossing change
+and therefore zero. Two differences at second order give
+$4-4-4+(-2)^{\ell-1}$, where $\ell$ after both oriented smoothings
+is one for alternating visits and three otherwise. Thus the mixed
+difference is $-3$ or zero respectively. Triple differences vanish
+at this order, and mirror symmetry excludes linear sign terms.
+Consequently a single switch changes $u_2$ by at most
+$3(N-1)/2$, proving the bound on $k_i$.
+
+\head{Interpretation}
+Theorem~\ref{all} bounds the order of the input on the reference
+knots. It does not bound the Taylor order of a test computed
+directly on an arbitrarily long motion, the length of a successful
+motion, or the time needed to search for one. The single original
+Jones value does not supply the reference jets in this argument.
+Global minimality of a hypothetical Jones counterexample would
+detect the unknot on smaller switch counts once the terminal
+identities are known \cite{Min}. Producing those identities
+remains open. The constants here are existence bounds and have
+not been optimized for computation.
+
+\head{Checks}
+The accompanying \texttt{JVP\_compression\_check.py} verifies the
+factorial inequality on 19,682 polynomials of degrees one through
+nine with constant term one, coefficients in $\{-1,0,1\}$ and
+nonzero top coefficient. It computes full twists on two through
+six strands by stacking individual bracket generators on the
+identity matching. For each strand count it checks the annihilating
+polynomial, the interpolation formula with cleared denominators for
+powers $-3,-1,0,1,2,5$, and the traveller identity \eqref{motion}.
+These are checks of conventions and elementary identities.
+The geometric bound on runs is proved in Lemma~\ref{tree}.
+
+\begingroup\small
+\begin{thebibliography}{9}
+\bibitem{CC} A. Carmi and E. Cohen, \emph{On trivial Jones--Vassiliev
+polynomials}, \href{https://arxiv.org/abs/2606.22410}{arXiv:2606.22410},
+\S3.
+\bibitem{Kau} L. H. Kauffman, \emph{State models and the Jones
+polynomial}, Topology \textbf{26} (1987), 395--407.
+\bibitem{Kra} I. Krasikov, \emph{Multiplicity of zeros and discrete
+orthogonal polynomials}, \href{https://arxiv.org/abs/math/0204317}{arXiv:math/0204317},
+Theorem 3, equation (13).
+\bibitem{Two} \emph{Two switches from a descending diagram and the
+logarithmic limit}, \href{https://github.com/crypsis3301/Jones-Vassiliev-Polynomial/tree/main/Detection/08-two-switches}{companion draft 08}.
+\bibitem{MC} \emph{Geometric descent at cuts of arbitrary width in the
+shadow cube}, \href{https://github.com/crypsis3301/Jones-Vassiliev-Polynomial/tree/main/Detection/09-multiple-cuts}{companion draft 09}.
+\bibitem{Min} \emph{Minimality and the monomial cut criterion},
+\href{https://github.com/crypsis3301/Jones-Vassiliev-Polynomial/tree/main/Detection/10-minimality}{companion draft 10}.
+\bibitem{Term} \emph{Finite Jones data at a traversal cut},
+\href{https://github.com/crypsis3301/Jones-Vassiliev-Polynomial/tree/main/Detection/11-terminal-tests}{companion draft 11}.
+\end{thebibliography}
+\endgroup
+\end{document}
