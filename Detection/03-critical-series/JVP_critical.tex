@@ -1,0 +1,334 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amssymb,lmodern,microtype,geometry,booktabs,xcolor}
+\geometry{letterpaper,textwidth=6.35in,textheight=9.24in,centering,headsep=17pt}
+\definecolor{ink}{HTML}{19526C}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdftitle={Unknot faces and the critical Jones series}]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{prop}[theorem]{Proposition}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\newcommand{\U}{\mathrm U}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\head}[1]{\par\smallskip\noindent\textbf{#1.}\enspace}
+\raggedbottom
+\linespread{1.00}
+\newcommand{\E}{\mathbb E}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\cJ}{\mathcal J}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\de}{\varepsilon}
+\title[Unknot faces and the critical Jones series]{Unknot faces and the critical Jones series}
+\date{}
+\begin{document}
+\begin{abstract}
+We test whether the lower bounds from noninterlacing crossing
+sets can establish convergence of the Jones-unit series at the
+unknot radius. Even the union of all unknot faces in maximal
+independent directions has strictly smaller exponential growth than
+the full unknot count. The proof inserts explicit unknot diagrams
+missed by the construction. A second argument shows that requiring
+finite-order agreement separately on every prime knot factor still
+gives a divergent series at every fixed order. The full Jones
+convergence question remains open.
+\end{abstract}
+\maketitle
+
+\section{Which part of Corollary 2.2 is at issue?}
+
+Use rooted knot diagrams on the oriented sphere, with the directed
+root edge giving a starting point and direction on the parameter
+circle. We keep all crossings, including nugatory ones. For a rooted
+shadow \(S\), write \(\cU(S)\) for its unknot resolutions and
+\(\cJ(S)\) for its resolutions with normalized Jones polynomial
+\(V=1\). Put
+\[
+ A_n=\sum_{|S|=n}|\cU(S)|,\quad B_n=\sum_{|S|=n}|\cJ(S)|,
+ \qquad A(z)=\sum_{n\ge0}A_nz^n,\quad B(z)=\sum_{n\ge0}B_nz^n.
+\]
+The empty word has weight one. Set
+\(\alpha=\lim A_n^{1/n}\), \(\beta=\lim B_n^{1/n}\).
+These finite positive limits follow from concatenating based Gauss
+words, supermultiplicativity and the exponential upper bound on rooted
+plane maps of bounded degree, as in \cite{Growth}.
+
+Corollary 2.2 of \cite{Growth} proves the equivalence
+\begin{equation}\label{goal}
+ \text{Jones detects the unknot}\quad\Longleftrightarrow\quad
+ B(1/\alpha)<\infty .
+\end{equation}
+The proposed next step is to prove the right side unconditionally.
+The bound \(A(1/\alpha)\le\alpha/8\) is available. Indeed, prefixing
+a curl in any of four rooted local configurations, with an arbitrary
+unknot word inside it and another after it, gives
+\(A(z)\ge1+4zA(z)^2\) coefficientwise. Termwise differentiation gives
+\(A'(z)\ge4A(z)^2+8zA(z)A'(z)\) for \(0<z<1/\alpha\). Let \(z\)
+increase to the radius. The same argument gives \(B(1/\beta)\le\beta/8\)
+at the Jones series' own radius. Using this latter estimate at
+\(1/\alpha\) requires \(\beta\le\alpha\), the unproved direction.
+
+The direct comparison from \cite{Shadow} is
+\[
+ A_n\ge 2^{\lceil\sqrt n\rceil}s_n,\qquad B_n\le 2^n s_n,
+ \qquad
+ B_n\alpha^{-n}\le 2^{n-\lceil\sqrt n\rceil}A_n\alpha^{-n},
+\]
+where \(s_n\) counts the rooted shadows. The majorant on the right
+has \(n\)-th root tending to two. We next quantify the loss even
+when retaining all the geometric faces behind the first inequality.
+
+\section{A strict loss for the union of faces}
+
+Let \(G(S)\) be the interlacement graph of the chord diagram.
+Two chords are adjacent when their ends alternate. A coordinate
+face in directions \(I\) fixes every crossing outside \(I\), leaving
+all \(2^{|I|}\) choices inside \(I\) free. Define \(\cC(S)\) to be
+the union of \emph{all} such faces in \(\cU(S)\) for which \(I\)
+is an inclusion-maximal independent set of \(G(S)\). Write
+\(C_n=\sum_{|S|=n}|\cC(S)|\), \(C(z)=\sum C_nz^n\).
+On the empty word use the one-point face.
+
+Every family in Theorem 1.1 of \cite{Shadow} lies in \(\cC(S)\),
+since the maximal independent set used there consists of freely
+assignable singleton signs. The independent-set count \(i(G(S))\)
+is also at most \(|\cC(S)|\). Indeed, any independent set \(F\)
+extends to a maximal one and thus occurs as the directions of a
+subface of \(\cC(S)\). The characters
+\(\prod_{i\in F}\de_i\) for independent \(F\) restrict to linearly
+independent functions on this union. In a putative relation take
+the mixed difference on the subface for an inclusion-maximal term
+having nonzero coefficient. Only that term survives.
+
+\begin{theorem}\label{loss}
+The growth constant \(\gamma=\lim C_n^{1/n}\) satisfies
+\[
+ \frac{\gamma}{\alpha}\le (1-2\alpha^{-12})^2<1.
+\]
+In fact \(C\bigl(\alpha^{-1}/(1-2\alpha^{-12})^2\bigr)<\infty\).
+Consequently \(C_n/A_n\) decays exponentially whether or not
+Jones detection holds.
+\end{theorem}
+
+\head{An isolated unknot vertex}
+Use \(a=\sigma_1,\ b=\sigma_2\) in the three-strand braid group.
+Consider the closure of
+\[
+ w=a^3 b a^2 b a^{-2} b^{-3}.
+\]
+Writing \(\Delta^2=(ab)^3=(ba)^3\) for the central full twist,
+the braid relation gives \(a^2 b a^2 b=b^2 a b^2 a=\Delta^2\).
+Thus
+\[
+ w=a\Delta^2 a^{-2}b^{-3}=\Delta^2 a^{-1} b^{-3}
+   =b^2 a b^{-1}.
+\]
+It is conjugate to \(ba\), whose closure is the unknot by successive
+destabilizations.
+
+Number the crossings from top to bottom. The Gauss word, starting
+on the left strand, is
+\[
+ (1,2,3,4,7,8,9,10,11,12,4,5,6,7,10,11,12,1,2,3,5,6,8,9).
+\]
+The graph is connected. Vertex 1 meets
+\(2,3,5,6,8,9\), and vertex 5 meets \(4,7,10,11,12\) among others.
+The quadratic Jones coordinate \(u_2=[h^2]V(e^h)\) has mixed
+difference \(-3\) on an edge and zero on a nonedge, by the twice
+iterated skein relation. It has degree at most two in the signs
+and is even under simultaneous reversal. Thus switching sign \(i\)
+changes it by
+\[
+ u_2(\de^{(i)})-u_2(\de)
+   =\tfrac32\de_i\sum_{j\sim i}\de_j .
+\]
+At the displayed word the first seven signs are positive and the
+last five negative. Reading the edges gives the twelve differences
+\[
+ (3,3,3,-6,3,3,-3,-6,-6,-3,-3,-3).
+\]
+All are nonzero. This vertex and its mirror lie on no
+positive-dimensional coordinate face with \(u_2=0\). In particular
+they are missed by \(\cC\). This example concerns diagrams of the
+unknot itself.
+
+\begin{proof}[Proof of Theorem~\ref{loss}]
+A connected component of the interlacement graph splits off as a
+diagrammatic summand after removing nested summands. To see this,
+an outside chord has both ends in one gap of a connected component.
+Otherwise the two sides of the chord partition that component with
+no edge across the partition. Each nonempty gap thus gives a whole
+paired interval, separated from its complementary arc by a two-point
+cut, obtained by thickening the interval arc and filling the holes
+away from the other arc. Repeating gives the splitting.
+
+The set of unknot vertices factors over these components by knot
+genus additivity. A maximal independent set in a disjoint union is
+exactly a union of maximal independent sets of its components. Hence
+\(\cC\) also factors. This yields supermultiplicativity of \(C_n\)
+and existence of \(\gamma\).
+
+Start with any rooted word counted by \(C_n\). Into each of its
+\(2n+1\) gaps, including both ends, insert an arbitrary ordered
+list of copies of the displayed rooted unknot and its mirror.
+The output is an unknot. Its connected interlacement components
+outside their respective \(\cC\) are exactly the inserted words.
+Erasing these components recovers the input and the lists uniquely.
+Here it is essential to require a maximal independent set of free
+directions. A free coordinate elsewhere in a word would otherwise
+hide a component with no free coordinates. The resulting counting
+injection yields, coefficientwise,
+\[
+ A(z)\ \ge\ \frac{1}{1-2z^{12}}\,
+ C\left(\frac{z}{(1-2z^{12})^2}\right).
+\]
+Since \(\alpha\ge4\) already by concatenating rooted curls, the
+denominator stays positive at \(z=1/\alpha\). Use \(A(1/\alpha)<\infty\)
+and nonnegativity to conclude.
+\end{proof}
+
+\head{A concrete finite check}
+The script \texttt{JVP\_critical\_check.py} enumerates each crossing
+cube using the full bracket state sum. For each Jones-unit vertex
+it also finds an unknot reduction by cyclic conjugation, free
+cancellation and applications of the braid relation. Here \(a,b\)
+are the positive generators and the first column specifies the
+unsigned braid shadow.
+\[
+\begin{array}{lrrrr}
+\toprule
+  \text{Shadow} &\text{Vertices}&|\cU|=|\cJ|&|\cC|&
+  \text{Isolated in }\{u_2=0\}\text{ among }\cJ\\
+\midrule
+ b a b a^2 b &64&36&32&0\\
+ a^3 b a^2 b a^2 b^3 &4096&1172&1062&2\\
+\bottomrule
+\end{array}
+\]
+The shorter example gives a stronger numerical bound
+\(\gamma/\alpha\le(1-4\alpha^{-6})^2\) by the same insertion
+argument with its four omitted words. The theorem above requires
+no enumeration. On \(m\) copies of the shorter shadow the true
+conditional probability is one, whereas the union of faces covers
+only \((8/9)^m\) of its Jones-unit vertices.
+
+\section{The comparison that would suffice}
+
+A way to use the two arguments together is to work under the
+\emph{actual} unknot law. Draw a uniform rooted unknot diagram of
+size \(n\), then forget its overpasses. The induced shadow law is
+\[
+ \mu_n(S)=\frac{|\cU(S)|}{A_n}.
+\]
+Every shadow admits a descending resolution, so
+\(R(S)=|\cJ(S)|/|\cU(S)|\) is defined, and \(R(S)\ge1\).
+
+\begin{prop}\label{criterion}
+Each of the following is equivalent to Jones unknot detection.
+\begin{enumerate}
+\item \(\displaystyle\liminf_{n\to\infty}
+ n^{-1}\E_{\mu_n}\log R(S)=0.\)
+\item For some fixed real \(t>0\),
+\(\displaystyle\sum_S \alpha^{-|S|}|\cU(S)|R(S)^t<\infty.\)
+\end{enumerate}
+If detection fails, there are \(c,c'>0\) for which
+\(\mu_n\{R(S)<e^{cn}\}\le e^{-c'n}\) for all sufficiently large \(n\).
+\end{prop}
+\begin{proof}
+If detection holds, \(R=1\) and we use \(A(1/\alpha)<\infty\).
+Otherwise take a connected interlacement shadow \(H\) with
+\(R(H)>1\), of size \(k\). It exists since \(R\) factors over the
+components, using the unit argument for Jones polynomials. Namely a
+product equal to one forces each integral Laurent factor to be a unit,
+and a knot unit is one by the value and first derivative at one.
+
+Count unknot diagrams of size \(n\) with fewer than \(\delta n\)
+interlacement components of underlying shadow \(H\), ignoring
+root location. Call their number \(f_n\). Insert
+\(r=\lfloor\delta n\rfloor\) copies of one fixed \emph{unknot}
+resolution of \(H\) in the \(2n+1\) gaps. Each output has at most
+\(\lceil\delta n\rceil+r\) copies of the shadow, so choosing the
+inserted ones to erase bounds its preimage count. Therefore
+\[
+ f_n\binom{2n+r}{r}\le
+ A_{n+kr}\binom{\lceil\delta n\rceil+r}{r}.
+\]
+The first binomial is at least \((2n/r)^r\) and the second is at
+most \(2^{2r+1}\). Using \(\log A_n=n\log\alpha+o(n)\) gives
+\[
+ \limsup_n n^{-1}\log(f_n/A_n)\le
+ \delta\bigl(k\log\alpha+\log4-\log(2/\delta)\bigr)<0
+\]
+for sufficiently small fixed \(\delta\). On the complement,
+\(R(S)\ge R(H)^{\delta n}\), giving the tail bound. Consequently
+the mean logarithm grows at least linearly. For any \(t>0\), the
+size-\(n\) contribution in (2) is
+\(\alpha^{-n}A_n\E_{\mu_n}R^t\), which grows exponentially because
+\((\alpha^{-n}A_n)^{1/n}\to1\).
+\end{proof}
+
+The distinction between the two counts is quantitative. With
+\(R_0(S)=|\cU(S)|/|\cC(S)|\) the same proof, using the isolated
+unknot, shows that \(\E_{\mu_n}\log R_0(S)\) grows at least
+linearly \emph{unconditionally}. Replacing \(|\cU|\) in the
+denominator of \(R\) by the face lower bound thus introduces a
+linear error even in the logarithmic criterion.
+
+\section{Why testing prime factors at finite order does not fix the estimate}
+
+For \(d\ge2\) let \(Z_d\) mean \(V\equiv1\bmod(t-1)^{d+1}\).
+Consider the stronger test \(E_d\) that every prime knot factor
+passes \(Z_d\). Unique prime decomposition gives
+\[
+ \{\U\}\subseteq\{V=1\}\subseteq E_d\subseteq Z_d,\qquad
+ \bigcap_d E_d=\{V=1\}.
+\]
+The \(E_d\) test is multiplicative in the sense that a sum passes
+exactly when both summands pass. It agrees with the full Jones-unit
+test on all powers of a fixed shadow for sufficiently large \(d\),
+since its resolutions have only finitely many prime factors in total.
+
+Nevertheless, if \(B_{n,d}^{*}\) counts diagrams passing \(E_d\), then
+\[
+ \sum_{n\ge0} B_{n,d}^{*}\alpha^{-n}=\infty
+ \qquad\text{for every fixed }d.
+\]
+Indeed Kalfagianni \cite[Corollary 1.3]{K} gives a nontrivial
+hyperbolic knot agreeing with the unknot on all finite-type
+invariants through order \(d\). Such a knot is prime and passes
+\(Z_d\), since the skein relation makes an \(a\)-fold crossing
+difference divisible by \((t-1)^a\) near one. Take a minimum diagram
+of this knot. It has connected interlacement by the splitting
+argument and primeness. Insert copies into arbitrary unknot words.
+As in \cite{Growth}, the inserted components are the only nontrivial
+knot components. If the inserted word has \(k\) crossings, this gives
+\[
+ \sum_n B_{n,d}^{*}z^n\ \ge\
+ \frac{1}{1-z^k} A\left(\frac{z}{(1-z^k)^2}\right).
+\]
+At \(z=1/\alpha\) the argument of \(A\) is strictly outside its
+convergence disk. This proves divergence at every finite level.
+It makes no assertion about divergence at the decreasing intersection.
+
+\head{Conclusion}
+The square-root theorem supplies many unknots, but the very same
+insertion mechanism used for \eqref{goal} shows that the certified
+union loses an exponential factor. Proving the logarithmic estimate
+of Proposition~\ref{criterion} for the full ratio remains an open
+step. These arguments leave room for other uses of the geometry.
+
+\begin{thebibliography}{9}
+\bibitem{Shadow} \emph{A square-root exponent for counting unknot diagrams},
+companion draft, Theorem 1.1 and Section 5.
+\bibitem{Growth} \emph{Counting Jones units and cancelling finite Jones
+orders}, companion draft, Theorem 2.1 and Corollary 2.2.
+\bibitem{K} E. Kalfagianni,
+\emph{Alexander polynomial, finite type invariants and volume of hyperbolic knots},
+Algebr. Geom. Topol. \textbf{4} (2004), \arx{math/0411384}.
+\end{thebibliography}
+\end{document}
