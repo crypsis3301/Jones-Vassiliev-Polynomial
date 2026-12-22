@@ -4,6 +4,20 @@
 
 [Assessment and proofs (PDF)](JVP_detection.pdf) · [LaTeX source](JVP_detection.tex) · [Exact arithmetic verifier](JVP_rational_check.py)
 
+## Detection by a single coefficient and by local braid replacements
+
+[Proofs (PDF)](JVP_detection_bounds.pdf) · [TeX](JVP_detection_bounds.tex) · [Exact checks](JVP_local_check.py)
+
+**One coefficient of the original knot, at arbitrary braid index (§1).** Write $s(K)$ for the larger maximal self-linking number of $K$ and its mirror, and $g_c(K)$ for canonical genus. If $s(K)\ge g_c(K)-1$, the constant Laurent coefficient $[t^0]V_K$ is one for the unknot and zero for every other member. This includes strongly quasipositive knots with $g_c\le2g$ and their mirrors, where $g$ is Seifert genus. The sharper bound uses the two lowest HOMFLY columns. For a nontrivial Jones unit with maximal Thurston–Bennequin number $T\ge0$, §2 gives $c(K)\ge3T+7$.
+
+**Matched diagrams (§§3–4).** In a nonempty reduced matched model with positive row weights and arbitrary signed column weights, determinant one and vanishing second coefficient require binary incidence rank at least five and positive-column rank at least four. If the absolute weights have a common divisor greater than two, two fourth-order Jones jets rule out unity at every rank.
+
+**A measurement for arbitrary diagrams (§§5–8).** For any labelled $n$-crossing diagram $D$, a fixed local replacement produces $T(D)$ with $O(n^4)$ crossings. The coefficients of $V_{T(D)}$ modulo five and $n$ recover the signed interlacement graph, hence the unknot status of $D$. This uses an additional knot. Simply testing $V_{T(D)}=1$ does not decide whether $D$ was unknotted. For the uniform replacement with an interlaced pair in $D$, the fourth and sixth coefficients vanish together at at most four integer parameters.
+
+**A single switch layer (§9).** For $n\ge6$ and $2\le k\le n-2$, the labelled order-two Jones coefficients modulo five on all $k$-switches alone decide the unknot exactly for the following layers. For even $n$ require $5\nmid(n-2k)$. For odd $n$ require $n-2k\equiv\pm2\bmod 5$. In particular $k=\lfloor n/2\rfloor-1$ always works, with a universal list of $O(n\log n)$ masks. No central measurement is required.
+
+Run `python3 JVP_local_check.py` in this directory with Python 3.10 or later and assertions enabled. It verifies the four local identities, six complete encodings and decodings, and finite checks of the matched formulas and excluded layers. The general proofs and homological step are in the note.
+
 ## Fourier correlation with unknot profiles
 
 **Research drafts for review · 22 December 2026**  

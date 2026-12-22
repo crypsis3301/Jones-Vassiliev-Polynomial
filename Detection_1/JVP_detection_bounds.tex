@@ -1,0 +1,363 @@
+\documentclass[11pt,reqno,oneside]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype,fancyhdr,xcolor}
+\usepackage[a4paper,left=24mm,right=24mm,top=24mm,bottom=24mm,headheight=15pt,headsep=9mm,footskip=11mm]{geometry}
+\definecolor{ink}{HTML}{132D49}
+\definecolor{sea}{HTML}{006C69}
+\usepackage[colorlinks=true,linkcolor=sea,citecolor=sea,urlcolor=sea,pdftitle={What the ordinary Jones polynomial can detect}]{hyperref}
+\newcommand{\repo}[2]{\href{https://github.com/crypsis3301/Jones-Vassiliev-Polynomial/blob/5e6561d980d43e22f8045947cfc07f71dd2942be/#1}{#2}}
+\newcommand{\draft}[2]{\repo{Detection_1/JVP_#1.tex}{#2}}
+\newcommand{\arxiv}[2]{\href{https://arxiv.org/abs/#1}{#2}}
+\newcommand{\U}{\bigcirc}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\SL}{\overline{\mathrm{sl}}}
+\newcommand{\TB}{\overline{\mathrm{tb}}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Sec}[1]{\par\noindent{\sffamily\large\bfseries\color{ink}#1\par}\smallskip}
+\newcommand{\head}[1]{\par\medskip\noindent{\bfseries\color{sea}#1.}\enspace}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{sea}JONES--VASSILIEV POLYNOMIAL}
+\fancyhead[R]{\small\sffamily\color{ink}Research note for review\enspace / \enspace 22 December 2026}
+\fancyfoot[L]{\sffamily\footnotesize\repo{Detection_1/README.md}{Jones-Vassiliev-Polynomial\enspace / \enspace revision 5e6561d}}
+\fancyfoot[R]{\sffamily\small\bfseries\color{ink}\thepage}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{0pt}
+\linespread{1.045}
+\raggedbottom
+\begin{document}
+\thispagestyle{fancy}
+\begin{center}
+{\sffamily\bfseries\LARGE\color{ink}What the ordinary Jones polynomial can detect\par}
+\vspace{7pt}
+{\sffamily\large Degree bounds, matched diagrams and local braid replacements}
+\end{center}
+\smallskip
+
+Write $V_{\U}=1$ and $f_j(K)=[h^j]V_K(e^h)$. Call $K$ a Jones unit if $V_K=1$.
+The distinction that matters is which knot supplies the data. The following are deductions from the linked drafts and standard results. The universal implication $V_K=1\Rightarrow K=\U$ remains unproved here.
+
+\head{A. A single coefficient at arbitrary braid index}
+Let $g_c$ be canonical genus and $\SL$ maximal self-linking number. Every nontrivial Jones unit satisfies
+\[
+ \boxed{\quad\max\{\SL(K),\SL(\overline K)\}\le g_c(K)-2.\quad}
+\]
+Here $\overline K$ denotes the mirror. In fact, on the class where the maximum is at least $g_c(K)-1$, the constant Jones coefficient is one for the unknot and zero for every other member. This includes strongly quasipositive knots with $g_c\le2g$, and their mirrors, where $g$ is Seifert genus. One may replace $g_c$ in this last hypothesis by half the maximum HOMFLY $z$-degree. Page 2 proves a sharper bound using the two lowest columns. Page 3 gives crossing bounds using the Kauffman polynomial.
+
+\head{B. The original knot, with a matched diagram}
+For a reduced matched diagram with positive weights on one side, the other side may have arbitrary signs. A nonempty Jones unit would need binary incidence rank at least five and positive-column rank at least four. Moreover the greatest common divisor of all the absolute weights would have to be two. Pages 4--5 give the proofs. The rank test needs only the determinant and $f_2$.
+
+\head{C. One locally modified knot for every input diagram}
+There is an explicit crossing-by-crossing construction $D\mapsto T(D)$ with $O(n^4)$ crossings for which
+\[
+ \boxed{\qquad n,\ V_{T(D)}(t)\bmod 5
+       \quad\text{determine whether }D\text{ represents }\U.\qquad}
+\]
+The replacement uses only the label, sign and total number of crossings. Its ordinary two-strand closure is always the unknot. The decoder recovers all signed interlacements. A homology computation then decides triviality. Pages 6--8 prove this statement without any Jones-unit promise or assumption on the input diagram.
+
+\head{D. Ordinary detection for the resulting family}
+A related construction uses the same integer $m$ at every crossing. For $|m|\ge16n$ its Jones polynomial is one exactly when the input has no interlaced pair, in which case the output is an unknot. If the input has an interlaced pair, simultaneous vanishing in orders four and six occurs for at most four integers $m$. Page 10 classifies which switch layers give a separate test.
+
+\head{Scope}
+An unknot diagram can have interlacements. Test C requires decoding. Comparing its polynomial just to one would give an incorrect test for the input knot. Priority remains to be checked. The last page compares these results with the earlier work.
+\newpage
+
+\Sec{1. A degree bound for the original knot}
+Use the convention $v^{-1}P_+-vP_-=zP_0$, $P_{\U}=1$. For a knot write $X=v^2$ and $z^2=t+t^{-1}-2$, so
+\[
+ P(X,t)=\sum_{j} C_j(t)X^j,\qquad
+ C_j(t)=C_j(t^{-1}),\qquad
+ D_H=\max_j\deg_t C_j=\tfrac12\max\deg_z P .
+\]
+Only even powers of $v,z$ occur for a knot. We have $P(t,t)=1$ and $P(t^2,t)=V_K(t)$. For the first specialization the value $(-1)^{r-1}$ on an $r$-component link satisfies the skein relation and the normalization. We count only columns with nonzero coefficient.
+
+\head{Theorem 1}
+Suppose the least column exponent is $a>0$. There is a second exponent $b>a$, and with $D'=\max_{j\ge b}\deg_t C_j$ one has
+\[
+ \min\deg_t V_K\ \ge\ \min\{a,a+b-D'\}.
+\]
+More precisely, if $V_K=1$ then some $j\ge b$ satisfies $\deg_t C_j\ge a+j$. In particular $g_c(K)\ge D_H\ge a+b\ge 2a+1$.
+
+\begin{proof}
+A single column would give $C_a=t^{-a}$, contrary to symmetry. Eliminate the least column between the two specializations to get
+\[
+ V_K(t)=t^a+\sum_{j\ge b} C_j(t)\big(t^{2j}-t^{a+j}\big).
+\]
+Each nonzero summand has lowest degree $a+j-\deg_t C_j$. A nonzero constant term requires one of these degrees to be at most zero. Morton's $z$-degree bound gives $D_H\le g_c(K)$. This proves all assertions.
+\end{proof}
+
+\head{Geometric consequence}
+Canonical genus is the minimum genus of the surfaces obtained by Seifert's algorithm, over all diagrams. For an $r$-braid of writhe $w$, the Morton--Franks--Williams inequality gives $2a\ge w-r+1$. If $w-r\ge0$, a Jones unit therefore satisfies
+\[
+           w-r\le D_H-2\le g_c(K)-2 .
+\]
+For a nontrivial knot $g_c\ge1$, so $w-r<0$ already implies the last bound. Maximize over braid representatives, and use $V_{\overline K}(t)=V_K(t^{-1})$ to include the mirror. The maximum of $w-r$ is $\SL$, equal to $-1$ for the unknot by the one-strand braid and the same degree inequality. A strongly quasipositive braid bounds a surface with $r$ disks and $w$ positive bands. Thus $w-r\ge 2g(K)-1$, giving the claimed detection for $D_H\le 2g(K)$ when $K$ is nontrivial.
+
+\head{One coefficient suffices}
+In the preceding argument a nonzero $[t^0]V_K$ already forces $w-r\le D_H-2$ whenever $w-r\ge0$. Hence for a nontrivial $K$ and $s=\max\{\SL(K),\SL(\overline K)\}$,
+\[
+ s\ge g_c(K)-1 \quad\Longrightarrow\quad [t^0]V_K=0.
+\]
+Indeed $g_c\ge1$ and the constant coefficient survives mirroring. On the indicated class, which contains the unknot, this is a test even modulo two. More generally it suffices to have $s\ge0$ and $D_H\le s+1$ for the same vanishing. For strongly quasipositive knots satisfying $D_H\le2g$, every nontrivial member meets this latter condition.
+
+\head{Comparison with sparse support}
+The braid maximizing $w-r$ and the diagram minimizing canonical genus may be entirely different. No column count occurs. In the \draft{Whitehead}{four-column argument, Section 6}, $g$ itself replaces $g_c$ by an Alexander interpolation that needs the sparse support. The two criteria are complementary. Replacing $g_c$ by $g$ in the unrestricted result would require a further argument.
+\newpage
+
+\Sec{2. A second obstruction from the Kauffman polynomial}
+Write $F(x,z)$ for the Kauffman polynomial with writhe correction $x^{w}$, so that $x$ is the inverse of the variable in the $a^{-w}$ convention. Write $m=\min\deg_x F$. Let $c_\pm$ denote the positive and negative crossing counts of any one diagram.
+
+\head{Theorem 2}
+If $K$ is a nontrivial Jones unit and $m\ge1$, every diagram satisfies
+\[
+               c_-\ge m+1,\qquad c_+\ge2m+3,\qquad c\ge3m+4.
+\]
+In particular, if the maximal Thurston--Bennequin number $T=\TB(K)$ is nonnegative then $c(K)\ge3T+7$. Apply the result to either mirror. For example, $T=2g-1$ forces $c(K)\ge6g+4$.
+
+\begin{proof}
+For a knot, $F(\pm i,z)=1$ and the Lickorish--Millett--Turaev specialization gives $F(-u,u+u^{-1})=1$. Also $F(-u^3,u+u^{-1})=V_K(u^4)$. These identities imply
+\[
+ F-1=GQ,\qquad
+ G=(1+x^2)(1+xz+x^2)(1+x(z^3-3z)+x^2)
+\]
+with $Q\in\mathbb Q[z,x]$. Indeed the three monic factors have distinct roots in the extension with $z=u+u^{-1}$, taking both $u$ and $u^{-1}$. Monic division and the nonnegative $x$-degrees suffice.
+
+Modulo $x^m$, $Q\equiv-1/G$. In the inverse of $1+xP+x^2$ the $x^k$ coefficient has leading term $(-P)^k$ as a polynomial in $P$, by the two-term recurrence. Thus the $x^{m-1}$ coefficient of $Q$ has $z$-degree $3m-3$. Using any positive power of $x$ from the other two inverse factors strictly lowers that degree.
+
+For a polynomial $H$ write $d_\pm(H)=\max\{l\pm j:[z^l x^j]H\ne0\}$. These maxima add under products because the highest weighted forms multiply in a domain. We have $d_+(G)=8$, $d_-(G)=2$. The indicated coefficient of $Q$ gives
+\[
+       d_+(F)\ge 8+4(m-1)=4m+4,\qquad
+       d_-(F)\ge 2+2(m-1)=2m.
+\]
+The constant in $1+GQ$ cannot change either positive maximum. Thistlethwaite's inequalities give $d_\pm(F)\le2c_\pm$, with equality implying semiadequacy on the corresponding side. Stoimenow excludes a nontrivial semiadequate Jones unit. Both inequalities are strict, proving the integer bounds. Finally the Kauffman bound $T\le m-1$ gives the contact-geometric assertion.
+\end{proof}
+
+\head{Conventions}
+The factors of two in the signed crossing bounds come from the unhalved weights $l\pm j$. In Thistlethwaite's regular-isotopy variables the two bounds are by $c$. Multiplying by $x^w$ changes them to $c+w$ and $c-w$. See the sources on page 11.
+\newpage
+
+\Sec{3. Matched diagrams with one side positive}
+Draw two families of chords on opposite sides of a circle, with no two on the same side interlacing. Insert an even antiparallel twist box at each chord. This is the matched construction of Duzhin and Shkolnikov. Let $B_{ij}=1$ when row chord $i$ and column chord $j$ interlace, and zero otherwise. Let $x_i,y_j$ be even signed crossing totals, and put $X=\mathrm{diag}(x_i)$, $Y=\mathrm{diag}(y_j)$.
+
+Cancel opposite signs within a box. Remove zero boxes and isolated chords, and combine identical neighborhoods on one side by adding signed lengths. Repeat. These last operations preserve the Jones polynomial and the unknot predicate by the signed graph argument on page 8. Before cancellation a merged box realizes exactly the same signed graph on individual crossings. An isolated class gives only isolated crossings. Work with a nonempty reduced model, so all weights and columns are nonzero and columns are distinct. Suppose $x_i>0$ for all $i$, after choosing sides and a mirror if necessary.
+
+\head{Theorem 3}
+If $|V(-1)|=1$ and $f_2=0$, then
+\[
+   \rank_{\F_2} B\ge5,\qquad
+   \rank_{\F_2} B_{\cdot,\{j:y_j>0\}}\ge4 .
+\]
+In particular the two scalar tests detect the unknot on the class where reduction either ends empty or leaves a model violating one of the inequalities.
+
+\head{State sum}
+Set $d=t/(1+t)^2$ and $w_S(x)=\prod_{i\in S}(1-t^{x_i})\prod_{i\notin S}t^{x_i}$. The \draft{writhe}{matched formula in Section 6} is
+\[
+ V(t)=\sum_{S,T}w_S(x)w_T(y)d^{\rank_{\F_2}B_{S,T}} .
+\]
+Indeed an even antiparallel box of weight $x$ acts by $t^x I+(1-t^x)e/\delta$, where $e$ is the turnback and $\delta=-t^{1/2}-t^{-1/2}$. Selecting the turnbacks on $S,T$ gives one plus the nullity of the bipartite adjacency matrix on these chords as the number of circles, by the change-of-label calculation on page 8. The rank of that matrix is twice the rank of $B_{S,T}$, giving the factor $d^{\rank B_{S,T}}$.
+
+\head{A signed path matrix}
+The row chords split a disk into regions with dual tree having one edge per row. Draw the column chords in this disk to see that each column records a path in that tree. Orient the edges and paths and put signed traversals into $U$, with $|U|=B$. Every square minor of $U$ is $0$ or $\pm1$. In fact if $R$ is the oriented tree incidence matrix with one vertex row removed, $RU$ is the reduced incidence of the path endpoints. Each minor is, up to sign, the determinant of $R$ with the corresponding columns replaced by endpoint columns, divided by $\det R=\pm1$. These incidence determinants are zero for cycles and $\pm1$ for trees by leaf elimination. In particular real ranks of signed submatrices equal binary ranks of the unsigned ones.
+\newpage
+
+\Sec{4. The determinant, the quadratic term and a root of unity}
+Put $M=\sqrt X\,U Y U^{\mathsf T}\sqrt X$. This real symmetric matrix is nonzero. Indeed the outer products of the distinct signed path columns are independent. In a relation choose a longest path with nonzero coefficient. At the entry given by its first and last edges, any contributing path contains the entire chosen path. Only the chosen path contributes, a contradiction. For one edge use the diagonal entry.
+
+\begin{proof}[Proof of Theorem 3]
+The state sum yields
+\[
+                  f_2=-\tfrac34\tr M,\qquad V(-1)=\det(I-M).
+\]
+For the first identity subtract the sum of the weights, which is one. At $t=e^h$ only interlacing singleton pairs matter in order two. For the second, take $t=-e^h$. Each selected weight contributes a factor starting with $-x_i h$ or $-y_j h$, while $d\sim-h^{-2}$. Only square submatrices of full binary rank survive. Summing their products with sign $(-1)^{|S|}$ gives the determinant by Cauchy--Binet and the minor calculation.
+
+Let $r$ be the number of rows. The integral symmetric matrix
+\[
+           L=\begin{pmatrix} X&I_r\\ I_r& UYU^{\mathsf T}\end{pmatrix}
+\]
+has even diagonal and determinant $(-1)^r\det(I-M)=\pm1$. By the Schur complement it is congruent over the reals to $I_r\oplus(M-I_r)$. Its signature is twice the number $p$ of eigenvalues of $M$ greater than one. Even unimodular forms have signature divisible by eight, so $4\mid p$. If $p=0$ then $I-M$ is positive definite of trace $r$ and determinant one. Equality of the arithmetic and geometric means gives $M=0$, impossible. Thus $p\ge4$. Trace zero forces a negative eigenvalue too. The positive index of $M$ is at most the rank of the positive columns, since on the orthogonal complement of their $\sqrt X$-scaled span its form is nonpositive. This proves both bounds.
+\end{proof}
+
+\head{Theorem 4}
+Suppose the common divisor $m=\gcd(|x_i|,|y_j|)$ exceeds two. Then $V\ne1$ regardless of rank. In fact the jets through order four at $1$ and at $\zeta=\exp(2\pi i/m)$ cannot both equal those of the unknot.
+
+\begin{proof}
+For $t=\xi e^h$ with $\xi=1,\zeta$, the weights are the same series. Denote their sum over pairs of rank $j$ by $F_j(h)=O(h^{2j})$. Both $d(\xi)$ are finite, distinct and different from one since $m$ is even and at least four. Thus agreement of both jets would imply
+\[
+ 0\equiv\frac{V-1}{d-1}\equiv F_1+(1+d)F_2\pmod{h^5}
+\]
+at both points. Subtraction gives $[h^4]F_2=0$, the second elementary symmetric function of $M$ by the same minors. Also $\tr M=0$. Hence $\tr(M^2)=0$, impossible for a nonzero real symmetric matrix.
+\end{proof}
+\newpage
+
+\Sec{5. A local braid replacement with a trivial closure}
+Orient a crossing disk so the two incoming endpoints are at the top. They are adjacent, so the local picture is a two-strand braid $\sigma_1^\eps$, $\eps=\pm1$. Add a strand on the right, draw the following braid from top to bottom and close only that strand by an exterior arc on the right.
+\[
+ C=\sigma_2^{2m}\sigma_1^{2a}\sigma_2^{-2m},\qquad
+       T_{\eps,a}(m)=\operatorname{cl}_3\!
+       \left(C\,(\sigma_1^\eps\sigma_2)\,C^{-1}\right),
+       \qquad a\in\{1,-1\}.
+\]
+The index in $\operatorname{cl}_3$ means join bottom endpoint three to top endpoint three. The other four endpoints retain the original crossing connectivity because $C$ is pure. Joining both remaining pairs down the sides gives an unknot by conjugacy and two braid destabilizations. At $m=0$ one can pull the two powers of $\sigma_1$ out of the partial closure on opposite ends and cancel them, recovering the initial crossing.
+
+\head{Local computation}
+In the Temperley--Lieb algebra write $e_i$ for a turnback, $e_i^2=\delta e_i$, and use the writhe-normalized generators
+\[
+     g_i=-t^{1/2}I-te_i,\qquad
+     g_i^{-1}=-t^{-1/2}I-t^{-1}e_i,\qquad
+     g_i^{2m}=t^m\left(I+(t^{2m}-1)e_i/\delta\right).
+\]
+Suppress the scalars that cancel in the conjugation. Everywhere replace $t^{2m}$ by a formal variable $X$. The resulting two-strand operator $T$ at $t=e^h$ satisfies
+\[
+ T=g_1^\eps+\lambda(h,X)(g_1-g_1^{-1}),\qquad
+ \boxed{\quad \lambda(0,X)=\tfrac a4(X+X^{-1}-2).\quad}             \tag{1}
+\]
+Indeed full closure is cyclic also for formal $X$. The difference from $g_1^\eps$ belongs to the one-dimensional kernel of full closure in the two-dimensional algebra over the rational function field. At $h=0$ the conjugator becomes the identity, and $g_1-g_1^{-1}$ has a simple zero. Thus $\lambda$ is regular there.
+
+\head{Computing the derivative}
+At $h=0$ represent $e_i$ by $P_i-I$ on the tensor power of a two-dimensional space, where $P_i$ swaps adjacent factors. Then $g_i=-P_i$. Right closure is minus the ordinary partial trace, as seen on $I,e_2$ and extended by the two-strand bimodule property. Put $S=P_1$, $R=P_2$, $L_X=(1+X)I/2+(1-X)R/2$. The conjugator derivative, up to a scalar, is $a(I-L_XSL_X^{-1})$. In its commutator with $SR$ the two three-cycles commute and $[S,SR]$ has zero partial trace. The coefficient of $RSR$ in $L_XSL_X^{-1}$ is $(2-X-X^{-1})/4$, and $[RSR,SR]=S-R$. Taking minus the partial trace gives $a(X+X^{-1}-2)(I-2S)/4$. Since $(g_1-g_1^{-1})'(0)=I-2S$, this proves (1).
+\newpage
+
+\Sec{6. How one polynomial records all signed interlacements}
+For a labelled classical diagram with $n\ge1$ crossings let $A_{ij}$ be one when the visits to $i,j$ alternate along the knot and zero otherwise, $A_{ii}=0$. Set $B_{ij}=\eps_i\eps_j A_{ij}$. Use one copy of (1) per crossing and call the formal evaluation $\mathcal V(t,\mathbf X)$.
+
+\head{The order-two calculation}
+On the original shadow, with variable signs $\eta_i$, the ordinary coefficient has the form
+\[
+                 f_2(\eta)=c_D-\tfrac34\sum_{i<j}A_{ij}\eta_i\eta_j .
+\]
+Indeed a positive-minus-negative crossing difference raises order at least one by the Jones skein relation. Two such differences have second coefficient $4-4-4+(-2)^{r-1}$, with $r=1$ after interlacing oriented smoothings and $r=3$ otherwise. This gives $-3A_{ij}$. Three differences vanish to this order, and mirroring rules out linear terms. Here $c_D$ depends only on the shadow.
+
+Formula (1) gives an affine combination of the two crossing operators whose weights sum to one. Every resolution is a knot with constant term one and linear term zero. Thus its quadratic coefficient uses only the constant parts of these weights. By multilinear interpolation
+\[
+ [h^2]\mathcal V(e^h,\mathbf X)
+     = c_D-\tfrac34\sum_{i<j}A_{ij}b_i b_j,\qquad
+ b_i=\eps_i+\tfrac{a_i}{2}(X_i+X_i^{-1}-2).                       \tag{2}
+\]
+The constant and linear terms of $\mathcal V$ are still one and zero. Setting $a_i=\eps_i$ makes $b_i=\eps_i(X_i+X_i^{-1})/2$.
+
+\head{Reading a two-variable expression from a single polynomial}
+Choose positive integers $s_i$ and put $m_i=L s_i$, $L=16n$. Form
+\[
+     H(t,Z)=\delta^{4n}\mathcal V(t,(Z^{s_i})_i)=\sum_j H_j(t)Z^j .
+\]
+It is a Laurent polynomial in $t^{1/2},Z$. In every $H_j$, all $t$-exponents have absolute value at most $14n$. To see this, each site has four factors $\delta I+(X_i^{\pm1}-1)e_2$ and six ordinary generators or their inverses after cancellation of scalar powers. They cost at most $2+6=8$ in absolute $t$-degree. The all-identity state leaves at most $n+1$ circles from smoothing the original crossings and $n$ more from the third strands. Each of the at most $10n$ changes of smoothing increases the count by at most one. The loop factor $\delta^{r-1}$ therefore costs at most $6n$ more over the whole diagram.
+
+The actual polynomial multiplied by $\delta^{4n}$ equals $H(t,t^{2L})$. The intervals $[2Lj-14n,2Lj+14n]$ are disjoint. Shifting each interval back recovers every $H_j(t)$, including zero blocks. Divide by $\delta^{4n}$ as a series at $t=e^h$ before reading order two. This argument works modulo five, since $\delta(1)=-2$ and only Taylor orders through two are needed.
+\newpage
+
+\Sec{7. Decoding and the topological input}
+\head{Theorem 5}
+A fixed local rule on labelled crossings produces a knot $T(D)$ with $O(n^4)$ crossings. From $n$ and the coefficients of $V_{T(D)}$ reduced modulo five one recovers $B$ and decides whether the original $D$ is an unknot.
+
+\begin{proof}
+Choose an odd prime $n<p\le2n$ for $n\ge2$, using the least one for definiteness. Label from $0$ to $n-1$. Put
+\[
+ u_i=2pi+(i^2\bmod p),\qquad s_i=4p^2+u_i .
+\]
+For $n=1$ take $p=3$. The pair sums are unique up to order. Indeed the remainders add without carry in base $2p$, so equal sums imply equality of $i+j$ and $i^2+j^2$ modulo $p$. These determine the unordered pair by its sum and product. Since $0\le u_i<2p^2$, positive sums cannot be differences.
+
+Use $a_i=\eps_i$ and $m_i=16n s_i$ in the preceding construction. The number of braid crossings per site is $8m_i+6$. By (2) and the separated intervals,
+\[
+         [h^2 Z^{s_i+s_j}]\mathcal V(e^h,(Z^{s_l})_l)
+                   =-\tfrac3{16} B_{ij}\qquad(i<j).
+\]
+The three possible values remain distinct over $\F_5$. Higher Taylor orders may have coincident powers of $Z$, which do not affect this extraction. The following argument completes the proof.
+\end{proof}
+
+\head{Why the signed graph suffices}
+Here are details of the \draft{layer}{repository's graph argument, Section 2}. Recover $A=|B|$ and propagate signs on a spanning forest up to reversal on each component. In a state $b$ use bit zero for oriented smoothing and one for the other. The vector space of binary labels of the resulting circles with a marked circle fixed at zero identifies with
+\[
+                  H_b=\ker_{\F_2}(A+\operatorname{diag}b).
+\]
+In fact the label changes at both visits to each crossing agree. Given their values $x_i$, integrating from the marked point reconstructs the labels. Compatibility at crossing $i$ requires the sum of the changes strictly between its visits to be $b_i x_i$. Pairs cancel, leaving exactly $(Ax)_i=b_i x_i$.
+
+The ungraded reduced Khovanov group of the state is $\Lambda(H_b^*)$, one exterior variable for each unmarked circle. A merge restricts forms to the hyperplane $x_i=0$ in the larger labelling space. A split lifts a form and wedges with $x_i$, independently of its lift. These are the usual reduced multiplication and comultiplication over $\F_2$. Direct edges from zero to one for a positive sign, oppositely for a negative sign. Block decomposition gives a tensor product over graph components. Reversing all signs of a component dualizes its factor under the top exterior pairing, preserving total homology dimension. By Kronheimer--Mrowka and universal coefficients that dimension is one exactly for the unknot. No polynomial running time for this last step is asserted.
+
+\head{Recovery of the original polynomial}
+Summing the shifted-back $H_j$ gives $H(t,1)=\delta^{4n}V_D(t)$, because at $X_i=1$ the conjugations reduce to the original crossings after closure. Thus the ordinary polynomial of $T(D)$ also gives the original polynomial over the same coefficient ring. With exact coefficients this recovery is exact. With mod-five data one can divide by the nonzero Laurent polynomial $\delta^{4n}$ in the rational function field over $\F_5$.
+\newpage
+
+\Sec{8. Uniform replacements and an example}
+\head{Theorem 6}
+Let $T_m(D)$ use $a_i=1$, with the same integer $m$ at every site. For $|m|\ge16n$ the following are equivalent.
+\[
+    V_{T_m(D)}=1\qquad\Longleftrightarrow\qquad
+    A=0\qquad\Longleftrightarrow\qquad T_m(D)=\U .
+\]
+If $A\ne0$, at most four integers $m$ have $f_4(T_m(D))=f_6(T_m(D))=0$.
+
+\begin{proof}
+Use a common formal $X$ in (2). The coefficient of $X^2$ is $-3E/16$, where $E=\sum_{i<j}A_{ij}$. The interval argument applies also with step $2m$ of either sign. Unity forces every nonconstant $X$ block to vanish, so $E=0$. A noninterlacing chord diagram has an adjacent pair of visits to a single crossing. The corresponding loop can be taken empty on one side on the projection sphere. After replacement, closing that side leaves a single arc with unknot closure by page 6. It is a trivial arc, since a sphere meeting an unknot twice splits it into two trivial one-string tangles, as follows by cutting a spanning disk. Remove the arc and repeat.
+
+For the finite exception bound write $F_r(X)=[h^r]\mathcal V(e^h,X,\ldots,X)$. We have $F_0=1$, $F_1=0$. Substitution $X=e^{2mh}$ makes $f_j(T_m(D))$ a polynomial in $m$ of degree at most $j-2$ for $j\ge2$. Its coefficient of $m^{j-2}$ is $[z^{j-2}]F_2(e^{2z})$. By (2), for a constant $b$,
+\[
+ F_2(e^{2z})= f_2(D)+b\sinh^2 z-3E\sinh^4 z .
+\]
+Consequently $f_6(T_m(D))-\frac13m^2 f_4(T_m(D))$ has degree four with leading coefficient $-3E$ when $E>0$. This proves the bound. The finite exception bound works on any marked subset containing an interlaced pair, with $E$ counting just the edges inside that subset. Unmarked sites have $b_i=\eps_i$ in (2).
+\end{proof}
+
+\head{Example}
+The closure of $\sigma_1\sigma_1^{-1}\sigma_1$ is an unknot. It has the same three mutually interlacing labels as the positive trefoil. In Theorem 5 the prime is five and the labels give $s_i=100,111,124$. At the three pair frequencies $211,224,235$ the decoded order-two coefficients modulo five are respectively $3,2,3$ for this unknot diagram and $2,2,2$ for the positive trefoil. This is precisely the distinction between the signed matrices $(-1,1,-1)$ and $(1,1,1)$ listed above the diagonal. Both enlarged knots have nonconstant Jones polynomial even modulo five.
+
+\head{Which knot is detected}
+The decoder gives a predicate on the original input. The same proof gives a simpler criterion for the enlarged knot itself. If $V_{T(D)}\equiv1\bmod5$, all the recovered entries are zero. The adjacent-visit removal argument then shows that $T(D)$ is an unknot. Thus the ordinary Jones polynomial modulo five detects the unknot on the image of this local construction. Setting all twist parameters to zero recovers $D$, but the vanishing of mixed coefficients is not forced by knowing the value at those parameters.
+\newpage
+
+\Sec{9. Exactly which interior switch layers suffice}
+For an $n$-crossing diagram $D$ write $p_D(S)=f_2(D^S)\bmod5$, where $D^S$ switches the labelled crossings of $S$. All masks on one layer are indexed by their labels, so equalities below mean coordinatewise equality.
+
+\head{Theorem 7}
+Let $n\ge6$, $2\le k\le n-2$ and $d=n-2k$. Knowledge of $(p_D(S):|S|=k)$ alone decides whether $D$ represents the unknot for every input precisely in the following cases.
+\[
+ \begin{array}{ll}
+      n\ \text{even} & d\not\equiv0\pmod5,\\
+      n\ \text{odd} & d\equiv 2\ \text{or}\ -2\pmod5 .
+ \end{array}
+\]
+In particular $k=\lfloor n/2\rfloor-1$ always works. No central measurement is required. Padding by curls handles small diagrams if one can choose the layer after padding.
+
+\begin{proof}
+Compare $D$ with an unknot $E$ and put $M=B_D-B_E$. By the sign formula on page 7 the difference of the profiles equals a constant plus $\tfrac32 C_M(S)$, where $C_M(S)=\sum_{i\in S,j\notin S}M_{ij}$. Suppose it vanishes on this layer. For distinct $a,b$ exchange $b$ for $a$ with $k-1$ other indices $R$ fixed. Hence
+\[
+     \sum_{i\ne a,b}(M_{ai}-M_{bi})-2\sum_{i\in R}(M_{ai}-M_{bi})=0
+          \quad\text{in }\F_5.
+\]
+Varying $R$ shows that all the differences in this sum are equal to a constant. The equation becomes $d$ times that constant equal to zero. Thus all off-diagonal entries of $M$ are equal in the stated cases. Their integer lifts in $[-2,2]$ are unique.
+
+A nonzero constant forces the entries of $B_E$ to have one weak sign. A switch set producing a descending diagram has cut zero over the integers, since both knots have $f_2=0$. It must be a union of graph components. Moving the basepoint across a visit toggles just one label, so every label is isolated. Thus $B_E=0$ and $D$ has a complete graph with all signs equal, since a triangle precludes all products being negative. Plane parity forces $n$ odd. The Gauss word has two copies of one permutation and the same signed graph as a closed two-braid. Its switched value is $-3(d^2-1)/8$ by the two-braid formula, nonzero modulo five. This contradicts equality. If $M=0$ the argument on page 8 applies. Enumeration of all labelled unknot profiles is finite.
+
+For necessity, when $n$ is odd and $d\equiv\pm1$, the positive two-braid of length $n$ gives the zero profile of $n$ curls. For even $n$ and $5\mid d$ use the positive two-braid of length $n-1$ plus one curl, with residual exponents $d\pm1$. For odd $n$ and $5\mid d$, take $n-2$ labels in $A$ and two more $b,c$. Let $D$ be the two-braid with signs $-$ on $A$ and $+$ on $b,c$. Its exponent $4-n$ has magnitude at least three. Let $E$ be the odd pretzel $(n-2,-1,1)$, an unknot by cancelling its two singletons. Its graph is complete tripartite on $A,\{b\},\{c\}$. Then $M_{ij}=a_i+a_j\bmod5$ off diagonal, with weights $-2$ on $A$, $2$ at $b$ and $0$ at $c$. Hence $C_M(S)\equiv k(-2n+6)$ and the profile difference is
+$-3((n-4)^2-1)/8+3k(-2n+6)/2\equiv0$, since $2k\equiv n$. This finishes the classification.
+\end{proof}
+
+\head{How many entries are needed?}
+For $k=\lfloor n/2\rfloor-1$ an unknot and a nontrivial diagram disagree on a fraction at least $\binom{n-4}{k-2}/\binom nk$, bounded away from zero. Indeed if a contrast $M_{ac}-M_{ad}-M_{bc}+M_{bd}$ is nonzero on distinct indices, complete each set of $k-2$ other labels by one choice from each pair $(a,b),(c,d)$. The alternating sum of the four cuts is minus twice the contrast, so at least one disagrees. If all contrasts vanish but two rows differ off their own indices, each of $\binom{n-2}{k-1}$ exchanges witnesses a disagreement. For constant matrices the preceding proof gives disagreement everywhere or equal unknot status. There are at most $2^n(2n)!$ signed words. A union bound on pairs therefore gives a universal list of $O(n\log n)$ masks. This adapts the sampling argument of the \draft{layer}{single-layer draft} to the changed layer.
+\newpage
+
+\Sec{10. What to claim and what to keep separate}
+\head{The original Jones polynomial}
+Theorems 1--4 and 6 give restrictions or detection on specified classes. Theorem 1 gives the cleanest intrinsic statement at arbitrary braid index. It also improves on using a single diagram for both degree bounds, since the two optimizing presentations can differ. Theorem 6 allows an arbitrary underlying diagram, but is a theorem about the knot after a specified operation. A connected sum of members of any of these detection classes inherits detection. Each factor of a Laurent unit is a signed monomial, and $V(1)=1$, $V'(1)=0$ force each such factor to be one.
+
+\head{Earlier claims in the repository}
+The \repo{Novel/01-ascending-number-two/JVP_ascending_two.tex}{ascending-number manuscript} treats at most two first-under encounters, with further cases in the \draft{containment}{three-switch supplement} and \draft{unity_extensions}{powered terminal twists}. The simultaneous geometric transport in the manuscript is a separate proof obligation for anyone relying on those results. None of the arguments here assumes it. The \draft{layer}{single-layer}, \draft{agreement}{agreement} and \draft{Fourier}{Fourier} drafts distinguish switched data from information forced by the center. A comparison-profile lower bound equivalent to Jones detection cannot be used as an independent premise. The \draft{Whitehead}{Whitehead} and \draft{escape}{asymptotic} drafts measure additional satellites. They leave the all-colors-trivial case unresolved. No assertion from a proposed universal proof is needed here.
+
+\head{Priority and reproduction}
+The plausible contributions are the stated combinations and bounds, particularly the local rule with trivial closure and the extraction of pair coefficients over $\F_5$. The existence of a formal twist variable, the quadratic crossing symbol and the homological detector are established ingredients. The literature comparison is selective. The accompanying \texttt{JVP\_local\_check.py} checks the full local identity, an end-to-end example and finite algebraic tests. These computations do not prove the topological inputs.
+
+\small
+\head{Selected sources}
+The linked draft names above point to the reviewed revision. The following sources supply the external ingredients and nearby results.
+
+\smallskip
+\begin{itemize}
+\setlength{\itemsep}{4pt}
+\item \arxiv{1101.3390}{A. Stoimenow, Sections 2.4--2.6} and \arxiv{math/0608763}{M. Brittenham and J. Jensen} for polynomial conventions and Morton's inequalities. See also \arxiv{2402.02553}{D. Korzun, E. Lanina and A. Sleptsov} on four-braid interpolation and \arxiv{1809.06692}{P. Feller, L. Lewark and A. Lobb} on quasipositivity.
+\item \href{https://gdz.sub.uni-goettingen.de/download/pdf/PPN356556735_0093/LOG_0018.pdf}{M. Thistlethwaite, \emph{On the Kauffman polynomial of an adequate link}}, Theorem 3 and Corollary 3.1. See \arxiv{math/0606255}{Stoimenow on semiadequate knots}, \arxiv{1208.4900}{J. Przytycki on the specialization} and \arxiv{math/0612356}{L. Ng, equation (4)}.
+\item \arxiv{1105.1264}{S. Duzhin and M. Shkolnikov, \emph{Bipartite knots}}. For signature divisibility see \href{https://webhomes.maths.ed.ac.uk/~v1ranick/papers/vdb.pdf}{F. van der Blij, \emph{An invariant of quadratic forms}}.
+\item A. Champanerkar and I. Kofman on \arxiv{math/0404236}{coefficient blocks} and the \arxiv{math/0605631}{multivariable twist bracket}. See \arxiv{0808.3392}{L. Traldi and L. Zulli on graph brackets} and \arxiv{0905.4879}{Traldi on vertex weights and tangle composition}.
+\item \arxiv{1005.2812}{I. Nikonov on graph-link homology}, \arxiv{0903.3746}{J. Bloom on mutation} and \arxiv{1005.4346}{P. Kronheimer and T. Mrowka, \emph{Khovanov homology is an unknot-detector}}.
+\end{itemize}
+\end{document}
+
