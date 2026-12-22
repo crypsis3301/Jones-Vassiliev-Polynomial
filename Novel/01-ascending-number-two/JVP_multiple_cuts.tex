@@ -1,0 +1,794 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amssymb,lmodern,microtype,geometry,xcolor,booktabs,tikz}
+\geometry{letterpaper,textwidth=6.45in,textheight=9.4in,centering,headsep=17pt}
+\definecolor{ink}{HTML}{19526C}
+\definecolor{rust}{HTML}{A04920}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,
+pdftitle={Geometric descent at cuts of arbitrary width}]{hyperref}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\U}{\mathrm{U}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\pa}[2]{\langle #1,#2\rangle}
+\newcommand{\head}[1]{\par\smallskip\noindent\textbf{#1.}\enspace}
+\raggedbottom
+\title[Geometric descent at cuts of arbitrary width]{Geometric descent at cuts of arbitrary width\\ in the shadow cube}
+\date{}
+\begin{document}
+\begin{abstract}
+We give a sufficient condition for removing all switches on one
+side of a traversal cut, with any number of switched intervals
+passing through the cut. A single product of rational functions
+from smaller Jones tests detects when a simultaneous change of
+winding turns every terminal test into a Jones unit. Global
+minimality and the genus theorem of Kalfagianni and Lin then
+produce a spanning disk. We track the marking of the resulting
+tangle to justify reattachment. We also give a finite test for
+the simplifying braid at width two and a reconstruction formula
+at arbitrary width. The hypothesis on the smaller tests is a
+genuine additional condition. Jones unknot detection remains open.
+\end{abstract}
+\maketitle
+
+\section{The cut and the main result}
+
+A based oriented diagram differs from its descending resolution at
+the crossings first encountered as underpasses. Call these the
+switches and write $F$ for their set. The interval of a switch runs
+from its first to its second visit in the linear traversal.
+Fix a gap in the traversal and write
+\[
+ F=I\sqcup K\sqcup J,\qquad |K|=q\ge1,
+\]
+where the intervals of $I$ end before the gap, those of $J$ start
+after it, and the intervals of $K$ cross it. We assume
+$I,J\ne\varnothing$. We call $q$ the width of the cut.
+Let $V$ be the Jones polynomial normalized by $V_{\U}=1$.
+A defect is a nontrivial knot with $V=1$.
+A minimum defect means a minimum of $|F|$ over \emph{all}
+based diagrams of all defects. This is the least ascending number
+of a defect \cite{Ozawa}. Changing the shadow will be essential.
+
+\head{The test diagrams}
+Use the height construction of \cite[\S2]{two}, reviewed in
+Section~\ref{movie}. Keep the upper part including $I$.
+Number the $q$ open intervals by their order of first visit.
+Complete them below the cut in order $q,q-1,\ldots,1$, without
+the switches $J$. Before the completions we allow a fixed pure braid
+$G$ of the $q$ ordered pairs and the travelling strand, including
+full internal turns of the pairs. Such a braid can always be
+implemented without additional switches. At each completion
+choose a sign $s_i\in\{1,-1\}$ once and for all, then use either
+the plain or the switched termination. Denote by $W_T$ the Jones
+polynomial using switched terminations exactly at $T\subseteq K$.
+These $2^q$ knots have presentations with at most $|I|+q<|F|$
+switches. In general the new completions give a different shadow.
+The identity braid is an available first test.
+
+\head{The quantities to compute}
+Put $b_i=(1-t^{3s_i})/(1+t^{s_i})$, $a_i=1-b_i$, and use subset
+subscripts for products, with the empty product equal to one.
+For $D\subseteq K$ set
+\begin{equation}\label{transform}
+ P_D=\sum_{R\subseteq D}\frac{\Delta_R W}{b_R},
+ \qquad
+ \Delta_R W=\sum_{T\subseteq R}(-1)^{|R|-|T|}W_T,\qquad
+ \mathcal P(G)=\prod_{D\subseteq K}P_D .
+\end{equation}
+This is a rational-function calculation in $t$. In particular
+$P_\varnothing=W_\varnothing=V_I$, where $V_I$ means that only
+the switches in $I$ are retained in the original diagram.
+A monomial below means a nonzero $c t^m$ with $c\in\Q$ and
+$m\in\Z$. For two live switches $A,B$, for example, one has
+\[
+ P_{AB}=W_\varnothing+
+ \frac{W_A-W_\varnothing}{b_A}+\frac{W_B-W_\varnothing}{b_B}
+ +\frac{W_{AB}-W_A-W_B+W_\varnothing}{b_A b_B}.
+\]
+The last term is the mixed difference of the full Jones polynomial
+on the terminal face, divided by the two local factors.
+
+\begin{thm}[Descent at arbitrary width]\label{main}
+If the original knot is a minimum defect, then for every allowed
+$G$ the product $\mathcal P(G)$ is not a monomial. More explicitly,
+if $\mathcal P(G)$ is a monomial, one can choose integral turns
+so that every terminal test has Jones polynomial one. Either one
+of these tests is a smaller defect, or the original knot has a
+presentation with at most $q+|J|$ switches.
+\end{thm}
+
+\begin{cor}\label{direct}
+In a minimum defect, at every such cut and for every allowed $G$,
+some $W_T$ differs from one. In particular, restoring $J$ and
+varying the $q$ live switches on the original diagram cannot give
+an entire face of Jones units.
+\end{cor}
+\begin{proof}
+A constant face of ones has $P_D=1$ for every $D$. For the
+assertion on the original diagram, the mixed quadratic
+Jones--Vassiliev symbol of two interlaced switches is $-3$ in
+writhe-sign differences \cite[\S3]{two}. It precludes a constant
+face. Thus the live intervals, all containing the cut, must be
+nested. Their second visits occur in reverse order. The motions
+between successive terminations can be moved back to the cut,
+as proved below, giving a common $G$ for the entire face.
+\end{proof}
+
+Theorem~\ref{main} is a sufficient reduction. At width one, the
+two Jones values for the full diagram and for restoration of the
+live crossing force the requisite monomial when both equal one
+\cite[Proposition 6.1]{two}. Section~\ref{failure} explains
+the obstruction to this implication at width two.
+
+\section{Motions and completions}\label{movie}
+
+Choose an exterior return strand $E$ at the root. Away from the
+switched crossings a strand $M$ travels strictly downwards.
+At each switch take a small disc in the projection plane meeting
+only the two visits. Replace the middle of the first arc by a
+narrow down-and-up detour, with its lower join below the second
+visit. The traveller at that visit passes over the join. Between
+visits this leaves two ordered legs, $L_i$ downward and $R_i$
+upward. We call the disc with its legs a post.
+
+At creation the incoming strand continues as $L_i$ and a cup
+connects $R_i$ to the outgoing $M$. At termination bring the post
+next to $M$ and use the order $(L_i,R_i,M)$. The plain operation
+$d$ caps $L_i,R_i$ and continues $M$. The switched operation is
+$d\sigma_2^{-2s_i}$, with rightmost factors acting first.
+Indeed one can complete the second diameter by two quarter circles
+on the $R_i$ side, putting the retraced portions in the adjacent
+traveller paths. This gives a loop about $R_i$ of either sign.
+Placing the join above the second visit instead gives the plain
+operation, which deletes the detour. The upper tangle $Z$ has
+endpoints in order
+\[
+ E,L_1,R_1,\ldots,L_q,R_q,M .
+\]
+Its pairing is $(E,L_1),(R_1,L_2),\ldots,(R_q,M)$ by traversal,
+since all other posts on that side have already ended. Denote the
+planar system of those cups by $H$. The positions can be chosen
+by moving the discs and the point in a level plane, fixing $E$.
+At each end the frame of a post is ordered.
+
+\begin{lem}\label{realize}
+Let $\mathcal B_q$ be the group of pure framed motions of the
+$q$ posts and $M$ in the plane with $E$ exterior. Its internal turns
+are full twists. Every $G H$, $G\in\mathcal B_q$, can be realized
+above the cut by creations and descending traveller paths alone.
+Likewise $G$ followed by the reverse-order terminations can be
+realized below by descending paths and these terminations,
+simultaneously for every choice of the terminal bits.
+Conversely, any upper motion with just the $q$ creations, or lower
+motion with just these terminations, has this form.
+\end{lem}
+
+\begin{proof}
+Write $T_i$ for a positive internal full twist of post $i$. It
+slides along its post through whole-disc motions. With the last
+post next to $M$, the positive meridian of $M$ around the post
+times $T_q$ is the three-strand full twist. That twist passes
+through the creation cup, leaving an unframed curl. At termination
+it commutes with either terminal choice and passes through the
+cap. Thus internal turns at either end are realizable by inverse
+traveller meridians.
+
+For the remaining motion forget $M$. Lift the resulting pure
+motion of the $q$ discs by carrying $M$ next to the last disc as
+a translating three-strand packet. The difference is a motion
+of $M$ in the complement of fixed discs. To see this, contract the
+projected loop of discs in the difference and extend this contraction
+to ambient motions of the plane. For the upper construction take
+the difference after the packet motion, and for the lower one
+take it before. The packet passes through the last creation or
+first termination by carrying that local tangle along its tube.
+It becomes a single traveller, leaving the same problem on $q-1$
+posts. Iterate, treating internal turns at the appropriate stage.
+The reverse operation expands a traveller into a packet. This
+moves motions from earlier or later stages to the common cut
+and proves the converse. All packet moves are uniform in the
+terminal bits.
+
+In projection, a path can be perturbed to miss any discs not yet
+present, preserving its homotopy with respect to the live discs.
+Take strict descending height and make the projection generic.
+The extra intersections are descending. The construction therefore
+respects the switch count, including after reattachment to the
+untouched half.
+\end{proof}
+
+
+\section{A simultaneous choice of turns}
+
+Use $t=v^{-4}$, $\delta=-v^2-v^{-2}$, $S=\delta^2-1=1+t+t^{-1}$
+and $N=S/\delta$. For Kauffman's bracket take
+$\sigma_i=v\,\id+v^{-1}e_i$, where $e_i$ is the cup-cap.
+An extra circle contributes $\delta$ and writhe is normalized by
+$(-v^3)^{-\mathrm{wr}}$. On the two legs of post $i$ use the
+projections $g_i=e/\delta$ and $f_i=\id-g_i$. Call a post
+active if it carries $f_i$.
+
+\begin{lem}\label{projection}
+The transform \eqref{transform} is inverted by
+\begin{equation}\label{expansion}
+ W_T=\sum_{D\subseteq T} a_{T\setminus D} b_D P_D .
+\end{equation}
+Here $P_D$ is the normalized gluing with exactly $D$ active.
+Inserting $T_i^m$ at the cut multiplies $P_D$ by $t^{-2m}$ if
+$i\in D$ and leaves it unchanged otherwise. Moreover
+\begin{equation}\label{values}
+ P_D(1)=1,\qquad P_D(-1)=W_\varnothing(-1).
+\end{equation}
+\end{lem}
+\begin{proof}
+Equation~\eqref{expansion} follows also by summing first over $D$
+in \eqref{transform} and using $a_i+b_i=1$.
+For the geometric interpretation let $h$ be a creation and $h^*$
+its reflected cap. One has $h^* f h=N\,\id$ and $d f=0$. On the
+triple at termination the normalized crossing factor gives
+\[
+ v^{-6s}d\sigma_2^{-2s}
+ =v^{-6s}d\big(v^{-2s}\id+(1-t^{-s})e_2\big).
+\]
+Since $d e_2=h^*$, the active termination is $b_i h^* f/N$,
+using $N v^{-6s_i}(1-t^{-s_i})=b_i$.
+The inactive termination is $a_i d$ on the inactive line.
+This follows either by multiplying by $g$ or by evaluating on
+$h$ and using the untwisted one-post unknot. The plain termination
+has only the inactive term, with coefficient one. A cap can slide
+along the entire post past other operations, deleting that post.
+Thus the coefficient after extracting $a_{T\setminus D}b_D$
+has the projected description stated above. In particular, for
+$H$ with the standard nested completions these coefficients are
+all one. The normalized internal twist $v^6\sigma^2$ acts by
+$t^{-2}$ on $f$ and by one on $g$.
+
+At $v=1$ the formulas for $f$ and $h^* f/N$ are regular and
+$\sigma_i^2=\id$. In the upper tangle each switched termination
+belonging to $I$ can then be made plain, since its full twist
+and its writhe factor specialize to the identity. This removes
+all of $I$. The remaining pure motion acts trivially since the
+braid action now factors through permutations and whole-post
+crossings have zero total writhe. We obtain $H$ against its nested
+completions. This proves the first evaluation. The second follows
+from \eqref{transform} because $1/b_i$ vanishes at $-1$.
+\end{proof}
+
+\begin{prop}\label{units}
+The following three conditions are equivalent.
+\begin{enumerate}
+\item The product $\mathcal P(G)$ is a monomial.
+\item There are integers $h_i$ such that for every $D\subseteq K$,
+\[
+ P_D=t^{2\sum_{i\in D}h_i}.
+\]
+\item By adding internal full turns to $G$, one can make all
+$W_T$ equal to one simultaneously.
+\end{enumerate}
+When these conditions hold the needed exponents are
+$h_i=-P_{\{i\}}'(-1)/2$.
+\end{prop}
+\begin{proof}
+In \eqref{transform} the only possible finite nonzero poles are at
+the cube roots of unity, and the pole at $1$ is removable by
+Lemma~\ref{projection}. Hence the only possible irreducible
+denominator away from $t=0$ over $\Q$ is $1+t+t^2$.
+If the product is a monomial, unique factorization gives
+\[
+ P_D=c_D t^{m_D}(1+t+t^2)^{j_D},\quad
+ c_D\in\Q^\times,\quad m_D,j_D\in\Z .
+\]
+For $D=\varnothing$, the knot polynomial $W_\varnothing$ is a
+Laurent polynomial with value one at a primitive cube root. The
+latter follows from the Jones skein relation, since at that root
+$(-1)^{\ell-1}$ satisfies the relation and unlink normalization for
+$\ell$-component links. Thus $j_\varnothing=0$ and
+$W_\varnothing(1)=1$, $W_\varnothing'(1)=0$ imply
+$W_\varnothing=1$. Now \eqref{values} gives both $c_D3^{j_D}=1$
+and $c_D(-1)^{m_D}=1$. Therefore $j_D=0$, $c_D=1$ and $m_D$
+is even.
+
+There is still a consistency condition, since there are only $q$
+turns for $2^q$ exponents. In \eqref{transform} each term with
+$|R|\ge2$ vanishes at least quadratically at $-1$. Thus
+\[
+ P_D'(-1)=\sum_{i\in D}P_{\{i\}}'(-1).
+\]
+The derivative of $t^{m_D}$ there is $-m_D$. This proves the
+second condition with the claimed integers. Applying the turns
+$T_i^{h_i}$ and using \eqref{expansion} proves the third.
+Conversely, if all adjusted $W_T$ are one, their transform is
+identically one. Undo the turns to obtain the second condition,
+which implies the first.
+\end{proof}
+
+\section{The marked tangle after the disk argument}\label{disk}
+
+We need to control the boundary of the upper tangle. The fact that
+one of its closures is an unknot would say very little about this
+boundary. The simultaneous tests supply disjoint arcs on a single
+spanning disk.
+
+\begin{lem}[Nested completions]\label{nested}
+Let $Z'$ be an upper tangle with the labelled pairing of $H$.
+Suppose every one of its $2^q$ standard nested completions is
+the unknot. Then $Z'$ is isotopic to $H$ relative to its marked
+boundary.
+\end{lem}
+\begin{proof}
+Close with all terminations plain to form a knot $U_0$. The
+lower tangle consists of the $q$ caps $L_iR_i$ and the arc $ME$,
+called the spine. Just before each cap choose a transverse crossing
+disk $D_i$ about $R_i$ and $M$. These disks are disjoint, their
+two intersections with $U_0$ have opposite orientations, and one
+full twist of the specified sign inside each selected disk gives
+exactly the selected terminations. Their boundaries form the
+crossing link $L$.
+
+By Kalfagianni and Lin \cite[Definition 1.1 and Theorem 2.1]{KL},
+the least genus of a Seifert surface for $U_0$ disjoint from $L$
+is zero. Indeed $U_0$ and every nonempty subcollection of the
+specified changes give unknots. Their genus theorem allows the two
+knot types to coincide. Take a spanning disk $S_0$ disjoint from
+$L$, transverse to the $D_i$. Its intersection with $D_i$ contains
+a single arc $c_i$ joining the two points of $D_i\cap U_0$, since
+there are exactly two endpoints. Any closed components can be
+ignored. Within $D_i$ this arc can be straightened relative to its
+ends and the boundary. Such an isotopy extends in a thin collar
+fixing the two transverse strands. Hence we can use the standard
+connecting arcs shown in Figure~\ref{tree}.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=.87,line cap=round,line width=.95pt]
+\draw[gray!70,dashed] (-.65,0)--(10.45,0);
+\foreach \x/\j in {1/1,3.6/2,6.2/3}{
+ \pgfmathsetmacro{\y}{-3.55+(\j-1)*1.1}
+ \draw[ink] (\x,0)--(\x,\y) arc (180:360:.63)--(\x+1.26,0);
+ \node[above] at (\x,0) {$L_{\j}$};
+ \node[above] at (\x+1.26,0) {$R_{\j}$};
+ \draw[rust] (\x+1.26,\y+.4)--(9.3,\y+.4);
+ \fill[rust] (\x+1.26,\y+.4) circle (2pt);
+ \fill[rust] (9.3,\y+.4) circle (2pt);
+ \node[above,rust] at (8.38,\y+.4) {$c_{\j}$};}
+\draw[ink] (-.18,0)--(-.18,-4.12) arc (180:270:.55)--(8.75,-4.67) arc (270:360:.55)--(9.3,0);
+\node[above] at (-.18,0) {$E$};\node[above] at (9.3,0) {$M$};
+\end{tikzpicture}
+\caption{The lower tree for three posts. The blue arcs belong to the
+plain closure, and the red arcs lie in the crossing disks. The dashed
+line indicates the cut. The lower ball can be shrunk to a regular
+neighborhood of this planar tree with its labelled ends.}
+\label{tree}
+\end{figure}
+
+The lower arcs and the $c_i$ form a tree $\mathcal T$ contained
+in $S_0$. The cyclic order of the ends of the connecting arcs on
+$U_0$ is $1,\ldots,q,q,\ldots,1$. In particular the disk with
+these properly embedded disjoint arcs is homeomorphic to the
+standard disk for $H$ with the same labelled arcs. To see this,
+match the boundary in order and extend over the $q+1$ disks cut
+out by the arcs. This matches the marked tree, including its leaves.
+The disk homeomorphism extends to an orientation-preserving
+homeomorphism of $S^3$ by thickening the disks and extending
+over the complementary balls.
+
+We detail the residual boundary ambiguity. In the standard lower
+picture a regular neighborhood of the tree is the lower ball up
+to a product collar carrying the short outgoing strands. One can
+see this by thickening the planar tree in the page to a disk,
+then thickening that disk normally. Shrinking this neighborhood
+and taking short stubs along the outgoing strands fixes the
+identification of the punctures. By regular-neighborhood uniqueness
+relative to these stubs the homeomorphism just constructed can be
+taken to match the two tree neighborhoods. Its map on their
+boundary spheres fixes the labels and preserves the meridian
+of every internal edge up to isotopy. Indeed in a tree neighborhood
+minus the tree a small linking loop can be pushed out to the
+punctured boundary. The inclusion of that punctured boundary is
+a homotopy equivalence, by the radial collars of a regular
+neighborhood of a graph. Thus the free homotopy class of the
+edge meridian on the punctured sphere is intrinsic to the labelled
+edge. More explicitly, end the stubs at the punctures and cut
+the thickening into vertex balls with radial tripods and edge tubes.
+A vertex ball minus its tripod retracts radially onto a three-punctured
+sphere, homotopy equivalent to the outer pair of pants. A punctured
+edge tube retracts onto its lateral annulus. Their overlaps are
+punctured end disks retracting to circles. Gluing these equivalences
+gives the boundary inclusion used above. Essential simple curves
+in the same free homotopy class on this sphere are isotopic.
+
+There are $2q-1$ such meridians, cutting the sphere with $2q+2$
+punctures into pairs of pants. A pure boundary map preserving them
+is a product of their Dehn twists. Cut along the curves, isotope
+on each three-holed sphere after allowing rotations of its boundary
+circles, then record the remaining turns on the gluing annuli.
+Twists around individual marked points are trivial. The meridian
+of $c_i$ encloses exactly $L_i,R_i$. The meridian of the spine
+edge between $c_i$ and $c_{i+1}$ encloses $M$ and the complete
+posts $i+1,\ldots,q$ on its upper side. A twist about either
+kind of curve is a full twist on the enclosed bundle, hence
+belongs to $\mathcal B_q$. In particular no partial pair has to
+be moved through another post. After accounting for this boundary
+map, the homeomorphism on the upper ball fixes its boundary and is
+isotopic to the identity. Thus $Z'$ is a product of the specified
+edge twists applied to $H$.
+
+In fact every spine twist disappears on $H$. Its enclosed suffix
+has just one strand paired to the outside. Pass the full twist
+through all the internal cups and remove the remaining curl.
+The edge twists commute since their curves are disjoint.
+Only $\prod_i T_i^{m_i}H$ remains. The singleton test at $i$
+then gives $a_i+b_i t^{-2m_i}=1$, so every $m_i=0$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Absorb $G$ and the calibrating turns from Proposition~\ref{units}
+into the upper tangle. Every test now has Jones polynomial one.
+If any test is nontrivial, its smaller switch count proves the
+first alternative. Otherwise Lemma~\ref{nested} applies.
+Undo the absorbed motion. The original upper tangle is still a
+pure framed motion applied to $H$. By Lemma~\ref{realize} it can
+be replaced relative to the boundary by an upper presentation with
+just the $q$ creations. Restore the original lower tangle, including
+$J$, with its original signs and order of visits. The knot is
+unchanged and the $|I|$ switches are gone. This proves the second
+alternative and the contradiction to global minimality.
+\end{proof}
+
+
+\section{Reconstruction at an arbitrary cut}\label{rank}
+
+There is a separate linear statement requiring no minimality.
+Let $D$ be the set of live posts retained in the active projection,
+with $r=|D|$. After deleting the others, let $L_r$ be the space
+of planar pairings of $2r+2$ points projected by $f$ on each of
+the $r$ pairs. Work over $\Q(v)$ with reflected gluing, inverting
+$v$ in the first argument. The exterior strand counts as one point.
+Put $\mathrm{Cat}_j=\binom{2j}{j}/(j+1)$.
+
+\begin{prop}\label{rankformula}
+The generic rank of the active gluing is
+\[
+ d_r=\dim L_r=\sum_{j=0}^r(-1)^j\binom rj\mathrm{Cat}_{r+1-j},
+ \qquad (d_0,\ldots,d_6)=(1,1,2,4,9,21,51).
+\]
+One can choose a basis of $d_r$ upper tests using the different
+orders of creation and whole-post exchanges to place the posts
+at their prescribed sites. Every active gluing, and hence the full
+Jones polynomial, can be recovered from Jones evaluations with
+strictly fewer switches on auxiliary diagrams.
+\end{prop}
+
+\begin{proof}
+The simultaneous range of $j$ specified inactive projections is
+the pairing space with $j$ pairs removed. Taking the trace of
+$\prod(\id-g_i)$ gives the displayed dimension, also at $v=1$.
+
+To see why the order tests span, at $v=1$ use the two-dimensional
+space with its standard alternating form and inverse copairing.
+A loop is $-2$, $e$ is minus twice antisymmetrization, and
+$\id+e$ interchanges the two tensor factors. The planar pairings are
+independent in this model. Each product of alternating tensors has
+first nonzero binary word in lexicographic order obtained by putting
+$0$ at every left endpoint and $1$ at every right endpoint. These
+are distinct Dyck words. Reflected gluing here is the Euclidean
+inner product on real tensors up to a nonzero common scalar, since
+a reflected cap is minus the transpose of the cup. The $f_i$ are
+orthogonal symmetrizers.
+
+A symmetric pair, with one index raised by the alternating form,
+is a traceless two-by-two matrix $X_i$. Connect the two points
+of each labelled pair in a projected pairing. There is an open
+path from $E$ to $M$ and a collection of cycles. Contraction along
+the path gives an ordered matrix product, while each cycle contributes
+a trace, up to overall signs. For traceless two-by-two matrices,
+\[
+ \operatorname{tr}(X_1\cdots X_j)\,\id
+ =X_1\cdots X_j+(-1)^j X_j\cdots X_1 .
+\]
+This follows from the adjugate identity. Every such tensor is
+therefore a linear combination of products visiting all labels
+in some order. These products are precisely the creation tests
+at $v=1$, since whole-post exchanges here just permute the pairs.
+Choose $d_r$ independent ones. Their Gram determinant is nonzero
+at $v=1$ and consequently over $\Q(v)$.
+
+For explicit reconstruction let $u_1,\ldots,u_{d_r}$ be these
+tests, $x$ and $\lambda$ the actual projected upper vector and
+lower functional, and $H_{ij}=\pa{u_i}{u_j}$. Then
+\begin{equation}\label{glue}
+ \lambda(x)=(\lambda(u_j))_j\,H^{-1}
+                   (\pa{u_i}{x})_i .
+\end{equation}
+Use the same convention for both test arrays and $H$, for example
+dividing all reflected gluings by $N^r$ for normalized active
+terminations. Obtain projected entries by \eqref{transform}, switching
+the retained terminals and omitting other posts. With the actual
+lower half, retain $J$ in all tests. With the actual upper half,
+retain $I$. Realize each auxiliary order by choosing that order
+of visits and straightening the motion by the packet argument of
+Lemma~\ref{realize} after reordering the labels. The switch counts
+are bounded by $r+|J|$ or $r+|I|$, both strictly smaller than $|F|$.
+Finally expand the actual terminations as in \eqref{expansion}.
+\end{proof}
+
+Reconstruction determines a polynomial. It does not decide the
+topology of a knot whose polynomial is one. At $r=1$ the gluing is
+a single product. At $r=2$ the inverse Gram matrix in \eqref{glue}
+already allows cancellation between two terms.
+
+\section{A finite search for the upper motion at width two}
+
+For two live posts $A,B$ the following test examines the entire
+orbit of $H$ in the normalized bracket space. The notation $A,B$
+also denotes the two meridians of the traveller, with the rightmost
+letter acting first. The motion $B$ is around the last post. If $X$
+exchanges the posts positively as untwisted cables, use $A=XBX^{-1}$.
+Use nested reference completions regardless of the actual lower
+order. Write $P_D(G)$ for \eqref{transform}.
+
+\begin{prop}\label{search}
+The four terminal Jones polynomials for $G=\id$ and the four
+for $G=A$ suffice to decide by finite search whether the normalized
+upper bracket vector lies in the pure framed orbit of $H$.
+If it does, either a smaller defect exists or the upper part
+can be replaced without the switches of $I$.
+\end{prop}
+\begin{proof}
+First require $P_\varnothing(\id)=1$ and
+$P_{\{i\}}(\id)=t^{2k_i}$ for $i=A,B$. These conditions are
+necessary since the zero-post and one-post spaces are lines
+and single-post motions act by even powers.
+In the two-post space take the normalized creation vector $v_B$
+and $v_A=Xv_B$. Their norms are one and their inner product
+is $c=-1/S$. With $\Pi_i$ the line projection onto $v_i$, the
+meridian action is
+\[
+ i=t^2\Pi_i+t^{-1}(\id-\Pi_i),\qquad i=A,B .
+\]
+These are the six-point pairing identities in \cite[Lemma 3.1]{two}.
+For the normalized active upper vector $z$, the measurements
+$p_i=\pa{v_i}{z}$ therefore satisfy
+\[
+ p_B=P_{\{A,B\}}(\id),\qquad
+ p_A=\frac{P_{\{A,B\}}(A)-t^{-1}p_B}{(t^2-t^{-1})c}.
+\]
+The Gram determinant $1-c^2$ is nonzero in the function field,
+so these determine $z$.
+
+Every candidate motion on $H$ can be written as
+$T_A^aT_B^b W(A,B)$ on $H$, where the freely reduced word $W$
+is empty or ends on the right in $A^{\pm1}$. Indeed the pure
+three-object braid group is generated by the two meridians and the
+center. The cabled center is the five-strand full twist times
+$T_A^{-1}T_B^{-1}$. The full twist slides through the two cups of $H$
+and disappears. At the right end $B^j$ can be replaced by
+$T_B^{-j}$ on $H$. These are the upper endpoint moves of
+\cite[Lemma 2.1]{two}. The required internal powers are fixed by
+\[
+ a=\operatorname{exp}_A(W)-k_A,\qquad
+ b=\operatorname{exp}_B(W)-k_B ,
+\]
+where exponents count signed letters.
+
+For a nonzero rational function $p$ of $z_0=t^{-1}$ put
+$w(p)=\deg_\infty p-\operatorname{ord}_0 p$.
+This difference can be negative and is unchanged by multiplying
+by a monomial. Take
+\[
+ L=\max\big(\{0\}\cup\{w(p_i):p_i\ne0,\ i=A,B\}\big).
+\]
+For any nonempty candidate choose the test $i$ different from
+the leftmost generator of $W$. The right endpoint vector is $v_B$
+and the rightmost generator is $A$. Both endpoint hypotheses
+of the leading-term computation in \cite[Lemma 4.1]{two} hold.
+In detail, if there are $l$ letters, $n$ syllables and $h$ adjacent
+syllable pairs with the same exponent sign, that computation gives
+\[
+ p_i\ne0,\qquad w(p_i)=3l-2h-2\ge l .
+\]
+Indeed a power of a meridian, up to a monomial, is
+$\Pi_j+z_0^{3m}(\id-\Pi_j)$ for exponent $m$.
+At either extreme the favorable line in each syllable is unique,
+since changing it costs at least three powers and saves at most
+two at the adjacent overlaps. Equal line types across a change of
+generator cost one power, mixed types cost none. The two extremes
+together lose $2h+2$ powers, including the endpoints.
+
+Enumerate the empty word and the indicated words of length
+at most $L$. Compare both predicted $p_i$ with the data, as well as
+the zero and single sectors. These comparisons check all five
+dimensions of the upper space. Equality with a candidate implies
+that applying its inverse gives the bracket vector of $H$, so the
+nested tests then all have polynomial one. Apply the geometric
+argument of Theorem~\ref{main}. If no match occurs, no pure
+framed motion takes $H$ to this upper bracket vector.
+\end{proof}
+
+Failure of the search excludes this particular geometric
+replacement. It is not a certificate that the original knot
+is nontrivial. For implementation, $S p_A,S p_B$ must be Laurent
+polynomials on the orbit. They start at $(-1,S)$, and an $A^\epsilon$
+step for $\epsilon=\pm1$ sends the scaled pair $(x,y)$ to
+\[
+ (t^{2\epsilon}x,\ t^{-\epsilon}y+(1-t^\epsilon)x).
+\]
+A $B^\epsilon$ step exchanges the roles of $x,y$. This gives a
+quick rejection test and exact integer arithmetic for enumerating
+the candidates. The word enumeration can take exponential time.
+
+
+\section{What the joint Jones values fail to force}\label{failure}
+
+In this section keep the original diagram. For
+$X\in\{\varnothing,I,J,I\cup J\}$ let $P_D^X$ be
+\eqref{transform} applied to $W_T=V_{X\cup T}$ for $T\subseteq K$.
+In the following examples $K=\{A,B\}$ is nested. Hence $P_D^I$
+uses an allowed lower completion by Lemma~\ref{realize}.
+Use the signs $s_i=-\eta_i$ where $\eta$ is the descending writhe
+vector. The four entries $P_D^X$ for fixed $D$ form a two-by-two
+array with row indexed by the choice of retaining $I$ and column
+by the choice of retaining $J$. Its determinant is
+\[
+ \mathcal D_D=P_D^\varnothing P_D^{I\cup J}-P_D^I P_D^J .
+\]
+It vanishes for $|D|\le1$ by Proposition~\ref{rankformula}.
+
+\begin{cor}\label{minor}
+For a minimum defect at a cut of width two, if
+$V_T=V_{I\cup J\cup T}=1$ for all $T\subseteq K$, then
+$\mathcal D_K\ne0$.
+\end{cor}
+\begin{proof}
+The constant faces force nesting by the order-two symbol. If the
+determinant also vanished for $D=K$, we would have $P_D^I P_D^J=1$
+for every $D$. Each factor has possible finite nonzero poles only
+at primitive cube roots. Both factors are one at $1$ by the same
+specialization as in Lemma~\ref{projection}. At $-1$ both are one
+since $V_I V_J=V_{I\cup J}=1$ and each knot factor must be one.
+Indeed $V(1)=1,V'(1)=0$ exclude other Laurent units.
+As in Proposition~\ref{units}, each factor must be a monomial.
+This contradicts Theorem~\ref{main} on the upper side.
+\end{proof}
+
+\head{Conventions for the examples}
+A word of positive integers specifies the shadow of a braid closure.
+Start on top strand one and advance the root by the indicated number
+of visits. Crossings and the subsequent visits are numbered from
+zero. A cut at $u$ is just before visit $u$.
+Both examples are reduced. Each chord alternates with at least one
+other chord, as checked from the braid traversal.
+
+\head{Two constant faces with a nonzero determinant}
+Use the three-braid shadow $111212$, advance the root by one
+visit and cut at $6$. In the order $I=\{1\}$, $J=\{4\}$,
+$A=3$, $B=5$, the four intervals are
+$[0,5],[7,10],[2,9],[3,8]$. The descending signs are
+$(-,-,+,+,+,-)$. Direct bracket evaluation gives
+\[
+\begin{array}{c|cccc}
+ X\ \backslash\ T & \varnothing&A&B&AB\\\hline
+ \varnothing&1&1&1&1\\
+ I&1&f&g&1\\
+ J&1&g(t^{-1})&f&1\\
+ I\cup J&1&1&1&1
+\end{array}
+\quad
+\begin{aligned}
+ f&=t^2-t+1-t^{-1}+t^{-2},\\
+ g&=t+t^3-t^4 .
+\end{aligned}
+\]
+Both singleton factors are $t^2$ on the $I$ side and $t^{-2}$
+on the $J$ side. However,
+\[
+ P_{AB}^I=\frac{t(t^3+t+1)}{t^2+t+1},
+ \qquad
+ P_{AB}^J=\frac{t^3+t^2+1}{t^2(t^2+t+1)} .
+\]
+Their product differs from one. Even two constant faces therefore
+do not imply that the double projection factors. This example
+tests the displayed completion, leaving other motions available.
+
+\head{Failure of the endpoint implication for every pure motion}
+Take the five-braid shadow
+\[
+ (3,1,2,1,3,2,3,4,4,3,3,2,4,3).
+\]
+Advance the root by five visits and cut at $13$. Set
+$I=\{8\}$, $J=\{13\}$, $A=1$, $B=3$. The intervals are
+$[7,12]$, $[14,19]$, $[2,23]$ and $[3,22]$. The descending
+signs are
+\[
+ (+,-,-,+,-,+,+,+,-,-,-,-,+,-).
+\]
+The bracket gives $V_X=V_{X\cup K}=1$ for all four $X$.
+Nevertheless for both $X=I,J$,
+\[
+\begin{aligned}
+ V_{X\cup\{A\}}&=t^3-t^2+t-1+t^{-1}-t^{-2}+t^{-3},\\
+ V_{X\cup\{B\}}&=-t+2-t^{-1}+2t^{-2}-t^{-3}+t^{-4}-t^{-5},\\
+ P_{\{A\}}^X&=P_{\{B\}}^X=1-t+t^{-3}.
+\end{aligned}
+\]
+On a singleton projection every pure motion acts by a monomial.
+Consequently no choice of pure motion with these ordered posts
+can pass the monomial test on the upper side. Reversing both
+height and traversal gives the same obstruction on the other side
+with $t$ inverted. This disproves an inference solely from the
+endpoint equalities $V_F=V_{F\setminus K}=1$, even with the
+additional equalities displayed above. Neither example is proposed
+as a nontrivial knot with Jones polynomial one.
+
+\section{Finite orders and the remaining problem}
+
+There is a further limitation already at one prescribed two-post
+completion. In the pure traveller group take $W_1=B$ and
+$W_{j+1}=A W_j A^{-1} W_j^{-1}$. Use the upper cups $H$,
+motion $W_j$ and nested terminations with both signs positive.
+For $j\ge2$ the two exponent sums are zero, so the empty and
+singleton tests are unknots. For odd $j\ge3$ the fourth value is
+\begin{equation}\label{comm}
+ V_{AB}-1=4\cdot3^{j-2}(t-1)^{j+2}+O((t-1)^{j+3}).
+\end{equation}
+Indeed, with $u=t-1$, the meridians are
+$\id+u(3\Pi_i(1)-\id)+O(u^2)$. The leading term in $W_j-\id$
+is therefore
+$3^j u^j\operatorname{ad}_{\Pi_A(1)}^{j-1}(\Pi_B(1))$,
+where $\operatorname{ad}_P(X)=PX-XP$. A positive even power
+of this commutator map keeps the off-diagonal part in a basis
+diagonalizing $\Pi_A(1)$. Its expectation in $v_B$ is
+$2c(1)^2(1-c(1)^2)=16/81$. Multiplying by
+$b_+^2=9u^2/4+O(u^3)$ gives \eqref{comm}.
+Thus an entire prescribed terminal face can agree with the
+unknot to arbitrarily high finite Jones--Vassiliev order while
+failing the full test. These examples permit a different completion
+by the inverse word.
+
+\head{Implication for the logarithmic regime}
+If a fixed shadow first admits a defect at switch distance $d$,
+with $D_d$ such subsets, the conditional probability for $m$
+independent summands satisfies \cite[\S1]{two}
+\[
+ \log Q_m=-D_d\,m\,(\log(m+2))^{-d}(1+o(1))
+ \quad\text{when}\quad p_m=1/\log(m+2).
+\]
+The geometric reduction rules out minimum defects passing the
+simultaneous test at any eligible cut. It does not establish
+that every hypothetical minimum defect admits such a cut and
+completion. There may be no cut with both $I,J$ nonempty, for
+example when all switch intervals have a common point. Even when
+there is a cut, Section~\ref{failure} shows why the endpoint
+equalities alone are insufficient. The logarithmic limit on all
+reduced shadows remains open.
+
+\head{Checks}
+The accompanying \texttt{JVP\_multiple\_cuts\_check.py} computes
+all sixteen Laurent polynomials in each example by closing a
+Temperley--Lieb braid calculation. It checks the transform, the
+two obstructions and the width calculation on 2,186 reduced
+words. The function \texttt{calibrate} takes a list of terminal
+values indexed by subset masks and the signs in bit order.
+The function \texttt{orbit\_from\_tests} implements
+Proposition~\ref{search}. An eight-polynomial test recovers the word
+$ABA$ from six-point bracket data. The script computes ranks of
+ordered products through five active
+posts and verifies the leading coefficients in \eqref{comm} at
+$j=3,5,7$. The spanning-disk argument is independent of these checks.
+
+\begingroup\small
+\begin{thebibliography}{9}
+\bibitem{KL} E. Kalfagianni and X.-S. Lin, \emph{Knot adjacency,
+genus and essential tori}, \href{https://arxiv.org/abs/math/0403024}{arXiv:math/0403024}.
+\bibitem{Ozawa} M. Ozawa, \emph{Ascending number of knots and links},
+\href{https://arxiv.org/abs/0705.3337}{arXiv:0705.3337}.
+\bibitem{two} \emph{Two switches from a descending diagram and the
+logarithmic limit}, \href{https://github.com/crypsis3301/Jones-Vassiliev-Polynomial/tree/main/Detection/08-two-switches}{companion draft}.
+\end{thebibliography}
+\endgroup
+\end{document}

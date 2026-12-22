@@ -1,0 +1,935 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amssymb,geometry,lmodern,microtype,xcolor,booktabs,tikz}
+\geometry{letterpaper,textwidth=6.55in,textheight=9.46in,centering,headsep=17pt}
+\definecolor{ink}{HTML}{19526C}
+\definecolor{rust}{HTML}{A04920}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdftitle={Two switches from a descending diagram and the logarithmic limit}]{hyperref}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\U}{\mathrm U}
+\newcommand{\FT}{\mathrm{FT}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\ex}{\operatorname{exp}}
+\newcommand{\pair}[2]{\langle #1,#2\rangle}
+\newcommand{\head}[1]{\par\smallskip\noindent\textbf{#1.}\enspace}
+\newcommand{\lab}[1]{\textrm{\small #1}}
+\newcommand{\eps}{\varepsilon}
+\raggedbottom
+\title[Two switches and the logarithmic limit]{Two switches from a descending diagram\\ and the logarithmic limit}
+\date{}
+\begin{document}
+\begin{abstract}
+We study independent switches from the descending vertex of a rooted
+knot shadow. We give an argument that a knot obtained by at most two
+switches has Jones polynomial one only if it is trivial. For overlapping
+visit intervals the order-two Jones--Vassiliev coefficient constrains
+two winding numbers. The full Jones polynomial then determines a short
+list of braid forms by a two-dimensional matrix calculation. We reduce
+the knot groups of the surviving forms to the cyclic group.
+For arbitrary switch distance we give a reduction when a single
+switched interval spans a cut of the traversal. For a sum of $m$
+independent resolutions we prove convergence of the
+conditional unknot probability to one if $mp_m^3\to0$. At
+$p_m=1/\log(m+2)$ the first possible obstruction is a connected set of
+at least three switches. Excluding every such obstruction is equivalent
+to Jones unknot detection and remains open.
+\end{abstract}
+\maketitle
+\section{The logarithmic experiment}
+
+A rooted shadow $S$ has a chosen starting gap and direction. The
+descending resolution $\eta$ passes over at each first visit. Its knot
+is the unknot $\U$. For a subset $F$ of the $n$ crossings let $K_F$
+be the knot obtained by reversing exactly those crossings.
+Write $I_i$ for the closed interval between visits to crossing $i$
+in the linear traversal from the root. Define $H$ by joining $i,j$
+when $I_i\cap I_j\ne\varnothing$. This graph includes nested pairs.
+The interlacement graph $G$ joins only alternating pairs of visits.
+A reduced shadow has no nugatory crossings. The arguments below also
+allow unreduced diagrams.
+
+\begin{thm}\label{main}
+If $|F|\le2$ and $V_{K_F}(t)=1$, then $K_F=\U$. More generally this
+holds when every component of $H[F]$ has at most two vertices.
+\end{thm}
+
+In terms of Ozawa's ascending number \cite{Ozawa}, the first assertion
+says that any counterexample to Jones unknot detection has ascending
+number at least three. Section~\ref{cutsection} imposes a further
+condition. In a counterexample chosen with the fewest switches across
+all diagrams, if only one switched interval spans a cut with switches
+on both sides, restoring that crossing must change the Jones
+polynomial. The single-switch case also follows from
+Ozawa's classification of ascending number one and detection for
+twist knots. Sections~2--5 give the argument, including the overlapping
+case. We use the finite Jones expansion of \cite[\S3]{CC} and no
+geometric propagation assumption about smoothed diagrams.
+
+\head{The conditional probability}
+Include each crossing independently with probability $p$. Write
+$u(p)=\Pr(K_F=\U)$ and $j(p)=\Pr(V_{K_F}=1)$. Sample $m$ independent
+knots with this law at $p=p_m$, and form their connected sum $Y_m$.
+Then
+\begin{equation}\label{ratio}
+ Q_m=\Pr(Y_m=\U\mid V_{Y_m}=1)
+     =\left(\frac{u(p_m)}{j(p_m)}\right)^m .
+\end{equation}
+Genus additivity proves the assertion for the numerator. For the
+denominator use Jones multiplicativity. A Laurent polynomial factor
+of $1$ is a signed monomial, and $V(1)=1$, $V'(1)=0$ force this
+monomial to be $1$ for a knot.
+
+\begin{cor}\label{bound}
+Let $h_3(S)$ count the triples inducing a connected subgraph of $H$.
+For $0\le p_m<1$,
+\[
+ 1-Q_m\le \frac{m\,h_3(S)p_m^3}{(1-p_m)^n}.
+\]
+In particular $Q_m\to1$ if $mp_m^3\to0$. The same limit holds
+when each summand uses an independently sampled shadow from a fixed
+law with finite third moment of the crossing number.
+\end{cor}
+\begin{proof}
+Every connected graph with at least three vertices has a connected
+induced triple. Theorem~\ref{main} and a union bound give
+$j-u\le h_3(S)p^3$. Use $j\ge(1-p)^n$ and $1-(1-x)^m\le mx$.
+For the random shadow version take expectations in the bounds on
+$j-u$ and $j$ separately, using $h_3(S)\le\binom n3$ and dominated
+convergence in the denominator.
+\end{proof}
+
+\head{The remaining quantifier}
+Call $F$ a defect if $K_F\ne\U$ and $V_{K_F}=1$.
+Let $d$ be the first size with a defect, and let $D_d$ count
+defects of this size. If no defect exists then $Q_m=1$ identically.
+Otherwise, for $p_m\to0$ through positive values,
+\begin{align}
+ j(p)-u(p)&=\sum_{F\ \mathrm{defect}}p^{|F|}(1-p)^{n-|F|}
+             =D_dp^d+O_S(p^{d+1}),\notag\\
+ \log Q_m &=-D_d m p_m^d(1+O_S(p_m)).\label{shell}
+\end{align}
+The second line follows from \eqref{ratio} and $j(p)=1+O_S(p)$.
+By Theorem~\ref{main}, $d\ge3$. At $p_m=1/\log(m+2)$, every
+finite $d$ gives $Q_m\to0$. Thus even a positive limsup for every
+fixed reduced shadow implies full detection, since any nontrivial
+knot has a reduced minimum diagram. In the other direction detection
+makes every $Q_m$ equal to one. This dichotomy was obtained in
+\cite{RS}. Here we exclude the entire second layer and in
+Section~\ref{cutsection} derive a restriction valid at every
+switch distance for a globally minimal counterexample.
+
+\head{Separation}
+Cut the traversal at the root and at a gap between components of
+the union of the intervals $I_i$, $i\in F$. At each crossing between
+the two arcs the earlier arc passes over the later one. Put their
+interiors in opposite open half-spaces, tapering the heights to the
+plane at the cuts. The plane compactifies to a summing sphere.
+Restoring the descending choices on either side makes that factor
+trivial, since a descending arc closes to a one-bridge unknot.
+Iteration shows that the factors are precisely $K_E$ for the
+components $E$ of $H[F]$. It follows both that a minimum defect is
+connected and that it suffices to prove the first assertion of
+Theorem~\ref{main} for one switch and for two overlapping intervals.
+
+
+\section{A tangle description of the switched diagram}
+
+Read a braid from top to bottom, with the rightmost algebraic
+factor acting first. Put the root on the unbounded face by choosing
+the point at infinity in an incident region. Cut at the root and
+realize the descending diagram by a traveller $M$ moving strictly
+downwards in height, closed by an exterior return strand $E$.
+Choose disjoint small planar discs about the switched crossings,
+each meeting just the two visits. Only inside their vertical cylinders
+will the original monotone realization need alteration.
+
+\head{A local description}
+At the first visit take the directed first arc to be the horizontal
+diameter from left to right. Replace its middle by a narrow detour
+straight down on the left leg $L$ and back up on the right leg $R$.
+Join the legs just below the second visit. The second arc now passes
+over this join, as required by the switch. Directly projecting this
+detour recovers the prescribed crossing after a small perturbation.
+Between the visits the disc therefore contains a pair of vertical
+legs, which we call a post. The traveller stays outside the disc.
+At the top the incoming strand continues to $L$, with a cup joining
+$R$ to the outgoing $M$.
+
+At the second visit, straighten the second arc to a vertical diameter
+in the projection plane. Use a point to the right of $R$ as entrance
+and exit for its motion. Join that point to the two ends of the
+diameter along the right semicircle. These extra approach arcs can be
+inserted with their retracings, the latter belonging to the preceding
+and following motions outside a smaller disc. The local path now
+goes around $R$ exactly once and misses $L$. Thus in order $(L,R,M)$
+the termination is $\sigma_2^{-2s}$ followed by a cap on $L,R$,
+where $s=\pm1$ records the direction. With no switch the join can be
+placed just above the second visit. The termination then has no
+twist. The direction of the first arc determines the same ordered
+frame $(L,R)$ at both ends. Reflecting the planar picture reverses
+$s$.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=.83,thick,line cap=round]
+\begin{scope}[xshift=-4.7cm]
+\draw[gray!65] (0,0) circle (1.25);
+\draw[ink] (-.55,0)--(.55,0);
+\fill[ink] (-.55,0) circle (.075) node[below=2pt] {$L$};
+\fill[ink] (.55,0) circle (.075) node[below=2pt] {$R$};
+\draw[rust,preaction={draw=white,line width=3pt},->]
+(1.25,0) arc (0:-90:1.25)--(0,1.25) arc (90:6:1.25);
+\node[right,rust] at (1.24,0) {$M$};
+\node at (0,-1.72) {\lab{Second visit in plan}};
+\end{scope}
+\begin{scope}
+\draw[ink] (-.9,1.08)--(-.9,-.55) arc (180:360:.45);
+\draw[ink] (0,1.08)..controls +(0,-.34) and +(0,.32)..(.9,.34)
+..controls +(0,-.36) and +(0,.28)..(0,-.55);
+\draw[rust,preaction={draw=white,line width=3pt}] (.9,1.08)
+..controls +(0,-.34) and +(0,.32)..(0,.34);
+\draw[rust] (0,.34)..controls +(0,-.36) and +(0,.28)..(.9,-.55)--(.9,-1.05);
+\draw[ink,preaction={draw=white,line width=3pt}] (.9,.34)
+..controls +(0,-.36) and +(0,.28)..(0,-.55);
+\draw[ink] (.8064,.51808)..controls (.864,.4608) and (.9,.404)..(.9,.34);
+\draw[ink] (0,-.55) arc (360:326:.45);
+\node at (-.9,1.36) {$L$};\node at (0,1.36) {$R$};\node at (.9,1.36) {$M$};
+\node at (0,-1.72) {\lab{Termination}};
+\end{scope}
+\begin{scope}[xshift=5.2cm]
+\foreach \x/\p in {0/E,1/L_A,2/R_A,3/L_B,4/R_B,5/M}{
+\node at (.73*\x-1.825,-.73) {$\p$};}
+\foreach \x in {0,2,4}{
+\draw[ink] (.73*\x-1.825,-.34)--++(0,.93) arc (180:0:.365)--++(0,-.93);}
+\node at (0,-1.72) {\lab{Top pairing}};
+\end{scope}
+\end{tikzpicture}
+\caption{The traveller encircles the right leg before the lower
+join. Reversing the motion gives the other sign. The exterior
+strand is included in the top pairing.}
+\end{figure}
+
+\head{Two overlapping posts}
+Call the posts $A,B$ in order of first visit and their signs $s,r$.
+The nested order $ABBA$ has $e=0$, and the interlaced order $ABAB$
+has $e=1$. At a level with both posts present, number the strands
+$0,\ldots,5$ in order $(E,L_A,R_A,L_B,R_B,M)$, and write $\sigma_i$
+for the crossing of $i,i+1$. Put
+\begin{align*}
+ T_A&=\sigma_1^2,\quad T_B=\sigma_3^2,\quad
+ X=\sigma_2\sigma_1\sigma_3\sigma_2,\\
+ B&=\sigma_4\sigma_3^2\sigma_4,\qquad A=X B X^{-1},\qquad C=BA .
+\end{align*}
+The letters $A,B$ also denote the indicated braids in a word.
+The braid $X$ exchanges the two posts without rotating their frames.
+
+\begin{lem}\label{normal}
+The knot has the following presentation. Start with cups
+$(01)(23)(45)$ and apply
+\begin{equation}\label{normalform}
+ X^{-e}\,T_A^aT_B^b\,W(A,B),\qquad a,b\in\mathbb Z .
+\end{equation}
+Terminate the right post, then the remaining post, each with its
+assigned sign. Close $M$ to $E$. The word $W$ may be freely reduced
+and chosen so that, if nonempty, its rightmost syllable is a power
+of $A$. Its leftmost syllable is a power of $A$ if $e=0$ and of
+$B$ if $e=1$.
+\end{lem}
+
+\begin{proof}
+Between successive local operations the moving point avoids all
+live discs. To describe the motion by braids, identify the ordered
+discs and point with standard positions at each end of each level
+interval. This can be done by translating small discs along disjoint
+paths and then rotating their frames, keeping $E$ outside the motion.
+Use the local charts above at the operations, with the post involved
+immediately to the left of $M$. The intervening motions are braids
+of discs and a point. A disc returning with its marked legs in the
+given order has an integral number of full rotations.
+
+Move the second creation up through the motion preceding it. In
+that motion replace the old traveller by a small translating packet
+of three strands $(L_B,R_B,M)$ with the creation inside the packet.
+This is an isotopy, obtained by carrying the local cup along a thin
+tube about the old strand. Likewise move the first termination down
+through the following motion by replacing its outgoing strand by
+the corresponding three-strand packet. These operations put all
+motion between the two creations and the two terminations. Motion
+of a single point outside these levels is trivial. The permutation
+of the two posts is exactly the one prescribed by $e$. Factoring
+off $X^{-e}$ leaves a pure braid on three objects and integral
+internal twists, which commute with pure motions. This also explains
+why either choice of exchange path can be used at the bottom.
+
+On the three objects write $x,y$ for the two adjacent exchanges.
+Then $B=y^2$, $A=xy^2x^{-1}$ and $BA=\FT_3x^{-2}$, where $\FT_j$
+is a positive full twist on $j$ strands. The last formula follows
+from the braid relation. The pure braid group on three strands is
+generated by $x^2,y^2,xy^2x^{-1}$. Indeed, forget the third strand,
+remove the resulting power of $x^2$, and straighten the first two
+paths. The remaining point moves in a twice-punctured plane with
+the two indicated meridians. Thus it suffices to add the central
+$\FT_3$ to $A,B$. After cabling, this central twist is
+$\FT_5 T_A^{-1}T_B^{-1}$ on strands $1,\ldots,5$. Also
+\begin{equation}\label{peripheral}
+ C=\FT_5\FT_4^{-1}=\sigma_4\sigma_3\sigma_2\sigma_1^2
+                    \sigma_2\sigma_3\sigma_4 ,
+\end{equation}
+where $\FT_4$ uses strands $1,\ldots,4$. These identities follow by
+rotating all points together and undoing the internal rotations.
+
+A full twist of a bundle passes through a cup or cap to the full
+twist of the remaining strands, up to individual curls. To see this,
+rotate the disc containing the cup or cap through a full turn while
+moving the turn across its level. Curls can be removed in unframed
+isotopy. Hence $\FT_5$ at the top passes through two cups and
+disappears on one strand. This proves \eqref{normalform}.
+
+Finally $BT_B$ is the full twist of the last three strands. At the
+top it disappears through the last cup. At the bottom of a nested
+diagram it commutes with the termination twist and disappears through
+the cap. For the interlaced bottom use $X^{-1}A=BX^{-1}$ and
+$X^{-1}T_A=T_BX^{-1}$. Thus a rightmost $B^j$ can be replaced by
+$T_B^{-j}$, and likewise a leftmost $B^j$ in the nested case or
+$A^j$ in the interlaced case by the inverse internal power of that
+post. Repetition gives the required ends.
+\end{proof}
+
+Keep track of the two integers
+\begin{equation}\label{k}
+ k_A=\ex_A(W)-a,\qquad k_B=\ex_B(W)-b ,
+\end{equation}
+where $\ex$ is signed exponent sum. The endpoint replacements
+preserve both. With just one post, the identical construction has a
+single meridian and its powers can all be removed at the top, leaving
+only an internal twist $T^{-k}$.
+
+
+\section{The symbol and the two-dimensional calculation}
+
+Use the finite Jones--Vassiliev expansion
+\[
+ V_K(t)=\sum_{q\ge0}u_q(K)t^{-\lfloor q/2\rfloor}(t-1)^q .
+\]
+Thus $u_2=[h^2]V_K(e^h)$. With writhe signs and positive-minus-negative
+differences, the quadratic symbol is
+$\partial_i\partial_j u_2=-3\,\mathbf1_{i\sim_G j}$.
+Indeed, apply $V_+-V_-=(e^{2h}-1)V_-+
+e^h(e^{h/2}-e^{-h/2})V_0$ twice. The second-order term is
+$4-4-4+(-2)^{\ell-1}$, where smoothing both sites yields
+$\ell=1$ for alternating visits and $\ell=3$ otherwise.
+Three differences have order at least three, and mirror symmetry
+removes the linear terms in the writhe signs. In particular, if
+$\eta_i$ is the descending writhe sign, then
+\begin{equation}\label{rows}
+ u_2(K_{\{i\}})=\tfrac32\eta_i\sum_{j\sim_G i}\eta_j .
+\end{equation}
+No vanishing of a row of the symbol is required.
+
+\head{Bracket conventions}
+Use variable $v$, put $t=v^{-4}$ and set
+\[
+ \delta=-v^2-v^{-2},\quad y=t+t^{-1},\quad S=1+y=\delta^2-1,
+ \quad N=\delta-\delta^{-1}=S/\delta .
+\]
+The crossing is $\sigma_i=vI+v^{-1}e_i$, with $e_i$ the cup-cap
+on strands $i,i+1$. An extra circle has value $\delta$, a single
+circle has value $1$, and the writhe factor is $(-v^3)^{-\mathrm{wr}}$
+\cite{Kauffman}. On each post use the two orthogonal idempotents
+$g=e_i/\delta$ and $f=I-g$. Call a post active when it carries $f$.
+These idempotents follow their post through a cabled motion by
+sliding the cup-cap along the cable. A crossing of whole objects
+has total writhe zero if one is a post with oppositely oriented legs.
+The normalized $T_i$ is $v^6\sigma_i^2$ on the two legs, acting
+by $1$ on $g$ and by $t^{-2}$ on $f$.
+
+\begin{lem}\label{transfer}
+Set
+\[
+ b_s=\frac{S}{S+1}(1-t^{2s}),\qquad a_s=1-b_s .
+\]
+A single post gives $V=a_s+b_s t^{2k}$. For two posts one has
+\begin{equation}\label{transferformula}
+ V=a_sa_r+b_sa_r t^{2k_A}+a_sb_r t^{2k_B}+b_sb_r\Psi .
+\end{equation}
+Use two unit vectors $v_B,v_A$ with mutual inner product $c=-1/S$,
+and write $P_i$ for projection to the line of $v_i$. Put
+$D=B$ for $e=0$ and $D=A$ for $e=1$. Then
+\begin{align}
+ \Psi&=t^{2(k_A+k_B)}\Theta,\qquad
+ \Theta=\pair{v_D}{W(M_A,M_B)v_B},\label{theta}\\
+ M_i&=P_i+t^{-3}(I-P_i).\notag
+\end{align}
+On $t=\exp(i\theta)$ with $|\theta|<\pi/2$ these are unitary
+matrices in a positive definite inner product, so $|\Psi|\le1$.
+\end{lem}
+
+\begin{proof}
+On the triple $(L,R,M)$ write $d$ for the cap on $L,R$. The
+normalized termination is
+\[
+ d\,v^{-6s}\sigma_2^{-2s}
+ =v^{-6s}d\big(v^{-2s}I+(1-t^{-s})e_2\big).
+\]
+The $I$ term is annihilated by $f$ on $L,R$, and $d e_2$ is
+the reflected creation, capping $R,M$ and continuing $L$.
+Denote creation by $h$. Reflection and gluing give $h^*f h=N I$,
+since the two terms give $\delta I$ and $-\delta^{-1}I$.
+Thus the active scalar is $Nv^{-6s}(1-t^{-s})=b_s$.
+For $g$ the two post legs are capped off, and the resulting
+single-strand scalar is $1-b_s$ because a solitary post with no
+motion closes to an unknot. In that case the terminal crossings
+are curls against the creation cup. An inactive post can be removed
+through each whole-object crossing by sliding its cap. If only one
+post is active, its meridian acts by $t^2$ on the creation line
+by the triple full-twist identity in Lemma~\ref{normal}. This proves
+the one-post formula and the first three terms of
+\eqref{transferformula}. With neither post carrying an internal
+twist, each active creation can be normalized against its reflected
+termination by the factor $N$. This accounts for $b_sb_r$ when
+both are active.
+
+For clarity, the two-post calculation follows directly from the
+five noncrossing pairings
+\[
+\begin{array}{lll}
+ p_0=(01)(23)(45),&p_1=(01)(25)(34),&p_2=(03)(12)(45),\\
+ p_3=(05)(12)(34),&p_4=(05)(14)(23).&
+\end{array}
+\]
+Use reflected gluing with $v\mapsto v^{-1}$ on the first argument.
+The simultaneous projection $f_A f_B$ kills $p_1,p_2,p_3$ and
+sends $p_0,p_4$ to
+\[
+ u=p_0-(p_1+p_2)/\delta+p_3/\delta^2,\qquad
+ w=p_4-p_3/\delta .
+\]
+Their squared norms are $N^2,S$, respectively, and $\pair{u}{w}=N$.
+For the braid generators the calculation gives
+\begin{equation}\label{mat}
+ \begin{array}{ll}
+ Xu=-t u-v^{-6}w,& Xw=t^2 w,\\
+ Bu=t^2u,& Bw=(t^2-t^{-1})u/N+t^{-1}w .
+ \end{array}
+\end{equation}
+For example, to verify the table, apply the letters of $X$ or $B$
+to the displayed combinations, using $e_i p=\delta p$ if
+$i,i+1$ are paired and otherwise pairing them and joining their
+former partners. The coefficients of $p_0,p_4$ are the two
+coordinates in $u,w$ since the projection is preserved.
+
+Now $v_B=u/N$ is the normalized creation vector, and putting
+$v_A=Xv_B$ gives
+$\pair{v_B}{v_A}=-t-v^{-6}/N=-1/S$. The reflected termination
+is $v_B^*$ in the nested case and $v_B^*X^{-1}=v_A^*$ in the
+interlaced case. Equation~\eqref{mat} gives $B=t^2P_B+
+t^{-1}(I-P_B)$, and conjugation by $X$ gives the corresponding
+formula for $A$. Multiplying these actions and the internal twists
+proves \eqref{theta}. On the specified arc $S>1$, so the Gram
+matrix in $v_B,v_A$ is positive definite, and $|t|=1$ proves
+unitarity. The matrix coefficients extend as rational functions of
+$t$ using this Gram matrix.
+\end{proof}
+
+\head{Recovering the winding numbers}
+An unswitched site has termination $d$, so its active contribution
+is zero and its inactive contribution is one. Every step of
+Lemma~\ref{normal} also works with a termination twist omitted,
+since the triple full twist commutes with either choice.
+The two singleton
+values are therefore given by the same $k_A,k_B$. Expansion at
+$t=e^h$, using $b_s=-3sh/2+O(h^2)$ and
+$\Psi(1)=1-4e/3$, gives
+\begin{equation}\label{second}
+ u_2(K_{\{A\}})=-3s k_A,\quad u_2(K_{\{B\}})=-3r k_B,\quad
+ u_2(K_{\{A,B\}})=-3(s k_A+r k_B+e sr).
+\end{equation}
+Thus the integers in \eqref{k} can also be read from \eqref{rows}
+and the local signs. With the braid drawn from the lower edge of
+the plan in Figure~1, the indicated clockwise path first goes over
+$R$ and gives $\sigma_2^{-2}$. The first arc is directed rightwards
+and the second upwards, giving $\eta_i=-1$. Reversing the second
+arc reverses both signs, so $s=-\eta_i$ in this convention.
+A reflection of the projection plane preserves the first-visit
+order and gives the mirror. It reverses both local signs and
+therefore both integers, since the singleton coefficients are
+mirror invariant. For one
+switch a Jones unit requires $k=0$, so the one-post presentation is
+untwisted and trivial. For two switches the necessary equation becomes
+\begin{equation}\label{line}
+ r k_A+s k_B=-e .
+\end{equation}
+
+
+\section{The words compatible with a Jones unit}
+
+\begin{lem}\label{degree}
+Let $W$ satisfy the endpoint conditions of Lemma~\ref{normal} and be
+nonempty. Use $z=t^{-1}$, and let $\mu$ and $\nu$ be the orders
+of the leading powers of $z$ in $\Theta$ at zero and infinity,
+so $\nu$ is the degree at infinity. If $W$ has $q$ syllables, then
+\begin{equation}\label{width}
+ \mu\le q+1\le \nu-\mu+1 .
+\end{equation}
+Equality throughout requires every syllable to have exponent $+1$.
+\end{lem}
+\begin{proof}
+Write $W$ as a product of alternating nonzero powers of $A$ and $B$.
+Let $L_+,L_-$ be the sums of absolute exponents of positive and
+negative syllables, $h$ the number of consecutive pairs of syllables
+having the same sign, and $E_\pm$ the numbers of ends of each sign,
+counting both ends of a single syllable. We claim
+\[
+ \nu=3L_+-h-E_-,\qquad
+ \mu=-3L_-+h+E_+ .
+\]
+Expand each factor as $P_i+z^{3j}(I-P_i)$ for exponent $j$.
+Adjacent factors use different generators, also at the two boundaries
+with the prescribed vectors. In each of the two orthonormal bases
+select the first line or its complement. Between the bases the
+same choices have overlap $\pm c$, and different choices have
+overlap $\pm\sqrt{1-c^2}$. Indeed one can take the two first
+vectors to be $(1,0)$ and $(c,\sqrt{1-c^2})$. At either end of
+the $z$-axis, $c$ vanishes to first order in the local parameter
+and $\sqrt{1-c^2}$ has nonzero constant term.
+
+At infinity choose the complement for every positive exponent and
+the first line for every negative one. The overlaps cost one power
+for each of the $h$ same-sign adjacencies and each negative end.
+Changing $j'$ choices loses at least $3j'$ powers from the syllables
+and can save at most $2j'$ at the overlaps. The leading term is
+unique. Reversing all choices gives the assertion at zero by the
+same reasoning. Hence $\mu\le q+1$ and
+\[
+ \nu-\mu=3(L_++L_-)-2h-2\ge q .
+\]
+Equality in the second inequality forces unit absolute exponents
+and no sign changes. The first equality then forces positive signs.
+\end{proof}
+
+The empty word gives $\Theta=1$ in the nested case and $\Theta=c$
+in the interlaced case. Their respective values of $\nu-\mu$ are
+$0$ and $-2$. Thus neither value of $\Theta$ is possible for a
+nonempty word.
+
+\begin{prop}\label{list}
+Up to reflection and the isotopies of Lemma~\ref{normal}, the
+following list contains every two-post presentation with $V=1$.
+Here $l\ge0$ and the terminal exchange $X^{-e}$ is understood.
+\[
+\begin{array}{ccccc}
+\toprule
+ e&(s,r)&W&a&b\\
+\midrule
+0&\text{any}&1&0&0\\
+0&s=-r&C^l&0&0\\
+1&(+,+)&1&1&0\\
+1&(+,+)&1&0&1\\
+1&(+,-)&C^l&-1&0\\
+1&(-,+)&C^l&0&-1\\
+\bottomrule
+\end{array}
+\]
+\end{prop}
+\begin{proof}
+By \eqref{transferformula}, $V=1$ implies
+\begin{equation}\label{unit}
+ \Psi=1+g_r(1-t^{2k_A})+g_s(1-t^{2k_B}),\qquad
+ g_+=\frac{ty}{S(1-t)},\quad g_-=\frac{-y}{S(1-t)},
+\end{equation}
+since $g_s=a_s/b_s$. We use \eqref{line} first and then the
+rational identity \eqref{unit}.
+
+\head{Equal signs}
+Reflect so that both signs are positive. In the nested case
+the integers are $k,-k$. On $t=e^{i\theta}$ we have
+$\Psi=1+4g_+\sin^2(k\theta)$ and
+$g_+=\frac{y}{2S}(-1+i\cot(\theta/2))$. Thus
+\[
+ |\Psi|^2=1+\left(\frac{64k^4}{9}-\frac{8k^2}{3}\right)\theta^2
+            +O(\theta^4).
+\]
+Unitarity forces $k=0$. Then $\Theta=1$, forcing the empty word,
+and \eqref{k} gives $a=b=0$.
+
+In the interlaced case write the unordered pair as $k,-1-k$
+with $k\ge0$. For $k\ge1$ take $\theta=\pi/(2k+1)$.
+Both powers of $t$ in \eqref{unit} equal $-t^{-1}$. It follows that
+\[
+ \Psi=1+\frac{2y}{S}\frac{t+1}{1-t}.
+\]
+The added quantity is purely imaginary and nonzero, contradicting
+$|\Psi|\le1$. If $k=0$, then $\Theta=t^2\Psi=-1/S$, so $W$ is
+empty and $\{a,b\}=\{0,1\}$.
+
+\head{Opposite signs, nested}
+Now $k_A=k_B=k$, and reflection permits $k\ge0$. Equation~\eqref{unit}
+gives $\Psi=(1+y t^{2k})/S$. The case $k=0$ again has $\Theta=1$.
+If $k>0$ then
+\[
+ \Theta=(z^{4k}+y z^{2k})/S,\qquad \mu=2k,\quad \nu=4k-1 .
+\]
+This forces equality in \eqref{width} with $q=2k-1$. The ends
+are both $A$, so $W=(AB)^{k-1}A$, $a=0$ and $b=-1$.
+Undo the left endpoint replacement of Lemma~\ref{normal}
+to replace $T_B^{-1}$ by $B$ on the left. The word becomes $C^k$.
+
+\head{Opposite signs, interlaced}
+Equation~\eqref{line} gives $k_A-k_B=s$. Thus $J=k_A+k_B$ is
+odd, and we may take $J>0$ by reflection. Substitution gives
+\[
+ \Psi=(1-y t^J)/S,\qquad \Theta=(z^{2J}-y z^J)/S .
+\]
+For $J=1$ this is $\Theta=-1/S$, hence $W$ is empty. For
+$J\ge3$ we have $\mu=J$ and $\nu=2J-1$. Again equality in
+\eqref{width} forces positive unit exponents. The left end is
+$B$ and the right end is $A$. In both cases $W=C^l$ with
+$l=(J-1)/2$, and \eqref{k} gives the last two rows.
+\end{proof}
+
+
+\section{The surviving presentations are unknots}
+
+We give a group calculation for the list in Proposition~\ref{list}.
+It treats all powers of $C$ simultaneously. The knot-group criterion
+used here is the classical consequence of Dehn's lemma that a knot
+with cyclic group is trivial \cite{Pap}. Indeed the preferred
+longitude is zero in the abelianization, hence null-homotopic in
+this case. The resulting embedded disc in the exterior extends
+across a collar to a disc bounded by the knot.
+
+\head{Reading from the termination end}
+Turn the diagram over by a half-turn around a horizontal axis in
+the page. This reverses the order of the letters and preserves their
+braid signs. The words for $X$ and $C$ read the same backwards,
+up to commuting $\sigma_1$ with $\sigma_3$. The old terminations
+now insert two adjacent strands each and then apply a full twist to
+the second new strand and the traveller. At the other end the
+pairings are $(01)(23)(45)$.
+
+Transport downward meridians by the Artin rule
+$(p,q)\mapsto(pqp^{-1},p)$ at a positive crossing. A positive
+full twist conjugates both entries by $pq$. A cup creates inverse
+meridians and a cap imposes their product equal to $1$. These are
+the Wirtinger relations read level by level. Let $x$ be the initial
+traveller meridian, $x^{-1}$ that of the exterior strand, and
+$\alpha,\beta$ the first meridians introduced by the two cups.
+They generate the knot group, as every other meridian is obtained by
+transport. If the successive full twists have signs $\eps,\lambda$,
+put
+\begin{align*}
+ U&=(\alpha^{-1}x)^\eps,& c&=U\alpha^{-1}U^{-1},&
+ d&=UxU^{-1},\\
+ D&=(\beta^{-1}d)^\lambda,& f&=D\beta^{-1}D^{-1},&
+ g&=DdD^{-1}.
+\end{align*}
+The tuple is $(x^{-1},\alpha,c,\beta,f,g)$. Use the abbreviations
+\[
+ R=\alpha c,\quad T=\beta f,\quad H=RT,\qquad
+ cd=\alpha^{-1}x,\quad d=R^{-1}x,\quad g=T^{-1}d .
+\]
+By \eqref{peripheral}, the final $C^l$ conjugates the four middle
+entries together by $L=x^l H^{-l}$, and the last one by $x^l$.
+Indeed the products on those four and on all five strands are
+$H$ and $x$, respectively, unchanged by the preceding four-strand
+braids. Write $\operatorname{Ad}_p(q)=pqp^{-1}$, also acting
+entrywise on tuples.
+
+\head{Nested}
+The empty untwisted presentation cancels from the innermost cup
+outwards by removing curls. In the remaining nested case
+$\lambda=-\eps$. The cap on the middle two entries gives
+$c\beta=1$ since they are conjugated together. Thus
+$D=(cd)^{-\eps}=U^{-1}$, $f=\alpha^{-1}$ and $H=1$.
+The exterior pairing now gives $x^l\alpha x^{-l}=x$, so
+$\alpha=x$ and then $\beta=x$.
+
+\head{Interlaced}
+Here $\eps=-r$, $\lambda=-s$. The negative exchange $X^{-1}$
+takes the four middle entries to
+\begin{equation}\label{block}
+ (\beta,f,T^{-1}\alpha T,T^{-1}cT).
+\end{equation}
+This follows from four inverse Artin moves. Next act by the
+single internal twist in the table of Proposition~\ref{list},
+on the first pair for $a\ne0$ or the last pair for $b\ne0$.
+We spell out the four possibilities.
+
+\smallskip
+\noindent\emph{Case $a=-1$, $(\eps,\lambda)=(+,-)$.}
+The entries before conjugation by $L$ are
+$\operatorname{Ad}_{T^{-1}}(\beta,f,\alpha,c)$.
+The middle pairing gives $f=\alpha^{-1}$.
+Since $f=d^{-1}\beta^{-1}d$ and $d=\alpha^{-1}x\alpha$,
+we obtain $\beta=d\alpha d^{-1}=c^{-1}$. Hence $H=1$.
+The exterior pairing now yields
+$x=T^{-1}\beta T=\alpha\beta\alpha^{-1}$, so $\beta=d$.
+Combining $\beta=d$ with $\beta=d\alpha d^{-1}$ gives
+$\alpha=\beta=x$.
+
+\smallskip
+\noindent\emph{Case $b=-1$, $(\eps,\lambda)=(-,+)$.}
+The entries before conjugation by $L$ are
+$(\beta,f,H^{-1}\alpha H,H^{-1}cH)$.
+Thus $f=H^{-1}\alpha^{-1}H$. Expanding $H=R\beta f$ gives
+\[
+ \beta f\beta^{-1}=R^{-1}\alpha^{-1}R=c^{-1}\alpha^{-1}c .
+\]
+Here $\beta f\beta^{-1}=d\beta^{-1}d^{-1}$ and
+$c=x^{-1}\alpha^{-1}x$. Consequently
+$\beta^{-1}=(cd)^{-1}\alpha^{-1}(cd)=c$.
+As in the nested case $H=1$, and the exterior pairing gives
+$\beta=x$, so $\alpha=x$.
+
+\smallskip
+\noindent\emph{Case $a=1$, $(\eps,\lambda)=(-,-)$.}
+Here $l=0$ and the tuple of four is
+$(T\beta T^{-1},TfT^{-1},T^{-1}\alpha T,T^{-1}cT)$.
+The last cap gives $T^{-1}cT=g^{-1}=d^{-1}T$, whence
+$T=cd=\alpha^{-1}x$. Now $U=T^{-1}$, so $d=T^{-1}xT$.
+The exterior cap gives $\beta=T^{-1}xT=d$. Thus $D=1$,
+$f=\beta^{-1}$, $T=1$ and $\alpha=\beta=x$.
+
+\smallskip
+\noindent\emph{Case $b=1$, $(\eps,\lambda)=(-,-)$.}
+Again $l=0$. The middle entries of the four are
+$f$ and $T^{-1}R\alpha R^{-1}T$.
+The exterior cap gives $\beta=x$ and the middle cap gives
+$\beta f\beta^{-1}=R\alpha^{-1}R^{-1}$. But
+$f=d^{-1}\beta^{-1}d$ with $d=R^{-1}x$, so
+$\beta f\beta^{-1}=Rx^{-1}R^{-1}$. Hence $\alpha=x$.
+
+\smallskip
+All the groups are cyclic. Together with separation, this proves
+Theorem~\ref{main}.
+
+\section{A reduction at arbitrary switch distance}\label{cutsection}
+
+There is one part of the preceding argument that extends to any
+number of switches. Let $F=I\sqcup\{k\}\sqcup J$ and suppose a
+traversal cut meets only $I_k$ among the selected intervals,
+with all intervals for $I$ to its left and all those for $J$ to
+its right. Require $I$ and $J$ both nonempty. Write $V_D=V_{K_D}$
+for subsets $D$ of $F$, let $s$ be the sign of post $k$, and
+abbreviate $a=a_s$, $b=b_s$. Write $V_{\{k\}}=a+b t^{2h}$
+using the single-post formula.
+
+\begin{prop}\label{factor}
+For $D=I,J$ put $P_D=(V_{D\cup\{k\}}-a V_D)/b$. Then
+$P_D\in\mathbb Z[t^{\pm1}]$ and
+\begin{equation}\label{join}
+ V_F=a V_I V_J + b t^{-2h} P_I P_J .
+\end{equation}
+In particular the five values $V_I,V_J,V_{I\cup\{k\}},
+V_{J\cup\{k\}},V_{\{k\}}$ and the sign $s$ determine $V_F$. If $V_F=V_{F\setminus\{k\}}=1$, both
+$P_I$ and $P_J$ are even powers of $t$.
+\end{prop}
+
+\begin{proof}
+Make the local detour of Section~2 at each selected crossing.
+There is just one post at the cut. The space of pairings on
+$(E,L,R,M)$ has dimension two. Each of the projections $g,f$
+on the two legs has rank one there. Inserting $g$ lets one slide
+a cap back to the creation and the other forward to the termination
+of $k$, across the other operations by cabling. This deletes
+post $k$ and contributes precisely its inactive scalar $a$.
+The two sides then close separately, giving $a V_I V_J$.
+This argument also applies if either or both of $I,J$ are omitted.
+
+For the $f$ contribution, the array of the four choices of retaining
+or omitting the two sides has rank at most one. It is obtained by
+pairing a top vector with a bottom covector through a fixed line.
+The writhe normalization factors over the two sides since the
+boundary orientations are fixed. The four entries are
+\[
+ \begin{pmatrix}
+ b t^{2h}& b P_J\\
+ b P_I & V_F-aV_I V_J
+ \end{pmatrix}.
+\]
+Taking the determinant proves \eqref{join}.
+
+For integrality use $b=(1-t^{3s})/(1+t^s)$ and
+$P_D=V_D+(V_{D\cup\{k\}}-V_D)/b$. Every knot has Jones value
+one at all cube roots of unity. At a primitive cube root, choose
+$t^{1/2}=e^{\pm\pi i/3}$ for the corresponding sign. The values
+$(-1)^{\ell-1}$ on $\ell$-component links satisfy the Jones
+skein relation and unlink normalization, hence are the specialized
+values. Thus the difference is divisible by $1-t^3$.
+Furthermore $P_D(1)=1$ by the vanishing of the first derivatives,
+and $P_D(-1)=V_D(-1)$ since $1/b$ vanishes at $-1$.
+If $V_{F\setminus\{k\}}=1$, separation gives $V_I=V_J=1$.
+If also $V_F=1$, \eqref{join} forces $P_I P_J=t^{2h}$.
+The Laurent units with both evaluations equal to one are exactly
+the even powers of $t$.
+\end{proof}
+
+\begin{thm}\label{global}
+Suppose a nontrivial knot with $V=1$ exists. Among \emph{all}
+based diagrams of such knots choose one with the fewest differences
+from descending. At every cut as above,
+\[
+ V_{F\setminus\{k\}}\ne1 .
+\]
+In fact $V_I=1$ and $P_I$ a Laurent unit cannot hold together.
+\end{thm}
+\begin{proof}
+Suppose $V_I=1$ and $P_I$ is a unit. The evaluations in the
+previous proof give $P_I=t^{2q}$ for some integer $q$.
+Restore the descending choices on $J$. On the lower side of the
+cut the only remaining post is $k$. Before its termination the
+traveller may wind around the post. Insert $-q$ additional
+meridional turns there. They leave $g$ unchanged and multiply
+the $f$ contribution by $t^{-2q}$. Thus the new closure has
+Jones polynomial $a+b=1$.
+
+This insertion is a change of diagram that costs no additional
+switch. In the original horizontal projection connect the path
+after the cut to a small circle about the disc of $k$, travel
+around it the prescribed number of times and return along a nearby
+path. Keep the traveller strictly descending along this excursion.
+There are no other live posts on the chosen short height interval.
+The path avoids the switched discs, and a generic perturbation gives
+only additional descending crossings. The resulting diagram has
+$|I|+1<|F|$ switches. It is therefore an unknot. Removing the
+switch at $k$ also gives an unknot, since its polynomial is $V_I=1$
+and it has only $|I|$ switches.
+
+We record why these two fillings determine the upper tangle.
+Absorb the entire common motion of the post and traveller between
+the cut and the termination, including the extra turns, into the
+upper tangle. Denote this enlarged tangle by $Z$. Below it the two
+fillings are the plain cap $d$ and the cap after
+$\sigma_{R,M}^{-2s}$, with $M$ closed to $E$ in each case.
+The path of a single point after termination can be straightened.
+The two fillings are rational tangles at slope distance two.
+Consequently $Z$ is rational. Indeed its double branched cover
+has two distinct fillings giving $S^3$. The first exhibits it as
+a knot exterior in $S^3$, and the second forces that knot to be
+trivial by Gordon--Luecke \cite{GL}. A two-string tangle with
+solid-torus double branched cover is rational, as in
+\cite[\S3]{Sikora}.
+
+For precision, use slope coordinates in which the plain cap
+$(E,M)(L,R)$ is $(1,0)$ and the plain creation $(E,L)(R,M)$ is
+$(0,1)$. A half twist of $R,M$ lifts to a Dehn twist about the
+second slope. Thus the other filling is $(1,\pm2)$. If the meridian
+of $Z$ is $(p,q')$, both determinants with the filling slopes have
+absolute value one, since the filled manifolds are $S^3$.
+In particular $|q'|=1$. The connectivity of $Z$ is that of the
+plain creation. All the posts of $I$ end above the cut, so the
+original traversal runs from $E$ to $L$ and from $R$ to $M$ on
+the upper side. The absorbed motion is pure. Hence $p$ is even. Equivalently, for $q'=1$
+the rational tangle is obtained by $p$ signed half twists about
+the first slope from the plain creation, which preserves its
+pairing exactly for even $p$ \cite{KL}. Now $|q'\mp2p|=1$ gives
+$p=0$. Rational tangle classification identifies $Z$ with the
+plain creation relative to the boundary.
+
+Undo the absorbed motion on both tangles. The original upper
+tangle is therefore a plain creation followed by inverse motion
+on a single post and traveller. This inverse motion can be realized
+with the post fixed and the traveller making meridional turns.
+Indeed the absorbed motion was a path of one point outside the
+fixed ordered disc in the original coordinates, and one may
+retrace it backwards. Equivalently internal full turns can be
+exchanged for inverse meridians at the creation by
+Lemma~\ref{normal}. Reattach the original lower side with all
+of $J$ present. This describes the original knot with a descending
+initial path, one creation at $k$, and then the prescribed motion
+up to the cut. The switch at $k$ and the switches of $J$ suffice.
+The inverse path may be perturbed relative to its ends to miss the
+discs of $J$ without changing its winding around $k$, since the
+posts of $J$ are absent at these heights. Giving the traveller
+strictly decreasing height makes all additional crossings descending.
+As $1+|J|<|F|$, this contradicts minimality. Proposition~\ref{factor}
+now gives the stated conclusion.
+\end{proof}
+
+The minimum in Theorem~\ref{global} ranges over diagrams because
+the meridional turns change the shadow. It is therefore a
+restriction on a hypothetical counterexample of least ascending
+number. It does not assert that a minimum defect on a prescribed
+cube is still minimal after the change of shadow.
+
+\section{What remains at logarithmic scale}
+
+For a fixed shadow the proof gives a finite list of necessary
+conditions for a minimum defect $F$. Its intervals form a connected
+set, $|F|\ge3$, and the quadratic symbol requires
+\begin{equation}\label{cut}
+ \sum_{\substack{i\in F,\,j\notin F\\i\sim_G j}}\eta_i\eta_j=0 .
+\end{equation}
+Indeed the quadratic coefficient changes by $3/2$ times this sum
+when reversing $F$. Higher JVP coefficients must vanish at the
+same vertex. Equation~\eqref{cut} allows cancellation even though
+every row of the symbol on a reduced nonempty shadow is nonzero.
+
+There is a precise change in the calculation when three intervals
+meet. With three active posts the projected space of pairings on
+eight points has dimension
+\[
+ 14-3\cdot5+3\cdot2-1=4 .
+\]
+This follows by inclusion-exclusion for the three commuting
+inactive projections, each of which removes its own pair of
+points. Coupling the last post to the traveller by the projected
+creation now gives a subspace of dimension two, since its reflected
+composition is $N I$ on the preceding two-post space.
+The leading contribution of a product of such projections is a
+matrix coefficient between subspaces. The nonzero scalar overlaps
+used in Lemma~\ref{degree} no longer suffice to prove that this
+coefficient survives. For a triple forming a chain,
+Theorem~\ref{global} requires that at least one end give a nonzero
+singleton coefficient $u_2$ if this triple is a first global defect.
+Indeed the two ends separate upon removal of the middle interval,
+and the one-post formula detects their triviality by $u_2$.
+The case of nonzero ends remains to be controlled. Even exclusion of every layer up to a
+fixed bound would leave \eqref{shell} unchanged for a larger finite
+$d$. A proof for the logarithmic regime needs an argument valid
+at unbounded switch distance.
+
+\head{Computational checks}
+The accompanying \texttt{JVP\_two\_switches\_check.py} computes the
+normalized bracket directly on six-point pairings, with integer
+Laurent coefficients. For 760 presentations it checks the quadratic
+coefficient and compares the polynomial with \eqref{transferformula}
+after clearing denominators. It checks $V=1$ on 58 further parameter
+choices, including both signs of the power of $C$. Independently,
+the three-braid trace formula \cite{Birman} tests \eqref{join} on
+600 rooted examples with between three and ten switches. All
+comparisons are identities of Laurent polynomials. The finite checks
+test conventions. The proof of triviality in Section~5 uses the knot
+group.
+
+\begingroup\small
+\begin{thebibliography}{9}
+\bibitem{Birman} J. S. Birman, \emph{On the Jones polynomial of closed
+3-braids}, Invent. Math. \textbf{81} (1985), 287--294.
+\bibitem{CC} A. Carmi and E. Cohen, \emph{On trivial Jones--Vassiliev
+polynomials}, \href{https://arxiv.org/abs/2606.22410}{arXiv:2606.22410},
+\S3.
+\bibitem{GL} C. McA. Gordon and J. Luecke, \emph{Knots are determined
+by their complements}, Bull. Amer. Math. Soc. (N.S.) \textbf{20}
+(1989), 83--87, Theorem 2.
+\bibitem{Kauffman} L. H. Kauffman, \emph{State models and the Jones
+polynomial}, Topology \textbf{26} (1987), 395--407.
+\bibitem{KL} L. H. Kauffman and S. Lambropoulou, \emph{On the
+classification of rational tangles},
+\href{https://arxiv.org/abs/math/0311499}{arXiv:math/0311499}.
+\bibitem{Ozawa} M. Ozawa, \emph{Ascending number of knots and links},
+\href{https://arxiv.org/abs/0705.3337}{arXiv:0705.3337}.
+\bibitem{Pap} C. D. Papakyriakopoulos, \emph{On Dehn's lemma and the
+asphericity of knots}, Ann. of Math. (2) \textbf{66} (1957), 1--26.
+\bibitem{Sikora} A. S. Sikora,
+\href{https://doi.org/10.4153/S0008414X23000755}{\emph{Tangle equations, the Jones conjecture, slopes of surfaces
+in tangle complements, and q-deformed rationals}}, Canad. J. Math.,
+\S3.
+\bibitem{RS} \emph{Conditional limits on reduced knot shadows},
+\href{https://github.com/crypsis3301/Jones-Vassiliev-Polynomial/tree/main/Detection/07-reduced-sums}{companion draft}, \S3.
+\end{thebibliography}
+\endgroup
+\end{document}

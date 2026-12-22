@@ -1,0 +1,912 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amssymb,lmodern,microtype,geometry,booktabs,xcolor}
+\geometry{letterpaper,textwidth=6.18in,textheight=8.96in,centering,headsep=17pt}
+\definecolor{ink}{HTML}{19526C}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdftitle={Finite-order tests for Jones triviality and unknot detection}]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{prop}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\head}[1]{\par\smallskip\noindent\textbf{#1.}\enspace}
+\raggedbottom
+\setlength{\parindent}{1.1em}
+\linespread{1.04}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\C}{\mathbb C}
+\newcommand{\E}{\mathbb E}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Un}{\mathrm{U}}
+\title[Finite-order tests for Jones triviality]{Finite-order tests for Jones triviality\\and unknot detection}
+\date{}
+\begin{document}
+\begin{abstract}
+On any knot shadow, the probability under independent fair resolutions
+that the first \(N\) positive-order Jones--Vassiliev coefficients
+vanish while the Jones polynomial differs from one is \(O(N^{-1/2})\).
+The bound is uniform in the shadow and its size and admits a version
+for small random perturbations of any starting diagram. The proof combines
+the quadratic symbol with a Seifert graph expansion. The latter gives
+a necessary signed cycle condition for Jones triviality. Independently,
+in a family of \(r\) coherent twists at pairwise noninterlacing crossings,
+at most \((r+1)!\) parameter vectors realize any given list through
+order \(r+1\). For knot closures of three-braids with at most four blocks of
+generator powers, the JVP detects the unknot through order four.
+This order is sharp. The general conjecture remains open.
+\end{abstract}
+\maketitle
+
+\section{Jones triviality and unknot detection}
+
+Normalize \(V_{\Un}=1\) for the unknot and \(V_{3_1}=t+t^3-t^4\)
+for the positive trefoil. With \(x^2=t\) and \(p=x-x^{-1}\), the
+relation \(x^2=px+1\) gives the integral Jones--Vassiliev expansion
+(JVP) of Carmi and Cohen \cite[\S3]{CC}. For a knot \(K\) it reads
+\begin{equation}\label{jvp}
+ V_K(t)=\sum_{j\ge0}u_j(K)x^{j\bmod 2}p^j
+       =\sum_{j\ge0}u_j(K)t^{-\lfloor j/2\rfloor}(t-1)^j .
+\end{equation}
+Indeed \(1,x\) form a free basis over \(\Z[p]\), and changing the
+signs of both variables fixes a knot polynomial. Thus \(u_{2j}=a_{2j}\)
+and \(u_{2j+1}=b_{2j+1}\) in the two-coordinate convention.
+Write \(Z_N(K)\) for \(u_1=\cdots=u_N=0\).
+Unitriangularity at \(t=1\) gives
+\[
+ Z_N(K)\quad\Longleftrightarrow\quad
+ V_K(t)\equiv1\pmod{(t-1)^{N+1}}.
+\]
+For a diagram with \(n\) crossings the bracket exponents in \(A\)
+have absolute value at most \(3n\), and writhe normalization adds at
+most \(3n\). Since \(x=A^{-2}\) and \(x^{-1}=x-p\), the expansion
+ends by order \(3n\). On a fixed knot vanishing at every order
+is precisely Jones triviality. The additional implication \(V_K=1
+\Rightarrow K=\Un\) is the open step. We use no transport of a marked
+smoothing through Reidemeister III or Proposition 5.12(G) of \cite{CC}.
+
+A shadow \(S\) is a generic immersion of an oriented circle in the
+sphere. Write \(K_\eps\) for its resolution with crossing signs
+\(\eps_i\in\{-1,1\}\). For probabilities on a shadow, these signs are
+independent. We allow unequal probabilities provided
+\(\alpha\le\Pr(\eps_i=1)\le1-\alpha\) for some \(0<\alpha\le1/2\).
+Let \(v\) denote the number of Seifert circles.
+The genus \(g=g(S)=(n-v+1)/2\) of the surface from Seifert's algorithm
+is independent of the signs and can exceed the minimum genus of the knot.
+
+\begin{theorem}[Uniform limit]\label{main}
+For absolute constants \(C,C'\) and all \(N\ge2\),
+\begin{align}
+ \sup_S\Pr_S\bigl(Z_N(K_\eps),\ V_{K_\eps}\ne1\bigr)
+       &\le C/(\alpha^2\sqrt{N}),\label{rate}\\
+ \sup_{z\in\mathbb R}\Pr_S(u_2(K_\eps)=z)
+       &\le C'/(\alpha\sqrt{g(S)})\qquad (g(S)>0).\label{genrate}
+\end{align}
+The probabilities may use any of the stated sign biases.
+The first supremum permits \(S\) to vary with \(N\), with no bound
+on its number of crossings. Bound \eqref{rate} also holds for the probability
+that independent resolutions of two shadows agree through order \(N\) but have different Jones polynomials.
+\end{theorem}
+
+In particular take \emph{any} sequence of diagrams and independently
+flip each crossing with probability \(\alpha_N\le1/2\). If
+\(\alpha_N^4N\to\infty\), the finite and full Jones tests agree
+with probability tending to one. One may take \(\alpha_N=N^{-1/5}\)
+for large \(N\). The expected fraction changed then tends to zero.
+This concerns the perturbed knot.
+
+On shadows of genus tending to infinity at fixed bias bound, even the probability of a
+\emph{nontrivial knot} passing the order-two test tends to zero.
+This is a joint probability. It gives no bound tending to zero for
+the conditional probability of nontriviality given that the test passes.
+
+Theorem~\ref{cycle} gives a geometric obstruction to Jones triviality
+and an explicit finite cutoff for bounded diagram genus. Theorem~\ref{twist}
+bounds the number of exceptions in families of coherent twists. It
+allows the shadow itself to change and uses the highest-degree parts
+of the finite-type polynomials. Finally, Theorem~\ref{four} proves
+a sharp order-four test for actual unknot detection on a family
+of three-braids with four arbitrary integer exponents.
+
+\section{Two graphs of one shadow}
+
+The \emph{interlacement matrix} \(M\) has zero diagonal and
+\(M_{ij}=1\) when the labels \(i,j\) alternate around the parameter
+circle, zero otherwise. Let \(G\) be the \emph{Seifert graph}, with
+a vertex for each Seifert circle and an edge for each crossing,
+joining the circles incident at its oriented smoothing. This connected
+multigraph has cycle rank \(b=n-v+1=2g\).
+
+For crossing differences take the value at \(+\) minus the value
+at \(-\). The skein relation gives
+\begin{equation}\label{dif}
+ V_+-V_-=p\bigl(x(x^2+1)V_-+x^2V_0\bigr),
+\end{equation}
+where \(0\) denotes the oriented smoothing. Thus every \(k\)-fold
+difference is divisible by \(p^k\), and \(u_j\) has finite type at most
+\(j\). For an \(\ell\)-component link \(V_L(1)=(-2)^{\ell-1}\) by
+switching to an unlink. Hence the first difference of \(u_1\) is zero
+on knots, and \(u_1=0\).
+
+\begin{lemma}\label{symbol}
+For a constant \(c_S\) independent of the signs,
+\[
+ u_2(K_\eps)=c_S-\tfrac34\sum_{i<j}M_{ij}\eps_i\eps_j.
+\]
+Over \(\F_2\) the row space of \(M\) is the cycle space of \(G\),
+and \(\rank M=2g\).
+\end{lemma}
+\begin{proof}
+Apply \eqref{dif} twice, extract \(p^2\) and set \(x=1\). The mixed
+difference is \(4+2(-2)+2(-2)+(-2)^{\ell_{ij}-1}\), with \(\ell_{ij}\)
+components after the two oriented smoothings. This number is one for
+interlacing chords and three otherwise. Dividing by four gives the
+quadratic coefficient. Higher terms vanish by finite type and linear
+terms vanish by mirror symmetry.
+
+Attach orientable bands to a disk along the paired endpoints in
+the Gauss word. The boundary follows the oriented reconnections, so
+its components are the \(v\) Seifert circles. The band cores closed
+by chords across the disk give a basis for first homology over
+\(\F_2\), with intersection matrix \(M\). Capping the boundary
+kills precisely the radical of the intersection form. In band
+coordinates a boundary component records which band sides it uses
+modulo two. These vectors are the vertex incidence rows of \(G\)
+and span its cut space, of dimension \(v-1\). Consequently the
+kernel of \(M\) is the cut space, and its orthogonal complement is
+the row space, as claimed.
+\end{proof}
+
+\head{A probability estimate}
+Let a real multilinear quadratic polynomial have \(m\) nonzero
+mixed coefficients on pairwise disjoint pairs of variables. Then
+the probability of any specified value is \(O(1/(\alpha\sqrt m))\).
+Indeed, sample each sign by independently activating a fair coin
+with probability \(2\alpha\), using a suitably biased residual coin
+otherwise. When \(\alpha=1/2\) activate all coins. The number of
+fully active pairs is binomial with mean \(4\alpha^2m\).
+Except with probability \(\exp(-\alpha^2m/2)\), at least half the
+mean survive, by the binomial lower-tail bound. Fix the activation
+pattern and all inactive signs. Specifying fewer signs than the
+number of surviving pairs leaves a mixed term. The quadratic
+Littlewood--Offord theorem of Kwan and Sauermann
+\cite[Theorem 1.1]{KS} for the fair signs gives the estimate,
+using the trivial bound when \(\alpha^2m<1\).
+
+For an affine function with \(m\) nonzero linear coefficients the
+analogous estimate is \(O(1/\sqrt{\alpha m})\). Activate individual
+variables as above. For the surviving fair coins, reverse signs to
+make coefficients positive. Each level is then an antichain, so
+Sperner's theorem and the central binomial bound apply.
+
+\begin{proof}[Proof of \eqref{genrate}]
+A vertex cover of the interlacement graph has at least \(g\) vertices.
+Indeed deleting one row and corresponding column lowers the binary
+rank by at most two, and deleting the cover leaves the zero matrix.
+The endpoints of a maximal matching give a vertex cover. Hence at
+least \(g/2\) disjoint mixed terms are available in Lemma~\ref{symbol}.
+Apply the quadratic estimate.
+\end{proof}
+
+\head{Classes of crossings}
+Ignore zero columns of \(M\), which correspond to bridges in \(G\).
+Group the other crossings by equality of their columns. Write these
+classes as \(P_1,\ldots,P_s\). Equivalently, two nonbridge edges are
+in the same class if every cycle contains both or neither. Thus
+a bridgeless edge set is a union of classes. The crossings in each
+class form an independent set in the interlacement graph. Between
+two classes either all pairs interlace or none do.
+
+\begin{lemma}\label{rank}
+Choose one column from each of \(a\) distinct classes. If their
+binary rank is \(d\), then \(a\le3d\). In particular
+\(s\le6g-3\) when \(g\ge1\).
+\end{lemma}
+\begin{proof}
+Let \(W\) be the corresponding edge set. Contract each component
+of the spanning graph on \(E(G)\setminus W\) to a vertex, retaining
+the \(W\)-edges, including loops, in a graph \(H\). The projection
+of the binary cycle space to \(W\) equals the cycle space of \(H\).
+Indeed each even edge set projects to an even set, and a projected
+even set lifts by joining pairs of odd vertices within each contracted
+component along a spanning tree. Lemma~\ref{symbol} thus identifies
+\(d\) with the cycle rank of \(H\).
+
+There is no bridge in \(H\) since the columns are nonzero. A vertex
+incident only to two distinct edges would force identical columns.
+Except for the empty edge set and a single loop on one vertex,
+minimum degree is at least three. Then
+\(2a\ge3(a-d+1)\), giving \(a\le3d-3\).
+The exceptions obey \(a\le3d\). For all classes together the rank is
+\(2g\), so if \(g\ge1\) neither exception arises.
+\end{proof}
+
+\section{A Seifert graph formula}
+
+For \(U\subseteq E(G)\), let \(k(U)\) count state circles when precisely
+the edges of \(U\) use the planar smoothing other than the oriented
+one. Put
+\[
+ q=t+2+t^{-1},\qquad h(U)=\frac{|U|+k(U)-v}{2},\qquad
+ \mu(U)=|U|-v+c(U),
+\]
+where \(c(U)\) counts components of the spanning subgraph, including
+isolated vertices. The counts \(k(U)\) use the original diagram.
+
+\begin{lemma}\label{h}
+The function \(h\) is integer-valued, nondecreasing under inclusion,
+and satisfies \(0\le h(U)\le\mu(U)\). Removing a bridge of the
+subgraph on \(U\) leaves \(h(U)\) unchanged.
+\end{lemma}
+\begin{proof}
+Starting at the Seifert state, one change of smoothing joins two
+circles or separates one into two, by planarity. Thus \(h\) increases
+by zero or one. Add a spanning forest of \(U\) first. All these
+changes merge circles since a state circle always stays in one
+current graph component. Only \(\mu(U)\) additions remain.
+For a bridge, add it last and use the same merging argument.
+\end{proof}
+
+Write \(z_i=-t^{\eps_i}\) and \(z_R=\prod_{i\in R}z_i\).
+\begin{prop}\label{state}
+The normalized bracket has the expansion
+\begin{align}
+ q^g V_{K_\eps}(t)
+ &=\sum_{U\subseteq E(G)}q^{h(U)}
+       \prod_{i\in U}z_i\prod_{i\notin U}(1-z_i)\label{full}\\
+ &=\sum_{R\subseteq E(G)}z_R F_R(q),\qquad
+ F_R(q)=\sum_{U\subseteq R}(-1)^{|R|-|U|}q^{h(U)}.\label{mobius}
+\end{align}
+Here \(F_\varnothing=1\), \(\deg F_R\le\mu(R)\), and \(F_R=0\)
+whenever the subgraph on \(R\) contains a bridge.
+\end{prop}
+\begin{proof}
+Use \(t=A^{-4}\), \(\delta=-A^2-A^{-2}\), so \(\delta^2=q\).
+After writhe normalization and multiplication by \(\delta\), the
+crossing has coefficient \(1+t^{\eps_i}\) on the oriented smoothing
+and \(-\delta t^{\eps_i}\) on the other. For a positive crossing these
+are \(\delta(-A^3)^{-1}A\) and \(\delta(-A^3)^{-1}A^{-1}\).
+The negative crossing follows by inversion of \(A\).
+The state \(U\) contributes \(\delta^{k(U)-1}\) from its circles
+and \(\delta^{|U|}\) from the nonoriented choices. Divide out
+\(\delta^{v-1}\) to obtain \eqref{full}. Expansion gives
+\eqref{mobius}. Lemma~\ref{h} gives the degree bound. Pairing subsets
+with and without a given bridge of \(R\) cancels their contributions
+since it is still a bridge in every smaller subset containing it.
+\end{proof}
+
+\head{Compression}
+Set \(\ell_i=|P_i|\), \(Z_i=\sum_{e\in P_i}\eps_e\), writing \(Z_i\)
+for a sign sum only when used without a knot argument. For
+\(J\subseteq [s]=\{1,\ldots,s\}\) write \(P_J=\bigcup_{i\in J}P_i\).
+Since every bridgeless set is a union of classes,
+\begin{equation}\label{compressed}
+ q^g V_{K_\eps}(t)=
+ \sum_{J\subseteq [s]} F_{P_J}(q)
+       \prod_{i\in J}(-1)^{\ell_i}t^{Z_i}.
+\end{equation}
+In particular all dependence on the signs is through \(s\) independent
+sums. No geometric rearrangement of crossings is needed.
+One may compute the coefficients via
+\[
+ F_{P_J}(q)=\sum_{I\subseteq J}(-1)^{|J|-|I|}q^{h(P_I)}.
+\]
+Indeed \(q^{h(P_I)}=\sum_{R\subseteq P_I}F_R(q)\) by inversion of
+\eqref{mobius}, and only unions of classes contribute. Invert again
+on the index set of classes.
+
+\section{A geometric obstruction and a finite cutoff}
+
+\begin{theorem}\label{cycle}
+Let \(D\) be a knot diagram with \(g=g(D)\ge1\). If \(V_K=1\)
+then its Seifert graph has a nonempty bridgeless edge set \(R\) with
+\begin{equation}\label{balance}
+ \left|\sum_{e\in R}\eps_e\right|\le\mu(R).
+\end{equation}
+Moreover for \(B(g)=(4g+1)2^{6g-3}+2g\) one has
+\[
+ Z_{B(g)}(K)\quad\Longleftrightarrow\quad V_K=1 .
+\]
+In particular if \eqref{balance} fails for every such \(R\), some
+\(u_j\) with \(2\le j\le B(g)\) certifies that \(K\) is nontrivial.
+\end{theorem}
+\begin{proof}
+If \(V_K=1\), the constant coefficient of the left side of
+\eqref{mobius} is \(\binom{2g}{g}>1\). The empty set contributes
+only one. Some nonempty summand therefore contributes at exponent
+zero. Its support lies within distance \(\mu(R)\) of its signed
+crossing sum. This proves \eqref{balance}.
+
+By \eqref{compressed}, since \(\mu(P_J)\le2g\), the polynomial
+\(q^g(V_K-1)\) has at most \((4g+1)2^s+2g+1\) nonzero Laurent
+monomials. A nonzero sum of \(M\) distinct powers of \(t\) has
+multiplicity at most \(M-1\) at one, by applying \((t\,d/dt)^j\)
+for \(0\le j<M\) and using the Vandermonde determinant.
+Now \(q(1)=4\) and Lemma~\ref{rank} gives \(s\le6g-3\).
+\end{proof}
+
+The existence of a cutoff for bounded canonical genus already follows
+by Vandermonde from the support bound after clearing denominators in
+Stoimenow \cite[proof of Corollary 4.4]{St}. The formula here gives
+explicit bounds and a signed cycle obstruction. One may use \(s\) in
+place of \(6g-3\) and count at most \(2\mu(P_J)+1\) terms for each
+nonzero summand. The presence of a set satisfying \eqref{balance}
+alone gives no conclusion about triviality.
+
+\begin{example}[Three paths]
+Suppose the Seifert graph consists of three internally disjoint
+paths between two vertices. Then \(g=1\). The three pairwise unions
+are the cycles, and the full graph has cycle rank two. Hence if
+\[
+ |Z_1+Z_2|,\ |Z_1+Z_3|,\ |Z_2+Z_3|>1,\qquad
+ |Z_1+Z_2+Z_3|>2 ,
+\]
+the knot is detected. The support count here is at most
+\(1+3\cdot3+5+3=18\), so order 17 suffices regardless of the lengths.
+\end{example}
+
+\section{Uniform approximation on all shadows}
+
+We prove the two-shadow statement and allow the second shadow to be
+a crossingless circle. Put \(G_*=g_1+g_2\), the sum of the two diagram
+genera. Take the disjoint union of the two class lists and the block diagonal
+interlacement matrix. Lemma~\ref{rank} still gives \(a\le3d\) by
+addition. Write \(s\) for the total number of classes. We have
+\(2G_*\le s\), since the retained columns span the entire image.
+Let \(Q_2=u_2(K)-u_2(K')\) for the two independent resolutions.
+Its mixed coefficients are nonzero precisely on the edges of the
+disjoint union of the two interlacement graphs.
+
+\begin{lemma}\label{pivots}
+For \(k\) classes with no interlacing between them, fix signs
+outside these classes. The conditional polynomial \(Q_2\) is affine
+in their \(k\) sign sums. Before fixing the outside signs, the
+probability that all \(k\) linear coefficients vanish is at most
+\((1-\alpha)^{k/3}\).
+\end{lemma}
+\begin{proof}
+Each coefficient is, up to a nonzero scalar, the sum of the exterior
+signs adjacent to one representative of its class. The matrix of
+these equations has binary rank at least \(k/3\) by
+Lemma~\ref{rank}, since the omitted columns of the selected rows are
+all zero. Its real rank is at least its binary rank, by taking an odd
+minor. Condition on the nonpivot signs. There is at most one assignment
+of the pivot signs satisfying the equations, of conditional probability
+at most \((1-\alpha)^{k/3}\).
+\end{proof}
+
+\begin{lemma}[Weighted estimate]\label{weighted}
+Let \(I\) be a collection of noninterlacing classes, with deterministic
+weights \(0\le w_i\le1\) of sum \(H\). After revealing the exterior,
+let \(A_i\) indicate that the coefficient of the \(i\)-th sign sum
+in \(Q_2\) is nonzero. For an absolute \(c>0\),
+\[
+  \Pr\left(\sum_{i\in I}w_i A_i<c\alpha H\right)
+   \le \exp(-c\alpha H).
+\]
+\end{lemma}
+\begin{proof}
+Write \(\rho=(1-\alpha)^{1/3}\). For any \(J\subseteq I\),
+Lemma~\ref{pivots} bounds \(\E\prod_{i\in J}(1-A_i)\) by
+\(\rho^{|J|}\). The coefficients in the following product are
+nonnegative when expanded in the indicators \(1-A_i\), so
+\begin{align*}
+ \E e^{-\sum_i w_i A_i}
+ &=\E\prod_i\bigl(e^{-w_i}+(1-e^{-w_i})(1-A_i)\bigr)\\
+ &\le\prod_i\bigl(1-(1-\rho)(1-e^{-w_i})\bigr)
+ \le e^{-\alpha(1-e^{-1})H/3}.
+\end{align*}
+Here \(1-\rho\ge\alpha/3\) and \(1-e^{-w_i}\ge w_i(1-e^{-1})\).
+Markov's inequality gives the claim with \(c=(1-e^{-1})/6\).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}, remaining assertions]
+We bound the probability of agreement through order \(N\) with
+\(V_K\ne V_{K'}\). If the minimum vertex cover size \(\tau\)
+of the disjoint union of the two interlacement graphs is at least
+\(N/20\), a maximal matching has size at least \(\tau/2\).
+Agreement implies \(Q_2=0\), so the quadratic estimate of Section 2
+suffices. Assume now that \(\tau<N/20\). Then \(G_*\le\tau\)
+by the rank argument of Section 2 and \(s\le6\tau\) by
+Lemma~\ref{rank}.
+
+A minimum cover is a union of whole classes. Its complement is a
+maximum independent set, and if one member of a class is in that
+set, all other members can be added. Zero columns are immaterial.
+The classes outside the cover are therefore mutually noninterlacing.
+Order those classes by sizes \(\ell_1\ge\cdots\ge\ell_m\).
+Let \(k\) be the least integer in \([0,m]\) with
+\(\sum_{i>k}\ell_i\le N/10\). Call the first \(k\) classes long
+and all remaining classes, including the cover, short. The total
+number \(X\) of short crossings is at most \(\tau+N/10\).
+
+\head{A conditional finite-order bound}
+Fix all short signs. By \eqref{compressed},
+\begin{equation}\label{w}
+ q^{G_*}(V_K-V_{K'})=
+ \sum_{J\subseteq [k]}C_J(t)\prod_{i\in J}(t^{Z_i}-1).
+\end{equation}
+Indeed, multiply the expression for each knot by \(q\) to the genus
+of the other and substitute \(t^{Z_i}=1+w_i\) for each long class.
+The coefficients of this multiaffine polynomial in \(w_i\) have
+Laurent exponents in \([-2G_*-X,2G_*+X]\), since the degree in \(q\)
+before substitution is at most \(2G_*\).
+
+If all \(C_J\) vanish, the event of interest is empty. Otherwise put
+\[
+ d=\min_{C_J\ne0}\bigl(\ord_{t=1}C_J+|J|\bigr)
+ \le 4G_*+2X+k\le12\tau+N/5<N.
+\]
+In the coefficient of \((t-1)^d\) in \eqref{w}, each minimizing
+\(J\) contributes its nonzero leading coefficient times
+\(\prod_{i\in J}Z_i\). The monomials are distinct, so this is a
+nonzero polynomial of degree at most \(k\). It must vanish to obtain
+agreement through order \(N\). For \(k=0\) this is impossible.
+
+For \(k>0\) put \(L=\ell_k\). Each independent long sum has
+largest atom \(O(1/\sqrt{\alpha L})\) by the linear estimate.
+A nonzero polynomial of degree \(a\) in these sums vanishes with
+probability \(O(a/\sqrt{\alpha L})\). Indeed take its degree \(e\)
+in the last variable, apply induction to the leading coefficient of
+degree at most \(a-e\), then count at most \(e\) roots when that
+coefficient is nonzero. Our conditional probability is therefore
+at most \(C_2 k/\sqrt{\alpha L}\) for every assignment of short signs.
+
+\head{A bound from the quadratic symbol}
+Now condition only on the cover signs. On all \(m\) outside classes
+put \(w_i=\min(1,\ell_i/L)\) and \(H=\sum_{i=1}^m w_i\). We have
+\(H\ge k\) and \(LH\ge\sum_{i\ge k}\ell_i>N/10\) by minimality
+of \(k\). Use Lemma~\ref{weighted}. Except on a set of cover
+assignments of probability at most \(e^{-c\alpha H}\), the number
+of individual outside signs with nonzero coefficient is at least
+\[
+ \sum_i \ell_i A_i\ge L\sum_i w_i A_i\ge c\alpha LH>c\alpha N/10.
+\]
+For these cover assignments the linear estimate gives
+\(\Pr(Q_2=0\mid\text{cover})=O(1/(\alpha\sqrt N))\).
+
+On the exceptional cover assignments, reveal the remaining short
+signs and apply the uniform conditional bound from \eqref{w}. Their
+total contribution is at most
+\[
+ e^{-c\alpha H}\frac{C_2 k}{\sqrt{\alpha L}}
+ \le \frac{C_2\sqrt{10}}{\alpha^2\sqrt N}
+       (\alpha H)^{3/2} e^{-c\alpha H}
+ =O\bigl(1/(\alpha^2\sqrt N)\bigr).
+\]
+This proves the two-shadow assertion. Taking \(K'=\Un\) proves
+\eqref{rate}.
+\end{proof}
+
+\newpage
+\begin{corollary}[The remaining obstruction]\label{residue}
+For fair signs define
+\[
+ p_N=\sup_S\Pr_S(K_\eps\ne\Un,\ Z_N(K_\eps)),\qquad
+ p_*=\sup_S\Pr_S(K_\eps\ne\Un,\ V_{K_\eps}=1).
+\]
+Then
+\[
+ 0\le p_N-p_*\le 4C/\sqrt N .
+\]
+The Jones unknot conjecture is equivalent to \(p_*=0\).
+\end{corollary}
+\begin{proof}
+Split the event defining \(p_N\) according to whether \(V=1\) and
+apply \eqref{rate} before taking suprema. A single counterexample
+on an \(n\)-crossing diagram would contribute at least \(2^{-n}\)
+on its own shadow. The reverse implication is immediate.
+\end{proof}
+
+\head{Failure of a uniform deterministic test}
+One cannot replace \eqref{rate} by a uniform deterministic assertion
+as \(N\) increases. The following consequence of the work of Habiro
+also explains why convergence of the coefficients on a varying
+sequence has little topological force by itself.
+
+\begin{prop}\label{bad}
+For any knot \(J\) and any \(N\ge2\) there is a knot \(K_N\)
+containing \(J\) as a connected summand which agrees with the unknot
+on \emph{all} finite-type invariants through order \(N\) and satisfies
+\[
+ V_{K_N}\ne1,\qquad \det K_N\ge 2^{N+2}-1,\qquad c(K_N)\ge N+3 .
+\]
+\end{prop}
+\begin{proof}
+By Habiro \cite[Theorems 5.4 and 6.18]{Ha}, one-strand string knots
+modulo \(C_{N+1}\)-equivalence form a group under concatenation, and
+equivalence preserves finite-type invariants through order \(N\).
+Take a representative \(L_N\) of the inverse of \(J\#3_1\). Passing
+to closed knots gives \(K_N=J\#3_1\#L_N\) with the required finite-type
+agreement. Its signed Jones value at \(-1\) is a multiple of three
+by the trefoil factor, so \(V_{K_N}\ne1\).
+
+By \eqref{jvp} we have \(V_{K_N}-1=(t-1)^{N+1}F\) with \(F\)
+integral Laurent. The classical fourth-root evaluation
+\(V_K(i)=\pm1\) for knots \cite{KKS} forces \(V_{K_N}(i)=1\),
+since \((i-1)^3\) does not divide two in \(\Z[i]\). Thus
+\(t^2+1\) divides \(F\), and
+\(V_{K_N}(-1)-1\) is a nonzero multiple of \(2^{N+2}\).
+This proves the determinant bound. In the bracket at
+\(A=e^{-\pi i/4}\) only one-circle states contribute, each with
+absolute value one. Pair the states of a minimal diagram at a
+single crossing. Their circle counts differ by one, so
+\(\det K_N\le 2^{c(K_N)-1}\), proving the last assertion.
+\end{proof}
+
+\head{Order of the quantifiers}
+In Proposition~\ref{bad} the knot changes with \(N\). In
+Theorem~\ref{main} the diagram may also change, but the probability
+of passing without exact Jones triviality is bounded independently
+of how the diagram was chosen. The probability in that result is
+over resolutions, without any uniform distribution on knot types.
+
+\newpage
+\section{Coherent twists at noninterlacing sites}
+
+Choose \(r\ge1\) crossings in an oriented knot diagram such that
+their chords are pairwise noninterlacing. At each selected crossing
+draw the two incoming ends at the top of a small disk. Replace the
+crossing by a two-strand braid of odd signed exponent \(m_i\), with
+both strands directed down. Oddness preserves the original strand
+connections. Write \(K(\mathbf m)\) for the knot obtained, with
+the entire exterior fixed.
+
+\begin{theorem}\label{twist}
+For any prescribed JVP list through order \(r+1\), at most
+\((r+1)!\) vectors \(\mathbf m\in(2\Z+1)^r\) realize that list.
+In particular, outside a set of at most \((r+1)!\) vectors, some
+\(u_j\) with \(2\le j\le r+1\) certifies nontriviality. The bound
+is independent of the exterior diagram.
+\end{theorem}
+
+\begin{lemma}\label{top}
+Let \(L_j(K)=[h^j]\log V_K(e^h)\). For \(j\ge2\) one has
+\[
+ L_j(K(\mathbf m))=\gamma_j\sum_{i=1}^r m_i^j+
+     \text{a polynomial of total degree at most }j-1,\qquad
+ \gamma_j=-\frac1{j!}\sum_{d\ge1}\frac{d^{j-1}}{3^d}\ne0.
+\]
+\end{lemma}
+\begin{proof}
+Polynomiality on twist lattices follows from finite type
+\cite[Theorem 28]{Ei}. We give the symbol calculation to obtain
+the leading part. Put \(W_j=[h^j]V_K(e^h)\). Substituting \(t=e^h\)
+in \eqref{jvp} shows \(W_j\) has order at most \(j\), with the same
+order-\(j\) differences as \(u_j\). On any set \(D\) of \(j\)
+crossings the top difference equals
+\begin{equation}\label{weights}
+ \sum_{A\subseteq D}2^{j-|A|}(-2)^{\ell(A)-1},
+\end{equation}
+where \(\ell(A)\) counts link components after oriented smoothing
+of exactly \(A\), with all remaining crossings traversed as usual.
+This follows by iterating \eqref{dif} and setting \(x=1\) after
+removing \(p^j\). The band argument of Lemma~\ref{symbol}, applied
+only to \(A\), gives \(\ell(A)=1+|A|-\rank_{\F_2}M[A,A]\).
+Thus the mixed difference depends only on the induced interlacement
+matrix. This applies to \(L_j\) as well. Indeed, it is a sum of
+products of \(W_i\)'s with sum of indices \(j\). In Boolean
+multilinear coordinates the degree-\(j\) part of such a product comes
+only from top terms with disjoint supports, since repeated sign
+variables square to one.
+
+Expand each selected site to \(B\) crossings for a common odd
+\(B>j\), allowing arbitrary signs there. The braid reduces to its
+exponent sum \(m_i\), and the function \(L_j\) is symmetric within
+each block. Every symmetric multilinear polynomial of degree at
+most \(j\) in the block signs becomes a polynomial of total degree
+at most \(j\) in the sums. For example, the elementary symmetric
+polynomial of degree \(a\) in a block is the coefficient of \(z^a\)
+in
+\[
+ (1+z)^{(B+m_i)/2}(1-z)^{(B-m_i)/2},
+\]
+which is polynomial in \(m_i\) of degree at most \(a\).
+The resulting polynomials for different \(B\)'s agree by interpolation
+on their common grid, which has more than \(j\) values per axis.
+
+Within a coherent block all chords interlace. Chords in different
+selected blocks do not interlace. The induced matrix on the variable
+sites is therefore the same as in a connected sum of \(r\) two-strand
+torus knots \(T(2,m_i)\) presented by blocks of length \(B\). By
+\eqref{weights} and the product argument the difference of the
+two \(L_j\)'s has Boolean degree at most \(j-1\) in the variable
+sites, hence the same degree bound in the sums. The logarithm is
+additive on the comparison sum.
+
+For \(m\) odd the two-strand formula is
+\[
+ V_{T(2,m)}(t)=t^{(m-1)/2}\frac{1+t+t^2-t^{m+1}}{1+t}.
+\]
+For example the positive bracket generator is \(A I+A^{-1}e\),
+where \(e^2=\delta e\). Its eigenvalues on \(I-e/\delta\) and
+\(e/\delta\) are \(A,-A^{-3}\). The closure values of these
+idempotents are \(\delta-1/\delta,1/\delta\). Multiplication by
+\((-A^3)^{-m}\) gives the formula for either sign of \(m\).
+In \(\log V_{T(2,m)}(e^h)\), terms of degree \(j\) in \(m\) at
+order \(h^j\) come from retaining \(z=mh\) and setting the remaining
+\(h\)'s equal to zero. The resulting series is
+\[
+ \frac z2+\log\frac{3-e^z}{2}.
+\]
+Expanding \(\log(1-e^z/3)\) near zero gives \(\gamma_j\) as stated.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{twist}]
+Prescribing the JVP through order \(r+1\) fixes \(L_2,\ldots,L_{r+1}\)
+by triangularity. Homogenize the \(r\) polynomial equations for these
+values. At infinity Lemma~\ref{top} requires
+\[
+ \sum_{i=1}^r m_i^j=0\qquad (2\le j\le r+1).
+\]
+If the distinct nonzero complex coordinates are \(z_1,\ldots,z_a\)
+with positive multiplicities \(b_i\), the first \(a\) equations form
+a Vandermonde system in \(b_i z_i^2\). They force these quantities
+to vanish, a contradiction. Thus there is no projective solution at
+infinity. Every positive-dimensional projective component would meet
+that hyperplane, so the intersection is finite. Projective
+B\'ezout gives at most \(2\cdot3\cdots(r+1)=(r+1)!\) solutions,
+even counting complex multiplicities.
+\end{proof}
+
+\head{Bounds on real parameters}
+Already \(u_2=L_2\) has leading part \(-3\sum m_i^2/8\).
+For a fixed exterior it tends to minus infinity when
+\(\|\mathbf m\|\) tends to infinity. Thus every sequence in this
+family with \(Z_2\) stays in a bounded region. The higher orders
+make the cardinality bound independent of the exterior.
+For \(r=2\) at most six odd pairs survive the first two
+nonconstant coordinates. If each of \(r\) independent parameters
+is uniform on a set of \(M\) odd integers, the probability of
+passing through order \(r+1\) is at most \((r+1)!/M^r\).
+
+The hypotheses matter. Two interlacing sites in the same two-strand
+braid can change by opposite even increments without changing the
+braid. The conclusion counts parameter vectors and does not identify
+the knot types of the exceptional fillings.
+
+\newpage
+\section{A sharp test for a family of closed three-braids}
+
+Write \(A=\sigma_1\) and \(B=\sigma_2\) in the three-strand braid
+group. A block is an integer power of one generator. Full Jones
+detection for closed three-braids is known, see for example
+\cite[remark following Theorem 3.1]{Ch}. Here the goal is to give the
+least uniform order in a family of unbounded crossing complexity.
+We prove the implication to the unknot directly.
+
+\begin{theorem}\label{four}
+Suppose that \(K\) is the closure of \(A^m B^a A^n B^b\) for
+integers \(m,a,n,b\), and is a knot. Then
+\[
+ K=\Un\quad\Longleftrightarrow\quad u_2(K)=u_3(K)=u_4(K)=0.
+\]
+Order four is sharp. The closure with \((m,a,n,b)=(5,-3,-2,2)\)
+has \(u_2=u_3=0\) and \(u_4=12\).
+\end{theorem}
+
+\head{The order-three restriction}
+For \emph{every} closed three-braid knot, if the exponent sum of
+its representative is \(w\), then
+\begin{equation}\label{writhe}
+ u_3-wu_2=\frac{w(w^2-4)}8.
+\end{equation}
+Indeed the Burau trace formula \cite{Bi} in our normalization is
+\begin{equation}\label{burau}
+ V_{\widehat\beta}(t)=t^{w/2}
+   \big(t+t^{-1}+\operatorname{tr}\Psi_t(\beta)\big),\qquad
+ \Psi_t(A)=\begin{pmatrix}-t&1\\0&1\end{pmatrix},\quad
+ \Psi_t(B)=\begin{pmatrix}1&0\\t&-t\end{pmatrix}.
+\end{equation}
+The exponent sum \(w\) is even since a three-cycle is even. Write the two
+matrices as \(I-(1+t)P\) and \(I-(1+t)R\). The rank-one idempotents \(P,R\) satisfy \(\operatorname{tr}(PR)=1/q\), where
+\(q=t+2+t^{-1}\). In particular
+\(\Psi_t(A^m)=I+(({-t})^m-1)P\), and similarly for \(B\).
+The trace of a word in the two matrices is unchanged by reversing
+the order of the factors. Expand it in words in \(P,R\), remove
+adjacent repetitions cyclically and use that reversing a cyclically
+alternating word just rotates it. Replacing \(t\) by \(1/t\) in
+both matrices gives their inverses conjugated by
+\(\operatorname{diag}(t,1)\). Since the determinant is \(t^w\),
+\[
+ \operatorname{tr}\Psi_{1/t}(\beta)
+   =\operatorname{tr}(\Psi_t(\beta)^{-1})
+   =t^{-w}\operatorname{tr}\Psi_t(\beta).
+\]
+Thus the normalized trace \(e^{-wh/2}\operatorname{tr}\Psi_{e^h}(\beta)\)
+is even in \(h\). The odd part of \(e^{-wh}(V_{\widehat\beta}(e^h)-1)\)
+is \(\sinh(wh)-2\cosh(h)\sinh(wh/2)\).
+Compare the cubic terms, using \(V_K(e^h)=1+u_2h^2+u_3h^3+O(h^4)\)
+from \eqref{jvp}, to obtain \eqref{writhe}.
+
+\head{Four-block trace}
+Put \(s=m+n\), so \(a+b=w-s\), and put \(X_j=(-t)^j\).
+With \(\rho=1/q\), multiplication of the projectors gives
+\begin{align}
+ \operatorname{tr}\Psi_t(A^m B^a A^n B^b)
+ &=X_s+X_{w-s}+\rho(X_s-1)(X_{w-s}-1)\notag\\
+ &\quad-\rho(1-\rho)(X_m-1)(X_a-1)(X_n-1)(X_b-1).
+ \label{fourtrace}
+\end{align}
+Indeed, comparing with the product in the grouped order \(A^s B^{w-s}\)
+changes only the term using all four projectors, from
+\(\operatorname{tr}(P^2 R^2)=\rho\) to
+\(\operatorname{tr}(PRPR)=\rho^2\).
+
+\begin{proof}[Proof of Theorem~\ref{four}]
+Suppose \(Z_4\) holds. By \eqref{writhe}, after taking a mirror
+if necessary, \(w=0\) or \(2\). The permutation must be a three-cycle.
+Either all four exponents are odd, or one exponent on each generator
+is odd and the other even. In the latter case we may make \(m,a\)
+odd by cyclically rotating the word and, if necessary, interchanging
+\(A,B\) by conjugation.
+
+We will show that, apart from zero blocks, two adjacent blocks
+cyclically have the same exponent \(e\in\{-1,1\}\), with \(e=1\)
+when \(w=2\). This suffices. Rotate and relabel the generators to
+write the word \(A^c B^e A^e B^d\). The braid relation gives
+\[
+ B^e A^e B^d=A^d B^e A^e,\qquad
+ A^c B^e A^e B^d\ \sim\ A^{w-e}B^e ,
+\]
+where \(\sim\) is conjugacy. Both powers now have magnitude one.
+Two destabilizations give the unknot.
+
+To detail the coefficient calculations, put
+\(C_j=\cosh(jh)\), \(S_j=\sinh(jh)\),
+\(x=s/2\), \(y=(w-s)/2\), \(q=2+2C_1\).
+Let \(E\) denote the even part of \(q^2 e^{-wh}(V_K(e^h)-1)\)
+and \(E_j=[h^j]E\). Thus \(E_2=16u_2\), and when \(u_2=u_3=0\),
+\(E_4=16u_4\). In the computations below one needs only
+\[
+ C_j=1+j^2h^2/2+j^4h^4/24+O(h^6),\qquad
+ S_j=jh+j^3h^3/6+O(h^5).
+\]
+
+\head{All exponents odd}
+Set \(u=((m-n)/2)^2\), \(v=((a-b)/2)^2\). From \eqref{fourtrace},
+\begin{align*}
+ E={}&q^2(2C_1 C_{w/2}-C_w+2C_{x-y})
+       +2q(C_{x+y}-C_{x-y})\\
+    &-4(q-1)(C_x+C_{\sqrt u})(C_y+C_{\sqrt v}).
+\end{align*}
+Here the last product uses \(2C_{m/2}C_{n/2}=C_x+C_{\sqrt u}\).
+For \(w=0\), \(E_2=6(s^2+4-2u-2v)\). Substituting
+\(v=s^2/2+2-u\) in the fourth coefficient gives
+\[
+ 16E_4=((s-2)^2-4u)((s+2)^2-4u).
+\]
+Vanishing forces \(u=(s/2-e)^2\) for some \(e=\pm1\),
+and then \(v=(s/2+e)^2\). One exponent on each generator is \(e\).
+For \(w=2\), \(E_2=6(s^2-2s+2-2u-2v)\). Substitution gives
+\[
+ 16E_4=((s-2)^2-4u)(s^2-12s+12-4u).
+\]
+The second factor cannot vanish since \((s/2-3)^2-u=6\)
+would be a difference of integer squares congruent to two modulo
+four. Thus \(u=(s/2-1)^2\), \(v=(s/2)^2\). Both generators have
+a block of exponent one.
+
+\head{Two odd exponents}
+Now \(m,a,s\) are odd and \(n,b\) are even. The same trace gives
+\begin{align*}
+ E={}&q^2(2C_1 C_{w/2}-C_w-2C_{x-y})
+       +2q(C_{x+y}+C_{x-y})\\
+    &-4(q-1)(S_x-S_{x-n})(S_y-S_{y-b}).
+\end{align*}
+Indeed \(2C_{m/2}S_{n/2}=S_x-S_{x-n}\).
+For \(w=0\) we obtain \(E_2=-12(s^2+nb-1)\), and for \(w=2\)
+we obtain \(E_2=-12((s-1)^2+nb)\). If \(nb=0\),
+then \(|s|=|w-s|=1\) and the word collapses up to conjugacy to
+\(A^s B^{w-s}\). Hence assume \(nb\ne0\).
+
+When \(w=0\), use \(b=(1-s^2)/n\) to obtain
+\[
+ n^2 E_4=(s^2-1)((s-n)^2-1)(2s^2+sn+2n^2-2).
+\]
+Since \(|s|\ge3\), the last factor is positive by completing the
+square in \(n\). Thus \(m=s-n=e=\pm1\), giving
+\(b=-(s+e)\) and \(a=e\).
+
+When \(w=2\), set \(z=s-1\ne0\) and substitute \(b=-z^2/n\).
+Then
+\[
+ n^2 E_4=z^2(z-n)\big((z-n)(2z^2+zn+2n^2)+3n(z+n)\big).
+\]
+If the factor in parentheses vanished, \(d=z-n\) would satisfy
+\[
+ (5d+6)n^2+(5d^2+3d)n+2d^3=0.
+\]
+As a quadratic in \(n\) this has discriminant
+\(d^2(-15d^2-18d+9)\), negative for every nonzero even \(d\).
+For \(d=0\) the equation gives \(n=0\), also excluded.
+Thus \(z=n\), giving \(m=a=1\). This completes the reduction.
+The reverse implication follows from \(V_{\Un}=1\).
+
+For sharpness take \((5,-3,-2,2)\). Here \(s=3\), \(w=2\), \(z=2\),
+\(nb=-4\), so \(E_2=0\) and \eqref{writhe} gives \(u_3=0\).
+The last factorization gives \(E_4=192\), hence \(u_4=12\).
+\end{proof}
+
+\begin{example}[Two variable sites]
+For \(A^m B A^n B\) with \(m,n\) odd, one has
+\(u_2=-3((m+2)^2+(n+2)^2-10)/8\). Of the eight ordered pairs
+on this circle, four survive \eqref{writhe}, namely
+\((1,-1),(1,-3)\) and their transposes. Each gives the unknot
+by the braid relation above. Thus order three suffices here.
+\end{example}
+
+\head{Unrestricted numbers of blocks}
+Stanford's pure braid construction \cite[Theorem 1]{Sta} supplies
+the relevant obstruction. Here is an explicit sequence and a direct
+check of its nontriviality. Put \(D_1=B^2\),
+\(D_{j+1}=A^2 D_j A^{-2} D_j^{-1}\), and
+\(K_j=\widehat{D_j A B}\). Then \(D_j\) belongs to the \(j\)-th
+lower central subgroup of the pure braid group. By Stanford,
+\(K_j\) agrees with the unknot through all finite-type orders
+less than \(j\). For the JVP alone, \(\Psi_t(D_j)-I\) is divisible
+entrywise by \((t-1)^j\), since \(\Psi_1(A^2)=\Psi_1(B^2)=I\)
+and forming the commutator increases the order by at least one.
+For \(j\ge2\) the writhe of \(D_j\) is zero, so \eqref{burau}
+gives the same conclusion.
+
+At \(t=-1\) write \((a_j,c_j)^\mathsf{T}\) for the first column
+of \(\Psi_{-1}(D_j)\). Direct multiplication using
+\(\Psi_{-1}(A^2)=\left(\begin{smallmatrix}1&2\\0&1\end{smallmatrix}\right)\)
+and determinant one gives
+\[
+ c_1=-2,\quad c_{j+1}=2c_j^2,\qquad
+ \det K_{j+1}=|2(a_j^2+a_jc_j+c_j^2)-3|\ge 3.
+\]
+The inequality uses \(a_j^2+a_jc_j+c_j^2\ge3c_j^2/4\).
+Thus even among closed three-braids a uniform order bound fails
+when the number of blocks is unrestricted.
+
+\head{Finite verification}
+The accompanying \texttt{JVP\_limit\_check.py} uses only the Python
+standard library. It compares the Seifert formula with an independent
+normalized bracket computation, checks the cycle space and rank
+bounds, and verifies the order-two mixed differences. The test
+includes all sign assignments on 998 braid words and five pretzel
+shadows, a total of 115,978 resolutions before quotienting by
+symmetries. A separate test multiplies Laurent Burau matrices for
+all 24,832 exponent vectors in \([-8,8]^4\) yielding knots in
+Theorem~\ref{four}. Of these, 516 pass order three and 452 pass
+order four. All 452 satisfy the elementary reduction criteria above.
+The sharpness example is also checked by the bracket. These are
+consistency checks, independent of the proofs.
+
+\begin{thebibliography}{99}
+\bibitem{Bi} J. S. Birman,
+\href{https://doi.org/10.1007/BF01389053}{\emph{On the Jones polynomial of closed 3-braids}},
+Invent. Math. \textbf{81} (1985), 287--294.
+\bibitem{CC} A. Carmi and E. Cohen,
+\emph{On trivial Jones--Vassiliev polynomials}, \arx{2606.22410}, \S3.
+\bibitem{Ch} N. Chbili,
+\href{https://doi.org/10.1134/S0037446622050172}{\emph{A note on the Jones polynomials of 3-braid links}},
+Siberian Math. J. \textbf{63} (2022), 983--994.
+\bibitem{Ei} M. Eisermann,
+\href{https://pnp.mathematik.uni-stuttgart.de/igt/eiserm/publications/geomchar.pdf}{\emph{A geometric characterization of Vassiliev invariants}},
+Theorem 28.
+\bibitem{Ha} K. Habiro,
+\href{https://msp.org/gt/2000/4-1/gt-v4-n1-p01-p.pdf}{\emph{Claspers and finite type invariants of links}},
+Geom. Topol. \textbf{4} (2000), 1--83.
+\bibitem{KKS} T. Kanenobu, K. Kishimoto and T. Sumi,
+\href{https://da.lib.kobe-u.ac.jp/da/kernel/0100498237/0100498237.pdf}{\emph{Jones polynomial of a knot with small span}},
+Kobe J. Math. \textbf{42} (2025), 25--31.
+\bibitem{KS} M. Kwan and L. Sauermann,
+\href{https://doi.org/10.1112/S0010437X25102789}{\emph{Resolution of the quadratic Littlewood--Offord problem}},
+Compos. Math. \textbf{161} (2025), 3089--3139, \arx{2312.13826}.
+\bibitem{Sta} T. Stanford,
+\href{https://msp.org/pjm/1996/174-1/pjm-v174-n1-p08-p.pdf}{\emph{Braid commutators and Vassiliev invariants}},
+Pacific J. Math. \textbf{174} (1996), Theorem 1.
+\bibitem{St} A. Stoimenow,
+\href{https://afst.centre-mersenne.org/item/10.5802/afst.949.pdf}{\emph{The Jones polynomial, genus and weak genus of a knot}},
+Ann. Fac. Sci. Toulouse Math. (6) \textbf{8} (1999), 677--693.
+\end{thebibliography}
+\end{document}

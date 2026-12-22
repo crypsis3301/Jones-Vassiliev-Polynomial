@@ -1,0 +1,435 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amssymb,lmodern,microtype,geometry,booktabs,xcolor}
+\geometry{letterpaper,textwidth=6.29in,textheight=9.12in,centering,headsep=17pt}
+\definecolor{ink}{HTML}{19526C}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdftitle={A square-root exponent for counting unknot diagrams}]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{prop}[theorem]{Proposition}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\newcommand{\U}{\mathrm U}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\head}[1]{\par\smallskip\noindent\textbf{#1.}\enspace}
+\raggedbottom
+\linespread{1.015}
+\newcommand{\E}{\mathbb E}
+\newcommand{\de}{\varepsilon}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\cJ}{\mathcal J}
+\title[Counting unknot diagrams]{A square-root exponent for counting unknot diagrams}
+\date{}
+\begin{document}
+\begin{abstract}
+For every shadow of a knot with \(n\) crossings we construct at least
+\(2^{\lceil\sqrt n\rceil}\) distinct unknot diagrams. In fact one can
+partition the crossings into at least \(\lceil\sqrt n\rceil\) nonempty
+blocks so that switching any collection of whole blocks from a specified
+resolution always gives the unknot. The construction starts with any
+maximal set of noninterlacing chords. Its elements give independent
+single-crossing choices. A circular walk around the associated tree
+organizes the remaining crossings into compatible pairs of loops.
+This improves the cube-root exponent in the general bound of Medina,
+Ram\'irez-Alfons\'in and Salazar. We also characterize the directions
+of coordinate faces consisting of unknot diagrams by the quadratic
+Jones symbol.
+\end{abstract}
+\maketitle
+
+\section{The result}
+
+A knot shadow \(S\) is a generic immersion of one oriented circle
+in the sphere. At each of its \(n\) double points choose which branch
+passes over the other. We count choices on the fixed shadow, before
+taking any quotient by symmetries. Write \(\de_i\) for the writhe sign
+at crossing \(i\) and \(\cU(S)\subseteq\{-1,1\}^n\) for the choices
+giving the unknot. Draw a chord between the two preimages of each
+crossing on a parameter circle. Two chords interlace when their ends
+alternate. A set of pairwise noninterlacing chords is called independent.
+
+Medina, Ram\'irez-Alfons\'in and Salazar \cite[Theorem 2]{MRS}
+proved \(|\cU(S)|\ge 2^{n^{1/3}}\). Their proof uses either many
+cycles or a single pair of cycles with many crossings. We use their
+two-cycle argument repeatedly. The essential combinatorial point is
+how to expose many pairs in a compatible order.
+
+\begin{theorem}\label{main}
+For \(n>0\), fix \emph{any} inclusion-maximal independent set \(I\)
+of \(r\) chords. There is a partition of the crossings into
+\(D\) nonempty blocks \(B_1,\ldots,B_D\) and a sign vector \(\eta\)
+such that
+\begin{equation}\label{flat}
+  \de_i=\eta_i z_b\quad(i\in B_b),\qquad z\in\{-1,1\}^D
+  \quad\Longrightarrow\quad \de\in\cU(S).
+\end{equation}
+Each member of \(I\) is a singleton block. All other blocks have
+equally many positive and negative signs in \(\eta\). One can take
+\[
+ D\ge\left\lceil\sqrt n\right\rceil,\qquad
+ D\ge r+\left\lceil\frac{n-r}{4r}\right\rceil .
+\]
+In particular \(|\cU(S)|\ge2^{\lceil\sqrt n\rceil}\), also for \(n=0\).
+\end{theorem}
+
+In binary coordinates \eqref{flat} is an affine subspace with
+disjoint supports for its generators. Fixing the nonsingleton choices
+in turn gives \(2^{D-r}\) disjoint ordinary coordinate faces in
+directions \(I\). The full family may tie several crossing changes
+together.
+
+\section{A tree of simple closed curves}
+
+\begin{lemma}\label{tree}
+Oriented smoothing at all sites of \(I\) yields \(r+1\) simple
+closed curves on the sphere, transverse where they meet. Mark the
+smoothing disks. Each disk joins two different curves, and the graph
+\(T\) with one vertex per curve and one edge per disk is a tree.
+Every remaining crossing is between two distinct curves. If \(w_{ab}\)
+is the number of transverse crossings between curves \(a,b\), then
+\[
+ w_{ab}\equiv0\pmod 2,\qquad \sum_{\{a,b\}}w_{ab}=n-r .
+\]
+\end{lemma}
+\begin{proof}
+Draw the chords of \(I\) as disjoint arcs in a disk bounded by the
+parameter circle. They divide the disk into \(r+1\) regions.
+The boundary walks of these regions follow exactly the oriented
+reconnections at \(I\), using one copy of a chord on either side.
+The region adjacency graph across the chords is a tree, since each
+new chord divides one region in two. Any chord outside \(I\) interlaces
+at least one member of \(I\), by maximality. Its ends therefore lie
+on different regions, so it is a mutual crossing. The curves have no
+self-crossings. Two simple closed curves on the sphere meet transversely
+an even number of times.
+\end{proof}
+
+Undoing the marked smoothings recovers the original shadow. A
+connected subtree represents a single immersed circle, since undoing
+the smoothings on its edges joins components one pair at a time.
+For a leaf the only marked disk still in use on its curve is its
+attachment to the rest. Undoing this smoothing turns the leaf into
+a simple loop based at that crossing. Deleting the loop and continuing
+through the base removes the leaf and its incident tree edge. This
+leaves the shadow represented by the remaining tree with the same
+mutual crossings among the surviving curves.
+
+\section{Removing one or two leaves}
+
+We give details of the local geometric argument to track which choices
+remain independent. It is the overpass and digon construction of
+\cite[Propositions 7, 9, 10 and Lemma 11]{MRS}.
+
+\begin{lemma}\label{local}
+Consider a remaining tree and a prescribed resolution of the shadow
+left after any of the following deletions.
+\begin{enumerate}
+\item Deleting a leaf gives one free sign at its attachment.
+\item Deleting two leaves \(a,b\) simultaneously gives a free sign
+at each distinct attachment and \(w_{ab}/2\) further independent
+choices. If the tree has just these two vertices, they share a
+single attachment and the final resolution is the unknot.
+\end{enumerate}
+In either case, if there are transverse crossings from the deleted
+curves to the remaining curves, all of them together give one additional
+choice. All choices preserve the knot type of the remaining diagram.
+They are realized by switching disjoint sets of original crossings,
+and each set apart from the attachments has total writhe zero.
+\end{lemma}
+
+\begin{proof}
+For a single loop, put it over the whole remaining diagram or under
+the whole remaining diagram. Either choice allows it to shrink to
+a curl and disappear by Reidemeister I, for either sign at the
+attachment. Geometrically, away from the attachment one lifts its
+interior into a slab above the rest, or pushes it into a slab below.
+Within that slab the simple loop can be contracted toward its base.
+If the loop meets the rest transversely the two choices are distinct.
+
+For two leaves, first consider their two smoothed Jordan curves in
+isolation. Mark the attachment point on each. If there is a common
+attachment, keep the two short smoothed arcs in its small disk and
+mark one point on each. Whenever there are crossings, there exists
+a bigon face avoiding both marks. To see this, let the number of
+crossings be \(w>0\). Their union has \(w\) vertices, \(2w\) edges
+and \(w+2\) faces. Face lengths are even since edges alternate
+between the curves. Counting lengths gives at least four bigon
+faces. For \(w\ge4\) an edge belongs to at most one bigon, since the
+two complementary arcs of the opposite curve cannot both be edges
+between the same vertices. Thus the two marks exclude at most two
+bigons. For \(w=2\) use the unmarked arc on each circle. The arcs
+bound one of the four bigon faces.
+
+Choose such a face, remove its two corners by the projected second
+Reidemeister move and repeat. The moves avoid the marked arcs, taken
+sufficiently short, throughout. For a shared attachment, the small
+disk connecting the marks misses each selected boundary and is on
+the side containing the marks. Thus the same reductions can be made
+while retaining the original crossing there. Fix this sequence of
+projected moves before deciding any overpasses. It partitions the
+mutual crossings into \(w/2\) pairs of original crossings. For
+each pair we may independently choose either curve to go over at
+both corners. The move is then a Reidemeister II cancellation.
+
+In the presence of the rest of the diagram put the two loops jointly
+above it, or jointly below it, away from their attachments. The
+bigon reductions take place in that slab. Other strands may project
+into a chosen bigon, but they lie outside the slab. Equivalently
+one can redraw an overpass in the upper case, or an underpass in the
+lower case. This does not change later mutual crossing choices or
+the remaining diagram. Once the mutual crossings are gone, collapse
+the two simple loops as in the single-leaf case. If they share
+a base there is just the final one-crossing diagram. All attachment
+signs are free.
+
+Each pair cancelled by Reidemeister II has opposite writhe signs.
+For either slab choice, the signs on the crossings from the deleted
+curves to the remainder also sum to zero. They sum, up to overall
+sign, to the algebraic intersections of the corresponding oriented
+closed curves on the sphere. The orientations are consistent because
+all marked smoothings were oriented. Switching the slab choice
+reverses every sign of this last set. This proves all assertions.
+\end{proof}
+
+\section{Pairing leaves by contour midpoints}
+
+The next lemma holds for an arbitrary abstract tree. A list of
+unordered vertex pairs is \emph{admissible} if we can delete its
+pairs in the given order, deleting both members as leaves in the
+current tree. We allow extra single-leaf deletions before or between
+pairs. No vertex in a later pair may be discarded early.
+
+\begin{lemma}\label{mid}
+Let \(T\) be a tree with \(r\ge1\) edges and assign nonnegative
+weights \(w_{ab}\) to all its unordered pairs of distinct vertices.
+There exists an admissible list of total weight at least
+\[
+ \frac{1}{2r}\sum_{\{a,b\}}w_{ab}.
+\]
+\end{lemma}
+\begin{proof}
+Choose any plane embedding of the abstract tree. Follow its contour
+once around, traversing each edge in each direction once. The contour
+is a circle of circumference \(2r\), with its steps of length one
+and occurrences of vertices at integral positions. We distinguish
+occurrences of a vertex.
+
+For each ordered pair \((a,b)\), start at the unique occurrence
+of \(a\) just before taking the first directed edge of the path from
+\(a\) to \(b\). Stop at the first subsequent arrival at \(b\).
+This defines a directed interval of length strictly between \(0\)
+and \(2r\). Its interior visits neither endpoint vertex. Indeed
+the walk cannot return across the first edge before exploring that
+entire side of the tree, which contains \(b\). It cannot cross the
+last edge of the path toward \(b\) before arriving at \(b\).
+Every interior vertex is on the \(b\)-side of the first edge and on
+the \(a\)-side of the last edge.
+
+Group these directed intervals by their midpoint on the contour
+circle. There are \(4r\) possible midpoints, at integer or half-integer
+positions modulo \(2r\). At a fixed midpoint lift the intervals to
+the real line centered at the same lift of that point. They are
+strictly nested in order of decreasing length. Equal lengths would
+give identical endpoints and hence the same ordered pair.
+For an outer interval with endpoints \(a,b\), every endpoint of a
+later interval is strictly inside it. In particular it represents a
+vertex different from \(a,b\). Both orientations of the same pair
+must therefore occur in distinct classes.
+
+To realize the list of pairs in one class, consider the minimal
+subtree spanning the current and later endpoints. Delete extraneous
+leaves one by one until precisely this subtree remains. The current
+endpoints \(a,b\) are leaves in it, since the path from \(a\) to
+every other retained endpoint starts with the edge toward \(b\),
+and conversely for \(b\). Remove them together and repeat.
+Adjacent endpoints can occur only as the last pair, when the
+subtree is a single edge. This proves admissibility. The total
+weight over the \(4r\) classes counts every unordered pair twice.
+Averaging proves the bound.
+\end{proof}
+
+\head{Example}
+Take the path \(a,b,c,d,e,f\) with additional leaves \(g,h\) at
+\(c,d\). Start the contour at \(a\), visiting both side branches
+on the outward trip. The drawing shows the part of the contour
+from time 0 to time 9. Time \(9/2\) is the common midpoint of the
+four intervals shown. The resulting deletion order is
+\((a,f),(b,e),(g,h),(c,d)\). The interval from time 2 to 7 is
+excluded since the first step from \(c\) there goes toward \(g\).
+\begin{center}
+\setlength{\unitlength}{1pt}
+\begin{picture}(402,77)
+\color{ink}\linethickness{.85pt}
+\put(9,24){\line(1,0){110}}
+\multiput(53,24)(22,0){2}{\line(0,1){29}}
+\multiput(9,24)(22,0){6}{\makebox(0,0){\(\bullet\)}}
+\multiput(53,53)(22,0){2}{\makebox(0,0){\(\bullet\)}}
+\put(9,12){\makebox(0,0){\(a\)}}
+\put(31,12){\makebox(0,0){\(b\)}}
+\put(53,12){\makebox(0,0){\(c\)}}
+\put(75,12){\makebox(0,0){\(d\)}}
+\put(97,12){\makebox(0,0){\(e\)}}
+\put(119,12){\makebox(0,0){\(f\)}}
+\put(53,64){\makebox(0,0){\(g\)}}
+\put(75,64){\makebox(0,0){\(h\)}}
+\put(170,24){\line(1,0){225}}
+\multiput(170,24)(25,0){10}{\makebox(0,0){\(\bullet\)}}
+\qbezier(170,24)(282.5,120)(395,24)
+\qbezier(195,24)(282.5,98)(370,24)
+\qbezier(245,24)(282.5,68)(320,24)
+\qbezier(270,24)(282.5,46)(295,24)
+\put(170,12){\makebox(0,0){\(a\)}}
+\put(195,12){\makebox(0,0){\(b\)}}
+\put(220,12){\makebox(0,0){\(c\)}}
+\put(245,12){\makebox(0,0){\(g\)}}
+\put(270,12){\makebox(0,0){\(c\)}}
+\put(295,12){\makebox(0,0){\(d\)}}
+\put(320,12){\makebox(0,0){\(h\)}}
+\put(345,12){\makebox(0,0){\(d\)}}
+\put(370,12){\makebox(0,0){\(e\)}}
+\put(395,12){\makebox(0,0){\(f\)}}
+\end{picture}
+\end{center}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Use Lemma~\ref{mid} with the weights of Lemma~\ref{tree}. Write
+\(W\ge(n-r)/(2r)\) for the sum of the chosen pair weights.
+Complete the list of deletions by single leaves until at most one
+curve remains. Apply Lemma~\ref{local} in reverse order. The remaining
+diagram starts as the unknot. Every attachment is counted exactly
+once. The resulting number of independent blocks is
+\[
+ D=r+W/2+h ,
+\]
+where \(h\) is the number of deletion steps having transverse
+crossings to the remainder. Each transverse crossing is assigned
+once, at the first step removing one or both of its curves.
+The choices at that step work for every resolution already fixed.
+Thus the sign blocks have disjoint supports and exhaust the crossings.
+
+We have \(D\ge r+(n-r)/(4r)\). If \(W=n-r\), this construction gives
+\(D=(n+r)/2\ge\sqrt n\), since \(r\ge1\). Otherwise at least one
+transverse crossing is to a later curve, so \(h\ge1\). In this case
+\[
+ D\ge r+\frac{n}{4r}+\frac34\ge\sqrt n+\frac34 .
+\]
+Take ceilings and use the writhe assertion of Lemma~\ref{local}.
+For \(n=0\) the sole diagram is the unknot.
+\end{proof}
+
+\section{Consequences for the Jones symbol and probabilities}
+
+Let \(G\) be the interlacement graph and \(M\) its adjacency matrix.
+Write \(V_{\U}=1\) for the Jones normalization and
+\(u_2=[h^2]V(e^h)\) for the quadratic Jones--Vassiliev coordinate
+of \cite[\S3]{CC}. The mixed difference in crossings \(i,j\), with
+each difference taken as positive minus negative, is
+\begin{equation}\label{sym}
+ \partial_i\partial_j u_2=-3M_{ij}.
+\end{equation}
+For completeness, use \(x^2=t=e^h,\ p=x-x^{-1}\) in the skein relation
+\(V_+-V_-=p(x(x^2+1)V_-+x^2V_0)\). After two differences the
+coefficient at \(h^2\) is \(4-4-4+(-2)^{\ell-1}\), since a link
+with \(b\) components has value \((-2)^{b-1}\) at one. The double
+oriented smoothing has \(\ell=1\) for interlacing chords and
+\(\ell=3\) otherwise. This gives \eqref{sym}.
+
+There is also a direct way to read the weights from this symbol
+once \(I\) is fixed. For \(j\notin I\) the support of \(M_{j,I}\)
+is exactly the set of edges on the path joining the two regions of
+the endpoints of \(j\) in the disk of Lemma~\ref{tree}. Indeed an
+edge separates those regions precisely when its chord interlaces
+\(j\). Thus \(w_{ab}\) counts the rows with that path as support.
+
+\begin{corollary}\label{faces}
+For any set \(F\) of crossings the following are equivalent.
+\begin{enumerate}
+\item \(F\) is independent in \(G\).
+\item Some coordinate face with free set \(F\) consists of unknots.
+\item Some such face has \(V=1\) everywhere.
+\item Some such face has constant \(u_2\).
+\end{enumerate}
+Moreover, every prescription on independent \(F\) has at least
+\(2^{\lceil\sqrt n\rceil-|F|}\) unknot extensions.
+\end{corollary}
+\begin{proof}
+Extend \(F\) to a maximal independent set \(I\).
+In Theorem~\ref{main} all \(F\)-coordinates are free singletons,
+giving the face and \(2^{D-|F|}\) extensions per prescription.
+The next two implications are immediate. Finally a constant function
+on a coordinate face has zero mixed differences along that face,
+so \eqref{sym} excludes every edge inside \(F\).
+\end{proof}
+
+The equivalence concerns the \emph{existence} of faces with the given
+directions. It makes no assertion that a particular face on which
+\(u_2\) is constant consists of unknots.
+
+\begin{corollary}\label{independent}
+Let \(i(G)\) count all independent sets, including the empty set.
+Then
+\[
+ |\cU(S)|\ge\max\{i(G),2^{\lceil\sqrt n\rceil}\}.
+\]
+\end{corollary}
+\begin{proof}
+The characters \(\chi_F=\prod_{i\in F}\de_i\) for independent \(F\)
+restrict to linearly independent functions on \(\cU(S)\). In a
+nonzero relation choose an inclusion-maximal \(F\) with nonzero
+coefficient and take its mixed difference on the face supplied by
+Corollary~\ref{faces}. Every other term disappears, while the chosen
+one gives \(2^{|F|}\) times its coefficient. This is impossible.
+Compare the number of independent functions with the size of the set.
+\end{proof}
+
+\head{Writhe and biased crossings}
+For every integer \(s\) with \(|s|\le r\) and \(s\equiv r\bmod 2\),
+the number of unknots of writhe \(s\) is at least
+\[
+ 2^{D-r}\binom{r}{(r+s)/2}.
+\]
+Indeed only singleton signs contribute to writhe in \eqref{flat}.
+For independent signs with common positive-sign probability \(p\),
+the family has probability \(2^{D-r}[p(1-p)]^{(n-r)/2}\).
+With arbitrary individual positive-sign probabilities \(p_i\), each
+block permits two complementary assignments. The arithmetic and
+geometric mean inequality on each block gives
+\[
+ \Pr_S(\U)\ \ge\ 2^D\prod_{i=1}^n\sqrt{p_i(1-p_i)} .
+\]
+
+\head{What is still needed for detection}
+Let \(\cJ(S)\) denote the Jones-unit vertices. Under fair choices set
+\(u=\Pr_S(\U)\), \(j=\Pr_S(V=1)\). For independently resolved copies
+of \(S\), knot genus additivity and multiplicativity of \(V\) give
+\[
+ \Pr_{S^{\#m}}(\U\mid V=1)
+ =\left(\frac{|\cU(S)|}{|\cJ(S)|}\right)^m
+ = (u/j)^m .
+\]
+Indeed a Laurent unit for a knot is one by \(V(1)=1,\ V'(1)=0\).
+Our general count bounds \(u\) below by \(2^{-n+\lceil\sqrt n\rceil}\).
+It does not establish \(u=j\). A bound
+\(\log_2|\cJ(S)|-\log_2|\cU(S)|=o(n)\) uniform over shadows would
+suffice, since the difference adds under connected sum. Whether the
+minimum number of unknot diagrams grows exponentially in \(n\)
+also remains open in this argument \cite[Question 15]{MRS}.
+
+\head{Finite check}
+The companion script \texttt{shadow\_count\_check.py} checks
+the contour ordering and leaf deletions on all 23,713 rooted plane tree shapes with one through ten edges, including 908,846 nonempty midpoint classes.
+The proof of the geometric realization is independent of this test.
+
+\begin{thebibliography}{9}
+\bibitem{CC} A. Carmi and E. Cohen, \emph{On trivial Jones--Vassiliev
+polynomials}, \arx{2606.22410}, \S3.
+\bibitem{MRS} C. Medina, J. Ram\'irez-Alfons\'in and G. Salazar,
+\href{https://doi.org/10.1137/17M115462X}{\emph{On the number of unknot diagrams}},
+SIAM J. Discrete Math. (2019). Numbering follows \arx{1710.06470}.
+\end{thebibliography}
+\end{document}
