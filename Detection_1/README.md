@@ -4,6 +4,54 @@
 
 [Assessment and proofs (PDF)](JVP_detection.pdf) · [LaTeX source](JVP_detection.tex) · [Exact arithmetic verifier](JVP_rational_check.py)
 
+## Fourier correlation with unknot profiles
+
+**Research drafts for review · 22 December 2026**  
+[Fourier correlation with unknot profiles (PDF)](JVP_Fourier.pdf) · [TeX](JVP_Fourier.tex)  
+[Positive state sums and Jones detection (PDF)](JVP_Fourier_central.pdf) · [TeX](JVP_Fourier_central.tex)
+
+For a labelled diagram $D$ on $n$ crossings, switch a uniform set $S$ of $k=\lfloor(n-1)/2\rfloor$ crossings. Put $P_D(S)=[h^2]V_{D^S}(e^h)\bmod 5$, $\omega=e^{2\pi i/5}$ and $N=\binom nk$. For $t=1,2,3,4$ let
+
+$$
+\Gamma_t(D)=\max_{E\in\mathcal U_n}\left|\mathbb E_S\,\omega^{t(P_D(S)-P_E(S))}\right|.
+$$
+
+Here $E$ is a labelled unknot diagram chosen before $S$, on any shadow with $n$ labels.
+
+**The unrestricted implication remains open.** Theorem 3.1 shows that $V_D=1\Rightarrow\max_t\Gamma_t(D)\ge\exp(-o(n))$ uniformly is equivalent to Jones unknot detection, using the connected-sum rank bound in [Agreement with unknot profiles](JVP_agreement.pdf). Even adding an arbitrary linear function of the mask to the exponent would leave that equivalence intact.
+
+**Direct lower bound on the original layer (Theorems 1.1 and 4.2).** Let $R_D$ be the minimum rank over $\mathbb F_5$ of the interlacement adjacency matrix after freely choosing its diagonal. For every diagram, $n\ge20$, and every fixed nonzero character,
+
+$$
+\boxed{\Gamma_t(D)\ \ge\ C^{-1}\max\{N^{-1/2},5^{-R_D/2}\}}
+$$
+
+for an absolute constant $C$. Thus $R_D=o(n)$ suffices, including $o(n)$ twist boxes of arbitrary signs. The proof expresses every linear character of the spins $x_i=1-2\mathbf1_{i\in S}$ on this layer as a linear combination of unknot phases with bounded total coefficient modulus. These unknots have signed matrix rank at most four. For this restricted comparison class, sublinear $R_D$ is also necessary. Unknots themselves can have linear $R_D$.
+
+**Where polynomial one helps (Theorem 6.1).** Retain components of the interlacement graph on which Jones detection is known. If $V_D=1$, only the remaining components need sublinear completion rank. The companion proves further detection criteria for matched diagrams using a positive average and the two lowest Laurent coefficients. For example, after reduction, positive row weights and binary rank at most two among the positive columns exclude every nonempty component. Separately, for matched diagrams with all nonisolated boxes of size at least $400\log n$, an explicit unknot on the same shadow gives correlation $5^{-\operatorname{rank}_{\mathbb F_5}B}(1+o(1))$ for the box incidence matrix $B$ (Corollary 8.1).
+
+**Small rank of the difference (Sections 5 and 7–9).** If the signed matrix difference from some unknot admits a completion of rank $R=o(n)$, we obtain subexponential correlation with a sum of two unknot profiles on the original labels, or with a single unknot after adding at most $4R$ crossings to each diagram. A fixed pair can have rank four and exponentially small correlation. Section 9 gives a test for cancellation on the original pair.
+
+**Two limitations (Theorems 10.1 and 11.1).**
+
+- On one reduced labelled shadow with $n=6r+2$, there are $6^r$ unknots of writhe two. A list chosen from the polynomial, shadow and writhe needs $6^{r-o(r)}$ tests to cover them at subexponential correlation.
+- Fix any finite set of roots of unity and any derivative order $J$. There are determinant-one knots matching the unknot through those Jones jets and on all finite-type invariants of degree at most $J$, with diagrams giving exponentially small correlation against **every** unknot profile for all sufficiently large sizes. The construction starts from a nontrivial four-braid closure with $V_K(4)\ne1$. It supplies no counterexample to the full polynomial implication.
+
+**Verification** uses Python 3.10 or later from `Detection_1/` with the existing layer and writhe scripts present.
+
+- [Linear character synthesis](JVP_Fourier_anchors.py) and [exact rank solver](JVP_Fourier_rank.py)
+- [Local moves and fixed-pair cancellation](JVP_Fourier_lift.py) and [list lower bound](JVP_Fourier_list.py)
+- [Four-braid jets](JVP_Fourier_jets.py) and [matched diagrams](JVP_Fourier_central.py)
+
+```bash
+python3 JVP_Fourier_anchors.py
+python3 JVP_Fourier_rank.py
+python3 JVP_Fourier_lift.py
+python3 JVP_Fourier_list.py
+python3 JVP_Fourier_jets.py
+python3 JVP_Fourier_central.py
+```
+
 ## Agreement with unknot profiles under connected sum
 
 **Research drafts for review · 22 December 2026**  

@@ -1,0 +1,625 @@
+\documentclass[11pt,reqno,oneside]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype,fancyhdr,xcolor}
+\usepackage[a4paper,left=24mm,right=24mm,top=24mm,bottom=25mm,headheight=15pt,headsep=9mm,footskip=11mm]{geometry}
+\definecolor{ink}{HTML}{192F49}
+\definecolor{sea}{HTML}{006959}
+\usepackage[colorlinks=true,urlcolor=sea,linkcolor=sea,citecolor=sea,pdftitle={Positive state sums and Jones detection on matched diagrams}]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\U}{\bigcirc}
+\newcommand{\R}{\mathbb Q[[h]]}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\SL}{\operatorname{sl}}
+\newcommand{\ord}{\operatorname{ord}_h}
+\newcommand{\repo}[2]{\href{https://github.com/crypsis3301/Jones-Vassiliev-Polynomial/blob/d2f8ce205655b6b43e5ae4a44ed250d10cf17284/#1}{#2}}
+\newcommand{\head}[1]{\par\medskip\noindent{\bfseries\color{ink}#1.}\enspace}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{sea} JONES--VASSILIEV POLYNOMIAL}
+\fancyhead[R]{\small\sffamily\color{ink} Research note \enspace / \enspace 22 December 2026}
+\fancyfoot[L]{\sffamily\footnotesize\repo{Detection_1/README.md}{Companion results at revision d2f8ce2}}
+\fancyfoot[R]{\sffamily\small\bfseries\color{ink}\thepage}
+\linespread{1.085}
+\setlength{\parskip}{3pt}
+\raggedbottom
+\newcommand{\F}{\mathbb F}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\supp}{\operatorname{supp}}
+\begin{document}
+\thispagestyle{fancy}
+\newcommand{\cl}{\operatorname{cl}}
+\newcommand{\wt}{\operatorname{wt}}
+\begin{center}
+{\sffamily\bfseries\LARGE\color{ink}Positive state sums and Jones detection\par}
+\vspace{4pt}
+{\sffamily\large Central tests and direct Fourier correlation for matched diagrams}
+\end{center}
+\smallskip
+
+\section{A case admitting exact Fourier correlation}
+
+Let $D$ be a classical knot diagram, $V_{\U}=1$ and
+$P_D(S)=[h^2]V_{D^S}(e^h)\bmod 5$, where $D^S$ switches the crossings
+labelled by $S$. Fix $\omega=\exp(2\pi i/5)$.
+For diagrams with equal numbers of crossings set
+\[
+             C_t(D,E)=\mathbb E_S\omega^{t(P_D(S)-P_E(S))},
+                       \qquad t\in\{1,2,3,4\}.
+\]
+The application uses a uniform mask $S$ of size $\lfloor(n-1)/2\rfloor$.
+The central unknot tests work for every mask law. Sections~\ref{direct}--\ref{applications} use the specified layer.
+
+The diagram class is specified by a binary matrix $B$ of interlacements
+between two sets of even twist boxes. Signs within each box are added
+to give even integers $x_i$ on the row side and $y_j$ on the column
+side. The rules in Section~\ref{model} include a reduction from
+triangle-free interlacement graphs. On a nonempty reduced component
+assume $x_i>0$ after choosing the sides and possibly mirroring.
+The $y_j$ can have either sign. Write $P=\{j:y_j>0\}$ and let $r(P)$
+be the binary rank of its columns.
+
+\begin{theorem}\label{easy}
+Under these hypotheses a nonempty reduced component has Jones
+polynomial different from one if any of the following holds.
+\begin{enumerate}
+\item No negative column lies in the binary span of $P$.
+\item $r(P)\le2$.
+\item Exactly one negative column $e$ lies in the span of $P$,
+and $-y_e\ne c-2$, where $c$ is the least total positive weight
+one must delete from $P$ so that its remaining columns no longer
+span $e$.
+\end{enumerate}
+Theorem~\ref{parts} allows arbitrarily many such dependencies in
+independent subspaces. Theorem~\ref{extreme} gives an additional
+test even when none of these criteria applies.
+\end{theorem}
+
+Therefore, if every surviving component admits a test proving
+nonunity and $V_D=1$, the reduction must end with the unknot.
+We can take $E=D$ on the original labels, giving $C_t(D,E)=1$.
+This is a restricted central detection result. Theorem~\ref{directcorr}
+also gives an explicit asymptotic correlation for logarithmically
+large classes of repeated rows and columns on a cut.
+
+\newpage
+\section{The diagram model}\label{model}
+
+Two labels interlace when their visits alternate on the parametrizing
+circle. Start with a chord diagram in which red chords are pairwise
+noninterlacing and blue chords are pairwise noninterlacing.
+Draw them on opposite sides of a circle on a sphere. In a strip along
+each chord bring its two endpoint arcs together and insert an even
+antiparallel twist box, returning to the circle. This is the matched
+construction of \cite{DS}. Write $B_{ij}=1$ if red chord $i$ and
+blue chord $j$ interlace, zero otherwise. Let $X,Y$ index rows and
+columns.
+
+Within a box two opposite signs cancel by Reidemeister II. Discard
+zero boxes and isolated vertices. Parallel columns or rows with the
+same neighborhood may be grouped by adding their signed totals.
+Repeat as needed. This leaves distinct nonzero columns and distinct
+nonzero rows. In particular all surviving weights are nonzero even
+integers. The empty graph represents the unknot.
+
+\head{Why the reduction is legitimate}
+In the expanded word, a box consists of independent vertices with
+identical external neighborhoods. Thus identical rows or columns can
+be merged by realizing the same signed graph with their combined
+multiplicity in one box. The bracket and the unknot predicate depend
+only on the signed interlacement graph by \cite[Section 2]{layer}.
+For the latter, reduced Khovanov dimension over $\F_2$ is computed
+from the graph and is one precisely for the unknot. Copies of isolated
+vertices can be realized as curls. Different components can be realized
+in connected sum, so their Jones polynomials multiply. A product of
+integral Laurent polynomials equal to one forces each to be a unit.
+The knot normalizations $V(1)=1$ and $V'(1)=0$ then force each to
+be one. Mirroring a component preserves its unity condition.
+
+\head{Triangle-free shadows}
+Sections 2 and 5 of \cite{writhe} show that a triangle-free classical
+interlacement graph is bipartite, and after isolated vertices are
+removed every class of equal neighborhoods has even multiplicity.
+Retain one chord per class, draw the two colors as above, and
+restore these multiplicities by the even boxes. This gives the
+required signed graph. We only impose the sign and rank tests
+after these reductions. A component that fails the tests remains
+undecided unless excluded by another argument.
+
+\head{Scope relative to previous work}
+We use the matched presentation and the rank formula from the
+previous notes. The conditions on signed spans here allow irregular
+degrees and do not invoke the earlier ordering of signed totals by
+weighted degree. No claim of priority or disjointness from known
+adequacy tests is made.
+
+\newpage
+\section{From a binary rank sum to a positive average}
+
+Use the Jones variable $z$ in this section and put
+$d=z/(1+z)^2$. For $S\subseteq X$ write
+\[
+ w_S(x)=\prod_{i\in S}(1-z^{x_i})\prod_{i\in X\setminus S} z^{x_i},
+\]
+and likewise on $Y$. The matched formula \cite[Section 6]{writhe} is
+\[
+ V_D(z)=\sum_{S\subseteq X,\ T\subseteq Y}
+              w_S(x)w_T(y)\,d^{\rank_{\F_2}B_{S,T}} .
+\]
+Briefly, with $z=v^{-4}$, $\Delta=-v^2-v^{-2}$ and the two-strand
+turnback $e^2=\Delta e$, an antiparallel box of even signed length
+$a$ contributes $z^a I+(1-z^a)e/\Delta$ including writhe correction.
+Taking the second option on $S\cup T$ gives one plus the binary
+nullity of the induced interlacement graph as the circle count.
+That graph has rank $2\rank B_{S,T}$, giving the displayed formula.
+
+\begin{lemma}\label{positive}
+Let $q=2^k>4$, and take $0<z<1$ such that $q=(1+z)^2/z$.
+For each row $i$ independently set $U_i=0$ with probability $z^{x_i}$,
+and otherwise draw $U_i$ uniformly from $\F_2^k$, including zero.
+For a column $b_j$ let
+$Z(U)=\{j:\sum_i B_{ij}U_i=0\}$. Then
+\[
+                 \boxed{\quad
+                 V_D(z)=\mathbb E\,z^{\sum_{j\notin Z(U)}y_j}.
+                 \quad}
+\]
+\end{lemma}
+\begin{proof}
+The subset $S$ on which the uniform draw is used has probability
+$w_S(x)$, since $x_i>0$. Given $S$, the event $T\subseteq Z(U)$
+has probability $q^{-\rank B_{S,T}}$ by the $k$ independent systems
+of binary equations. Substitute this conditional expectation in the
+rank formula. Summing the weights over $T\subseteq Z(U)$ gives
+the displayed power of $z$, even for negative $y_j$.
+\end{proof}
+
+In particular the Jones polynomial is positive on this sequence.
+As $k$ increases the corresponding $z$ tends to zero. This allows
+us to read exact Laurent coefficients at zero from probabilities.
+Positivity is essential because it excludes cancellation between
+the lowest contributions of different zero sets.
+
+\newpage
+\section{The first two Laurent coefficients}\label{numeric}
+
+Let $r(F)$ denote the rank of the columns in $F\subseteq Y$.
+Define their closure as the indices of all columns in their span.
+A flat is a set equal to its closure. For each flat set
+\[
+ \begin{aligned}
+ E(F)&=r(F)+\sum_{j\notin F} y_j,\\
+ s(F)&=\#\{\text{distinct nonzero column images modulo }
+                                   \operatorname{span}(F)\},\\
+ a(F)&=\#\{i:x_i=2,\ \mathbf e_i\in\operatorname{span}(F)\},
+ \end{aligned}
+\]
+where $\mathbf e_i$ is the $i$th row coordinate vector.
+In particular $a(F)\le r(F)$. Put $L=\min_F E(F)$ and
+$\mathcal F_j=\{F:E(F)=L+j\}$.
+
+\begin{theorem}\label{extreme}
+The lowest Laurent degree of $V_D$ is $L$ and
+\[
+ \begin{split}
+ [z^L]V_D&=|\mathcal F_0|,\\
+ [z^{L+1}]V_D&=|\mathcal F_1|+
+       \sum_{F\in\mathcal F_0}\bigl(a(F)-2r(F)-s(F)\bigr).
+ \end{split}
+\]
+Consequently a Jones unit requires $L=0$, a unique minimizing
+flat $F$ and $|\mathcal F_1|=2r(F)+s(F)-a(F)$.
+\end{theorem}
+\begin{proof}
+First draw all $U_i$ uniformly without forcing any zeros.
+The map $b\mapsto\sum_i b_i U_i$ is a random linear map and
+its zero set on the columns is a flat. Vanishing on $F$ has
+probability $q^{-r(F)}$. Given this event, each of the $s(F)$
+nonzero quotient vectors vanishes with probability $1/q$, and any
+two distinct ones vanish together with probability $1/q^2$ by
+binary independence. Thus the exact flat probability is
+\[
+ q^{-r(F)}\bigl(1-s(F)/q+O(q^{-2})\bigr).
+\]
+All constants in this expansion may depend on the fixed diagram.
+
+The law of Lemma~\ref{positive} has density relative to the uniform
+law
+\[
+ \prod_i\bigl(1+z^{x_i}(q\,{\bf1}_{U_i=0}-1)\bigr)
+       =1+z\sum_{i:x_i=2}{\bf1}_{U_i=0}+O(z^2).
+\]
+This is uniform over the draws, since $q=z^{-1}+2+z$ and each
+$x_i$ is positive even.
+\newpage
+Conditional on vanishing exactly on $F$, the event $U_i=0$ is
+certain if $\mathbf e_i$ lies in the span and has probability $O(1/q)$
+otherwise, by conditioning first on vanishing on $F$.
+Since $q^{-1}=z-2z^2+O(z^3)$, the resulting exact flat probability
+under the mixture is
+\[
+    z^{r(F)}\bigl[1+(a(F)-2r(F)-s(F))z+O(z^2)\bigr].
+\]
+Multiply by $z^{\sum_{j\notin F}y_j}$ and sum over flats. Equality on
+the sequence tending to zero determines the first two coefficients
+of the fixed Laurent polynomial. Each leading contribution is one.
+\end{proof}
+
+\head{Consequences for an arbitrary sign distribution on $Y$}
+For any flat $F$, let $F'=F\cap\cl(P)$, the intersection of two
+flats. Every column in $F\setminus F'$ has weight at most $-2$.
+If $F'\ne F$, the rank also drops by at least one, giving
+\[
+                         E(F)\ge E(F')+3 .
+\]
+Thus only flats inside $\cl(P)$ affect the two displayed coefficients.
+If $V_D=1$, the minimizing flat has even rank, since all $y_j$ are
+even. In the nonempty reduced model this rank cannot be zero.
+Indeed if $P$ is empty then $E(\varnothing)<0$. Otherwise
+$E(\{j\})<E(\varnothing)$ for a positive $j$ because the columns
+are distinct nonzero binary vectors. Hence a possible unit needs
+\[
+       2\le r(F)\le r(P),\qquad
+       \sum_{j\notin F}y_j=-r(F),\qquad
+       |\mathcal F_1|\ge r(F)+s(F).
+\]
+
+\head{Proof of the low-rank case of Theorem~\ref{easy}}
+If $r(P)\le2$, only $r(F)=2$ is possible. Then $F=\cl(P)$.
+At least one column is outside $F$ by the required signed sum,
+so $s(F)\ge1$. Every flat of energy one is inside $\cl(P)$
+and has odd rank, hence is a singleton. Since $E(F)=0$, deleting
+all but one column from $F$ must discard weight exactly two.
+There are at most three nonzero columns in a binary plane. If all
+three singleton choices worked, all three pair sums would be two.
+This would force every weight to be one. There are therefore at most
+two singleton choices, contradicting $|\mathcal F_1|\ge 2+s(F)$.
+\hfill$\square$
+
+\newpage
+\section{Independent subspaces with one negative dependency each}
+
+Suppose $P\ne\varnothing$ and split it into nonempty sets $P_i$
+whose spans $V_i$ form a direct sum. Require that every negative
+column in $\operatorname{span}(P)$ lies in some $V_i$, and that each
+$V_i$ contains at most one negative column. Other negative columns
+may be arbitrary. Write $r_i=\dim V_i$. When $V_i$ contains a
+negative column $e_i$ write $b_i=-y_{e_i}$ and
+\[
+ c_i=\min_{A\subseteq P_i,\ e_i\notin\operatorname{span}(A)}
+                         \ \sum_{j\in P_i\setminus A} y_j .
+\]
+Here and below membership of a column in a span refers to its
+vector. Both $b_i$ and $c_i$ are positive even integers.
+
+\begin{theorem}\label{parts}
+If $b_i\ne c_i-2$ at every index with a negative column in $V_i$,
+then $V_D\ne1$. The hypothesis is automatic if all the weights
+$y_j$ are divisible by four.
+\end{theorem}
+
+\begin{proof}
+The energy on flats inside $\cl(P)$ is a constant from the exterior
+negative columns plus a sum of local energies, since these flats
+are exactly direct sums of local flats. Each local ground set is
+$P_i$ together with its single negative column if present.
+Its full flat has energy $r_i$.
+
+\head{Local alternatives}
+Adding a positive column outside a flat and taking closure lowers
+energy by at least one whenever it adds no negative column.
+The rank increases by one while the added weight is at least two.
+Hence if there is no negative column, or if a flat already contains
+it, the full flat minimizes among those choices. A flat one energy
+unit higher in that class must delete a single positive column of
+weight two and lower rank by one. Such columns are independent,
+since none lies in the span of the others.
+
+If $e_i$ is present, any local flat avoiding it and having rank
+less than $r_i-1$ can be extended by one positive column while
+still avoiding it. Indeed in the quotient by the flat's span,
+the positives generate a space of dimension at least two.
+Choose one outside the line of the image of $e_i$. Closing this
+extension lowers energy by at least one. The minimum deletion
+weight $c_i$ is attained by a hyperplane flat avoiding $e_i$,
+since closing and extending any admissible set only improves its
+retained weight. The least energy among avoiding flats is thus
+\[
+                              r_i-1+c_i-b_i.
+\]
+\newpage
+\head{Counting the options one above the minimum}
+Assume a Jones unit. The global minimum is unique by
+Theorem~\ref{extreme}, so each local minimizing flat $H_i$ is
+unique. If $b_i\le c_i-4$, the avoiding option costs at least
+three more than the full flat. As in the case of no negative
+column there are at most $r_i$ neighbors one energy unit higher.
+
+If $b_i\ge c_i$, the unique minimum is an avoiding hyperplane.
+Every other avoiding hyperplane costs at least two more by parity.
+An avoiding flat one energy unit higher must extend directly to the
+minimizing hyperplane, by the strict energy decrease just proved.
+It deletes a single positive column of weight two from $H_i$ and
+lowers its rank by one, giving at most $r(H_i)$ such choices.
+Among the flats containing $e_i$, only the full one could be one
+unit higher, precisely when $b_i=c_i$.
+
+Let $u$ count the indices with $b_i=c_i$. The excluded case
+$b_i=c_i-2$ is the only remaining possibility, since the weights
+are even. For the global minimizing flat $F$ these bounds imply
+\[
+                           |\mathcal F_1|\le r(F)+u.
+\]
+Indeed exactly one local choice changes to increase the sum by one,
+and flats extending outside $\cl(P)$ cannot contribute.
+
+For each of the $u$ indices the columns omitted in that subspace
+have total weight zero and span a one-dimensional quotient.
+They give $u$ distinct nonzero images in the global quotient by
+$\operatorname{span}(F)$ by directness. Since $r(F)>0$, the sum
+outside $F$ must be strictly negative. Some omitted column thus
+lies outside these $u$ subspaces. Its quotient image is nonzero
+and distinct from theirs, whether it comes from a different
+subspace or from outside $\operatorname{span}(P)$.
+Consequently $s(F)\ge u+1$, contradicting
+$|\mathcal F_1|\ge r(F)+s(F)$.
+\end{proof}
+
+This proves parts one and three of Theorem~\ref{easy} by taking
+one subspace, with the case of no positives handled in
+Section~\ref{numeric}. If $b_i=c_i-2$, several avoiding hyperplanes
+can contribute at once. The two Laurent coefficients of
+Theorem~\ref{extreme} still give a test, but the counting proof
+does not cover this case.
+
+\newpage
+\section{Examples outside the weighted-degree condition}
+
+For $m\ge3$ use the chord word obtained by concatenating
+$(X_i,Y_{i-1},Y_i,X_i)$ in order $0\le i<m$, indices modulo $m$.
+The column $Y_i$ then meets the rows $i,i+1$. This gives a connected
+interlacement graph after expansion. All proper subsets of the $m$
+columns are independent and their sum is zero.
+
+\head{A fifth-order example}
+For $m=5$ use
+\[
+          x=(4,4,2,8,4),\qquad y=(-4,4,4,-4,2).
+\]
+The 40-crossing diagram has weighted column degrees
+$(8,6,10,12,8)$. The signed totals at degrees 6 and 12 are $4$
+and $-4$, so no threshold $\tau$ makes $(q-\tau)\sigma_q\ge0$
+at each degree, in the notation of \cite{writhe}.
+The three positives form a flat. All smaller subflats have greater
+energy, and adding any outside column costs at least three relative
+to the intersection with this flat. Thus $L=3-8=-5$. The two
+outside columns have identical nonzero quotient images, so $s=1$.
+The span contains no coordinate vector because every column has
+even weight. Deleting the single positive of weight two gives the
+only gap-one flat. We obtain
+\[
+ V_D(z)=z^{-5}(1-6z+O(z^2)),\qquad
+                  V_D(e^h)=1-1008h^5+O(h^6).
+\]
+The second equality follows by the full rank sum over $2^{10}$
+box states, checked by the supplied script. Thus the first four
+coefficients after the constant do not suffice on this diagram.
+
+\head{A dependency inside the positive span}
+For $m=4$ take $x=(2,2,2,10)$ and $y=(2,4,2,-4)$.
+The positive columns span the negative one, with $b=4,c=2$.
+The minimizing flats omit one of the two weight-two positive
+columns together with the negative column. Both have rank two
+and energy zero. In this case
+\[
+                   V_D(z)=2-9z+O(z^2),\qquad
+                   V_D(e^h)=1-300h^4+O(h^5).
+\]
+In particular checking only whether the minimum degree vanishes
+would miss this example.
+
+\head{An infinite family}
+Multiply the signed lengths in the four-box-per-side example by
+any positive integer $a$. The same two minimizing flats have
+energy $2-2a$. The quadratic and cubic coefficients remain zero,
+by their homogeneity in the signed lengths \cite[Section 6]{writhe}.
+The argument uses the actual polynomial far from $z=1$.
+
+\newpage
+\section{Direct character estimates for repeated rows and columns}\label{direct}
+
+The following result addresses the Fourier correlation itself.
+It does not require the central polynomial to be one. We use the
+uniform weight $k=\lfloor(n-1)/2\rfloor$ layer throughout this section.
+
+Let $E=D^T$ be any comparison on the same labelled shadow, with
+$T$ fixed before drawing the mask. Write $A$ for the zero-diagonal
+interlacement matrix, $\eps_i$ for the signs of $D$, and put
+$M=A[T,T^c]$. Group identical nonzero rows of $M$ and identical
+nonzero columns, obtaining $s$ classes altogether. Positions belonging
+to zero rows or zero columns are called unused below. Let
+$r=\rank_{\F_5} M$.
+
+\begin{theorem}\label{directcorr}
+Suppose every class has size at least $L$ and there are at least
+$L/4$ unused positions. The unused-position condition may be replaced
+by the existence of one class with at least $L/4$ positions of each
+sign. Put $\rho=\cos(\pi/10)$ and $\delta=\rho^{L/4}$.
+For all $t=1,2,3,4$,
+\[
+ \left|5^r C_t(D,E)-1\right|
+   \le \frac{2^n}{\binom nk}
+       \big[(1+4\delta)^s-1+4\delta(1+4\delta)^s\big].
+\]
+In particular if $L\ge 200\log n$ with natural logarithms, then
+\[
+                       C_t(D,E)=5^{-r}(1+o(1))
+\]
+uniformly over these pairs. Since $r\le s\le n/L$, this gives
+absolute correlation at least $\exp(-o(n))$ with this particular
+comparison, whenever it is an unknot.
+\end{theorem}
+
+\begin{proof}
+For mask signs $\sigma_i=(-1)^{{\bf1}_{i\in S}}$, the signed cut
+formula \cite[Section 2]{layer}, applied at $D^S$ with switch set $T$,
+gives
+\[
+    f_D(S)-f_E(S)=-\tfrac32
+                \sum_{i\in T,\ j\notin T} A_{ij}\eps_i\eps_j\sigma_i\sigma_j,
+ \quad f_D(S)=[h^2]V_{D^S}(e^h).
+\]
+Reduce modulo five and use $1/2$ in $\F_5$.
+Write $u,v$ for the vectors of sums of $\eps_i\sigma_i$ within
+row and column classes. The phase is
+$F(u,v)=\omega^{u^{\mathsf T}Nv}$ where $N$ is the compressed
+matrix multiplied by $-3t/2$. It still has rank $r$.
+\newpage
+The normalized Fourier coefficient of $F$ at $(a,b)$ is
+\[
+ \mathbb E_{u,v} \omega^{u^{\mathsf T}Nv-a^{\mathsf T}u-b^{\mathsf T}v}
+       = \mathbb E_v{\bf1}_{Nv=a}\omega^{-b^{\mathsf T}v},
+\]
+where these expectations are uniform on full vector spaces.
+Hence the constant coefficient is $5^{-r}$ and every other
+coefficient has modulus at most $5^{-r}$. By Fourier inversion
+it suffices to bound the sum of the moduli of the nonconstant
+character expectations for the actual layer law of $(u,v)$.
+
+For a frequency $\gamma=(a,b)\in\F_5^s$, let $\nu_i$ equal
+$\eps_i$ times its class frequency, zero at unused positions.
+Condition independent fair signs on $\sum_i\sigma_i=n-2k$.
+Fourier integration of the indicator of this sum gives the bound
+\[
+ \left|\mathbb E_{\rm layer}\omega^{\sum_i\nu_i\sigma_i}\right|
+ \le \frac{2^n}{\binom nk}\int_0^{2\pi}
+        \prod_i|\cos(\theta+2\pi\nu_i/5)|\,\frac{d\theta}{2\pi}.
+\]
+For a given $\theta$ choose $j\in\F_5$ making
+$\theta+2\pi j/5$ closest to a multiple of $\pi$. All other
+residues give absolute cosine at most $\rho$, since the five
+angles modulo $\pi$ are spaced by $\pi/5$.
+
+In each class designate at least $L/2$ positions of one common
+sign. There is a unique class frequency giving residue $j$ on
+those positions. Each other frequency contributes a product
+bounded by $\delta$. If $j=0$, summing over nonzero $\gamma$
+thus costs at most $(1+4\delta)^s-1$. If $j\ne0$, the unused
+positions supply an additional factor $\delta$. In the mixed-sign
+alternative, the opposite sign positions in the designated mixed
+class supply this factor when its majority sign matches $j$.
+When the majority sign misses $j$, its at least $L/2$ mismatches
+supply both the class factor $\delta$ and the additional $\delta$.
+This proves the stated bound by summing over the five choices of
+$j$ and integrating.
+
+Finally $2^n/\binom nk\le2(n+1)$, and
+$\rho^{L/4}\le \exp(-\pi^2 L/800)\le n^{-\pi^2/4}$ in the
+logarithmic range. Since $\pi^2/4>2$, the right side tends to zero.
+\end{proof}
+
+\newpage
+\section{Explicit unknot comparisons}\label{applications}
+The same-shadow comparisons in this section need no positive
+sign condition on either side.
+
+\begin{corollary}\label{directmatched}
+Suppose a matched diagram has at least one nonisolated box and
+every nonisolated box has size at least $400\log n$, regardless of
+its signed sum. There is an explicit comparison unknot $E$ such that
+\[
+          C_t(D,E)=5^{-\rank_{\F_5}B}(1+o(1))
+                  \qquad(t=1,2,3,4).
+\]
+\end{corollary}
+\begin{proof}
+For each nonisolated row box of size $2l$ with $p$ positive signs,
+switch $\lceil p/2\rceil$ positive positions and
+$l-\lfloor p/2\rfloor$ negative positions. This is feasible and
+leaves exactly $l$ positives and $l$ negatives. There are $l$ or
+$l+1$ switched positions in each such box. Leave every column box
+unchanged. The row boxes now cancel, leaving isolated chords.
+This proves that the comparison is an unknot. It also applies to
+a shadow with the same signed graph as a matched presentation by
+the signed graph result of \cite{layer}.
+
+Only the switched row positions and the nonisolated column
+positions interact across the cut. Thus $M$ repeats rows and
+columns of $B$, with unused positions including at least $l-1$
+labels in every balanced row box. Use Theorem~\ref{directcorr}
+with $L=200\log n$.
+\end{proof}
+
+\head{Another example beyond bipartite graphs}
+Start from any knot template and replace each crossing by an odd
+two-strand box of size at least $800\log n$, with either orientation
+and arbitrary signs. Allow at least $50\log n$ additional isolated
+curls, where $n$ includes these curls. Choose a descending resolution
+of the template. Make each box have the prescribed signed sum
+$+1$ or $-1$ of that resolution. For a box of size $m$ with $p$
+positive signs let $p'=(m\pm1)/2$ be the required positive count.
+A switch count is feasible if it has parity $p-p'$ and lies between
+$|p-p'|$ and $m-|m-p-p'|$. One of $(m-1)/2,(m+1)/2$ is feasible,
+as one sees by considering $p=0,m$ and then $1\le p\le m-1$.
+The comparison cancels to the descending template. Within a box
+the switched visits have identical rows across the cut, and the
+unswitched visits have identical columns, since the internal
+interlacement is complete or empty. The unused curls again allow
+$L=200\log n$. This gives the same estimate with $r$ the rank of
+the template adjacency matrix over $\F_5$ after setting a diagonal
+one exactly at the parallel boxes.
+
+
+\newpage
+\section{Verification and remaining question}
+From the repository directory \texttt{Detection\_1}, run
+\[
+                \texttt{python3 JVP\_Fourier\_central.py}.
+\]
+The script uses Python 3.10 or later and the standard library with
+\texttt{JVP\_writhe\_check.py}, \texttt{JVP\_layer\_check.py} and
+\texttt{JVP\_layer\_twists.py} from this directory.
+It evaluates the two leading coefficients using flat enumeration
+and compares them against the entire binary rank sum after clearing
+$(1+z)$ denominators. It also compares individual examples against
+the ordinary Kauffman bracket and checks the probability identity at
+$q=8$ by exact arithmetic in $\mathbb Q(\sqrt2)$.
+
+The direct character checks enumerate balanced comparisons on small
+shadows and compute the exact five residue counts for an increasing
+two-box family. A separate calculation verifies the normalized
+Fourier coefficient bound for binary matrices up to size two by two.
+
+\head{The correlation implication}
+The nonunity certificates rule out a nonempty tested component
+inside a polynomial-one diagram. A diagram fully reduced by these
+tests must therefore be the unknot if its Jones polynomial is one.
+This permits the comparison $E=D$, giving unit correlation on all
+four nontrivial characters. The argument makes no inference from
+the switched statistics of these excluded components alone.
+
+For a hypothetical nontrivial Jones unit with a matched presentation,
+the conclusions give constraints on its surviving components,
+whenever the row sums can be made positive. They would have to
+pass both equalities of Theorem~\ref{extreme} as well as evade the
+structural criteria. No argument here ensures that an arbitrary
+Jones unit admits such a matched presentation, and even within that
+class general signed weights remain open. The large-class hypothesis in Section~\ref{direct} is independent of polynomial one. The subexponential
+correlation problem of \cite{agreement} therefore remains open.
+
+\begin{thebibliography}{9}\small
+\bibitem{DS} S.~Duzhin and M.~Shkolnikov, Bipartite knots,
+\arxiv{1105.1264}.
+\bibitem{layer} \repo{Detection_1/JVP_layer.tex}{Single-layer unknot
+detection}, repository draft, Section 2.
+\bibitem{writhe} \repo{Detection_1/JVP_writhe.tex}{Low Jones coefficients
+beyond total writhe}, repository draft, Sections 2, 5 and 6.
+\bibitem{agreement} \repo{Detection_1/JVP_agreement.tex}{Agreement
+with unknot profiles}, repository draft, Sections 1, 9 and 12.
+\end{thebibliography}
+\end{document}

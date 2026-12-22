@@ -1,0 +1,1285 @@
+\documentclass[11pt,reqno,oneside]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype,fancyhdr,xcolor}
+\usepackage[a4paper,left=24mm,right=24mm,top=24mm,bottom=25mm,headheight=15pt,headsep=9mm,footskip=11mm]{geometry}
+\definecolor{ink}{HTML}{192F49}
+\definecolor{sea}{HTML}{006959}
+\usepackage[colorlinks=true,urlcolor=sea,linkcolor=sea,citecolor=sea,pdftitle={Fourier correlation with unknot profiles}]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\U}{\bigcirc}
+\newcommand{\R}{\mathbb Q[[h]]}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\SL}{\operatorname{sl}}
+\newcommand{\ord}{\operatorname{ord}_h}
+\newcommand{\repo}[2]{\href{https://github.com/crypsis3301/Jones-Vassiliev-Polynomial/blob/d2f8ce205655b6b43e5ae4a44ed250d10cf17284/#1}{#2}}
+\newcommand{\head}[1]{\par\medskip\noindent{\bfseries\color{ink}#1.}\enspace}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{sea} JONES--VASSILIEV POLYNOMIAL}
+\fancyhead[R]{\small\sffamily\color{ink} Research note \enspace / \enspace 22 December 2026}
+\fancyfoot[L]{\sffamily\footnotesize\repo{Detection_1/README.md}{Companion results at revision d2f8ce2}}
+\fancyfoot[R]{\sffamily\small\bfseries\color{ink}\thepage}
+\linespread{1.085}
+\setlength{\parskip}{3pt}
+\raggedbottom
+\newcommand{\F}{\mathbb F}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\supp}{\operatorname{supp}}
+\begin{document}
+\thispagestyle{fancy}
+\begin{center}
+{\sffamily\bfseries\LARGE\color{ink}Fourier correlation with unknot profiles\par}
+\vspace{4pt}
+{\sffamily\large What low rank gives on a single switching layer}
+\end{center}
+\smallskip
+\section{The question and the answer so far}
+For a classical knot diagram $D$ on $n\ge5$ labelled crossings and a uniform
+set $S$ of $k=\lfloor(n-1)/2\rfloor$ labels, switch precisely $S$.
+Write
+\[
+ f_D(S)=[h^2]V_{D^S}(e^h),\quad P_D=f_D\bmod 5,\quad
+ \omega=e^{2\pi i/5},\quad v_{D,t}=\omega^{tP_D}.
+\]
+Use the layer average for inner products, linear in the first entry.
+Fix $t\in\F_5^\times$. The comparison is a labelled unknot diagram
+on the same $n$ labels, chosen before $S$. Write
+\[
+ \gamma_t(D,E)=|\langle v_{D,t},v_{E,t}\rangle|,\qquad
+ \Gamma_t(D)=\max_{E\in\mathcal U_n}\gamma_t(D,E).
+\]
+Here $\mathcal U_n$ contains all labelled $n$-crossing unknot diagrams. A subexponential
+lower bound means $\Gamma_t(D)\ge e^{-a(n)}$ for a function
+$a(n)=o(n)$ uniform over the indicated inputs. We do not prove
+this bound for all diagrams with $V_D=1$.
+
+\begin{theorem}\label{thm:main}
+There is a universal constant $C$ such that for $n\ge20$,
+$N=\binom nk$ and each fixed $t\ne0$,
+\[
+ \boxed{\quad
+ \Gamma_t(D)\ \ge\ C^{-1}\max\{N^{-1/2},5^{-R_D/2}\}.
+ \quad}
+\]
+Here $R_D$ is the minimum rank over $\F_5$ of the interlacement
+matrix with a freely chosen diagonal. The bound uses an explicit
+class of unknot comparisons whose signed interlacement matrices
+have rank at most four. For the maximum over this class, subexponential
+correlation is equivalent to $R_D=o(n)$.
+\end{theorem}
+
+\noindent
+The first bound holds for \emph{every} five-valued profile. The second
+uses the quadratic structure of the knot invariant. Both use the
+original diagram, layer and character. The central value is not needed.
+The proofs are in Sections~\ref{sec:anchors}--\ref{sec:bounds}.
+
+\head{Where the central polynomial enters}
+Section~\ref{sec:equiv} gives a reduction using polynomial one and
+connected sums. Section~\ref{sec:residual} allows arbitrary rank on
+components where polynomial one already forces triviality. The companion \cite{central} proves central tests on
+matched diagrams. Section~\ref{sec:jets} shows that any fixed set of
+Taylor tests at roots of unity, even together with determinant one,
+allows exponentially small correlations with all unknot profiles.
+These are research results for review.
+\newpage
+\section{The two rank questions}\label{sec:rank}
+Let $A_D$ have zero diagonal and a one at $i,j$ precisely when the
+two visits to each crossing alternate with the visits to the other
+in the Gauss word. For writhe signs $\eps_i$ put
+$B_D(i,j)=\eps_i\eps_j A_D(i,j)$. For a symmetric matrix over $\F_5$
+define
+\[
+ r(M)=\max_{I\cap J=\varnothing}\rank M[I,J],\qquad
+ R(M)=\min_{d\in\F_5^n}\rank(M+\operatorname{diag}d).
+\]
+The first rank uses disjoint row and column sets. The second allows
+an arbitrary change of diagonal. Always
+$r(M)\le R(M)\le5r(M)$ by the bordering argument in
+Section~\ref{sec:lift}. Conjugating by the diagonal writhe signs
+preserves both ranks. In particular $R_D=R(A_D)=R(B_D)$ depends
+only on the shadow.
+
+\head{The difference from an unknot}
+Use the notation
+\[
+ \delta(D)=\min_{E\in\mathcal U_n} r(B_D-B_E),\qquad
+ \mathcal L_n=2^n/\binom nk,\qquad \rho=\cos(\pi/10).
+\]
+Unlike $R_D$, this distance is zero for every unknot. By
+\cite[Section 2]{layer}, a signed matrix determines whether the
+knot is trivial, via reduced Khovanov rank and \cite{KM}. Thus zero
+distance already detects the unknot. The main issue is the growth
+of the distance at polynomial one.
+
+\head{The Fourier upper bound}
+For spins $x_i=1-2{\bf1}_{i\in S}$, the signed cut formula
+\cite[Section 2]{layer} gives
+\[
+ f_D(S)=f_D(\varnothing)+
+ \tfrac38(\mathbf1^{\mathsf T}B_D\mathbf1-x^{\mathsf T}B_Dx).
+\]
+Fractions can be interpreted in $\F_5$.
+For $M=B_D-B_E$ this implies
+\[
+ \gamma_t(D,E)\le\mathcal L_n\rho^{r(M)},\qquad
+ \Gamma_t(D)\le\mathcal L_n\rho^{\delta(D)}.             \tag{1}
+\]
+These are the character estimates in the proof of
+\cite[Lemma 4.1]{agreement}. Briefly, pass to independent bits,
+insert an arbitrary phase in their total, and condition off a
+nonsingular disjoint mixed block. Cauchy--Schwarz in one side gives
+an average product of cosine moduli. Any $j$ specified zero coordinates
+of the transformed difference on the other side have joint probability
+at most $2^{-j}$ by pivoting. Expanding the product gives $\rho^{2r}$
+before taking the square root. Extracting the layer costs $\mathcal L_n$.
+The same bound holds after adding any linear field to the exponent.
+\newpage
+\section{The exact reduction to Jones detection}\label{sec:equiv}
+
+\begin{theorem}\label{thm:equiv}
+The following are equivalent. In each uniform asymptotic assertion
+one can restrict to any unbounded set of sizes.
+\begin{enumerate}
+\item $V_K=1$ implies $K=\U$ for classical knots.
+\item For every $D$ with $V_D=1$, some nonzero character gives
+$\Gamma_t(D)\ge\exp(-o(n))$.
+\item For every $D$ with $V_D=1$, one has $\delta(D)=o(n)$.
+\item For every $D$ with $V_D=1$, some $E\in\mathcal U_n$, some
+nonzero $t$ and some $w\in\F_5^n$ give
+\[
+       \left|\mathbb E_S\omega^{t(P_D-P_E)+w\cdot x}\right|
+                            \ge \exp(-o(n)).
+\]
+\end{enumerate}
+The same equivalences hold if $t$ is prescribed in advance.
+\end{theorem}
+\begin{proof}
+Under detection take $E=D$. Equation (1), also with the linear
+field, implies assertion 3 from either correlation assertion since
+$\log\mathcal L_n=O(\log n)$.
+
+Suppose there were a nontrivial knot $K$ with $V_K=1$. Fix a diagram.
+Replace every crossing by a parallel triple with relative signs
+$(+,-,+)$, preserving the knot. If this expanded diagram has $b$
+crossings, take $m=\lfloor n/b\rfloor$ copies in connected sum
+and pad by $n-mb$ curls. These diagrams $D_m$ have polynomial one
+by multiplicativity. Their summands have determinant one.
+The linear rank bound in \cite[Sections 5--9]{agreement} gives
+$\delta(D_m)\ge c_K m$ for a positive constant depending on the
+chosen diagram. This violates assertion 3 at every sufficiently
+large size.
+\end{proof}
+
+This reduction uses the earlier manuscript's geometric argument,
+including its double branched cover step. The synthesis on the
+original layer below is independent of that step. It yields a
+sufficient condition using $R_D$, and an exact inverse with an
+additional comparison factor using $\delta(D)$. The distinction
+matters. $R_D$ itself can be linear even on unknots, as follows
+from the first triangular submatrix in Section~\ref{sec:fourblind}.
+\newpage
+\section{Linear characters from unknot diagrams}\label{sec:anchors}
+Fix $t\in\F_5^\times$ throughout. Write $x_i=1-2{\bf1}_{i\in S}$,
+$\omega=\exp(2\pi i/5)$, $k=\lfloor(n-1)/2\rfloor$ and $s=n-2k$.
+The layer satisfies $\sum x_i=s\in\{1,2\}$.
+A synthesis of a function on this layer is an identity
+\[
+               F(x)=\sum_E c_E\,\omega^{t f_E(S)}
+\]
+with complex coefficients indexed by labelled unknot diagrams on
+$n$ crossings. Its cost is $\sum_E|c_E|$. All diagram choices below
+are independent of the sampled set $S$.
+
+\begin{lemma}\label{lem:fixedanchors}
+Let $n\ge20$ and let $A$ be an ordered list of 18 distinct labels.
+Fix a pattern $\alpha$ of eight plus and eight minus signs on the first
+16 and two plus signs on the last two. For any $w\in\F_5^{A^c}$,
+\[
+             {\bf1}_{x_A=\alpha}\,\omega^{w\cdot x_{A^c}}
+\]
+has a synthesis in $\mathcal A_n$ of cost at most a universal constant $C_0$.
+\end{lemma}
+
+\head{The diagrams}
+Partition the first 16 labels into $X_1$ of size two, $X_2$ of
+size four and five pairs $H_0,\ldots,H_4$, each group balanced in
+$\alpha$. On the $X$ groups assign the writhe signs $\alpha_i$.
+Write
+\[
+   a=\tfrac12\sum_{i\in X_1}\alpha_i x_i,\qquad
+   b=\tfrac12\sum_{i\in X_2}\alpha_i x_i,\qquad
+   h_j=\tfrac12\sum_{i\in H_j}\alpha_i x_i.
+\]
+Here $a,h_j\in\{0,1,-1\}$ and $b\in\{0,\pm1,\pm2\}$.
+All these values can be read modulo five without collisions.
+
+On the other side of a bipartite interlacement graph, allow groups
+$Y_1,Y_2,Y_{12}$. Each member of $Y_i$ meets every member of $X_i$
+only, and each member of $Y_{12}$ meets both $X$ groups.
+Require each group to have even size and permit isolated curls.
+For a concrete chord model, use the cyclic word
+\[
+             X_1\ Y_1\ X_2\ Y_{12}\ Y_2\ X_2\ Y_2\ X_1\ Y_{12}\ Y_1.
+\]
+Delete empty groups. The $X$ chords are disjoint, as are the $Y$
+chords. Draw the two sides in opposite disks bounded by the circle.
+As in \cite[Section 5]{writhe}, place an even antiparallel twist
+box along each chord. Its visits occur in reverse orders, so the
+labels within a group are independent and the prescribed graph
+is realized.
+\newpage
+The two $X$ boxes cancel by Reidemeister II since their signs
+balance. Only isolated chords remain. Denote by $\mathcal A_n$
+the unknots from this construction with arbitrary label placements,
+balanced signs in each $X$ group, arbitrary $Y$ signs, empty $Y$
+groups allowed, and arbitrary remaining curls. The unsigned
+bipartite block has at most two row types. Its rank is at most two,
+so the full adjacency matrix has rank at most four. Conjugating by
+the diagonal sign matrix preserves rank. Thus $\rank B_E\le4$ for
+every $E\in\mathcal A_n$.
+
+The central quadratic coefficient and the sum of signed edges both
+vanish. The signed cut formula gives the phase exponent
+\[
+ t f_E(S)=\kappa\left(
+ a\sum_{i\in Y_1}\eps_i x_i+b\sum_{i\in Y_2}\eps_i x_i
+ +(a+b)\sum_{i\in Y_{12}}\eps_i x_i\right),
+ \qquad \kappa=-3t/2\in\F_5^\times .
+\]
+
+\head{Using the five pairs}
+First distribute all labels after the first 16 among $Y_1,Y_2$
+and the curls, with even sizes on $Y_1,Y_2$. Keep their assignments
+fixed for now. Each $H_j$ may be added to any $Y$ group with signs
+$\alpha$ or $-\alpha$ or left as curls. This supplies a factor
+$\omega^{\pm2\kappa Lh_j}$ or 1, with $L=a,b,a+b$.
+These choices are independent. Thus products of linear combinations
+on different pairs expand into actual diagrams with cost bounded
+by the product of the individual costs.
+
+Set $F_0(v)=\cos(2\pi(2\kappa)v/5)-1$ and
+$F_1(v)=\sin(2\pi(2\kappa)v/5)$ on $\F_5$. The half-sum minus one
+and the difference divided by $2i$ of the two phases give, respectively,
+\[
+             {\bf1}_{h_j\ne0}\,h_j^e F_e(L),\qquad e=0,1,
+\]
+at cost at most two, with zeroth powers taken as one.
+Use $L=a$ on pair zero and divide by $F_e(1)$. This kills $a=0$.
+Thereafter put $v=ab$. For $a=\pm1$ the three choices of $L$
+supply
+\[
+ {\bf1}_{h_j\ne0}(a h_j)^e
+       \quad\text{times one of}\quad F_e(1),\ F_e(v),\ F_e(1+v).
+\]
+For either $e$, the last two functions together distinguish all
+five values of $v$. The sine alone is injective on this five-point
+set. For cosine the first comparison leaves only $v$ and $-v$,
+and the shifted comparison separates them if $v\ne0$.
+\newpage
+Assign one of the four remaining pairs to each $d\in\F_5\setminus\{2\}$.
+Choose $G(v)=F_e(v)$ or $F_e(1+v)$ with $G(2)\ne G(d)$ and form
+\[
+                 \frac{G(v)-G(d)}{G(2)-G(d)}.
+\]
+The constant term uses the $F_e(1)$ option. The product over these
+pairs is the indicator of $v=2$, times the prescribed pair factors.
+Independently choose $e_j=0,1$ in every pair and average the $2^5$
+products. On $a\ne0$ this enforces $h_j=a$ for every $j$, since
+$(1+a h_j)/2$ selects that value when $h_j\ne0$. Moreover $ab=2$
+forces $b=2a$ even as integers. The first 16 spins are now exactly
+$a$ times their prescribed signs.
+
+For a cost estimate let $\delta$ be the smallest positive difference
+in absolute value between two distinct values of the same $F_e$,
+minimized over both $e$, all nonzero $t$, and capped at 1.
+In particular $|F_e(1)|\ge\delta$. The cost so far is at most
+\[
+                K=(2/\delta)(6/\delta^2)^4 .
+\]
+Indeed $|G(d)|\le2$, so each normalized factor costs at most
+$(2+4/\delta)/\delta$. Averaging does not increase the bound.
+
+\head{The two spare labels}
+Write $T=A^c$. First consider a shift $c\in\F_5$ such that
+$u=w+c\mathbf1$ has even support on $T$. Each nonzero coefficient
+$u_i$ belongs to exactly one of $\{\pm\kappa\},\{\pm2\kappa\}$.
+Place the corresponding label in $Y_1$ or $Y_2$ with the appropriate
+sign, and use curls at zeros. Since the two counts have the same
+parity, the two spare labels can be placed one in each group if
+both counts are odd and both in the first group otherwise.
+This prescribes the even groups used before adding the pairs.
+
+On the surviving patterns the tail contributes
+$\omega^{a u\cdot x_T}$. A spare label supplies
+$\omega^{\pm q a x_i}$ for some $q\ne0$. The two signs span every
+function of $a x_i=\pm1$, since their evaluation matrix has
+determinant of magnitude $2|\sin(4\pi q/5)|\ge2\sin(\pi/5)$.
+Hence we may project each spare to $x_i=a$ at cost at most
+$B=1/\sin(\pi/5)$ by inverting this matrix.
+\newpage
+\begin{proof}[Completion of Lemma~\ref{lem:fixedanchors}]
+For each valid shift we have synthesized, at cost at most $KB^2$,
+\[
+ {\bf1}_{x_A=\alpha}\,\omega^{w\cdot x_T+c(s-2)}
+ +{\bf1}_{x_A=-\alpha}\,\omega^{-w\cdot x_T-c(s+2)}.
+\]
+Indeed the anchor sum is $2a$. Given two distinct valid shifts
+$c,c'$, the two by two coefficient matrix has determinant of
+magnitude $|1-\omega^{2s(c-c')}|\ge2\sin(\pi/5)$. Inverting its
+first component therefore costs at most another factor $B$.
+This is where the near-half layer is essential. On the exactly
+balanced layer $s=0$ this matrix is singular. More fundamentally
+all unknot phases are even under $x\mapsto-x$, so there one cannot
+synthesize a function distinguishing a pattern from its complement.
+
+A shift $c$ is valid exactly when the number of occurrences of
+$-c$ in $w$ is congruent to $|T|$ modulo two. The number of valid
+shifts is odd. If there is only one, let $b_*$ be its corresponding
+residue. If some position has value $i\ne b_*$, replace it in turn
+by each of two distinct residues outside $\{i,b_*\}$. Each new
+word has three valid shifts, since two formerly invalid parities
+are reversed. The two replacement characters on a sign span the
+original character, by the same two by two determinant test, at
+cost at most $2B$. If every entry equals $b_*$, use two positions,
+available since $|T|\ge2$. Partition the four other residues into
+two pairs and allow one pair per position. Each of the four
+resulting words has three valid shifts. Interpolating separately
+at the two positions costs at most $(2B)^2$. Thus one may take
+$C_0=4KB^5$.
+\end{proof}
+
+\begin{theorem}\label{thm:linearanchors}
+For every $n\ge20$, $w\in\F_5^n$ and fixed $t\ne0$,
+$\omega^{w\cdot x}$ on the layer has a synthesis using only
+$E\in\mathcal A_n$ of cost at most $C=2^{18}C_0$.
+\end{theorem}
+\begin{proof}
+Average the lemma over all ordered 18-tuples of distinct labels,
+using $w$ restricted to the remaining positions and multiplying by
+$\omega^{w_A\cdot\alpha}$. Every $x$ in the layer contributes the
+desired character times the same probability
+\[
+             p=\frac{(n-k)_{10}(k)_8}{(n)_{18}}\ge2^{-18},
+\]
+where the subscripts denote falling factorials. Expose eight prescribed
+plus-minus pairs first. With $m=n-2j\ge6$ labels remaining before
+a pair, its conditional probability is $(m^2-s^2)/(4m(m-1))\ge1/4$.
+The last two plus spins each have conditional probability at least
+$1/2$ since $s\ge1$. Dividing by $p$ proves the bound. In particular
+$\delta=\tfrac12\sqrt{5-2\sqrt5}>1/3$ by the fifth-root values,
+and $B<2$, so one explicit cost bound is
+$C=2^{18}\cdot4KB^5<2^{25}\cdot6\cdot54^4$.
+\end{proof}
+\newpage
+\section{Bounds on the original layer}\label{sec:bounds}
+For a function $v$ of modulus one on the layer, put
+\[
+ T_t(v)=\max_{U\in\mathcal A_n}|\langle v,v_{U,t}\rangle|,
+ \qquad a_w=\mathbb E_S v(x)\omega^{-w\cdot x}.
+\]
+Theorem~\ref{thm:linearanchors} gives $|a_w|\le C T_t(v)$.
+Averaging $|a_w|^2$ over all $w\in\F_5^n$ gives $1/N$, since
+distinct masks have distinct spins. Thus $T_t(v)\ge1/(C\sqrt N)$.
+
+\head{Sharp exponential rate without quadratic structure}
+Choose each entry of $v$ independently and uniformly among fifth
+roots. For a fixed unit-modulus test the real and imaginary parts
+of the inner product are averages of independent centered variables
+in $[-1,1]$. Hoeffding's inequality gives a tail at modulus $u$
+of at most $4\exp(-Nu^2/4)$. There are at most
+$4\cdot 2^n(2n)!$ distinct unknot tests including all four
+frequencies, since a signed Gauss word determines each such phase
+and the central value is zero. A union bound therefore supplies a
+five-valued profile with maximum correlation
+$O(\sqrt{n\log n/N})$ even against all unknots. This example need
+not come from a diagram.
+
+\begin{proposition}\label{prop:double}
+For a symmetric $M$ with zero diagonal and
+$v=\zeta\,\omega^{c x^{\mathsf T}Mx}$, $|\zeta|=1$, $c=-3t/8$,
+\[
+ C^{-1}5^{-R(M)/2}\le T_t(v)\le
+       \min\{1,\mathcal L_n\rho^{\max(0,r(M)-4)}\}.
+\]
+\end{proposition}
+\begin{proof}
+Complete the diagonal to get $Q=L^{\mathsf T}HL$ of rank
+$R=R(M)$ with $L$ surjective and $H$ nonsingular, using the
+quotient by the radical. The phase changes only by a constant
+as $x_i^2=1$. Expand $y\mapsto\omega^{c y^{\mathsf T}Hy}$ in
+linear characters on $\F_5^R$. Every coefficient has modulus
+$5^{-R/2}$. Indeed, on squaring the modulus, fixing the difference
+$h$ of the two variables leaves a character of frequency $2cHh$,
+whose average vanishes unless $h=0$. Substituting $y=Lx$ thus
+expresses $v$ as a sum of linear characters of total coefficient
+modulus $5^{R/2}$. Pair with $v$ to get $1\le 5^{R/2}C T_t(v)$.
+For the upper bound use (1) with $M-B_U$ and
+$r(M-B_U)\ge r(M)-\rank B_U$.
+\end{proof}
+\newpage
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Take $v=v_{D,t}$, $M=B_D$. The universal estimate and
+Proposition~\ref{prop:double} prove the lower bounds. Conversely,
+$T_t(v_{D,t})\ge\exp(-o(n))$ forces $r(B_D)=o(n)$ by the upper
+bound, hence $R_D=o(n)$.
+\end{proof}
+
+\head{Example}
+Partition the labels into $b$ classes, each inducing a clique or
+an independent set, with all or no interlacements between any two
+classes. Put ones on the diagonal for clique classes and zeros
+elsewhere. The resulting rows are constant within classes, giving
+$R_D\le b$. This covers diagrams obtained from $o(n)$ twist boxes,
+regardless of the signs in a box. In \cite[Section 8]{central}
+logarithmically large matched boxes admit a more precise comparison
+on the same shadow.
+
+\begin{corollary}\label{cor:two}
+Allow a sum of two unknot profiles on the \emph{same} labels and put
+\[
+ \Lambda_t(D)=\max_{E\in\mathcal U_n,\ U\in\mathcal A_n}
+ \left|\mathbb E_S\omega^{t(P_D-P_E-P_U)}\right|.
+\]
+Then
+\[
+ \frac{5^{-5\delta(D)/2}}{C}\le\Lambda_t(D)\le
+             \mathcal L_n\rho^{\max(0,\delta(D)-4)}.
+\]
+In particular $\Lambda_t(D)\ge\exp(-o(n))$ if and only if
+$\delta(D)=o(n)$, with the same result for each nonzero $t$.
+\end{corollary}
+\begin{proof}
+Apply Proposition~\ref{prop:double} to
+$v=v_{D,t}\overline{v_{E,t}}$, $M=B_D-B_E$, then optimize over
+$E$ and use $r(M)\le R(M)\le 5r(M)$.
+\end{proof}
+
+The two tests reuse the same random variables. A connected sum
+would give separate variables for the two diagrams. There is
+no general justification for replacing $P_E+P_U$ on common labels
+by one unknot profile. Section~\ref{sec:lift} gives another way
+to exploit small difference rank, allowing a change of diagrams.
+By Theorem~\ref{thm:equiv}, even the two-test conclusion for
+\emph{all} Jones units would imply detection.
+
+\head{Finding the linear frequency}
+Given $Q=L^{\mathsf T}HL$, one can find a frequency for the
+first step without enumerating the layer. Starting with one count
+at $(0,0)$, process column $L_i$ by sending each count at $(j,y)$
+to both $(j,y+L_i)$ and $(j+1,y-L_i)$. Keep $0\le j\le k$.
+The final counts at $j=k$ give the law of $Lx$ after division by
+$N$. Multiply by the phase at $y$ and Fourier transform over
+$\F_5^R$. Some frequency $\lambda$ has modulus at least $5^{-R/2}$
+by the proof of Proposition~\ref{prop:double}. The linear field is
+$w=L^{\mathsf T}\lambda$. The counting table has at most
+$(k+1)5^R$ entries per step. This finds a linear witness for the
+given completion. It does not optimize the diagonal or extract an
+unknot from the synthesis.
+
+\newpage
+\section{Using polynomial one on part of a diagram}\label{sec:residual}
+Let $D$ have $V_D=1$. Select any collection of connected components
+of the interlacement graph on which Jones detection holds, for
+instance the classes in \cite[Theorems 1.1 and 1.2]{writhe} or
+\cite[Theorem 1.1]{central}. Write $M$ for the signed matrix
+on the remaining $m$ labels.
+
+\begin{theorem}\label{thm:residual}
+There is an absolute $c_0>0$ such that for all sufficiently large
+$n$ and every $t\ne0$,
+\[
+                  \Gamma_t(D)\ge c_0\,5^{-R(M)/2}.
+\]
+The comparison uses the original layer. The selected components
+can contribute linear rank to $B_D$.
+\end{theorem}
+
+\begin{proof}
+By \cite[Section 9]{agreement} the separate components have classical
+realizations and their Jones polynomials multiply to $V_D$.
+Each is a Laurent unit, hence one by $V(1)=1$ and $V'(1)=0$.
+The selected components therefore give an unknot in connected
+sum. Keep them in the comparison. The signed cut identity cancels
+their phases, leaving a residual phase $\psi$ of the form in
+Proposition~\ref{prop:double} with $\zeta$ a fifth root.
+The residual spins have the marginal of the full layer law.
+
+For $m\ge20$ we record a variant of Section~\ref{sec:anchors}.
+Omit one residual label as a curl if $m$ is odd. Use 16 balanced
+anchors $I$ with pattern $\alpha$, two spare labels, and an even
+tail of at least two labels. For any frequency $w$ on all retained
+labels, we can synthesize on the \emph{whole spin cube} the function
+\[
+       \sum_{a=\pm1}{\bf1}_{x_I=a\alpha}\,\omega^{w\cdot(a x_{\rm ret})}
+                                                        \tag{2}
+\]
+at bounded cost. Indeed keep both orientations after the five-pair
+projection. For even support on the tail, assign its frequencies
+to the two groups as before. The two spare labels ensure even
+sizes and their sign choices interpolate any required characters
+of $a x_i$ at cost at most $2B$ each. The contribution from $I$
+is constant on both patterns. For odd support on the even tail,
+there is a zero position. Replace its zero by $1$ and $-1$ in
+turn and interpolate the constant function on that spin, at cost
+at most $2B$. Thus $K(2B)^3$ suffices.
+\newpage
+Let $g$ be $\psi$ if no label was omitted, and otherwise the
+average of its two restrictions obtained by setting the omitted
+spin to $+1$ and $-1$. In both cases $g$ is even under simultaneous
+spin reversal. By the proof of Proposition~\ref{prop:double} it
+has a linear character expansion with cost at most $5^{R(M)/2}$,
+since restriction and averaging preserve the cost bound. Applying
+(2) to it thus synthesizes
+\[
+                {\bf1}_{x_I=\pm\alpha}\,g(x_{\rm ret})
+\]
+by residual unknot comparisons at cost at most
+$K(2B)^3 5^{R(M)/2}$. The important point is the pointwise bound
+\[
+ \operatorname{Re}(\psi\,\overline g)\ge
+                      (1+\cos(4\pi/5))/2>0 .
+\]
+In the omitted-label case one term matches exactly and the other
+is a fifth root. The specified balanced pattern has probability
+at least $2^{-16}$ by the pair exposure argument from
+Theorem~\ref{thm:linearanchors} on the full layer. Taking the
+inner product with $\psi$ and using the triangle inequality gives
+the required bound. Taking the connected sum of each residual
+comparison with the selected components uses exactly $n$ labels.
+
+If $m<20$, take all residual labels as curls. The marginal on a
+fixed number of spins tends uniformly to independent fair spins
+by sampling without replacement. On that cube the mean of $2^m$
+fifth roots cannot vanish, since vanishing would require equal
+multiplicities and $5\nmid 2^m$. There are finitely many such
+profiles for $m<20$, giving a uniform positive bound for large $n$.
+\end{proof}
+
+\head{Consequence}
+One may leave $o(n)$ arbitrary labels in the remaining components,
+or even linearly many labels in $o(n)$ classes of the kind described
+in Section~\ref{sec:bounds}. This conclusion uses one
+unknot profile and does not require the unchecked components to
+be unknotted. A proof of detection on the selected components
+is essential to retain them. For instance, to see how much rank
+can be retained, one can take any number of separate two-box
+$K_{2,2}$ components with one balanced box in each. Their total
+disjoint rank grows linearly and they reduce to unknots. The
+theorem does not show that the unchecked components of an
+arbitrary Jones unit have sublinear completion rank.
+\newpage
+\section{From small rank to a correlation after local moves}\label{sec:lift}
+
+Consider any labelled pair $D,E$ with $n\ge5$ crossings, with
+$M=B_D-B_E$ over $\F_5$. A diagonal completion $Q$ is obtained by
+putting arbitrary values $d_i$ on the diagonal of $M$. Put
+\[
+ r=\max_{I\cap J=\varnothing}\rank_{\F_5} M[I,J].
+\]
+All ranks in this section are over $\F_5$.
+Write $\gamma_t(D,E)$ for the absolute value of the correlation
+$\mathbb E\omega^{t(f_D(S)-f_E(S))}$ on the prescribed layer.
+
+\begin{theorem}\label{thm:lift}
+There is a diagonal completion of rank $R\le5r$. For every
+completion of rank $R$ and each fixed $t\in\F_5^\times$ there are
+diagrams $D',E'$ of the same respective knots with a common
+number $n'$ of crossings satisfying
+\[
+ n\le n'\le n+4R,\qquad
+ \boxed{\quad \gamma_t(D',E')\ge (288\sqrt5)^{-R}.\quad}
+\]
+Only curls and cancelling crossing pairs at $R$ selected positions
+are used. In every pair in the construction the disjoint rank is at
+least $r$. Thus the rank upper bound for correlation still applies
+with $r$ and the new size $n'$.
+\end{theorem}
+
+In particular $r=o(n)$ is sufficient for a correlation of size
+$\exp(-o(n))$ after adding $o(n)$ crossings. If $E$ is an unknot,
+so is $E'$. The diagram $D'$ may differ from the original $D$.
+The construction uses no restriction on the central Jones polynomial.
+
+\begin{proof}
+Choose a nonsingular $r$ by $r$ block $N=M[I,J]$ with disjoint
+index sets. For $W$ the remaining indices, the submatrix
+\[
+                   M[W,J]N^{-1}M[I,W]
+\]
+agrees with $M[W,W]$ off the diagonal. Indeed, bordering $N$ by
+any two distinct outside indices has zero determinant by maximality.
+Use these diagonal values on $W$ and zeros elsewhere. The new
+square on $W$ has rank at most $r$. Restoring $2r$ rows and columns
+costs at most $4r$ in rank. If $r=0$ use $Q=0$.
+
+For the rest of the proof take any completion $Q$ of rank $R$.
+Factor $Q=L^{\mathsf T}HL$ where $L$ has $R$ independent rows and
+$H$ is symmetric and nonsingular. This is the induced form on the
+quotient by the radical. Select $R$ pivot labels whose columns of
+$L$ form a basis of $\F_5^R$. Only these labels will be expanded.
+
+\newpage
+\head{The local moves}
+Use spins $x_j=1-2{\bf1}_{j\in S}$ and track their sum with a formal
+variable $q$. Put $c=-3t/8$ in $\F_5$. The signed cut identity gives
+\[
+ \omega^{t(f_D(S)-f_E(S))}
+  =\zeta\,\omega^{c x^{\mathsf T}Mx},
+ \quad
+ \zeta=\omega^{t(f_D(\varnothing)-f_E(\varnothing))
+                         -c\mathbf1^{\mathsf T}M\mathbf1}.
+\]
+At a selected label $i$ use in both diagrams an odd box of length
+$\ell=1,3,5$, with signs relative to the old crossing
+$\sigma=(+,-,+,\ldots,+)$. Consecutive opposite crossings cancel.
+At each site choose either both boxes antiparallel, denoted $T=0$,
+or the box in $D$ parallel and the one in $E$ antiparallel,
+denoted $T=1$. These two options are available at a single crossing
+by choosing the pair of opposite sides of its disk along which the
+strands travel. Set $u_i=\sum_j\sigma_j x_j$ over the box and use
+$u_i=x_i$ at unexpanded sites.
+
+Crossings in different boxes inherit the old interlacements.
+Two visits to an antiparallel box see its labels in reverse order,
+whereas the parallel box is a clique. Thus the new quadratic form is
+$u^{\mathsf T}Mu+\sum_i T_i(u_i^2-\ell_i)$.
+At the all-positive spin vector $u_i=1$. Since the central polynomials
+are unchanged, the expanded phase is exactly
+\[
+       \zeta\,\omega^{c u^{\mathsf T}Mu}
+                  \prod_{i\ \mathrm{selected}}\omega^{c T_i(u_i^2-1)} .
+\]
+Extra isolated curls contribute no phase. They allow us to match
+generating polynomials of different box lengths.
+
+\head{A local interpolation}
+For one selected label record both the ordinary spin sum, as the
+exponent of $q$, and the residue $u_i$, using point masses $\delta_j$
+on $\F_5$. Multiplication in the residue variable is cyclic convolution
+$*$. Let
+\[
+ Z=q+q^{-1},\quad A=q\delta_1+q^{-1}\delta_{-1},\quad
+ B=(q^2+q^{-2})\delta_0+\delta_2+\delta_{-2}.
+\]
+Before the $T$ factor, the three boxes have laws
+$A,A*B,A*B*B$ without normalization. Each pair of isolated curls
+multiplies by $Z^2$. At every stage the cost of a linear combination
+is the sum of absolute values of its coefficients.
+
+\newpage
+Put $C=B-Z^2\delta_0+2\delta_0=\delta_2+\delta_{-2}$, so
+$C*C-2\delta_0=\delta_1+\delta_{-1}$. The following three kernels
+are obtained using only boxes plus even numbers of curls, with at
+most five crossings per site:
+\[
+\begin{array}{c|l|r}
+ &\text{kernel}&\text{cost at most}\\ \hline
+ K_0&A&1\\
+ K_1&A*(C*C-2\delta_0)&18\\
+ K_2&A*C&4
+\end{array}
+\]
+Indeed each term in the expansion with $j$ copies of $B$ and $a$
+factors $Z^2$ has $j+a\le2$ and uses $1+2j+2a$ crossings.
+The costs follow from $1+1+2=4$ and $4^2+2=18$.
+
+Set $g(u)=\omega^{cd_i u^2}$. We can multiply each kernel by $g$
+at bounded cost. For $K_0$ this is a constant phase. Each of
+$K_1,K_2$ is supported on two values of $u^2$. The available $T$
+choices multiply its entries by either one or $\omega^{c(u^2-1)}$.
+The latter takes distinct values at the two squares, separated
+in the complex plane by at least $2\sin(\pi/5)>1$. The two by two
+interpolation giving $g$ therefore has both coefficients of magnitude
+at most two. These are pointwise multipliers, applied after forming
+the kernels. Since $K_0+K_1+K_2=Z\sum_u\delta_u$, this synthesizes
+\[
+           \frac{Z}{5}\sum_{u\in\F_5}\omega^{cd_i u^2}\delta_u
+\]
+at cost at most $(1+4\cdot18+4\cdot4)/5<18$.
+
+\head{Taking the coefficient on one layer}
+Tensor the local interpolations over the $R$ pivot labels. Their
+phases supply the missing diagonal of $Q$ there. Elsewhere $u_i^2=1$,
+so completing the remaining diagonal costs only a common phase.
+With the remaining spins fixed, uniform independent pivot residues
+make $Lu$ uniform. The normalized quadratic Gauss sum
+\[
+              5^{-R}\sum_{v\in\F_5^R}\omega^{cv^{\mathsf T}Hv}
+\]
+has absolute value $5^{-R/2}$. Squaring its modulus and grouping
+by the difference of the two summation variables leaves only difference
+zero, by invertibility of $2cH$. The entire interpolated polynomial
+is therefore a constant of this magnitude times $Z^n$.
+
+\newpage
+Take the coefficient of $q^{n-2k}$ with $k=\lfloor(n-1)/2\rfloor$.
+Since each size increment is even, $n-2k$ is exactly the required
+spin sum at every new size. Thus the modulus of this coefficient is
+$\binom nk 5^{-R/2}$, while each physical term has modulus
+$\binom{n'}{k'}\gamma_t(D',E')$ with $k'=\lfloor(n'-1)/2\rfloor$.
+Each increment by two changes the binomial size by a factor
+\[
+              \frac{(n+2)(n+1)}{(k+1)(n+1-k)}\le4
+\]
+for $n\ge2$. There are at most $2R$ increments. The triangle
+inequality gives the claimed bound since $18^R16^R=288^R$.
+
+Finally restrict the expanded difference matrix to one positive
+relative sign per box and all untouched labels, omitting the curls.
+This recovers $M$ off its diagonal. Every old disjoint minor survives,
+which proves the rank assertion.
+\end{proof}
+
+\head{What the interpolation guarantees}
+The choices of sites can be computed from the matrix, and a witness
+can be found by testing the finite list of resulting diagrams. The
+signed coefficients in the proof serve to bound a maximum. They are
+not probabilities on moves. No assertion is made that the same
+uncorrected pair attains the bound.
+
+\head{Finite checks}
+The script \texttt{JVP\_Fourier\_lift.py} checks the local interpolation
+by exact cyclotomic arithmetic, the coefficient extraction on explicit
+pairs and the rank and residue calculations in the next example.
+
+\newpage
+\section{A fixed pair of rank four can have exponentially small correlation}
+\label{sec:fixedpair}
+Even two unknots of equal writhe on one labelled reduced shadow can
+exhibit the following cancellation. Thus an inverse to the rank bound
+for the \emph{given pair} would need another hypothesis or a change
+of presentation.
+
+Use the complete bipartite interlacement graph $K_{2m,2m}$, $m\ge2$.
+This is the two-box shadow of \cite[Section 9]{layer}, obtained by
+enlarging each antiparallel bigon of the $K_{2,2}$ shadow by pairs.
+Each part consists of the crossings of one box. The graph is connected
+and has no isolated vertices. Split each part into two groups of size
+$m$. Use the writhe signs in the following table.
+\[
+ \begin{array}{c|rrrr}
+   &X_+&Y_-&X_-&Y_+\\ \hline
+ D & + & + & - & +\\
+ E & + & - & + & +
+ \end{array}
+\]
+Both diagrams have writhe $2m$. In $D$ the entire $X$ box cancels,
+leaving only isolated chords. In $E$ the same is true of the $Y$ box.
+Both are unknots. On the four groups, $M=B_D-B_E$ has entries
+$2$ between the first two groups, $-2$ between the last two,
+and zero otherwise. Its disjoint rank is exactly four, by taking
+a row and a distinct column from each group.
+
+Let $u=(a,b,d,e)$ be the four group spin sums modulo five.
+The quadratic difference $x^{\mathsf T}Mx=4(ab-de)$ is a function
+of $u$. On the layer $k=2m-1$, the spin sum is $a+b+d+e=2$.
+Translation by $(1,1,-1,-1)$ preserves this affine hyperplane and
+adds $8$ to the quadratic difference. Consequently its phase
+$F(u)=\omega^{4c(ab-de)}$, with $c=-3t/8$, has zero average on
+the uniform hyperplane for every $t\ne0$.
+
+To compare the layer with that uniform law, expand $F$ in the
+characters of $\F_5^4$. All Fourier coefficients have magnitude
+$1/25$ by the nonsingular Gauss sum. The five frequencies constant
+across coordinates together give exactly the uniform hyperplane
+average. For each other frequency $\alpha$, take two groups with
+distinct entries $\alpha_i,\alpha_j$. For independent fair spins
+insert $e^{i\theta\sum x_l}$ in the character average. Each of the
+$m$ disjoint pairs between these groups contributes a factor bounded by
+\[
+ \left|\cos(\theta+2\pi\alpha_i/5)\cos(\theta+2\pi\alpha_j/5)\right|
+ \le\frac{1+\cos(\pi/5)}{2}=\cos^2(\pi/10).
+\]
+Fourier extraction at total spin two now yields
+\[
+  \gamma_t(D,E)\le \frac{620}{25}\,
+       \frac{2^{4m}}{\binom{4m}{2m-1}}\cos^{2m}(\pi/10).
+\]
+For $m=(5^j-1)/2$, $j\ge1$, the denominator $N=\binom{4m}{2m-1}$
+is one modulo five, by taking the coefficient of $z^{5^j-2}$ in
+$(1+z)^{5^j-2}(1+z^{5^j})$ modulo five. Hence the unnormalized
+phase sum cannot vanish. Vanishing would force all five residue
+counts equal by the minimal polynomial of $\omega$. Its four
+conjugates have nonzero integer product and come in complex conjugate
+pairs of modulus at most $N$, so $\gamma_t\ge N^{-2}$ on this
+subsequence. The comparison $E=D$ still gives correlation one.
+
+\newpage
+\section{A criterion on the original pair}\label{sec:fourspread}
+Fix $M=B_D-B_E$ and a diagonal completion
+$Q=L^{\mathsf T}HL$ of rank $R$ over $\F_5$, with $H$ nonsingular.
+Write $L_j$ for the columns of $L$. The following test keeps both
+diagrams unchanged. Set $\delta=n-2k$, $c=-3t/8$,
+$\rho=\cos(\pi/10)$ and $L_n=2^n/\binom nk$.
+
+Select a set $J$ of $b<n$ exceptional labels. Choose a column $a$
+outside $J$ and put
+\[
+ W=\operatorname{span}\{L_j-a:j\notin J\},\quad d=\dim W,\quad
+ g=\min_{\substack{\lambda\in W^*\setminus\{0\}\\v\in\F_5}}
+       \#\{j\notin J:\lambda(L_j-a)\ne v\}.
+\]
+For $d=0$ put $g=n-b$. For $T\subseteq J$, define
+\[
+ z_T=\delta a+\sum_{j\in J}(L_j-a)(1-2{\bf1}_{j\in T}),
+ \qquad p_T=\binom{n-b}{k-|T|}\bigg/\binom nk .
+\]
+A binomial coefficient with inadmissible lower index is zero.
+The projected average is
+\[
+ A_t=\sum_{T\subseteq J}p_T\,5^{-d}
+       \sum_{w\in W}\omega^{c(z_T+w)^{\mathsf T}H(z_T+w)}.
+\]
+
+\begin{theorem}\label{thm:fourspread}
+Write $\gamma_t$ for the absolute correlation of this pair. Then
+\[
+ \big|\gamma_t-|A_t|\big|
+          \le (5^d-1)L_n\rho^g .
+\]
+If $A_t\ne0$ then
+\[
+ |A_t|\ge
+ \left(5^d\binom nb\, 2^{3b}\right)^{-2}.
+\]
+Consequently when $b+d=o(n)$ and $g=\Omega(n)$, the nonzero
+case gives $\gamma_t\ge\exp(-o(n))$. In the zero case the
+correlation is exponentially small. The zero test is independent of
+the choice of nontrivial character.
+\end{theorem}
+
+\begin{proof}
+Completing the diagonal changes the phase by a constant of modulus
+one since $x_j^2=1$. Conditional on $S\cap J=T$ the vector $Lx$
+lies in $z_T+W$. Expand the phase on this affine space in the
+characters of $W$. Its constant coefficient gives the term of
+$A_t$ and all other coefficients have modulus at most one.
+
+\newpage
+For a nonzero character $\lambda$ choose a maximal disjoint collection
+of pairs outside $J$ on which the values $\lambda(L_j-a)$ differ.
+At least $g/2$ pairs are available, since unused values coincide.
+Before imposing the layer constraint, take independent fair spins
+on the $n-b$ positions and insert the phase $e^{i\theta\sum x_j}$
+there. Each selected pair with values $u\ne v$ contributes a factor
+bounded in modulus by
+\[
+ |\cos(\theta+2\pi u/5)\cos(\theta+2\pi v/5)|
+          \le (1+\cos(\pi/5))/2=\rho^2 .
+\]
+Extracting the required spin sum therefore bounds the absolute
+unnormalized character sum by $2^{n-b}\rho^g$ for every fixed $T$.
+Summing over the $2^b$ assignments and dividing by $\binom nk$ proves
+the error bound.
+
+For $j=|T|$ write $p_T=\binom kj\binom{n-k}{b-j}/
+(\binom nb\binom bj)$. Put $U_b=\operatorname{lcm}(1,\ldots,b)$,
+$U_0=1$. Every $\binom bj$ divides $U_b$, since each prime power
+at most $b$ contributes at most one to its prime's valuation in
+the factorial formula. Also $U_b\le2^{3b}$. Indeed for $b\ge2$
+the quotient $U_b/U_{\lceil b/2\rceil}$ divides
+$\binom b{\lfloor b/2\rfloor}$ by the same formula, and induction
+suffices. Thus $D_0=5^d\binom nb U_b$ clears all denominators.
+The algebraic integer $D_0 A_t$ has its conjugates among the four
+choices of nonzero $t$, in complex conjugate pairs, each of modulus
+at most $D_0$. If nonzero, its norm has absolute value at least one,
+so $|A_t|\ge D_0^{-2}$. Finally
+$\log\binom nb=o(n)$ if $b=o(n)$, while $L_n=O(\sqrt n)$.
+\end{proof}
+
+\head{No exceptional labels}
+When $b=0$ there is just one shift $z=\delta a$.
+The projected average is zero precisely if $z$ is not orthogonal,
+under $H$, to the radical $W\cap W^{\perp_H}$. Translation by a
+radical element then multiplies the sum by a nontrivial phase.
+Otherwise completing the square on the quotient by the radical gives
+$|A_t|=5^{-\operatorname{rank}(H|_W)/2}$. In particular, if
+$W=\F_5^R$, $R=o(n)$ and $g=\Omega(n)$, the original pair has
+$\gamma_t=5^{-R/2}+O(\exp(-\Omega(n)))$.
+
+\head{A few exceptional labels}
+If $H|_W$ is nonsingular, every conditional average over $W$ is a
+common Gauss factor of modulus $5^{-d/2}$ times a fifth root of
+unity by completing the square. For $2^b$ equally weighted
+assignments the average of these roots has modulus at least
+$2^{-2b}$ by the same norm argument. It cannot vanish since
+$5\nmid2^b$. Sampling the $b$ bits without replacement changes their
+law from fair independent bits by $O((b+1)^2/n)$ in total variation,
+by exposing them successively. Thus for fixed $\epsilon>0$ and
+$b\le(1/2-\epsilon)\log_2 n$ the projected average is nonzero
+for all sufficiently large $n$.
+
+\newpage
+\section{A sharp list obstruction on a fixed shadow}\label{sec:fourblind}
+A comparison diagram chosen from the central polynomial alone
+faces an additional obstruction. We allow the entire labelled
+shadow and writhe as side information. Even an arbitrary list of
+complex test functions based on these data must grow exponentially.
+This concerns the choice of a witness. Every diagram used to prove
+the obstruction is itself an unknot.
+
+In this section $n=6r+2$, $k=\lfloor(n-1)/2\rfloor$, and we write
+\[
+ L_n=2^n/\binom nk,\qquad \rho=\cos(\pi/10),\qquad
+ v_{D,t}(S)=\exp(2\pi i t P_D(S)/5),\quad 1\le t\le4.
+\]
+Use the inner product averaged over the layer. A list covers $D$ at
+level $\lambda$ if some unit vector $h$ on the list has
+$|\langle v_{D,t},h\rangle|\ge\lambda$ for some $t$. In particular
+one comparison diagram contributes at most four such vectors.
+
+\begin{theorem}\label{thm:fourblind}
+There are $6^r$ labelled unknot diagrams on the same reduced shadow
+with writhe two and connected interlacement graph such that any list
+covering them all at level $0<\lambda\le1$ has size at least
+\[
+         \frac{6^r\lambda^{2q}}{8L_n^q(1+\rho^{q/3})^{3r-1}}
+                       \qquad(q=1,2,\ldots).
+\]
+At any level $\exp(-o(n))$ the minimum list size is
+$6^{r-o(r)}$. For every fixed $0<\delta<1$, even a list of
+$6^{(1-\delta)r}$ vectors covers only an exponentially small
+fraction of the family at level $\exp(-c_\delta n)$ for a sufficiently
+small $c_\delta>0$.
+\end{theorem}
+
+\head{The common shadow}
+Use the closed three-braid shadow $(ab)^{3r+1}$ of
+\cite[Section 11]{layer}, with $a=\sigma_1$, $b=\sigma_2$.
+In each consecutive block of six positions prescribe signs
+\[
+ (x,y,z,-x,-y,-z),\qquad x=y=z\quad\text{or}\quad x=-z.
+\]
+There are six choices. Each block is the identity braid, since
+$a^xb^ya^z=b^za^yb^x$ by the braid relation, its inverse and their
+conjugation forms. Give the two last positions signs $+,+$.
+The closure of $ab$ destabilizes twice to the unknot. This also
+verifies the writhe.
+
+\newpage
+\head{Three triangular submatrices}
+Number positions from zero. Following the first strand through
+the closure reads $(3j,3j+1)_{j\in\Z/n\Z}$, since it crosses twice
+then skips once, repeating over three traversals of the braid.
+Multiplication of labels by $u=2r+1$ gives the cyclic word
+$(j,j+u)_{j\in\Z/n\Z}$, since $3u\equiv1\pmod n$. The open arc
+from the second member of pair $-u$ to the first member of pair
+zero contains the labels $\pm1,\ldots,\pm2r$ exactly once each.
+Thus two different vertices interlace exactly at cyclic distance
+at most $2r$ in the new order. The graph is connected and has no
+isolated vertices, ruling out nugatory crossings.
+
+Write $w=((x_i,y_i,z_i))_{i=0}^{r-1}$ for the choices and $B_w$
+for the signed interlacement matrix in the original order.
+In the following table each row and column index starts at zero
+and runs to one less than the indicated size. Each submatrix has
+zero entries above its diagonal.
+\[
+\begin{array}{c|c|c|c|c}
+ \text{row}&\text{column}&\text{size}&
+ \text{new column minus new row}&\text{signed diagonal}\\ \hline
+ 6i+3 &6j+1 &r &2r+2(j-i)&-x_i y_i\\
+ 6i+4 &6j+2 &r &2r+2(j-i)&-y_i z_i\\
+ 6(i+1)&6j+1 &r-1&2r-1+2(j-i)&x_{i+1}y_i
+\end{array}
+\]
+Each difference is positive and at most $4r$, so the cyclic
+distance test is precisely $j\le i$.
+
+Concatenate the signed diagonals to form a sign vector $d(w)$
+of length $3r-1$. Each vector has at most two preimages. Indeed
+the products along the indicated edges of a tree on the $3r$
+individual signs determine them up to simultaneous reversal.
+Recall that $r(M)$ denotes the largest rank over $\F_5$ of a submatrix
+with disjoint row and column sets. Comparing two choices, restrict
+each triangle to the principal positions of its differing diagonal
+entries. Each restricted matrix of differences is invertible. Thus
+\[
+ r(B_w-B_{w'})\ge\tfrac13\operatorname{dist}_H(d(w),d(w')) .
+\]
+The proof of \cite[Lemma 4.1]{agreement} bounds each character
+correlation by $L_n\rho^{r(B_w-B_{w'})}$, since the mixed
+coefficients of the phase polynomial are a nonzero scalar multiple
+of the signed matrix difference.
+
+\newpage
+\begin{proof}[Completion of Theorem~\ref{thm:fourblind}]
+For fixed $t$, take the Gram matrix of the unit vectors
+$v_{D_w,t}^{\otimes q}$. Every absolute row sum is bounded by
+\[
+ L_n^q\sum_{w'}\rho^{q\operatorname{dist}_H(d(w),d(w'))/3}
+       \le 2L_n^q(1+\rho^{q/3})^{3r-1}.
+\]
+The right side bounds the operator norm and therefore bounds
+$\sum_w|\langle v_{D_w,t},h\rangle|^{2q}$ for any unit $h$, by
+testing against $h^{\otimes q}$. Sum over four characters and the
+list, charging at least $\lambda^{2q}$ per covered diagram.
+
+For $\lambda=\exp(-o(n))$ first fix $q$ and take the lower limit
+of the log list size divided by $r$. Since $L_n=O(\sqrt n)$
+the bound is at least $\log 6-3\log(1+\rho^{q/3})$. Let $q$ tend
+to infinity. Listing one character from each diagram gives the upper
+bound. For the fraction assertion choose $q$ with
+$3\log(1+\rho^{q/3})<\delta\log(6)/3$, then choose $c_\delta>0$
+with $12q c_\delta<\delta\log(6)/3$. The same counting estimate
+gives an exponentially small fraction.
+\end{proof}
+
+\head{A sharper finite bound for comparison diagrams}
+Restrict to the $2^r$ choices $x_i=1$, $z_i=-1$. Fix a labelled
+comparison $E$ and put
+\[
+ d=\left\lfloor\frac{\log(L_n/\lambda)}{\log(1/\rho)}\right\rfloor.
+\]
+At most $\sum_{j=0}^{\min(d,r)}\binom rj$ choices have correlation
+at least $\lambda$ in modulus with $E$ for any common nonzero
+character. In fact the first triangle equals $-T\operatorname{diag}y$
+for the lower triangle $T$ of ones. Multiplying the difference by
+$-T^{-1}$, the character bound forces
+$\rank(\operatorname{diag}y-M)\le d$ for a fixed matrix $M$.
+Each principal minor of size $d+1$ vanishes on the eligible signs.
+Its leading term is the product of the corresponding $d+1$ variables.
+These relations reduce all multilinear monomials to degree at most
+$d$ on this set. They span all functions on the set over $\F_5$,
+as the point indicators are products of $(1\pm y_i)/2$.
+Counting monomials proves the bound, which is sharp for this rank
+condition by taking $M=I$.
+
+In particular all descending assignments from arbitrary basepoints
+and their changes at $o(n)$ labels form a subexponential list.
+Some genuine unknots have exponentially small correlation with
+every such comparison while having correlation one with themselves.
+\newpage
+\section{An obstruction for finite central tests}\label{sec:jets}
+A Taylor jet through order $J$ means the value and all derivatives
+of orders $1,\ldots,J$. We now keep a finite list of such data
+\emph{exactly} equal to the unknot's. Here $t$ again denotes a
+nonzero character index and $z$ is the Jones variable.
+
+\begin{theorem}\label{thm:jets}
+Fix finitely many roots of unity and $J\ge0$. There is a knot $K$
+of determinant one with a four-braid presentation of writhe three
+such that $V_K(4)\ne1$, yet $V_K$ has the same jets through order $J$
+as one at all the chosen points. Moreover $K$ agrees with the unknot
+on all finite-type invariants of degree at most $J$.
+For every sufficiently large $n$ there is an $n$-crossing diagram
+$D_n$ satisfying the same jet and finite-type tests and
+\[
+           \max_{t\ne0}\Gamma_t(D_n)\le \exp(-c n)
+\]
+for some $c>0$ depending on the tests. These diagrams are connected
+sums with bounded extra padding, without a four-strand restriction.
+\end{theorem}
+
+\begin{proof}
+Let $M$ be the least common multiple of two and the specified
+orders. In $B_4$ write
+\[
+ X=\sigma_1^{2M},\quad Y=(\sigma_2\sigma_3)^{6M},\quad
+ W_0=[X,Y],\quad W_{j+1}=[W_j,XW_jX^{-1}],
+\]
+where $[A,B]=ABA^{-1}B^{-1}$. Both generators are pure, and
+each $W_j$ is pure with zero writhe. Take the least $j$ with
+$2^j\ge J+2$. For $\delta=\sigma_1\sigma_2\sigma_3$ we will close
+$W_j\beta_p$ with $\beta_p=p\delta p^{-1}$. Each closure is a
+knot since the permutation is a four-cycle. The closure of
+$\beta_p$ is an unknot by destabilization.
+
+\head{The two matrix sectors}
+We use \cite[Section 1]{fourbraid}. Set $z=x^2$, $\ell=x+x^{-1}$,
+$S=\ell^2-1$ and $T=\ell^4-3\ell^2+1$.
+In dimension $d=3,2$, let $e_i$ have only its $i$th row nonzero,
+with diagonal entry $-\ell$ and adjacent entries one. In dimension
+two take $e_3=e_1$. Write $M_d$ for the braid action by
+$G_i^{\pm1}=I+x^{\pm1}e_i$. For a knot closure of writhe $w$,
+\[
+ V_{\widehat\beta}(x^2)=\frac{x^w}{\ell}
+       \big(T+S\operatorname{tr}M_3(\beta)+\operatorname{tr}M_2(\beta)\big).
+\]
+\newpage
+\head{Vanishing at the prescribed points}
+In dimension two $(G_2G_3)^3=z^3 I$, so $M_2(W_j)=I$
+identically. In dimension three, at any $z^M=1$ with $z\ne-1$,
+$G_1$ is diagonalizable with eigenvalues $1,-z$ by its quadratic
+relation. Hence $M_3(X)=I$. At $z=-1$, use
+$H=(G_2G_3)^3$. Direct multiplication gives $z^3 I$ on the
+span of the last two basis vectors, with identity on the quotient.
+The two scalars are distinct at this point, so $H^2=I$ there
+and $M_3(Y)=I$. Thus the first commutator is identity at
+every $x^{2M}=1$.
+
+In any ring of matrices over Laurent polynomials, if $A-I$ and
+$B-I$ vanish to orders $a,b$, then $[A,B]-I$ vanishes to order
+at least $a+b$, by
+\[
+ [A,B]-I=\big((A-I)(B-I)-(B-I)(A-I)\big)A^{-1}B^{-1}.
+\]
+Here the inverses are regular at our points. Conjugation preserves
+the order bound. Hence $M_3(W_j)-I$ is divisible entrywise by
+$(x^{2M}-1)^{2^j}$. In the trace difference we lose at most one
+order from $\ell$ at $z=-1$. Since $x\mapsto x^2$ is unramified
+there and at every other chosen point, the Jones difference
+vanishes to order at least $J+1$. In particular the value at
+$-1$ is one.
+
+\head{Finite-type tests}
+In the integral group ring of the pure braid group let $I$ be
+the augmentation ideal. The same commutator calculation gives
+$W_j-1\in I^{2^{j+1}}$ since $X-1,Y-1\in I$. A difference
+$P-1$ for a pure braid is a sum of single crossing differences.
+Indeed a pure braid is a product of conjugates of $\sigma_i^{\pm2}$,
+as imposing $\sigma_i^2=1$ presents the permutation group.
+Telescope the product and use
+$\sigma_i^{\pm2}-1=\sigma_i^{\pm1}(\sigma_i^{\pm1}-\sigma_i^{\mp1})$.
+Products of $d$ such differences, followed by $\beta_p$ and
+closure, give sums of alternating resolutions of $d$ double points
+of knots, as all resolutions retain the permutation. Invariants
+of degree less than $d$ vanish on these sums by definition.
+This also holds with any fixed knot tied into a closing arc.
+Since $2^{j+1}>J$, the desired finite-type equalities follow,
+including for connected powers by telescoping one summand at a time.
+\newpage
+\head{Nontriviality away from the test points}
+Specialize at $x=2$ in dimension three. Let $v=(1,0,0)^{\mathsf T}$
+and $u=(21,10,4)^{\mathsf T}$. The matrices
+\[
+ G_1=\begin{pmatrix}-4&2&0\\0&1&0\\0&0&1\end{pmatrix},
+ \qquad H=\begin{pmatrix}1&0&0\\-30&64&0\\-12&0&64\end{pmatrix}
+\]
+preserve $\operatorname{span}(v,u)$. In the projective coordinate
+$av+u$, the maps $X,Y$ on this plane satisfy respectively
+\[
+ a'+17=16^M(a+17),\qquad
+ 1+21/a'=64^{-2M}(1+21/a).
+\]
+The four regions $|a|>40$ (including infinity), $|a+17|<1$,
+$|a+21|<1$, $|a|<1$ are disjoint. For $M\ge2$ each map
+sends the complement of its second region into its first, and
+each inverse does the reverse, using the first two regions for
+$X$ and the last two for $Y$. Indeed $|a|\le40$ gives
+$|a+17|\le57$. Outside $|a|<1$ we have $|1+21/a|\le22$,
+while outside $|a+21|<1$ we have $|1+21/a|\ge1/22$.
+Applying any nonempty reduced word to a point outside all regions
+lands inside one of them. Thus $X,Y$ generate
+a free group.
+
+Every $W_j$ is nonidentity in this group. Start with $[X,Y]$.
+If a nonidentity $W_j$ commuted with $XW_jX^{-1}$, their
+translation axes in the free group's Cayley tree would coincide.
+Indeed a nontrivial cyclically reduced word translates the line
+of its successive repetitions, and conjugation transports that
+unique axis. A commuting nontrivial element must preserve this
+line and act by a translation, since the free action admits
+neither fixed vertices nor edge inversions. Consequently $X$
+would preserve the same line, hence commute with $W_j$ by
+freeness on vertices. The axis of $X$ has vertices $X^a$,
+$a\in\mathbb Z$, so $W_j$ would be a power of $X$, impossible
+by its zero abelianization. This proves the induction.
+
+\head{A finite set of closures}
+For $p$ in the following order, with digits denoting generator
+indices, flatten $M_3(\beta_p)$ at $x=2$ row by row.
+\[
+             \varnothing,\ 1,\ 2,\ 3,\ 11,\ 12,\ 13,\ 21,\ 33 .
+\]
+The nine resulting rows have determinant $-8489664000$ by direct
+multiplication, checked in \texttt{JVP\_Fourier\_jets.py}.
+\newpage
+Thus the nine matrices span all three by three matrices. The trace
+pairing is nondegenerate by testing against matrix units, so some
+$p$ gives
+\[
+         \operatorname{tr}\big((M_3(W_j)-I)M_3(\beta_p)\big)\ne0
+                         \qquad(x=2).
+\]
+As $S\ne0$ here and the two-dimensional difference vanishes, the
+trace formula proves $V_K(4)\ne1$ for this closure. Its word length
+is $O(M(J+2)^2)$ since the initial length is $28M$ and the next
+length is at most four times the current one plus $8M$.
+
+Finally use this fixed nontrivial determinant-one knot in the
+parallel tripling and connected sums of Section~\ref{sec:equiv}.
+All jets persist under products and the finite-type tests persist
+as shown above. The linear rank bound in \cite[Section 9]{agreement}
+and (1) prove the asserted uniform exponential decay.
+\end{proof}
+
+\head{Scope of the obstruction}
+The root list and jet orders are fixed before $n$ tends to infinity.
+The constant in the exponent is allowed to depend on them.
+Neither an increasing collection of tests nor the whole Laurent
+polynomial is covered. In particular the knots constructed here
+are not Jones units. A proof from the full identity might use
+coefficients at degrees depending on the diagram. The companion
+\cite{central} illustrates this possibility on matched diagrams
+by reading the lowest two Laurent coefficients from a positive
+average.
+
+\head{Comparison of the conclusions}
+The list obstruction in Section~\ref{sec:fourblind} has the full
+central identity but limits the information used to choose the
+list. Here all unknot comparisons are allowed and the hypothesis
+on the central polynomial has been weakened. Neither obstruction
+contradicts the implication in Theorem~\ref{thm:equiv}. An
+unrestricted proof still has to use $V_D=1$ to control
+$\delta(D)$ or achieve the required correlation in another way.
+\newpage
+\section{Verification guide}
+\emergencystretch=4em
+Use Python 3.10 or later in \texttt{Detection\_1}. The scripts use
+the standard library and four existing files in this directory,
+\texttt{JVP\_layer\_check.py}, \texttt{JVP\_layer\_fibers.py},
+\texttt{JVP\_layer\_twists.py} and
+\texttt{JVP\_writhe\_check.py}.
+Run each with \texttt{python3} followed by its filename.
+\begin{itemize}
+\item \texttt{JVP\_Fourier\_anchors.py} checks the chord model,
+signed phase and interpolation identities. The algebraic tests use
+both complex numbers and a primitive fifth root in $\F_{11}$.
+\item \texttt{JVP\_Fourier\_rank.py} computes exact layer histograms
+and finds a linear frequency meeting the Gauss bound. It checks
+120 examples by direct enumeration and the rank-four example
+through 64 labels by a second counting formula. It accepts a JSON
+file with a chosen diagonal completion for further experiments.
+\item \texttt{JVP\_Fourier\_lift.py} checks the local interpolation,
+layer coefficients and rank-four cancellation example, including
+arithmetic in $\mathbb Z[\omega]$.
+\item \texttt{JVP\_Fourier\_list.py} checks the braid blocks, graph,
+triangular submatrices, finite list estimates and small examples
+of the correlation bound.
+\item \texttt{JVP\_Fourier\_jets.py} uses Laurent polynomial arithmetic
+for the four-braid calculations. It tests both sectors, all nine
+closures, the trace pairing determinant, the projective eigenlines
+and the divisibility for $M=2,6$ and $j=0,1,2$.
+\item \texttt{JVP\_Fourier\_central.py} accompanies \cite{central}
+and checks the positive state sum, extreme coefficients and direct
+Fourier calculations for repeated rows and columns.
+\end{itemize}
+
+The finite tests supplement the proofs. In particular they cannot
+validate the topological input from \cite{agreement} by enumeration.
+The two new manuscripts are research drafts for review, with no
+priority claim. Compile each twice with pdfLaTeX.
+
+\begin{thebibliography}{9}\small
+\bibitem{agreement} \repo{Detection_1/JVP_agreement.tex}{Agreement
+with unknot profiles}, repository draft, revision \texttt{d2f8ce2}.
+\bibitem{layer} \repo{Detection_1/JVP_layer.tex}{Single-layer unknot
+detection}, repository draft, Sections 2, 9 and 11.
+\bibitem{writhe} \repo{Detection_1/JVP_writhe.tex}{Low Jones coefficients
+beyond total writhe}, repository draft, Sections 1, 2 and 5.
+\bibitem{central} \href{https://github.com/crypsis3301/Jones-Vassiliev-Polynomial/blob/main/Detection_1/JVP_Fourier_central.tex}{Positive state sums and Jones detection},
+companion research note in this directory.
+\bibitem{fourbraid} \repo{Detection_1/JVP_four_braid.tex}{A writhe
+bound for Jones-trivial closed four-braids}, repository draft, Section 1.
+\bibitem{KM} P.~B.~Kronheimer and T.~S.~Mrowka,
+Khovanov homology is an unknot-detector, \arxiv{1005.4346}.
+\end{thebibliography}
+\end{document}
