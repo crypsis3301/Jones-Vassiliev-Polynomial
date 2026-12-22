@@ -1,0 +1,324 @@
+\documentclass[11pt,reqno,oneside]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype,fancyhdr,xcolor}
+\usepackage[a4paper,left=24mm,right=24mm,top=24mm,bottom=24mm,headheight=15pt,headsep=9mm,footskip=11mm]{geometry}
+\definecolor{ink}{HTML}{132D49}
+\definecolor{sea}{HTML}{006C69}
+\usepackage[colorlinks=true,linkcolor=sea,citecolor=sea,urlcolor=sea,pdftitle={Seifert genus and the constant Jones coefficient}]{hyperref}
+\newcommand{\repo}[2]{\href{https://github.com/crypsis3301/Jones-Vassiliev-Polynomial/blob/069a1a9daf904d99535be73e94439885b6ab9d0a/#1}{#2}}
+\newcommand{\draft}[2]{\repo{Detection_1/JVP_#1.tex}{#2}}
+\newcommand{\arxiv}[2]{\href{https://arxiv.org/abs/#1}{#2}}
+\newcommand{\U}{\bigcirc}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\SL}{\overline{\mathrm{sl}}}
+\newcommand{\TB}{\overline{\mathrm{tb}}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Sec}[1]{\par\noindent{\sffamily\large\bfseries\color{ink}#1\par}\smallskip}
+\newcommand{\head}[1]{\par\medskip\noindent{\bfseries\color{sea}#1.}\enspace}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{sea}JONES--VASSILIEV POLYNOMIAL}
+\fancyhead[R]{\small\sffamily\color{ink}Research note for review\enspace / \enspace 22 December 2026}
+\fancyfoot[L]{\sffamily\footnotesize\repo{Detection_1/README.md}{Jones-Vassiliev-Polynomial\enspace / \enspace revision 069a1a9}}
+\fancyfoot[R]{\sffamily\small\bfseries\color{ink}\thepage}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{0pt}
+\linespread{1.085}
+\raggedbottom
+\begin{document}
+\thispagestyle{fancy}
+\begin{center}
+{\sffamily\bfseries\LARGE\color{ink}Seifert genus and the constant Jones coefficient\par}
+\vspace{6pt}
+{\sffamily\large Counterexamples at every genus and a five-strand detection theorem}
+\end{center}
+
+Write $V_{\U}=1$, $V_{T(2,3)}=t+t^3-t^4$, and let $[t^0]$ mean Laurent coefficient extraction. Write $g$ for ordinary Seifert genus, $g_c$ for the minimum genus obtained by Seifert's algorithm over all diagrams, $b$ for braid index, and
+\[
+ s(K)=\max\{\SL(K),\SL(\overline K)\}.
+\]
+Here $\SL$ is the largest writhe minus strand count over braid representatives. By Bennequin's inequality, $s\le 2g-1$. The \draft{detection_bounds}{coefficient test following Theorem 1 in the preceding note} gives $[t^0]V_K=0$ for nontrivial knots with $s\ge g_c-1$.
+
+\head{The answer for a single coefficient is no}
+Put $a_{ij}=(\sigma_{j-1}\cdots\sigma_{i+1})\sigma_i(\sigma_{j-1}\cdots\sigma_{i+1})^{-1}$. Consider the closure $K$ of the six-strand braid
+\[
+ \boxed{\quad a_{13}\,a_{25}\,a_{14}\,a_{36}\,a_{15}\,a_{26}\,a_{24}.\quad}
+\]
+Its permutation in one-line notation is $(2,3,6,1,4,5)$, a single cycle. The six disks and seven positive bands form a genus-one Seifert surface. Writhe seven gives self-linking one, so $g=1$ and $s=1$. The calculation on page 2 gives $\Delta_K=1$ and
+\[
+\begin{aligned}
+ V_K(t)={}&1+t-2t^2+3t^3-3t^4+t^5-2t^7+3t^8\\
+           &{}-3t^9+3t^{10}-t^{11}+t^{13}-t^{14}.
+\end{aligned}
+\]
+Thus $[t^0]V_K=1$ even at the largest possible self-linking. In particular $g_c\ge3$. The same example disproves $g\ge a+b'$ in the version assuming a nonzero constant term, where $a,b'$ are the first two HOMFLY column exponents in $v^2$. Indeed $a\ge1$ by Morton--Franks--Williams.
+
+\head{How far this failure goes}
+The example lies in a prime family of unbounded genus (page 2). Every integer occurs as $[t^0]V$ at every fixed positive genus among strongly quasipositive knots (page 7). Even requiring $\Delta=1$, agreement with the unknot on finitely many roots of unity and agreement on all finite-type invariants through any fixed order leaves prime genus-one counterexamples to the coefficient test (pages 8--9).
+
+\head{What can be proved from the full polynomial}
+For $b\le5$ and $V_K=1$, the vanishing of the Levine--Tristram signature at $e^{\pi i/3}$ implies $s\le-1$. It vanishes automatically here for $g\le2$. A sharper bound on pages 3--5 also gives detection for strongly quasipositive knots of genus at most three and braid index at most five, and their mirrors. The unrestricted implication
+\[
+  K\ne\U,\qquad V_K=1 \quad\Longrightarrow\quad s(K)\le g(K)-2
+\]
+remains open in this work. All counterexamples above have $V_K\ne1$. Page 6 determines the only possible HOMFLY polynomial, up to mirror, for a violation with $g\le3$ and $b\le5$.
+\newpage
+
+\Sec{1. Prime examples of unbounded genus}
+
+\head{Proposition 1}
+For $m\ge0$ let $K_{6,m},K_{5,m}$ be the closures of the respective braids
+\[
+ \begin{aligned}
+ &(a_{13}a_{25})^{2m+1}a_{14}a_{36}a_{15}a_{26}a_{24},\\
+ &a_{13}^2 a_{25}a_{14}(a_{35}a_{24})^{2m+1}.
+ \end{aligned}
+\]
+Both are prime with $g=2m+1$, $s=4m+1$, $V\in1+t\Z[t]$ and $V\ne1$. Their determinants are respectively one and five. The two permutation lists are $(2,3,6,1,4,5)$ and $(4,1,2,5,3)$, since the repeated pairs act by disjoint transpositions. The band count is $n+1+4m$ on $n$ strands. The same surface and writhe argument as on page 1 applies. At five strands the initial Jones polynomial is $1+t^3-t^4-t^7+t^8-t^9+2t^{10}-t^{11}$.
+
+\head{Jones calculation}
+With $q^2=t$ and loop value $\delta=q+q^{-1}$, represent a letter $\sigma_i^\epsilon$ by $q^\epsilon(1-q^\epsilon e_i)$ in the Temperley--Lieb algebra, where $e_i$ joins neighbors above and below. Close and evaluate $r$ circles as $\delta^{r-1}$. This is the normalized Jones polynomial for knot closures (the overall sign $(-1)^{w+n-1}$ is one). For the image $H$ of either repeated pair one has
+\[
+ \prod_{j\in\{0,2,6,8\}}(H^2-t^j I)=0.
+\]
+Here and below finite polynomial computations are given in \texttt{JVP\_Seifert\_check.py}. For reproducibility, start at the identity matching. Multiply the current sum by the four bands in the squared pair, expanding each band first, and subtract $q^{2j}$ times the old sum. If two neighbors are paired the letter acts by $-q^{3\epsilon}$. Otherwise retain the matching with weight $q^\epsilon$ and reconnect the two neighbors and their mates with weight $-q^{2\epsilon}$. The four factors leave the zero sum.
+
+It follows that the Jones sequences satisfy the same recurrence with $H^2$ replaced by forward shift. For $0\le m\le3$ the lowest term is $1$ and the highest is $-t^{d+8m}$, with $d=14,11$ respectively. Induction preserves polynomiality and the constant, since the characteristic polynomial at zero is $x^3(x-1)$. For the top term only the $t^8 V_{m+3}$ term attains degree $d+8(m+4)$ in the recurrence for $V_{m+4}$.
+
+\head{Alexander calculation and primality}
+Set $F_m=t^{-2m}(1+t^{4m+2})/(1+t^2)$. The symmetric Alexander polynomials are $F_m$ and $(3-t-t^{-1})F_m$. Indeed, use the unreduced Burau block $\left(\begin{smallmatrix}1-t&t\\1&0\end{smallmatrix}\right)$ and the last principal cofactor of $I-B$. For a squared pair $B=I+C$ with $\rank C=1$, $\tr C=t^4-1$. Thus $B^m=I+C(t^{4m}-1)/(t^4-1)$ and the cofactor is affine in $t^{4m}$ by multilinearity. At $m=0$ it is $t^6$ or $-t^4(t^2-3t+1)$, respectively. At $m=1$ multiply by $1-t^2+t^4$. This proves the formulas up to normalization.
+
+Every symmetric normalized divisor of $F_m$ has only even exponents, since the factors are $\Phi_{4d}(t)=\Phi_{2d}(t^2)$ for $1<d\mid 2m+1$ and $\varphi(d)$ is even. The primality argument continues on page 3.
+\newpage
+
+\Sec{2. A five-strand theorem for the full polynomial}
+
+\head{Conclusion of Proposition 1}
+A nontrivial summand of determinant one in either family must have braid index at least four. Its Alexander polynomial divides $F_m$ since $3-t-t^{-1}$ is irreducible of determinant five. For a determinant-one three-braid knot,
+\[
+ (1+t+t^{-1})\Delta=t^{w/2}+t^{-w/2}-R,\qquad
+ \operatorname{supp} R\subseteq[-1,1].
+\]
+Indeed \draft{unity_extensions}{the geometric constructions note, \S1}, reduces such a braid up to conjugation to a central power times $(\sigma_1\sigma_2)^{\pm1}$ or $\sigma_1\sigma_2^{-1}$. The normalized Burau trace $R$ is unchanged by the center, and $\Delta=1$ forces the unknot. See also \arxiv{1911.01289}{Lee--Vafaee, (2) and Theorem 2}. A nonconstant even-support $\Delta$ with largest exponent $k\ge2$ gives nonzero coefficients at both $k,k+1$, which is impossible. Stabilization includes the two-strand case.
+
+By \arxiv{2010.12150}{Birman--Menasco additivity of $b-1$ (see Ito, Corollary 1)}, a splitting in the six-strand family would require at least seven strands. In the five-strand family the other summand would have index two and determinant five, hence would be $T(2,\pm5)$. Its factor $\Phi_{10}$ is absent. This proves primality. Separately, the $r$-fold connected sum of $K_{6,0}$ has $\Delta=1$, $g=r$, $s=2r-1$ and constant coefficient one for every $r\ge1$, by concatenating positive band presentations along a common strand.
+
+\head{Theorem 2}
+Let a five-braid of writhe $w$ close to a knot $K$ with $V_K=1$. Put $\zeta=e^{\pi i/3}$ and $\sigma=\sigma_\zeta(K)$, the signature of $(1-\zeta)M+(1-\bar\zeta)M^T$ for a Seifert matrix $M$. Then
+\[
+ \boxed{\quad |w|\le 3|\sigma|+4-2\big((|\sigma|/2)\bmod 2\big).\quad}
+\]
+Consequently, if $b(K)\le5$ then $s(K)\le 3|\sigma|-1-2((|\sigma|/2)\bmod 2)$. Indeed the \arxiv{1302.1247}{generalized Jones conjecture} implies a minimal braid realizes maximal self-linking. Positively stabilize to five strands, for each mirror separately. In particular the proposed genus inequality holds for nontrivial such knots with $g\ge3|\sigma|+1-2((|\sigma|/2)\bmod 2)$.
+
+\head{Why this covers low genus}
+Set $z=t+t^{-1}-2$, and write $\Delta_K(t)=P(z)$ with $P(0)=1$. Since $[h^2]V_K(e^h)=-3P'(0)$ and $|\Delta_K(-1)|=1$, integrality gives
+\[
+ P(z)=1+z^2(z+4)R(z),\qquad R\in\Z[z].
+ \tag{1}
+\]
+Indeed $P(-4)\equiv1\bmod16$, hence $P(-4)=1$. Thus $P(-1)\equiv1\bmod3$ and if $P(-1)=1$ then $P'(-1)\equiv0\bmod3$. For $g\le2$ we get $\Delta=1$, so $\sigma=0$. For $g=3$, $R=c$ is constant. On $-1\le z\le0$ there is at most one root, simple if present. Signature starts at zero and changes by two in absolute jump at a simple root. Hence $|\sigma|\le2$, so $|w|\le8$ and $s\le3$. Strong quasipositivity in genus three would give $s=5$, a contradiction.
+\newpage
+\Sec{3. The sixth-root spectrum}
+
+\head{Proof of Theorem 2}
+Use the reduced Burau matrix $A(t)$ with generator equal to $I$ except for row $i$, which has entries $1,-t,t$ in positions $i-1,i,i+1$ when present. On $t=e^{i\theta}$ it preserves the Hermitian tridiagonal form with diagonal $2+t+t^{-1}$ and upper diagonal $-(1+t)$. Its smallest eigenvalue is $4u(u-\cos(\pi/5))$ for $u=\cos(\theta/2)$ near $\pi/3$, hence positive. The normalized Burau formula is
+\[
+ \det(I-A(t))=t^{w/2}[5]P(z),\qquad [5]=t^2+t+1+t^{-1}+t^{-2}.
+ \tag{2}
+\]
+Here and in (4), $[r]=(t^{r/2}-t^{-r/2})/(t^{1/2}-t^{-1/2})$. The usual unit ambiguity is fixed by evaluation at one and reciprocity. Unitarity gives $\overline{\det(I-A)}=t^{-w}\det(I-A)$ since $w$ is even.
+
+At $t=\zeta$, $[5]=1$ and no eigenvalue is one by (1). Write the four eigenvalues as $e^{2\pi i\alpha_j}$ with $0<\alpha_j<1$, $S=\sum\alpha_j$, $k=2+w/6-S\in\Z$, $h=w-6k=6(S-2)$. Then
+\[
+ 2|k|=|\sigma|,\quad \operatorname{sign}P(-1)=(-1)^k,\quad
+ |P(-1)|\le\left(2\cos\frac{\pi h}{24}\right)^4 .
+ \tag{3}
+\]
+The first identity follows from \href{https://webhomes.maths.ed.ac.uk/~v1ranick/papers/gambghys.pdf}{Gambaudo--Ghys, Theorem A, Theorem 4.3 and the remark after it}. In the definite range $\Re\zeta>\cos(2\pi/5)$ the signature differs up to overall sign from twice the sum of centered fractional parts by a homomorphism. An integral angle contributes zero. A generator has signature zero and single nonintegral angle $2/3$, fixing the correction as $-w/3$ in our convention. For the remaining identities factor $1-e^{2\pi i\alpha}$ in (2) and use strict concavity of $\log\sin(\pi\alpha)$.
+
+Mirror so $0\le h<12$. For $h=10$ the bound is below one. For $h=8$ it forces $P(-1)=1$ and $A(\zeta)=\zeta^{-1}I$. Differentiating $\log|\det(I-A)|$ in $\theta$ at this scalar matrix gives $(w/2)\cot(5\pi/6)=-w\sqrt3/2$ by the determinant derivative. Since $[5]'_\theta=-3\sqrt3$ and $z'_\theta=-\sqrt3$, we get $P'(-1)=w/2-3$, impossible modulo three. For $h=6$ the value $4$ would force $A=-iI$, outside $\mathbb Q(\zeta)$. Only $1,-2$ remain. For $h=4$ and odd $k$, the possibilities are $-2,-5,-8$.
+
+\head{Finite spectrum calculation}
+At $\zeta$, powers of $A$ are bounded over the discrete ring $\Z[\zeta]$, so all eigenvalues are roots of unity. The table lists all spectra under the stated filters, in twelfths of a turn. The final rows are used on page 5.
+\[
+\begin{array}{c|c|l}
+ h & |P(-1)|\ \text{tested} & \text{spectra, with actual absolute value}\\ \hline
+ 6&1,2 &(5,10,10,11):1,\quad(6,10,10,10):2\\
+ 4&2,5,8 &(5,6,10,11):2,\quad(3,9,10,10):2\\
+ 2&5,8,11,14 &(6,6,6,10):8\\
+ 0&8,11,14 &(3,6,6,9):8
+\end{array}
+\]
+For each order $r>1$ take all primitive exponents together, splitting by residue modulo three if $3\mid r$. These are the Galois orbits over $\mathbb Q(\zeta)$. Only $\varphi(r)\le8$ occurs, so $r\le128$ by $\varphi(r)^2\ge r/2$. Combine orbits to size four and sum $S$. The squared modulus contributed by an orbit is $\Phi_r(1)$ if split and $\Phi_r(1)^2$ otherwise. This gives the table by exact rational enumeration.
+\newpage
+
+\Sec{4. Excluding the boundary spectra}
+
+\head{Integral splitting}
+The form on page 4 at $\zeta$ takes norms in $3\Z$, since $\tr_{\mathbb Q(\zeta)/\mathbb Q}((1+\zeta)\Z[\zeta])\subseteq3\Z$. Every basis vector has minimal norm three and cannot split into two nonzero orthogonal lattice vectors. Adjacent pairings are nonzero. Hence no nontrivial integral orthogonal projector exists. Put $u=\zeta^{-1}$. The first $h=6$ spectrum and the first $h=4$ spectrum split off $x^2-u$ from $x-u$ and, when present, $x+1$. Both $u^2-u$ and $1-u$ are units. The second $h=4$ spectrum splits $x^2+1$ from $x-u$, as $u^2+1$ is a unit. B\'ezout gives the forbidden projectors since $A$ is unitary.
+
+\head{The remaining $h=6$ spectrum}
+Here $A$ has eigenvalues $-1,u,u,u$, so $\det(I-A)=-2$. By (1)--(2) we have $P(-1)=-2$ and $12\mid w$. The Temperley--Lieb trace decomposition on five strands gives
+\[
+ V=t^{w/2}\left(1+t^2+t^{-2}+(t+t^{-1})\tr A+\tr B\right),
+ \tag{4}
+\]
+where $B$ is the five-dimensional block. Indeed the three through-strand counts $5,3,1$ have weights $[6]/[2],[4]/[2],1$ in the normalized trace. The one-cup block is Burau after a diagonal change of basis. Thus $\tr B(\zeta)=2-3u$.
+
+For clarity, use the paired words $12|34|56,12|36|45,14|23|56,16|23|45,16|25|34$ with last endpoint auxiliary, and colors $c=(0,1,1,0,1)$. Generator $i$ acts on $e_j$ by $-te_j$ if $i,i+1$ are paired, else by $e_j+t^{c_j}e_l$ with $l$ the reconnected matching. At $t=-1$, $B$ embeds in $\bigwedge^2 A$ by the columns
+\[
+ -e_{13},\ -e_{14},\ e_{12}-e_{23},\ e_{24},\ e_{34}-e_{23},\qquad e_{ij}=e_i\wedge e_j.
+\]
+Direct multiplication verifies the four intertwining equations, and a maximal minor is a unit. Near $\zeta$, conjugate by $\operatorname{diag}(x^{c_j})$, $x^2=t$, and put $d=-x-x^{-1}$. The preserved real Gram matrix has diagonal $d^2$ and off diagonal $d$ for distinct colors, $1$ otherwise. Its leading minors at $d^2=3$ are $3,6,12,16,16$.
+
+Hence $B(\zeta)$ also has finite order. Modulo $1+\zeta$ all eigenvalues of $A$ reduce to $-1$, so those of $B$ reduce to one. Their orders are powers of three. Degree at most five allows $1,3,9$. A ninth-root orbit has size three and trace zero, impossible since $|2-3u|=\sqrt7>2$. The trace now forces $1,1,-u,-u,-u$.
+
+Let $D=t\partial_t$. In smooth orthonormal bases, $(DC)C^{-1}$ is Hermitian for $C=A,B$, with trace $w,2w$ respectively, since each generator has determinant $-t,t^2$ in the respective blocks. Each trace against an orthogonal spectral projector is real. Writing $A=uI-(1+u)P_A$ and $B=-uI+(1+u)P_B$ then gives $D\tr(A+B)=u[-w+(1+\zeta)r]$ for some real $r$. Differentiating (4) instead gives $-w/2-(2\zeta-1)(1+3u)$. Thus $(1+\zeta)r=w+5-(w/2+7)\zeta$, forcing $w=-8$, impossible. This proves $|h|\le4$ and even $|h|\le2$ for odd $k$, as required. \hfill$\square$
+
+\head{Genus three}
+If $w\ge6$ then $k=1$ and $w=6,8$. For $R=c<0$, (3) and the last rows leave $c=-1,-2,-3$ at six and $-1,-3$ at eight. For $c=-3$, $I-A$ has rank at most two modulo $2$ since $(A+I)^3=0$ there for $h=0$, while $A+I$ has rank one in characteristic zero for $h=2$. Its determinant derivative vanishes modulo two, contradicting (2) since $P(-1)=-8$, $P'(-1)=15$ and $Dz=\zeta-\zeta^{-1}$ is a unit modulo two. Only $(w,c)=(6,-1),(6,-2),(8,-1)$ remain.
+\newpage
+\Sec{5. The only remaining five-strand data through genus three}
+
+\head{Corollary 2.1}
+Suppose $K\ne\U$, $b(K)\le5$, $g(K)\le3$, $V_K=1$ and $s(K)\ge g(K)-1$. Then $b(K)=5$, $g(K)=3$, and up to mirroring the writhe on five strands is $8$. In particular $s=3$. In the variable $z=t+t^{-1}-2$ one must have
+\[
+ \boxed{\quad \Delta_K(t)=1-z^2(z+4),\qquad D_H=5,\qquad g_c\ge5.\quad}
+\]
+Here $D_H$ denotes half the maximal degree in the usual HOMFLY skein variable. More precisely write the HOMFLY polynomial as $\mathcal P(X,z)$ where $X=v^2$ and $z$ is the \emph{square} of the skein variable in $v^{-1}\mathcal P_+-v\mathcal P_-=\sqrt z\,\mathcal P_0$. All its columns are forced. In $\mathcal P=\sum_{i=2}^6 C_i(z)X^i$ they are
+\[
+\begin{aligned}
+ C_2&=z^4+9z^3+28z^2+35z+14,\\
+ C_3&=-z^5-12z^4-54z^3-112z^2-105z-36,\\
+ C_4&=z^5+12z^4+54z^3+113z^2+110z+39,\\
+ C_5&=-z^4-10z^3-34z^2-45z-20,\\
+ C_6&=z^2+5z+4.
+\end{aligned}
+\]
+
+\head{Proof}
+Theorem 2 excludes $g\le2$. For $g=3$ choose between $K$ and its mirror to realize $s$ and positively stabilize a minimal braid to five strands. Then $w-5\ge2$, so evenness gives $w\ge8$. The end of page 5 forces $w=8$ and $c=-1$. Morton--Franks--Williams restricts the exponents of $X$ to $2,3,4,5,6$. The Alexander specialization gives $\mathcal P(1,z)=1-z^2(z+4)$. The remaining four values are
+\[
+ \mathcal P(t^j,z)=1,\qquad j=-2,-1,1,2.
+\]
+For $j=\pm1$ this is the elementary skein specialization. For $j=\pm2$ it follows from $V=1$ and inversion of $t$. After division by $X^2$ this is ordinary interpolation of degree at most four at five distinct points in $\mathbb Q(t)$. The displayed columns satisfy all five equations by substitution and hence are unique. Both extreme columns are present, so the braid index is at least five. The degree and canonical genus claims now follow directly. \hfill$\square$
+
+\head{What this leaves}
+This is a necessary polynomial, with no realization asserted. A proof that this specific polynomial cannot be realized by a genus-three five-braid knot would finish the proposed inequality through genus three and braid index five. Conversely any such realization gives $V=1$ by specialization and $w=8$ by Morton--Franks--Williams. At arbitrary braid index the \draft{Whitehead}{four-column result, \S6} already gives the ordinary-genus inequality under its column hypothesis.
+
+\head{Measurements actually used}
+Theorem 2 itself needs only $|V(-1)|=1$, $[x^2]V(e^x)=0$, $V(\zeta)=1$ and $V'(\zeta)=0$. Only the last boundary spectrum requires the derivative. The interpolation here uses the full identity.
+\newpage
+\Sec{6. The range of the constant coefficient}
+
+\head{Theorem 3}
+Fix any $g\ge1$. For every $a\in\Z$ there is a strongly quasipositive knot of Seifert genus $g$ with $[t^0]V=a$. All have $s=2g-1$. For $g=1$ the examples are prime.
+
+\head{Conventions for doubles}
+Write $D_+(L,k)$ for the positive-clasp Whitehead double in integer framing $k$, with $D_+(\U,-1)$ the right trefoil. Let $J_n$ be reduced zero-framed colors indexed by dimension, $J_1=1$, $J_2=V$, $J_n(\U)=1$. Put $[r]=(t^{r/2}-t^{-r/2})/(t^{1/2}-t^{-1/2})$. Resolving the clasp and splitting the parallel pair into dimensions one and three gives
+\[
+ V_{D_+(L,k)}
+ =t^2+\frac{t(1-t)}{1+t}\big(1+t^{-2k}[3]J_3(L)\big)
+ =\frac{t(1+t^2)+(1-t^3)t^{-2k}J_3(L)}{1+t}.
+ \tag{5}
+\]
+This is also the first row of the transfer on pages 8--9. If $k\le\TB(L)$ the double is strongly quasipositive by \href{https://www.ndl.ethernet.edu.et/bitstream/123456789/25723/1/William\%20Menasco.pdf\#page=407}{Rudolph, \S4.102.4}. Stabilize a Legendrian representative to $tb=k$. The Legendrian positive double then has $tb=1$ by \href{https://sites.math.duke.edu/~ng/math/papers/main.pdf\#page=52}{Ng, Remark 5.2.2}. The plumbing gives genus at most one, hence exactly one by Bennequin. It is prime by genus additivity. Positive torus knots have $\TB=2g-1$ by \href{https://web.math.ucsb.edu/~bigelow/books/menascothistlethwaite.pdf\#page=166}{Etnyre--Honda}, and joining Legendrian fronts adds their $tb$ values plus one.
+
+\head{Construction}
+Write $g-1=h+e$ with $h$ even, $e=0,1$. Use $F=T(2,2h+1)$ summed with $e$ copies of $K_{5,0}$ from page 2. Set $B=t^{-h}V_F/(1+t)$ and $B_i=[t^i]B$. Then $B_0=1$, $B_1=-1$ and
+\[
+\begin{array}{c|ccc}
+ (B_3,B_4,B_6)&h=0&h=2&h\ge4\\\hline
+ e=0&(-1,1,1)&(-3,4,5)&(-3,4,6)\\
+ e=1&(0,-1,-1)&(-2,2,0)&(-2,2,1)
+\end{array}
+\]
+Indeed $t^{-h}V_{T(2,2h+1)}=1+\sum_{i=2}^{2h+1}(-t)^i$ and $V_{K_{5,0}}=1+t^3-t^4+O(t^7)$.
+
+Let $N=6g+7$ and take $L$ to be a sum of $p-\ell$ copies of $T(2,N)$ and $\ell$ copies of $T(3,N)$, $p\ge1$, $0\le\ell\le p$. Put $G=g(L)$ and $k=G+(h+r)/2$ for $r=4,6$. Then $k\le 2G-1$. The knot $D_+(L,k)\# F$ has the promised genus and positivity. By \arxiv{math/0403224}{Morton's formula as in Hikami, (5)}, for $a=2,3$,
+\[
+ [3]J_3(T(a,N))=t^{(a-1)N}[2a+1]-t^{(a+1)N}[2a-1]+t^{2aN}.
+\]
+Thus $t^{-(a-1)(N-1)}J_3$ agrees with $(1-t^{2a+1})/(1-t^3)$ through degree six. By (5) and multiplicativity the desired coefficient is
+\[
+ [t^r]\frac{B(1-t^5)^{p-\ell}(1-t^7)^\ell}{(1-t^3)^{p-1}}
+ =\begin{cases} B_4+1-p&r=4,\\
+ B_6+(p-1)B_3+\binom p2+p-\ell&r=6.
+ \end{cases}
+\]
+The first line covers everything up to $B_4$. In the second, interval starts advance by $p+B_3$, between one and $p$ for $p\ge1-B_3$. At $p=1-B_3$ the start is $B_6-\binom{-B_3}{2}\le B_4+1$ in all six entries. Hence there is no gap. \hfill$\square$
+\newpage
+
+\Sec{7. Arbitrarily long agreement with the unknot}
+
+\head{Theorem 4}
+Fix $d\ge1$ and any finite set of roots of unity. Let $D=2^d$ and choose any positive even $k$ divisible by their orders. Define
+\[
+ N=1+k(D+1),\qquad W_0=D_+(T(2,N),k),\qquad W_i=D_+(W_{i-1},0)\quad(1\le i\le d).
+\]
+Then $W_d$ is a prime strongly quasipositive knot with $g=1$, $s=1$, $\Delta=1$, and
+\[
+ \boxed{\quad V_{W_d}\in1+t\Z[t],\qquad
+ V_{W_d}(e^x)=1+3k(-4)^d x^{d+2}+O(x^{d+3}).\quad}
+\]
+It has value one at every prescribed root. All unframed finite-type invariants of order at most $d+1$ agree with those of the unknot. More precisely, at every color
+\[
+ \min\deg_t J_{n+1}(W_d)=-k4^d n(n-1),\qquad \text{lowest coefficient }1.
+ \tag{6}
+\]
+
+\head{Proof of the geometric and degree claims}
+We have $N-2=\TB(T(2,N))\ge k$. Page 7 gives the geometric assertions successively, since each double has $\TB=1$. The plumbing matrix $\left(\begin{smallmatrix}-1&1\\0&k\end{smallmatrix}\right)$ gives $\Delta_{D_+(L,k)}=1-kz$ in the variable of (1), so the last double has $\Delta=1$.
+
+We give the transfer details since the sign and the framing affect the leading power. For any knot $L$ the positive clasp has
+\[
+ J_{n+1}(D_+(L,k))=\sum_{j=0}^n L_{nj}(t)t^{-k j(j+1)}J_{2j+1}(L),
+ \qquad \operatorname{ord}_{t=0}L_{nj}=n-j .
+ \tag{7}
+\]
+Use \arxiv{1811.11673}{Baker--Motegi--Takata, Proposition 2.10 and (2.17)--(2.18)}, mirroring their negative clasp with $\omega=1$, $\tau=-k$ and $q=t^{-1}$, and using the mirrored companion. Their two indices are $i,j$ here. After removing the companion and the framing and dividing by $\langle n\rangle$, the negative of the maximum $q$-degree for a summand is
+\[
+ n-j+i^2+\tfrac12 a(a+1),\qquad a=\max(i+j-n,0).
+\]
+The minimum for fixed $j$ is unique at $i=0$. Also the lowest coefficient of $L_{nn}$ is one by using $L=\U,k=0$. This argument requires no eventual quadratic-degree hypothesis. The color-two row is (5).
+
+Two-strand fusion, or the same \arxiv{math/0403224}{torus formula}, gives
+\[
+ [2j+1]J_{2j+1}(T(2,N))
+ =\sum_{l=0}^{2j}(-1)^l[2l+1]t^{(2j(j+1)-l(l+1)/2)N}.
+ \tag{8}
+\]
+The smallest term comes from $l=2j$, giving reduced degree $j(N-1)$ with coefficient one. Follow a path in (7) from $n$ through the $d$ untwisted steps and the final framed step. Each row $a$ chooses $b\le a$ and the next row is $2b$. If the last choice is $j$, then $0\le j\le Dn$, and the path valuation is
+\[
+ \sum_{\text{rows}}(a-b)+j(N-1)-kj(j+1)=\sum_{\text{rows}}(a-b)+kj(D-j).
+\]
+The concave quadratic takes its minimum at $Dn$ for $n\ge1$, with an endpoint tie only at $n=1$. Only the path taking every maximal choice has zero sum of row costs. This proves (6), including the coefficient. Color one is immediate.
+\newpage
+
+\Sec{8. Finite-type invariants and exact root evaluations}
+
+\head{Finite-type agreement}
+Pullback by $L\mapsto D_+(L,0)$ lowers order by at least one for invariants of order $r\ge1$. To see this, take an $r$-fold crossing difference on $L$. At each of the $r$ disjoint sites, the two satellite tangles differ by crossing changes. Correct for blackboard framing locally, assigning the inverse writhe contribution to each site in the parallel. Thus the two choices at a site are independent of the other sites and have the same endpoint pairing. One crossing change at the clasp unknots the double for every choice. Subtract this constant family before taking the difference. Telescoping at each site now gives a sum of $(r+1)$-fold crossing differences, all zero. After $d$ pullbacks an invariant of order $\le d+1$ has order at most one and is constant on unframed knots. Since the untwisted operation fixes the unknot, this proves the claimed agreement.
+
+\head{Exact first difference}
+Use $t=e^x$. The order-two expansion of the reduced colors gives
+\[
+ J_m(W_0)=1+k(m^2-1)x^2+O(x^3),
+\]
+by the \arxiv{math/0508100}{cyclotomic expansion} and $[x^2]V=-3P'(0)$. Indeed the order-two term is a multiple of $m^2-1$ and color two fixes it. For an untwisted double the change from the unknot in color $m$ is a sum over $1\le i<m$ of
+\[
+ \frac{(-1)^i q^{i(i+1)/2}(1-q)}{\prod_{a=i+1}^{2i+1}(1-q^a)}
+ H_i(y_m)\sum_{l=0}^i a_{il}[2l+1](J_{2l+1}(L)-1),\qquad q=t^{-1},
+\]
+where $y_m=t^m+t^{-m}$, $H_i(y)=\prod_{a=1}^i(y-y_a)$ and $H_i(y_m)=\sum_l a_{il}\sum_{b=-l}^l t^{bm}$. This is the \draft{escape}{Whitehead transfer, \S2}, with sign fixed by (5), from the \href{https://www.impan.pl/shop/en/publication/transaction/download/product/88321}{Beliakova--Blanchet--L\^e formula, \S1.4}. The monic character expansion gives regular $a_{il}$ with $a_{ii}=1$. The prefactor times $H_i$ has order $i$. For $i=1$ it starts with $-(m^2-1)x/6$. Thus an input beginning with $c(m^2-1)x^r$ yields $-4c(m^2-1)x^{r+1}$, using $[3](3^2-1)|_{t=1}=24$. Induction proves the displayed expansion on page 8. In particular $V\ne1$.
+
+\head{Evaluation without poles}
+View the entire iterated pattern inside the solid torus around the original torus knot. In the annular Kauffman bracket skein, the zero-framed untwisted pattern expands in the even Chebyshev colors $S_{2j}$ with Laurent polynomial coefficients in the bracket variable. Indeed smoothing gives powers of the core of even parity by winding zero, and the change to the monic Chebyshev basis is integral triangular. Twisting the solid torus $k$ times multiplies $S_{2j}$ by $t^{-kj(j+1)}$. No correction to the pattern framing is needed since its winding number is zero. In evaluating the pattern, $S_{2j}$ contributes the unreduced left side of (8).
+
+At any prescribed root, $k\equiv0$ and $N\equiv1$ modulo its order. All exponents in (8) are integral, so the unreduced bracket equals the case $k=0,N=1$, an unknot. The common unknot factor is nonzero unless $t=-1$. At $-1$ the determinant is one and the sign is positive since $V(-1)\equiv V(1)-2V'(1)=1\bmod4$. This finishes Theorem 4. \hfill$\square$
+
+\head{Scope and verification}
+Run \texttt{python3 JVP\_Seifert\_check.py} with SymPy and assertions enabled. It checks the braid certificates, spectrum table, matrix identities, five HOMFLY specializations, interval arithmetic and sample double polynomials. The general arguments are above. No priority claim is made. None of these finite tests supplies the missing implication from polynomial unity at arbitrary braid index.
+\end{document}

@@ -4,6 +4,26 @@
 
 [Assessment and proofs (PDF)](JVP_detection.pdf) · [LaTeX source](JVP_detection.tex) · [Exact arithmetic verifier](JVP_rational_check.py)
 
+## Seifert genus and the constant Jones coefficient
+
+[Proofs (PDF)](JVP_Seifert_genus.pdf) · [TeX](JVP_Seifert_genus.tex) · [Exact checks](JVP_Seifert_check.py)
+
+**Ordinary Seifert genus cannot replace canonical genus in the coefficient test.** Write $s(K)=\max\{\overline{\mathrm{sl}}(K),\overline{\mathrm{sl}}(\overline K)\}$ and let $g$ be Seifert genus. The positive band closure $a_{13}a_{25}a_{14}a_{36}a_{15}a_{26}a_{24}$ on six strands has $g=s=1$, $\Delta=1$ and $[t^0]V=1$, yet $V\ne1$. Proposition 1 gives prime five- and six-strand families of unbounded genus. Theorem 3 shows that **every integer** occurs as $[t^0]V$ at each fixed $g\ge1$ among strongly quasipositive knots with $s=2g-1$.
+
+**What survives for the full Jones polynomial (Theorem 2).** For a five-braid knot with $V=1$, writhe $w$ and Levine–Tristram signature $\sigma$ at $e^{\pi i/3}$,
+
+$$
+|w|\le 3|\sigma|+4-2\big((|\sigma|/2)\bmod 2\big).
+$$
+
+For braid index at most five, $\sigma=0$ forces $s\le-1$ under Jones unity. This proves the proposed $s\le g-2$ for nontrivial Jones units of genus at most two in that braid range. It also gives Jones detection for strongly quasipositive knots and their mirrors with braid index at most five and genus at most three.
+
+**One polynomial remains through genus three (Corollary 2.1).** A nontrivial Jones unit violating $s\le g-2$ with braid index at most five and $g\le3$ would have braid index five, genus three and, up to mirror, writhe eight. Its Alexander polynomial must be $1-z^2(z+4)$ for $z=t+t^{-1}-2$. Page 6 specifies all five HOMFLY columns. Realizability and the general implication from $V=1$ remain open here.
+
+**Finite data (Theorem 4).** Given any order cutoff and finite set of roots of unity, prime strongly quasipositive genus-one examples have $\Delta=1$, $V\in1+t\mathbb Z[t]$, the unknot's finite-type invariants through that cutoff and value one at every prescribed root. The first nonzero Jones Taylor coefficient is computed explicitly. These examples all have $V\ne1$.
+
+Run `python3 JVP_Seifert_check.py` with Python 3.10 or later, SymPy and assertions enabled. It checks the two braid families' recurrence certificates and initial values, the spectrum table and matrix identities, all five HOMFLY specializations, the interval calculation and sample iterated doubles.
+
 ## Detection by a single coefficient and by local braid replacements
 
 [Proofs (PDF)](JVP_detection_bounds.pdf) · [TeX](JVP_detection_bounds.tex) · [Exact checks](JVP_local_check.py)
