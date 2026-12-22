@@ -1,0 +1,1143 @@
+\documentclass[11pt,reqno,oneside]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype,fancyhdr,xcolor}
+\usepackage[a4paper,left=24mm,right=24mm,top=24mm,bottom=25mm,headheight=15pt,headsep=9mm,footskip=11mm]{geometry}
+\definecolor{ink}{HTML}{192F49}
+\definecolor{sea}{HTML}{006959}
+\usepackage[colorlinks=true,urlcolor=sea,linkcolor=sea,citecolor=sea,pdftitle={Asymptotic detection of Jones-trivial knots}]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\U}{\bigcirc}
+\newcommand{\R}{\mathbb Q[[h]]}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\SL}{\operatorname{sl}}
+\newcommand{\ord}{\operatorname{ord}_h}
+\newcommand{\repo}[2]{\href{https://github.com/crypsis3301/Jones-Vassiliev-Polynomial/blob/7324b0bb5912f037440ea0c8569ceb6d069551ad/#1}{#2}}
+\newcommand{\head}[1]{\par\medskip\noindent{\bfseries\color{ink}#1.}\enspace}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{sea} JONES--VASSILIEV POLYNOMIAL}
+\fancyhead[R]{\small\sffamily\color{ink} Research note \enspace / \enspace 22 December 2026}
+\fancyfoot[L]{\sffamily\footnotesize\repo{Detection_1/README.md}{Companion results at revision 7324b0b}}
+\fancyfoot[R]{\sffamily\small\bfseries\color{ink}\thepage}
+\linespread{1.105}
+\setlength{\parskip}{3pt}
+\raggedbottom
+\begin{document}
+\thispagestyle{fancy}
+\begin{center}
+{\sffamily\bfseries\LARGE\color{ink}Asymptotic detection of Jones-trivial knots\par}
+\vspace{5pt}
+{\sffamily\large All signed Whitehead iterates and the population of rooted diagrams}
+\end{center}
+\smallskip
+Use reduced zero-framed colors $J_1=1$, $J_2=V$, $J_n(\U)=1$.
+A \emph{Jones unit} is a knot $K$ with $V_K=1$. For a word $w$ in the signs
+$+,-$, write $K_w$ for the successive untwisted Whitehead doubles in
+reading order, starting with $K_\varnothing=K$. Along a fixed infinite
+sequence we abbreviate $K_{w|k}$ to $K_k$. The clasp signs may be chosen
+arbitrarily. Both patterns send $\U$ to $\U$.
+
+\section{Results and quantifiers}
+\begin{theorem}\label{main}
+Let $K,L$ be any knots. If their colored towers agree, then
+$V_{K_w}=V_{L_w}$ for every word. Otherwise, write the first nonzero
+term of $J_n(K;e^h)-J_n(L;e^h)$ as $h^{r_0}p_0(n)$, with
+$\deg p_0=2d_0$. Let $D$ be the analogous half-degree after one step,
+independent of the first sign. Then
+\[
+ \boxed{\quad
+ \#\{w: |w|\ge1,\ V_{K_w}=V_{L_w}\}\ \le\ 2\max(2D-3,0).
+ \quad}
+\]
+Here $D\le d_0$, with $D\le d_0-1$ if $V_K=V_L$.
+Along each infinite sequence there are integers $\delta\ge1$ and $b$
+such that eventually the first nonzero term of $V_{K_k}-V_{L_k}$ has
+order $\delta k+b$ and the absolute coefficient grows by the exact factor
+$4^\delta\delta!$ per step. At most $D-1$ sequences have $\delta>1$.
+\end{theorem}
+
+\head{An individual Jones unit}
+Set $L=\U$. Either all colors are one and all words return one, or
+\emph{every} sufficiently long word detects $K$, uniformly in the signs.
+A finite bound on the number of returns does not specify the last possible
+depth. If $\Delta_K\ne1$, the total number of nonempty words returning one
+is at most $2\max(2g(K)-7,0)$. Theorem~\ref{invert} and Proposition~\ref{cutoff} give a different,
+effective test using all sign prefixes at one depth, even for $\Delta_K=1$.
+
+\head{An asymptotic gap for every knot}
+Average the largest absolute coefficient of $V_{K_w}-1$ over words of
+length $k$. This average is identically zero for a trivial colored
+tower. Otherwise the lower limit of its $k$th root is at least
+$1+\cos(\pi/7)>1.9009$ (Theorem~\ref{normgap}).
+
+\head{All Jones units as a population}
+Take the uniform distribution on rooted $n$-crossing diagrams conditioned
+on $V=1$. The following alternative is proved in Section~\ref{pop}.
+If even one Jones unit has a nontrivial color, then
+\[
+ \Pr\{\ V_{K_w}\ne1\ \text{for every nonempty word }w\ \}
+       =1-O(n^{-1/2}).
+\]
+Already one double detects with exponentially small failure probability.
+With probability $1-O(n^{-1/2})$ the mean height is at least
+$e^{\eta(n+k)}$ simultaneously at all $k\ge1$ for some $\eta>0$.
+If there is no such example, all Jones units have trivial towers.
+This is a statement about diagrams, with crossing choices and curls
+allowed. It gives no distribution on prime knot types.
+
+\head{What remains}
+A nontrivial knot with all colors one would elude every one of these
+polynomial tests. Sections~\ref{growth}--\ref{sec:scan} give rank growth
+and a local test with exponentially small population error using additional
+Khovanov data. Existence of a nontrivial Jones unit and detection by the
+full colored tower both remain open in this argument.
+
+\newpage
+\section{One step and its leading term}\label{step}
+Work in $R=\R$, $q=e^h$, $[n]=\sinh(nh/2)/\sinh(h/2)$. Write
+\[
+ y_n=q^n+q^{-n},\quad H_i(y)=\prod_{a=1}^i(y-y_a),\quad
+ X_i(n)=h^{-2i}H_i(y_n),\quad X_i^0(n)=\prod_{a=1}^i(n^2-a^2).
+\]
+For $f(n)=J_n(K)-J_n(L)$, Habiro's cyclotomic expansion
+\cite[(11)--(12)]{GL} gives
+\begin{equation}\label{coords}
+ f(n)=\sum_{j\ge1}c_jX_j(n),\qquad c_j\in h^{2j}R.
+\end{equation}
+Here $X_j(n)$ vanishes for $n\le j$ and has constant term $X_j^0(n)$.
+The expansion is triangular with unit diagonal at $n=j+1$.
+If $f\ne0$ let $r=\min\ord c_j$ and $s=\max\{j:\ord c_j=r\}$.
+Then $p=[h^r]f$ is an even polynomial of degree $2s\le r$, with $p(1)=0$.
+More generally $[h^a]f$ is even of degree at most $a$ by expanding
+$H_i(y_n)$. Set $\ord 0=\infty$.
+
+\head{The two transforms}
+Following \cite{Prev}, expand in the monic odd-color characters
+\[
+ H_i(y_\mu)=\sum_{\ell=0}^i a_{i\ell}\frac{[(2\ell+1)\mu]}{[\mu]},
+ \qquad L_i f=\sum_{\ell=0}^i a_{i\ell}[2\ell+1]f(2\ell+1).
+\]
+The characters are $\sum_{b=-\ell}^\ell q^{b\mu}$. Thus $a_{ii}=1$
+and $a_{i\ell}$ is even in $h$. After one sign $\epsilon=\pm1$,
+\begin{equation}\label{transfer}
+ c'_i=h^i u_i^\epsilon L_i f,\qquad
+ u_i^+=h^i\frac{(-1)^i q^{i(i+1)/2}(1-q)}
+ {\prod_{a=i+1}^{2i+1}(1-q^a)},\qquad u_i^-(h)=(-1)^iu_i^+(-h).
+\end{equation}
+Indeed the Whitehead link reduced at both colors has summands
+$h^{-i}u_i^+ H_i(y_n)H_i(y_\mu)$ \cite[\S1.4]{BBL}.
+Pairing with axis color $\mu$ sends core color $m$ to $[m\mu]/[\mu]$
+\cite[\S6.3.2]{Hab}. Embedding along $K$ evaluates that core as
+$[m]J_m(K)$. Subtracting the evaluation on $L$ removes the constant row.
+Reflection inverts $q$ in the pattern. We name the signs here by
+\eqref{transfer}, allowing a global interchange with diagram conventions.
+In particular $u_i^\epsilon(0)=\epsilon^i i!/(2i+1)!$.
+
+\begin{lemma}\label{drop}
+Let $m$ be least positive with $p(2m+1)\ne0$. The new difference
+is nonzero and its two indices, independent of the sign, satisfy
+\[
+ 1\le s'\le r'-r\le m\le s.
+\]
+If $s'=s$, then $p(n)=A\prod_{a=1}^s(n^2-(2a-1)^2)$ with $A\ne0$.
+In this case $p(2)\ne0$ and $[n^{2s}]p'=\epsilon^s4^s s! A$.
+\end{lemma}
+\begin{proof}
+Count roots in $n^2$, including $1$. Row $i$ has order at least $r+i$,
+and row $m$ has order exactly $r+m$ by triangularity. The signs multiply
+each row by units. Equality $s'=s$ forces $m=s$, giving all $s$ roots.
+The top coefficient of $p'$ is
+$\epsilon^s s!\,p(2s+1)/(2s)!$, and the product at $2s+1$
+equals $4^s(2s)!$.
+\end{proof}
+
+\newpage
+\section{Counting all branches at once}
+The single-sequence argument in \cite{Prev} gives a bound along each
+path. Infinitely many exceptional words on distinct paths would evade
+such a bound. We count the two children of each prefix together.
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+If the towers agree, apply \eqref{transfer}. Otherwise label each prefix
+$v$, including the empty one, by $s_v$, the common half-degree
+\emph{after} appending either sign. Thus $s_\varnothing=D$. For $s=s_v$
+the two leading polynomials at $v+$ and $v-$ are
+\[
+ p^\pm(n)=\sum_{i=1}^s(\pm1)^i C_i X_i^0(n),\qquad C_s\ne0,
+\]
+by the unit constants in \eqref{transfer}. Write $m_\pm$ for their
+first nonzero odd nodes as in Lemma~\ref{drop}. We claim
+\begin{equation}\label{weight}
+ (s_{v+}-1)+(s_{v-}-1)
+ \le (m_+-1)+(m_--1)\le s_v-1 .
+\end{equation}
+Interchange the polynomials if necessary so that $a=m_+-1\ge b=m_--1$.
+Both vanish at $3,5,\ldots,2b+1$. At $2\ell+1$ all indices above $2\ell$
+drop out. Inducting from $\ell=1$, the two signs give independent
+equations for $C_{2\ell-1},C_{2\ell}$, which therefore vanish
+(pad the list by zeros). Thus $p^+$ vanishes at $1,2,\ldots,2b+1$,
+and at $2b+3,2b+5,\ldots,2a+1$. This gives $1+a+b\le s$ distinct
+roots in $n^2$, proving \eqref{weight}.
+
+Put $F(s)=\max(2s-3,0)$. At every prefix,
+\[
+ F(s_{v+})+F(s_{v-})\le F(s_v).
+\]
+If both children exceed one, \eqref{weight} gives a saving of at least
+one. If at most one exceeds one, monotonicity suffices, with strict
+saving whenever both are smaller than $s_v>1$.
+
+A vanishing leading ordinary term $p^\pm(2)=0$ requires $C_1=0$,
+so both signs vanish there and $s_v>1$. By Lemma~\ref{drop} neither
+child can retain degree $s_v$. Summing the savings down to arbitrary
+finite depth bounds the number of these prefixes by $F(D)$.
+Each accounts for at most two words. Exact equality of ordinary
+polynomials requires this leading vanishing. At the input itself
+$V_K=V_L$ implies $p_0(2)=0$, giving $D<d_0$.
+
+On a path the positive integer half-degree stabilizes at some $\delta$.
+Thereafter Lemma~\ref{drop} gives order increment $\delta$ and the
+same polynomial shape with the stated factor at every step. Evaluating
+at $2$ preserves that factor in absolute value. Finally \eqref{weight}
+bounds the number of prefixes with label above one at every level
+by $D-1$. Any finite collection of distinct infinite sequences
+eventually has distinct prefixes, proving the exceptional sequence bound.
+\end{proof}
+
+\head{Random signs}
+At depth $k\ge1$, the chance that the half-degree has not reached one
+is at most $(D-1)2^{1-k}$ for independent fair signs. After reaching
+one, every continuation has ordinary order increasing exactly by one
+per step. Yet every word of depth $k$ gives agreement through order
+$r_0+k-1$. Fixed Taylor precision eventually loses the distinction.
+
+\newpage
+\section{Reconstruction at a single depth}\label{binary}
+\begin{theorem}\label{invert}
+Fix $k\ge1$. Use the $2^{k-1}$ ordinary polynomials at depth $k$
+with a prescribed last sign. They determine, and are determined by,
+\[
+                  J_3(K),J_5(K),\ldots,J_{2^k+1}(K).
+\]
+To recover these colors through Taylor order $R_0$, it suffices to
+observe through order $R_0+2^k-1$. When $\lfloor R_0/2\rfloor\le2^{k-1}$
+this recovers every color through order $R_0$.
+\end{theorem}
+\begin{proof}
+Subtract the unknot. The last step recovers the preceding third color at
+a loss of one order since
+\begin{equation}\label{firststep}
+ V_{W_\epsilon(K)}-1=P_\epsilon(q)(J_3(K)-1),\qquad
+ P_+(q)=\frac{(q-1)[3]}{q(1+q)},\quad P_-(q)=P_+(q^{-1}).
+\end{equation}
+Now suppose the first $M$ odd colors above one are available on each
+of two siblings. Recover the $2M$ unknowns $h^i L_i f$ at their parent.
+For node $2m+1$, $1\le m\le M$, \eqref{transfer} gives two rows
+$X_i(2m+1)u_i^\pm$, zero past $i=2m$. The diagonal block on
+$i=2m-1,2m$ is invertible modulo $h$ since both entries in the first
+row are nonzero and the second changes just the odd sign.
+Block substitution costs no precision. Dividing by $h^i$ costs at most
+$2M$ orders and the $L_i$ system has unit diagonal entries $[2i+1]$.
+The losses sum to $1+2+\cdots+2^{k-1}=2^k-1$.
+All steps are also exact with full series, which determine the Laurent
+polynomials uniquely. The forward implication follows from the same
+row cutoffs. For the last assertion interpolate in $n^2$ at these odd
+nodes and at $n=1$ using \eqref{coords}.
+\end{proof}
+
+\head{Alexander and genus consequences}
+Let $\Delta_K=\sum_{j=0}^{g} a_{2j}(t+t^{-1}-2)^j$ be symmetric,
+$a_0=1$, $g=g(K)$. If $\Delta_K\ne1$ let $b$ be the first positive
+index with $a_{2b}\ne0$. By Melvin--Morton--Rozansky
+\cite[Thm.~1.2]{GL}, the coefficient of $n^a h^a$ in $J_n(K;e^h)$
+is $[z^a]\Delta_K(e^z)^{-1}$. Hence $r_0\le 2b$ and $d_0\le b$ for
+comparison with $\U$. If $V_K=1$, then $|\Delta_K(-1)|=1$ and
+$\Delta_K(-1)\equiv1\bmod 4$, so $b\le g-1$. This proves the genus
+bound on page one. In particular $g\ge3$, and for $g=3$ every nonempty
+word detects and has ordinary order $4+|w|$ after subtracting one.
+
+For a Jones unit of genus at most $G\ge3$, a single level with
+$2^{k-1}\ge G-2$ and ordinary jets through $2(G-1)+2^k-1$ suffices
+to decide $\Delta_K=1$. Indeed the known ordinary node $2$ gives
+one extra interpolation value. The diagonal determines all the
+$a_{2j}$ through $j=G-1$, and evaluation at $-1$ fixes the final one.
+On the class $\deg_t\Delta_K=g(K)$ this is an unknot test.
+\newpage
+\section{A universal gap in the size of one coefficient}\label{gap}
+Write $H(Q)=\max_i|[q^i]Q|$, with $H(0)=0$, and
+$\|Q\|_1=\sum_i|[q^i]Q|$. For $k\ge1$ define
+\[
+ A_k(K,L)=2^{-k}\sum_{|w|=k}H(V_{K_w}-V_{L_w}),\qquad
+ D(q)=(1+q^3)(q^4-1),\qquad \Lambda=\tfrac12\max_{|q|=1}|D(q)|.
+\]
+\begin{theorem}\label{normgap}
+If the colored towers agree then $A_k=0$ for all $k$. Otherwise
+\[
+ \boxed{\qquad \liminf_{k\to\infty} A_k(K,L)^{1/k}
+       \ \ge\ \Lambda\ \ge\ 1+\cos(\pi/7)>1.9009 .\qquad}
+\]
+The same lower bound holds if the maximum defining $H$ is restricted
+to exponents $|i|\le 7k$, or if either last sign is prescribed, or both.
+\end{theorem}
+\begin{proof}
+Write $Z_v=J_3(K_v)-J_3(L_v)$. The two-clasp identity is
+\begin{equation}\label{simple}
+                   D(q)Z_v=q^6 Z_{v+}-q Z_{v-}.
+\end{equation}
+Indeed at $n=3$ in \eqref{transfer} only rows $i=1,2$ occur.
+Their negative-to-positive ratios are $-q^2$ and $q^5$ by inverting
+$q$ in each prefactor. The positive first row is $q^{-3}(q^4-1)Z_v$
+since $H_1(y_3)=q^{-3}(1-q^2)(1-q^4)$. Subtraction eliminates row two.
+
+Fix either last sign $\epsilon$. Put
+$F_v=V_{K_{v\epsilon}}-V_{L_{v\epsilon}}=P_\epsilon Z_v$ by
+\eqref{firststep}. The two last-sign choices differ by a signed
+monomial, so their unrestricted heights coincide. If the towers
+differ, some $F_u\ne0$ by Theorem~\ref{main}. Put $a=|u|$ and
+$l=k-1-a\ge0$. Iterating \eqref{simple} gives
+\begin{equation}\label{iterate}
+ D^l F_u=\sum_{|v|=l}(-1)^{l-b(v)}q^{l+5b(v)}F_{uv},
+ \qquad b(v)=\#\{\text{positive signs in }v\}.
+\end{equation}
+Taking one coefficient attaining the height on the left gives
+$A_k\ge2^{-a-l}H(D^l F_u)$. In fact if $F_u$ has exponents in
+$[-B,B]$, every coefficient used on the right has index in
+$[-B-6l,B+6l]$, inside the claimed window for large $k$.
+
+The product on the left has at most $2B+7l+1$ possible exponents.
+At every $|z|=1$ with $F_u(z)\ne0$ its height is at least
+$|D(z)|^l|F_u(z)|/(2B+7l+1)$. Take lower limits of $k$th roots and
+then the supremum over $z$, avoiding finitely many zeros. On writing
+$z=e^{i\theta}$, the base is $|\sin(7\theta/2)+\sin(\theta/2)|$.
+Take $\theta=5\pi/7$. The zero case follows from \eqref{transfer}.
+\end{proof}
+
+\head{Interpretation}
+With $L=\U$, subexponential mean height forces equality of the entire
+colored tower with that of the unknot. The lower bound uses only a
+linear range of coefficients at each depth, even though diagrams of
+the iterates may grow exponentially. An exponential mean alone gives
+no probability-one lower bound on individual words.
+
+\newpage
+\section{Growth on individual sequences}
+A large average by itself cannot select a single consistent sequence.
+A Fourier estimate supplies one. Here $K,L$ have different towers.
+Use $F_v$ from Section~\ref{gap} with a fixed last sign. Its height
+equals the height obtained with either last sign.
+
+\begin{theorem}\label{rayheight}
+For each $1<\lambda<\Lambda$, every prescribed finite prefix extends
+to an infinite sequence such that, at every sufficiently large $k$,
+\[
+                       H(V_{K_k}-V_{L_k})\ge \lambda^k .
+\]
+\end{theorem}
+\begin{proof}
+By Lemma~\ref{drop} the towers still differ after the prescribed
+prefix. Extend it to $u$ with $F_u\ne0$ by Theorem~\ref{main}.
+Choose $2\lambda<r<2\Lambda$. On the unit circle choose a smooth
+function $\phi$ supported in the open set $|D|>r$ with
+$\int\phi F_u\ne0$, using normalized angular measure. For instance
+multiply $\overline{F_u}$ by a nonnegative bump on an arc where
+$F_u$ does not vanish.
+
+For a Laurent polynomial $Q$ and $j\ge0$, set
+\[
+ T_j(Q)=\sup_{a\in\Z}\left|\int\phi(z)D(z)^{-j}z^aQ(z)\right|.
+\]
+The integrand is extended by zero away from the support of $\phi$.
+Multiplication by a Laurent monomial does not change $T_j$.
+Equation \eqref{simple} gives
+\[
+ T_j(F_v)\le T_{j+1}(F_{v+})+T_{j+1}(F_{v-}).
+\]
+Starting at $u$, choose the larger child each time. For the resulting
+prefix $v$ of length $|u|+j$ one has $T_j(F_v)\ge2^{-j}T_0(F_u)>0$.
+
+Put $g=\phi D^{-j}$. Cauchy--Schwarz with the summable weights
+$(1+m^2)^{-1}$ and Parseval for $g$ and its angular derivative give
+\[
+ \sum_{m\in\Z}|\widehat g(m)|
+ \le C(\|g\|_2+\|g'\|_2)\le C_\phi(1+j)r^{-j}.
+\]
+Every coefficient of $gQ$ is bounded by this sum times $H(Q)$.
+Consequently $H(F_v)\ge c(r/2)^j/(1+j)$ with $c>0$.
+The actual next sign gives the same height, proving the assertion
+at depth $k=|u|+j+1$ since $r/2>\lambda$.
+\end{proof}
+
+\begin{corollary}\label{baire}
+In the product topology a dense $G_\delta$ set of sign sequences has,
+for every $1<\lambda<\Lambda$, upper asymptotic density one of depths
+satisfying $H(V_{K_k}-V_{L_k})\ge\lambda^k$.
+\end{corollary}
+\begin{proof}
+For each threshold $\lambda$, positive integer $m$ and lower cutoff
+$N_0$, require that for some $N\ge N_0$ the proportion of successful
+depths through $N$ exceed $1-1/m$. This is open since it is witnessed
+by a finite prefix. Theorem~\ref{rayheight} makes it dense. Apply
+Baire's theorem over all $m,N_0$ and a sequence $\lambda\uparrow\Lambda$.
+\end{proof}
+This is a topological statement. It does not give an almost-sure
+growth rate for independent fair signs.
+\newpage
+\section{A finite cutoff even when the Alexander polynomial is one}
+A tower identity can be decided for a given diagram using a certified
+recurrence. The number of colors needed depends on that recurrence.
+We give the cutoff explicitly to distinguish this test from waiting
+indefinitely for a first nonunit color.
+
+\begin{proposition}\label{cutoff}
+Let $v=q^{1/4}$ and $F(m)=[2m+1](J_{2m+1}(K)-1)$. Take any
+nonzero homogeneous recurrence
+\[
+ \sum_{i=0}^a P_i(v,v^m)F(m+i)=0\qquad(m\ge m_0\ge1)
+\]
+with Laurent polynomial coefficients and $P_a(v,M)\ne0$. Let $S$ be the
+span of the $v$-exponents in $P_a$ before substituting for $M$. Put
+$B=\max(1,a+\max(m_0-1,S))$. Then the following are equivalent.
+\begin{enumerate}
+\item All reduced Jones colors of $K$ are one.
+\item At a fixed $k$ with $2^{k-1}\ge B$, every ordinary polynomial of
+Theorem~\ref{invert} is one.
+\item At that same depth all those polynomials equal one through
+order $12cB^2+2^k-1$, where $c$ is the crossing count of a diagram of $K$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+If $m>S$, distinct monomials $v^uM^b$ in $P_a$ cannot collide after
+substitution, since $u+mb=u'+mb'$ would force $b=b'$ and $u=u'$.
+Thus zeros through $B$ propagate by induction. All odd nodes determine
+every Taylor coefficient by even polynomiality, hence the whole tower.
+
+For precision, put the diagram in zero blackboard framing using at most
+$c$ curls. In the Chebyshev expansion of color $n$ each parallel has
+$m\le n-1$ strands and $C\le2cm^2$ crossings. A complete smoothing
+has at most $m+C$ circles. In the bracket with a circle valued
+$-A^2-A^{-2}$, the absolute exponents are bounded by $3C+2m$.
+The unreduced polynomial is an integral linear combination of these
+brackets up to the conventional sign. Dividing by $[n]$ removes
+$2(n-1)$ at each end in the $A$ variable. Since $q=A^{-4}$,
+all exponents of $J_n$ have absolute value at most
+$3c(n-1)^2/2$. See also \cite[Prop.~6.1]{GL}. A nonzero $J_n-1$
+for $n\le 2B+1$ therefore vanishes to order at most $12cB^2$ at one,
+by clearing negative powers. Apply Theorem~\ref{invert} for the
+implication from the third assertion to the first. The other
+implications are immediate.
+\end{proof}
+
+\head{Obtaining a recurrence}
+Garoufalidis and L\^e \cite[Thms.~1--2]{QH} give effective
+$q$-holonomicity. In detail, over $\mathbb Q(v,v^n)$ the forward
+shifts of $[n]J_n$ span a finite-dimensional space on a sufficiently
+late tail. Include the shifts of $[n]$, which are already scalars
+times the constant sequence. In this joint space the even shifts
+of $[n](J_n-1)$ are dependent. Clear denominators and substitute
+$n=2m+1$. The coefficient substitution $v^n\mapsto vM^2$ is injective.
+A safe starting index can be found by the same exponent collision
+bound on the finitely many denominators. This produces the required
+recurrence. There is no efficiency claim, and the certificate
+decides equality of towers, leaving the topological question open.
+\newpage
+\section{Growth under Whitehead doubling}\label{growth}
+\linespread{1.02}\selectfont
+Write $h_2(L)=\dim_{\mathbb F_2}\widetilde{\mathrm{Kh}}(L;\mathbb F_2)$ for
+the total reduced Khovanov rank. The subscript records the coefficient
+field. For a knot its graded Euler characteristic is $V_L$ in the
+Jones grading, half the usual reduced quantum grading.
+
+\begin{lemma}\label{whiteheadrank}
+For either clasp and every knot $X$,
+\[
+ \boxed{\quad h_2(W_\pm(X))\ \ge\ 2h_2(C_{2,\pm1}(X))-1
+                       \ \ge\ 4h_2(X)^2-3 .\quad}
+\]
+Here $C_{2,\pm1}$ denotes the preferred two-strand cable with one
+signed half twist. The signs use the conventions of Lewark and Zibrowius.
+\end{lemma}
+\begin{proof}
+Let $T_X$ be the two zero-framed parallels of a long representative of $X$.
+Write $T_X(r)$ for its rational filling of slope $r$. The zero filling
+$P_2(X)$ consists of the preferred parallels of $X$. The infinity filling
+joins the two strands at each end. It bounds the narrow ribbon along the
+long arc and is the unknot. In the conventions of
+\href{https://arxiv.org/pdf/2208.13612}{Lewark--Zibrowius, p.~17,
+Lemma~3.14 and Remark~3.15}, for $\epsilon=\pm1$,
+\[
+ T_X(\epsilon)=C_{2,\epsilon}(X),\qquad
+ T_X(\epsilon/2)=W_\epsilon(X).
+\]
+
+The two resolutions of the single cable crossing are $P_2(X)$ and
+$T_X(\infty)$. The Khovanov exact triangle, ignoring shifts, yields
+$h_2(C_{2,\epsilon}(X))\ge h_2(P_2(X))-1$. The link splitting
+inequality of \href{https://arxiv.org/pdf/1303.6240}{Batson--Seed,
+Corollary~1.6} bounds the unreduced rank of $P_2(X)$ below by
+the square of the unreduced rank of $X$. Over $\mathbb F_2$ the
+unreduced rank is twice the reduced rank, also for links. Indeed, on the
+ordinary complex let $x$ multiply the marked circle by $X$ in
+$\mathbb F_2[X]/(X^2)$. The sum $\nu$ of formal derivatives in the
+circle variables commutes with merges and splits and satisfies
+$x\nu+\nu x=1$. Thus the subcomplex $\operatorname{im}x=\ker x$
+is a summand with quotient isomorphic to it up to shift. This proves
+$h_2(P_2(X))\ge 2h_2(X)^2$.
+
+For the first inequality we use the rational filling calculation in
+\href{https://arxiv.org/pdf/2109.14049}{Kotelskiy--Lidman--Moore--Watson--Zibrowius,
+Lemma~2.10 and pp.~12--13}. We recall the relevant hypotheses.
+Over $\mathbb F_2$, the unknot infinity filling means that the reduced
+Khovanov multicurve pairs in dimension one with the vertical arc.
+Consequently it consists of one length-one rational curve of integral
+slope $s$ and possibly special curves of slope $\infty$. The zero
+filling has two components, so $s$ is even by their connectivity
+criterion (Theorem~2.7). These deductions also allow an empty special
+part. Let $E$ be the sum of its curve lengths, counted with multiplicity.
+A rational filling arc of slope $\epsilon/m$, $m\ge 1$, has slope
+distinct from all these curves. The pairing dimension on each curve is
+its length times the absolute determinant of the two primitive slope
+vectors. Thus
+\[
+ h_2(T_X(\epsilon/m))=mE+|\epsilon-ms|.
+\]
+A simultaneous reversal of the slope convention changes both signs.
+Since $|\epsilon-2s|\ge2|\epsilon-s|-1$, the cases $m=2,1$ give
+the claimed comparison.
+\end{proof}
+
+\newpage
+\section{Two ways to amplify a possible counterexample}\label{growthalt}
+\begin{theorem}\label{growththm}
+Suppose $K\ne\U$. For every clasp sequence,
+\[
+ h_2(K_k)\ \ge\ (3h_2(K))^{2^k}/3\ \ge\ 3^{2^{k+1}-1}.
+\]
+Either $V_{K_k}\ne1$ at all sufficiently large depths, or every $K_k$
+has the full colored Jones tower of the unknot. In the second case,
+for each $k$, two bidegrees with the same Jones grading and opposite
+homological parity each have dimension at least
+$C_K\,3^{2^{k+1}-1}/16^k$ for some $C_K>0$ independent of $k$ and
+the clasp sequence.
+\end{theorem}
+\begin{proof}
+By \cite{KM} and universal coefficients $h_2(K)>1$, and it is odd
+by $V_K(1)=1$. Thus $4h_2(K)^2-3\ge3h_2(K)^2$.
+Iterate Lemma~\ref{whiteheadrank}. The alternatives follow from
+Theorem~\ref{main} with $L=\U$ and from the satellite formula.
+For a Jones unit all dimensions in each Jones grading cancel in
+opposite-parity pairs except for one generator in grading zero. Start with a zero-writhe
+diagram of $K$. At each step the parallel part has writhe zero, and
+at most two curls offset the clasp writhe, giving $N_{k+1}\le4N_k+4$
+crossings. Thus $N_k=O_K(4^k)$. Both grading ranges in the cube of
+resolutions are $O(N_k+1)$. The $(h_2(K_k)-1)/2$ pairs therefore occupy
+$O_K(4^k)$ Jones gradings. In a most populated grading, distribute the
+generators of each parity separately over $O_K(4^k)$ homological degrees.
+\end{proof}
+
+\head{A family with linear crossing cost}
+Use a reversed mirror $-K$. For a fixed choice of clasp write
+\[
+ X_n=\mathop{\#}\limits^{n}(K\#(-K)),\qquad Y_n=W_\epsilon(X_n)
+ \qquad(n\ge1).
+\]
+For a Laurent polynomial $A$, let $H(A)$ be the maximum absolute
+coefficient, with $H(0)=0$.
+
+\begin{theorem}\label{growthlinear}
+If $K\ne\U$, the $Y_n$ are prime ribbon knots of genus and unknotting
+number one, with $\Delta_{Y_n}=1$ and crossing number at most
+$8n c(K)+2$, where $c(K)$ is crossing number. They satisfy
+\[
+ h_2(Y_n)\ge4h_2(K)^{4n}-3.
+\]
+If $J_3(K)\ne1$, then
+\[
+ \lim_{n\to\infty} H(V_{Y_n}-1)^{1/n}
+       =\max_{|q|=1}|J_3(K;q)|^2>1 .
+\]
+If $J_3(K)=1$, every $Y_n$ has $V_{Y_n}=1$.
+If all colors of $K$ equal one, so do all colors of every $Y_n$.
+\end{theorem}
+\begin{proof}[Proof of the geometric and rank claims]
+The reduced connected-sum formula over a field follows by tensoring
+the based resolutions, with the two marked circles joined. Mirroring
+dualizes the complex. Hence $h_2(X_n)=h_2(K)^{2n}$ and
+Lemma~\ref{whiteheadrank} gives the estimate. In particular $Y_n$
+is nontrivial. The standard annulus with a clasp band gives a genus-one
+surface. Changing one clasp crossing gives the unknot, and smoothing
+it in the oriented way gives the preferred parallels, after a curl
+is removed. The zero winding satellite formula gives
+$\Delta_{Y_n}=\Delta_{W_\epsilon(\U)}=1$. Additivity of genus implies
+primality. The usual ribbon disk for $K\#(-K)$ gives one for $X_n$
+by boundary connected sum. Take two disjoint nearby copies in its
+normal disk bundle, inducing the preferred framing. Attach the inverse
+smoothing band in a boundary collar. This adds one saddle joining the
+two disks and no local maximum, giving a ribbon disk for $Y_n$.
+Pairing a minimal diagram with its mirror gives zero writhe.
+The blackboard double then needs four crossings per original crossing
+and two for the clasp.
+\end{proof}
+
+\newpage
+\begin{proof}[Polynomial claims of Theorem~\ref{growthlinear}]
+Write $B(q)=J_3(K;q)J_3(K;q^{-1})$. The formula for the first Whitehead step and
+multiplicativity give
+\[
+ (1+q)(V_{Y_n}-1)=F_\epsilon(q)(B(q)^n-1),
+\]
+where $F_\epsilon$ is a fixed nonzero Laurent polynomial. This proves
+the assertion for $J_3(K)=1$. The full tower assertion follows by
+applying the satellite formula color by color.
+
+If $J_3(K)\ne1$, it cannot be a monomial since its value at one is
+one and its linear term at $q=e^h$ vanishes by \eqref{coords}.
+Its integral coefficients therefore have squared sum at least two.
+By Parseval, $M=\max_{|q|=1}B(q)\ge2$. Each coefficient on the
+right has magnitude $O_K(M^n)$ by circle integration, and the range of
+exponents has length $O_K(n)$. Division by $1+q$ takes alternating
+partial sums, so $H(V_{Y_n}-1)=O_K(nM^n)$. Conversely at a point $z$
+on the circle with $B(z)>1$, $F_\epsilon(z)\ne0$ and $z\ne-1$,
+the modulus of $V_{Y_n}(z)-1$ grows at rate $B(z)$. This modulus is
+bounded by $O_K(n)H(V_{Y_n}-1)$. Taking such points arbitrarily
+close to a maximizer gives the matching lower limit.
+\end{proof}
+
+\head{Cancellation at torsion length one}
+Suppose $J_3(K)=1$. There is a stronger conclusion than a count of
+opposite-parity generators. In the reduced Bar--Natan complex of
+$Y_n$ over $\mathbb F_2[H]$, every torsion bar has length one.
+In fact \href{https://arxiv.org/pdf/1710.07874}{Alishahi, Theorem~1.2}
+bounds the unreduced torsion order by the unknotting number. The
+reduced complex is a direct summand. To see this in the algebra
+$X^2=HX$, let $\iota$ substitute $X+H$ for $X$ on every circle.
+It commutes with multiplication and comultiplication over $\mathbb F_2$.
+For the reduction modulo the marked variable $x$, a chain section is
+\[
+ [v]\longmapsto (1+\iota)((x+H)v)/H.
+\]
+Indeed $x(x+H)=0$, the numerator vanishes modulo $H$, and reducing
+the result modulo $x$ gives $[v]$.
+
+The reduced structure theorem
+(\href{https://arxiv.org/pdf/2208.13612}{Lewark--Zibrowius,
+p.~18, 3.16--3.17}) leaves one free class
+of Jones degree zero since $Y_n$ is slice. Each length-one bar
+contributes $\pm q^j(1-q)$ to $V_{Y_n}$ after setting $H=0$, where
+$j$ is its lower Jones grading. Thus at each $j$ the two signs occur
+equally often, by cancellation of $1-q$ in the Laurent ring.
+The total number of matched pairs of bars is
+\[
+ \frac{h_2(Y_n)-1}{4}\ \ge\ h_2(K)^{4n}-1 .
+\]
+Only $O_K(n)$ values of $j$ are possible, since the cube of a diagram
+with $O_K(n)$ crossings has that quantum range. Hence one pair of
+adjacent Jones gradings supports at least $c_K(h_2(K)^{4n}-1)/n$
+matched pairs for some $c_K>0$. This supplies a necessary growth condition even for
+a hypothetical nontrivial knot invisible to all colors. It gives no
+upper bound on such cancellation.
+\newpage
+\section{Local detection in the population of Jones units}\label{sec:scan}
+
+We now change the question from transforming one knot to recognizing a
+random diagram. Fix any set of colors $\mathcal C$ containing $2$,
+possibly all colors. Sample uniformly among rooted $n$-crossing knot
+diagrams on the oriented sphere with $J_j=1$ for every $j\in\mathcal C$.
+Denote this set by $\mathcal B_n$, its size by $B_n$, and the knot by $K$.
+We allow curls. The root is a directed edge. This weights knot types by
+their diagram counts. Taking $\mathcal C=\{2\}$ includes every ordinary
+Jones unit, even one invisible to the entire colored tower.
+
+\head{The scan}
+Read the linear Gauss word from the root, retaining crossing choices and
+local cyclic orders. Call a nonempty interval a \emph{block} if every
+label in it occurs there twice and its interlacement graph is connected.
+Two labels interlace when their appearances alternate. Do not wrap
+around the root. At a starting position examine intervals of at most
+$2k$ letters. Report a witness if one is a block whose closed diagram
+has reduced Khovanov dimension greater than one over $\mathbb F_2$.
+This is an extra local computation on the diagram.
+
+Let $H_j$ count members of $\mathcal B_j$ with connected interlacement
+and nontrivial knot type. Define
+\[
+ B(z)=\sum_{n\ge0}B_nz^n,\qquad \rho=\left(\lim_n B_n^{1/n}\right)^{-1},
+ \qquad H(z)=\sum_{j\ge1}H_jz^j,\qquad p=H(\rho).
+\]
+The empty word is counted once. The proof below gives existence of these
+quantities without an asymptotic formula for $B_n$.
+
+\begin{theorem}\label{thm:scan}
+For every integer cutoff $k=k(n)\to\infty$, let $X_n$ count starting
+positions reporting a witness. The scan never reports a witness on an
+unknot. For every $\epsilon>0$ there is a $c_\epsilon>0$ such that
+\[
+ \Pr\!\left(\left|X_n/(2n)-p\right|>\epsilon\right)
+       \le e^{-c_\epsilon n}\qquad(n\ \text{large}).
+\]
+Here $0\le p\le 1/2$, and $p>0$ exactly when the chosen color tests
+admit a nontrivial knot. Consequently the full scan, declaring the
+unknot if it finds no witness, has error at most $e^{-cn}$ for some
+$c>0$ and all large $n$. If $p>0$, the typical diagram contains
+linearly many disjoint nontrivial summands.
+
+Alternatively, independently sample $m=m(n)$ uniform starting positions
+with replacement. If $m\to\infty$, $m=o(n)$ and $p>0$, then
+\[
+ \lim_{n\to\infty}\frac1m\log\Pr(K\ne\U,\ \text{no sampled witness})
+       =\log(1-p).
+\]
+For $p=0$ the error is identically zero.
+\end{theorem}
+
+\begin{proof}
+Each block is an entire interlacement component, so distinct blocks
+are disjoint. The arc of a paired interval has no crossings with the
+complementary arc. Thicken the first arc in the sphere, cutting just
+inside its ends, and fill the complementary regions away from the
+connected remainder of the diagram. The resulting disk meets the
+diagram at its two boundary points and exhibits a connected sum.
+Closing its arc along that boundary recovers the block diagram.
+Genus additivity and the unknot theorem of Kronheimer and Mrowka
+\cite{KM} justify the witness. In detail, a nontrivial knot has
+reduced rational rank greater than one, so the universal coefficient
+theorem gives dimension greater than one over $\mathbb F_2$.
+The unknot has dimension one.
+
+The color tests hold on a connected sum exactly when they hold on
+every summand. Indeed reduced colors multiply. A product equal to one
+has Laurent monomial factors, and the constant and linear Taylor
+coefficients at one are $1,0$ for every reduced zero-framed knot color.
+If any nontrivial knot passes, a smallest such diagram has connected
+interlacement. To see this, the two ends of a chord outside a fixed
+component lie in one cyclic gap of that component. Otherwise they
+would separate it into two nonempty parts without an interlacement
+between them. Thus a disconnected graph gives a nonempty proper paired
+gap and a splitting into smaller diagrams. At least one would be a
+nontrivial knot passing all the tests.
+
+Concatenation of rooted words is injective at fixed input lengths, so
+$B_{n+\ell}\ge B_nB_\ell$. Curls give positivity and the rooted map
+bound $B_n\le24^n$ from \cite{D06} gives finite exponential growth.
+Fekete's lemma now gives the asserted limit and positive radius $\rho$.
+
+\head{Counting witnesses}
+We adapt the marking argument of \cite{D06} to the conditioned class.
+For the general pattern theorem on rooted diagrams see \cite{Cha}.
+Fix $k$ and let $X_{n,k}$ be the count with this cutoff. Write
+$H_{\le k}(z)=\sum_{j=1}^k H_jz^j$. For $u>0$ put
+$L(z)=1-(u-1)H_{\le k}(z)$. As formal power series,
+\[
+ \sum_{n\ge0} B_n\,\mathbb E[u^{X_{n,k}}]z^n
+       =\frac{1}{L(z)}B\!\left(\frac{z}{L(z)^2}\right).
+\]
+Indeed expand $u^{X_{n,k}}$ by marking any subset of the witnesses,
+each with weight $u-1$. Erasing them leaves a word in the same class.
+The inverse inserts ordered lists of marked words into its $2\ell+1$
+gaps, including both ends, for remaining size $\ell$. Labels are
+renumbered by first occurrence. Any newly exposed blocks are unmarked.
+
+For $u$ near one the inner map is strictly increasing on a neighborhood
+of $[0,\rho]$ and reaches $\rho$ at $r(u)$ near $\rho$, with nonzero
+derivative. The composition is analytic up to this point along the
+positive real axis and singular there by the analytic inverse theorem
+and Pringsheim's theorem for $B$. The left side has nonnegative
+coefficients, so Pringsheim's theorem gives radius $r(u)$ also for
+$u<1$ near one. Implicit differentiation yields
+\[
+ \limsup_n\frac1n\log\mathbb E[e^{tX_{n,k}}]
+ =\log\frac{\rho}{r(e^t)}
+ =2H_{\le k}(\rho)t+O_k(t^2).
+\]
+Applying Markov's inequality with small fixed $t$ of either sign
+proves exponential concentration of $X_{n,k}/(2n)$ about
+$H_{\le k}(\rho)$. Disjointness gives $X_{n,k}\le n$, so these
+centers increase to $p\le1/2$. Larger cutoffs add at most $n/(k+1)$
+blocks. Fixing $k$ sufficiently large for the desired accuracy and
+then letting $n$ grow proves the claim for every diverging cutoff.
+
+Finally, given the diagram, the sampled miss probability is
+$(1-X_n/(2n))^m$ on a nontrivial knot. For $0<\epsilon<p$ the
+concentration event guarantees a nontrivial knot and bounds this
+quantity between $(1-p-\epsilon)^m$ and $(1-p+\epsilon)^m$.
+The exceptional probability is exponentially small in $n$.
+Take logarithms, divide by $m=o(n)$ and let $\epsilon$ decrease to zero.
+\end{proof}
+
+\head{Cost and scope}
+For example, with $k=\lceil\log\log(n+3)\rceil$ the direct state
+complex and binary linear algebra take $2^{O(k)}$ operations per
+position, hence the full scan takes $n(\log n)^{O(1)}$ operations.
+With random access to the annotated word, sampling uses at most $2km$
+letter inspections. These costs assume the color promise. The theorem
+does not give a worst-case test or a limit under uniform sampling of
+distinct knot types.
+\newpage
+\section{Simultaneous detection on random Jones units}\label{pop}
+We give a dichotomy that uses only ordinary Jones measurements on
+satellites. Let $\mathcal B_n$ here denote the ordinary Jones units in
+the rooted diagram model of Section~\ref{sec:scan}. For a Laurent
+polynomial $Q$, let $H(Q)$ be the largest absolute coefficient,
+with $H(0)=0$.
+
+\begin{theorem}\label{popthm}
+Exactly one of the following holds.
+\begin{enumerate}
+\item Every Jones unit has the full colored tower of the unknot.
+Then every signed Whitehead word on every Jones unit returns one.
+\item There exists a Jones unit with some nontrivial color. In this
+case, for a uniform diagram in $\mathcal B_n$, there are $\eta,c>0$
+such that for all large $n$,
+\[
+ \Pr\!\left(\min_{\epsilon=\pm1}H(V_{W_\epsilon(K)}-1)
+          \ge e^{\eta n}\right)\ \ge\ 1-e^{-cn}.
+\]
+Moreover, with probability $1-O(n^{-1/2})$, \emph{every} positive
+word gives $V_{K_w}\ne1$. With the same probability there is a
+fixed depth $k_0$, independent of $n$, after which every continuation
+has order increment one and absolute leading-coefficient ratio four.
+Simultaneously $\ord(V_{K_w}-1)\le |w|+k_0-1$ for every nonempty word.
+\end{enumerate}
+\end{theorem}
+
+\head{A witness in color three}
+Under the second hypothesis choose a Jones unit with a differing color.
+By Theorem~\ref{main} a first positive depth with ordinary polynomial
+different from one exists along any sequence. Its predecessor $A$ is
+a Jones unit with $J_3(A)\ne1$ by \eqref{firststep}. Choose a smallest
+diagram among all such $A$. Its interlacement graph is connected, by
+the splitting argument in Section~\ref{sec:scan} and multiplicativity.
+Fix a root on it, and put $a$ equal to its crossing count.
+
+\head{Repeated copies}
+The marking calculation of Section~\ref{sec:scan} applies to any
+specified finite list of connected blocks in the class, using their
+counting polynomial in place of $H_{\le k}$. In particular, the number
+of disjoint occurrences of this particular rooted diagram divided by
+$2n$ concentrates exponentially about $\rho^a>0$, with $\rho$ the
+radius for $\mathcal B_n$. Thus, except on an exponentially small set,
+$K$ has at least $\rho^a n$ copies of $A$ as connected summands.
+
+\head{Exponential size at the first level}
+Write $\mathcal M(Q)$ for the Mahler measure, the absolute leading
+coefficient times $\prod_\zeta\max(1,|\zeta|)$ over roots after
+removing any Laurent monomial. It is multiplicative and at least one
+on nonzero integral polynomials. We have $\mathcal M(J_3(A))>1$.
+Indeed \eqref{coords} and $V_A=1$ give $J_3(A;e^h)=1+O(h^4)$,
+since $c_1=0$. Measure one would put every nonzero root on the unit
+circle by integrality of the two extreme coefficients. Each such root
+contributes $1/(2-2\Re\zeta)>0$ to the second derivative of
+$\log|J_3(A;e^h)|$ at zero. There is at least one root since a monomial
+with this expansion is one. This contradicts the vanishing derivative.
+
+\newpage
+By Jensen's formula $\mathcal M(Q)\le\max_{|z|=1}|Q(z)|\le\|Q\|_1$.
+Alternatively the first inequality follows by averaging the logarithm
+of each linear factor on the circle. Thus $\|J_3(K)\|_1$ is exponentially
+large on the stated event. Its exponent range is $O(n)$ by the diagram
+bound of Proposition~\ref{cutoff}. Equation \eqref{firststep}, after
+clearing a monomial and $1+q$, multiplies $J_3(K)-1$ by
+$(q-1)(1+q+q^2)=q^3-1$ up to a unit. The coefficients of a Laurent
+polynomial of span $O(n)$ can be recovered from this product by
+$O(n)$ partial sums along residue classes modulo three. Thus
+$\|J_3(K)\|_1\le 1+O(n^2)H(V_{W_\epsilon(K)}-1)$, proving the
+exponential claim after decreasing the exponent.
+
+\head{The cost of reaching an odd color}
+To treat all depths at once we need a bound uniform in the other
+connected summands. For $k=|w|\ge1$ write
+\begin{equation}\label{costeq}
+ V_{K_w}-1=\sum_{m=1}^{2^{k-1}} b_{w,m}(h)(J_{2m+1}(K)-1),\qquad
+ \ord b_{w,m}=k+c_m,\quad
+ c_m=\sum_{i\ge0}(\lceil m/2^i\rceil-1).
+\end{equation}
+In particular $c_1=0$ and the costs are strictly increasing.
+Indeed the coefficient from odd input $2m+1$ to output $n$ in one
+step equals
+\[
+ \sum_{i=m}^{n-1}h^i u_i^\epsilon X_i(n)a_{im}[2m+1].
+\]
+It vanishes for $m\ge n$ and has exact order $m$ otherwise by the
+first summand. For an intermediate output $n=2j+1$ the least possible
+$j$ is $\lceil m/2\rceil$. The last step into $n=2$ requires index
+one. Therefore a path exists precisely for $m\le 2^{k-1}$ and the
+unique cheapest path successively rounds up after halving, then stays
+at one. Every other path has strictly higher total order. This proves
+\eqref{costeq} without any possible tie in its leading term.
+
+\begin{lemma}\label{uniform}
+Fix any knot $A$ with $J_3(A)\ne1$. There are integers $N_A,k_0$
+such that for every knot $B$, all but at most $N_A$ nonnegative integers
+$j$ give $K=B\# A^{\#j}$ with the following two properties.
+Every nonempty word detects $K$ and every word at depth $k_0$ has
+leading colored half-degree one relative to the unknot.
+\end{lemma}
+\begin{proof}
+Let $g_m=\log J_{2m+1}(A;e^h)$, $t_m=\ord g_m$, allowing infinity.
+Then $t_1<\infty$ and all $t_m\ge2$. Let $m_*$ be the first global
+minimizer of $t_m$, and $m_k$ the first minimizer up to $2^{k-1}$.
+In particular $m_k\le m_*$. Set
+\[
+  l=c_{m_*}+1,\qquad C=c_{m_*}+l t_1,\qquad k_0=C+1.
+\]
+By multiplicativity the summands in \eqref{costeq} are now
+$b_{w,m}(J_{2m+1}(B)\exp(jg_m)-1)$. The coefficient of $j^l$ has
+exact order $k+c_{m_k}+l t_{m_k}\le k+C$.
+
+\newpage
+Indeed, among the indices minimizing $t_m$, the first has strictly
+smallest $c_m$. A larger finite $t_m$ costs at least $l$ extra orders,
+more than the entire cost $c_{m_k}$. The constant term of the $B$
+factor is one, so the unique minimum survives for every $B$.
+
+Consequently for each word some coefficient through order $k+C$ is a
+nonconstant polynomial in $j$ of degree at most $\lfloor C/2\rfloor$.
+This degree bound follows from $t_m\ge2$ and $\ord b_{w,m}\ge k$.
+Exclude its integer roots for each word with $1\le k\le k_0$.
+This excludes at most
+\[
+                    N_A=(2^{k_0+1}-2)\lfloor C/2\rfloor
+\]
+values of $j$. Every remaining $j$ gives nonzero ordinary differences
+at all these words. At depth $k_0$ the leading colored order is at most
+$k_0+C<2k_0$. If the half-degree there were at least two,
+Lemma~\ref{drop} would give an order increment of at least two at
+each preceding step, a contradiction. Half-degree one persists and
+forces detection on every continuation.
+\end{proof}
+
+\begin{proof}[Completion of Theorem~\ref{popthm}]
+Change the crossing assignments of the chosen rooted diagram of $A$
+to descending ones on the same shadow, calling the resulting unknot
+diagram $A_0$. Count all blocks equal to either $A$ or $A_0$. Their
+number $S$ exceeds $\alpha n$ for some $\alpha>0$ except with
+exponentially small probability. Reveal the diagram except for these
+binary choices. Because the paired intervals are disjoint interlacement
+components, changing the choices leaves the set of these positions
+unchanged. Replacing the blocks preserves the Jones condition. The root
+and the linear word distinguish the $2^S$ equally likely assignments.
+
+Conditional on these data, the knot is $B\# A^{\#j}$ where $B$ is fixed
+and $j$ is binomial with parameters $S,1/2$. Each atom has mass at
+most $O(S^{-1/2})$ by the central binomial bound. Lemma~\ref{uniform}
+excludes at most $N_A$ atoms regardless of $B$ and $S$. Averaging
+proves the simultaneous estimate. The order bound up to $k_0$ follows from the proof of
+Lemma~\ref{uniform}. Lemma~\ref{drop} propagates it with the stated factors. The other alternative follows from \eqref{transfer}.
+\end{proof}
+
+\head{Consequences for potential counterexamples}
+If a colored-visible Jones unit exists, the fraction of Jones units
+with a completely trivial tower is exponentially small in this model,
+even if nontrivial examples with trivial towers also exist.
+If all Jones units have trivial towers, the polynomial test gives no
+separation. In that case the local test in Section~\ref{sec:scan}
+still applies, with an extra invariant. The probabilities above are
+for rooted diagrams of prescribed size, including composite diagrams.
+The constants can depend on a smallest witness and need not be useful
+at present computational scales.
+
+\head{A deterministic consequence}
+For any fixed background $B$, repeated connected sum with any fixed
+$A$ satisfying $J_3(A)\ne1$ gives simultaneous detection for all
+sufficiently many copies, even when $B$ is itself invisible to all
+colors. The bound on the number of exceptional multiplicities is
+uniform in the background. The same argument gives an
+$O(n^{-1/2})$ bound on the mass of any given value of $J_3(K)$ in the
+second alternative, since its span increases strictly with $j$.
+\newpage
+\section{Exponential Mahler measure at any fixed depths}
+\begin{corollary}
+Under the second alternative of Theorem~\ref{popthm}, fix any finite
+set of nonempty words. For some $\gamma>0$, with probability
+$1-O(n^{-1/2})$ all these words satisfy
+\[
+ \min\{\mathcal M(V_{K_w}),\mathcal M(V_{K_w}-1)\}\ge e^{\gamma n}.
+\]
+Set $\mathcal M(0)=0$. The exponent may depend on the chosen words.
+\end{corollary}
+\begin{proof}
+Fix one word and either polynomial. Use the same slots as before.
+For fixed $B$, clear denominators in \eqref{costeq} by a fixed
+nonzero integral Laurent polynomial $D(q)$. This is possible since
+$h^iu_i^\epsilon X_i(n)$ is rational in $q$ and only odd quantum
+dimensions occur in the rows $L_i$. Group equal bases to obtain
+\[
+ F_j(q)=D(q)(V_{K_w}(q)-e)=\sum_{i=1}^d Q_i(q)\alpha_i(q)^j,\qquad
+ e\in\{0,1\}.
+\]
+Here the distinct bases are among $1$ and the finitely many odd colors
+of $A$. They are fixed as $B$ varies. The integral Laurent coefficient
+of $\alpha_1=J_3(A)$ is nonzero since the $m=1$ contribution has
+strictly least order by \eqref{costeq} and each color of $B$ starts
+at one. Omit any zero terms. The exponents of $Q_i,F_j$ are $O(n)$
+in absolute value for $0\le j\le S$. Their log norms on $1\le |q|\le2$
+are bounded above by $O(n)$, since each fixed color of an $O(n)$-crossing
+diagram uses a fixed number of parallel strands, $O(n)$ crossings,
+and at most exponentially many bracket terms of at most exponential
+norm. All constants are uniform in the exposed diagram.
+
+Use normalized angular measure on $|q|=r$, $1<r<2$. For a nonzero
+integral Laurent polynomial $P$ with exponents bounded by $O(n)$,
+the mean of $\log|P|$ differs from $\log\mathcal M(P)$ by
+$O(n\log r)$ by factoring into linear factors. On any angular set
+of measure $u$, the integral of $\log|P|$ is at least
+$-O(n)(\sqrt u+\log r)$. Indeed each linear factor has negative
+logarithmic part bounded by $-\log|\sin(\theta-\arg\zeta)|$, of
+bounded $L^2$ norm, and the leading coefficient has modulus at least
+one. The Laurent monomial costs at most $O(n\log r)$.
+
+Except with exponentially small probability $S\ge\alpha n$ and
+$j\ge\alpha n/4$ by the binomial tail bound. Set
+$\lambda=(\alpha/4)\log\mathcal M(\alpha_1)>0$.
+Choose $u>0$ small and $r$ sufficiently close to one. Avoid root radii
+and radii where two bases have identical modulus on the entire circle.
+Only finitely many are forbidden, by the Laurent coefficients of the
+squared moduli and the fact that distinct bases have value one at one.
+Off a set of measure $u$, the slopes $\log|\alpha_i|$ are uniformly
+separated by some positive constant, by excluding neighborhoods of
+the finitely many ties. For each remaining angle at most $O(1)$ integers
+$j$ give any two log term sizes within $\log(2d)$, since the sizes are
+affine in $j$. Ignore isolated zeros of the $Q_i$. Integrating this
+count shows that except for $O(1)/u$ integers the total bad set has
+measure at most $2u$. On good angles the largest term dominates, so
+$\log|F_j|\ge\log|Q_1\alpha_1^j|-\log 2$. Integrate, using the upper
+bound for the omitted part of this latter logarithm and the lower
+bound for $F_j$ on the bad set. We obtain
+$\log\mathcal M(F_j)\ge\lambda n-O(n)(\sqrt u+\log r)-\log2$.
+Choose the errors below $\lambda n/2$ for large $n$ and remove the
+fixed factor $D$. The binomial atom bound and a finite union finish.
+\end{proof}
+
+\newpage
+\section{Simultaneous mean height at all depths}
+To recover just the third color, the same two-by-two system can be
+used at every stage. This gives a bound uniform over a growing set
+of levels, with an exponentially small exceptional probability.
+
+\begin{proposition}\label{growing}
+There is an absolute $C>1$ such that for every knot $K$ with an
+$n$-crossing diagram, $n\ge1$, every $k\ge1$, and either prescribed
+last sign $\epsilon$,
+\[
+ \boxed{\quad \mathcal M(J_3(K))\ \le\
+ 2\cdot 4^{k-1}+C(n+k)2^k A_k(K,\U). \quad}
+\]
+Under the second alternative of Theorem~\ref{popthm} there exist
+$\beta,\gamma,c>0$ such that with probability at least $1-e^{-cn}$,
+simultaneously for all $1\le k\le\beta n$ and both final signs,
+\[
+              2^{1-k}\sum_{|v|=k-1} H(V_{K_{v\epsilon}}-1)\ge e^{\gamma n}.
+\]
+\end{proposition}
+\begin{proof}
+Use \eqref{iterate} with $L=\U$, $u$ empty, $l=k-1$. By
+\eqref{firststep}, $(q^3-1)(J_3(K)-1)=R_\epsilon F_\varnothing$
+with $R_+=q^2(1+q)$ and $R_-=-(1+q)$. Thus
+\[
+ D^{k-1}(q^3-1)(J_3(K)-1)=R_\epsilon
+ \sum_{|v|=k-1}(-1)^{k-1-b(v)}q^{k-1+5b(v)}F_v .
+\]
+The height of the right side is at most $2^k A_k(K,\U)$ since
+$\|R_\epsilon\|_1=2$. The left side has $O(n+k)$ possible
+exponents by the diagram bound of Proposition~\ref{cutoff}.
+Adding $D^{k-1}(q^3-1)$ to both sides gives
+\[
+ \mathcal M(J_3(K))\le\|D^{k-1}(q^3-1)J_3(K)\|_1
+ \le O(n+k)2^k A_k(K,\U)+2\cdot4^{k-1}.
+\]
+Here $D$ and $q^3-1$ have Mahler measure one. This proves the
+deterministic inequality. On the single event of linearly many copies
+of $A$ from Section~\ref{pop}, its left side is at least
+$e^{\lambda n}$ for a fixed $\lambda>0$. Choose
+$\beta\log4<\lambda/2$. For every $k\le\beta n$ the additive term is
+then negligible and the factor $C(n+k)2^k$ is at most $e^{\lambda n/2}$
+for large $n$. Any $0<\gamma<\lambda/2$ works. The two last-sign
+averages coincide by \eqref{firststep}.
+\end{proof}
+
+\begin{corollary}\label{alllevels}
+Under the same population hypothesis, for some $\eta>0$,
+\[
+ \Pr\{ A_k(K,\U)\ge e^{\eta(n+k)}
+                   \ \text{for every } k\ge1\}=1-O(n^{-1/2}).
+\]
+\end{corollary}
+\begin{proof}
+Fix $z$ on the unit circle with $d=|D(z)|/2>1$, avoiding zeros
+and poles of $P_+$ and with $0<|J_3(A;z)|\ne1$. Such a point exists
+since the nonmonomial $J_3(A)$ has nonconstant modulus on the circle
+by the extreme terms of its squared modulus. Given the exposed diagram
+of Section~\ref{pop}, $J_3(K;z)=J_3(B;z)J_3(A;z)^j$.
+At most a bounded number of integers $j$ can make this number within
+$1/2$ of one, since the moduli would be in $[1/2,3/2]$ in a geometric
+progression. A zero background value gives no such integers.
+The binomial atom estimate therefore ensures
+$|F_\varnothing(z)|\ge |P_+(z)|/2$ with probability $1-O(n^{-1/2})$.
+
+The support of $F_\varnothing$ lies in $[-O(n),O(n)]$ by the
+one-step diagram bound. The proof of Theorem~\ref{normgap} with
+empty $u$ gives $A_k\ge c_z d^{k-1}/(n+k)$ for all $k$ on this one
+event. For $k>\beta n$ this dominates $e^{\eta(n+k)}$ for small
+enough $\eta>0$ and large $n$. For $k\le\beta n$ use
+Proposition~\ref{growing}, decreasing $\eta$ if necessary.
+\end{proof}
+\newpage
+\section{Interpretation and verification}
+\head{Three distinct tests}
+For one fixed knot, Sections 1--6 use only the ordinary
+Jones polynomials of its signed Whitehead iterates as observations.
+The recurrence in Section~\ref{cutoff} additionally uses the input
+diagram to bound the required depth. The population estimate in
+Section~\ref{pop} concerns the same observations under a specified
+distribution. The local scan and rank growth statements use homology.
+They do not yield an implication from $V_K=1$ alone.
+
+\head{What would suffice}
+For example, an upper bound
+$h_2(K_k)=\exp(o(2^k))$ on just one sequence of iterates of each knot
+with trivial tower would imply detection by that tower, by
+Theorem~\ref{growththm}. Ordinary crossing estimates only give
+$\exp(O_K(4^k))$ from the diagram used there. The gap is substantial.
+Likewise the simultaneous population estimate alone says nothing
+about the existence of a single counterexample.
+
+\head{Reproduction}
+Keep the companion verifier from \cite{Prev} beside these scripts.
+Use Python 3.10 or later with the standard library.
+\begin{itemize}
+\item \texttt{python3 JVP\_escape\_check.py} checks 152 signed
+determinants over the rationals, 9,841 sign comparisons on
+ternary vectors, 372 Taylor transitions, 21 pairs of inversion blocks
+and 12 full rational matrices through depth four. It also checks 170
+path coefficients, the two-clasp recursion at three values, and 60 finite-difference calculations for
+Lemma~\ref{uniform}. Taylor calculations use the prime $1{,}000{,}000{,}007$.
+\item \texttt{python3 JVP\_scan\_check.py} enumerates paired words through
+eight pairs and verifies 23 mixed coefficients of the marking formula
+in a test class closed under block insertion and deletion. Its two
+marked patterns are combinatorial examples.
+\end{itemize}
+The synthetic series need not be realized by knots. The checks supply
+finite tests of identities, with no search for Jones counterexamples.
+The arguments for arbitrary depths and diagram sizes are analytic and
+algebraic. Compile this source twice with pdfLaTeX.
+
+\begin{thebibliography}{9}\small
+\bibitem{BBL} A.~Beliakova, C.~Blanchet and T.~T.~Q.~L\^e,
+\href{https://www.impan.pl/shop/en/publication/transaction/download/product/88321}{Unified quantum invariants and their refinements for homology 3-spheres with 2-torsion}, Fund. Math. 201 (2008), p.~225.
+\bibitem{Cha} H.~Chapman, Asymptotic laws for random knot diagrams,
+\arxiv{1608.02638}.
+\bibitem{QH} S.~Garoufalidis and T.~T.~Q.~L\^e,
+The colored Jones function is $q$-holonomic, \arxiv{math/0309214}.
+\bibitem{GL} S.~Garoufalidis and T.~T.~Q.~L\^e,
+Asymptotics of the colored Jones function of a knot, \arxiv{math/0508100}.
+\bibitem{Hab} K.~Habiro, A unified Witten--Reshetikhin--Turaev invariant for integral homology spheres, \arxiv{math/0605314}.
+\bibitem{KM} P.~B.~Kronheimer and T.~S.~Mrowka,
+Khovanov homology is an unknot-detector, \arxiv{1005.4346}.
+\bibitem{D06} \repo{Detection/06-log-average/JVP_log_average.tex}{Repository note on logarithmic averages}, marking and counting of rooted diagrams.
+\bibitem{Prev} \repo{Detection_1/JVP_Whitehead.tex}{Jones detection by iterated Whitehead doubles}, Sections 1--3,
+and \repo{Detection_1/JVP_Whitehead_check.py}{companion verifier}, revision \texttt{7324b0b}.
+\end{thebibliography}
+\end{document}

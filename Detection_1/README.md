@@ -4,6 +4,32 @@
 
 [Assessment and proofs (PDF)](JVP_detection.pdf) · [LaTeX source](JVP_detection.tex) · [Exact arithmetic verifier](JVP_rational_check.py)
 
+## Asymptotic detection for Jones-trivial knots
+
+**Research draft for review · 22 December 2026**  
+[Proofs (PDF)](JVP_escape.pdf) · [TeX source](JVP_escape.tex) · [Whitehead checks](JVP_escape_check.py) · [Diagram counting checks](JVP_scan_check.py)
+
+For a word $w$ in the two clasp signs, let $K_w$ be the corresponding iterated untwisted Whitehead double. Write $H$ for the largest absolute Laurent coefficient and set
+
+$
+A_k(K)=2^{-k}\sum_{|w|=k}H(V_{K_w}-1).
+$
+
+**A gap for every knot (Theorems 1.1, 5.1 and 6.1).** If all reduced Jones colors are one, every iterate has polynomial one. Otherwise only finitely many nonempty words in the entire signed tree have polynomial one, and
+
+$
+\liminf_{k\to\infty} A_k(K)^{1/k}\ \ge\
+\tfrac12\max_{|q|=1}|(1+q^3)(q^4-1)|\ \ge\ 1+\cos(\pi/7)>1.9009.
+$
+
+The lower bound still holds using only exponents $|i|\le 7k$. Every finite sign prefix extends to a path with exponential coefficient growth at every sufficiently large depth, at any prescribed rate below the displayed maximum divided by two. For $V_K=1$ and $\Delta_K\ne1$, at most $2\max(2g(K)-7,0)$ nonempty words return one, counting all depths and signs together. Theorem 4.1 recovers the odd colors through $2^k+1$ from one depth with the last sign fixed. Proposition 7.1 gives a finite cutoff from a certified recurrence.
+
+**The population of Jones units (Theorem 11.1 and Corollary 13.2).** Sample uniformly among rooted $n$-crossing knot diagrams with $V=1$, including curls and composites. If even one Jones unit has a nontrivial color, then with probability $1-O(n^{-1/2})$ every nonempty word gives a nonunit polynomial and $A_k(K)\ge e^{\eta(n+k)}$ simultaneously for all $k\ge1$ for some $\eta>0$. The first double alone has exponentially large height except with exponentially small probability. These are diagram probabilities. They need not hold under uniform sampling of knot types.
+
+**The remaining case.** A nontrivial knot with all colors one would pass every polynomial test above. For every nontrivial knot, reduced mod-two Khovanov rank after $k$ steps is at least $3^{2^{k+1}-1}$ (Theorem 9.1). Theorem 10.1 gives a local scan with exponentially small population error using Khovanov data, even if every Jones unit has trivial tower. Neither unknot detection by the original polynomial nor unknot detection by the full colored tower follows.
+
+Run `python3 JVP_escape_check.py` and `python3 JVP_scan_check.py` from this directory with Python 3.10+ and the standard library. The first script imports `JVP_Whitehead_check.py`. The checks include exact elimination of the fifth color, iteration of the two-clasp identity, reconstruction matrices and the marking formula on paired words. Compile the note twice with pdfLaTeX.
+
 ## Iterated Whitehead doubles and four HOMFLY columns
 
 **Research note for review**  
