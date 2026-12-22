@@ -1,0 +1,242 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,microtype,booktabs,tikz,fancyhdr}
+\usepackage[a4paper,left=23mm,right=23mm,top=24mm,bottom=23mm,headheight=15pt,headsep=9mm,footskip=11mm]{geometry}
+\definecolor{ink}{HTML}{183445}
+\definecolor{sea}{HTML}{006A70}
+\definecolor{rulecolor}{HTML}{B6CCCB}
+\definecolor{rust}{HTML}{A34828}
+\usepackage[colorlinks=true,linkcolor=sea,urlcolor=sea,citecolor=sea,pdftitle={What the Jones--Vassiliev drafts detect}]{hyperref}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.4pt}
+\fancyhead[L]{\sffamily\small\bfseries\color{sea} JONES--VASSILIEV POLYNOMIAL}
+\fancyhead[R]{\sffamily\small\color{ink} Research assessment \enspace / \enspace 22 December 2026}
+\fancyfoot[L]{\sffamily\footnotesize\color{ink} \href{https://github.com/crypsis3301/Jones-Vassiliev-Polynomial/tree/3bbde7a8988a853daaf85730e807c51cf8d2f578}{Jones-Vassiliev-Polynomial \enspace / \enspace 3bbde7a}}
+\fancyfoot[R]{\sffamily\footnotesize\bfseries\color{sea} \thepage}
+\newcommand{\heading}[2]{\par\noindent{\sffamily\small\bfseries\color{rust}#1}\par\vspace{3pt}\noindent{\sffamily\LARGE\bfseries\color{ink}#2}\par\vspace{8pt}}
+\newcommand{\subh}[1]{\par\medskip\noindent{\sffamily\bfseries\color{sea}#1}\par\nobreak\smallskip}
+\newcommand{\Glink}[2]{\href{https://github.com/crypsis3301/Jones-Vassiliev-Polynomial/blob/3bbde7a8988a853daaf85730e807c51cf8d2f578/#1}{#2}}
+\newcommand{\Aref}[1]{\Glink{Novel/01-ascending-number-two/JVP_ascending_two.tex}{#1}}
+\newcommand{\Qref}[1]{\Glink{Novel/03-quantitative-realization/JVP_quantitative.tex}{#1}}
+\newcommand{\Rref}[1]{\Glink{Detection/15-radius/JVP_radius.tex}{#1}}
+\newcommand{\U}{\mathrm U}
+\newcommand{\Kh}{\widetilde{\mathrm{Kh}}}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\ex}{\operatorname{exp}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt}
+\linespread{1.10}
+\raggedbottom
+\begin{document}
+\thispagestyle{fancy}
+\heading{01 \quad ASSESSMENT}{What the Jones--Vassiliev drafts detect}
+The most significant direct result is \Aref{Theorem 1.1 of the ascending-number paper}. It proves unknot detection for a class that includes hyperbolic three-bridge knots of arbitrarily high finite-type agreement with the unknot. The papers are working drafts. The deductions on pages 2--6 below use their stated lemmas. Their proofs are given here for independent review. I have not established priority for these deductions.
+
+\subh{What a single Jones polynomial tells us}
+Write $\U$ for the unknot, $V_{\U}=1$, and $u_2(K)=[h^2]V_K(e^h)$. In a based oriented diagram call each crossing first encountered as an underpass a \emph{switch}. Changing all switches produces a descending diagram. The ascending number $a(K)$ minimizes their count over all presentations, basepoints and orientations.
+\[
+ \boxed{\quad a(K)\le 2 \quad\Longrightarrow\quad
+         \big(V_K=1\ \Longleftrightarrow\ K=\U\big).\quad}
+\]
+In fact, pages 2--3 give a smaller test under this same hypothesis,
+\[
+ \boxed{\quad K=\U\quad\Longleftrightarrow\quad
+ u_2(K)=0\quad\text{and}\quad V_K(3/5)=1.\quad}
+\]
+The evaluation is exact. Its bit length can grow with the knot. In contrast, page 5 shows why any fixed list of derivatives at roots of unity can fail even in this class.
+
+\subh{How far the full polynomial reaches}
+Draw the interval between the two visits to each switch on the linear traversal. Join two switches when their intervals intersect, counting containment. A gap between components separates the knot into a connected sum. The draft treats every diagram in which each component has at most two vertices. The hard case is a pair with nested or alternating visits. A simultaneous braid presentation reduces the bracket calculation to dimension two. A degree calculation restricts the words, and the surviving presentations have cyclic knot group.
+
+The result extends to arbitrary connected sums of detected classes. A product of Laurent polynomials equal to one has only signed monomials as factors. The identities $V(1)=1$ and $V'(1)=0$ make each factor one. Page 4 gives an additional class with unboundedly many overlapping switches, subject to a condition on the individual leaves.
+
+\subh{The remaining logical gap}
+\href{https://arxiv.org/abs/0705.3337}{Ozawa} gives $u(K)\le a(K)$ for unknotting number $u$ and $\operatorname{br}(K)\le a(K)+1$ for bridge number. Neither inequality gives the converse needed to cover all knots with $u\le2$ or all three-bridge knots. A counterexample could be chosen prime and would have $a\ge3$. No argument in this revision excludes all such primes.
+
+The \Glink{Detection/12-switch-compression/JVP_compression.tex}{compression theorem} gives a useful finite test. On a single $n$-crossing presentation with at most two switches, the first $\lceil C_2 n^{3/4}\rceil$ coefficients suffice to decide whether the knot is trivial. The same diagram must satisfy both bounds.
+
+\subh{What I checked}
+I reviewed the main arguments and ran the combined shadow, quantitative and arithmetic verifiers as well as the two-switch, radius-two and mirror checks. The finite calculations passed. In particular they test the bracket after the two-post presentation has been supplied. The geometric transport in Lemma 2.1 deserves independent review.
+\newpage
+\heading{02 \quad DEDUCTION A \enspace / \enspace PROOF, PART 1}{A quadratic coefficient and one rational value}
+\textbf{Proposition A.} Suppose $a(K)\le2$. Let $t_0=m/n>0$ be in lowest terms, with $m,n$ each divisible by an odd prime. Then
+\[
+ K=\U \quad\Longleftrightarrow\quad u_2(K)=0\ \text{ and }\ V_K(t_0)=1 .
+\]
+The conclusion also holds with the evaluation replaced by the coefficientwise identity $V_K=1$ in $\F_p[t^{\pm1}]$ for any one odd prime $p$. In both versions $u_2$ is taken over $\Z$.
+
+\subh{Reading both ends of a rational function}
+Set $z=t^{-1}$. Suppose $R(z)$ has an integral Laurent numerator and a denominator whose extreme terms have coefficients $\pm1$. Suppose also its leading terms at zero and infinity are $\epsilon_0 z^\mu$ and $\epsilon_\infty z^\nu$ with both signs in $\{1,-1\}$. At $z_0=n/m$ choose odd primes $P\mid n$ and $Q\mid m$. For $v_p$ the usual prime valuation,
+\[
+ \mu=\frac{v_P(R(z_0))}{v_P(z_0)},\qquad
+ \nu=\frac{v_Q(R(z_0))}{v_Q(z_0)} .
+\]
+Indeed, remove the lowest powers in numerator and denominator and reduce at $P$. The resulting units give $R(z_0)z_0^{-\mu}\equiv\epsilon_0\pmod P$. The same argument in $1/z$ gives the other sign at $Q$. Odd primes distinguish the two signs. Equality in $\F_p(z)$ also preserves both leading powers and signs under these hypotheses. In particular, equality at this one rational point forces equality of these four leading data, even though it need not imply equality of arbitrary rational functions.
+
+\subh{The two-dimensional calculation used from the draft}
+For one switch with sign $s=\pm1$ and integral winding $k$, the polynomial is $1+b_s(t^{2k}-1)$, where $b_s=(1-t^{3s})/(1+t^s)$. At $s=1$ this is
+\[
+ (t+t^3+t^{2k}-t^{2k+3})/(1+t).
+\]
+For $k\ne0$ the extremes have coefficients $\pm1$ and positive span. Reflection gives the other sign. The spans add in a product, so the preceding observation handles any collection of disjoint switches. Winding zero gives an unknot.
+
+For two overlapping switches write $e=0$ for $ABBA$ and $e=1$ for $ABAB$. Use the signs $s,r$, windings $a,b$ (these denote $k_A,k_B$ in the manuscript), and trimmed word $W$ from \Aref{\S\S2--4}. Put $y=z+z^{-1}$, $S=1+y$, $c=-1/S$ and
+\[
+ g_+=\frac{1+z^2}{z^3-1},\qquad g_-=-zg_+ .
+\]
+The quadratic equation is $ra+sb=-e$. The evaluation $V_K(t_0)=1$ gives equality at $z_0$ of the two rational functions
+\[
+ \Theta=\langle v_D,W(M_A,M_B)v_B\rangle,\qquad
+ F=z^{2(a+b)}\big[1+g_r(1-z^{-2a})+g_s(1-z^{-2b})\big].
+\]
+Here $D=B$ if $e=0$ and $D=A$ otherwise. The $v_i$ are unit vectors with inner product $c$, and $M_i=P_i+z^3(I-P_i)$ for projection $P_i$ onto $v_i$. These formulas also hold as rational identities in the modular case, after clearing denominators. To see the reduction, write $\Psi=t^{2(a+b)}\Theta$ and $a_s=1-b_s$. The draft gives
+\[
+ V=a_sa_r+b_sa_r t^{2a}+a_sb_r t^{2b}+b_s b_r\Psi .
+\]
+Subtract one, divide by $b_s b_r$, and use $g_s=a_s/b_s$. The factors divided out are nonzero at $t_0$ and are nonzero rational functions in odd characteristic.
+\newpage
+\heading{03 \quad DEDUCTION A \enspace / \enspace PROOF, PART 2}{Why the leading signs suffice}
+For a nonempty trimmed word let $q$ count its syllables, which are alternating nonzero powers of $A$ and $B$. It ends on the right in $A$ and begins on the left in $A$ for $e=0$, in $B$ for $e=1$. Let $L_\pm$ sum the absolute exponents of each sign, $E_\pm$ count the two ends of each sign, and $h$ count adjacent syllables with equal signs. The degree lemma of \Aref{\S4} gives
+\[
+ \mu=-3L_-+h+E_+,\quad \nu=3L_+-h-E_-,
+ \qquad \mu\le q+1\le\nu-\mu+1 .
+\]
+Equality throughout forces every exponent to be $+1$. For the empty word $\Theta=1$ or $c$, respectively.
+
+\textbf{The extra sign information.} Choose the change of orthonormal basis between consecutive lines as
+$\left(\begin{smallmatrix}c&d\\d&-c\end{smallmatrix}\right)$, $d=\sqrt{1-c^2}$. Each term starts and ends on the first line, so only even powers of $d$ occur. Hence denominators of $\Theta$ involve only $z$ and $1+z+z^2$.
+At infinity the unique extremal term chooses the complementary line for positive syllables and the first for negative ones. At zero it reverses those choices. A changed choice loses at least three powers and saves at most two overlaps. At both ends $c$ has leading coefficient $-1$ and $d$ can be expanded with constant term one. A negative sign occurs at each first-to-first overlap. Across both extremes this happens once for each same-sign adjacency and once at each boundary. Thus
+\[
+ \epsilon_0,\epsilon_\infty\in\{\pm1\},\qquad
+ \epsilon_0\epsilon_\infty=(-1)^h,\qquad
+ \mu+\nu\equiv E_+-E_-\pmod3 .
+\]
+
+\textbf{Equal signs.} Reflect if necessary, exchanging $t_0$ with $t_0^{-1}$. For $s=r=+$ the unordered windings are $k,-k-e$ with $k\ge0$. At $k=0$ the target is $1$ or $c$, so its width $\nu-\mu$ is $0$ or $-2$ and the word is empty. For $k\ge1$,
+\[
+ F=\frac{(1+z^2)(z^{2k}+z^{-2k-2e})-(1+2z^2+z^3)z^{-2e}}{1-z^3}.
+\]
+Its leading data are $(-2k-2e,2k-1)$ with signs $(+,-)$. The word cannot be empty since its required width is positive. The degree sum $-2e-1$ forces both ends positive if $e=0$, or opposite ends if $e=1$. Since $q$ is respectively odd or even, subtracting the number of sign changes from $q-1$ gives even $h$ in either case. This contradicts the sign product.
+
+\textbf{Opposite signs.} Reflect to make $J=a+b\ge0$. Then $F=(z^{2J}+(-1)^e y z^J)/S$. At $J=0,1$ the respective targets are $1,c$. Otherwise $\mu=J$, $\nu=2J-1$ and both signs are units. Equality throughout the degree bound forces $q=J-1$ positive unit syllables. For $e=0$ the resulting word is $(AB)^{J/2-1}A$ and for $e=1$ it is $(BA)^{(J-1)/2}$. The two windings determine the internal turns by subtracting them from the respective exponent sums. In the first case undoing the left endpoint removal converts the internal turn at $B$ to a letter $B$, giving $(BA)^{J/2}$. This is precisely the list of \Aref{\S4}. The cyclic group calculation of \Aref{\S5} proves that every survivor is an unknot. The converse is immediate. \hfill$\square$
+
+\subh{An independent finite check}
+The accompanying \texttt{JVP\_rational\_check.py} evaluates the two-dimensional recurrence with exact integers at $z=5/3$. For $0\le q\le10$, exponents in $\{-2,-1,1,2\}$, all four sign pairs, $-20\le a\le20$ and $b$ fixed by $ra+sb=-e$, it covers $229{,}288{,}728$ parameter tuples. The 52 successes are the 12 empty presentations and four for each positive syllable count, all on the draft's list. This checks the algebra in a bounded range. The proof above supplies the unrestricted conclusion.
+\newpage
+\heading{04 \quad DEDUCTION B}{One interval meeting arbitrarily many others}
+Let $F$ be the switches from descending and let $K_T$ retain just the switches in $T\subseteq F$. Write $V_T=V_{K_T}$. The graph on $F$ uses interval intersection, so a strictly nested pair counts as an edge.
+
+\textbf{Proposition B.} Suppose that removing one vertex $k$ leaves pairwise disjoint intervals. Then
+\[
+ V_F=V_{F\setminus\{k\}}=1 \quad\Longrightarrow\quad K_F=\U .
+\]
+Equivalently, on the class of such presentations with $u_2(K_{\{i\}})=0$ for every $i\ne k$, the full polynomial detects the unknot. The condition on the singletons is additional information about the presentation.
+
+\begin{center}
+\begin{tikzpicture}[x=1.0cm,y=0.73cm,thick,>=stealth]
+\draw[->,ink!65] (0,0)--(13.6,0) node[below left,font=\footnotesize\sffamily]{traversal};
+\foreach \a/\b/\i in {0.5/2.8/1,4.25/6.45/2,7.2/9.4/3,10.2/12.9/4}{
+\draw[sea,line width=1.4pt] (\a,0.52)--(\b,0.52) node[midway,above=2pt] {$\ell_{\i}$};
+\fill[sea] (\a,0.52) circle (2pt) (\b,0.52) circle (2pt);}
+\draw[ink,line width=1.6pt] (1.85,1.9)--(11.8,1.9) node[midway,above] {$k$};
+\fill[ink] (1.85,1.9) circle (2pt) (11.8,1.9) circle (2pt);
+\draw[rust,dashed] (3.55,-.12)--(3.55,2.55) node[above,font=\footnotesize\sffamily]{first cut};
+\end{tikzpicture}
+
+{\small The gap after $\ell_1$ crosses only $k$. Redrawing the part before it preserves every later visit.}
+\end{center}
+
+\textbf{Proof.} The separation lemma in \Aref{\S1} splits off isolated intervals. With $k$ removed, the result is a sum of one-switch knots. Laurent invertibility and the singleton formula $u_2=-3s k_i$ for winding $k_i$ give the stated equivalence. Treat the component containing $k$ and order its leaves from left to right. With at most one leaf the two-switch theorem applies.
+
+If there are at least two leaves, cut just after the first one ends. Let $I$ consist of that leaf and $J$ of the later leaves. Only $k$ spans the cut. For its sign $s$, write $b_s=(1-t^{3s})/(1+t^s)$, $a_s=1-b_s$ and $V_{\{k\}}=a_s+b_st^{2w}$. By the width-one identity of \Aref{\S9}, for $D=I,J$,
+\[
+ P_D=\frac{V_{D\cup\{k\}}-a_sV_D}{b_s}\in\Z[t^{\pm1}],\qquad
+ V_F=a_sV_I V_J+b_s t^{-2w}P_I P_J.
+\]
+As $V_I=V_J=1$, we get $P_I P_J=t^{2w}$. Each $P_D$ is a Laurent unit. The difference $V_{I\cup\{k\}}-V_I$ vanishes at least quadratically at one and $1/b_s$ vanishes at $-1$. Thus $P_I(1)=P_I(-1)=1$, giving $P_I=t^{2d}$ for some $d\in\Z$.
+
+Restore $J$ to descending and insert $d$ internal turns at the cut. These multiply $P_I$ by $t^{-2d}$, so both choices at $k$ give Jones value one. Each test uses at most two switches, hence both are actual unknots. The marked tangle argument of \Aref{\S\S7--8} now replaces the part above the cut by a single creation and a descending path, after undoing the turns. Only the width-one case is needed. An alternative proof using two rational tangle fillings is given in \Glink{Detection/08-two-switches/JVP_two_switches.tex}{Detection 08}.
+
+The replacement fixes the marked boundary. It therefore preserves the full knot and also the knot with $k$ restored, since that choice occurs below the cut. Each remaining leaf still starts before $k$ ends and after its new first visit. This gives the same hypotheses with one fewer leaf and proves the claim by induction. \hfill$\square$
+
+\subh{Scope}
+This argument needs no hypothesis on a globally minimal counterexample. The two auxiliary knots are detected because the first cut has just one finished leaf. The proof does not give detection when deleting the center leaves a nontrivial twist summand.
+\newpage
+\heading{05 \quad DEDUCTION C}{Why finite tests at roots of unity fail}
+\textbf{Proposition C.} Fix a finite set $S$ of roots of unity and $N\ge0$. There exist infinitely many hyperbolic knots $K$ with $a(K)=2$, bridge number three, unknotting number one and determinant one, such that
+\[
+ V_K\ne1,\qquad (t-\xi)^{N+1}\mid V_K-1\quad(\xi\in S)
+\]
+over $\mathbb C[t^{\pm1}]$. Each agrees with $\U$ on all finite-type invariants through degree $N$ and is related to $\U$ by 4-moves and isotopy.
+
+\textbf{Construction.} Enlarge $S$ to include $1,-1$. Use the nested $ABBA$ construction in \Aref{\S6} with positive signs and zero internal turns. For a word $w$ in the two meridians with zero exponent sums, both singletons are unknots. The two matrices and closure formula there give
+\[
+ A(t)=\begin{pmatrix}t^2&0\\1-t&t^{-1}\end{pmatrix},\quad
+ B(t)=\begin{pmatrix}t^{-1}&1-t\\0&t^2\end{pmatrix},\qquad c=\frac{-t}{1+t+t^2},
+\]
+\[
+ V_w-1=\frac{(1-t^3)^2}{(1+t)^2}\left(c\,M(w)_{21}+M(w)_{22}-1\right),
+\]
+where $M$ substitutes these matrices. Take $L$ divisible by $96$ and all orders in $S$. With $[x,y]=xyx^{-1}y^{-1}$ set
+\[
+ X=B^L,\quad Y=(AB)^3,\quad w_1=[X,Y],\qquad w_{j+1}=[[X,w_j],Y].
+\]
+
+\textbf{Local vanishing.} At any $\xi$ with $\xi^3\ne1$ the eigenvalues of $B(\xi)$ are distinct and $M(X)(\xi)=I$. This also holds at $1$. At the two primitive cube roots the product $A(t)B(t)$ has distinct eigenvalues $1,t^2$, so $M(Y)(\xi)=I$. A commutator of matrices congruent to $I$ to orders $r,s$ is congruent to $I$ to order $r+s$, by subtracting the two products before multiplying by the inverses. The same bound with one order zero holds for an arbitrary invertible regular matrix. Thus $M(w_j)-I$ vanishes to order at least $j$ at every chosen root. The two scalar prefactors have at most a double pole at $-1$ and are regular elsewhere on $S$. Take $j\ge N+3$.
+
+\textbf{Global nonvanishing.} The letters $B,AB$ are a free basis in the abstract word group, so their specified powers freely generate. Every $w_j$ is nontrivial with zero exponent sums. Indeed, a nonidentity commutator in the free group on $X,Y$ cannot commute with either generator, whose centralizer is its own cyclic subgroup. This applies also to the intermediate commutators. Trimming the end powers of $B$ leaves a nonempty word. For the normalized matrices of page 2 these powers fix the two boundary lines pointwise. Since the original exponent sums vanish, the double factor is $\Theta$, and the positive width on page 3 rules out $\Theta=1$. Thus $V_w\ne1$.
+
+\textbf{Topology.} In the group ring of the pure five-strand braid group, $w_j-1$ lies in the $2j$-th power of the augmentation ideal by the commutator identity. Each factor gives a sum of crossing differences. The two terminal differences add two more as in \Aref{\S6.3}, since all proper terminal choices are unknots and the identity motion gives four unknots. The three-strand braid $B^L$ acts only on the last two post legs and the traveler. This power is 4-move trivial by \href{https://arxiv.org/pdf/1512.09162\#page=4}{Coxeter's order-96 quotient}, so the entire word can be deleted. Indeed $X$ becomes the identity, and therefore every $w_j$ becomes the identity. Either single switch unknots the nontrivial closure. Its determinant is one, excluding nontrivial two-bridge knots. Thus $\operatorname{br}=3$ and $a=2$. Hyperbolicity follows as in \Aref{\S6} from \href{https://msp.org/pjm/2018/292-1/pjm-v292-n1-p03-s.pdf}{Boileau--Jang--Weidmann, Corollary 1.7}. Increasing orders at $1$ force infinitely many distinct polynomials. \hfill$\square$
+\newpage
+\heading{06 \quad DEDUCTION D}{A universal test using neighboring diagrams}
+Fix a classical knot diagram $D$ with $n$ labelled crossings. Here $D^T$ means that precisely the crossings in $T$ are reversed \emph{from $D$}. Put $f(T)=u_2(D^T)$. These values involve different knots. The distinction from the data of a single polynomial is essential.
+
+\textbf{Proposition D.} The values $f(T)\bmod 4$ for $|T|\le2$ decide whether $D$ is an unknot. The same holds for $\det(D^T)\bmod16$. Four is the smallest integer modulus $>1$ that always works for $u_2$. For the \emph{signed} Alexander value $\Delta(-1)$, the smallest sufficient power of two is 16. If the shadow is known, $1+2n-c$ queries suffice, where $c$ counts connected components of its interlacement graph, including isolated vertices.
+
+\subh{Recovering the graph}
+Let $A_{ij}=1$ if the visits to crossings $i,j$ alternate on the circle and $0$ otherwise. This graph differs from the interval graph on page 4. If $\varepsilon_i$ is the writhe sign at $i$, \Rref{Detection 15, Theorem 1.1} uses
+\[
+ f(ij)-f(i)-f(j)+f(\varnothing)=-3\varepsilon_i\varepsilon_j A_{ij}.
+\]
+The only possibilities $0,3,-3$ are distinct modulo four. Thus all exact mixed differences, and hence the signed graph, can be recovered. If $A$ is given, it suffices to query the center, the $n$ singletons and the $n-c$ pairs on any spanning forest. Propagating sign products along the forest gives every edge product.
+
+\Rref{The proof in \S2} constructs the reduced Khovanov differential over $\F_2$ from the graph. The sign choices left undetermined reverse all signs in individual components and merely dualize those factors. The resulting total homology dimension is one exactly for the unknot by \href{https://arxiv.org/abs/1005.4346}{Kronheimer--Mrowka} and universal coefficients. This is a query count. The reconstruction of homology may still take exponential time.
+
+\subh{Determinant version and sharpness}
+Write $\nabla_K(z)=1+a_2z^2+\cdots$ for the Conway polynomial and $\Delta_K$ for its symmetric Alexander normalization. Since $\Delta_K(-1)=\nabla_K(2i)$,
+\[
+ \Delta_K(-1)\equiv1-4a_2\pmod{16},\qquad u_2=-3a_2.
+\]
+Given $\det K=|\Delta_K(-1)|$ modulo $16$, choose the unique sign giving $1$ modulo four. This recovers $a_2$ and $u_2$ modulo four. Only this direction is needed. The signed residue $\Delta_K(-1)\bmod16$ need not tell us the sign of the integer $\Delta_K(-1)$. In particular, knowing only the orders of the first homology groups of the neighboring double branched covers modulo 16 suffices. The relation with $u_2$ is proved in \Glink{Detection/17-mirror/JVP_mirror.tex}{Detection 17, \S4}.
+
+The two resolutions of the same labelled 13-crossing shadow in \Rref{Detection 15, \S3} have identical center and singleton values but homology dimensions $1$ and $49$. Their mixed differences agree modulo two because the signs disappear. Since $f$ has degree at most two in switch indicators, the entire cubes agree modulo two. Consequently their signed Alexander values at $-1$ agree modulo eight. Modulo three all $u_2$ vanish. This proves both stated minimality claims. \hfill$\square$
+
+\subh{Why the sign matters}
+Sufficiency at modulus 16 applies to ordinary absolute determinants. Sharpness at 16 was proved above only for signed values. In fact the third single switch of the cited pair gives signed values $-3$ and $13$. They agree modulo eight while their absolute values do not.
+\newpage
+\heading{07 \quad RESEARCH CONTEXT}{Other results and the open implication}
+\subh{Sharp finite orders}
+\Qref{Theorems 12.1 and 13.1} give a sharp order-four test for knot closures $\widehat{\sigma_1^m\sigma_2^a\sigma_1^n\sigma_2^b}$ and a sharp order-eight test for arbitrary sums of torus knots, three-strand weaving knots, the following knots and mirrors of all three families,
+\[
+ W_k=\widehat{\sigma_1^{1+4k}\sigma_2^{1-4k}\sigma_1^{-2k}\sigma_2^{2k}},
+ \quad k\ne0.
+\]
+Writing $L_j=[h^j]\log V_K(e^h)$, the functional $-3L_2-L_4-L_8$ is additive and strictly positive on each nontrivial generator. Ten summands can cancel through order seven. The eighth coefficient is $-1{,}104{,}765{,}120$. For comparison, \href{https://arxiv.org/abs/math/0606255}{Stoimenow} already treats full Jones detection for closed three-braids.
+
+\subh{Extremal shadows}
+The \Glink{Novel/02-extremal-knot-shadows/JVP_extremal_shadows.tex}{shadow paper} answers the \href{https://arxiv.org/pdf/1903.01971\#page=13}{Medina--Salazar question} with just $(u_2,u_3)$. Every reduced $n$-crossing shadow, $n\ge3$, realizes at least $n$ pairs. On every shadow there are at least $2^{\lceil\sqrt n\rceil}$ unknot assignments, improving the \href{https://arxiv.org/abs/1710.06470}{earlier cube-root exponent}. It also determines the sharp maximum unknot probability under independent fair crossings. Put $B_n=\tfrac12(1+2^{2-n}\binom{n-2}{\lfloor(n-2)/2\rfloor})$. The maximum is $B_n$ on reduced shadows and $\max(B_n,9/16)$ on monogon-free shadows. They first differ at $43$ crossings, relevant to \href{https://arxiv.org/abs/1912.06286}{Ducharme--Peters}.
+
+\subh{Realization and complexity}
+The \Glink{Novel/04-arithmetic-and-complexity/JVP_arithmetic.tex}{arithmetic paper, Theorem 9.1}, realizes any admissible order-$N$ jet of $V_K$ ($N\ge2$) together with a prescribed finite abelian group $G$ and nonsingular symmetric linking form on the double branched cover, in each 4-move class, precisely when $|G|\equiv\pm\det K\pmod{2^{N+2}}$. The related finite-type result sharpens \href{https://arxiv.org/pdf/math/9909050\#page=11}{Stoimenow's Question 5.4}. Modular examples cover every modulus $>1$ supported on $2,3,5$, including six as discussed by \href{https://arxiv.org/abs/2008.00716}{Pagel}. The fixed positive-order Jones derivative results give polynomial time at $-1$ and $\#\mathrm P$-hardness at primitive cube roots.
+
+\subh{Two equivalent forms of the open conjecture}
+For rooted diagrams let $\alpha,\beta,\tau$ be the exponential growth constants for unknots, Jones polynomial one, and all diagrams. The \Qref{quantitative paper, \S\S4--5} gives $\alpha\le\beta<\tau$, with $\alpha=\beta$ equivalent to detection. Agreement through order $d$ still has growth constant $\tau$ for $d\log(d+1)\le\kappa\log n$ with a sufficiently small absolute $\kappa>0$.
+
+For reduced mod-two Khovanov rank $h$, \Glink{Detection/17-mirror/JVP_mirror.tex}{Detection 17} uses \href{https://arxiv.org/abs/2505.01914}{Nahm} and \href{https://arxiv.org/abs/2612.31249}{Wang} to give $h\ge7$ for a nontrivial Jones unit. Any uniform upper bound on $h$ for all units would suffice, since $h(K^{\#m})=h(K)^m$. \Glink{Detection/20-orders/JVP_orders.tex}{Detection 20} rules out one method for bounding the ranks on fixed unknot presentations. For the connected sum of $M$ copies of its twelve-crossing example, every multiplicative row order gives an interval upper bound of at least $M$, even though the smaller pairing rank is zero. Neither the growth equality nor the uniform rank bound follows from the drafts.
+\end{document}
