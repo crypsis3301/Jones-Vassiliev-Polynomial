@@ -1,0 +1,475 @@
+\documentclass[11pt,reqno,oneside]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,microtype,xcolor,booktabs}
+\usepackage[a4paper,left=24mm,right=24mm,top=24mm,bottom=24mm,headsep=8mm]{geometry}
+\definecolor{sea}{HTML}{006A70}
+\usepackage[colorlinks=true,linkcolor=sea,urlcolor=sea,citecolor=sea,pdftitle={A writhe bound for Jones-trivial closed four-braids}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\DeclareMathOperator{\tr}{tr}
+\newcommand{\ii}{\mathrm{i}}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\title[A writhe bound for closed four-braids]{A writhe bound for Jones-trivial closed four-braids}
+\date{22 December 2026}
+\raggedbottom
+\begin{document}
+\begin{abstract}
+For any closed four-braid knot with absolute writhe at least seven, a single Jones evaluation differs from the unknot value. The evaluation depends only on the writhe. The argument uses the discriminant of a unitary cubic and treats all possible traces of the associated three-braid at once. Up to mirror image, this leaves just one possible nonconstant HOMFLY polynomial for a Jones-trivial knot of braid index at most four. In the exceptional case the folded three-braid must be pseudo-Anosov. A congruence at $t=-1$ and an exact finite search raise the required absolute trace at $-1$ to at least 184.
+\end{abstract}
+\maketitle
+
+\section{The obstruction}
+Use the Jones normalization $V_{\bigcirc}=1$ with $t=x^2$. The writhe $w$ of a braid is its exponent sum in the Artin generators. A four-braid closing to a knot has odd writhe because its permutation is a four-cycle.
+\begin{theorem}\label{thm:main}
+Let $K=\widehat\beta$ be a knot with $\beta\in B_4$. If $\abs{w}\ge 7$, then
+\[
+ \boxed{\quad V_K\big(\exp(4\pi\ii/(3\abs{w}))\big)\ne 1.\quad}
+\]
+Thus if $V_K=1$, every four-strand presentation has $\abs{w}\in\{1,3,5\}$.
+\end{theorem}
+Stoimenow \cite[\S\S4.1, 4.5.1]{Sto} studied restrictions from unitarity and eigenvalues in the four-braid problem. Korzun, Lanina and Sleptsov \cite[Thm.~3.2 and \S4.3]{KLS} describe an infinite family of candidate HOMFLY polynomials and test eigenvalue constraints numerically. Our additional step is to choose a phase depending on $w$ at which even the full allowed interval for the two-dimensional trace forces an impossible three-dimensional trace. Section~\ref{sec:homfly} gives the resulting restriction on that family. We make no claim of priority.
+
+\subsection*{Trace normalization}
+We spell out the calculation of \cite{Repo} to specify the signs. Set
+\[
+ L=x+x^{-1},\qquad d=-L,\qquad S=L^2-1,\qquad T=L^4-3L^2+1 .
+\]
+For $m=3,2$ use a basis $v_1,\ldots,v_m$ and, for $1\le i\le m$, put
+\[
+ e_i v_j=
+ \begin{cases}
+ d v_i & j=i,\\
+ v_i & \abs{i-j}=1,\\
+ 0 & \text{otherwise}.
+ \end{cases}
+\]
+For $m=2$ put $e_3=e_1$, which folds the four-braid to a three-braid. Write $M,B$ for the respective matrices of $\beta$ under $\sigma_i^{\pm1}\mapsto I+x^{\pm1}e_i$. For odd $w$ the bracket formula is
+\begin{equation}\label{eq:trace}
+ V_K(x^2)=\frac{x^w}{L}\left(T+S\tr M+\tr B\right).
+\end{equation}
+Indeed, write $\tau$ for closure with a factor of $d$ for each circle. The bracket normalization gives $(-x)^w\tau/d$ on the braid operators above, by factoring the bracket variable $A_0$ from a positive crossing and taking $x=A_0^{-2}$. In the one-dimensional action put all $e_i=0$. If $\tau_m$ denotes matrix trace in dimension $m$, then $\tau=T\tau_1+S\tau_3+\tau_2$. Both sides take the following values on products indexed by strings of generator indices.
+\[
+\begin{array}{c|l@{\qquad}c|l}
+ d^4&\varnothing &d^3&1,2,3\\
+ d^2&12,21,23,32,13,2132 &d&123,321,132,213
+\end{array}
+\]
+These words span since right multiplication by any $e_i$ reduces to the list using $e_i^2=de_i$, $e_i e_{i\pm1}e_i=e_i$ and distant commutation. This proves \eqref{eq:trace}.
+
+\newpage
+\section{A unitary trace test}
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Mirroring changes $w$ to $-w$ and conjugates the Jones value on the unit circle, so take $w\ge7$. Set
+\[
+ \alpha=\frac{2\pi}{3w},\qquad x=e^{\ii\alpha},\qquad
+ \omega=x^w=e^{2\pi\ii/3}.
+\]
+Then $1.91<L=2\cos\alpha\le2$ since $\alpha<0.3$ and $2\cos\alpha\ge 2-\alpha^2$. All terminating decimals in this proof denote exact rationals.
+
+\smallskip
+\noindent\textbf{Step 1. Unitarity.}
+Let $G_m=L I-\operatorname{Adj}(\mathrm{Path}_m)$, using the adjacency matrix of the path on $m$ vertices. Its least eigenvalue is $L-2\cos(\pi/(m+1))>0$ for $m=2,3$. In the chosen coordinates $e_i=-v_i v_i^*G_m$ for $i\le m$. Thus $e_i$ is self-adjoint for $G_m$ and has one nonzero eigenvalue $-L$. The braid generator acts by $1$ on the kernel and by $1-xL=-x^2$ on the remaining line. Both representations are therefore unitary in their respective inner products, with
+\[
+ \det M=\det B=(-x^2)^w=-\omega^2 .
+\]
+
+\noindent\textbf{Step 2. The forced trace.}
+The unitary matrix $\omega^{-1} B$ has determinant $-1$, so its eigenvalues have the form $\lambda,-\bar\lambda$. Write $\omega^{-1}\tr B=\ii u$ with $u\in[-2,2]$. Put
+\[
+ U=\omega^{-1}M,\qquad \delta=\det U=-\omega^{-1},\qquad z=\tr U=a+\ii b .
+\]
+If $V_K(x^2)=1$, then \eqref{eq:trace} gives $S z=L\omega^{-2}-T\omega^{-1}-\ii u$. Hence
+\begin{align*}
+ 2a &= \frac{T-L}{S}= L^2-2-\frac{1}{L-1},\\
+ 2b &= \frac{\sqrt{3}(T+L)-2u}{S}
+ \ \ge\ \sqrt{3}\left(L^2-2+\frac{1}{L+1}\right)-\frac{4}{L^2-1}.
+\end{align*}
+The rightmost expressions increase on $[1.91,2]$. Substitution at the endpoints using $1.732<\sqrt3<1.733$ gives
+\begin{equation}\label{eq:box}
+ 0.27\le a\le 0.5,\qquad b\ge 0.969 .
+\end{equation}
+
+\noindent\textbf{Step 3. The discriminant.}
+Since the eigenvalues of $U$ are $e^{\ii\theta_j}$, its characteristic polynomial is $\lambda^3-z\lambda^2+\delta\bar z\lambda-\delta$. Dividing its discriminant by $\delta^2$ yields
+\[
+ D=\abs{z}^4-8\operatorname{Re}(z^3/\delta)+18\abs{z}^2-27
+   =\prod_{j<k}\left(-4\sin^2\frac{\theta_j-\theta_k}{2}\right)\le0 .
+\]
+But $\delta=e^{\ii\pi/3}$, so
+\[
+ D=(a^2+b^2)^2-4a^3+12ab^2-12\sqrt3\,a^2 b+4\sqrt3\,b^3+18(a^2+b^2)-27 .
+\]
+On \eqref{eq:box}, $\partial_bD\ge36b-12\sqrt3\,a^2>0$. Also
+\[
+ \partial_aD=4(a+3)b^2-24\sqrt3\,ab+4a^3-12a^2+36a
+\]
+increases with $b$ because $8(a+3)b-24\sqrt3\,a>0$. At $b=0.969$ this derivative exceeds $12(0.969)^2-3+(36-24\cdot1.733)/2>5$. Thus $D\ge D(0.27,0.969)>0.035$, using $1.732$ in the positive radical term and $1.733$ in the negative one. This contradicts unitarity.
+\end{proof}
+
+\newpage
+\section{Consequences for the HOMFLY and Alexander polynomials}\label{sec:homfly}
+Use the skein convention
+\[
+ A^{-1}P_+-A P_-=(q-q^{-1})P_0,\qquad P_{\bigcirc}=1 .
+\]
+For knots $P(q^2,q)=V(q^2)$ and $P(q,q)=1$. Indeed, at $A=q$ the function $(-1)^{\ell-1}$ on $\ell$-component links satisfies the specialized skein relation and has the required normalization. For knots, $P$ uses even powers of $A$ and of $q-q^{-1}$, as follows by skein induction. In particular, $P(A,q^{-1})=P(A,q)$.
+
+\begin{corollary}\label{cor:H}
+Suppose $V_K=1$ and $K$ has braid index at most four. Choose a four-strand presentation, stabilizing if necessary. After mirroring to get $w>0$, its only possibilities are
+\[
+ \begin{array}{cl}
+ \toprule
+ w & P_K(A,q)\\
+ \midrule
+ 1,\ 3 & 1\\[2pt]
+ 5 & \displaystyle 1-\prod_{j\in\{-4,-2,2,4\}}(A^2-q^j).\\
+ \bottomrule
+ \end{array}
+\]
+Consequently the symmetrized Alexander polynomial, normalized by $\Delta_K(1)=1$, satisfies
+\[
+ \Delta_K(t)\ \in\
+ \left\{1,\ 1-(1-t)(1-t^{-1})(1-t^2)(1-t^{-2})\right\}.
+\]
+\end{corollary}
+
+\begin{proof}
+Write $X=A^2$. Over $\mathbb Q(q)$ the Laurent polynomial $P_K-1$ vanishes at four distinct points $X=q^{\pm 2},q^{\pm4}$ by the two specializations above and inversion of $q$. The Morton--Franks--Williams inequalities \cite{Morton,FW} place the $A$-degrees of $P_K$ in $[w-3,w+3]$. By Theorem~\ref{thm:main} only three positive writhes need consideration.
+
+For $w=1$ the $X$-exponents run from $-1$ to $2$, so $X(P_K-1)$ has degree at most three. For $w=3$ the same degree bound holds for $P_K-1$. Four roots force vanishing in either case. For $w=5$ the $X$-exponents of $P_K$ lie in $[1,4]$. Thus $P_K-1$ has constant term $-1$ and degree at most four. The four roots have product one, giving the displayed expression. Substitution of $A=1$ and $t=q^2$ gives the Alexander statement, invariant under mirroring.
+\end{proof}
+
+The second Alexander polynomial has Conway form $1-4z^4-z^6$ for $z=t^{1/2}-t^{-1/2}$. Its breadth is six, so that case requires Seifert genus at least three. In particular, a knot of braid index at most four with nonconstant Alexander polynomial outside this single exception has nontrivial Jones polynomial. The argument does not establish realization of the exceptional polynomial by a Jones-trivial knot, nor exclude a nontrivial knot with $P=1$.
+
+\newpage
+\section{A further obstruction at writhe five}\label{sec:fold}
+Let $\rho:B_4\to B_3$ identify $\sigma_3$ with $\sigma_1$ and leave the
+first two generators unchanged. Write $h=(\sigma_1\sigma_2)^3$.
+\begin{corollary}\label{cor:fold}
+If $|w|=5$ and $\rho(\beta)$ is periodic or reducible, then at least
+one of $V_K(e^{\pi\ii/6})$ and $V_K(e^{\pi\ii/4})$ differs from one.
+In particular any Jones unit at this writhe must have pseudo-Anosov
+image in $B_3$.
+\end{corollary}
+\begin{proof}
+Mirror to take $w=5$. Recall $B_3/\langle h\rangle\simeq
+\mathrm{PSL}_2(\mathbb Z)\simeq C_2*C_3$, with the two factors generated
+by the images of $\sigma_1\sigma_2\sigma_1$ and $\sigma_1\sigma_2$.
+The exponent modulo six of a finite-order element must be $0,2,3$ or
+$4$, since it is conjugate into a factor. The remaining non-pseudo-Anosov
+possibility is parabolic in this quotient \cite[Prop.~2.14]{DT}.
+An integral parabolic fixes a primitive integral line. Sending its
+generator to $(1,0)$ by an integral change of basis of determinant one
+makes the parabolic a power of the standard upper triangular translation.
+Consequently $\rho(\beta)$ is conjugate to $h^d\sigma_1^n$,
+with $n=5-6d$.
+
+For $x=e^{\ii\alpha}$, $0<\alpha<\pi/4$, the two-dimensional representation
+sends $h$ to $x^6 I$. Thus $\tr B=x^{6d}(1-x^{2n})$. The trace and
+determinant that $V_K(x^2)=1$ would require of $x^{-5}M$ are
+\[
+ z=\frac{L x^{-10}-T x^{-5}-(x^{-n}-x^n)}{S},\qquad
+ \delta=-x^{-5}.
+\]
+Set $D=|z|^4-8\operatorname{Re}(z^3/\delta)+18|z|^2-27$ as before.
+For every possible residue of $n$, one of two angles violates $D\le0$.
+\[
+\begin{array}{ccc}
+\toprule
+ n\bmod 48 & \alpha & D\\
+\midrule
+5,29 & \pi/12 & 24+26\sqrt3\\
+11,35 & \pi/12 & 64-30\sqrt3\\
+17,23 & \pi/8 & 2436-1668\sqrt2\\
+41,47 & \pi/8 & 364-252\sqrt2\\
+\bottomrule
+\end{array}
+\]
+All four entries are positive. These identities follow by substituting
+$x^{12}=-1$ or $x^8=-1$, respectively, with $\bar x=x^{-1}$ and
+$x^2+x^{-2}=\sqrt3$ or $\sqrt2$. The computation can also be performed
+modulo the cyclotomic polynomials $\Phi_{24}$ and $\Phi_{16}$.
+\end{proof}
+
+\newpage
+\section{A limitation at writhe five}\label{sec:foldedtest}
+Even testing every phase in the common unitarity interval with a single
+fixed folded braid does not eliminate $w=5$ by the cubic discriminant alone.
+In $B_3$ put
+\[
+ h=(\sigma_1\sigma_2)^3,\qquad \gamma=h\sigma_1^2\sigma_2^{-3}.
+\]
+This is the fold of the four-braid $h\sigma_1\sigma_3\sigma_2^{-3}$,
+of writhe five and permutation a four-cycle. Under the two-dimensional
+representation, $h$ acts as $x^6 I$. Hence for the fold $\gamma$,
+\[
+ \tr B=x^{10}-x^8+2x^6-2x^4+x^2-1.
+\]
+Solving \eqref{eq:trace} with $V_K(x^2)=1$ prescribes the
+putative trace
+\[
+ m=\frac{Lx^{-5}-T-\tr B}{S}
+   =-x^8+2x^6-3x^4+2x^2-1-x^{-2}+x^{-4}.
+\]
+Use $M$ directly, with determinant $\delta_0=-x^{10}$.
+For $x=e^{\ii\alpha}$, $|\alpha|\le\pi/4$, set
+$y=x^2+x^{-2}\in[0,2]$. The normalized discriminant is
+\begin{align*}
+ F(y)&=|m|^4+4(x^{-10}m^3+x^{10}\bar m^3)+18|m|^2-27\\
+ &=y^{12}-2y^{11}-7y^{10}-4y^9+56y^8+124y^7-480y^6\\
+ &\qquad{}-56y^5+1284y^4-1360y^3+480y^2-32y-16.
+\end{align*}
+For an exact sign check, the coefficients of
+$-(1+v)^{12}F(j+v/(1+v))$ in ascending order are
+\[
+\begin{array}{c|rrrrrrr}
+ j & 0 & 1 & 2 & 3 & 4 & 5 & 6\\ \hline
+ 0 &16&224&928&1840&2556&4376&7928\\
+ 1 &12&120&515&1384&3216&7204&12688\\[2pt]
+ j &7&8&9&10&11&12\\ \hline
+ 0 &9884&7644&3636&1043&168&12\\
+ 1 &14680&10124&3760&672&96&16
+\end{array}
+\]
+so $F<0$ throughout both unit intervals, including their endpoints.
+
+Indeed this sign certifies compatibility with a unitary spectrum.
+The roots of
+$\lambda^3-m\lambda^2+\delta_0\bar m\lambda-\delta_0$
+are invariant as a multiset under $\lambda\mapsto1/\bar\lambda$.
+If two were off the unit circle they would have the form
+$r e^{\ii\phi},r^{-1}e^{\ii\phi}$ with $r>1$ and the third would be
+$e^{\ii\psi}$. The normalized discriminant would then equal
+\[
+ (r-r^{-1})^2\big(2\cos(\phi-\psi)-r-r^{-1}\big)^2>0,
+\]
+a contradiction. This test supplies unitary eigenvalues at each phase.
+It does not show that any braid lifting $\gamma$ realizes the prescribed
+trace $m$.
+
+\newpage
+\section{An integral obstruction for the folded braid}\label{sec:congruence}
+There is another constraint from $t=-1$. It excludes every lift of
+the braid $\gamma$ in Section~\ref{sec:foldedtest}, even though the
+unitary trace test alone admits its entire prescribed spectrum.
+
+\begin{theorem}\label{thm:congruence}
+For a four-braid knot of odd writhe $w$, specialize the folded braid
+$\rho(\beta)$ at
+\[
+ \sigma_1\longmapsto\begin{pmatrix}1&-1\\0&1\end{pmatrix},
+ \qquad
+ \sigma_2\longmapsto\begin{pmatrix}1&0\\1&1\end{pmatrix}
+\]
+and call the resulting matrix $C\in\mathrm{SL}_2(\mathbb Z)$. Put
+$J=\left(\begin{smallmatrix}0&1\\-1&0\end{smallmatrix}\right)$.
+There exists an integral row $r$ such that
+\begin{equation}\label{eq:congruence}
+ r(C-I)Jr^{\mathsf T}\equiv(-1)^{(w-1)/2}V_K(-1)
+ \pmod{(2-\tr C)/2}.
+\end{equation}
+Here a zero modulus means equality. In particular, for $V_K=1$
+the required value is $+1$ at $w=1,5$ and $-1$ at $w=3,-5$.
+\end{theorem}
+
+\begin{proof}
+In dimension $m$ of Section~1 change basis by
+$\operatorname{diag}(1,x,\ldots,x^{m-1})$. The new generators
+are identity matrices with row $i$ changed to have diagonal entry
+$-t$, left neighbor $1$ and right neighbor $t$ when present. Write
+$M(t),B(t)$ for these matrices on the full braid and $m(t),b(t)$ for
+their traces, so $B(-1)=C$. Modulo two, the generators of $C$ are
+transpositions in $\mathrm{SL}_2(\mathbb F_2)\simeq S_3$.
+An odd word is a transposition, so $\tr C$ is even.
+
+First put $D(t)=\det(I-M(t))$. Unitarity on an open arc gives the
+rational identities $\tr M(t)^{-1}=m(t^{-1})$ and
+$\tr B(t)^{-1}=b(t^{-1})$. Both determinants are $-t^w$, hence
+\[
+ D(t)=1-m(t)-t^w m(t^{-1})+t^w,\qquad b(t)=-t^w b(t^{-1}).
+\]
+The trace formula \eqref{eq:trace} reads
+\[
+ (1+t)t^{-(w+1)/2}V_K(t)=T+S m(t)+b(t).
+\]
+At $t=-1$ we have $S=-1$, $T=1$, $S'=T'=0$. Evaluating and
+differentiating there, suppressing arguments, gives
+\[
+ m=1+b,\qquad 2b'=-w b,\qquad
+ -m'+b'=(-1)^{(w+1)/2}V_K(-1).
+\]
+Consequently
+\begin{equation}\label{eq:detdiff}
+ D'(-1)=-2m'+w(1-m)=2(-1)^{(w+1)/2}V_K(-1).
+\end{equation}
+
+Use the fixed basis $e_1,e_2,e_1+e_3$ in dimension three, with $e_i$
+here denoting coordinate vectors. In that basis write
+\[
+ M(-1)=\begin{pmatrix}C&0\\ r&1\end{pmatrix},\qquad
+ M'(-1)\begin{pmatrix}0\\0\\1\end{pmatrix}
+ =\begin{pmatrix}v\\ c\end{pmatrix}.
+\]
+With $q=(-1,-1)^{\mathsf T}$ we claim
+\[
+ v=(I-C)q+2CJr^{\mathsf T}.
+\]
+Indeed for $\sigma_1,\sigma_2,\sigma_3$ the rows $r$ are
+$(0,0),(0,0),(0,1)$ and the columns $v$ are
+$(-1,0)^{\mathsf T},(0,1)^{\mathsf T},(1,0)^{\mathsf T}$,
+respectively. The block form and identity extend to all words, since
+$r_{ab}=r_aC_b+r_b$, $v_{ab}=v_a+C_av_b$ and $C_bJC_b^{\mathsf T}=J$.
+These laws also give the identity for inverses by setting $ab=1$.
+
+The last column of $I-M(-1)$ vanishes, so only its derivative contributes
+to $D'(-1)$. With $N=\det(I-C)=2-\tr C$ we obtain
+\begin{align*}
+ D'(-1)&=-cN-r\operatorname{adj}(I-C)v\\
+       &=-(c+rq)N-2r(C-I)Jr^{\mathsf T},
+\end{align*}
+where $\operatorname{adj}(I-C)C=C-I$ since $\det C=1$.
+Comparison with \eqref{eq:detdiff} gives \eqref{eq:congruence}.
+\end{proof}
+
+For $\gamma=h\sigma_1^2\sigma_2^{-3}$ we get
+\[
+ C=\begin{pmatrix}-7&2\\3&-1\end{pmatrix},\qquad
+ (2-\tr C)/2=5,\qquad
+ r(C-I)Jr^{\mathsf T}\equiv3(r_1-r_2)^2\pmod5 .
+\]
+The only residues are $0,2,3$, whereas $w=5$ and $V_K(-1)=1$ would
+require $1$. Thus even the single evaluation at $-1$ excludes a Jones
+unit for all knot closures lifting this fold. This test depends only
+on the conjugacy class of the folded braid, since conjugating $C$ by
+$P\in\mathrm{SL}_2(\mathbb Z)$ replaces the form by its change of
+variables $r\mapsto rP$ for the convention $C\mapsto PCP^{-1}$.
+
+\section{The central exponent of the fold}\label{sec:signature}
+\begin{corollary}
+For a four-braid knot with $V_K=1$ and pseudo-Anosov fold,
+write $\rho(\beta)=h^d W(\sigma_1,\sigma_2^{-1})$ up to conjugacy,
+where both letters occur with positive multiplicities. Then
+\[
+ |2d-w|=1 .
+\]
+In particular $d$ equals $2$ or $3$ at writhe five.
+\end{corollary}
+\begin{proof}
+The standard signature of $K$ is zero. Indeed, the symmetrized Seifert
+form is even and unimodular since $|\Delta_K(-1)|=1$. Its signature
+is a multiple of eight by the even unimodular lattice signature theorem.
+On the other hand $|\sigma(K)|$ is bounded by the breadth of $\Delta_K$,
+at most six by Corollary~\ref{cor:H}. To see this bound directly, start
+the Levine--Tristram signature on the upper unit semicircle near $1$,
+where the limiting scaled form is $\ii$ times a real nonsingular
+skew form and has signature zero. A jump at a root has magnitude at
+most twice its nullity, at most twice the root multiplicity in
+$\Delta_K$. Conjugate roots share the total breadth, and $-1$ is not
+a root.
+
+Let $L'$ be the closed folded three-braid with braid orientation.
+The checkerboard comparison in \cite[\S3, Fig.~4]{Feller} gives
+$|\sigma(K)-\sigma(L')|\le1$. We explain its extension to both
+crossing signs. In the annular braid diagram with outer face white,
+omit that face in the white-region Goeritz matrix. In the four-braid
+the remaining white regions are the ones between strands two and
+three cut by the $\sigma_2^{\pm1}$ crossings, plus the innermost face.
+In the fold the innermost face becomes black. Each
+$\sigma_3^{\pm1}$ edge now ends at the omitted outer face, with the
+same Goeritz sign. The other edges are unchanged. Thus the folded
+matrix is the principal submatrix deleting the innermost face.
+Interlacing gives a signature difference at most one. The
+Gordon--Litherland corrections agree since the crossings on the
+two odd generators have identical local color and orientation
+conventions, including when their signs are reversed.
+
+The normal form follows from $C_2*C_3$ as detailed in
+Section~\ref{sec:combined}. Erle's closed three-braid signature formula
+\cite[Prop.~8.5]{Baldwin} yields
+\[
+ |\sigma(L')|=|-4d-\#\sigma_1+\#\sigma_2^{-1}|=|2d-w|.
+\]
+This is odd and at most one.
+\end{proof}
+
+\newpage
+\section{Combining both tests at writhe five}\label{sec:combined}
+
+\begin{theorem}[Computer-assisted]\label{thm:bound}
+Let $K=\widehat\beta$ be a four-braid knot with $w=5$ and $V_K=1$.
+Then $|\tr C|\ge184$. Also write the folded braid, up to conjugacy, as
+\[
+  \rho(\beta)=h^d W(A,B),\qquad A=\sigma_1,\quad B=\sigma_2^{-1},
+\]
+where $W$ is a word in the positive letters $A,B$ containing both.
+Such a form exists and its length $\ell$ excluding $h^d$ is at least 15.
+These conditions apply at $w=-5$ after taking the mirror.
+\end{theorem}
+
+\begin{proof}
+By Corollary~\ref{cor:fold} the folded braid is pseudo-Anosov. In the
+free product of Section~\ref{sec:fold}, write
+$X=\sigma_1\sigma_2\sigma_1$ and $Y=\sigma_1\sigma_2$.
+Every cyclically reduced word of infinite order is a cyclic product
+of $Y^{\pm1}X$. These are the images of $A=Y^{-1}X$ and
+$B=h^{-1}YX$. A single repeated letter would give a parabolic.
+Lifting to $B_3$ gives the displayed form, with
+$d=(5-\# A+\# B)/6$. Thus $\ell$ is odd. We retain only words
+with integral $d$, choosing the lexicographically first cyclic
+rotation with $A<B$.
+
+Conjugating by $\operatorname{diag}(1,-1)$ and dropping the central
+sign $(-1)^d$ turns the two letters in Theorem~\ref{thm:congruence}
+into the nonnegative matrices
+\[
+ \begin{pmatrix}1&1\\0&1\end{pmatrix},\qquad
+ \begin{pmatrix}1&0\\1&1\end{pmatrix}.
+\]
+Their product has trace $|\tr C|$. Starting with $A$, right multiplication
+never decreases trace, and increases it strictly after both letters
+appear. A prefix $A^k$ requires trace at least $2+k$ once $B$ is appended.
+These facts give an exhaustive finite search under either bound
+$|\tr C|\le183$ or $\ell\le13$. The counts are respectively 588 and
+300, with 696 distinct cyclic words in their union.
+
+At each odd prime $p\mid 2-\tr C$ the form of
+\eqref{eq:congruence} has discriminant $(\tr C)^2-4\equiv0$.
+Thus it is zero or a scalar times a square. A zero form or a nonsquare
+scalar excludes the required value one. For the remaining words
+we use three exact phases $x=(1+\ii s)/(1-\ii s)$, all with
+$0<\arg x<\pi/4$. Compute $\tr B(x)$ by multiplying the folded matrices
+of Section~1 including the factor $x^{6d}$. Test the forced trace
+$m=(L x^{-5}-T-\tr B(x))/S$ for positive discriminant as in
+Section~\ref{sec:foldedtest}. All operations are in $\mathbb Q(\ii)$.
+The companion script gives the successive counts.
+\[
+\begin{array}{lrr}
+\toprule
+\text{Test}&\text{Excluded}&\text{Left}\\
+\midrule
+\text{Odd primes}&549&147\\
+s=1/5&125&22\\
+s=37/100&14&8\\
+s=9/50&8&0\\
+\bottomrule
+\end{array}
+\]
+Each discarded fold rules out all its lifts of the stated kind,
+regardless of their crossing counts.
+\end{proof}
+
+The existence of a lift with the prescribed trace remains open.
+
+\smallskip
+The script \texttt{JVP\_four\_braid\_check.py} verifies the algebra and the enumeration.
+\begin{thebibliography}{99}
+\bibitem{Baldwin} J.~A.~Baldwin, \emph{Heegaard Floer homology and genus one, one-boundary component open books}, \href{https://arxiv.org/abs/0804.3624}{arXiv:0804.3624}, Proposition~8.5.
+\bibitem{Feller} P.~Feller, \emph{A sharp signature bound for positive four-braids}, \href{https://arxiv.org/abs/1508.00418}{arXiv:1508.00418}.
+\bibitem{DT} N.~M.~Dunfield and G.~Tiozzo, \href{https://people.math.harvard.edu/~ctm/home/text/others/dunfield/braids_roots/braids_roots.pdf}{\emph{Roots of Alexander polynomials of random positive 3-braids}}, \S2.13 and Proposition~2.14.
+\bibitem{FW} J.~Franks and R.~F.~Williams, \emph{Braids and the Jones polynomial}, Trans. Amer. Math. Soc. \textbf{303} (1987), 97--108.
+\bibitem{KLS} D.~Korzun, E.~Lanina and A.~Sleptsov, \emph{Closed 4-braids and the Jones unknot conjecture}, Ann. Inst. H. Poincar\'e D \textbf{13} (2026), 711--746. \href{https://arxiv.org/abs/2402.02553}{arXiv:2402.02553}.
+\bibitem{Morton} H.~R.~Morton, \emph{Seifert circles and knot polynomials}, Math. Proc. Cambridge Philos. Soc. \textbf{99} (1986), 107--109.
+\bibitem{Repo} \emph{Arithmetic and complexity of the Jones polynomial}, \href{https://github.com/crypsis3301/Jones-Vassiliev-Polynomial/blob/3bbde7a8988a853daaf85730e807c51cf8d2f578/Novel/04-arithmetic-and-complexity/JVP_arithmetic.tex\#L1606-L1646}{four-strand trace calculation}, Jones-Vassiliev-Polynomial repository, revision \texttt{3bbde7a}.
+\bibitem{Sto} A.~Stoimenow, \emph{Properties of closed 3-braids}, \href{https://stoimenov.net/stoimeno/homepage/papers/mwf.pdf}{author's manuscript}, January 2006.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,240 @@
+\documentclass[11pt,reqno,oneside]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,microtype,xcolor,booktabs}
+\usepackage[a4paper,left=24mm,right=24mm,top=24mm,bottom=24mm,headsep=8mm]{geometry}
+\definecolor{sea}{HTML}{006A70}
+\usepackage[colorlinks=true,linkcolor=sea,urlcolor=sea,citecolor=sea,pdftitle={Excluding rank seven for a Jones-trivial knot}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\Kh}{\widetilde{\mathrm{Kh}}}
+\newcommand{\HFK}{\widehat{\mathrm{HFK}}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\title[Excluding rank seven]{Excluding rank seven for a Jones-trivial knot}
+\date{22 December 2026}
+\raggedbottom
+\begin{document}
+\begin{abstract}
+The small-rank calculation in Detection 17 leaves a family indexed by odd integers. We determine the only possible relative Floer gradings for that family up to mirroring. Comparing the minus cube in Nahm's construction with the reduced Bar--Natan spectral sequence then rules out reduced mod-two Khovanov rank seven. The distinction between a filtration increase of one and an increase of at least two is essential.
+\end{abstract}
+\maketitle
+\section{The rank bound}
+Set $h(K)=\dim_{\F}\Kh(K;\F)$, using \emph{reduced} Khovanov homology.
+\begin{theorem}\label{main}
+For a knot $K\subset S^3$ with $V_K(t)=1$, either $K$ is the unknot or $h(K)\ge9$.
+\end{theorem}
+This gives detection on the class $h(K)\le 8$. The proof uses the preprints \cite{Nahm,Wang}. We include the chain-level details because the ungraded rank inequalities alone leave the case $h=7$ open. Section~5 improves the lower bound to $11$ for nonfibered knots. The argument gives no upper bound for $h$ on Jones-trivial knots.
+
+\subsection*{Reduction to seven generators}
+Suppose $K$ is nontrivial, $V_K=1$ and $h(K)\le8$. Write $g$ for its Seifert genus, $r_a$ for the rank of $\HFK(K,a;\F)$, and $a_k$ for the coefficients of its symmetric Alexander polynomial $\Delta_K$ normalized at $1$. We recall the reduction of \cite{Repo}. The Jones second derivative identity $V_K''(1)=-3\Delta_K''(1)$ gives
+\[
+ \sum_{k>0} k^2a_k=0.
+\]
+The Euler characteristics give $r_k\equiv a_k\bmod2$, $|a_k|\le r_k$, $r_0$ odd, and $h(K)$ odd. Nahm's reduced spectral sequence \cite[Cor.~11.17]{Nahm} gives
+\[
+ r_0+2\sum_{k=1}^g r_k\le h(\overline K)=h(K)\le7 .
+\]
+If $g=1$, then $a_1=0$ forces $r_1=2$ by genus detection. The same holds over $\mathbb Q$ by universal coefficients, genus detection and parity. This contradicts \cite[Thm.~1.2 and Table~1]{BS}, where the two top generators have the same Maslov parity.
+
+For $g\ge2$, Wang's Theorem~1.1 \cite{Wang} gives $r_{g-1}\ge r_g\ge1$. Thus $r_g=1$. With no other positive degree the moment equation would require $g^2/(g-1)^2$ to be $1$ or $2$, both impossible. Consequently $h=7$, and $\HFK$ has one generator in each degree
+\[
+ \pm g,\quad \pm b,\quad \pm n,\quad 0,\qquad b=g-1>n>0.
+\]
+The only signed relation among the three squares is $g^2=b^2+n^2$. Hence $n\ge3$ is odd and $g=(n^2+1)/2$ is odd. Since $\Delta_K(1)=1$, the odd Maslov degrees occur precisely at $\pm g$ and $0$.
+
+\newpage
+\section{Recovering the Floer gradings}
+Write $M_a$ for the Maslov grading at Alexander degree $a$. Use the two-variable knot Floer complex \cite[\S3.1]{Hom} over $\F[U,V]$ with bigrading $(M,M-2A)$, differential of degree $(-1,-1)$, $\deg U=(-2,0)$ and $\deg V=(0,-2)$. Cancel unit entries homogeneously so that the seven remaining generators correspond to $\HFK$. Thus an arrow $a\to c$ with coefficient $U^uV^v$ satisfies
+\begin{equation}\label{arrow}
+ c-a=u-v,\qquad M_c=M_a-1+2u,\qquad u+v\ge1 .
+\end{equation}
+The vertical specialization $(U,V)=(0,1)$ strictly decreases $A$ and has one-dimensional homology in Maslov degree zero. Horizontally, $(U,V)=(1,0)$ strictly increases $A$ and the corresponding grading is $M-2A$. We use basepoint interchange and the symmetry $M_{-a}=M_a-2a$.
+
+\begin{lemma}\label{levels}
+After possibly mirroring, the values of $M-A$ at $\{\pm g,\pm b\}$, $\{\pm n\}$ and $\{0\}$ are respectively
+\[
+ H=g+2n-1,\qquad C=n,\qquad D=2n+1 .
+\]
+\end{lemma}
+\begin{proof}
+Let $m=M_{-g}$, an odd number. Wang's Maslov-graded inequality implies $M_{-b}=m+1$. Moreover, \cite[pp.~2--3, proof of Thm.~1.1]{Wang} gives
+$\operatorname{rank}P_m+\operatorname{rank}Q_{m+1}=1$
+for the horizontal first differential $-g\to-b$ and vertical first differential $-b\to-g$. By interchanging basepoints the former has the rank of the vertical $g\to b$. Mirroring reverses the vertical arrows and negates $A$, so assume $g\to b$ is present and $-b\to-g$ absent.
+
+Vertically $-g$ must be hit, since it is a cycle of odd degree. Its source has even degree $m+1$. The generator at $b$ has degree $m+2g-1$, so the only possibility is a unique $p\in\{n,-n\}$ with $M_p=m+1$. Horizontally $g$ must be hit for the same reason. The horizontal $b\to g$ is absent by basepoint interchange, whence the source is $-p$. This argument uses symmetry of the \emph{first} differentials only.
+
+Now the path $-p\to g\to b$ contributes $U^{g+p}V$ to $\partial^2$. The other intermediate must have odd Maslov parity. It cannot be $-g$, since reaching $-g$ from $-p$ uses at least $g-p\ge2$ powers of $V$. Hence $-p\to0\to b$ must also occur. On its first step $v\in\{0,1\}$, $u=p+v$, and \eqref{arrow} gives $M_0=m+2v$.
+
+The vertical differential admits a matching of three pairs along actual entries, leaving a generator of Maslov degree zero. Indeed choose three independent columns of the differential. Their coordinate span meets the kernel trivially, so projecting the image to the complementary rows is injective. A nonzero maximal minor there supplies disjoint pairs, and graded dimension subtraction gives the survivor's degree.
+The odd generator $g$ can only pair with $b$ by degree, since $|p|<g-1$. Also $-g$ must pair with $p$. Thus $0$ pairs with either $-b$ or $-p$. The latter has degree $m+1-2p$, too far from $m+2v$. The arrow $0\to-b$ forces $M_0=m+2$, so $v=1$ and $p+1\ge0$, giving $p=n$. The survivor $-n$ has $m+1-2n=0$. This proves the formulas.
+\end{proof}
+
+\newpage
+\section{The extra inequality from the minus cube}
+Use $(i,j)$ for Khovanov cohomological and half-quantum grading on $\Kh(\overline K;\F)$, so $\delta=j-i$. The reduced spectral sequence collapses by equality of dimensions. By \cite[Cor.~11.17, Rem.~11.18]{Nahm} the relative gradings $\delta$ and $j\bmod2$ agree with $M-A$ and $A\bmod2$, respectively. The parity shift is zero, since the number of even $j$ generators is odd by $V_{\overline K}=1$, as is the number of even $A$ generators. Use $H,C,D$ as labels for $\delta$ up to one common shift.
+
+The four $H$ generators have two even and two odd $j$ values. The two $C$ generators have odd $j$, and $D$ has even $j$. At fixed $j$ the Euler signs of $C,D$ are opposite to that of $H$. Cancellation at every $j\ne0$, with a single net excess at zero, thus gives the following multisets.
+\[
+\begin{array}{c|c|l}
+\text{level}&j&\text{constraints}\\ \hline
+H&0,x,y,z&x\text{ even}\\
+C&y,z&y\le z\text{ odd}\\
+D&x&
+\end{array}
+\]
+Entries at repeated positions count separately. Put $B=1+D-C=n+2$.
+\begin{lemma}\label{gap}
+The positions must satisfy $x-y\ge B+1$.
+\end{lemma}
+\begin{proof}
+Use the minus cube of \cite[\S11.4.1, especially pp.~50--51, and Cor.~11.17]{Nahm}, with a distinguished link basepoint pair common to all vertices. It is a filtered complex over $R=\F[W]$, $W=U_1^{1/2}$, with an $R$-linear quasi-isomorphism to the knot complex. Extra free basepoint pairs may be removed by \cite[Rem.~2.27]{Nahm}. At a single pair this target weights a disk by $W^{n_w+n_z}$, precisely the substitution $U=V=W$ in our two-variable complex. Here $W$ lowers $\delta$ by one, changes Alexander parity and has cube degree zero. Indeed, \cite[Defs.~2.12, 2.14 and \S2.5, pp.~11--12]{Nahm} gives degrees $-2k$ and $2k\bmod2$ for $U_1^k$. For a knot $n_w+n_z\equiv n_z-n_w\bmod2$, giving the ordinary relative Alexander parity. Lemma~11.21 and the paragraph following it in \cite{Nahm} give a parity-preserving differential on the full cube and identify this parity on $E_1$ with $j\bmod2$ up to a common shift.
+
+We give details of the reduction over $R$. The vertex chains are free over $R$ because their coefficient rings are polynomial extensions of $R$. Vertex homology is also free by \cite[\S4 and Prop.~6.5]{Nahm}. Each additional circle contributes a basis $1,X$ over the other factors. Split off the contractible pairs at cube degree zero. Such a homogeneous splitting exists because the chain modules are free, as are their boundary submodules and vertex homology. For graded submodules one may lift a homogeneous basis modulo $W$ and use the upper bound on grading to obtain generation, and $W$-torsion freeness for independence. This also handles extra polynomial variables. Perturbation by the positive cube-degree terms is finite since the cube is bounded.
+
+At cube degree one the resulting complex is the equivariant Khovanov cube of \cite[proof of Cor.~11.17]{Nahm}. Its marked label is $W$ and each circle label satisfies $X^2=W^2$.\footnote{We use the algebra and displayed Frobenius maps at the top of \cite[p.~21]{Nahm}. The missing square in the recall of the relation in Proposition~6.5 and the later description of the split as a ring map on p.~21 are inconsistent with these formulas. The split is the linear comultiplication.} Put $Y=X+W$, a homogeneous change in both gradings. Then $Y^2=0$ and the marked label becomes zero in these coordinates. The split sends $1$ to $Y_1+Y_2$ and $Y$ to $Y_1Y_2$, by substituting into the formulas for $1$ and $X$ with images $X_1+X_2$ and $X_1X_2+W^2$. Thus this is the ordinary reduced complex tensored with $R$, up to grading shift. Split its pairs as well. The remaining free complex has the seven displayed generators. All its arrows raise $i$ by at least two. Indeed the second contraction uses perturbation terms raising $i$ by at least two, separated by homotopies lowering $i$ by one. Both contractions preserve the relative $\delta$ and parity gradings with their prescribed degrees.
+
+
+\newpage
+An entry from level $S$ to $T$ must be a multiple of $W^{1+T-S}$ by homogeneity. The three levels are separated by more than one, so the differential has no constant term and only goes weakly upward. The coefficient of $W$ has rank two. To see its invariance, reduce modulo $W^2$. For a seven-generator complex with no constant term and linear coefficient of rank $r$, the resulting homology has dimension $14-2r$. The quasi-isomorphisms above preserve this dimension by the long exact sequence of multiplication by $W^2$. In the specialized knot complex \eqref{arrow}, linear terms can only join adjacent Alexander degrees with equal $M-A$. These are exactly the two arrows $g\to b$ and $-g\to-b$ established in Lemma~\ref{levels}. This gives $r=2$.
+
+In the transferred cube a linear term must change $j$ parity, so both ranks occur within $H$. Consequently $H$ is a subcomplex acyclic over $\F(W)$. The full complex has localized homology of dimension one. Indeed rescaling generators by $W^{-A}$ conjugates the substitution $U=V=W$ to $U=W^2,V=1$, the ordinary localized Floer complex of $S^3$ by \eqref{arrow}. The quotient on $C,C,D$ must therefore have a nonzero arrow, necessarily $C\to D$. If its source has half-quantum grading $j_0$, then
+\[
+ 2\le i_D-i_C=x-j_0-(D-C).
+\]
+Since $j_0\ge y$, this proves the claimed gap.
+\end{proof}
+
+\section{The incompatible Bar--Natan pairs}
+In the reduced Bar--Natan spectral sequence over $\F$, successive cancellations pair generators with $i$ increasing by one and $j$ strictly increasing. Its sole survivor has $i=0$ and $|j|=|s_{\F}(\overline K)|/2\le g$ by \cite[\S3, Prop.~3.4]{Schutz} and \cite[Cor.~2.7]{LS}. Equivalently, each pair from $S$ to $T$ has $j$-increase $1+T-S>0$. Write $H_x$ for the copy at $j=x$, and similarly for the others. By parity the complete list of possible pairs is
+\[
+\begin{array}{c|cccc}
+\text{pair}& H\to H & C_y\to H_z & C\to D_x & D_x\to H_0\\ \hline
+\text{increase in }j&1&L=g+n&B=n+2&g-1 .
+\end{array}
+\]
+Indeed $C\to H$ needs a strictly larger odd endpoint and $D\to H$ a strictly larger even endpoint. There is no pair within $C$.
+
+Lemma~\ref{gap} rules out $C_y\to D_x$. If $C_y$ survives then $C_z$ must go to $D_x$, giving $x=z+B$. This leaves $H_x$ too far from either odd partner. Hence $C_y\to H_z$ and $z=y+L$. If $C_z$ survives, $D_x$ must go to $H_0$, leaving $H_x,H_y$ too far apart. Thus $C_z\to D_x$ and $x=y+L+B$. Among $H_0,H_x,H_y$ the only possible pair requires $|y|=1$ and leaves $H_x$ as survivor. But $x\ge L+B-1=g+2n+1>g$. This contradiction proves Theorem~\ref{main}.\hfill$\square$
+
+
+\newpage
+\section{A further obstruction for nonfibered knots}
+\begin{lemma}\label{nf}
+For a nonfibered knot with $V_K=1$ and $g\ge2$, the total $\F$-rank of $\HFK$ is at least $11$.
+\end{lemma}
+\begin{proof}
+Suppose the rank is at most nine. Fiberedness detection and \cite[Thm.~1.1]{Wang} force $r_g=r_b=2$ for $b=g-1$, $r_0=1$ and all other positive ranks zero. Since $a_g,a_b\in\{0,2,-2\}$, the moment equation forces both coefficients to vanish. The two generators at $g$ therefore have opposite Maslov parity. Write $u,v$ for their distinct levels $M-A$. Wang's graded inequality and symmetry give the same levels at $b,-b,-g$. Denote generators by their Alexander degree with level as subscript, and write $Z$ for the central generator.
+
+At each level separately, the rank identity used in Lemma~\ref{levels} gives exactly one of the vertical arrows $g\to b$ and $-b\to-g$. Cancel these two pairs vertically. This leaves unchanged all entries between remaining generators, because $b$ in a top pair has no other incoming vertical arrow and $-b$ in a bottom pair has no other outgoing vertical arrow. If both pairs were on the same side, the remaining four noncentral generators would have no arrows among them, as there are no more vertical arrows between these adjacent degrees. This precludes a matching of two pairs on the five survivors. Thus after naming the levels we have
+\[
+  g_u\longrightarrow b_u,\qquad (-b)_v\longrightarrow(-g)_v.
+\]
+The five remaining generators have Maslov gradings
+\[
+\begin{array}{c|ccccc}
+ &g_v& b_v& Z&(-b)_u&(-g)_u\\ \hline
+ M & s&s-1&c&t+1&t
+\end{array}
+\qquad s=v+g,\quad t=u-g .
+\]
+In the vertical matching one pair must go from positive to negative degree. Since $s-t$ is odd, the only possibilities are $g_v\to(-g)_u$ with $s=t+1$, or $b_v\to(-b)_u$ with $s=t+3$. No second such pair exists. Hence $Z$ is paired. In each case either of the two unused noncentral generators can survive in Maslov degree zero. The other must pair with $Z$ in the direction of decreasing Alexander degree. This gives $c=\pm2$. Mirror and relabel if necessary to set $c=2$. The possibilities are
+\[
+\begin{array}{c|c|c}
+ &(s,t,c)&\text{vertical pairs}\\ \hline
+ \mathrm{I}&(1,0,2)&g_v\to(-g)_u,\quad Z\to(-b)_u\\
+ \mathrm{II}&(3,0,2)&b_v\to(-b)_u,\quad g_v\to Z .
+\end{array}
+\]
+In both cases the horizontal arrow $b_v\to g_v$ is present by basepoint interchange.
+
+In case I the path $b_v\to g_v\to(-g)_u$ contributes $UV^{2g}$ to $\partial^2$. The only other possible intermediates of odd Maslov parity are $b_u,(-b)_u,(-g)_v$. The first needs $g$ powers of $U$ to reach from $b_v$ by \eqref{arrow}, the second lacks the required vertical arrow to $(-g)_u$, and the third is too low in Maslov degree to reach.
+
+In case II the path $b_v\to g_v\to Z$ contributes $UV^g$. The same three alternative intermediates have odd Maslov parity. Again $(-g)_v$ is too low. An arrow from $b_u$ or $(-b)_u$ to $Z$ would require respectively $u_{\rm exp}=2-g$ or $v_{\rm exp}=2-g$ in \eqref{arrow}. For $g=2$ these would be vertical or horizontal first differentials. They vanish by squaring the corresponding first differential on $g_u$ or $(-g)_u$, respectively. Both cases contradict $\partial^2=0$.
+\end{proof}
+
+\newpage
+\section{Consequences}
+\begin{corollary}
+Suppose $V_K=1$ for a nontrivial knot of Seifert genus $g$.
+\begin{enumerate}
+\item If $g=1$, then $h(K)\ge13$.
+\item If $K$ is nonfibered, then $h(K)\ge11$. If $h(K)=11$ in this case, then $g\ge2$, $\Delta_K=1$, and the only nonzero ranks over $\F$ are $r_{\pm g}=r_{\pm(g-1)}=2$ and $r_0=3$.
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+In genus one the moment equation gives $a_1=0$, hence $r_1$ is even and positive. The argument in Section~1 excludes $r_1=2$ independently of $h$. Thus $r_1\ge4$ and $r_0\ge r_1$ by \cite[Thm.~1.1]{Wang}. Since $r_0$ is odd this gives $h\ge2r_1+r_0\ge13$.
+
+For the second claim use Lemma~\ref{nf} and Nahm's rank inequality. Equality requires $g\ge2$ and total knot Floer rank $11$. Thus $r_g=2$ by fiberedness detection (see \cite[p.~1]{Wang}) and $r_b\ge2$ for $b=g-1$. If $r_b=3$, then the moment equation gives $2g^2=b^2$ or $2g^2=3b^2$, both impossible. If a further positive degree $k<b$ has rank one, then $r_b=2$. Since $k^2< b^2$, the moment equation forces $k^2=2(g^2-b^2)=2(2g-1)$, impossible modulo four. Hence $r_0=3$ and $a_g=a_b=0$ as before.
+\end{proof}
+
+In the notation of \cite[\S4]{Repo}, $B(K)$ is the sum of the squares of reduced mod-two Khovanov dimensions over the bidegrees. For any nontrivial Jones unit the bound $B(K)\ge h(K)\ge9$ follows. The asymptotic formula there gives
+\[
+  \lim_{m\to\infty} B(K^{\# m})^{1/m}=h(K)^2\ge81.
+\]
+A universal strict upper bound below $81$ on this growth rate for Jones units would therefore suffice for detection. No such bound is established here.
+
+\subsection*{Finite check}
+The accompanying \texttt{JVP\_rank\_nine\_check.py} enumerates the vertical matchings and the directed Bar--Natan pairs. Its default range is the hundred odd values $3\le n\le201$. Integer difference constraints allow arbitrary $x,y,z$ in each case. There are $599$ feasible directed matchings summed over this range with just the genus restriction and $200$ with just the gap of Lemma~\ref{gap}. None satisfy both. The check also tests the two-step obstruction in Section~5 for $2\le g\le201$. Only the combinatorics are tested.
+
+\newpage
+\section{Restrictions at rank nine}
+\begin{corollary}
+A nontrivial Jones unit of reduced mod-two Khovanov rank at most ten
+has rank nine. It is prime and fibered, has braid index at least five,
+and $2g-1$ is composite. Its genus is either five or at least eight.
+\end{corollary}
+\begin{proof}
+Theorem~\ref{main}, parity and Section~6 force $h=9$ and fiberedness,
+so $r_g=1$ and $g\ge2$. Set $b=g-1$ and $p=\sum_{k>0}r_k\le4$.
+We have $r_b\ge1$. If the only positive degrees are $g,b$, the moment
+equation requires $g^2/b^2$ to be an integer at most three. Coprimality
+forces $b=1$, which gives four instead. Thus $p\ge3$.
+
+If $p=3$, the three positive degrees $g,b,n$ have rank one each.
+The moment equation as in Section~1 gives $2g-1=n^2$ with $n\ge3$
+odd. This argument does not require $r_0=1$.
+
+If $p=4$, then $r_0=1$ and $\sum_{k>0}a_k=0$ by parity and
+normalization. Suppose three positive degrees $g,b,n$ occur. The
+coefficient of the rank-two degree cannot vanish, since the other two
+squares are distinct. The two rank-one coefficients must therefore
+have the same sign, opposite to the coefficient of magnitude two.
+If $r_n=2$, this requires $2n^2=g^2+b^2$, impossible since $n<b$.
+If $r_b=2$, it requires $n^2=2b^2-g^2=(g-2)^2-2$, impossible modulo
+four. Thus four positive degrees $g>b>n>k>0$ have rank one.
+The two pairs of squares have equal sums, so
+\[
+  g^2+k^2=b^2+n^2,\qquad 2g-1=(n-k)(n+k).
+\]
+Here $n-k$ is odd and cannot be one since $n<b$. Hence $n-k\ge3$
+and $n+k\ge5$, giving $g\ge8$.
+
+Both cases give $r_b=r_g=1$, so primeness follows from
+\cite[Cor.~1.4]{Wang}. In the square case $n=3$ gives genus five and
+$n\ge5$ gives genus at least thirteen. Finally, for braid index at most
+four the companion note \cite[Cor.~2]{Four} gives Alexander breadth
+zero or six. Fiberedness gives breadth $2g\ge10$, a contradiction.
+\end{proof}
+
+Thus the Jones polynomial detects the unknot among knots with $h\le10$
+satisfying any one of the following conditions.
+\begin{itemize}
+\item The knot is nonfibered or composite.
+\item Its braid index is at most four.
+\item Its genus is at most four, is six or seven, or has $2g-1$ prime.
+\end{itemize}
+The rank bound is an additional hypothesis. These consequences do not
+exclude arbitrary ranks on a fixed genus or braid index.
+
+\begin{thebibliography}{9}
+\bibitem{Four} \emph{A writhe bound for Jones-trivial closed four-braids}, companion note, \texttt{JVP\_four\_braid.tex}.
+\bibitem{BS} J.~A.~Baldwin and S.~Sivek, \emph{Floer homology and non-fibered knot detection}, \arxiv{2208.03307}.
+\bibitem{Hom} J.~Hom, \emph{Homology cobordism, knot concordance, and Heegaard Floer homology}, \arxiv{2108.10400}.
+\bibitem{LS} R.~Lipshitz and S.~Sarkar, \emph{A refinement of Rasmussen's $s$-invariant}, \arxiv{1206.3532}.
+\bibitem{Nahm} G.~Nahm, \emph{Spectral sequences in unoriented link Floer homology}, \arxiv{2505.01914}.
+\bibitem{Repo} \href{https://github.com/crypsis3301/Jones-Vassiliev-Polynomial/blob/3bbde7a8988a853daaf85730e807c51cf8d2f578/Detection/17-mirror/JVP_mirror.tex}{Jones--Vassiliev Polynomial, Detection 17}, Theorem~4.1 and Corollary~4.2.
+\bibitem{Schutz} D.~Sch\"utz, \emph{On an integral version of the Rasmussen invariant}, \arxiv{2202.00445}.
+\bibitem{Wang} J.~Wang, \emph{On the top and next-to-top terms of knot Floer homology}, \arxiv{2612.31249}.
+\end{thebibliography}
+\end{document}

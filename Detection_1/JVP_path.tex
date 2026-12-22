@@ -1,0 +1,426 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,microtype,booktabs}
+\usepackage[a4paper,left=24mm,right=24mm,top=25mm,bottom=25mm,headheight=14pt,headsep=7mm]{geometry}
+\usepackage{xcolor}
+\definecolor{sea}{HTML}{006A70}
+\usepackage[colorlinks=true,urlcolor=sea,linkcolor=sea,citecolor=sea,
+pdftitle={Jones unknot detection for the three-switch word ABACBC}]{hyperref}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\U}{\mathrm U}
+\newcommand{\LL}{\Z[t^{\pm1}]}
+\newcommand{\head}[1]{\par\medskip\noindent{\bfseries\color{sea}#1.}\enspace}
+\setlength{\parskip}{2pt plus .4pt}
+\raggedbottom
+\title[The three-switch word ABACBC]{Jones unknot detection for the\\ three-switch word $ABACBC$}
+\date{22 December 2026}
+\begin{document}
+\begin{abstract}
+We deduce a three-switch case from the two-switch and marked-cut lemmas
+of the ascending-number manuscript. The end switches are disjoint and
+each interlaces the middle switch. The quadratic and cubic coefficients
+leave one possible family with both end windings nonzero. Unitarity on
+a short arc and a real specialization exclude that family. A factorization argument then supplies
+a geometric simplification. The only polynomial hypothesis is that
+the original knot has Jones polynomial one.
+\end{abstract}
+\maketitle
+
+\section{Statement and inputs}
+
+In a based oriented diagram, a \emph{switch} is a crossing first visited
+as an underpass. Record only the visits to switches, in linear order
+from the basepoint. All unrecorded crossings are first visited as
+overpasses, and their number is unrestricted. Two visits to one switch
+define its interval. Two switches \emph{interlace} if their visits
+alternate. Normalize $V_{\U}=1$ for the unknot $\U$.
+
+\begin{thm}\label{main}
+If a knot $K$ has a presentation with switch word $ABACBC$ up to
+renaming, then $V_K(t)=1$ implies $K=\U$.
+\end{thm}
+
+This theorem uses the working manuscript \cite{Asc}, specifically
+Theorem 1.1, the two-post calculation of Sections 2--3 and the
+width-one case of Sections 7--9. It has no minimality hypothesis.
+Neither the other resolutions of the diagram nor their Jones polynomials
+are supplied as input. The proof does not cover every knot of ascending
+number three. In particular, containment of intervals in place of
+interlacement changes the cubic equation below.
+
+\head{Notation}
+Write $F=\{A,B,C\}$. For $T\subseteq F$ write $V_T$ for the polynomial
+of the resolution retaining precisely the switches in $T$ relative to
+descending. Use $i=1,2$ for the leaves $A,C$, respectively.
+For a terminal sign $s\in\{1,-1\}$ of \cite{Asc}, put
+\[
+ b_s=\frac{1-t^{3s}}{1+t^s},\qquad a_s=1-b_s,\qquad
+ a=a_+,\quad b=b_+.
+\]
+Reflect the projection plane if necessary so that the center $B$ has
+positive terminal sign. This reflects the knot and inverts $t$.
+Write $w$ for the center winding, $r_i$ and $k_i$ for the leaf signs and
+windings, and $x_i=r_i k_i$. The singleton formulas are
+\[
+ V_{\{B\}}=a+b t^{2w},\qquad
+ f_i:=V_{\{i\}}=a_{r_i}+b_{r_i}t^{2k_i},\qquad f_i(-1)=1-4x_i .
+\]
+Define the normalized active factors of the two sides by
+\begin{equation}\label{def}
+ G_i=t^{-2w}\frac{V_{\{B,i\}}-a f_i}{b}\in\LL .
+\end{equation}
+Indeed the knot polynomials in $V_{\{B,i\}}-f_i$ agree at all cube roots
+of unity, so their difference is divisible by $1-t^3$. At one the
+difference has a double zero, since $V'(1)=0$ for knots. At $-1$ the
+reciprocal of $b$ vanishes. Thus $G_i(1)=1$ and $G_i(-1)=1-4x_i$.
+
+\newpage
+\section{The two low orders}
+
+At the gap after the third letter of $ABACBC$, only $B$ is live.
+The width-one identity of \cite[Section 9]{Asc} and its two-post formula
+\cite[Section 3]{Asc} give
+\begin{align}
+ V_F&=a f_1 f_2+b t^{2w}G_1G_2,\label{glue}\\
+ G_i&=a_{r_i}+b_{r_i}t^{2k_i}\Theta_i .\label{active}
+\end{align}
+The center winding is the same in both formulas because it is fixed
+by its singleton polynomial. Equation~\eqref{glue} reflects the two
+rank-one channels at the cut. In the inactive channel the leaves
+separate. In the active one the common center contribution is counted
+once.
+
+\begin{lem}\label{theta}
+For each leaf, $|\Theta_i(e^{\mathrm i\theta})|\le1$ for
+$|\theta|<\pi/2$ and $\Theta_i(e^u)=-1/3+O(u^2)$.
+\end{lem}
+\begin{proof}
+Both pairs interlace. In the notation of the two-post calculation,
+$\Theta_i$ is a matrix coefficient between two different unit vectors
+$v_1,v_2$ of inner product $c=-1/(1+t+t^{-1})$.
+The word consists of integral powers of the two operators
+$P_j+t^{-3}(I-P_j)$, where $P_j$ projects onto $v_j$.
+On the indicated arc $|c|<1$, so the inner product is positive definite
+and each operator is unitary. At $t=1$ the word is the identity.
+The inner product $c$ has zero derivative in $u$ at zero.
+Each differentiated power contributes a multiple of
+$\langle v_1,(I-P_j)v_2\rangle=0$. Interchanging the two boundary
+vectors gives the same conclusions.
+\end{proof}
+
+Set $x=x_1$, $y=x_2$, $S=x+y$, $E=r_1+r_2$.
+With $t=e^u$, expansion of \eqref{active} gives
+\begin{align*}
+ b_r&=-\tfrac32 r u-\tfrac32 u^2+O(u^3),\\
+ f_i&=1-3x_i u^2-3r_i x_i(x_i+1)u^3+O(u^4),\\
+ G_i&=1+2r_i u+(2+x_i)u^2+O(u^3),\qquad
+ \log G_i=2r_i u+x_i u^2+O(u^3).
+\end{align*}
+In $V_F=f_1f_2+b(t^{2w}G_1G_2-f_1f_2)$ the quadratic term vanishes if
+$w=-S-E$. Conversely its vanishing forces this equality. Substituting it
+gives
+$t^{2w}G_1G_2=1-2Su+(S+2S^2)u^2+O(u^3)$.
+The cubic term now gives
+\begin{equation}\label{cubic}
+ S^2+\sum_{i=1}^2\big(r_i x_i^2+(r_i+1)x_i\big)=0 .
+\end{equation}
+Thus a Jones unit satisfies the following list, relabelling the two
+leaves for the mixed signs.
+\[
+\begin{array}{ccl}
+\toprule
+ (r_1,r_2)&\text{equation}&\text{possibilities}\\
+\midrule
+ (+,+)& x^2+xy+y^2+x+y=0 &(0,0),\ (-1,0),\ (0,-1)\\
+ (+,-)&x(x+y+1)=0 & x=0\ \text{or}\ x+y=-1\\
+ (-,-)&xy=0 & x=0\ \text{or}\ y=0\\
+\bottomrule
+\end{array}
+\]
+For the first row, multiplication by four gives
+$(x-y)^2+3S^2+4S=0$, so $S=0$ or $-1$.
+\newpage
+\section{Excluding two nonzero leaf windings}
+
+Suppose $xy\ne0$. The table forces $r_1=+$, $r_2=-$, $x+y=-1$,
+and hence $k_1=x$, $k_2=x+1$ and $w=1$. Let
+\[
+ \theta=\frac{\pi}{|2x+1|},\qquad t=e^{\mathrm i\theta},\qquad
+ c_0=\cos\theta,\qquad
+ A_0=|a|=\frac{c_0}{\cos(\theta/2)},\qquad
+ B_0=|b|=\frac{\sin(3\theta/2)}{\cos(\theta/2)}.
+\]
+The excluded integers $x=0,-1$ ensure $0<\theta\le\pi/3$.
+The powers $t^{2k_1},t^{2k_2}$ equal $-t^{-1},-t$ respectively.
+Using $b_-=-b/t^2$ gives
+\[
+ f_1=1-t^{-1}+t^2,\qquad f_2=1-t+t^{-2}=\overline{f_1}.
+\]
+Hence $f_1 f_2-1=4c_0(1-c_0)(1+2c_0)$. If $V_F=1$ then
+\eqref{glue} requires
+\[
+ g:=G_1G_2=t^{-2}\left(1-\frac ab(f_1 f_2-1)\right)
+ =t^{-2}-\frac{4c_0^2(1-t^{-3})}{1+2c_0}.
+\]
+Since $a_-=\overline a$ on this arc, Lemma~\ref{theta} and
+\eqref{active} give
+\begin{equation}\label{disk}
+ |g-A_0^2|\le 2A_0 B_0+B_0^2 .
+\end{equation}
+At $\theta=\pi/3$ all $\Theta_i$ are real. Indeed the Gram matrix
+is real and $t^{-3}=-1$. Here $a=\mathrm i/\sqrt3$ and
+$b/t=-2\mathrm i/\sqrt3$. Both $G_1=a-(b/t)\Theta_1$ and
+$G_2=\bar a+(b/t)\Theta_2$ are purely imaginary, whereas
+$g=-3/2-\mathrm i\sqrt3/2$ is nonreal. At $\theta=\pi/5$ substitution
+of $c_0=(1+\sqrt5)/4$ gives the squares of the two sides of
+\eqref{disk} respectively as
+\[
+ (24+4\sqrt5)/5 \quad\text{and}\quad (27+9\sqrt5)/10 ,
+\]
+contradicting the inequality.
+
+Otherwise $\theta\le\pi/7<0.45$, so $c_0>0.89$, $A_0\le1$,
+and $B_0<0.7$ since $\cos(\theta/2)>0.97$.
+Using $B_0=(1+2c_0)\sin\theta/(1+c_0)$ gives
+\[
+ \frac{|\operatorname{Im}g|}{B_0}
+ =2c_0(4c_0^2-2c_0+1)\frac{1+c_0}{1+2c_0}
+ >2.8> 2A_0+B_0 .
+\]
+Here the fraction is at least $2/3$ and the preceding factors
+increase with $c_0$. This contradicts \eqref{disk} once more.
+Thus at least one leaf has winding zero.
+
+\section{A Laurent divisor lemma}
+
+The remaining difficulty is that the nonzero winding of an
+opposite-sign leaf can be arbitrarily large. An elementary reciprocal
+factorization argument treats all its possible values at once.
+
+\begin{lem}\label{divisor}
+For $m\in\Z$, put
+\[
+ Q_m=\frac{1+t^2+(t-1)t^{2m}}{t(1+t)}\in\LL.
+\]
+If $D\in\LL$ divides $Q_m$ and $|D(-1)|=1$, then $D$ is a Laurent unit.
+\end{lem}
+\begin{proof}
+The numerator vanishes at $-1$ and $Q_m(-1)=1-4m$.
+The cases $Q_0=1$ and $Q_1=(t^2-t+1)/t$ follow directly.
+In the other cases shift the numerator by a monomial to obtain
+\[
+ P=\begin{cases}
+ 1+t^2-t^{n-1}+t^n,&n=2m+1\ge5,\\
+ -1+t+t^{n-2}+t^n,&n=2-2m\ge4.
+ \end{cases}
+\]
+For a polynomial $f$ with nonzero constant term let
+$f^*(t)=t^{\deg f}f(t^{-1})$. We first show that for every integral
+factorization $P=fg$, either $f=f^*$ or $g=g^*$.
+
+\newpage
+Set $H=fg^*$. Then $HH^*=PP^*$, $H(1)=P(1)=2$, and
+$H$ has degree $n$ with both extreme coefficients of absolute value
+one. Its squared coefficient sum is four by the coefficient of $t^n$.
+It therefore has four terms, three positive and one negative.
+The coefficient at $t^{n+j}$ in $HH^*$ is the sum of the products
+of coefficients at distance $j$ in $H$.
+
+For odd $n$ the extreme signs are both positive. Up to reversal write
+$H=1+t^a-t^b+t^n$ with $0<a<b<n$. The correlation at distance $n-1$
+is $-1$, so $b=n-1$. The positive-distance correlations, after deleting
+the terms independent of $a$, give
+\[
+ z^a+(z-1)z^{n-1-a}=z^2+(z-1)z^{n-3}.
+\]
+Equivalently $(z^a-z^2)(1-(z-1)z^{n-3-a})=0$ in $\Z[z^{\pm1}]$.
+The second factor is nonzero, so $a=2$.
+
+For even $n$ the extreme signs are opposite. Up to reversal write
+$H=-1+t^a+t^b+t^n$. The correlation at distance $n-1$ is $+1$,
+so $a=1$ and $b\ne n-1$. The part of the correlation polynomial
+depending on $b$ is $-z^b+z^{b-1}+z^{n-b}$. At $z=2$ this strictly
+decreases with $b$, forcing $b=n-2$. Thus $H=P$ or $H=P^*$ in
+both cases. Cancellation proves the assertion about $f,g$.
+
+A reciprocal factor divides both $P$ and $P^*$. Modulo their common
+divisor we have
+$1+t^2=-(t-1)t^{2m}=t(t-1)t^{-2m}$, whence that divisor divides
+\[
+ (1+t^2)^2+t(t-1)^2=(1+t)^2(t^2-t+1).
+\]
+Normalize $D$ to have lowest exponent zero and write $P=Dg$.
+Then $t+1$ divides $g$ exactly once
+because $D(-1)\ne0$ and $Q_m(-1)\ne0$.
+If $g$ is reciprocal, $g/(t+1)$ has absolute value at most three at
+$-1$, contradicting $|1-4m|\ge5$. Thus $D$ is reciprocal.
+Neither $t+1$ nor $t^2-t+1$ can divide $D$ since $|D(-1)|=1$.
+This proves the lemma.
+\end{proof}
+
+\newpage
+\begin{lem}\label{positive}
+For a positive-sign leaf of arbitrary winding $m\in\Z$, put
+\[
+ R_m=\frac{1-a(a+bt^{2m})}{b}
+     =1+a(1-t^{2m})=\frac{C-t^{2m+1}D}{1+t},\qquad
+ C=1+2t+t^3,\quad D=1+t^2 .
+\]
+Then $R_0=1$, and $R_m$ is irreducible in $\LL$ for $m\ne0$.
+In particular, if $U$ divides $R_m$ and $|U(-1)|=1$, then $U$
+is a Laurent unit.
+\end{lem}
+\begin{proof}
+The quotient is integral since $1+t$ divides $1-t^{2m}$,
+and $R_m(1)=1$, $R_m(-1)=1-4m$. For $m=1,-1,-2$ respectively,
+shift the lowest power of $R_m$ to zero and reduce modulo two.
+The resulting polynomials are
+\[
+ t^4+t^3+t^2+t+1,\qquad t^3+t^2+1,\qquad
+ t^5+t^4+t^3+t+1 .
+\]
+These retain their degrees and are irreducible. They have no roots
+in $\mathbb F_2$ and none is divisible by $t^2+t+1$.
+
+In the remaining nonzero cases let $P$ denote the numerator shifted
+to lowest degree zero. For $m\ge2$ it is $C-t^{2m+1}D$, of degree
+$n=2m+3$. For $m\le-3$ it is $t^{-2m-1}C-D$, of degree $n=2-2m$.
+In both cases $n\ge7$. As in Lemma~\ref{divisor}, for any
+factorization $P=fg$ in $\Z[t]$, let $H=fg^*$. Then $HH^*=PP^*$,
+$H(1)=2$, and the sum of the squared coefficients of $H$ is eight.
+
+Here the first four coefficients of $HH^*$ already suffice.
+After reversing $H$ if needed, take $H(0)=P(0)$, possible since
+the extreme coefficients have product $-1$. Write
+$l_j=[t^j]H$, $h_j=[t^{n-j}]H$ and $c_j=[t^j]PP^*$.
+Thus $l_0=P(0)$ and $h_0=-l_0$. For $j=1,2,3$ take all integers
+$-2\le l_j\le2$, determining $h_j$ and discarding pairs by
+\[
+ h_j=l_0\left(c_j-\sum_{i=1}^j l_i h_{j-i}\right),\qquad
+ \sum_{i=0}^j(l_i^2+h_i^2)\le8 .
+\]
+The two ends are disjoint since $n\ge7$. The counts at the three
+successive steps and the final pair with coefficient sum two are
+\[
+\begin{array}{c|c|c|c|c}
+ & (c_1,c_2,c_3)&\text{counts}& (l_0,l_1,l_2,l_3)&(h_0,h_1,h_2,h_3)\\ \hline
+ m\ge2&(-2,-1,-3)&3,7,4&(1,2,0,1)&(-1,0,-1,0)\\
+ m\le-3&(0,-3,-1)&3,2,4&(-1,0,-1,0)&(1,0,2,1)
+\end{array}
+\]
+In each row the four final pairs exhaust the squared sum eight,
+with coefficient sums $-2,0,0,2$. Hence every middle coefficient
+vanishes, and $H(1)=2$ selects exactly the displayed pair.
+Before reversal, $H=P$ or $P^*$, so $f=f^*$ or $g=g^*$.
+
+Every reciprocal factor of $P$ divides
+\[
+ t^3\big(C(t)C(t^{-1})-D(t)D(t^{-1})\big)
+ =(1+t)^2(t^4-t^3+3t^2-t+1),
+\]
+by multiplying the congruence $C=t^{2m+1}D$ by its reciprocal.
+The quartic is irreducible modulo two and takes value three at one,
+so cannot divide $P$ since $P(1)=2$. Also $1+t$ occurs just once in
+$P$ since $R_m(-1)\ne0$. Thus every factorization of $P$ has a
+factor dividing $1+t$, up to sign. Removing this linear factor leaves
+an irreducible polynomial, since a further splitting into nonconstant
+factors would contradict this property by adjoining $1+t$ to one of
+them. This proves the claim, as $|R_m(-1)|\ge3$ for $m\ne0$.
+\end{proof}
+
+\newpage
+\section{From a Laurent unit to an isotopy}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Choose a leaf $i$ with $x_i=0$. Then $f_i=1$ and $G_i(-1)=1$.
+If both windings vanish, \eqref{glue} gives $G_1G_2=t^{-2w}$.
+Otherwise write $m$ for the nonzero $x_j$ and compute
+\[
+ t^{2w}G_1G_2=\frac{1-a f_j}{b}
+ =\begin{cases}
+ t^{-2m} Q_m,&r_j=-1,\\
+ R_m,&r_j=+1 .
+ \end{cases}
+\]
+Lemmas~\ref{divisor} and \ref{positive} force $G_i$ to be a Laurent unit.
+The width-one factor
+$P_i=(V_{\{B,i\}}-af_i)/b=t^{2w}G_i$ is therefore a unit.
+It takes value one at both $1$ and $-1$, so $P_i=t^{2d}$ for an
+integer $d$. If $i$ is the last leaf, reverse the direction of
+traversal and interchange over and under at every crossing. This
+preserves the switch set, reverses the word and mirrors the knot.
+The side factor is then obtained by $t\mapsto t^{-1}$, using the
+new center sign. In particular the even-monomial conclusion persists.
+We may treat $i$ as the first leaf.
+
+Restore the other leaf to descending. At the gap between leaves
+retain the original common motion of the live center as in the proof of the last theorem of \cite[Section 9]{Asc}. Insert the
+internal turns multiplying $P_i$ by $t^{-2d}$. Such a motion can be
+realized without additional switches by \cite[Section 2]{Asc}.
+For the two terminal choices of the center the resulting Jones values
+are $f_i=1$ and $a_s f_i+b_s=1$ with $s$ the current center sign.
+Each test uses at most two switches. By the two-switch theorem
+both are actual unknots.
+
+Apply the marked-tangle argument of \cite[Sections 7--8]{Asc} with
+one live switch. After absorbing the common motion and the turns,
+the upper tangle is the standard creation relative to its marked
+boundary. Undo the absorbed motion, realize it by descending paths,
+and reattach the original lower half. This removes the first leaf
+while preserving the full knot. The resulting diagram has at most
+two switches and still has Jones polynomial one. The two-switch
+theorem finishes the proof.
+\end{proof}
+
+\newpage
+\begin{cor}\label{star}
+Suppose one switch meets each of $m$ other pairwise disjoint switch
+intervals. Normalize its sign to $+$ by reflection. Suppose all leaf
+windings vanish, with at most one exception. The exceptional
+leaf can have either sign and arbitrary winding. Then $V_F=1$ implies $K=\U$.
+\end{cor}
+\begin{proof}
+For $m\le1$ use the two-switch theorem. Otherwise choose an end
+leaf $i$ of winding zero, and cut between it and the remaining
+leaves. In the inactive channel the remaining leaves give a
+connected sum, so their polynomial equals the single exceptional
+$f_j$, or one if there is no exception. The other active factor,
+for the entire remaining side, is integral by the same argument
+as in \eqref{def}. Therefore Lemmas~\ref{divisor} and \ref{positive} together with the
+marked-tangle replacement remove $i$.
+
+The relative-boundary replacement preserves each remaining singleton
+knot. Indeed, every remaining terminal choice is made below the cut,
+and restoring the center amounts to choosing its plain termination
+there. The leaf signs are unchanged upon returning to the original
+orientation and mirror convention. The singleton polynomials then
+fix their windings. The new center still spans the cut and meets
+each remaining leaf, so induction applies.
+\end{proof}
+
+\head{Scope}
+Theorem~\ref{main} and Corollary~\ref{star} also apply componentwise
+to a disconnected interval graph by the separation lemma of
+\cite[Section 1]{Asc}. The last corollary allows containment, with an
+extra restriction on windings. The main theorem imposes no such
+restriction. The missing cases include three intervals with a common
+point and paths with nested ends of unrestricted winding.
+
+\head{Verification}
+The companion script \texttt{JVP\_path\_check.py} checks the low-order
+coefficients, the estimates at the exceptional angles, both tables
+of coefficients for $R_m$ and symbolic divisor identities. Additional
+finite tests cover $|m|\le32$ for $Q_m$ and the autocorrelations of
+all four-term candidates of degrees four through 32. These checks do
+not verify the geometric input from \cite{Asc}.
+
+\begin{thebibliography}{9}
+\bibitem{Asc}
+\href{https://github.com/crypsis3301/Jones-Vassiliev-Polynomial/blob/3bbde7a8988a853daaf85730e807c51cf8d2f578/Novel/01-ascending-number-two/JVP_ascending_two.tex}{\emph{Jones unknot detection at ascending number two}},
+working manuscript, \texttt{Jones-Vassiliev-Polynomial}, revision
+\texttt{3bbde7a}, Theorem 1.1 and Sections 1--3, 7--9.
+\end{thebibliography}
+\end{document}

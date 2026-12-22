@@ -4,13 +4,58 @@
 
 [Assessment and proofs (PDF)](JVP_detection.pdf) · [LaTeX source](JVP_detection.tex) · [Exact arithmetic verifier](JVP_rational_check.py)
 
-## The single-knot problem
+## Stronger results from the original knot
+
+The following are research drafts for independent review. The general Jones unknot problem remains open. The drafts separate three arguments with different inputs.
+
+| Note | Main conclusion | Files |
+| --- | --- | --- |
+| Four-braids | Every four-strand presentation of a Jones unit has absolute writhe at most five. At writhe five the folded braid has absolute trace at least 184 at $t=-1$. | [PDF](JVP_four_braid.pdf) · [TeX](JVP_four_braid.tex) · [Check](JVP_four_braid_check.py) |
+| Three switches | The switch word $ABACBC$ gives unknot detection without any assumption on a neighboring knot. A star of arbitrary size also works if at most one leaf has nonzero winding. | [PDF](JVP_path.pdf) · [TeX](JVP_path.tex) · [Check](JVP_path_check.py) |
+| Small Khovanov rank | A nontrivial Jones unit must have reduced mod-two Khovanov rank at least nine, at least eleven if nonfibered, and at least thirteen in genus one. | [PDF](JVP_rank_nine.pdf) · [TeX](JVP_rank_nine.tex) · [Check](JVP_rank_nine_check.py) |
+
+### The four-strand restriction
+
+If $K$ is the knot closure of a four-braid of writhe $w$ with $|w|\ge7$, the single value $V_K(\exp(4\pi i/(3|w|)))$ differs from one. The proof combines the [four-strand trace formula](../Novel/04-arithmetic-and-complexity/) with the discriminant of a unitary cubic. At that phase the whole interval of possible two-dimensional traces forces an impossible three-dimensional trace.
+
+The interpolation of [Korzun, Lanina and Sleptsov](https://arxiv.org/abs/2402.02553) now leaves only two possibilities for a Jones unit on at most four strands. With positive writhe after mirroring if needed, they are
+
+$$
+P_K(A,q)=1\qquad\text{or}\qquad
+P_K(A,q)=1-\prod_{j\in\{-4,-2,2,4\}}(A^2-q^j).
+$$
+
+The second case requires $w=5$. Identify $\sigma_3$ with $\sigma_1$ to obtain a three-braid. It must be pseudo-Anosov, with central exponent two or three in the normal form of Sections 7–8. After removing the central power, its cyclic word in $\sigma_1,\sigma_2^{-1}$ must have length at least 15. The trace and length bounds use an exhaustive computation on **696 cyclic words**, each representing a whole family of four-strand lifts. The calculation combines a congruence at $-1$ with exact rational points on the unit circle.
+
+Section 5 gives a fixed folded word whose forced spectrum is unitary at every phase in the common unitarity interval. Section 6 excludes every lift of that same word using the integral congruence. The remaining problem is to control actual lifts throughout the unbounded family. The separate case $P_K=1$ at absolute writhe one or three also remains open.
+
+### From a polynomial identity to removing a switch
+
+The path note uses the [ascending-number manuscript](../Novel/01-ascending-number-two/), including its simultaneous two-post presentation, the two-switch theorem and the relative-boundary tangle replacement. It treats these as hypotheses from the working manuscript. The quadratic and cubic coefficients constrain the windings. A unitary estimate and two exceptional phases eliminate the case of two nonzero end windings. Divisors of sparse Laurent polynomials then force a monomial on one side of the cut. This is what lets the geometric replacement remove a switch.
+
+### What rank nine would require
+
+Write $h=\dim_{\mathbb F_2}\widetilde{\mathrm{Kh}}(K;\mathbb F_2)$. The rank note builds on [Detection 17](../Detection/17-mirror/), [Nahm](https://arxiv.org/abs/2505.01914), [Wang](https://arxiv.org/abs/2612.31249) and [Baldwin–Sivek](https://arxiv.org/abs/2208.03307). In the remaining rank-seven configuration, the minus Floer cube requires a gap between two half-quantum degrees that is incompatible with the reduced Bar–Natan pairs and the genus bound. The chain-level transfer in Section 3 deserves particular scrutiny.
+
+Combining the rank and braid arguments, a nontrivial Jones unit with $h\le10$ would have $h=9$, be prime and fibered, have braid index at least five, and have $2g-1$ composite. Its genus would be five or at least eight. The rank is an extra restriction on the class under study. There is no general upper bound here for ranks of Jones units.
+
+### Running the new checks
+
+Run the three new scripts with Python 3.10 or newer. The four-braid and path checks use SymPy (tested with 1.14.0). The rank check uses the standard library. Compile each TeX source twice with pdfLaTeX.
+
+    python3 JVP_four_braid_check.py
+    python3 JVP_path_check.py
+    python3 JVP_rank_nine_check.py
+
+The four-braid enumeration is part of the computer-assisted bound. The other programs test algebraic identities and finite cases of the arguments. None verifies a geometric isotopy, the Floer comparison, or general detection.
+
+## Original assessment
 
 The main detection result in the [ascending-number paper](../Novel/01-ascending-number-two/) covers every knot of ascending number at most two. Its key input is a simultaneous presentation of all four resolutions of the two switches. This gives access to winding numbers, a two-dimensional calculation, and ultimately a short list of presentations with cyclic knot group. The geometric transport in Lemma 2.1 warrants independent scrutiny. A finite test of the matrix identities cannot verify that transport.
 
 **The general implication remains open.** The ascending number bounds both the unknotting number and the bridge number minus one from above. An upper bound on either of the latter quantities does not give the upper bound on ascending number needed for this theorem.
 
-## Further deductions in this note
+### Further deductions in the original note
 
 The following claims use lemmas of the working manuscripts. They are supplied for review, without a claim of priority.
 
@@ -34,7 +79,7 @@ Proposition D uses the **values** of the mixed differences, including the nonzer
 - The [arithmetic paper](../Novel/04-arithmetic-and-complexity/) treats compatible finite Jones data, double-cover homology and linking form in every 4-move class, builds modular examples, and distinguishes the complexity of fixed-order derivatives at minus one and primitive cube roots.
 - [Detection 17–20](../Detection/README.md) develop a rank formulation. A uniform upper bound on reduced mod-two Khovanov rank for all Jones units would suffice by multiplicativity under connected sums. The proposed interval estimate can grow on presentations of the unknot itself.
 
-## Reproducing the check
+## Reproducing the original check
 
 Run `python3 JVP_rational_check.py` from this directory with Python 3.10 or later. Only the standard library is needed. The default range covers 1,398,102 trimmed words with topology and 229,288,728 parameter tuples. All 52 matches fall on the unit list. The code uses exact arithmetic and includes both empty-word topologies. It checks Proposition A on a finite parameter range. To build the note run `pdflatex JVP_detection.tex` twice.
 
