@@ -14,7 +14,7 @@
 \raggedbottom
 \begin{document}
 \begin{abstract}
-For any closed four-braid knot with absolute writhe at least seven, a single Jones evaluation differs from the unknot value. The evaluation depends only on the writhe. The argument uses the discriminant of a unitary cubic and treats all possible traces of the associated three-braid at once. Up to mirror image, this leaves just one possible nonconstant HOMFLY polynomial for a Jones-trivial knot of braid index at most four. In the exceptional case the folded three-braid must be pseudo-Anosov. A congruence at $t=-1$ and an exact finite search raise the required absolute trace at $-1$ to at least 184.
+For any closed four-braid knot with absolute writhe at least seven, a single Jones evaluation differs from the unknot value. The evaluation depends only on the writhe. The argument uses the discriminant of a unitary cubic and treats all possible traces of the associated three-braid at once. Up to mirror image, this leaves just one possible nonconstant HOMFLY polynomial for a Jones-trivial knot of braid index at most four. In the exceptional case the folded three-braid must be pseudo-Anosov. A congruence at $t=-1$ and an exact finite search raise the required absolute trace at $-1$ to at least 184. The integral test excludes all six folded braids listed in Section 4.3 of Korzun, Lanina and Sleptsov.
 \end{abstract}
 \maketitle
 
@@ -462,6 +462,74 @@ The existence of a lift with the prescribed trace remains open.
 
 \smallskip
 The script \texttt{JVP\_four\_braid\_check.py} verifies the algebra and the enumeration.
+
+\newpage
+\section{Excluding all four-block folds}\label{sec:fourblocks}
+
+The six folded braids that survived the numerical eigenvalue test of
+\cite[\S4.3]{KLS} are all excluded by Theorem~\ref{thm:congruence}
+alone. Indeed for $(a,b;c,d)$ use the word
+$\sigma_1^a\sigma_2^b\sigma_1^c\sigma_2^d$. The table gives a prime
+$p\mid(2-\tr C)/2$ and the nonzero coefficient $-C_{12}$ of $r_1^2$
+in the quadratic form, reduced modulo $p$. Each listed coefficient is
+a nonsquare. The form has discriminant zero modulo $p$ and cannot
+represent one.
+\[
+\begin{array}{lrrr}
+\toprule
+(a,b;c,d)&\tr C&p&-C_{12}\bmod p\\
+\midrule
+(-5,2;6,2)&-122&31&30\\
+(-2,-1;1,7)&22&5&2\\
+(-2,-1;3,5)&28&13&8\\
+(-2,2;3,2)&-26&7&6\\
+(-1,1;2,3)&-8&5&3\\
+(-2,2;1,4)&-8&5&3\\
+\bottomrule
+\end{array}
+\]
+This rules out the specified folds. A different three-braid with
+identical Laurent trace would also be excluded here by
+Theorem~\ref{thm:bound}, since even its absolute trace at $-1$ is
+less than 184.
+
+\begin{corollary}\label{cor:blocks}
+For a four-braid knot with $w=5$ and $V_K=1$, delete all negative
+letters from any word for its folded braid. Even after cyclic
+consolidation there must remain at least four alternating positive
+blocks. In particular the fold cannot be conjugate to
+$\sigma_1^a\sigma_2^b\sigma_1^c\sigma_2^d$ for \emph{any} integers
+$a,b,c,d$.
+\end{corollary}
+\begin{proof}
+Lift the projective action of the matrices of
+Theorem~\ref{thm:congruence} to angles in $\mathbb R$ of period $\pi$.
+Choose the increasing lifts of the two generators that fix $0$ and
+$\pi/2$, respectively. Each moves every angle forward by an amount
+in $[0,\pi)$, since the determinants of a unit vector and its image
+are respectively $\sin^2\theta$ and $\cos^2\theta$. The braid relation
+holds for these lifts since both triple products give the rotation
+by $\pi/2$ (check the matrices and the image of $0$). Thus $h$ acts
+by translation through $\pi$.
+
+The letters $\sigma_1,\sigma_2^{-1}$ preserve $[-\pi/2,0]$ as a
+forward invariant interval, so their product has a fixed point there.
+Consequently the lift of a conjugate of $h^dW$ moves some angle by
+$d\pi\ge2\pi$, by Section~\ref{sec:signature}. Deleting a negative
+letter can only increase its image. This comparison holds in any
+cyclic rotation of the original word. Each positive power of one
+generator moves an angle by strictly less than $\pi$, since the
+fixed angles are $\pi$ apart. Two positive blocks therefore cannot
+suffice, and a cyclically consolidated word using both generators
+has an even number of blocks.
+
+A four-block representative containing a nonpositive exponent leaves
+at most two cyclic blocks. If all four exponents are positive, their
+sum is five. Such a word has cyclically reduced length at most ten in
+$C_2*C_3$, since each Artin letter uses at most two factors. This
+would give $\ell\le5$ in Theorem~\ref{thm:bound}, again impossible.
+\end{proof}
+
 \begin{thebibliography}{99}
 \bibitem{Baldwin} J.~A.~Baldwin, \emph{Heegaard Floer homology and genus one, one-boundary component open books}, \href{https://arxiv.org/abs/0804.3624}{arXiv:0804.3624}, Proposition~8.5.
 \bibitem{Feller} P.~Feller, \emph{A sharp signature bound for positive four-braids}, \href{https://arxiv.org/abs/1508.00418}{arXiv:1508.00418}.

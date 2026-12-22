@@ -231,6 +231,27 @@ def finite_fold_test():
     print(f"All {sum(counts)} folds excluded. Odd-prime and three phase counts: {counts}")
 
 
+def published_examples():
+    """The six 3-braid words listed in Korzun-Lanina-Sleptsov, Section 4.3."""
+    from sympy import Matrix
+    P, Q2 = Matrix([[1, -1], [0, 1]]), Matrix([[1, 0], [1, 1]])
+    rows = [
+        ((-5, 2, 6, 2), -122, 31, 30),
+        ((-2, -1, 1, 7), 22, 5, 2),
+        ((-2, -1, 3, 5), 28, 13, 8),
+        ((-2, 2, 3, 2), -26, 7, 6),
+        ((-1, 1, 2, 3), -8, 5, 3),
+        ((-2, 2, 1, 4), -8, 5, 3),
+    ]
+    for (a, b, c, d), tr, p, coeff in rows:
+        C = P**a * Q2**b * P**c * Q2**d
+        assert a+b+c+d == 5 and C.trace() == tr
+        assert (2-tr) % (2*p) == 0 and -C[0, 1] % p == coeff
+        assert pow(coeff, (p-1)//2, p) == p-1
+        assert obstruction(tuple(map(int, C))) == p
+    print("All six published numerical survivors excluded by the integral test.")
+
+
 if __name__ == "__main__":
     if not __debug__:
         raise SystemExit("Run without -O to enable checks.")
@@ -240,3 +261,4 @@ if __name__ == "__main__":
     full_arc()
     derivative_test()
     finite_fold_test()
+    published_examples()

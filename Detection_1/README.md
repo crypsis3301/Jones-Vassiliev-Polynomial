@@ -6,12 +6,13 @@
 
 ## Stronger results from the original knot
 
-The following are research drafts for independent review. The general Jones unknot problem remains open. The drafts separate three arguments with different inputs.
+The following are research drafts for independent review. The general Jones unknot problem remains open. The drafts separate arguments with different inputs.
 
 | Note | Main conclusion | Files |
 | --- | --- | --- |
 | Four-braids | Every four-strand presentation of a Jones unit has absolute writhe at most five. At writhe five the folded braid has absolute trace at least 184 at $t=-1$. | [PDF](JVP_four_braid.pdf) · [TeX](JVP_four_braid.tex) · [Check](JVP_four_braid_check.py) |
-| Three switches | The switch word $ABACBC$ gives unknot detection without any assumption on a neighboring knot. A star of arbitrary size also works if at most one leaf has nonzero winding. | [PDF](JVP_path.pdf) · [TeX](JVP_path.tex) · [Check](JVP_path_check.py) |
+| Three switches with no common point | Three switches suffice when some two switch intervals are disjoint. This covers containment as well as interlacement. | [PDF](JVP_containment.pdf) · [TeX](JVP_containment.tex) · [Check](JVP_containment_check.py) |
+| Interlaced path and larger stars | The switch word $ABACBC$ gives unknot detection without any assumption on a neighboring knot. A star of arbitrary size also works if at most one leaf has nonzero winding. | [PDF](JVP_path.pdf) · [TeX](JVP_path.tex) · [Check](JVP_path_check.py) |
 | Small Khovanov rank | A nontrivial Jones unit must have reduced mod-two Khovanov rank at least nine, at least eleven if nonfibered, and at least thirteen in genus one. | [PDF](JVP_rank_nine.pdf) · [TeX](JVP_rank_nine.tex) · [Check](JVP_rank_nine_check.py) |
 
 ### The four-strand restriction
@@ -27,11 +28,15 @@ $$
 
 The second case requires $w=5$. Identify $\sigma_3$ with $\sigma_1$ to obtain a three-braid. It must be pseudo-Anosov, with central exponent two or three in the normal form of Sections 7–8. After removing the central power, its cyclic word in $\sigma_1,\sigma_2^{-1}$ must have length at least 15. The trace and length bounds use an exhaustive computation on **696 cyclic words**, each representing a whole family of four-strand lifts. The calculation combines a congruence at $-1$ with exact rational points on the unit circle.
 
+**All six folded braids in [Korzun–Lanina–Sleptsov, §4.3](https://arxiv.org/html/2402.02553v2#S4.SS3) fail the integral test.** Section 9 gives the prime and nonsquare for each. It also rules out every fold conjugate to $\sigma_1^a\sigma_2^b\sigma_1^c\sigma_2^d$ at writhe five, with no bound on the four exponents.
+
 Section 5 gives a fixed folded word whose forced spectrum is unitary at every phase in the common unitarity interval. Section 6 excludes every lift of that same word using the integral congruence. The remaining problem is to control actual lifts throughout the unbounded family. The separate case $P_K=1$ at absolute writhe one or three also remains open.
 
 ### From a polynomial identity to removing a switch
 
 The path note uses the [ascending-number manuscript](../Novel/01-ascending-number-two/), including its simultaneous two-post presentation, the two-switch theorem and the relative-boundary tangle replacement. It treats these as hypotheses from the working manuscript. The quadratic and cubic coefficients constrain the windings. A unitary estimate and two exceptional phases eliminate the case of two nonzero end windings. Divisors of sparse Laurent polynomials then force a monomial on one side of the cut. This is what lets the geometric replacement remove a switch.
+
+The containment supplement extends the conclusion to any three switches with no common point. Here a switch is a crossing first encountered as an underpass, and its interval runs between its two visits in the based traversal. A nontrivial Jones unit of ascending number three must therefore have **all three first visits before all three second visits** in every minimizing diagram. Up to relabeling only $ABC\,\pi(A)\pi(B)\pi(C)$ remains, with $\pi$ a permutation. The order says nothing about how many ordinary descending crossings appear between the recorded visits.
 
 ### What rank nine would require
 
@@ -41,13 +46,14 @@ Combining the rank and braid arguments, a nontrivial Jones unit with $h\le10$ wo
 
 ### Running the new checks
 
-Run the three new scripts with Python 3.10 or newer. The four-braid and path checks use SymPy (tested with 1.14.0). The rank check uses the standard library. Compile each TeX source twice with pdfLaTeX.
+Run the four new scripts with Python 3.10 or newer. The four-braid, path and containment checks use SymPy (tested with 1.14.0). The rank check uses the standard library. Compile each TeX source twice with pdfLaTeX.
 
     python3 JVP_four_braid_check.py
     python3 JVP_path_check.py
+    python3 JVP_containment_check.py
     python3 JVP_rank_nine_check.py
 
-The four-braid enumeration is part of the computer-assisted bound. The other programs test algebraic identities and finite cases of the arguments. None verifies a geometric isotopy, the Floer comparison, or general detection.
+The four-braid enumeration is part of the computer-assisted bound. The containment calculation verifies the finite steps of a recurrence whose stabilization for unbounded windings is proved in the note. The other programs test algebraic identities and finite cases of the arguments. None verifies a geometric isotopy, the Floer comparison, or general detection.
 
 ## Original assessment
 

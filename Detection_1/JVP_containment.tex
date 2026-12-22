@@ -1,0 +1,370 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,microtype,booktabs}
+\usepackage[a4paper,left=24mm,right=24mm,top=24mm,bottom=24mm,headheight=14pt,headsep=7mm]{geometry}
+\usepackage{xcolor}
+\definecolor{sea}{HTML}{006A70}
+\usepackage[colorlinks=true,urlcolor=sea,linkcolor=sea,citecolor=sea,
+pdftitle={Three switches with no common point}]{hyperref}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\LL}{\Z[t^{\pm1}]}
+\newcommand{\head}[1]{\par\medskip\noindent{\bfseries\color{sea}#1.}\enspace}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\ph}{\Phi_6}
+\raggedbottom
+\title[Three switches with no common point]{Jones unknot detection for three switches\\ with no common point}
+\date{22 December 2026}
+\begin{document}
+\begin{abstract}
+We extend the three-switch path argument to intervals related by
+containment. A unitary estimate reduces unbounded winding numbers
+to four families of polynomials with widely separated groups of
+coefficients. A recurrence for the coefficients of a polynomial and
+its reverse stabilizes after finitely many steps. It gives a
+computer-assisted exclusion of all four families.
+\end{abstract}
+\maketitle
+
+\section{Statement and reduction}
+In a based oriented diagram record the crossings first visited as
+underpasses. Call these the \emph{switches}. Each switch defines a
+closed interval on the linear traversal from the basepoint, running
+from its first visit to its second. Other crossings are unrestricted.
+
+\begin{thm}\label{theorem}
+Suppose a knot $K$ has a based diagram with at most three switches
+and no point in three switch intervals. If its normalized Jones
+polynomial is one, then $K$ is the unknot.
+\end{thm}
+
+The result uses the geometric and skein lemmas of the working
+manuscript \cite{Asc} and the divisor and replacement arguments of
+\cite{Path}. The proof below includes finite exact calculations.
+They can be reproduced with \texttt{python3 JVP\_containment\_check.py}
+using SymPy. The computations check the algebraic steps only.
+
+By separation \cite[Section~1]{Asc} the knot is a connected sum
+over the components of the interval intersection graph. If its Jones
+polynomial is one, each summand has a Laurent unit as Jones polynomial,
+hence one by the knot identities $V(1)=1$, $V'(1)=0$. Components with at
+most two switches are covered by \cite[Theorem~1.1]{Asc}. Three
+pairwise intersecting intervals would have a common point. Thus the
+remaining graph is a path, with a center and two disjoint leaves. If
+both leaves interlace the center the word is $ABACBC$, covered in
+\cite{Path}. Otherwise at least one leaf is contained in the center.
+In particular, a leaf cannot contain the center since then it would
+meet the other leaf.
+
+Reflect so the terminal sign of the center is positive. Normalize
+the leaf variables as in \cite{Path}. Write $r,s\in\{1,-1\}$ for
+the signs, $x,y$ for the respective windings multiplied by these signs,
+and $e,h\in\{0,1\}$ for the indicators that the leaves interlace
+the center. Thus $e+h\le1$. Write $w$ for the center winding and put
+$E=re+sh$. If $xy=0$, the star corollary of \cite{Path} finishes
+the proof. We exclude $xy\ne0$ below.
+
+\newpage
+\section{The identities and the finite range}
+Put $b=(1-t^3)/(1+t)$, $a=1-b$, $c_+=1$, $c_-=-t^{-2}$,
+$b_r=c_rb$ and $a_r=1-b_r$. Define
+\[
+ q=t^{2rx},\quad p=t^{2sy},\quad
+ f_1=1+b_r(q-1),\quad f_2=1+b_s(p-1).
+\]
+Cut between the leaves. The two-post and width-one formulas of
+\cite[Sections~3, 9]{Asc}, in the notation of \cite{Path}, give
+\begin{align*}
+ V_K&=a f_1 f_2+b t^{2w}G_1G_2,\\
+ G_1&=a_r+b_r q\Theta_1,\qquad G_2=a_s+b_s p\Theta_2 .
+\end{align*}
+These formulas allow containment. The boundary vectors for $\Theta_i$
+then coincide. Thus $\Theta_1(1)=1-4e/3$ and
+$\Theta_2(1)=1-4h/3$ by the Gram matrix in \cite{Asc}. The
+integrality argument in \cite[Section~1]{Path} gives $G_i\in\LL$ and
+\[
+ G_1(1)=1,\quad G_1(-1)=1-4x,\quad G_1'(1)=2re
+\]
+and similarly for $G_2$ with $y,s,h$. The derivative follows from
+$b_r'(1)=-3r/2$. The quadratic term of $V_K(e^u)-1$ is
+$-3(x+y+w+E)u^2$, so $V_K=1$ requires $w=-x-y-E$. Hence
+\begin{align}
+ G_1G_2 &= t^{2(x+y+E)}Y,\label{prod}\\
+ Y&=\frac{1-a f_1 f_2}{b}\notag\\
+ &=1-a\big(c_r(q-1)+c_s(p-1)+bc_rc_s(q-1)(p-1)\big).\label{Y}
+\end{align}
+For $t=e^{\ii\theta}$, $0<\theta<\pi/2$, the two-post coefficients
+satisfy $|\Theta_i|\le1$. Write $A=|a|$, $B=|b|$. Since
+$a_-=a/t^3=\bar a$ and $|b_-|=B$,
+\begin{equation}\label{disk}
+ |G_1-a_r|,\ |G_2-a_s|\le B,\qquad
+ |t^{2(x+y)}Y-t^{-2E}a_ra_s|\le 2AB+B^2 .
+\end{equation}
+
+\head{Small cases}
+For equal signs put $n=\max(|x|,|y|)$, sorting $x\le y$ when
+enumerating. For mixed signs relabel so $r=1$, $s=-1$, and put
+$n=\max(|x|,|x+y|)$. For $n\le14$ the routine \texttt{finite}
+enumerates these integer pairs with $xy\ne0$ and the three allowed
+pairs $(e,h)$. It applies the product inequality in \eqref{disk} at
+$t=(j+\ii)/(j-\ii)$ for $2\le j\le30$. All comparisons are rational
+after squaring with a sign check. There are 193 surviving tuples.
+For each, factor $Y$ over $\Z$, ignoring monomials. For every divisor
+$H$ up to Laurent units, normalize $H(1)=1$. The only possible
+first factor associated to $H$ is
+\[
+ G_1=t^{2re-H'(1)}H,
+\]
+and \eqref{prod} fixes $G_2$. Retaining the prescribed values at
+$-1$ leaves 23 assignments. All fail one of the individual
+inequalities in \eqref{disk} on the same grid.
+
+\newpage
+\section{Restricting the unbounded windings}
+
+Suppose $n\ge15$. Choose $\theta=\pi/(2n)<0.105$. Then
+\[
+ a=A e^{3\ii\theta/2},\quad A=\frac{\cos\theta}{\cos(\theta/2)}
+ \le1,\qquad B=\frac{\sin(3\theta/2)}{\cos(\theta/2)}<1.51\theta.
+\]
+In particular $1-A\le\theta^2/2$,
+$|a/t^2-1|<0.56\theta$ and $2AB+B^2<3.27\theta$.
+If both signs are positive, one of $q,p$ is $-1$, say $p$.
+Then \eqref{Y} gives
+\[
+ |Y|=|1+a+2a^2-a(2a-1)q|\ge 3-7B>(1+B)^2 ,
+\]
+since $|a-1|=B$, $|a^2-1|\le2B$ and $B<0.16$.
+This contradicts $|Y|\le(A+B)^2$.
+
+In the other cases set
+$Y_0=1-r(q-1)-s(p-1)$.
+With $d_+=1.51$, $d_-=0.56$ we have
+\begin{align*}
+ |Y-Y_0|&\le(2d_r+2d_s+4\cdot1.51)\theta,\\
+ |t^{-2E}a_ra_s-1|&\le
+ \left(|3(r+s)/2-2E|+0.105\right)\theta .
+\end{align*}
+The second estimate uses $1-A^2\le\theta^2$. Combining with
+\eqref{disk}, and using $E\in\{0,-1\}$ for two negative signs,
+gives $|t^{2(x+y)}Y_0-1|<16\theta$.
+For mixed signs the left side is $|(q-p)(1-q)/p|$.
+For negative signs it is $|(1-q)(1-p)/(qp)|$.
+In both cases it equals $4\sin(|m|\theta)$, with $m$ the entry of
+smaller absolute value in the pair defining $n$. Since
+$\sin u\ge 2u/\pi$ on $[0,\pi/2]$, we have $|m|<2\pi$, hence
+$|m|\le6$.
+
+\head{Short-arc check}
+Set $D=t^{2(x+y)}Y-t^{-2E}a_ra_s$. The routine \texttt{arc}
+eliminates the entries outside the final column of this table.
+For two negative signs relabel so $m=x$.
+\[
+\begin{array}{ccccc}
+ (r,s)&m&q&p&\text{retained }m\\ \hline
+ (+,-)&x&t^{2m}&-t^{2m}&-1,1\\
+ (+,-)&x+y&-1&-t^{-2m}&0,1\\
+ (-,-)&x&t^{-2m}&-1&-1
+\end{array}
+\]
+Indeed $t^{2n}=-1$, so these substitutions are exact. For each
+discarded $m$ compatible with $xy\ne0$ and each possible $E$ there
+is a short polynomial check. Remove monomial powers from
+$(1+t)^2D$ to obtain a polynomial $P$ of degree $d$ with the same
+modulus on the circle. Put $u=\tan(\theta/2)<v=11/200$ and write
+\[
+ (1-\ii u)^d P\left(\frac{1+\ii u}{1-\ii u}\right)
+     =\sum_j C_j(\ii u)^j.
+\]
+In all 85 cases the integer coefficients satisfy
+\[
+ |C_1|-\sum_{j\ge3\text{ odd}}|C_j|v^{j-1}
+       >28(1+v^2)^{\lceil d/2\rceil}.
+\]
+The imaginary part gives $|D|>7u>3.27\theta$, impossible by
+\eqref{disk}.
+
+\newpage
+\section{Four sparse families}\label{sparse}
+Write $z=t^{2k}$ for the remaining variable power. The preceding
+table leaves precisely the following families to consider.
+\[
+\begin{array}{cclcc}
+ i &(r,s)&\text{condition}&k&d_i\\ \hline
+ 0 &(+,-)&x=1&-y&1+t\\
+ 1 &(\pm,-)&x=-1&-y&t^3(1+t)\\
+ 2 &(+,-)&x+y=0&x&t(1+t)^2\\
+ 3 &(+,-)&x+y=1&x&t^3(1+t)^2
+\end{array}
+\]
+In row 1 the leaf with $x=-1$ gives the same $f_1$ for either
+sign. Put $N=2|k|\ge28$ and $P_i=d_iY$. These are polynomials in
+$t,z$ before substituting $z=t^{2k}$. For clarity their coefficient
+lists in $z$ are
+\begin{align*}
+ P_0={}&2t-2t^2+t^3-t^4+z(1+2t^2-t^3+t^4-t^5),\\
+ P_1={}&-1+t-3t^2+3t^3-t^4+t^5\\
+       &{}+z(1-t+2t^2-2t^3+2t^4-t^5+t^6),\\
+ P_2={}&3t^2+t^4+z(-1+t-2t^2+2t^3-t^4+t^5)+z^2 U,\\
+ P_3={}&3t^4+t^6+z(t-t^2+2t^3-2t^4+t^5-t^6)+z^2 U,
+ \qquad U=1+t^2-t^3-t^5 .
+\end{align*}
+
+\begin{lem}\label{factor}
+For each row and each even $N\ge28$, substitute $z=t^{\pm N}$ and
+shift the lowest exponent of $P_i$ to zero, obtaining $P$.
+In every integral factorization $P=fg$, one factor is reciprocal.
+\end{lem}
+
+\begin{proof}
+Write $n'=\deg P$, $R^*=t^{\deg R}R(t^{-1})$ and $H=fg^*$.
+Then $HH^*=PP^*$ and $H(1)=P(1)>0$. It suffices to prove that
+$H$ equals $P$ or $P^*$, by cancellation. We give the finite
+recursion and explain why it works uniformly in $N$.
+
+Write $l_j=[t^j]H$, $h_j=[t^{n'-j}]H$, $v_j=[t^j]PP^*$.
+Up to sign and reversal take $l_0=P(0)$ and $h_0=[t^{n'}]P$,
+since $|v_0|$ is one or a prime. The budget for the sum of the
+squared coefficients of $H$ is $v_{n'}$. After deducting the
+two extreme squares, let $b'$ denote the remaining budget. A
+state at step $j-1$ records both lists through $j-1$ and $b'$.
+For $2j<n'$ try $l_j$ from $-\lfloor\sqrt{b'}\rfloor$ to
+$\lfloor\sqrt{b'}\rfloor$. Require an integral value of
+\[
+ h_j=\frac{v_j-\sum_{a=1}^j l_a h_{j-a}}{l_0}
+\]
+and deduct $l_j^2+h_j^2$, rejecting negative budgets.
+If $n'$ is even, the final middle coefficient must have square
+equal to the remaining budget. Otherwise the budget must be zero.
+Finally require $HH^*=PP^*$ and $|H(1)|=P(1)$.
+
+\newpage
+The routine \texttt{sparse} finds only signed copies of $P$ and
+$P^*$ for the eleven even values $28\le N\le48$, both signs of
+$k$, and all four rows. In rows 0 and 1 every state already
+exhausts its budget by step 9, leaving only those copies. The
+first ten $v_j$ and the budget are independent of $N\ge28$,
+so this proves those rows.
+
+For rows 2 and 3 write $n'=2N+d$ with $1\le d\le6$.
+The coefficients of $P$ have indices in
+\[
+ [0,5]\ \cup\ [N-5,N+6]\ \cup\ [2N+d-5,2N+d].
+\]
+The reversed polynomial has the same outer bounds and its middle
+block starts no earlier than $N-5$. Thus through $j=N-6$ the
+targets $v_j$ depend only on the two ends, and are zero for $j>10$
+in that range.
+
+\head{Stabilization}
+In both rows there are 8 states at step 18 for $k>0$ and 252 for
+$k<0$. The routine checks that every coefficient list is supported
+in the first and last six positions and that the step-19 set is
+exactly the step-18 set with one zero inserted after the first six
+positions of each list. This padding persists through step $N-6$.
+Indeed for a padded state at step $j\ge18$, the convolution at
+$j+1$ uses only a first and a last block. Two first indices sum to
+at most 10 and two last indices sum to at least $2j-10>j+1$.
+The last block shifts one place and the budgets are unchanged.
+Thus extension commutes with padding, proving the assertion by
+induction.
+
+\head{Finishing the recursion}
+From step $N-6$ onward the unknown indices are between $N-5$ and
+$N+d+5$. All candidates are supported in
+\[
+ [0,5]\ \cup\ [N-11,N+d+11]\ \cup\ [2N+d-5,2N+d],
+\]
+which is invariant under reversal. On multiplying two polynomials
+with this support the five possible output blocks are
+\begin{gather*}
+ [0,10],\quad [N-11,N+d+16],\quad
+ [2N-22,2N+2d+22],\\
+ [3N+d-16,3N+2d+11],\qquad [4N+2d-10,4N+2d].
+\end{gather*}
+They are disjoint for $N\ge48$. Thus changing $N$ translates the
+blocks without changing any coefficient within them. The remaining
+recursion targets, convolution sums, and final equality tests all
+correspond exactly to those at $N=48$ by translating indices in the
+middle and final input blocks by $N-48$ and $2(N-48)$ respectively.
+This proves the desired exhaustion for all larger $N$. Undo the
+sign and reversal, using $H(1)=P(1)$ to remove the sign.
+\end{proof}
+
+\newpage
+\section{Excluding the reciprocal factors}
+\begin{proof}[Completion of the proof of Theorem~\ref{theorem}]
+Normalize each $G_i$ by a power of $t$ to lowest exponent zero.
+By \eqref{prod}, the two normalized factors multiply to $P$ up to
+a power of $1+t$, which divides neither since $G_i(-1)\ne0$.
+Assign that power to either factor and apply Lemma~\ref{factor}.
+Removing the reciprocal power of $1+t$ shows that some normalized
+$G_i$ is reciprocal. It is nonconstant since $|G_i(-1)|\ge3$.
+
+Such a factor divides the resultant in $z$ of $P_j(t,z)$ and
+$t^{\deg_t P_j}z^{\deg_z P_j}P_j(t^{-1},z^{-1})$, up to a power
+of $t$. Indeed both polynomials vanish modulo the factor on
+substitution $z=t^{2k}$, and the resultant belongs to their ideal.
+Omit monomials, signs and powers of $1+t$. The four resultants
+respectively reduce to
+\[
+ \ph A_6,\qquad B_{10},\qquad \ph C_{10},\qquad \ph C_{10},
+ \qquad \ph=t^2-t+1 .
+\]
+For each remaining reciprocal monic polynomial the following table
+lists its coefficients from the constant term through the middle,
+a prime of irreducible reduction, and its absolute value at $-1$.
+\[
+\begin{array}{c|lcc}
+ &\text{coefficients}&\text{prime}&\text{value}\\ \hline
+ A_6 &1,-2,3,-5&3&17\\
+ B_{10}&1,-3,8,-14,20,-23&2&115\\
+ C_{10}&1,-3,9,-15,23,-26&37&128
+\end{array}
+\]
+The routine \texttt{resultants} verifies these calculations.
+In rows 2 and 3 both absolute values at $-1$ are odd and greater
+than three, excluding every nonconstant divisor. In row 1 the
+first value is five. The second can equal 115 only at $y=29$,
+where $P_1(t,t^{-58})$ has nonzero remainder modulo $B_{10}$
+after clearing the monomial denominator.
+
+In row 0, $|1-4y|\ge55>51$, so the reciprocal factor must be
+$G_1$ up to a monomial, and its absolute value three at $-1$
+forces $\ph$. Put $\zeta=e^{\ii\pi/3}$. Evaluating $Y$ there
+requires $k\equiv1\pmod3$ since $Y(\zeta)=0$. Differentiating
+the numerator and denominator gives
+\[
+ |G_2(\zeta)|^2=
+ \left|\frac{Y}{\ph}(\zeta)\right|^2
+ =\frac43(k^2+k+1).
+\]
+This exceeds $(A+B)^2=3$ since $|k|\ge14$, contradicting
+\eqref{disk}. This exhausts all cases.
+\end{proof}
+
+\begin{cor}
+If a nontrivial Jones unit has ascending number three, every
+minimizing based diagram has switch word $ABC\,\pi(A)\pi(B)\pi(C)$
+after relabeling, for a permutation $\pi$ of $A,B,C$.
+\end{cor}
+\begin{proof}
+A common point is equivalent to all first visits preceding all
+second visits. The theorem rules out every other order.
+\end{proof}
+By the separation argument of Section~1, the theorem also works
+component by component for arbitrarily many switches when each
+component has at most three vertices and there is no triple overlap.
+Nothing here excludes the six remaining three-switch orders.
+
+\begin{thebibliography}{9}
+\bibitem{Asc}
+\href{https://github.com/crypsis3301/Jones-Vassiliev-Polynomial/blob/3bbde7a8988a853daaf85730e807c51cf8d2f578/Novel/01-ascending-number-two/JVP_ascending_two.tex}{\emph{Jones unknot detection at ascending number two}},
+working manuscript, revision \texttt{3bbde7a}.
+\bibitem{Path}
+\emph{Jones unknot detection for the three-switch word $ABACBC$},
+companion note \texttt{JVP\_path.tex}, especially the star corollary.
+\end{thebibliography}
+\end{document}
