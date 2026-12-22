@@ -1,0 +1,2032 @@
+\documentclass[11pt,reqno,oneside]{amsart}
+\usepackage{amssymb,lmodern,microtype,geometry,booktabs,xcolor,tikz}
+\usepackage{fancyvrb}
+\geometry{letterpaper,textwidth=6.19in,textheight=9.06in,centering,headsep=17pt}
+\definecolor{ink}{HTML}{16516A}
+\definecolor{rust}{HTML}{A04621}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdftitle={Finite-type invariants and extremal knot shadows}]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{prop}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\U}{\mathrm U}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{\mbox{arXiv:#1}}}
+\newcommand{\de}{\varepsilon}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\head}[1]{\par\smallskip\noindent\textbf{#1.}\enspace}
+\newcommand{\J}{\mathcal J}
+\newcommand{\one}{\mathbf1}
+\raggedbottom
+\setlength{\parindent}{1.1em}
+
+\newcommand{\cU}{\mathcal U}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cJ}{\mathcal V}
+\newcommand{\F}{\mathbb F}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{1.5em}
+\title[Finite-type invariants and knot shadows]{Finite-type invariants and extremal knot shadows}
+\date{}
+\subjclass[2020]{Primary 57K10, 57K14. Secondary 05C10, 60C05}
+\keywords{Knot shadow, Jones polynomial, finite-type invariant, interlacement graph, unknot probability}
+\begin{document}
+\begin{abstract}
+On every reduced knot shadow with \(n\ge3\) crossings, the coefficients
+of orders two and three of the Jones polynomial at \(t=e^h\) take at
+least \(n\) distinct pairs of values. This answers a question of
+Medina and Salazar. We determine the largest unknot probability for
+independent fair crossing choices and characterize the extremal shadows.
+Twist shadows attain the maximum among reduced shadows. If only
+monogons are forbidden, the maximum is \(9/16\) from 43 crossings on.
+On every shadow we construct at least
+\(2^{\lceil\sqrt n\rceil}\) unknot assignments by switching disjoint
+blocks of crossings. We show that even the union of the corresponding
+maximal independent faces misses an exponential factor in the rooted
+count. Finally, a computer-assisted argument proves that any fixed
+nontrivial knot, grouped with its mirror, occurs with probability
+strictly less than one half. The finite verification is included.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+A \emph{knot shadow} \(S\) is a generic immersion of one circle in the
+sphere with \(n\) transverse double points, called crossings. Choose
+orientations on the sphere and the circle. Assigning an overpass at each
+crossing is equivalent to specifying its writhe sign. Thus the
+resolutions of \(S\) form a cube \(\{-1,1\}^n\). We write \(K_\de\)
+for the unoriented knot in \(S^3\) at a vertex \(\de\), and \(\U\) for
+the unknot. We count all assignments on a fixed shadow, including
+ones related by symmetries. Probabilities refer to independent fair
+signs unless specified otherwise.
+
+A crossing is \emph{nugatory} if a simple closed curve in the sphere
+meets the shadow only at that crossing, separating its four incident
+half-edges into two adjacent pairs. A shadow is \emph{reduced} if it
+has no nugatory crossing. It is \emph{monogon-free} if it has no
+edge from a crossing to itself. A nugatory crossing can have many
+crossings on both sides. This distinction changes the extremal
+probability.
+
+\head{How many knots one shadow realizes}
+Let \(V_K(t)\) be the Jones polynomial normalized by \(V_\U=1\). Put
+\[
+ f(K)=[h^2]V_K(e^h),\qquad g(K)=[h^3]V_K(e^h),\qquad
+ \J(K)=(f(K),g(K)).
+\]
+These are the first two potentially nonconstant coordinates in the
+finite expansion of Carmi and Cohen \cite[\S3]{CC}. We derive what
+we need about them from the skein relation. We count a knot and its
+mirror separately when they are distinct.
+
+\begin{theorem}[Number of values]\label{th:count}
+On every reduced shadow with \(n\ge3\), the pair \(\J\) takes at least
+\(n\) distinct values. Consequently at least \(n\) different Jones
+polynomials and knot types occur. Identifying a polynomial with its
+mirror leaves at least \(\lfloor n/2\rfloor+1\) classes. Both bounds
+are sharp for every odd \(n\ge3\).
+\end{theorem}
+
+Medina and Salazar \cite[\S6]{MS} ask whether the number of
+knot types is always at least \(n\), pointing out equality for the
+odd two-strand braid shadows. Theorem~\ref{th:count} answers this
+question using only two finite-type invariants. Related counting
+questions appear in \cite{Sa,MRS}. For a connected interlacement graph, the proof constructs
+two polynomials in \(f,g\) that vanish away from the all-positive
+and all-negative assignments. The degrees of these polynomials on the sign cube force
+enough distinct values.
+
+\newpage
+\head{Interlacement and concentration}
+Two crossings \emph{interlace} if their four preimages alternate
+on the parameter circle. Let \(G=G(S)\) be the simple graph on
+the crossings with these pairs as edges. Its vertices correspond
+to chords joining the two preimages of each crossing. We call a set of
+vertices \emph{independent} if no two of its elements are adjacent.
+Write \(\cU(S)=\{\de:K_\de=\U\}\).
+
+For \(r\ge0\) and \(n\ge3\) put
+\[
+ c_r=2^{-r}\binom r{\lfloor r/2\rfloor},\qquad B_n=\frac{1+c_{n-2}}2 .
+\]
+For a discrete random variable \(X\), write
+\(\rho(X)=\max_z\Pr(X=z)\). Each maximum in the next table is taken
+over all shadows in the specified class with exactly \(n\) crossings.
+\begin{theorem}[Maximum concentration]\label{th:mass}
+For every \(n\ge3\) the following entries are sharp. Here \(K_{a_1,\ldots,a_j}\) denotes the complete
+multipartite graph with the indicated part sizes, \(K_j\)
+the complete graph and \(C_j\) the cycle on \(j\) vertices.
+\[
+\begin{array}{@{}lcc@{}}
+\toprule
+\text{Quantity maximized} & \text{Reduced} & \text{Monogon-free}\\
+\midrule
+ \Pr(K_\de=\U) & B_n & \max(B_n,9/16)\\
+ \Pr(V_{K_\de}=1),\ \rho(V_{K_\de}) & B_n & \max(B_n,9/16)\\
+ \Pr(\J=(0,0)),\ \rho(\J)& B_n & \max(B_n,9/16)\\
+ \Pr(f=0),\ \rho(f)& B_n & \max(B_n,19/32)\\
+\bottomrule
+\end{array}
+\]
+In every row a reduced shadow is extremal if and only if its
+interlacement graph is \(K_{2,n-2}\) for even \(n\) or
+\(K_{1,1,n-2}\) for odd \(n\). The standard twist shadow is one
+such example. In the monogon-free column the same characterization
+holds when \(B_n\) dominates. When the constant dominates, omit
+isolated vertices from the graph. For the first three rows the
+remaining graph must consist of exactly two components, each
+\(K_3\) or \(C_4\), in any combination. In the last row there must
+again be exactly two such components, at least one of them \(C_4\).
+These conditions are sufficient. There is no tie between the two expressions in any row.
+
+\end{theorem}
+
+Ducharme and Peters \cite[Definition 3.5 and Conjecture 5.6]{DP}
+use the monogon-free condition in the cited preprint. They propose
+the twist maximum \(B_n\) for that class. The distinction first matters
+for the unknot when \(n=43\), since
+\[
+ c_{40}=\frac{137846528820}{2^{40}}>\frac18,\qquad
+ c_{41}=\frac{269128937220}{2^{41}}<\frac18.
+\]
+At \(n=43\) the construction in Section~\ref{sec:sep} has
+\(11\,497\,939\,448\) more unknot assignments than the twist shadow.
+For the quadratic coordinate the transition is earlier,
+since \(c_{16}>3/16>c_{17}\). Thus adding the cubic coordinate
+changes the sharp answer beginning at \(n=19\).
+
+\head{Unknot assignments on every shadow}
+\begin{theorem}[Independent blocks]\label{main}
+For \(n>0\), fix \emph{any} inclusion-maximal independent set \(I\)
+of \(r\) chords. There is a partition of the crossings into
+\(D\) nonempty blocks \(\mathcal B_1,\ldots,\mathcal B_D\) and a sign vector \(\eta\)
+such that
+\begin{equation}\label{flat}
+  \de_i=\eta_i z_b\quad(i\in\mathcal B_b),\qquad z\in\{-1,1\}^D
+  \quad\Longrightarrow\quad \de\in\cU(S).
+\end{equation}
+Each member of \(I\) is a singleton block. All other blocks have
+equally many positive and negative signs in \(\eta\). One can take
+\[
+ D\ge\left\lceil\sqrt n\right\rceil,\qquad
+ D\ge r+\left\lceil\frac{n-r}{4r}\right\rceil .
+\]
+In particular \(|\cU(S)|\ge2^{\lceil\sqrt n\rceil}\), also for \(n=0\).
+For \(n\ge4\) the same construction gives the stronger bound
+\(D\ge\lceil\sqrt n+3/4\rceil\).
+\end{theorem}
+
+In binary coordinates \eqref{flat} is an affine subspace with
+disjoint supports for its generators. Fixing the nonsingleton choices
+in turn gives \(2^{D-r}\) disjoint
+coordinate faces, each with the signs on \(I\) free and all others fixed. The full family may tie several crossing changes together.
+
+Medina, Ram\'irez-Alfons\'in and Salazar \cite[Theorem 2]{MRS}
+proved the lower bound \(2^{n^{1/3}}\) and discussed a square-root
+exponent just before their Question 15. We organize repeated
+two-curve reductions by a traversal of a tree. The resulting
+independent choices may involve several crossings at once. For
+example, the odd two-strand braid shadow has complete interlacement
+graph, so even two individual crossings cannot be free on an unknot
+face. The construction on this shadow has \((n+1)/2\)
+independently switchable blocks.
+
+\head{What the free directions capture}
+A coordinate face with free set \(I\) fixes the signs outside \(I\).
+Theorem~\ref{main} constructs such faces for every maximal independent
+set. We write \(\cC(S)\) for the union of \emph{all} unknot faces with
+these sets of directions, where maximality always means maximal under
+inclusion in \(G\). Section~\ref{sec:faceloss} gives a six-crossing
+shadow with \(36\) unknot assignments, exactly \(32\) of which lie
+in this union. Over all rooted diagrams the exponential growth
+constant of this union is strictly smaller than that of the unknots.
+We give an explicit bound for the ratio in Theorem~\ref{th:faceloss}.
+
+\head{A fixed nontrivial knot}
+The final result concerns the mass of each level after deleting the
+unknot assignments.
+
+\begin{theorem}[Mass at one quadratic value]\label{th:half}
+On \emph{any} knot shadow, for every real \(z\),
+\[
+ \Pr\bigl(K_\de\ne\U,\ f(K_\de)=z\bigr)<\tfrac12 .
+\]
+Consequently no fixed nontrivial knot, even grouped with its mirror,
+occurs with probability at least \(1/2\).
+\end{theorem}
+
+This proves Conjecture 3.24 of Ducharme and Peters \cite{DP}.
+The last implication uses \(f(K)=f(\overline K)\). The conclusion
+also applies to any hypothetical nontrivial knot with \(V_K=1\).
+The proof uses a finite check for two binary ranks. We give the
+entire algorithm and executable verification in the appendix.
+The other theorems in this introduction have proofs independent
+of the computation.
+
+\head{Structure of the proofs}
+Sections~\ref{sec:symbol}--\ref{sec:sep} give the two symbols, the
+interpolation bound and the sharp concentration theorem.
+Sections~\ref{sec:tree}--\ref{sec:faces} construct unknot faces and
+use them to locate the quadratic level of the unknot. After the
+rooted count, Sections~\ref{sec:half} and~\ref{sec:finite} combine
+these results with a congruence modulo four to prove
+Theorem~\ref{th:half}. Equality of the extremal
+probabilities for \(K=\U\) and \(V_K=1\) leaves open whether these
+events agree on every individual shadow.
+\section{The first two symbols}\label{sec:symbol}
+The Gauss word records the crossing labels encountered along the
+oriented shadow. Join the two occurrences of each label by a chord.
+The \emph{interlacement graph} \(G\) has these chords as vertices,
+with an edge precisely when the endpoints alternate. Each degree is
+even. Indeed the two loops obtained by smoothing one crossing meet
+transversely an even number of times on the sphere, and these
+intersections are exactly the interlacing chords.
+
+\begin{lemma}\label{lem:split}
+A chord is isolated exactly when its crossing is nugatory. The
+resolutions of the shadow decompose as connected sums of independent
+resolutions of the components of \(G\), with singleton components
+contributing only the unknot.
+\end{lemma}
+\begin{proof}
+Suppose a proper interval of the cyclic word contains both occurrences
+of every label it meets. Cut just before and after the interval.
+The two arcs have disjoint images apart from their ends. There is a
+simple closed curve meeting the projection just at the cuts. Indeed,
+take a thin regular neighborhood of the interval arc, shortening it
+slightly at both ends. The remaining arc lies in one complementary
+region away from the two short end segments. Fill the other boundary
+circles and adjust the two end segments. This exhibits a connected sum.
+
+For any component \(H\) of \(G\), every other chord has both ends
+in one gap between consecutive endpoints of \(H\). Otherwise the two
+sides of that chord would partition \(H\) into two nonempty sets with
+no edge between them. Split off each nonempty gap and repeat. A
+singleton component leaves a one-crossing circle. In this case the
+two arcs between occurrences of the singleton have no mutual crossings.
+Smooth the crossing to separate these two arcs locally. A boundary
+circle of a thin neighborhood of one smoothed arc, on the side of
+the other, separates them. Running this circle through the original
+crossing in the smoothing disk exhibits it as nugatory.
+Conversely such a curve prevents interlacement with that chord.
+\end{proof}
+
+\head{Normalization}
+We recall the bracket construction \cite{Kauffman}. In a disk with
+two upper and two lower ends let \(1\) be the vertical pairing and
+\(e\) the horizontal pairing. For a positive braid crossing (left
+strand over right, both directed down) take \(A1+A^{-1}e\), and
+for its inverse interchange \(A\) and \(A^{-1}\). Use the same
+expansion after rotating the picture. The bracket of \(s\ge1\)
+disjoint circles is \(\delta^{s-1}\), where
+\(\delta=-A^2-A^{-2}\). Thus the bracket is a finite sum over
+choices of pairings. Write \({\rm wr}\) for the sum of the writhe
+signs. Normalize the bracket by \((-A^3)^{-{\rm wr}}\) and put
+\(t=A^{-4}\), \(x=A^{-2}\).
+
+Stacking the elementary diagrams gives \(e_i^2=\delta e_i\),
+\(e_ie_{i\pm1}e_i=e_i\) for horizontal pairings at neighboring
+positions, and commutation at distant positions. The product of
+opposite crossings is
+\(1+(A^2+A^{-2}+\delta)e_i=1\).
+In the braid relation the difference of the expansions is
+\(A^{-1}(A^2+\delta+A^{-2})(e_i-e_{i+1})=0\).
+These give the second and third Reidemeister moves, with the other
+crossing orders obtained by taking inverses or moving an invertible
+crossing across the equality. Bending boundary arcs gives the
+rotated versions. The two curls give \(A\delta+A^{-1}=-A^3\) and
+its inverse, cancelled by the writhe normalization. By the
+Reidemeister theorem this defines an invariant. Joining two knot
+states subtracts one from the sum of the circle counts, so
+\(V_{K\# L}=V_K V_L\). Reflecting a diagram interchanges \(A,A^{-1}\)
+and negates the writhe, proving the mirror rule
+\(V_{\overline K}(t)=V_K(t^{-1})\).
+
+For an oriented link with \(b\) components, the term of the state
+using the oriented smoothing everywhere has powers of \(A\)
+congruent to \(-2{\rm wr}+2(s-1)\pmod4\), where \(s\) is its
+circle count. Indeed the oriented smoothing has coefficient \(A\)
+at a positive crossing and \(A^{-1}\) at a negative one.
+Changing a smoothing shifts the crossing exponent by two modulo four
+and changes the circle count by one in absolute value. Thus all
+normalized powers have the same residue. Since each oriented
+smoothing splits or joins components and \({\rm wr}\equiv n\bmod2\),
+the residue is \(2(b-1)\bmod4\). In particular knot polynomials
+belong to \(\Z[t,t^{-1}]\), and link polynomials to \(\Z[x,x^{-1}]\).
+
+\head{The coefficient ring}
+With \(x^2=t\), \(p=x-x^{-1}\), the Laurent ring in \(x\) is free
+over \(\Z[p]\) on \(1,x\), by division by the monic polynomial \(x^2-px-1\).
+Indeed the quotient of \(\Z[p,x]\) by this polynomial maps
+isomorphically to \(\Z[x,x^{-1}]\), with inverse determined by
+\(x^{-1}\mapsto x-p\).
+The symmetry \((x,p)\mapsto(-x,-p)\) gives, for knots,
+\[
+ V_K(x^2)=\sum_{j\ge0}u_j x^{j\bmod 2}p^j
+         =\sum_{j\ge0}u_j t^{-\lfloor j/2\rfloor}(t-1)^j .
+\]
+This sum is finite. The normalized bracket of an \(n\)-crossing
+knot diagram has absolute exponents at most \(6n\) in the bracket variable
+\(A\), since a state has at most \(n+1\) circles and normalization
+shifts by at most \(3n\). As \(x=A^{-2}\), one may stop at \(3n\).
+Each multiplication by \(x^{\pm1}\) raises the \(p\)-degree by at
+most one. Since each term of index \(j\) starts with \((t-1)^j\)
+with coefficient one, the change from the \(u_j\) to Taylor
+coefficients at one is integral and unitriangular.
+
+At a crossing let \(V_+,V_-,V_0\) refer to its positive and negative
+resolutions and its oriented smoothing. Subtracting the two
+normalized bracket expansions cancels the other smoothing and gives
+\begin{equation}\label{skein}
+ x^{-2}V_+-x^2 V_-=p V_0,\qquad
+ V_+-V_-=p\bigl(x(x^2+1)V_-+x^2V_0\bigr).
+\end{equation}
+For an \(\ell\)-component link \(V(1)=(-2)^{\ell-1}\) at \(x=1\).
+In fact crossing changes preserve this specialization. Order the
+components and choose a starting point on each. Make each earlier
+component pass over all later ones, and each first visit to a
+self-crossing pass over the second. Cutting at the starting point
+allows each component to be drawn in its own slab as a descending
+arc with a short return. At each intermediate height join the arc
+to the return by a horizontal segment. These segments form a disk,
+so the result is an unlink, with the stated bracket value. Thus \(u_0=1\) and \(u_1=0\) for knots, since
+the first difference of \(u_1\) is \(2-2=0\) and the unknot has
+\(u_1=0\). Now \(p=2\sinh(h/2)\) for \(t=e^h\), giving the formulas
+for \(f,g\) in Section~1. More explicitly,
+\(x=e^{h/2}\), \(p^2=h^2+O(h^4)\) and \(xp^3=h^3+O(h^4)\),
+so \(f=u_2,\ g=u_3\) and \(V_K'(1)=0\). They are additive under connected sum by
+multiplicativity of \(V\), and mirroring sends \((f,g)\) to \((f,-g)\).
+
+\head{Differences on the cube}
+The mixed difference \(\partial_I\) in a set \(I\) of crossings
+subtracts the value at the negative resolution from that at the
+positive resolution successively at each site. A knot invariant is of finite type at most \(j\)
+if every such difference on \(j+1\) crossings vanishes on every
+diagram. Iterating \eqref{skein} shows that
+\(\partial_I V\) is divisible by \(p^{|I|}\). The crossings
+outside the smoothed disks retain their oriented signs, so the
+iteration is valid for the intermediate links as well.
+The free basis \(1,x\) now gives
+\(\partial_I u_j=0\) for \(|I|>j\).
+
+For \(I\subseteq\{1,\ldots,n\}\) let
+\(\chi_I(\de)=\prod_{i\in I}\de_i\). These characters are
+orthonormal for uniform averaging, by independence and zero mean.
+Their number is \(2^n\), so each real function has a unique
+multilinear expansion in them. A mixed difference deletes every term
+whose support fails to contain \(I\), and sends a surviving
+\(\chi_T\) to \(2^{|I|}\chi_{T\setminus I}\). In particular the
+multilinear degree of \(u_j\) is at most \(j\). Its top coefficients
+are the symbols used below.
+
+\begin{lemma}[Fourier coefficients]\label{lem:walsh}
+Write \(Q_G=\sum_{ij\in E(G)}\de_i\de_j\). For a three-element set \(T\),
+let \(w_T=1\) if it induces a path with two edges, \(w_T=2\) if it
+induces a triangle, and \(w_T=0\) otherwise. There exist constants
+\(C,\ell_i\) such that
+\begin{equation}\label{walsh}
+ f=C-\tfrac34 Q_G,\qquad
+ g=\sum_i\ell_i\de_i-\tfrac34\sum_{|T|=3}w_T\prod_{i\in T}\de_i .
+\end{equation}
+\end{lemma}
+\begin{proof}
+For \(|I|=j\)
+the mixed difference \(\partial_I u_j\) equals \(2^j\) times the coefficient of \(\chi_I\) in \(u_j\). With \(s(J)\) the number of components after oriented smoothing
+at \(J\), the difference equals
+\[
+ \sum_{J\subseteq I} 2^{j-|J|}(-2)^{s(J)-1}.
+\]
+Indeed \(J\) records the sites where the smoothing term is used.
+After removing \(p^j\), evaluation at one extracts the coefficient
+of order \(j\). Each unsmoothed site contributes a factor of two,
+and each smoothed one contributes one, by \eqref{skein} at
+\(x=1\). For a pair, \(s=1\) on an edge and \(3\) otherwise, giving
+\(-3\) and zero. For three chords, \(s=2\) if an edge is present
+(smooth that pair first), and \(s=4\) otherwise (peel innermost
+chords). With \(e\) edges the expression is
+\[
+ 8-24+2\big(e+4(3-e)\big)+
+ \begin{cases}-8 & e=0,\\-2 & e>0.\end{cases}
+\]
+It equals \(-6w_I\). Mirror symmetry removes the linear part of \(f\)
+and the even part of \(g\).
+\end{proof}
+
+We need the cubic coefficient to be nonzero on a reduced diagram with all signs positive. This follows from the classical positivity theorem for \(v_3\)
+\cite[\S\S2--3]{St}. The following proof derives it directly from the
+symbols, including the effect of the linear part of \(g\).
+
+\begin{lemma}\label{lem:pos}
+If \(G\) has an edge, \(g(+,\ldots,+)<0\).
+\end{lemma}
+\begin{proof}
+Let \(d\) be the sign vector of the descending diagram obtained by
+going over at each first encounter from a chosen base point. It is an
+unknot, as one sees by laying the cut arc at decreasing height.
+Take the base point immediately before an end of chord \(i\).
+Moving it past this end flips only \(i\) and again gives an unknot.
+The differences of \(f,g\) vanish there, so
+\[
+ \sum_{j\sim i}d_j=0,\qquad
+ \frac43\ell_i=\sum_{\{j,k\}\subseteq V(G)\setminus\{i\}}
+ w_{\{i,j,k\}}d_jd_k .
+\]
+Average over the two choices of endpoint of \(i\).
+Exactly the signs of neighbors of \(i\) flip among the other chords.
+Thus a path rooted at a leaf contributes zero. The remaining terms
+are one copy of all neighbor pairs, plus one extra copy for each
+triangle containing \(i\). The first sum is \(-\deg(i)/2\) by squaring
+the balance identity. For each triangle the extra product is
+unchanged when one exchanges the two endpoints used at its root.
+
+For a triangle in cyclic order \(ijkijk\), let \(a,b,c\) be its
+descending signs from just before the first \(i\). The three extra
+products at the respective roots are \(bc,-ac,ab\). Their product
+is \(-1\), so their sum is at most one. If \(P,T\) count induced
+two-edge paths and triangles, summing over \(i\) gives
+\[
+ \tfrac43\sum_i\ell_i\le -|E(G)|+T,\qquad
+ \tfrac43 g(+,\ldots,+)\le -|E(G)|-P-T<0 .
+\]
+\end{proof}
+
+\section{Counting values by interpolation}\label{sec:interp}
+\begin{proof}[Proof of Theorem~\ref{th:count}]
+Assume first that \(G\) is connected. If \(X\) is the set of negative
+sites and \(\delta X\) the edges with exactly one endpoint in \(X\),
+then
+\[
+ f(\de)-f(+,\ldots,+)=\tfrac32|\delta X| .
+\]
+Hence \(m=\min f\) is attained exactly at the constant sign vectors
+\(\mathbf{+},\mathbf{-}\). Put \(R=\im f\) and let \(D\subseteq R\)
+consist of levels on which \(g\) is nonzero somewhere. Write
+\(r=|R|\) and \(s=|D|\). Lemma~\ref{lem:pos} gives \(m\in D\).
+
+Consider the functions
+\begin{align*}
+ \prod_{b\in R\setminus\{m\}}(f-b)
+     &=A(\one_{\mathbf{+}}+\one_{\mathbf{-}}),\\
+ g\prod_{b\in D\setminus\{m\}}(f-b)
+     &=B(\one_{\mathbf{+}}-\one_{\mathbf{-}}).
+\end{align*}
+Both constants are nonzero. The second product needs only the levels
+in \(D\), since the leading factor \(g\) kills every other level.
+The Walsh coefficient of the sum or difference of the two indicators
+at \(I\) is \(2^{-n}(1\pm(-1)^{|I|})\). Degrees on the left can only
+decrease when we impose \(\de_i^2=1\). The highest even and odd
+degrees therefore give
+\[
+ 2(r-1)\ge 2\lfloor n/2\rfloor,\qquad
+ 3+2(s-1)\ge 2\lfloor(n-1)/2\rfloor+1 .
+\]
+Every level in \(D\) contributes two or more values of \(\J\), by
+mirroring. Thus
+\[
+ |\im\J|\ge r+s\ge
+ \lfloor n/2\rfloor+1+\lfloor(n-1)/2\rfloor=n.
+\]
+
+For disconnected \(G\), let \(A\) be the image for one component and
+\(B\) the image for the rest. Each component has at least three vertices
+by even degree and reduction. By Lemma~\ref{lem:split} the joint image
+is the set of vector sums \(A+B\). The smallest first-coordinate level
+of \(B\) has size \(b\ge2\) by Lemma~\ref{lem:pos} applied to any one
+of its factors. Let \(r_A\ge2\) be the number of levels of \(A\).
+Add the lowest level of \(B\) to every level of \(A\), then the other
+levels of \(B\) to the highest of \(A\). The resulting levels are
+strictly ordered. Two finite sets of real numbers of sizes \(u,v\)
+have at least \(u+v-1\) distinct sums, by increasing one summand at
+a time. Counting the second coordinates gives
+\[
+ |A+B|\ge |A|+r_A(b-1)+|B|-b\ge |A|+|B|.
+\]
+Induction proves the bound. The pair \((0,0)\) occurs by descending
+resolution and is fixed by mirroring. All mirror orbits have size at
+most two, giving at least \(\lceil(n+1)/2\rceil\) classes.
+
+Finally take the shadow of the closure of \(\sigma_1^n\) with \(n\)
+odd. Each pair of crossings interlaces, since
+the Gauss word is two copies of \(1,\ldots,n\). The shadow is
+therefore reduced. Every assignment gives the closure of \(\sigma_1^j\) with
+\(j=-n,-n+2,\ldots,n\). Both \(j=\pm1\) give the unknot and opposite
+exponents give mirrors. This proves both sharpness assertions.
+\end{proof}
+
+\section{A sharp concentration theorem for graphs}\label{sec:graph}
+
+The graph in this section is an arbitrary finite simple graph.
+The signs remain independent and fair. We begin with elementary estimates.
+
+\begin{lemma}\label{lem:est}
+For \(r\ge1\), a linear combination of \(r\) independent signs with
+nonzero real coefficients takes any fixed value with probability at
+most \(c_r\). Also
+\[
+ \frac1{\sqrt{2(r+1)}}\le c_r\le\frac1{\sqrt{1+3r/2}},\qquad
+ c_a c_{k-a}\le \tfrac12 c_{k-2}\quad(2\le a<k).
+\]
+\end{lemma}
+\begin{proof}
+Flip individual signs to make all coefficients positive. The sets of
+positive sites giving a fixed value form an antichain. A uniformly
+permuted maximal chain meets it at most once and contains any given
+\(j\)-set with probability \(1/\binom rj\). This proves the first
+claim. The identities
+\[
+ c_{2d-1}=c_{2d},\qquad
+ c_{2d+2}/c_{2d}=(2d+1)/(2d+2)
+\]
+give \(1/\sqrt{4d}\le c_{2d}\le1/\sqrt{3d+1}\) by induction from
+\(d=1\). Indeed the squared ratio lies between \(d/(d+1)\)
+and \((3d+1)/(3d+4)\) by cross multiplication. This proves
+the bounds for both parities. For the product, round
+each index up to an even number. The displayed ratio increases with
+\(d\), so transferring two from the smaller index to the larger never
+decreases the product. End with one index equal to two and the other
+at least \(k-2\).
+\end{proof}
+
+\begin{theorem}\label{th:graph}
+For every simple graph of order \(n\) and minimum degree at least two,
+\[
+  \rho\left(\sum_{ij\in E(G)}\de_i\de_j\right)\le B_n .
+\]
+Equality holds precisely for \(K_{2,n-2}\) when \(n\) is even and
+\(K_{1,1,n-2}\) when \(n\) is odd.
+\end{theorem}
+\begin{proof}
+Choose a maximal independent set \(I\) of \emph{smallest} size and
+put \(m=|I|\), \(J=V(G)\setminus I\), \(k=|J|\). We have \(k\ge2\).
+Fix a target \(z\) and put \(p_z=\Pr(Q_G=z)\).
+
+\head{A universal vertex}
+If \(m=1\), its vertex \(u\) is adjacent to every other vertex. Fix
+any \(v\ne u\). After conditioning outside \(u,v\) the expression is
+\[
+ \de_u\de_v+A\de_u+B\de_v+C,\qquad
+ A=\sum_{j\ne u,v}\de_j,\quad B=\sum_{j\sim v,\ j\ne u}\de_j .
+\]
+At most three of the four entries coincide, since the mixed difference
+is four. Three equal entries require \(|A|=|B|=1\), by looking at an
+equal row and an equal column. Thus
+\[
+ p_z\le\tfrac12+\tfrac14\Pr(|A|=1)\le B_n .
+\]
+For even \(n\) this is strict. The case \(n=3\) gives the triangle.
+For odd \(n\ge5\), equality requires three hits for every assignment
+with \(|A|=1\), for every \(v\). In particular the number of terms of
+\(B\) must be odd. If between \(3\) and \(n-4\), we could set \(B=3\)
+and \(A-B=-2\), a contradiction. Hence every vertex is universal or
+has degree two.
+
+If there are at least three universal vertices the graph is complete.
+Then \(2Q_G=(\sum\de_i)^2-n\), with largest atom \(2c_n<B_n\)
+(check \(n=5\) directly, and use \(3c_{n-2}<1\) for \(n\ge7\)).
+If there is just one, the remaining vertices form a perfect matching.
+Conditioning on \(\de_u\), each matched pair together with its two
+edges to \(u\) contributes \(3\) with probability \(1/4\) and \(-1\)
+otherwise, independently. With two pairs the largest atom is \(9/16\),
+and with three or more it is at most \(27/64\) by retaining three
+pairs. Both give strict inequality. Exactly two universal vertices
+give \(K_{1,1,n-2}\).
+
+\head{Conditioning on the complement}
+Now \(m\ge2\). Fix the signs on \(J\) and set
+\[
+ L_i=\sum_{j\sim i}\de_j\quad(i\in I),\qquad
+ K=|\{i\in I:L_i\ne0\}|.
+\]
+Then \(Q_G=Q_{G[J]}+\sum_{i\in I}\de_i L_i\).
+The conditional bound is one when \(K=0\), at most \(1/2\) for
+\(K=1,2\), and at most \(3/8\) for \(K\ge3\). Consequently
+\begin{equation}\label{condition}
+ p_z\le \tfrac12+\tfrac12\Pr(K=0)-\tfrac18\Pr(K\ge3).
+\end{equation}
+Maximality implies that \(\sum_i L_i\) involves all \(k\) signs with
+positive coefficients. Thus \(\Pr(K=0)\le c_k\), sufficient for \(m=2\).
+
+\head{Identical neighborhoods}
+If all vertices in \(I\) have the same neighborhood, it is \(J\).
+Write \(Y=\sum_{j\in J}\de_j\). For \(m=2\), equality requires \(k\)
+even, so that \(\Pr(Y=0)=c_k\). On each assignment to \(J\) the
+conditional maximum for \(Y(\de_1+\de_2)+Q_{G[J]}\) occurs uniquely at
+\(Q_{G[J]}\), including when \(Y=0\). Attaining the conditional bound in the average
+requires the same target at every assignment to \(J\), so
+\(Q_{G[J]}\) must be constant. Uniqueness of the Walsh expansion forces \(G[J]\) edgeless,
+giving \(K_{2,k}\).
+
+For \(m\ge3\) we have \(k\ge m\), since a maximal independent set
+inside \(J\) is maximal in \(G\). Conditioning on \(Y=0\) or \(Y\ne0\)
+gives
+\[
+ p_z\le c_k+(1-c_k)c_m\le 3/8+5c_k/8
+ <1/2+3c_k/10\le B_n .
+\]
+The strict step uses \(c_k\le3/8\). For the last step, Lemma~\ref{lem:est} gives
+\[
+ \frac{c_{n-2}}{c_k}\ge\frac{c_{2k-2}}{c_k}
+ \ge\sqrt{\frac{1+3k/2}{4k-2}}>\frac35 .
+\]
+
+\head{Different neighborhoods}
+Some vertex \(i\in I\) has \(a\) neighbors with \(2\le a<k\).
+First expose these \(a\) signs and require \(L_i=0\). On the remaining
+\(k-a\) signs require \(\sum_{j\in I}L_j=0\). All fresh coefficients
+are positive, so
+\begin{equation}\label{zero}
+ \Pr(K=0)\le c_a c_{k-a}\le c_{k-2}/2 .
+\end{equation}
+For \(2\le m\le5\), \(c_{k-2}/2<c_{k+3}\le c_{n-2}\). Indeed for
+\(k\ge4\) the comparison follows from
+\[
+ \tfrac12 c_{k-2}\le(6k-8)^{-1/2}
+ \le (2k+8)^{-1/2}\le c_{k+3}
+\]
+with strictness at \(k=4\) checked directly, and
+\(c_1/2<c_6\) when \(k=3\). Equation~\eqref{condition} suffices.
+
+For \(m\ge6\), each \(L_i\) is nonzero with probability at least
+\(1/2\). Thus
+\[
+ m/2\le \E K\le 2+(m-2)\Pr(K\ge3),\qquad
+ \Pr(K\ge3)\ge1/4 .
+\]
+Moreover every \(v\in J\) has at most \(k\) neighbors in \(I\).
+Replace its neighbors in \(I\) by \(v\) and extend to a maximal
+independent set. Only vertices from \(J\setminus\{v\}\) can be added,
+so minimality of \(m\) proves the claim. Counting edges across the
+partition gives \(2m\le k^2\). In particular \(k\ge4\), and
+\[
+ c_{n-2}\ge(k^2+2k-2)^{-1/2}>1/(k+1).
+\]
+For \(k\ge6\), with \(y=1/\sqrt{k+1}\), it follows that
+\[
+ c_{k-2}/2-c_{n-2}<(6k-8)^{-1/2}-y^2
+ \le y/2-y^2\le1/16 .
+\]
+For \(k=4,5\) use respectively \(1/4-1/5\) and \(3/16-1/6\)
+as upper bounds. Substitution in \eqref{condition} and \eqref{zero}
+gives \(p_z<B_n\).
+
+\head{Attainment}
+For the claimed graphs, let \(u,v\) denote the two special vertices
+and \(Y\) the sum on the other \(n-2\) sites. For even \(n\),
+\(Q_G=(\de_u+\de_v)Y\) vanishes with probability \(B_n\). For odd
+\(n\), add \(\de_u\de_v\) to this expression. It equals \(-1\) on
+opposite signs and also when \(\de_u=\de_v=-Y\), giving \(B_n\).
+\end{proof}
+
+\section{Separating crossings and the sharp maxima}\label{sec:sep}
+
+For a reduced shadow every degree of \(G\) is positive and even.
+Theorem~\ref{th:graph} and Lemma~\ref{lem:walsh} therefore give the
+upper bounds and necessary equality conditions in the reduced column
+of Theorem~\ref{th:mass}.
+
+\head{Realization and equality for reduced shadows}
+Write \(k=n-2\). Take four vertical strands and join positions
+\(1,2\) and \(3,4\) by caps at both ends. From top to bottom,
+cross positions \(2,3\) successively \(k\) times, then \(1,2\)
+once and \(2,3\) once. Label the long sequence \(1,\ldots,k\)
+and the last two crossings \(u,v\). Tracing from the top left
+shows that this is one circle with cyclic word
+\[
+ \begin{cases}
+ u\,v\,1\cdots k\,v\,u\,k\cdots1 & k\text{ even},\\
+ u\,v\,1\cdots k\,u\,v\,k\cdots1 & k\text{ odd}.
+ \end{cases}
+\]
+These are twist shadows with the required graphs, as illustrated
+in Figure~\ref{fig:twist}.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[line width=.85pt,line cap=round,x=1cm,y=1cm,font=\small]
+\begin{scope}[scale=.73]
+\foreach \i in {0,2}{
+ \draw[ink] (\i,0) arc (180:0:.5);
+ \draw[ink] (\i,-5.4) arc (180:360:.5);}
+\draw[ink] (0,0)--(0,-3.6);
+\draw[ink] (3,0)--(3,-5.4);
+\draw[ink] (2,-3.6)--(2,-4.5);
+\draw[ink] (0,-4.5)--(0,-5.4);
+\foreach \k/\p/\n in {0/1/1,1/1/2,2/1/3,3/1/4,4/0/u,5/1/v}{
+  \begin{scope}[shift={(\p,-.9*\k)}]
+    \draw[ink] (0,0)..controls(0,-.33) and (1,-.57)..(1,-.9);
+    \draw[ink] (1,0)..controls(1,-.33) and (0,-.57)..(0,-.9);
+    \node[rust,left,inner sep=1pt] at (.15,-.45) {\(\n\)};
+  \end{scope}}
+\end{scope}
+\begin{scope}[shift={(5.1,-1.93)}]
+\draw[gray!75] (0,0) circle(1.52);
+\foreach \k/\n in {0/u,1/v,2/1,3/2,4/3,5/4,6/v,7/u,8/4,9/3,10/2,11/1}{
+ \fill[ink] (105-30*\k:1.52) circle(1.6pt);
+ \node at (105-30*\k:1.81) {\(\n\)}; }
+\foreach \a/\b in {0/7,1/6}{\draw[rust] (105-30*\a:1.52)--(105-30*\b:1.52);}
+\foreach \a/\b in {2/11,3/10,4/9,5/8}{\draw[ink] (105-30*\a:1.52)--(105-30*\b:1.52);}
+\end{scope}
+\begin{scope}[shift={(9.56,-1.93)}]
+\foreach \x/\t in {-1.23/u,1.23/v}{
+ \foreach \y in {-1.32,-.44,.44,1.32}{\draw[ink,thin] (\x,0)--(0,\y);}
+ \fill[rust] (\x,0) circle(2.5pt);
+ \node[rust,above] at (\x,.04) {\(\t\)};}
+\foreach \y/\n in {1.32/1,.44/2,-.44/3,-1.32/4}{
+ \fill[ink] (0,\y) circle(2.5pt);
+ \node[above,fill=white,inner sep=1pt] at (0,\y+.12) {\(\n\)};}
+\end{scope}
+\end{tikzpicture}
+\caption{A twist shadow with \(k=4\), its chords and its graph
+\(K_{2,4}\). Every long chord meets both clasp chords. A crossing
+in the picture on the left carries no overpass information.}
+\label{fig:twist}
+\end{figure}
+
+Conversely, either equality graph forces the indicated cyclic
+word up to relabeling and a change of starting point. In the even
+case put the special labels in cyclic order \(u,v,v,u\). Every
+other chord crosses both, hence joins the gap between the two
+\(v\)'s to the gap between the two \(u\)'s. In the odd case put
+them in order \(u,v,u,v\). Each remaining chord joins two opposite
+gaps. All must choose the same pair of gaps, since chords choosing
+different pairs interlace. In either case the two lists of remaining
+labels have reverse orders, since these chords are pairwise unlinked.
+
+We justify cancellation directly on any shadow with one of these
+words. The two clasp labels, or any two consecutive labels in the
+long list, are joined in the projection by two edges, using distinct
+visits at each end. Together they form a simple closed curve. The
+edges at each end are adjacent in the cyclic order of half-edges,
+so the two unused half-edges there point to the same side of this
+curve. For linked labels, both remaining arcs run between the two
+vertices and hence lie on the same side. For unlinked labels, one
+remaining arc returns to each vertex. These arcs intersect, since
+the labels have a common neighbor. Again they lie on the same side.
+Thus the other side is an empty bigon. Along the two strands bounding a bigon, the local oriented
+intersection signs at its ends are opposite. Opposite writhe
+signs therefore put the same strand above at both ends. A
+Reidemeister II move across the bigon deletes both labels and
+retains every other crossing choice.
+
+Opposite clasp signs leave an edgeless graph, hence the unknot by
+Lemma~\ref{lem:split}. If the clasp signs agree, repeatedly cancel
+adjacent opposite signs in the long list. Its remaining length is
+the absolute value of the original signed sum \(Y\). The shortened
+word has the same form, so the bigon argument applies at each step.
+For even \(k\), \(Y=0\) leaves two unlinked chords. For odd \(k\),
+\(Y\) equal to the negative of the common clasp sign leaves a
+triangle with both signs represented. Two opposite signs then
+cancel, leaving one crossing. Both outcomes give the unknot.
+Each prescribed sum has probability \(c_k\) conditional on the
+clasp signs. This gives probability at least
+\(1/2+c_k/2=B_n\), so the reduced upper bound is attained in
+every row. This also recovers the twist count of
+\cite[Theorem 5.5]{DP}.
+
+\head{Two small distributions}
+Write \(T,F\) for reduced shadows on three and four crossings.
+Their interlacement graphs are \(K_3,C_4\), respectively, by even
+positive degrees. To obtain their laws directly, write \(e_j\)
+for the elementary symmetric functions of the signs.
+Take the descending assignment based just before one endpoint.
+The balance relation in the proof of Lemma~\ref{lem:pos} forces
+the two neighboring signs to be opposite. Hence \(Q_T=-1\) and
+\(Q_F=0\) on this assignment, since \(Q_F\) is the product of the
+two sums on the bipartition classes. This determines the constants
+in \(f\). The same proof gives \(\ell_i=-3/2\) on \(T\), where
+the two neighbors form a triangle with \(i\), and \(\ell_i=-3/4\)
+on \(F\), which has no triangles. Thus
+\[
+ \J_T=\left(-\tfrac34(Q_T+1),-\tfrac32(e_1+e_3)\right),\qquad
+ \J_F=\left(-\tfrac34 Q_F,-\tfrac34(e_1+e_3)\right).
+\]
+On \(T\) the only nonzero pairs arise from the two constant signs.
+On \(F\) we have \(e_3=e_4 e_1\), and the only nonzero pairs arise
+when each bipartition class is constant. We obtain
+\[
+\begin{array}{@{}ccl@{}}
+\toprule
+ &\text{Mass at }(0,0)&\text{Other atoms and masses}\\
+\midrule
+ T&3/4&(-3,6),\ (-3,-6)\ \text{each of mass }1/8\\
+ F&3/4&(-3,6),\ (-3,-6)\ \text{each of mass }1/16,\quad (3,0)\text{ of mass }1/8\\
+\bottomrule
+\end{array}
+\]
+
+In particular, on passing to \(f\) alone the nonzero masses are
+\(1/4\) at \(-3\) for \(T\) and \(1/8\) at each of \(\pm3\) for \(F\).
+
+\head{Convolution}
+If the monogon-free shadow has a nugatory crossing, each of the
+two open intervals between occurrences of its isolated chord is
+nonempty and contains an interlaced pair. Otherwise a noncrossing
+matching on that interval has a consecutive pair of endpoints.
+By Lemma~\ref{lem:split} there are at least two nonsingleton components.
+Their pairs add independently. Further independent summands cannot
+increase the maximum atom, by conditioning.
+
+For two distributions with largest atoms bounded by \(p,q\ge1/2\),
+their convolution has maximum at most
+\[
+ pq+(1-p)(1-q).
+\]
+Indeed the largest two weights in the first distribution, say \(a,b\),
+give a bound \(aq+b(1-q)\le aq+(1-a)(1-q)\), by aligning at most
+mass \(q\) with its largest entry. The bound follows since \(aq+(1-a)(1-q)\) is nondecreasing in
+\(a\) for \(q\ge1/2\). We will also use the sharper bound
+\(aq+b(1-q)\).
+
+Consider first \(f\). If the first component has size at least
+five, its largest atom is at most \(B_5=11/16\). The interpolation
+argument gives at least three distinct \(f\)-values on this
+component, so its second weight \(b\) is strictly below \(1-a\).
+Taking \(q=3/4\) therefore gives a strict upper bound
+\[
+ aq+b(1-q)<(11/16)(3/4)+(5/16)(1/4)=19/32 .
+\]
+For two small components the mass at zero is \(9/16\) for \(T,T\)
+and \(19/32\) for \(T,F\) and \(F,F\). The latter two pairs each add
+\(1/32\) from opposite nonzero values. All nonzero atoms are at
+most \(7/16\), since at least one component must be nonzero.
+
+For \(\J\), two small components have mass \(9/16\) at zero,
+since their nonzero supports contain no opposite pair. Any nonzero
+value requires at least one nonzero summand, an event of probability
+\(7/16\). With one small component and one of size at least five the
+bound is \((3/4)(11/16)+(1/8)(5/16)=71/128<9/16\).
+If both sizes are at least five and one is at least seven, the bound
+is \((11/16)(21/32)+(5/16)(11/32)=286/512<9/16\).
+Finally, if both sizes belong to \(\{5,6\}\), the first law has at least five
+different pairs by Theorem~\ref{th:count}, each of mass at least
+\(1/64\). Its largest two weights obey \(a\le11/16\) and
+\(a+b\le1-3/64\). The expression
+\(a(11/16)+b(5/16)\) increases with \(a\) at fixed \(a+b\).
+Thus the bound is at most
+\[
+ (11/16)^2+(5/16)(1-3/64-11/16)<9/16.
+\]
+
+In all two-component equality cases the sum has a unique largest
+atom at zero. Convolution with any further nonsingleton component
+strictly decreases this maximum. Indeed the new law is a weighted
+average of at least two distinct translates, whose maxima occur at
+different points. The nonsingleton components have nonconstant
+\(f\) by \eqref{walsh}. Conversely, whenever exactly two small
+components occur, simultaneous unknot assignments already have
+probability \(9/16\) by the reduced equality case. Hence the
+classification for the first three rows follows from that for
+\(\J\), and the last row follows from the computation for \(f\).
+
+\head{Attaining the two plateaux}
+For trefoil words \(W=123123\) and \(W'=456456\), form the cyclic word
+\[
+ W\,d_1\cdots d_j\,W'\,d_j\cdots d_1,\qquad j=n-6 .
+\]
+It is planar. Add \(j\) nested curls on an arc of the first trefoil
+and tie the second trefoil shadow into the innermost arc. No two
+consecutive labels agree, even cyclically. The \(d_i\) are nugatory,
+and the two independent unknot resolutions give probability
+\((3/4)^2=9/16\). For the quadratic maximum use \(F\) instead of the
+second \(T\), taking \(j=n-7\). These constructions exist throughout
+the respective ranges where the plateaux dominate. Together with
+the twist examples and the implications
+\(K=\U\Rightarrow V=1\Rightarrow\J=(0,0)\Rightarrow f=0\),
+this completes the proof of Theorem~\ref{th:mass}.
+
+\section{From independent chords to simple curves}\label{sec:tree}
+We turn to the lower bound in Theorem~\ref{main}. We use
+\emph{oriented smoothing} at a double point to join each incoming
+arc to the adjacent outgoing arc, switching the two
+continuations. We keep the smoothing disks as marks so that the
+original crossing sites can be restored.
+
+\begin{lemma}\label{tree}
+Oriented smoothing at all sites of \(I\) yields \(r+1\) simple
+closed curves on the sphere, transverse where they meet. Mark the
+smoothing disks. Each disk joins two different curves, and the graph
+\(T\) with one vertex per curve and one edge per disk is a tree.
+Every remaining crossing is between two distinct curves. If \(w_{ab}\)
+is the number of transverse crossings between curves \(a,b\), then
+\[
+ w_{ab}\equiv0\pmod 2,\qquad \sum_{\{a,b\}}w_{ab}=n-r .
+\]
+\end{lemma}
+\begin{proof}
+Draw the chords of \(I\) as disjoint arcs in a disk bounded by the
+parameter circle. They divide the disk into \(r+1\) regions.
+The boundary walks of these regions follow exactly the oriented
+reconnections at \(I\), using one copy of a chord on either side.
+The region adjacency graph across the chords is a tree, since each
+new chord divides one region in two. Any chord outside \(I\) interlaces
+at least one member of \(I\), by maximality. Its ends therefore lie
+on different regions, so it is a mutual crossing. The curves have no
+self-crossings. Two simple closed curves on the sphere meet transversely
+an even number of times.
+\end{proof}
+
+Undoing the marked smoothings recovers the original shadow. A
+connected subtree represents a single immersed circle, since undoing
+the smoothings on its edges joins components one pair at a time.
+For a leaf the only marked disk still in use on its curve is its
+attachment to the rest. Undoing this smoothing turns the leaf into
+a simple loop based at that crossing. Deleting the loop and continuing
+through the base removes the leaf and its incident tree edge. This
+leaves the shadow represented by the remaining tree with the same
+mutual crossings among the surviving curves.
+
+\subsection{Removing one or two leaves}
+
+We give details of the local geometric argument to track which choices
+remain independent. We adapt the overpass and digon construction of
+\cite[Propositions 7, 9, 10 and Lemma 11]{MRS}.
+
+\begin{lemma}\label{local}
+Consider a remaining tree and a prescribed resolution of the shadow
+left after any of the following deletions.
+\begin{enumerate}
+\item Deleting a leaf gives one free sign at its attachment.
+\item Deleting two leaves \(a,b\) simultaneously gives a free sign
+at each distinct attachment and \(w_{ab}/2\) further independent
+choices. If the tree has just these two vertices, they share a
+single attachment and the final resolution is the unknot.
+\end{enumerate}
+In either case, if there are transverse crossings from the deleted
+curves to the remaining curves, all of them together give one additional
+choice. All choices preserve the knot type of the remaining diagram.
+They are realized by switching disjoint sets of original crossings,
+and each set apart from the attachments has total writhe zero.
+\end{lemma}
+
+\begin{proof}
+Represent the diagram in a product neighborhood of the projection
+sphere. Reserve small disjoint disks about the attachments. Each
+marked arc of a smoothed leaf cuts off a corner of its attachment
+disk. After the smoothing is undone, the two ends of this arc
+continue through the crossing to the two ends of the remaining
+arc. Either crossing sign can be prescribed inside the disk.
+Outside the disks, put the remaining diagram in a middle slab and
+the open leaf arcs together in a higher slab, or together in a
+lower slab. Interpolate the heights in collars within the disks.
+This realizes precisely the requirement that all leaf arcs pass
+over the remainder, or all pass under it, independently of the
+attachment signs. If no transverse crossing with the remainder
+occurs, we count only one slab choice.
+
+For a single leaf the arc is simple. In the complement of its
+attachment disk on the sphere it is a properly embedded arc in
+a disk. Isotope it to a short arc next to the attachment, fixing
+its ends. This move is made in its slab and may pass over the
+projection of the remaining diagram. It leaves a curl removable
+by Reidemeister~I for either attachment sign.
+
+For two leaves, first ignore the remaining diagram and consider
+the two smoothed Jordan curves. Mark the small arc of each in
+its attachment disk. For a shared attachment there are two
+marked arcs in the same disk. Suppose that the curves have
+\(w>0\) mutual crossings. Their union is connected with \(w\)
+vertices, \(2w\) edges and \(w+2\) faces. The sides alternate
+between the curves at each corner, so all face lengths are even.
+If \(b\) faces are bigons, summing the face lengths gives
+\(4w\ge 2b+4(w+2-b)\), hence \(b\ge4\).
+For \(w\ge4\) an edge belongs to at most one bigon, since otherwise
+both arcs of the other curve between its ends would be edges.
+Thus at most two bigons meet the marked arcs. For \(w=2\) take on each curve the unmarked arc
+between the two crossings. These arcs bound a bigon face. In all cases we obtain a bigon disjoint from
+the attachment disks. Indeed its boundary misses those disks,
+and each disk contains a marked piece of the union, so cannot
+lie inside the face.
+
+Remove its corners by a projected Reidemeister~II move and
+repeat until there are no mutual crossings. Each move preserves
+simplicity of each curve and fixes the marked arcs. Choose the
+entire sequence on the projection first. This pairs up the
+original \(w\) crossings. At each pair independently specify one
+of the two curves to pass over at both corners. In the chosen slab
+the moves are now genuine Reidemeister~II cancellations in their
+specified order. All other strands projecting into a bigon are
+in the middle slab. Each cancellation is supported away from the
+surviving mutual crossings, whose choices are therefore unchanged.
+
+If the attachments are distinct, the two disjoint Jordan curves
+now bound disjoint disks on the sphere, obtained for each by
+taking the side missing the other curve. Clipping these disks at
+their respective marked arcs lets us shorten both leaf arcs in
+their common slab, then remove the two curls as before. If there
+is a common attachment, the tree has just two vertices, and
+undoing the smoothing leaves a one-crossing circle. Either sign
+gives the unknot.
+
+Each cancelled pair has opposite writhe signs. For a fixed slab
+the writhe sum over transverse crossings to the remainder is,
+up to an overall sign, the sum of algebraic intersection numbers
+of the oriented smoothed leaf curves with the other smoothed
+curves. Each is zero on the sphere, and switching slabs reverses
+all these signs. The pairings, slab choices and signs at the
+attachments use disjoint sets of crossings. Their definitions
+are independent of the resolution of the remaining diagram.
+\end{proof}
+
+\section{Pairing leaves by contour midpoints}
+
+The next lemma holds for an arbitrary abstract tree. A list of
+unordered vertex pairs is \emph{admissible} if we can delete its
+pairs in the given order, deleting both members as leaves in the
+current tree. We allow extra single-leaf deletions before or between
+pairs. No vertex in a later pair may be discarded early.
+
+\begin{lemma}\label{mid}
+Let \(T\) be a tree with \(r\ge1\) edges and assign nonnegative
+weights \(w_{ab}\) to all its unordered pairs of distinct vertices.
+There exists an admissible list of total weight at least
+\[
+ \frac{1}{2r}\sum_{\{a,b\}}w_{ab}.
+\]
+\end{lemma}
+\begin{proof}
+Choose any plane embedding of the abstract tree. Follow its contour
+once around, traversing each edge in each direction once. The contour
+is a circle of circumference \(2r\), with its steps of length one
+and occurrences of vertices at integral positions. We distinguish
+occurrences of a vertex.
+
+For each ordered pair \((a,b)\), start at the unique occurrence
+of \(a\) just before taking the first directed edge of the path from
+\(a\) to \(b\). Stop at the first subsequent arrival at \(b\).
+This defines a directed interval of length strictly between \(0\)
+and \(2r\). Its interior visits neither endpoint vertex. Indeed
+the walk cannot return across the first edge before exploring that
+entire side of the tree, which contains \(b\). It cannot cross the
+last edge of the path toward \(b\) before arriving at \(b\).
+Every interior vertex is on the \(b\)-side of the first edge and on
+the \(a\)-side of the last edge.
+
+Group these directed intervals by their midpoint on the contour
+circle. There are \(4r\) possible midpoints, at integer or half-integer
+positions modulo \(2r\). At a fixed midpoint lift the intervals to
+the real line centered at the same lift of that point. They are
+strictly nested in order of decreasing length. Equal lengths would
+give identical endpoints and hence the same ordered pair.
+For an outer interval with endpoints \(a,b\), every endpoint of a
+later interval is strictly inside it. In particular it represents a
+vertex different from \(a,b\). Both orientations of the same pair
+must therefore occur in distinct classes.
+
+To realize the list of pairs in one class, consider the minimal
+subtree spanning the current and later endpoints. Delete extraneous
+leaves one by one until precisely this subtree remains. The current
+endpoints \(a,b\) are leaves in it, since the path from \(a\) to
+every other retained endpoint starts with the edge toward \(b\),
+and conversely for \(b\). Remove them together and repeat.
+Adjacent endpoints can occur only as the last pair, when the
+subtree is a single edge. This proves admissibility. The total
+weight over the \(4r\) classes counts every unordered pair twice.
+Averaging proves the bound.
+\end{proof}
+
+\head{Example}
+Take the path \(a,b,c,d,e,f\) with additional leaves \(g,h\) at
+\(c,d\). Start the contour at \(a\), visiting both side branches
+on the outward trip. Figure~\ref{fig:contour} shows the part of the contour
+from time 0 to time 9. Time \(9/2\) is the common midpoint of the
+four intervals shown. The resulting deletion order is
+\((a,f),(b,e),(g,h),(c,d)\). The interval from time 2 to 7 is
+excluded since the first step from \(c\) there goes toward \(g\).
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[font=\small,line cap=round,line join=round]
+\begin{scope}[x=.75cm,y=1cm]
+\draw[ink,thick](0,0)--(5,0) (2,0)--(2,1.08) (3,0)--(3,1.08);
+\foreach \i/\n in {0/a,1/b,2/c,3/d,4/e,5/f}{
+ \fill[ink] (\i,0) circle(2pt);
+ \node[below] at (\i,-.03){\(\n\)};}
+\foreach \i/\n in {2/g,3/h}{
+ \fill[ink] (\i,1.08) circle(2pt);
+ \node[above] at (\i,1.08){\(\n\)};}
+\end{scope}
+\begin{scope}[shift={(5.12,0)},x=.74cm,y=1cm]
+\draw[gray!70] (-.25,0)--(9.25,0);
+\draw[gray,densely dashed] (4.5,-.23)--(4.5,2.15);
+\node[above] at (4.5,2.09){\(9/2\)};
+\foreach \i/\n in {0/a,1/b,2/c,3/g,4/c,5/d,6/h,7/d,8/e,9/f}{
+ \fill[ink] (\i,0) circle (1.8pt);
+ \node[below] at (\i,-.03){\(\n\)};
+ \node[below,gray!90!black] at (\i,-.44){\scriptsize\(\i\)};}
+\foreach \i/\h/\col in {0/1.92/ink,1/1.46/rust,3/.94/ink,4/.46/rust}{
+ \draw[\col,thick] (\i,0) .. controls (\i,1.333*\h) and
+ (9-\i,1.333*\h)..(9-\i,0);}
+\end{scope}
+\end{tikzpicture}
+\caption{One tree and a segment of its contour. The four nested
+intervals have the same midpoint. Their endpoints prescribe the
+order in which to remove the leaf pairs.}
+\label{fig:contour}
+\end{figure}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Use Lemma~\ref{mid} with the weights of Lemma~\ref{tree}. Write
+\(W\ge(n-r)/(2r)\) for the sum of the chosen pair weights.
+Complete the list of deletions by single leaves until at most one
+curve remains. Apply Lemma~\ref{local} in reverse order. The remaining
+diagram starts as the unknot. Every attachment is counted exactly
+once. The resulting number of independent blocks is
+\[
+ D=r+W/2+h ,
+\]
+where \(h\) is the number of deletion steps having transverse
+crossings to the remainder. Each transverse crossing is assigned
+once, at the first step removing one or both of its curves.
+The choices at that step work for every resolution already fixed.
+Thus the sign blocks have disjoint supports and exhaust the crossings.
+
+We have \(D\ge r+(n-r)/(4r)\). If \(W=n-r\), this construction gives
+\(D=(n+r)/2\ge\sqrt n\), since \(r\ge1\). Otherwise at least one
+transverse crossing is to a later curve, so \(h\ge1\). In this case
+\[
+ D\ge r+\frac{n}{4r}+\frac34\ge\sqrt n+\frac34 .
+\]
+When \(W=n-r\) and \(n\ge5\), we also have
+\(D=(n+r)/2\ge(n+1)/2\ge\sqrt n+3/4\), since
+\((\sqrt n-1)^2\ge3/2\). For \(n=4\), \(n-r\) is even and
+\(r\ge1\), so \(r\ge2\) and \(D\ge3\) in that case.
+Take ceilings and use the writhe assertion of Lemma~\ref{local}.
+For \(n=0\) the sole diagram is the unknot.
+\end{proof}
+
+\section{Coordinate faces and the quadratic level}\label{sec:faces}
+Let \(M\) be the adjacency matrix of \(G\). By \eqref{walsh}, for
+\(i\ne j\) the positive-minus-negative mixed difference is
+\begin{equation}\label{sym}
+ \partial_i\partial_j f=-3M_{ij}.
+\end{equation}
+The same matrix that controls the upper bounds thus records the
+input to the lower bound.
+
+There is also a direct way to read the weights from this symbol
+once the maximal independent set \(I\) is fixed. For \(j\notin I\) the support of \(M_{j,I}\)
+is exactly the set of edges on the path joining the two regions of
+the endpoints of \(j\) in the disk of Lemma~\ref{tree}. Indeed an
+edge separates those regions precisely when its chord interlaces
+\(j\). Thus \(w_{ab}\) counts the rows with that path as support.
+
+The geometric equivalence between noninterlacing free chords
+and the possibility of trivializing the shadow is closely
+related to Henrich et al.\ \cite[Lemmas 3.5--3.7]{Henrich}.
+Here we obtain a finite-type criterion and a count of extensions.
+
+\begin{corollary}\label{faces}
+For any set \(F\) of crossings the following are equivalent.
+\begin{enumerate}
+\item \(F\) is independent in \(G\).
+\item Some coordinate face with free set \(F\) consists of unknots.
+\item Some such face has \(V=1\) everywhere.
+\item Some such face has constant \(f\).
+\end{enumerate}
+Moreover, every prescription on independent \(F\) has at least
+\(2^{\max\{0,\lceil\sqrt n\rceil-|F|\}}\) unknot extensions.
+\end{corollary}
+\begin{proof}
+The empty shadow is immediate. For \(n>0\), extend an
+independent \(F\) to a maximal independent set \(I\).
+In Theorem~\ref{main} all \(F\)-coordinates are free singletons,
+giving the face and \(2^{D-|F|}\) extensions per prescription.
+The next two implications are immediate. Finally a constant function
+on a coordinate face has zero mixed differences along that face,
+so \eqref{sym} excludes every edge inside \(F\).
+\end{proof}
+
+The equivalence concerns the \emph{existence} of faces with the given
+directions. It makes no assertion that a particular face on which
+\(f\) is constant consists of unknots.
+
+\begin{corollary}\label{independent}
+Let \(i(G)\) count all independent sets, including the empty set.
+Then
+\[
+ |\cU(S)|\ge|\cC(S)|\ge\max\{i(G),2^{\lceil\sqrt n\rceil}\}.
+\]
+\end{corollary}
+\begin{proof}
+The block families in Theorem~\ref{main} are contained in
+\(\cC(S)\) by fixing all nonsingleton blocks in turn. For the
+other bound, the characters \(\chi_F=\prod_{i\in F}\de_i\) for independent \(F\)
+restrict to linearly independent functions on \(\cC(S)\). In a
+nonzero relation choose an inclusion-maximal \(F\) with nonzero
+coefficient and take its mixed difference on the face supplied by
+Corollary~\ref{faces}, chosen as a subface of the maximal
+independent face constructed there. Every other term disappears, while the chosen
+one gives \(2^{|F|}\) times its coefficient. This is impossible.
+Compare the number of independent functions with the size of the set.
+\end{proof}
+
+\head{Writhe and biased crossings}
+For the \(r,D\) of Theorem~\ref{main} and every integer \(s\) with \(|s|\le r\) and \(s\equiv r\bmod 2\),
+the number of unknots of writhe \(s\) is at least
+\[
+ 2^{D-r}\binom{r}{(r+s)/2}.
+\]
+Indeed only singleton signs contribute to writhe in \eqref{flat}.
+For independent signs with common positive-sign probability \(p\in(0,1)\),
+the family has probability \(2^{D-r}[p(1-p)]^{(n-r)/2}\).
+With arbitrary individual positive-sign probabilities \(p_i\), each
+block permits two complementary assignments. The arithmetic and
+geometric mean inequality on each block gives
+\[
+ \Pr_S(\U)\ \ge\ 2^D\prod_{i=1}^n\sqrt{p_i(1-p_i)} .
+\]
+
+\begin{corollary}[Locating the unknot level]\label{locate}
+For any independent \(I\), consider signs \(x_j\) on its complement
+subject to
+\begin{equation}\label{balance}
+ \sum_{j\sim i}x_j=0\quad(i\in I).
+\end{equation}
+A solution exists. If the quadratic sum over the edges of
+\(G-I\) takes just one value \(q\) on the solutions, then
+\(f=0\) precisely on the level \(Q_G=q\). Moreover at least
+\(i(G)\) assignments on that level are unknots.
+\end{corollary}
+\begin{proof}
+Take an unknot face in directions \(I\) by Corollary~\ref{faces}.
+Its fixed signs satisfy \eqref{balance} because the coefficient of
+each free sign in the restricted quadratic form must vanish.
+Independence and \eqref{balance} imply that the value of \(Q_G\)
+on the face is just the edge sum on \(G-I\). If this sum is forced,
+\eqref{walsh} identifies the whole zero level. The count follows
+from Corollary~\ref{independent}.
+\end{proof}
+
+\section{How much the maximal faces miss}\label{sec:faceloss}
+
+Recall that \(\cC(S)\) is the union of all coordinate faces contained in
+\(\cU(S)\) whose free directions form an inclusion-maximal independent
+set of the interlacement graph. For the empty shadow take the
+one-point face. Every family given by the block construction is
+contained in \(\cC(S)\), since its singleton blocks form just such a
+set. We show that the proportion of unknots covered by this union
+can be exponentially small. We first work on one shadow and then
+sum over all rooted shadows.
+
+\begin{lemma}\label{lem:sixloss}
+There is a reduced six-crossing shadow \(S_0\) with connected
+interlacement graph for which
+\[
+ |\{\de:f(\de)=0\}|=|\cU(S_0)|=36,\qquad |\cC(S_0)|=32.
+\]
+\end{lemma}
+\begin{proof}
+Write \(a=\sigma_1,\ b=\sigma_2\) for the positive crossings
+of strands \(1,2\) and \(2,3\), respectively, in a three-strand
+braid. We read the word from top to bottom and close each bottom
+position to the corresponding top position. Cyclic shifts preserve
+the closure by moving the cut. The identity \(aba=bab\) is the
+third Reidemeister move. Close the braid
+\[
+ b^{p_1}a^v b^w a^{x_1}a^{x_2}b^{p_2},
+ \qquad p_1,p_2,v,w,x_1,x_2\in\{-1,1\}.
+\]
+In the order displayed, number the crossings from \(1\) to \(6\).
+Following the leftmost strand from the top, continuing around
+the closure, gives the single Gauss word
+\[
+ 2,\ 3,\ 6,\ 1,\ 3,\ 4,\ 5,\ 6,\ 1,\ 2,\ 4,\ 5.
+\]
+The four sites \(p_1,p_2,x_1,x_2\) form a clique. The neighbors
+of \(v\) are \(x_1,x_2\), and those of \(w\) are \(p_1,p_2\).
+In particular the graph is connected and has no isolated vertices.
+Figure~\ref{fig:six} shows the chords, the graph and the counts
+computed below.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[line cap=round,line join=round,
+  font=\small,edge/.style={draw=ink,thick},special/.style={draw=rust,thick}]
+\begin{scope}[scale=.81]
+\draw[gray!75] (0,0) circle(1.75);
+\foreach \k/\n in {0/2,1/3,2/6,3/1,4/3,5/4,6/5,7/6,8/1,9/2,10/4,11/5}{
+ \node at (97-30*\k:2.06) {\(\n\)};}
+\foreach \i/\j in {2/7,3/8,5/10,6/11}{
+ \draw[edge] (97-30*\i:1.75)--(97-30*\j:1.75);}
+\foreach \i/\j in {0/9,1/4}{
+ \draw[special] (97-30*\i:1.75)--(97-30*\j:1.75);}
+\foreach \k in {0,...,11}
+ \fill[ink] (97-30*\k:1.75) circle(1.85pt);
+\end{scope}
+\begin{scope}[shift={(4.45,0)}]
+\coordinate (u) at (-.73,.75);
+\coordinate (U) at (-.73,-.75);
+\coordinate (x) at (.73,.75);
+\coordinate (X) at (.73,-.75);
+\coordinate (v) at (1.77,0);
+\coordinate (w) at (-1.77,0);
+\draw[edge] (u)--(x)--(X)--(U)--cycle (u)--(X) (U)--(x);
+\draw[special] (u)--(w)--(U) (x)--(v)--(X);
+\foreach \a/\sym/\d in {u/p_1/above,U/p_2/below,x/x_1/above,X/x_2/below}{
+ \fill[ink] (\a) circle(2.2pt);
+ \node[\d] at (\a) {\(\sym\)};}
+\foreach \a in {v,w}{
+ \fill[rust] (\a) circle(2.2pt);
+ \node[above=2pt] at (\a) {\(\a\)};}
+\end{scope}
+\begin{scope}[shift={(8.92,0)}]
+\foreach \i/\u in {0/-2,1/0,2/2}{
+ \node at (\i*.88-.88,1.62) {\(\u\)};
+ \node at (-1.66,.86-.86*\i) {\(\u\)};}
+\node[ink] at (0,2.08) {\(Q\)};
+\node[ink] at (-2.25,0) {\(P\)};
+\foreach \x/\y/\t/\c in {0/0/0/white,1/0/8/ink!12,2/0/2/rust!19,0/1/8/ink!12,1/1/16/ink!12,2/1/8/ink!12,0/2/2/rust!19,1/2/8/ink!12,2/2/0/white}{
+ \node[fill=\c,draw=gray!55,minimum width=.88cm,minimum height=.86cm]
+ at (\x*.88-.88,.86-.86*\y) {\(\t\)};}
+\end{scope}
+\end{tikzpicture}
+\caption{The six-crossing example. The left diagram records the
+cyclic word. The middle graph shows the four mutually interlacing
+chords and the two extra vertices. The table counts unknot
+assignments by the sign sums \(P=p_1+p_2\) and \(Q=x_1+x_2\). The four assignments in the
+two shaded off-diagonal corners are the ones missed by \(\cC\).}
+\label{fig:six}
+\end{figure}
+
+Put \(P=p_1+p_2\), \(Q=x_1+x_2\). By cyclically moving the last
+letter to the front, the closure is that of \(b^P a^v b^w a^Q\).
+For \(P=Q=0\) the closure of \(a^v b^w\) is an unknot, since the
+last strand and then the remaining crossing can each be removed as
+a curl. This fixes the constant in \eqref{walsh}. The edge sum
+on the clique is \(((P+Q)^2-4)/2\), so
+\[
+ f=-\frac34\left(\frac{(P+Q)^2}{2}+Pw+Qv\right).
+\]
+We count the zero set and its free directions.
+
+\smallskip
+\noindent\emph{Both sums vanish.}
+There are \(16\) assignments. Each lies on a full unknot face
+with maximal independent directions \(\{v,w\}\).
+
+\smallskip
+\noindent\emph{Exactly one sum vanishes.}
+If \(P=0\) and \(Q\ne0\), the condition is \(v=-Q/2\), giving
+eight assignments. Their closures are those of \(a^{Q+v}b^w\)
+with \(|Q+v|=1\), hence unknots. The directions \(\{x_1,w\}\)
+are maximal independent and free, since switching \(x_1\) makes
+\(Q=0\). If \(Q=0\) and \(P\ne0\), the condition is \(w=-P/2\).
+These eight closures reduce to \(b^{P+w}a^v\), and
+\(\{p_1,v\}\) are maximal independent and free.
+
+\smallskip
+\noindent\emph{Neither sum vanishes.}
+Equal sums give \((P+Q)^2/2=8>|Pw+Qv|\). Opposite sums give
+\(f=0\) precisely when \(v=w\), leaving four assignments. The
+braid relation gives \(b(a^v b^v)=(a^v b^v)a\) for either sign
+\(v\), by using \(bab=aba\) or its inverse. Thus
+\(b^P a^v b^v a^{-P}=a^v b^v\), again an unknot closure.
+Switching \(v\) or \(w\) individually makes \(f\ne0\).
+Every maximal independent set contains at least one of these two
+sites, since an independent subset of the clique has size at most
+one and can be extended by \(v\) or \(w\). These four assignments
+are therefore missed. This accounts for all \(36\) zeros and proves
+both counts.
+\end{proof}
+
+The unknot assignments factor over the components of the interlacement
+graph by Lemma~\ref{lem:split} and the fact that a connected sum is
+trivial only when every summand is trivial. To see the latter fact,
+put a spanning disk transverse to a summing sphere. Their intersection
+is one arc and possibly circles. A circle innermost on the sphere
+away from the arc bounds a disk missing the remaining intersection
+in its interior. Substitute a parallel copy for the subdisk that
+the circle bounds in the spanning disk. Iteration leaves only the
+arc, which cuts the disk into spanning disks for the summands.
+A maximal independent set of a disjoint union restricts to a maximal
+independent set in every component, and conversely. Coordinate faces
+are products of their corresponding faces in the summands, so
+\(\cC\) factors as well. On a connected sum of \(m\) copies of
+\(S_0\), the fraction of all unknot assignments lying in \(\cC\)
+is thus exactly \((8/9)^m\).
+
+\head{An unknot isolated even under single changes}
+The four missed vertices in Lemma~\ref{lem:sixloss} illustrate
+the importance of requiring a maximal independent set of
+directions. There is also a vertex at which \emph{every} single
+crossing change makes \(f\) nonzero. Consider the three-strand
+braid
+\[
+ w=a^3 b a^2 b a^{-2} b^{-3}.
+\]
+The braid relation gives \(a^2ba^2b=b^2ab^2a=(ab)^3=(ba)^3\).
+Writing \(\Delta=aba=bab\), one has
+\(\Delta a=b\Delta\), \(\Delta b=a\Delta\), so \(\Delta^2\)
+is central. Hence
+\[
+ w=a\Delta^2 a^{-2}b^{-3}
+   =\Delta^2 a^{-1} b^{-3}=b^2 a b^{-1}.
+\]
+This is conjugate to \(ba\) and closes to the unknot.
+Numbering crossings in order from the top, the traversal from the
+left strand has word
+\[
+ (1,2,3,4,7,8,9,10,11,12,4,5,6,7,10,11,12,1,2,3,5,6,8,9).
+\]
+The first seven signs are positive and the last five negative.
+The graph is connected, since vertex \(1\) meets \(2,3,5,6,8,9\)
+and vertex \(5\) also meets \(4,7,10,11,12\).
+By \eqref{walsh} the change on flipping \(i\) is
+\(\tfrac32\de_i\sum_{j\sim i}\de_j\). For instance, the neighbors
+of \(1\) are \(2,3,5,6,8,9\), of signed sum two. Reading the
+successive neighbor sums in this way gives the changes
+\[
+ (3,3,3,-6,3,3,-3,-6,-6,-3,-3,-3).
+\]
+Thus this vertex and its mirror are isolated in the graph on the
+zero set of \(f\) with edges given by single sign changes. Neither
+lies in any positive-dimensional coordinate face of unknots.
+
+\head{Counting rooted diagrams}
+Use the oriented sphere and mark a directed edge of the shadow.
+It specifies both a starting gap and a traversal direction.
+We identify rooted diagrams by orientation-preserving homeomorphisms
+respecting the root and crossing information. Label crossings in
+order of first appearance in the resulting linear Gauss word.
+At each label record the local orientation of the ordered pair of
+passages, and which passage goes over. These data determine the
+diagram. They give the cyclic orders of the four incident half-edges,
+hence a regular neighborhood of the graph, and filling its boundary
+circles by disks recovers the sphere. The root fixes every occurrence,
+so a rooted shadow has \(2^n\) distinct resolutions.
+
+Let \(A_n\) and \(C_n\) be the sums of \(|\cU(S)|\) and
+\(|\cC(S)|\), respectively, over all rooted shadows with \(n\)
+crossings. Include nugatory crossings and use \(A_0=C_0=1\).
+Denote their generating functions by \(A(z)\) and \(C(z)\).
+
+\begin{theorem}\label{th:faceloss}
+The limits \(\alpha=\lim A_n^{1/n}\) and \(\gamma=\lim C_n^{1/n}\)
+exist and satisfy
+\[
+ \frac{\gamma}{\alpha}\le (1-96\alpha^{-6})^2<1,\qquad
+ C\left(\frac{\alpha^{-1}}{(1-96\alpha^{-6})^2}\right)<\infty .
+\]
+In particular \(C_n/A_n\) tends to zero exponentially.
+\end{theorem}
+
+\begin{proof}
+Concatenating the decorated words gives a diagrammatic connected
+sum and is injective for fixed input lengths. Both sequences are
+therefore supermultiplicative. Concatenating curls gives at least
+\(4^n\) diagrams counted by both sequences, since each curl has two
+local orientations and two overpass choices.
+
+For an exponential upper bound choose a spanning tree of the
+embedded four-valent graph. Its regular neighborhood is a disk.
+Start its contour at a corner, recording a plane tree on \(n\)
+vertices by the up and down steps of length \(2(n-1)\). Interleave
+with these steps the \(2(n+1)\) ends of the edges outside the tree,
+in contour order, using at most \(2^{4n}\) shuffles. In the
+complementary disk these ends form a noncrossing matching, encoded
+by a string of \(2(n+1)\) opening and closing parentheses.
+The tree, the slots of the ends and the matching recover the
+embedding. Mark one of the \(4n\) directed edges and make \(2^n\)
+overpass choices. This gives an exponential bound. The limits now
+follow by supermultiplicativity. Indeed, for either sequence \(a_n\),
+write \(n=qk+r\), \(0\le r<k\), to get \(a_n\ge a_k^q a_r\).
+The lower limit of the \(n\)th roots is at least \(a_k^{1/k}\)
+for every \(k\).
+
+Prefix a word by a curl with an arbitrary unknot word inside
+the curl and a second unknot word following it. The two appearances
+of the first label delimit the inside word. Counting the four choices
+at that label yields, coefficientwise, \(A(z)\ge 1+4zA(z)^2\).
+Differentiating coefficientwise and evaluating at \(0<z<1/\alpha\)
+gives \(A'(z)\ge 4A(z)^2+8zA(z)A'(z)\). Therefore \(8zA(z)<1\),
+and monotone convergence gives \(A(1/\alpha)\le\alpha/8\).
+
+There are at least \(96\) distinct rooted diagrams of size six
+with connected interlacement graph in \(\cU\setminus\cC\).
+Indeed, in the traversal in Lemma~\ref{lem:sixloss}, the forward
+distances from each occurrence to its mate, modulo \(12\), are
+\[
+ 9,\ 3,\ 5,\ 5,\ 9,\ 5,\ 5,\ 7,\ 7,\ 3,\ 7,\ 7 .
+\]
+The adjacent pair \(9,3\) occurs once cyclically. The twelve starting
+gaps thus give distinct rooted shadows. Reflection of the sphere
+preserves these distances but reverses the local orientation of
+every ordered pair of passages, doubling the number of rooted
+shadows. Each has the four missed assignments of
+Lemma~\ref{lem:sixloss}, since reflection preserves unknot status
+and carries coordinate faces to coordinate faces.
+
+In each of the \(2n+1\) linear gaps of any word counted by \(C_n\),
+including the two ends, insert an arbitrary ordered list of these
+\(96\) words, using fresh labels and then numbering by first
+appearance. All outputs are unknots. Their interlacement components
+outside their respective sets \(\cC\) are precisely the inserted
+words. Each occupies a contiguous interval, so erasing them recovers
+the initial word, the gaps and the ordered lists. This injection gives
+\[
+ A(z)\ \ge\ \sum_{n\ge0}\frac{C_n z^n}{(1-96z^6)^{2n+1}}
+   =\frac{1}{1-96z^6}\,
+     C\left(\frac{z}{(1-96z^6)^2}\right)
+\]
+coefficientwise. Since \(\alpha\ge4\), we have \(96\alpha^{-6}<1\).
+Evaluation at \(1/\alpha\) proves the asserted convergence, and the
+radius of convergence \(1/\gamma\) gives the bound.
+\end{proof}
+
+\section{Nontrivial knots at a fixed quadratic value}\label{sec:half}
+We prove Theorem~\ref{th:half}. Since \(f=C-3Q_G/4\), it suffices
+to show that each level of \(Q_G\) has strictly fewer than half
+of all assignments left after discarding the unknots. The total
+probability of all nontrivial knots may be larger than one half.
+By Lemma~\ref{lem:split}, isolated vertices have no effect on the
+probability, the quadratic sum or the knot type. In what follows
+\(n\) counts the remaining vertices. If none remain,
+all assignments give the unknot and the assertion is immediate.
+
+\subsection{Rank at least eight}
+Write \(A\) for the adjacency matrix over
+\(\mathbb F_2\) and \(2d\) for its rank. The rank is even, and a
+nonsingular principal submatrix of each even size through \(2d\)
+exists. Indeed an off-diagonal one supplies an invertible alternating
+two-by-two pivot. Its Schur complement is alternating and induction
+adjoins a principal block, by the block determinant identity.
+
+Write \(y_i=(1-\de_i)/2\). Up to an additive constant the function
+\(-f/3\) is
+\[
+ H(y)=\frac{Q_G(\de)-|E(G)|}{4}
+     =\sum_{ij\in E(G)}y_i y_j-\sum_i\frac{\deg(i)}2y_i .
+\]
+This is integral by even degrees. A nonempty level of \(f\) is the
+zero set of \(F=H-b\) for some integer \(b\). The polar matrix modulo
+two is \(A\).
+
+\begin{lemma}\label{lem:rank}
+If \(d\ge4\), every atom of \(f\) has probability at most \(63/128\).
+\end{lemma}
+\begin{proof}
+Squaring the mean of \((-1)^F\) gives the mean over translations
+\(v\) of \(\E_y(-1)^{F(y)+F(y+v)}\), with addition of bits modulo
+two. The inner mean vanishes unless \(Av=0\), by its linear part.
+Hence \(\Pr(F\text{ even})\le1/2+2^{-d-1}\).
+
+To bound the mass lost from this even class, use the Boolean polynomial
+\[
+ P(y)=(1+F(y))\binom{F(y)}2\pmod2 .
+\]
+It indicates \(F\equiv2\pmod4\), also for negative integers. Its
+multilinear degree is at most six. Indeed
+\(\binom{\sum u_i}2=\sum\binom{u_i}2+\sum_{i<j}u_i u_j\)
+applied to the terms of \(F\) shows that the degree-four part of
+\(\binom F2\) counts unordered disjoint edge pairs. Each matching of
+three edges therefore contributes three times to the degree-six
+coefficient on its vertices. Modulo two this coefficient is the
+Pfaffian of the corresponding principal submatrix. Here the
+Pfaffian in characteristic two is the parity of the perfect
+matchings of the indexed vertices. Its square is the determinant.
+Indeed in the determinant expansion, permutations with a cycle of
+length at least three cancel by reversing the first such cycle
+in order of its smallest vertex. Fixed points contribute zero, so
+only disjoint transpositions remain.
+
+Restrict to eight coordinates with nonsingular principal matrix \(B\),
+fixing the others arbitrarily. Let \(W\subseteq\mathbb F_2^8\) be the
+support of the restriction. Summing a multilinear polynomial over
+the eight-cube modulo two extracts its full-degree coefficient. Thus
+\[
+ |W|=0\pmod2,\qquad
+ \sum_{y\in W} y=0,\qquad
+ \sum_{y\in W} yy^{\mathsf T}=B^{-1}
+ \quad\text{over }\mathbb F_2 .
+\]
+For the last identity the diagonal vanishes, and entry \(i,j\) off
+the diagonal is the Pfaffian after deleting \(i,j\). This is the
+inverse matrix since \(\operatorname{Pf}(B)=1\). Equivalently,
+multiplying by \(B\) expands a Pfaffian along one row on the diagonal
+and gives a repeated row and column off the diagonal.
+
+Every column of the last sum belongs to the span of \(W\),
+so the vectors of \(W\) must span dimension eight. Their sum is zero,
+so there are more than eight, and evenness gives at least ten.
+Averaging over exterior bits yields
+\[
+ \Pr(F=0)\le \tfrac12+2^{-d-1}-10/256\le63/128 .
+\]
+\end{proof}
+\subsection{Ranks zero and two}
+The rank-zero case has only isolated vertices. In rank two, factor
+the bilinear form with matrix \(A\) through the quotient by its
+radical \(\ker A\). The resulting nonsingular alternating plane
+over \(\F_2\) has three nonzero vectors. Each coordinate vector has
+nonzero image since the corresponding row is nonzero. Distinct
+nonzero vectors in this plane pair to one, identical ones to zero.
+Thus \(G\) is complete bipartite or complete tripartite, with parts
+indexed by the distinct images.
+
+We first justify cancelling opposite signs in any one part. Let the
+part have \(t\ge2\) members and cut the word at the ends of any
+outside chord. Each member occurs once on each arc, in opposite
+orders on the two arcs by independence. The subword is therefore
+\(1\cdots t\, t\cdots1\). Every outside chord interlaces all these
+chords. In particular it interlaces the first and last, so it has
+one end between the two \(t\)'s and one in the cyclic gap between
+the two \(1\)'s. Thus the two runs are uninterrupted. Consecutive
+labels in a run have a common outside neighbor. The empty bigon
+argument of Section~\ref{sec:sep} applies. Adjacent opposite signs
+cancel without changing the knot, and the shorter word has the same
+property as long as another part survives. This reduces a part to its
+excess signs. If just one part is left, the graph is edgeless and the
+knot is trivial. When two parts have one representative each and a
+third part survives, the first two labels interlace one another
+and every chord of the third part. The cyclic word is then the odd
+clasp word of Section~\ref{sec:sep} since the size of the third part is then odd. Hence these two labels also cancel if their
+signs are opposite.
+
+In the bipartite case the sizes are even by the degree condition.
+Write \(X,Y\) for the sign sums on the two parts. The level \(Q_G=XY=0\)
+gives only unknots, since one whole part cancels. Each nonzero product
+atom is strictly below \(1/2\) by conditioning on \(X\), which vanishes
+with positive probability, and using \(\rho(Y)\le1/2\).
+
+In the tripartite case the sizes \(a\le b\le c\) have the same parity.
+Write \(X,Y,Z\) for the corresponding sums. Then
+\(Q_G=XY+(X+Y)Z\). Suppose first that \(c\ge3\). If \(X+Y\ne0\),
+conditioning on \(X,Y\) bounds a specified level by \(2^{-c}\binom{c}{\lfloor c/2\rfloor}\le3/8\).
+When \(X=-Y\) the value is \(-X^2\). If \(|X|\le1\), cancel within
+the first two parts and then cancel the two remaining representatives,
+if present. Their signs are opposite, so the clasp cancellation above leaves an edgeless graph. For a fixed target the remaining possibility is \(X=-Y=\pm s\)
+for a fixed \(s\ge2\). Its probability is at most \(2(1/4)^2=1/8\),
+because a specified sign sum of magnitude at least two has mass at
+most \(1/4\). For sizes \(2,\ldots,8\) the largest such masses are
+\(1/4,1/8,1/4,5/32,15/64,21/128,56/256\), respectively,
+by the binomial formula. Use \(c_9<1/4\) thereafter. Thus the nontrivial contribution at
+the target is at most \(1/8+(7/8)(3/8)<1/2\).
+
+For \(c=1\) the triangle gives a nontrivial knot with probability
+\(1/4\). For \(c=2\) all parts have size two. At least two sums must
+be nonzero for a nontrivial knot, an event of probability exactly half.
+On that event \(Q_G\) takes at least two values, for instance
+\(4,-4\) when exactly two sums are nonzero. This proves strictness
+at each level.
+
+\section{The finite check in ranks four and six}\label{sec:finite}
+We first bound multiplicities. Equal rows give an independent class
+with common neighbor sum \(S\). For a class of \(t\ge15\) vertices,
+condition on everything outside the class. If \(S\ne0\), the largest
+conditional atom is \(c_t\le c_{15}=6435/32768\). With at least four
+neighbors this bounds the total by
+\(3/8+(5/8)c_{15}<1/2\).
+With exactly two neighbors, condition on their signs being opposite,
+an event of probability \(1/2\). The remaining quadratic cannot be
+constant. Otherwise there are no edges outside these two neighbors,
+since any such monomial persists. Positive even degrees would then
+force all other vertices to meet both neighbors. The resulting graph is complete bipartite or complete tripartite
+with one large part and two singleton parts in the latter case.
+Its adjacency matrix has rank two, since the distinct nonzero rows
+span a plane over \(\F_2\).
+There must therefore be an edge with both endpoints outside
+the two neighbors. A surviving edge gives a conditional atom at most \(3/4\), by fixing
+all but its endpoints and using the nonzero mixed difference.
+We get \(3/8+c_{15}/2<1/2\).
+
+It remains to check graphs with multiplicities at most 14. We describe the full enumeration and then give
+the check using the independent sets of Section~\ref{sec:faces}. Put \(r=4\) or \(6\). Choose a nonsingular
+principal block \(B\) of size \(r\), up to vertex relabeling. The
+full matrix is forced to be
+\[
+ A=
+ \begin{pmatrix} B&V\\ V^{\mathsf T}&V^{\mathsf T}B^{-1}V\end{pmatrix}
+ \pmod2
+\]
+because the Schur complement has rank zero. The last block has zero diagonal because
+\(v^{\mathsf T}B^{-1}v=0\) (write \(v=Bw\)).
+Every column of \(V\)
+is nonzero, or the corresponding full row would be zero. Equal
+columns give equal full rows. Enumerate the columns in nondecreasing
+binary order, with at most fourteen occurrences of each vector.
+
+\head{A bound that persists under extension}
+Let \(q_B(y)=\sum_{i<j}B_{ij}y_i y_j\), using the zero-one lifts of
+entries of \(B\). Compute an array indexed by
+\(\ell\in(\Z/4\Z)^r\),
+\[
+ M_\varnothing(\ell)=\max_{b\bmod4}
+  \#\{y\in\{0,1\}^r:q_B(y)+\ell\cdot y=b\bmod4\}.
+\]
+On appending a column \(v\), update by
+\[
+ M_{(V,v)}(\ell)=M_V(\ell)+M_V(\ell+v).
+\]
+Indeed \(M_V(\ell)\) sums \(M_\varnothing(\ell+Vw)\) over all
+exterior bit assignments \(w\), taking ordinary integer products
+modulo four. This even allows the target to depend on \(w\).
+All purely exterior terms become constants after conditioning, and
+the actual linear term of \(H\) on the basis is among the allowed
+\(\ell\). Thus \(2^{-n}\max_\ell M_V(\ell)\) bounds the probability
+of any level of \(H\). Appending a column at most doubles the unnormalized maximum and
+doubles the denominator. Thus the bound cannot increase. Discard a branch only when it is strictly
+below half or an insertion would breach the multiplicity limit.
+
+\head{Testing a completed graph}
+At each retained node form \(A\), including at nodes that have
+further extensions. Test multiplicity of full rows, even degrees
+and the condition that nonadjacent vertices have an even number
+of common neighbors. For the last condition, choose disjoint
+parameter intervals joining the ends of the two noninterlaced
+chords. Close the two arcs locally at their base crossings.
+The resulting two closed curves meet in precisely the common
+neighbors. Their mod-two intersection on the sphere vanishes.
+These necessary tests are applied to the completed matrix only.
+A failing matrix may have a valid extension.
+
+Group equal rows into classes of sizes \(m_1,\ldots,m_k\).
+Each class is independent since the diagonal of \(A\) is zero.
+Between any two classes either every edge is present or none is.
+Let \(G'\) be the simple graph on the classes with adjacency
+matrix \(P\). For \(x_i=-m_i,-m_i+2,\ldots,m_i\), set
+\[
+ Q(x)=\sum_{ij\in E(G')}x_ix_j,\qquad
+ N(q)=\sum_{x:\,Q(x)=q}\prod_{i=1}^k\binom{m_i}{(m_i+x_i)/2}.
+\]
+These are the exact numbers of assignments in the levels of \(Q_G\),
+since \(x_i\) is the sum of the signs in class \(i\).
+If every count is less than \(2^{n-1}\), the desired conclusion
+already holds.
+
+For every remaining graph let \(q\) maximize \(N(q)\). Let
+\(\mathcal I\) be all independent sets of \(G'\), including the
+empty one, and choose \(I\in\mathcal I\) maximizing
+\(\sum_{i\in I}m_i\). The union of its classes is independent
+in \(G\). Compute
+\[
+ L=\sum_{J\in\mathcal I}\prod_{j\in J}(2^{m_j}-1)=i(G).
+\]
+Indeed, for each selected class choose an arbitrary nonempty
+subset of its members. The verifier checks all three conditions
+\begin{align}
+ N(b)&<2^{n-1}\quad(b\ne q), \label{smalllevels}\\
+ \{Q(x):\ x_i=0,\ (Px)_i=0\ (i\in I)\}&=\{q\},\label{centercheck}\\
+ 0\le N(q)-L&<2^{n-1}.\label{lastcheck}
+\end{align}
+In \eqref{centercheck} use the ordinary sign-sum ranges outside
+\(I\). Inside \(I\), zero is a placeholder even when \(m_i\) is odd.
+It deletes the free classes from the edge sum. Independence makes
+the neighbor sums on \(I\) independent of these placeholders.
+Corollary~\ref{locate} therefore puts every unknot in the
+\(q\)-level, with at least \(L\) unknots there. This is the only
+step of the finite check that needs the geometry of a shadow. The
+matrix enumeration can include graphs that have no such realization.
+
+\head{Results of the finite verification}
+The complete code in Appendix~\ref{app:code} gives the following
+counts. Depth is the number of exterior columns. A large level is
+one with \(N(q)\ge2^{n-1}\). The last column gives the minimum of
+\(2^{n-1}-N(q)+L\) among them.
+\begin{center}
+\begin{tabular}{@{}crrrrr@{}}
+\toprule
+Rank & Bases & First empty depth & Histograms & Large levels & Margin\\
+\midrule
+4&4&18&1273&442&2\\
+6&47&5&21&9&2\\
+\bottomrule
+\end{tabular}
+\end{center}
+These numbers count presentations, allowing isomorphic graphs from
+different choices of basis. Every check \eqref{smalllevels}--\eqref{lastcheck}
+succeeds. Thus every level of \(Q_G\) has strictly fewer than
+\(2^{n-1}\) nontrivial assignments. The rank reductions cover every
+possibility. Restoring isolated vertices preserves the probabilities
+and \eqref{walsh} converts levels of \(Q_G\) to levels of \(f\).
+This finishes the computer-assisted proof of
+Theorem~\ref{th:half}.\qed
+
+\section{Consequences for unknot detection}\label{sec:scope}
+
+For a fixed shadow put
+\(\cJ(S)=\{\de:V_{K_\de}=1\}\),
+\(u=\Pr_S(\U)\), and \(j=\Pr_S(V=1)\).
+Theorem~\ref{main} gives \(u\ge2^{-n+\lceil\sqrt n\rceil}\), and
+Theorem~\ref{th:half} gives \(j-u<1/2\), since all Jones units
+have \(f=0\). These bounds have different implications under
+connected sum.
+
+\begin{prop}\label{criterion}
+Write \(S^{\#m}\) for the shadow formed by summing \(m\)
+independently resolved copies of \(S\). Then
+\[
+ \Pr_{S^{\#m}}(\U\mid V=1)
+ =\left(\frac{|\cU(S)|}{|\cJ(S)|}\right)^m=(u/j)^m .
+\]
+Consequently the Jones polynomial detects the unknot if and only if
+\[
+ \max_{|S|=n}\left(\log_2|\cJ(S)|-\log_2|\cU(S)|\right)=o(n).
+\]
+\end{prop}
+\begin{proof}
+The unknot condition factors by the disk argument in
+Section~\ref{sec:faceloss}. If a product of knot polynomials is
+one, each factor is a unit of \(\Z[t,t^{-1}]\). The largest
+and smallest exponents add under products, so each factor is a
+signed monomial. The equations \(V(1)=1\) and \(V'(1)=0\)
+in Section~\ref{sec:symbol} force each to be one. Thus both
+counts multiply. Descending assignments ensure \(j>0\), proving
+the identity. If detection holds the displayed difference
+vanishes. Otherwise the shadow of a counterexample has a positive
+difference, say \(c\), and its \(m\)-fold sum gives \(mc\) at
+\(m|S|\) crossings. This contradicts sublinear growth.
+\end{proof}
+
+For the shadow \(S_0\) of Lemma~\ref{lem:sixloss}, \(f=0\) already
+forces the unknot. Thus \(u/j=1\) on all of its sums, while
+replacing the full unknot count by \(|\cC|\) gives \((8/9)^m\)
+on \(m\) copies. The loss in the face count occurs even with
+perfect detection on these particular shadows. The general
+detection problem and the exponential lower bound asked for in
+\cite[Question 15]{MRS} remain open here.
+
+\appendix
+\section{Executable verification for the two intermediate ranks}
+\label{app:code}
+
+The following is the full finite part of Theorem~\ref{th:half}.
+Save the listing as \texttt{JVP\_extremal\_check.py} and run
+\texttt{python3 JVP\_extremal\_check.py} with NumPy and assertions
+enabled. The source between the two verbatim delimiters in this
+article is the complete script. It requires no input files.
+
+The function \texttt{bases} enumerates the \(2^{\binom r2}\)
+simple labeled matrices. It skips only permutations of an earlier
+matrix and computes the inverse over \(\F_2\) by row operations.
+In \texttt{verify}, rows of \texttt{X} and \texttt{L} are in
+lexicographic order. Consequently the base-four index of
+\((\ell+v)\bmod4\) gives the row of the shifted array. Rows of
+\texttt{V} in the code are the transposes of the exterior columns
+in the proof. The doubled denominator in the extension bound
+makes \(2^n\) the threshold for a child of an \(n\)-vertex node.
+The call to \texttt{test} precedes the extension loop, and its
+return value affects the count of histograms only.
+
+All matrix entries and arithmetic in the arrays use signed 64-bit
+integers on the test platform. The size assertion guarantees
+\(n\le24\) at each visited node, so even a proposed child has
+entries bounded by \(2^{25}\) in the counting arrays. All
+binary matrix products before reduction and all base-four indices
+are smaller. Histogram weights and independent-set counts use
+Python integers. The two output lines for each rank are the rank,
+basis count, histogram count, large-level count and minimum
+margin, followed by the numbers of nodes at successive depths
+including the first empty depth. Their expected values are
+\begin{align*}
+ r=4:\quad &(4,4,1273,442,2),\\
+ &(4,60,480,2570,5851,5200,2221,864,581,\\
+ &\hspace{1.6em}557,557,557,557,557,557,511,292,56,0),\\
+ r=6:\quad &(6,47,21,9,2),\quad(40,735,455,53,1,0).
+\end{align*}
+
+In particular, the last entry in each tuple is positive.
+It measures the least verified gap between half the cube and
+the upper bound on the nontrivial assignments at the largest level.
+
+\clearpage
+\begin{Verbatim}[fontsize=\small]
+"""Finite check for Finite-type invariants and extremal knot shadows."""
+from collections import Counter
+from itertools import combinations, permutations, product
+from math import comb, prod
+import numpy as np
+
+def bases(r):
+    pairs = list(combinations(range(r), 2))
+    seen = set()
+    for mask in range(1 << len(pairs)):
+        if mask in seen:
+            continue
+        B = np.zeros((r, r), dtype=np.int64)
+        for k, (i, j) in enumerate(pairs):
+            B[i,j] = B[j,i] = (mask >> k) & 1
+        for p in permutations(range(r)):
+            seen.add(sum(int(B[p[i],p[j]]) << k
+                         for k, (i,j) in enumerate(pairs)))
+        eye = np.eye(r, dtype=np.int64)
+        R = np.hstack((B, eye))
+        for j in range(r):
+            piv = [i for i in range(j,r) if R[i,j]]
+            if not piv:
+                break
+            R[[j,piv[0]]] = R[[piv[0],j]]
+            for i in range(r):
+                if i != j and R[i,j]:
+                    R[i] ^= R[j]
+        else:
+            D = R[:,r:]
+            assert np.array_equal(B @ D % 2, eye)
+            yield B,D
+    assert len(seen) == 1 << len(pairs)
+
+def test(A, margins):
+    _, J, mult = np.unique(A, axis=0, return_index=True,
+                            return_counts=True)
+    m = list(map(int, mult))
+    if max(m) > 14 or ((A @ A) * (1-A) % 2).any():
+        return 0
+    G = A[np.ix_(J,J)]
+    k = len(m)
+    E = [(i,j) for i,j in combinations(range(k),2) if G[i,j]]
+    def sums(I=()):
+        return product(*([0] if i in I else range(-t,t+1,2)
+                         for i,t in enumerate(m)))
+    def Q(x):
+        return sum(x[i]*x[j] for i,j in E)
+    H = Counter()
+    for x in sums():
+        H[Q(x)] += prod(comb(t,(t+s)//2) for t,s in zip(m,x))
+    assert sum(H.values()) == 2**len(A)
+    q, top = H.most_common(1)[0]
+    half = 2**(len(A)-1)
+    if top >= half:
+        assert all(H[b] < half for b in H if b != q)
+        sets = [I for r in range(k+1)
+                for I in combinations(range(k),r)
+                if not any(i in I and j in I for i,j in E)]
+        count = sum(prod(2**m[i]-1 for i in I) for I in sets)
+        I = max(sets, key=lambda T: sum(m[i] for i in T))
+        assert {Q(x) for x in sums(I)
+                if all((G @ x)[i] == 0 for i in I)} == {q}
+        assert count <= top and top - count < half
+        margins.append(half - top + count)
+    return 1
+
+def verify(r):
+    X = np.array(list(product(range(2), repeat=r)), dtype=np.int64)
+    L = np.array(list(product(range(4), repeat=r)), dtype=np.int64)
+    linear = L @ X.T
+    shifts = np.array([((L+v)%4) @ (4**np.arange(r)[::-1])
+                       for v in X])
+    depth, margins = Counter(), []
+    def visit(cols, M):
+        n = r + len(cols)
+        assert n <= 24
+        depth[len(cols)] += 1
+        V = X[list(cols)]
+        A = np.block([[B,V.T], [V,V @ D @ V.T % 2]])
+        total = test(A, margins)
+        first = cols[-1] if cols else 1
+        nextM = M + M[shifts[first:]]
+        for j in np.flatnonzero(nextM.max(axis=1) >= 2**n):
+            v = first + int(j)
+            if cols.count(v) < 14:
+                total += visit(cols + (v,), nextM[j])
+        return total
+    nb = nt = 0
+    for B,D in bases(r):
+        nb += 1
+        h = ((X @ B) * X).sum(axis=1) // 2
+        R = (linear+h) % 4
+        M = np.max([(R==j).sum(axis=1) for j in range(4)], axis=0)
+        if max(M) >= 2**(r-1):
+            nt += visit((), M)
+    print(r,nb,nt,len(margins),min(margins))
+    print([depth[i] for i in range(max(depth)+2)])
+
+if not __debug__:
+    raise RuntimeError("Enable assertions")
+verify(4)
+verify(6)
+\end{Verbatim}
+
+\clearpage
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{CC} A. Carmi and E. Cohen, \emph{On trivial Jones--Vassiliev
+polynomials}, \arx{2606.22410}, \S3.
+\bibitem{DP} A. Ducharme and E. Peters, \emph{Combinatorial random knots},
+Involve \textbf{13} (2020), 633--654.
+Numbering throughout follows \arx{1912.06286v2}.
+\bibitem{Henrich} A. Henrich, N. MacNaughton, S. Narayan,
+O. Pechenik and J. Townsend, \emph{Classical and virtual pseudodiagram
+theory and new bounds on unknotting numbers and genus},
+J. Knot Theory Ramifications \textbf{20} (2011), no.~4, 625--650,
+\arx{0908.1981}.
+\bibitem{Kauffman} L. H. Kauffman, \emph{State models and the
+Jones polynomial}, Topology \textbf{26} (1987), 395--407.
+\bibitem{MRS} C. Medina, J. Ram\'irez-Alfons\'in and G. Salazar,
+\emph{On the number of unknot diagrams}, \href{https://doi.org/10.1137/17M115462X}{SIAM J. Discrete Math.}
+\textbf{33} (2019), no.~1, 306--326. Numbering follows \arx{1710.06470}.
+\bibitem{MS} C. Medina and G. Salazar,
+\href{https://doi.org/10.1016/j.topol.2019.106922}{\emph{The knots
+that lie above all shadows}}, Topology Appl. \textbf{268} (2019),
+106922. See \arx{1903.01971}, \S6.
+\bibitem{Sa} G. Salazar, \emph{How many different knot types can have
+the same shadow (projection)}, \href{https://mathoverflow.net/q/250603}{MathOverflow 250603} (2016).
+\bibitem{St} A. Stoimenow, \emph{Positive knots, closed braids and the
+Jones polynomial}, Ann. Sc. Norm. Super. Pisa Cl. Sci. (5)
+\textbf{2} (2003), 237--285.
+\end{thebibliography}
+\end{document}
