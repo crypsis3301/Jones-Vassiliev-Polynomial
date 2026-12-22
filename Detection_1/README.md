@@ -4,6 +4,29 @@
 
 [Assessment and proofs (PDF)](JVP_detection.pdf) · [LaTeX source](JVP_detection.tex) · [Exact arithmetic verifier](JVP_rational_check.py)
 
+## Parallel ribbon disks and the geometric upper bound
+
+**22 December 2026 · Research draft for review**  
+[Proofs (PDF)](JVP_disk.pdf) · [LaTeX source](JVP_disk.tex) · [Verification code](JVP_disk_check.py)
+
+**The implication $V_K=1\Rightarrow b(K)\le1$ remains open.** Write $D(K)=K\#(-K)$ for the double with the reversed mirror, $C_2$ for the preferred winding-two cable with one positive meridional turn, $R=V_{C_2(D(K))}$ and $b=[t^2]R+2[t]R$. Taking parallel copies of the canonical ribbon disk and adding one saddle gives a ribbon disk for this cable. Its Jones polynomial still contains the interaction between the two copies.
+
+**One ordinary coefficient suffices.** Set $Y=D(C_2(D(K)))$. For a second test, tie both untwisted bands of a standard once-punctured torus into $D(K)$ and call its boundary $Z$. This is a ribbon knot of genus at most one with $\Delta_Z=1$. Theorem 3.2 gives the following gaps under $V_K=1$.
+
+| Statistic | $J_3(K)=1$ | $J_3(K)\ne1$ |
+| --- | ---: | ---: |
+| Original $b(K)$ | $0$ | $\ge2$ |
+| $1-[t^0]V_Z-2[t]V_Z$ | $0$ | $\ge20$ |
+| $[t^0]V_Y$ | $1$ | $\ge25$ |
+
+The last two rows are exactly the squared coefficient norms of $R-1$ and $R$. Thus $[t^0]V_Y\le24$ would suffice. The mirror double in $Y$ is essential to this calculation.
+
+**A sufficient condition using mixed crossings.** Return from two split copies of $D(K)$ to its preferred parallel by restoring mixed crossings with alternating target signs, starting positive. Let $\Phi$ be the sum of the ordinary Jones polynomials of the smoothing knots at odd steps minus the sum at even steps. Under Jones unity, $b=[t^2]\Phi+[t^3]\Phi$. If the paired differences together have support of width at most 39, lifting follows. For the analogous test on $K$ itself width 19 suffices. Section 2 gives a further rank test without a width condition.
+
+**The limits of the disk argument.** Every ribbon presentation in the three-sphere of the two preferred parallels of $D(K)$ needs at least $4g(K)$ mixed ribbon arcs. The normalized Jones determinants of all preferred parallels of the double together recover exactly $\Delta_K$. For any fixed Taylor order at $1$ and $-1$ and any finite list of root-of-unity evaluations, Theorem 6.1 constructs actual genus-one ribbon knots with $\Delta=1$ matching the unknot on those tests for **all normalized parallels simultaneously**, yet with $b$ growing exponentially. Their ordinary Jones polynomials are nonconstant. The full polynomial hypothesis remains the missing input.
+
+Run `python3 JVP_disk_check.py` here with Python 3.10+, SymPy and [JVP_ribbon_check.py](JVP_ribbon_check.py) alongside it. The checks include 154 mixed-switch paths, four determinant sequences through 20 parallels, interpolation grids through width 14 and 625 torus trace tests at roots of unity.
+
 ## Ribbon doubles and the third Jones color
 
 **22 December 2026 · Research draft for review**  

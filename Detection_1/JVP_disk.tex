@@ -1,0 +1,378 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype,fancyhdr,xcolor}
+\usepackage[a4paper,left=23mm,right=23mm,top=24mm,bottom=24mm,headheight=15pt,headsep=9mm,footskip=11mm]{geometry}
+\definecolor{ink}{HTML}{1A3248}
+\definecolor{teal}{HTML}{006E6B}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,pdftitle={Parallel ribbon disks and the Jones lifting bound}]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\repo}[2]{\href{https://github.com/crypsis3301/Jones-Vassiliev-Polynomial/blob/02ce5f082c8847141b5ff4f23b654c57a377300e/#1}{#2}}
+\newcommand{\asc}[1]{\repo{Novel/01-ascending-number-two/JVP_ascending_two.tex}{#1}}
+\newcommand{\U}{\bigcirc}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\newcommand{\head}[1]{\par\medskip\noindent{\bfseries\color{ink}#1.}\enspace}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{teal} JONES--VASSILIEV POLYNOMIAL}
+\fancyhead[R]{\small\sffamily\color{ink} Research draft \enspace / \enspace 22 December 2026}
+\fancyfoot[L]{\sffamily\footnotesize\href{https://github.com/crypsis3301/Jones-Vassiliev-Polynomial/tree/02ce5f082c8847141b5ff4f23b654c57a377300e}{Parallel ribbon disks}}
+\fancyfoot[R]{\sffamily\small\bfseries\color{ink}\thepage}
+\setlength{\parskip}{2pt}
+\raggedbottom
+\begin{document}
+\thispagestyle{fancy}
+\newcommand{\Db}{\mathcal D}
+\newcommand{\Rr}{\mathcal R}
+\newcommand{\spanof}{\mathrm{span}}
+\newcommand{\CT}{\mathrm{CT}}
+\newcommand{\prior}[1]{\repo{Detection_1/JVP_ribbon.tex}{#1}}
+\begin{center}
+{\sffamily\bfseries\LARGE\color{ink}Parallel ribbon disks and the Jones lifting bound\par}
+\vspace{6pt}
+{\sffamily\large Mixed crossings, a genus-one test and the limits of local data}
+\end{center}
+
+\noindent
+Let $J_m$ be the reduced zero-framed Jones color of dimension $m$, with $J_1=1$, $J_2=V$ and $J_m(\U)=1$. Write $D(K)=K\#(-K)$ for the double with the reversed mirror and $C_2$ for the winding-two cable with one positive meridional turn in the preferred framing. The proposed geometric bound is
+\[
+ V_K=1\quad\Longrightarrow\quad b(K):=[t^2]R+2[t]R\le 1,\qquad
+ R=V_{C_2(D(K))}.
+\]
+\textbf{The universal bound remains open.} By \prior{the preceding note, Theorem 4.1}, on this fiber $b=0$ if $J_3(K)=1$ and $b\ge 2$ otherwise. Thus the bound would lift Jones unity to color three. The \repo{Detection_1/JVP_unity_extensions.tex}{iteration argument} would then give every color.
+
+\head{What the disk gives}
+We derive two tests for the bound, both stated entirely in terms of ordinary Jones polynomials.
+\begin{itemize}
+\item Starting from two split copies of the double, restore the preferred parallel by alternating mixed crossing switches. For the alternating sum $\Phi$ of the smoothing polynomials, $b=[t^2]\Phi+[t^3]\Phi$ under Jones unity. A nonzero sum requires span at least $40$. Section~\ref{switch} gives a sufficient condition using only the support of the individual smoothing differences.
+\item Tie each of two bands of a punctured torus into $D(K)$. The resulting knot $Z$ is ribbon with Alexander polynomial one and genus at most one. For \emph{any} $K$,
+\[
+ 1-[t^0]V_Z-2[t]V_Z=\sum_j\big([t^j](R-1)\big)^2.
+\]
+Under $V_K=1$ this integer is zero or at least $20$. Alternatively the constant coefficient of the Jones polynomial of the mirror double of the cable is one or at least $25$.
+\end{itemize}
+
+\head{What remains uncontrolled}
+Every ribbon presentation of the two parallels has at least $4g(K)$ mixed ribbon arcs. Their normalized Jones determinant is one under the hypothesis, and the determinants of \emph{all} parallels together give precisely the Alexander polynomial of $K$. More strongly, we construct genus-one ribbon knots with $\Delta=1$ and exponentially growing $b$ which match the unknot to any prescribed finite Taylor order at $1$ and $-1$ simultaneously on all normalized parallels. They can also match values at any prescribed finite set of roots of unity. These knots have $V\ne1$. They isolate the need to use the full identity, or information beyond those tests.
+
+\newpage
+\section{The canonical disk and its mixed arcs}
+Choose a smooth proper arc $\gamma$ in the unit three-ball whose closure by a boundary arc is $K$. Take it transverse to the boundary, with squared radius Morse on its interior. In the unit four-ball take
+\[
+ E=\{(\gamma(u),s):|\gamma(u)|^2+s^2\le1\}.
+\]
+The two hemispheres of its boundary give the arc and its reversed mirror, so $\partial E=D(K)$. The squared radius on the disk has no interior maximum since the second derivative along the $s$ direction is $2$. The critical points lie at $s=0$ and are nondegenerate. This gives the canonical ribbon disk.
+
+Write $P_n(H)$ for $n$ zero-linked preferred parallels of a knot $H$, and set
+\[
+ \delta=-(t^{1/2}+t^{-1/2}),\qquad S=t^{-1}+1+t,\qquad
+ U_n(H)=V_{P_n(H)}/\delta^{n-1},\quad U_0=1 .
+\]
+A tubular neighborhood of $E$ supplies disjoint parallel disks with zero boundary linking, still ribbon by a small perturbation. One half-twisted boundary band can merge two copies, inserting a single positive braid crossing. This gives a ribbon disk for $C_2(D(K))$.
+
+Put $P=J_3(K)$, $P^*(t)=P(t^{-1})$ and $X=PP^*=J_3(D(K))$. With $t=A^{-4}$, the two channels of the parallel have dimensions $1,S$ and crossing eigenvalues $-A^{-3},A$. Dividing the trace by $\delta$ and removing the curl $-A^3$ for the cable gives
+\begin{equation}\label{cable}
+ U_2(D(K))=\frac{1+SX}{1+S},\quad
+ R=\frac{tSX-t^2}{1+t},\quad
+ G:=R-1=(1+t)(U_2(D(K))-1).
+\end{equation}
+In particular $G=tG^*$. Using $(1+t)G=tS(X-1)$ and taking the constant term after multiplication by $S/t$ gives
+\begin{equation}\label{energy}
+ 3+2b=\CT(S^2X)=\|SP\|_2^2=\int_{|t|=1} S^2|P|^2\,d\mu ,
+\end{equation}
+where the norm is on Laurent coefficients and $\mu$ is probability Haar measure. Neither identity assumes Jones unity. The split link would give $U_2=V_{D(K)}^2$. Nothing about disjointness of the disks in four dimensions makes the boundary link split.
+
+\head{A lower bound in the three-sphere}
+For a ribbon link $L$ let $r(L)$ be the minimum total number of ribbon double arcs among systems of immersed disks in $S^3$ presenting $L$. Each ribbon arc has one preimage properly embedded in a disk and the other in the interior of a disk. We call it mixed if these disks are different. This count is taken in the three-sphere. Write $g(H)$ for Seifert genus.
+
+\begin{theorem}
+If $H$ is a ribbon knot and $n\ge1$, then
+\[
+ n r(H)+n(n-1)g(H)\ \le\ r(P_n(H))\ \le\ n^2 r(H).
+\]
+For each ordered pair $i\ne j$ at least $g(H)$ mixed arcs have their interior preimage on disk $i$ and their proper preimage on disk $j$. In particular the two parallels of $D(K)$ require at least $4g(K)$ mixed arcs in every ribbon presentation.
+\end{theorem}
+\begin{proof}
+Locally in this proof let $P_i$ denote the $i$th parallel and $E_i$ its immersed disk. A mixed arc of the stated type contributes two transverse intersections of $E_i$ with $P_j$ and every intersection arises this way. Suppose there are $r$ such arcs. Puncture the abstract disk $E_i$ at these $2r$ intersections. The resulting map into the exterior of $P_j$ has $2r$ new meridian boundary components, equally many with each sign since the linking number is zero. Pair opposite signs and attach $r$ annuli mapping into the boundary torus. Append an annulus from $P_i$ to the preferred longitude of $P_j$, available by the parallel construction. This yields a map of a genus-$r$ oriented surface with one boundary component to the knot exterior, representing the relative generator because its boundary is the longitude. By Gabai's equality of singular and embedded Thurston norms (Corollary 6.18, also recalled \href{https://arxiv.org/pdf/math/0501190\#page=17}{here}),
+$\max(0,2r-1)\ge\max(0,2g(H)-1)$. Thus $r\ge g(H)$. For $r=0$ the longitude already bounds a mapped disk in the exterior, forcing the unknot by Dehn's lemma.
+
+Each of the $n$ disks has at least $r(H)$ self-arcs independently. For the upper bound, choose a minimizing immersion of a disk for $H$, and take $n$ distinct sufficiently close levels in its immersed normal collar. Away from the original double arcs, nearby sheets are disjoint. Near each transverse double arc, each of the $n$ levels on one branch intersects each of the $n$ levels on the other branch in a single ribbon arc, by the local product coordinates and transverse endpoints. The induced framing has linking zero. Indeed the endpoints of each intersection arc on one boundary contribute opposite signs to the intersection with the other disk, as they are the two ends of the same oriented transverse intersection. Thus these are preferred parallels. The final assertion follows from $g(D(K))=2g(K)$.
+\end{proof}
+
+Consequently the exact multiplicativity for diagrams with no mixed ribbon singularities in \href{https://arxiv.org/pdf/0802.2287\#page=27}{Eisermann, Corollary 6.6}, cannot be applied by finding such a presentation of the parallels of a nontrivial knot. Any argument relying on the disappearance of all these intersections would already have to establish triviality.
+
+\section{A sufficient condition from mixed crossing changes}\label{switch}
+Take the cooriented diagram of $P_2(H)$. Change every mixed crossing where the first copy passes under the second. The result is split. Both the split and target diagrams have linking number zero, so the changed crossings come in equal numbers of each target sign. Return from split to parallel by restoring them in any order of alternating target signs beginning with $+$. Let $M_i$ be the knot obtained by oriented smoothing at the $i$th step, using the current state of all other crossings. Define
+\[
+ \Phi_H=\sum_j (V_{M_{2j-1}}-V_{M_{2j}}).
+\]
+A mixed crossing here is a crossing in a link diagram. It need not correspond to a ribbon singularity of the disk presentation.
+
+\begin{theorem}\label{paths}
+The polynomial $\Phi_H$ is independent of these choices. For $V_K=1$ and $H=D(K)$,
+\begin{equation}\label{bound}
+ G=(t^{-1}-1)\Phi_H,\qquad
+ b(K)=[t^2]\Phi_H+[t^3]\Phi_H .
+\end{equation}
+If the support of all the pair differences together fits in an interval of width $39$, then $b(K)=0$. On the companion side, for $H=K$, width $19$ suffices. Width means the distance between the two extreme exponents.
+\end{theorem}
+
+\begin{proof}
+Use $t^{-1}V_+-tV_-=(t^{1/2}-t^{-1/2})V_0$. Weight the link polynomial by $\delta t^{-2\ell}$ where $\ell$ is linking number. Each upward step from $0$ to $1$ contributes $(t^{-1}-t)t^{-1}V_{M_i}$, and a downward step contributes its negative. Hence for every $H$,
+\begin{equation}\label{tel}
+ S(J_3(H)-1)-(S+1)(V_H^2-1)=(t^{-2}-1)\Phi_H.
+\end{equation}
+This also proves independence. When $H=D(K)$ has $V_H=1$, equation~\eqref{cable} gives the first identity in \eqref{bound}. The symmetry of $G$ implies $\Phi_H=-t^2\Phi_H^*$, so $[t]\Phi_H=0$. This gives the second identity.
+
+If $P\ne1$, the \prior{span obstruction in Section 3 of the preceding note} gives $\spanof P\ge20$. The two extremes of $X$ are then at $\pm\spanof P$, so $\spanof(X-1)\ge40$. For $H=K$, $P-1$ is a nonzero multiple of
+\[
+ B=(1-t)(1-t^2)(1-t^4)(1-t^{10})(1+t^3),
+\]
+of span $20$. In \eqref{tel} both multipliers have span two, so $\Phi_H$ has exactly the span of $J_3(H)-1$ when $V_H=1$ and $J_3(H)\ne1$. This proves both conclusions.
+\end{proof}
+
+\head{A second test without a width restriction}
+Put $A_0=(1-t)(1-t^3)$. The polynomials
+$E_j=(V_{M_{2j-1}}-V_{M_{2j}})/A_0$ are integral by the first factor of the Habiro expansion for $J_2$. For $H=K$ and $V_K=1$, equation~\eqref{tel} yields
+\[
+ P-1=t^{-1}(1-t)^2(1-t^2)\sum_j E_j,\qquad
+ \sum_j E_j\equiv0\bmod \frac{(1-t^4)(1-t^{10})(1+t^3)}{1-t}.
+\]
+The modulus has degree $16$ and constant term $1$. If reduction modulo this polynomial is injective on the rational span of the $E_j$, the sum vanishes. One can check this by comparing two ranks. These criteria allow arbitrarily many switches. We do not know that an appropriate ordering exists for every Jones unit.
+
+\section{One genus-one test for the cable}
+Construct a knot $F(L,M)$ from a disk by attaching two orientable untwisted bands with alternating feet. Use the standard stabilization, with one band arching above the disk and the other below. Their cores project to chords with one transverse crossing. In disjoint balls tie the bands into zero-framed long knots $L,M$, respectively. Take the boundary. No full twists are added.
+
+\begin{lemma}\label{band}
+This knot has genus at most one and $\Delta=1$. Untying either band gives the unknot. If either input is ribbon the result is ribbon. Moreover
+\begin{equation}\label{bandj}
+ V_{F(L,M)}=1-\frac{S}{S+1}\,(J_3(L)-1)(J_3(M)-1).
+\end{equation}
+\end{lemma}
+\begin{proof}
+The two core circles closed through the disk give a Seifert matrix with zero diagonal and off-diagonal entries $0,\pm1$ in some order. Local zero-framed ties preserve these entries. This proves the Alexander assertion. An untied core bounds a compression disk on its side of the original disk. Compressing yields an embedded disk for the boundary. More generally, remove an annular neighborhood of a ribbon core. The two new boundaries of the pair of pants are preferred parallels of that core. Cap them with disjoint parallel ribbon disks, placing the single saddle of the pair of pants in an outer collar. This gives the asserted ribbon disk.
+
+In the two-strand Temperley--Lieb algebra let $e$ be the cup-cap, $e^2=\delta e$, and $f=I-e/\delta$. A zero-framed tie acts by $1$ on the trivial summand and by $J_3(L)$ on $f$, hence by $I+(J_3(L)-1)f$ on the pair. This follows by closing the two simple channels, or by naturality of cabling. Opposite orientations of the two edges of a band give total writhe zero for the four crossings at the band intersection. The ties have zero framing.
+
+In the normalized bracket the four external closures at $(I,I),(e,I),(I,e),(e,e)$ have values $1,\delta,\delta,1$. Cutting one band leaves an untwisted annulus and cutting both leaves the disk. Thus the two linear terms vanish and the coefficient of the product is $1-2+1/\delta^2=-S/(S+1)$. This proves \eqref{bandj}.
+\end{proof}
+
+\begin{theorem}\label{norm}
+Let $Z=F(D(K),D(K))$ and $Y_K=D(C_2(D(K)))$. For every knot $K$, $V_Z$ is symmetric and
+\begin{align*}
+ c(K)&:=1-[t^0]V_Z-2[t]V_Z=\|G\|_2^2\ \ge\ \tfrac25 b(K)^2,\\
+ d(K)&:=[t^0]V_{Y_K}=\|R\|_2^2 .
+\end{align*}
+If $V_K=1$, then either $J_3(K)=1$ and $(b,c,d)=(0,0,1)$, or
+\[
+                 b\ge2,\qquad c\ge20,\qquad d\ge25 .
+\]
+In particular the desired upper bound is equivalent on this fiber to $c\le19$, and also to the single ordinary coefficient bound $d\le24$.
+\end{theorem}
+\begin{proof}
+The exact identity is $S(1-V_Z)=GG^*$ by \eqref{bandj} and \eqref{cable}. Take the constant term and use symmetry. For $g_i=[t^i]G$, reflection gives $\|G\|_2^2\ge 2(g_1^2+g_2^2)$ and $b=2g_1+g_2$. This proves the inequality. The formula for $d$ follows by taking the mirror double. The gap for $b$ is \prior{Theorem 4.1}. We prove the other two gaps next.
+
+Suppose $V_K=1$ and $P\ne1$. Put $N=[t^0]X=\|P\|_2^2$, $v=N-1$ and $a=g_0$. The polynomial $B$ divides $P-1$ and has a fourth-order zero at both $1$ and $-1$. Each nonzero parity part of $P-1$ therefore vanishes to order at least four at $1$ and has absolute coefficient sum at least eight. Indeed the positive and negative exponent multisets have equal sizes and equal first three power sums, so size at most three would force equality by Newton's identities. In particular
+\[
+ N\ge\|P\|_1\ge7,\qquad N\equiv P(1)=1\pmod2 .
+\]
+
+\head{Two estimates from the cable}
+Expand both fractions as geometric series at zero in the identities
+\[
+ X-1=\frac{1-t^2}{1-t^3}G,\qquad G=\frac{1-t^3}{1-t^2}(X-1).
+\]
+From the first, $v=\sum_{j\ge0}(g_{-3j}-g_{-3j-2})\le\sum_{i\le0}|g_i|$. Since $g_i=g_{1-i}$, integrality gives
+\begin{equation}\label{gapineq}
+ c\ge 2\big(v+|a|(|a|-1)\big),\qquad d=1+c+2a .
+\end{equation}
+In the second identity the even coefficients of $X-1$ sum to zero, and so do the odd ones, since $X(\pm1)=1$. By symmetry the sum over nonnegative even exponents is $v/2$ and the sum over positive odd exponents is zero. Consequently
+\[
+                          a=v/2+[t]X .
+\]
+The cross term $[t]X$ matters. There is no general justification for dropping it.
+
+\head{Small values of $N$}
+When $N\le13$, both parity parts of $P-1$ cannot be nonzero, since that would force $N\ge16-1$. If $P$ is even, $a=v/2\ge3$. Otherwise $P=1+Q$ with $Q$ odd and $\|Q\|_2^2=v\ge\|Q\|_1\ge8$. Now $[t]X=[t]Q+[t^{-1}]Q$. For any positive integer $m$, $m-1\le m(m-1)/2$. Applying this to the absolute coefficients at $1,-1$ and bounding their excess by the total excess gives
+\[
+ |[t]X|\le2+\tfrac12(v-\|Q\|_1)\le v/2-2.
+\]
+Thus $a\ge2$ in this case. Inserting the bounds in \eqref{gapineq} gives $c\ge24$, $d\ge31$ for even $P$ and $c\ge20$, $d\ge25$ in the odd correction case.
+
+For $N\ge15$ one has $v\ge14$ and $|a|(|a|-1)+a\ge-1$. Hence $c\ge28$ and $d\ge27$. This proves the stated gaps. When $P=1$ the conclusions follow at once from \eqref{cable}.
+\end{proof}
+
+\head{What can be checked on the actual cable}
+The formula for $d$ uses the mirror double of the cable. It does not assert a gap for $[t^0]R$ alone. For instance, the formal polynomial $P=1-t^{-12}(1+t^4)B$ from the preceding note has $v=26$, $[t]X=-12$, $a=1$ and $b=2$. It is not known to be realized by a knot. Even though $Z$ is obtained from parallel disks by a saddle, $c$ is unbounded on such constructions from general companions. We next determine what the parallel determinants measure.
+\section{The entire sequence of parallel determinants}
+
+Recall that $P_n(H)$ denotes the $n$ preferred longitudes of any knot $H$, with zero mutual linking numbers. Use the notation
+\[
+ U_n(H;t)=\frac{V_{P_n(H)}(t)}{V_{O^n}(t)},\qquad
+ \delta_n(H)=U_n(H;-1),\qquad \delta_0=1 .
+\]
+For a ribbon disk in the four-ball, taking $n$ nearby parallel copies gives disjoint ribbon disks. Indeed the disk admits a trivial normal bundle and a product tubular neighborhood. Its boundary framing has linking zero by disjointness, and sufficiently close copies retain a radial Morse function without maxima. Thus \href{https://arxiv.org/abs/0802.2287}{Eisermann's theorem} gives integrality and a determinant congruence modulo $32$ for these links. In this parallel setting we can compute the entire sequence exactly.
+
+\begin{theorem}
+For every knot $H$, the quotient $U_n(H;t)$ belongs to $\mathbb Z[t^{\pm1}]$ and
+\[
+ \sum_{n\ge0}\delta_n(H)\frac{s^n}{n!}
+ =
+ \frac{\cosh(s)\Delta_H(e^{2s})+\sinh(s)\Delta_H(-e^{2s})}
+ {\Delta_H(e^{4s})}.
+\]
+Even the subsequence of even indices determines the symmetric Alexander polynomial normalized by $\Delta_H(1)=1$.
+\end{theorem}
+\begin{proof}
+Set $z=t^{1/2}$, $d_a=z^a+z^{-a}$, $[a]=(z^a-z^{-a})/(z-z^{-1})$, and
+$m=n+1-2j$, $c_m=\binom nj-\binom n{j-1}$ for $0\le j\le\lfloor n/2\rfloor$.
+Decomposing the $n$-fold tensor power of the defining representation into colors gives
+\[
+ U_n=d_1^{-n}\sum_m c_m [m] J_m(H;t).
+\]
+Indeed the multiplicities are the differences between consecutive weight multiplicities, and zero framing eliminates twist factors. The character identity evaluated at $z^a$ gives $\sum_m c_m[am]=[a]d_a^n$.
+
+Use the \href{https://arxiv.org/pdf/2009.13285}{Habiro series} $\mathcal H_H(Y,t)=\sum_{j\ge0} C_j(t)\sigma_j(Y,t)$ with
+$\sigma_j=\prod_{i=1}^j(Y-t^i-t^{-i})$, $Y_m=t^m+t^{-m}$ and $J_m=\mathcal H_H(Y_m,t)$. For this calculation truncate at $j=n$ since $m\le n+1$. Put $\epsilon=(-1)^n$ and $\alpha=-2\epsilon$. For $a_l=2k+1-2l$, expansion of $(Y_m-\alpha)^k=(z^m+\epsilon z^{-m})^{2k}$ gives
+\[
+ d_1^{-n}\sum_m c_m[m](Y_m-\alpha)^k
+   =\sum_{l=0}^{2k}\binom{2k}{l}\epsilon^l [a_l]
+                  \left(\frac{d_{a_l}}{d_1}\right)^n.
+\]
+In fact, on multiplying by $z^m-z^{-m}$ one reverses the summation order in the second part and uses the character identity above. For odd $a$, both $[a]$ and $d_a/d_1$ are integral Laurent polynomials in $t$. This proves the asserted integrality, including for any formal choice of integral Habiro coefficients.
+
+At $z=i$ the two factors become $\eta_a=(-1)^{(a-1)/2}$ and $a\eta_a$, respectively. The right side therefore becomes
+\[
+ (-1)^{(n+1)k}\sum_{l=0}^{2k}(-1)^l\binom{2k}{l}a_l^n
+  = n![s^n]e^s\left((-1)^{n+1}4\sinh^2 s\right)^k.
+\]
+Consequently $\delta_n=n![s^n]e^s \mathcal H_H((-1)^{n+1}2\cosh(2s),-1)$. Restoring the discarded terms is legitimate. At $t=-1$ every $\sigma_j$ with $j\ge n+1$ contains at least $\lfloor n/2\rfloor+1$ factors $Y-\alpha$, each of order two in $s$.
+
+By \href{https://ems.press/content/serial-article-files/36907}{Willetts, Theorem 63 and Corollary 64}, in the conventions of \href{https://arxiv.org/pdf/2009.13285}{Beliakova--Hikami, Theorem 2.1 and the normalization on p.~9}, using the color-two Alexander identity of \href{https://arxiv.org/pdf/1505.02841}{Ito, Definition 2.4 and Example 5.4}, we have
+\[
+ \mathcal H_H(x+x^{-1},-1)=\frac{\Delta_H(-x)}{\Delta_H(x^2)} .
+\]
+Here the highest weight $\lambda$ corresponds to $x=(-1)^{\lambda+1}$ in the Habiro convention and to $i^{-2\lambda}=-x^{-1}$ in Ito's convention. The substitution $x=(-1)^{n+1}e^{2s}$ proves the formula after separating even and odd powers of $s$. Finally dividing the even part by $\cosh(s)$ and taking its logarithm yields
+$\log\Delta_H(e^{2s})-\log\Delta_H(e^{4s})$. The coefficient at every positive even order $k$ is the corresponding coefficient of $\log\Delta_H(e^s)$ multiplied by $2^k-4^k\ne0$. This proves reconstruction.
+\end{proof}
+
+In particular $\delta_2(H)=1-24a_2(H)$ and $\delta_2(D(K))=1-48a_2(K)$. Here $a_2$ is the quadratic Conway coefficient. For $V_K=1$ this coefficient vanishes by the order-two Jones formula recalled in Section~\ref{familysec}, so the two-parallel determinant is one. For the doubled knot all the other parallel determinants together carry exactly $\Delta_K^2$, which determines $\Delta_K$ by normalization.
+
+
+\section{Transferring information from all parallels}\label{transfer}
+For an $N$-component pattern $Q$ in the solid torus, $Q(H)$ denotes the satellite with preferred framing. Assume $Q(\U)$ is ribbon. We explain why one can use the normalized Jones polynomials at $t=-1$ even after arbitrarily complicated substitutions.
+
+For related work on full Jones nullity of satellites, including untwisted cables, see \href{https://artsci.tamu.edu/mathematics/_files/_docs/reu/results/2025/dupreez-silva-yu-report.pdf}{du Preez, Silva, Yu and Gong, Section 5}. Here we also need control of the quotient after the unlink factor is removed.
+
+\begin{lemma}\label{grid}
+Let $T_m$ be the connected sum of $m$ copies of the double of a trefoil, including $T_0=\U$. For every $w\ge0$ the square matrix
+\[
+ (\delta_j(T_m))_{0\le m,j\le w}
+\]
+is nonsingular over the rationals.
+\end{lemma}
+\begin{proof}
+Put $d(x)=x+x^{-1}-1$, so $\Delta_{T_m}=d^{2m}$. The even and odd generating functions above have the respective factors
+\[
+ \left(\frac{d(e^{2s})}{d(e^{4s})}\right)^{2m}
+   =(1-12s^2+O(s^4))^{2m},\qquad
+ \left(\frac{d(-e^{2s})}{d(e^{4s})}\right)^{2m}
+   =(-3+44s^2+O(s^4))^{2m}.
+\]
+Consequently column $2k$ is a polynomial in $m$ of degree exactly $k$, and column $2k+1$ is $9^m$ times such a polynomial. The leading coefficients are nonzero by the binomial theorem, since $\cosh s$ starts with $1$ and $\sinh s$ with $s$. These sequences are independent on the nonnegative integers by growth and triangularity. With $a$ even columns and $b'$ odd columns each satisfies the monic recurrence with shift polynomial $(x-1)^a(x-9)^{b'}$ of degree $w+1$. A combination vanishing on the first $w+1$ integers therefore vanishes identically.
+\end{proof}
+
+\begin{theorem}\label{pattern}
+Every such $Q$ has a finite expansion
+\[
+ \frac{V_{Q(H)}}{\delta^{N-1}}=\sum_{j=0}^w w_j(A)U_j(H),\qquad
+ w_j(A)\in\Z[A^{\pm1}].
+\]
+In particular its value at $t=-1$ depends on $H$ only through $\Delta_H$. For $U_n(F(L,M))$ and $U_n(L\#M)$ there are finite bilinear expansions in $U_i(L),U_j(M)$ with rational coefficients regular at both $t=1$ and $t=-1$.
+\end{theorem}
+\begin{proof}
+Resolve the pattern in the bracket skein of the annulus, with empty diagram valued at one and each contractible circle valued at $\delta$. Removing writhe gives integral Laurent coefficients $a_j(A)$ multiplying the $j$ parallel cores. Indeed a zero-writhe companion diagram represents the preferred framing and its cabled crossings have total oriented writhe zero. The unoriented parallel evaluations agree with the cooriented ones since the mutual linkings are zero. Dividing by $\delta^N$ gives $w_j=a_j\delta^{j-N}$, including the empty term.
+
+Only $\delta=0$ is at issue. At each of the knots $T_0,\ldots,T_w$ the satellite is ribbon by \href{https://arxiv.org/pdf/0802.2287\#page=30}{Eisermann, Proposition 6.13}, so his Theorem 1 gives a regular quotient. Invert the evaluation matrix near each zero of $\delta$ using Lemma~\ref{grid}. This proves that every $w_j$ is regular there. Since $\delta=-A^{-2}(A^4+1)$, monic division clears all denominators over the integers.
+
+For the last assertion work first at generic $A$. Each tied bundle splits into finitely many irreducible colors. A zero-framed long knot acts on each such channel by its reduced Jones polynomial and as the identity on the multiplicity space, by naturality. Thus there is a finite sum of products of colors of the two inputs. This holds for connected sum also by multiplicativity. The displayed fusion formula for $U_n$ is triangular with nonzero diagonal, so we may pass to the $U_i$ basis over the rational function field. At $t=1$ all quantum dimensions are nonzero and the usual projectors are regular. At $-1$ evaluate the two inputs independently on the finite grids from Lemma~\ref{grid}. The outputs are regular by integrality of the parallel quotients. Inversion on both sides gives regularity of the coefficient matrix. We need no assertion about its other possible poles.
+\end{proof}
+
+\begin{corollary}\label{order}
+Suppose every $U_i(L)-1$ vanishes to order at least $u$ at $1$ or at $-1$, and every $U_j(M)-1$ to order at least $v$ at the same point. Then $U_n(F(L,M))-1$ vanishes to order at least $u+v$ for every $n$. Connected sum preserves at least $\min(u,v)$. Passing to the reversed mirror preserves either order.
+\end{corollary}
+\begin{proof}
+Subtract the evaluations with the first and second inputs untied and add back the evaluation with both untied. Since untying either band gives the unknot, the result for $F$ is exactly
+\[
+ U_n(F(L,M))-1=\sum_{ij}b_{ij}(A)(U_i(L)-1)(U_j(M)-1)
+\]
+with the regular coefficients just proved. For connected sum the two single-input terms must also be retained. Mirror inversion fixes each of the two evaluation points.
+\end{proof}
+
+\head{Reduced colors}
+At $1$ triangular inversion preserves orders. At $-1$ use the inverse character formula expressing $[m]J_m$ as a linear combination of $d_1^i U_i$ for $i\equiv m-1\bmod 2$. This is just the integral expression for the irreducible character as a polynomial in the defining character. For $m$ even, $[m]$ has a simple zero while every $i$ is positive and $d_1$ has a simple zero. For $m$ odd, $[m]$ is nonzero. Thus agreement of every parallel with one to a common order implies the same for all reduced colors at both points.
+
+\newpage
+\section{Actual ribbon knots with arbitrarily large cable statistic}\label{familysec}
+\begin{theorem}\label{family}
+Fix an integer $r\ge0$ and a finite set $\Omega$ of roots of unity. There is a sequence $L_n$ of genus-one ribbon knots with $\Delta=1$ and $V_{L_n}\ne1$ such that
+\[
+ \liminf_{n\to\infty} b(L_n)^{1/n}>81.
+\]
+For every $n$ the following hold simultaneously.
+\begin{itemize}
+\item For $H=L_n$ or $D(L_n)$, every $U_j(H)$ and every reduced color agree with the unknot through Taylor order $r$ at $1$ and $-1$.
+\item For every $Q$ with $Q(\U)$ ribbon, $V_{Q(H)}/\delta^{N-1}$ agrees with its value for the unknot companion through the same Taylor orders and in value at every point of $\Omega$. Here $N$ is the number of components of $Q$.
+\end{itemize}
+At a specified point choose the same branch of $A$ on both sides. The claim away from $1,-1$ concerns values of normalized satellites. It does not divide by possibly vanishing quantum dimensions.
+\end{theorem}
+
+\begin{proof}
+\head{Seed knots}
+Enlarge $\Omega$ by the inverse points. Choose $\ell>0$ divisible by four times each order, and let $T$ be the torus knot $T(2,2\ell+1)$. At each prescribed point different from $-1$, $U_j(T)=1$ for every $j$. Indeed in the tensor square of color $m$ the squared braiding on channel $a$ is $\theta_a/\theta_m^2$, where $\theta_k=(-1)^{k-1} A^{k^2-1}$. The $2\ell$ additional crossings compared with the one-crossing unknot thus give the identity on eigenvalues, including the framing correction $\theta_m^{-2\ell}$. This calculation uses the generic trace as a finite sum of quantum dimensions times Laurent monomials, then specializes the sum. It proves equality of the unreduced colors $[m]J_m$ even when the dimension vanishes. Fusion and $\delta\ne0$ give the assertion.
+
+Put $H_0=D(T)$ and $H_{s+1}=F(H_s,H_s)$. The root values away from $-1$ persist through mirror, connected sum and each band substitution. With the other input fixed each construction is a satellite. Away from $-1$ the annular expansion in Theorem~\ref{pattern} is regular for any pattern, regardless of ribbonness, since $\delta\ne0$. Apply it one input at a time. In each variable the satellite framing is the preferred one, since replacing a straight bundle by a zero-framed knot does not change the linking of the output with its push-off. For $s\ge1$ we have $\Delta_{H_s}=1$ by Lemma~\ref{band}, so all $U_j(H_s;-1)=1$ as well. All $U_j(H_s;1)=1$ by fusion. Corollary~\ref{order} therefore gives common vanishing order at least $2^{s-1}$ at both points for $s\ge1$.
+
+\head{Certifying nontriviality at each stage}
+Write $t=e^h$. Call a leading term uniform if for each $m$
+\begin{equation}\label{uniform}
+ J_m(L;e^h)=1+c_L(m^2-1)h^u+O(h^{u+1}),\qquad c_L\ne0 .
+\end{equation}
+The \href{https://arxiv.org/pdf/math/0508100}{cyclotomic expansion and Melvin--Morton--Rozansky theorem} give $c_L=-a_2(L)$ at order two when $a_2\ne0$. Here $a_2$ is the coefficient of $z^2$ in the Conway polynomial, equivalently the coefficient of $h^2$ in $\Delta_L(e^h)$. For the seed $a_2(T)=\ell(\ell+1)/2$, by expanding $\cosh((2\ell+1)h/2)/\cosh(h/2)$. Thus $c_{H_0}=-\ell(\ell+1)$.
+
+If two inputs have uniform leading terms of orders $u,v$, the output $F(L,M)$ has one of order $u+v$ with
+\[
+                         c_{F(L,M)}=-16c_L c_M .
+\]
+To prove this, use the bilinear expression in the proof of Corollary~\ref{order} and change basis back to reduced colors at $1$. It is bilinear in the differences $J_i(L)-1,J_j(M)-1$, with coefficients regular at $1$. Hence its term of order $u+v$ is $c_L c_M$ times the order-four coefficient for a pair of trefoils, since each trefoil has $c=-1$. For this pair equation~\eqref{bandj} gives $[h^4]V=-48$. At order four the coefficient for color $m$ is an even polynomial of degree at most four in $m$, by the Habiro products. Its quartic coefficient is $[h^4]\Delta(e^h)^{-1}=0$ because the band knot has $\Delta=1$. It vanishes at $m=1$ and equals $-48$ at $m=2$, giving $-16(m^2-1)$, as claimed.
+
+\head{Growth with genus fixed}
+Choose $s\ge1$ with $2^{s-1}>r$. Put $H=H_s$, $Y=D(H)$ and
+\[
+                     L_n=F(Y^{\# n},Y),\quad n\ge1 .
+\]
+All asserted Taylor and root agreements now follow by the transfer results. The uniform leading order for $H$ is $u=2^{s+1}$, even and at least four. The coefficients $c_Y=2c_H$ and $c_{Y^{\# n}}=2nc_H$ give $c_{L_n}=-64n c_H^2$ at order $2u$. In particular the ordinary polynomial is nonconstant, and the genus bound is attained.
+
+The external color three sees only dimensions $1,3,5$ on the first band, by the tensor square rule. Thus for fixed rational functions of $A$ we have
+\begin{equation}\label{bases}
+ J_3(L_n)=f_0+f_3 X_3^n+f_5 X_5^n,\qquad
+ X_j=J_j(H)J_j(H)^* .
+\end{equation}
+At least one nonconstant base is present after combining equal terms and dropping zero coefficients, since the displayed leading coefficient depends on $n$. Each of $J_3(H),J_5(H)$ is nonconstant and agrees with one through order three. For either polynomial $J$, the argument in \prior{Theorem 4.1, Growth} gives $\max_{|t|=1} JJ^*>9$. We recall the short proof to specify its hypotheses.
+
+If $\|J\|_2^2\le5$, integrality bounds the sum of absolute coefficients by five. Comparing the positive multiset of exponents with the negative one augmented by $0$ gives equal sizes at most three and equal first three power sums. This forces $J=1$. Hence $N=\|J\|_2^2\ge7$ by parity. Let $d=\spanof J$ and $c=[t^d]JJ^*\ne0$. The mean of $JJ^*$ over $t^d=\mathrm{sign}(c)$ is $N+2|c|\ge9$. If the maximum were nine, $9-JJ^*$ would vanish at all $d$ points with multiplicity at least two by nonnegativity. The extreme coefficients then force $9-JJ^*=|t^d-\mathrm{sign}(c)|^2$ on the circle, impossible at $1$.
+
+Choose a real $q>9$ strictly below the maximum of an active base. On a small closed arc the largest active base exceeds $q$ and dominates all others by a fixed ratio. Indeed we can avoid poles, zeros of active coefficients, zeros of $S$, and ties of distinct Laurent polynomials. The bases are real and nonnegative on the circle. Thus $|J_3(L_n)|\ge Cq^n$ there for large $n$ with $C>0$. Integrating in \eqref{energy} proves the asserted lower rate.
+\end{proof}
+
+\head{Implication for the upper bound}
+Even simultaneous knowledge of all these normalized satellite values and derivatives leaves $b$ unbounded when one weakens $V_K=1$ to the indicated finite data. The examples do not contradict the conjecture. In the mixed-switch approach it would suffice to prove
+$[t^2]\Phi_{D(K)}+[t^3]\Phi_{D(K)}\le1$
+from the full polynomial identity. The argument here controls the support required for failure but does not bound that signed sum.
+
+\head{Verification}
+Run \texttt{python3 JVP\_disk\_check.py} with \texttt{JVP\_ribbon\_check.py} in the same directory, Python 3.10 or later, SymPy and assertions enabled. The script checks the mixed-switch computation at each step on four braid closures, the two-channel band identity and coefficient tests, and the determinant generating function through 20 parallels by direct colored expansion. It also checks finite interpolation grids, the classical color-three contraction and the root periodicity of the unreduced torus formula. The infinite-family and topological arguments are proved above. No search for knots with Jones polynomial one is used.
+\end{document}
