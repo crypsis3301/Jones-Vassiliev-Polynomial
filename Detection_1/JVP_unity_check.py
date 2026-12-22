@@ -220,6 +220,25 @@ def three_braid():
     rec(0,0,(one,zero),(zero,one),(1,0),(0,1),0)
     print(n,'three-braid knot words;',units,'with determinant one obey the quadratic law.')
 
+def check_cable_weights():
+    # Test the two rational weights against the quantum-integer form.
+    # Writing t=v^2, [j]=(v^j-v^(-j))/(v-v^(-1)).
+    for v in map(Fraction, (2, 3, 5, 7)):
+        t = v**2
+        def qnum(j):
+            return (v**j - v**(-j))/(v - 1/v)
+        for m in range(2, 23):
+            A = (1-t**(m+1))/(1-t**2)
+            B = t**2*(1-t**(m-1))/(1-t**2)
+            assert A == v**(m-1)*qnum(m+1)/qnum(2)
+            assert B == v**(m+1)*qnum(m-1)/qnum(2)
+            assert A-B == 1
+            Ai = (1-t**(-m-1))/(1-t**-2)
+            Bi = t**-2*(1-t**(1-m))/(1-t**-2)
+            assert Ai/Bi == t**2*A/B
+    print("84 quantum-integer, unknot and mirror cable identities passed.")
+
+
 def iteration():
     # Test the finite sums by enumerating occurrences with independent
     # assignments at each level. Include paths through winding 0 and 1.
@@ -259,3 +278,4 @@ if __name__=='__main__':
     twists_bracket()
     three_braid()
     iteration()
+    check_cable_weights()

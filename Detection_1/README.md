@@ -19,6 +19,8 @@
 
 More generally, fix a construction $F(X)$ using copies of $X$, constant knots, sums, mirrors, reversals and zero-framed satellites. Assume $V_{F(U)}=1$ for the unknot $U$. If the product of absolute windings on at least one path from $X$ to the output exceeds one, universal preservation of Jones unity by $F$ is equivalent to statement 3. The first nonzero colored coefficient on the iterated doubles gives a sum of exponentials with distinct positive bases. For pure connected sums those bases coincide.
 
+**Cable normalization in Section 2.** For $D_n$ the sum of $n$ copies of $D(K)$, the winding-$m$ cable with one meridional turn has polynomial one exactly when $J_{m+1}(K)=J_{m-1}(K)=1$, for every $n\ge1$ and $m\ge2$. In the revised degree formula the two orders are $-n\ell_{m+1}$ and $2-n\ell_{m-1}$, where $\ell_j$ is the span of $J_j(K)$. Their minimum gives the degree for $n\ge3$. The factor multiplying the second color is $-t^2(1-t^{m-1})/(1-t^2)$.
+
 ### Detection using the original knot alone
 
 * **Sums and satellites, Theorems 1.1 and 1.7.** Start with alternating knots, torus knots and closed three-braid knots. Allow arbitrary connected sums and odd-winding satellites $P(K)$ when both $P(U)$ and $K$ already belong to the class. Here determinant one and $u_2=0$ together detect the unknot. For four-block three-braid companions and $P(U)=U$, vanishing through order four suffices at any nonzero winding.
@@ -35,7 +37,7 @@ The nontrivial Alexander case here starts in genus **at least three**. Indeed, s
 
 From this directory run `python3 JVP_unity_check.py` with Python 3.10 or later and assertions enabled. It loads the [two-switch verifier](../Detection/08-two-switches/JVP_two_switches_check.py) from the checkout. Compile the TeX file twice with pdfLaTeX.
 
-The script checks 21,844 trimmed words, 6,288 integral targets, 384 powered closures, 6,512 three-braid knot words and 168 examples of the iteration identity. The unbounded and geometric arguments rely on the proofs and the cited working manuscripts.
+The script checks 21,844 trimmed words, 6,288 integral targets, 384 powered closures, 6,512 three-braid knot words, 168 examples of the iteration identity and 84 checks of the cabling weights. The unbounded and geometric arguments rely on the proofs and the cited working manuscripts.
 
 ## The pseudo-Anosov residual
 

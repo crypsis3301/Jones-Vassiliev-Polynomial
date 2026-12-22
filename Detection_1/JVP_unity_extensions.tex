@@ -241,16 +241,16 @@ Let $C_m$ denote the cable of winding $m$ with one meridional turn in the
 preferred framing.
 
 \begin{theorem}
-For every knot $K$ and $m,n\ge2$,
+For every knot $K$ and $m\ge2$, $n\ge3$,
 \[
  \min\deg_t V_{C_m(D_n)}
-   =\min\{-n\ell_{m+1},\,1-n\ell_{m-1}\}.
+   =\min\{-n\ell_{m+1},\,2-n\ell_{m-1}\}.
 \]
 This degree is zero exactly when $J_{m+1}(K)=J_{m-1}(K)=1$,
-equivalently when $V_{C_m(D_n)}=1$.
+equivalently when $V_{C_m(D_n)}=1$. In fact the equivalence of cable unity and both colors being one holds for all $n\ge1$.
 
 Suppose $V_K=1$ and $g(K)\le G$ for an integer $G\ge2$. Set
-$s=\lceil(G-1)/2\rceil$ and $L=\#_{i=1}^s C_{4i}(D_2)$. Then
+$s=\lceil(G-1)/2\rceil$ and $L=\#_{i=1}^s C_{4i}(D_3)$. Then
 \[
                   \min\deg_t V_L=0\quad\Longrightarrow\quad \Delta_K=1 .
 \]
@@ -263,13 +263,15 @@ in the convention of the
 multiplicativity and mirror inversion give, with $X_j=J_j(K;t)J_j(K;t^{-1})$,
 \[
  V_{C_m(D_n)}=\frac{1-t^{m+1}}{1-t^2}X_{m+1}^n
-              -t\frac{1-t^{m-1}}{1-t^2}X_{m-1}^n .
+              -t^2\frac{1-t^{m-1}}{1-t^2}X_{m-1}^n .
 \]
 The order of $X_j$ at zero is $-\ell_j$. The two orders on the right
-are distinct modulo $n$, so their lowest terms cannot cancel. Both
+are distinct modulo $n$ for $n\ge3$, so their lowest terms cannot cancel. Both
 spans are nonnegative integers. Thus the minimum is zero precisely
 when both spans vanish. A monomial $J_j$ is one by $J_j(1)=1$
-and $J_j'(1)=0$. Substitution proves the equivalence.
+and $J_j'(1)=0$. Substitution proves the equivalence for $n\ge3$.
+
+For any $n\ge1$, subtract the unknot identity to obtain $A(X_{m+1}^n-1)=B(X_{m-1}^n-1)$ under cable unity, with $A=(1-t^{m+1})/(1-t^2)$ and $B=t^2(1-t^{m-1})/(1-t^2)$. Inverting $t$ fixes both $X_j$ and changes $A/B$ by a factor $t^2$. Therefore both differences vanish. Each $X_j$ is one by evaluation at one and each $J_j$ is a unit, as claimed.
 
 Minimum degrees add under connected sum and each here is nonpositive.
 Hence degree zero for $L$ forces $J_{4i-1}=J_{4i+1}=1$ for $1\le i\le s$.
@@ -293,7 +295,7 @@ For $m=2,3$ the same cabling identity without doubling reads
 \[
  V_{C_m(K)}-1
  =\frac{1-t^{m+1}}{1-t^2}(J_{m+1}(K)-1)
- -t\frac{1-t^{m-1}}{1-t^2}(J_{m-1}(K)-1).
+ -t^2\frac{1-t^{m-1}}{1-t^2}(J_{m-1}(K)-1).
 \]
 On Jones units the second term vanishes. Thus $\mathcal H_3$ or $\mathcal H_4$ supplies universal preservation under $C_2$ or $C_3$, respectively, and Theorem~\ref{iter} applies. Conversely full colored unity includes both colors. Finally $V_K=1$ implies $V_{D_1}=1$ and $J_n(D_1)=1$ forces $J_n(K)=1$ by the Laurent-unit argument. This proves the restriction to doubles.
 \end{proof}
