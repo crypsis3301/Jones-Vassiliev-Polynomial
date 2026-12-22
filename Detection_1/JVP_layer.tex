@@ -1,0 +1,1011 @@
+\documentclass[11pt,reqno,oneside]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype,fancyhdr,xcolor}
+\usepackage[a4paper,left=24mm,right=24mm,top=24mm,bottom=25mm,headheight=15pt,headsep=9mm,footskip=11mm]{geometry}
+\definecolor{ink}{HTML}{192F49}
+\definecolor{sea}{HTML}{006959}
+\usepackage[colorlinks=true,urlcolor=sea,linkcolor=sea,citecolor=sea,pdftitle={Single-layer unknot detection and central Jones constraints}]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\U}{\bigcirc}
+\newcommand{\R}{\mathbb Q[[h]]}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\SL}{\operatorname{sl}}
+\newcommand{\ord}{\operatorname{ord}_h}
+\newcommand{\repo}[2]{\href{https://github.com/crypsis3301/Jones-Vassiliev-Polynomial/blob/81e539e96cab90e079ebd9db2355e6c11b6eb760/#1}{#2}}
+\newcommand{\head}[1]{\par\medskip\noindent{\bfseries\color{ink}#1.}\enspace}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{sea} JONES--VASSILIEV POLYNOMIAL}
+\fancyhead[R]{\small\sffamily\color{ink} Research note \enspace / \enspace 22 December 2026}
+\fancyfoot[L]{\sffamily\footnotesize\repo{Detection_1/README.md}{Companion results at revision 81e539e}}
+\fancyfoot[R]{\sffamily\small\bfseries\color{ink}\thepage}
+\linespread{1.085}
+\setlength{\parskip}{3pt}
+\raggedbottom
+\newcommand{\F}{\mathbb F}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\supp}{\operatorname{supp}}
+\begin{document}
+\thispagestyle{fancy}
+\begin{center}
+{\sffamily\bfseries\LARGE\color{ink}Single-layer unknot detection\par}
+\vspace{4pt}
+{\sffamily\large What the central Jones polynomial forces on crossing switches}
+\end{center}
+\smallskip
+\section{Measurements and conclusions}
+A classical knot diagram $D$ has $n\ge5$ labelled crossings. Its
+\emph{center} is the unmodified diagram and $D^S$ switches exactly the
+labels in $S$. Write $V_\U=1$ and
+\[
+ f_D(S)=[h^2]V_{D^S}(e^h),\qquad p_D(S)=f_D(S)\bmod 5,\qquad
+ k=\lfloor(n-1)/2\rfloor .
+\]
+A \emph{profile} is the list of residues $p_D(S)$ for $|S|=k$,
+indexed by $S$. The distance between two profiles is their fraction
+of disagreements. Let $\mathcal U_n$ be the profiles of all labelled
+$n$-crossing diagrams of the unknot, allowing curls.
+
+\begin{theorem}\label{main}
+On the promise $V_D=1$, the distance $\delta(D)$ from the profile
+to $\mathcal U_n$ satisfies
+\[
+ \boxed{\quad D=\U\ \Longrightarrow\ \delta(D)=0,\qquad
+ D\ne\U\ \Longrightarrow\ \delta(D)\ge
+ \max\left\{\frac1{16},\frac14-O(1/n)\right\}.\quad}
+\]
+The constant in the error term is absolute. A universal choice of
+$O(n\log n)$ labelled sets on this single layer suffices to decide
+the unknot. Given the shadow, $O(n)$ sets suffice.
+\end{theorem}
+
+The same theorem holds with the weaker promise $f_D(\varnothing)=0$.
+Without a promise, a nonzero central quadratic coefficient already
+proves knottedness. The decoding may be exponential. Section~\ref{sec:limlayer}
+proves that $1/4$ is optimal for recovering the signed matrix. Sharpness
+for distinguishing a nontrivial Jones unit from the unknot would
+require the existence of such a knot.
+
+\head{What follows from the center alone}
+Sections~\ref{sec:twists}--\ref{sec:example} give an exact propagation
+theorem for odd twist boxes. The one identity $V_D=1$ forces further
+identities on a computable affine lattice. The associated twist counts
+must satisfy at least as many independent short linear relations as the
+larger inertia index of a symmetric matrix determined by the template.
+With at most one independent relation we prove $D=\U$. This uses the
+presentation to specify a class and requires no switched measurements.
+Proposition~\ref{ex} gives an infinite family passing the quadratic
+and determinant tests that this argument excludes.
+
+\head{What cannot be recovered}
+Even the full polynomial, the shadow and the writhe together cannot
+predict the individual profile with uniform agreement above $1/5$
+by any fixed margin. All examples proving this represent the unknot.
+They leave open whether the center alone decides membership in
+$\mathcal U_n$. Section~\ref{sec:layerlower} shows why a uniform
+sublinear nonadaptive decision procedure without the shadow would
+already settle the ordinary Jones unknot conjecture.
+
+\newpage
+\section{The signed cut and the topological input}\label{sec:cut}
+Let $A_{ij}$ indicate that the two crossings alternate in the cyclic
+Gauss word of the shadow, $A_{ii}=0$. For writhe signs $\eps_i$ put
+$B_{ij}=\eps_i\eps_j A_{ij}$. For any symmetric zero-diagonal array set
+\[
+ C_M(S)=\sum_{i\in S,\ j\notin S}M_{ij}.
+\]
+\begin{lemma}\label{cut}
+For every set $S$, $f_D(S)=f_D(\varnothing)+\tfrac32 C_B(S)$.
+For classical diagrams $B$ determines whether the knot is trivial.
+\end{lemma}
+\begin{proof}
+We include the argument from \cite{radius}. The Jones relation
+$V_+-V_-=(t^2-1)V_-+t(t^{1/2}-t^{-1/2})V_0$ at $t=e^h$ raises
+order by at least one for each crossing difference. The third
+difference of the quadratic coefficient is therefore zero. At two
+crossings the coefficient of the positive-minus-negative differences
+is $4-4-4+(-2)^{c-1}$, since one smoothing has two components and
+a $c$-component link has value $(-2)^{c-1}$ at one. Here the two
+oriented smoothings have $c=1$ for interlacing visits and $c=3$
+otherwise. The mixed switch difference is thus $-3B_{ij}$.
+Simultaneous sign reversal mirrors the diagram, preserving the
+quadratic coefficient. On signs its only nonconstant part is therefore
+$-\tfrac34\sum_{i<j}\eps_i\eps_j A_{ij}$, which gives the formula.
+Cuts have even size because each chord has even degree by plane parity
+(smooth that crossing and count intersections of two closed curves
+modulo two). Also $V_D'(1)=0$, so $f_D(S)$ is an integer.
+
+For the topological assertion recover $A=|B|$ and propagate signs on
+a spanning forest, up to reversal on each component. We recall why this
+suffices for reduced Khovanov homology over $\F_2$. For smoothing
+bits $b$ (zero oriented), put
+$H_b=\ker_{\F_2}(A+\operatorname{diag}b)$. Label the resolved circles
+by bits, with one marked circle labelled zero. The bit changes $x_i$
+along the original two visits to each crossing coincide. The change
+between visits is $(Ax)_i=b_i x_i$. Conversely integrating these
+changes from the marked arc gives the labels. Thus the chain space
+at $b$ is $\Lambda(H_b^*)$.
+
+Direct coordinate $i$ from zero to one at a positive crossing and
+backwards at a negative one. An edge merges or splits two circles.
+The smaller labelling space is the hyperplane $x_i=0$ in the larger,
+by identifying the two labels. For a merge take exterior restriction
+to the smaller space. For a split lift and wedge with the functional
+$x_i$. This is independent of the lift and in the circle basis gives
+the reduced Khovanov maps over $\F_2$. The complex factors over
+components of $A$. Reversing a component dualizes its factor since
+these maps are adjoint under the top exterior pairing. Consequently
+the total homology dimension $h_2(D)$ is determined by $B$.
+It is one precisely for the unknot by Kronheimer--Mrowka \cite{KM}
+and universal coefficients. See also \cite{Nik} for graph descriptions.
+\end{proof}
+
+\newpage
+\section{Separation on one layer}\label{sec:separate}
+\begin{lemma}\label{constant}
+Suppose $f_D(\varnothing)=0$. If all nonzero $B_{ij}$ have the same
+sign, then $B=0$.
+\end{lemma}
+\begin{proof}
+Make the shadow descending from a basepoint, and let $S$ be the
+switches from $D$ to this assignment. The descending knot is the
+unknot, so $C_B(S)=0$. Under the sign hypothesis this means $S$
+is a union of graph components. Move the basepoint past one visit.
+The two descending assignments differ only at the crossing visited.
+Their symmetric difference, a singleton, is a union of components. This works at every
+crossing, forcing the graph to be empty.
+\end{proof}
+
+\begin{proposition}\label{finite}
+Let $D,E$ have zero central quadratic coefficient and distinct
+signed matrices. On the layer $|S|=k$ their residues differ with
+probability at least
+\[
+ \frac{\binom{n-4}{k-2}}{\binom nk}
+ =\frac{k(k-1)(n-k)(n-k-1)}{n(n-1)(n-2)(n-3)}
+ \ \ge\ \frac1{16}.
+\]
+\end{proposition}
+\begin{proof}
+Let $M=B_D-B_E$ over $\F_5$. By Lemma~\ref{cut} disagreement is
+equivalent to $C_M(S)\ne0$. If there exist four distinct indices
+with $M_{ac}-M_{ad}-M_{bc}+M_{bd}\ne0$, choose any $k-2$ further
+labels. Complete to a $k$-set by taking one member of each of
+$(a,b),(c,d)$. The alternating sum of the four cuts is $-2$ times
+the contrast, so at least one cut is nonzero. Different choices of
+the other labels give disjoint tests. This proves the first bound.
+
+Otherwise for each $a,b$ the difference $M_{ai}-M_{bi}=c_{ab}$ is
+independent of $i\ne a,b$. Exchanging $b$ for $a$ changes the cut by
+$(n-2k)c_{ab}$. The multiplier is one or two. A nonzero difference
+therefore gives at least $\binom{n-2}{k-1}$ nonzero cuts.
+If all differences vanish the matrix is constant off the diagonal.
+Each entry has a unique integer lift in $[-2,2]$. A positive constant
+forces $B_D\ge0$ and $B_E\le0$ entrywise, and a negative constant
+reverses the inequalities. Both are impossible by Lemma~\ref{constant}.
+Zero contradicts distinctness. Substitution of $n=2r$ or $2r+1$
+gives the last inequality for $n\ge5$.
+\end{proof}
+
+\head{Why use a layer just below half?}
+When $n$ is even an array $M_{ij}=a_i+a_j$ off the diagonal with
+$\sum a_i=0$ has $C_M(S)=(n-2|S|)\sum_{i\in S}a_i$.
+This loss is real even on unknots. On the planar word $01231032$
+take signs $(+,-,+,+)$. Its first two crossings cancel in a bigon
+in the standard two-box picture, leaving curls. Its graph is
+$K_{2,2}$ and $a=(1,-1,0,0)$. Replacing a crossing of the second pair
+by an odd antiparallel twist gives $K_{2,n-2}$ for every even $n\ge4$,
+with all additional entries of $a$ zero. Every balanced cut agrees
+with the all-curl diagram despite different graphs.
+\newpage
+\section{The limiting separation constant}\label{sec:limlayer}
+\begin{theorem}\label{thm:limlayer}
+Let $k=\lfloor(n-1)/2\rfloor$ and let $M$ be a symmetric zero-diagonal
+matrix over $\mathbb F_5$. If $C_M$ is not identically zero on the layer
+$|S|=k$, then for a uniform set on that layer
+\[
+             \Pr(C_M(S)\ne0)\ \ge\ \frac14-O(1/n).
+\]
+The implied constant is absolute. The limiting constant is best possible
+for distinguishing signed matrices, even on diagrams of the unknot.
+\end{theorem}
+
+\begin{proof}
+We will use uniformly random bits subject to a prescribed total.
+For any fixed number of specified bits, their joint law differs from
+independent fair bits in total variation by $O(1/n)$ when the prescribed
+total differs from half the number of bits by $O(1)$. Indeed, in exposing
+them successively, each conditional success probability is
+$1/2+O(1/n)$. We use only bounded numbers of bits and bounded deviations.
+
+\head{Two estimates on the fair cube}
+A nonzero multilinear polynomial of degree at most $d$ is nonzero with
+probability at least $2^{-d}$. Freeze all variables outside a monomial
+of largest degree. Its coefficient survives, so at least one input
+on the remaining cube gives a nonzero value. For an affine form with
+at least three nonzero slopes the probability is at least $5/8$.
+Indeed two independent bits with nonzero coefficients over $\mathbb F_5$
+give a sum with at most one atom of mass $1/2$, and all others have mass
+at most $1/4$. Averaging two distinct translates bounds the largest
+atom by $3/8$.
+
+A quadratic with three vertex-disjoint nonzero mixed terms has nonzero
+probability at least $17/64$. Freeze the other variables. If only
+$16$ of the $64$ inputs gave nonzero values, take a variable $i$ in
+one of the three terms. Its difference between the two settings is a
+nonconstant affine form on the other five bits. At least half its
+values are nonzero, each requiring at least one nonzero endpoint.
+Equality forces the difference to vanish half the time, and whenever
+it vanishes both endpoints must be zero. By the affine estimate, the
+difference involves at most two variables. Set those variables to
+values making it zero. This makes the quadratic identically zero on
+the remaining cube, yet one of the three disjoint terms survives,
+a contradiction.
+
+\head{Many disjoint contrasts}
+A contrast on two disjoint pairs $(a,b),(c,d)$ is
+$M_{ac}-M_{ad}-M_{bc}+M_{bd}$. Suppose we have 40 nonzero contrasts
+with all 160 labels distinct. Call a contrast active if the set $S$
+contains exactly one label from each of its two pairs.
+With independent fair bits, the number active is binomial with parameters
+$40,1/4$. Its probability of being at least three is greater than
+$16/17$. The layer probability differs by $O(1/n)$.
+
+Condition on the counts in every pair and the bits outside the pairs.
+Each pair of count one has an independent fair choice. The cut is
+quadratic in these choices, with mixed coefficient $-2$ times the
+contrast on each active quadruple, up to signs from the ordering.
+If at least three are active, the $17/64$ estimate applies. Multiplying
+the two bounds gives the assertion.
+
+\newpage
+\head{An affine estimate on a layer}
+On $m=n-O(1)$ bits of weight $m/2+O(1)$, an affine form with two
+unequal coefficients is nonzero with probability at least $1/2-O(1/n)$.
+If there are 12 disjoint pairs of unequal coefficients, the probability
+that at least three pairs have count one is at least $4/5-O(1/n)$,
+using the binomial law with parameters $12,1/2$ on fair bits.
+Condition as before. The restricted affine form has at least three
+nonzero slopes, giving the bound by the $5/8$ estimate. Otherwise remove
+the endpoints of a maximal collection of such disjoint pairs. The
+remaining coefficients coincide. Subtract their common value times
+the fixed-weight equation to leave a nonconstant affine form in at most
+22 bits. The fair-cube bound and the total variation estimate apply.
+
+\head{Few disjoint contrasts}
+Take a maximal collection of disjoint nonzero contrasts. In the
+remaining case their labels form a set $T$ of size at most 156.
+On $R=[n]\setminus T$ the off-diagonal entries have the form
+$M_{ij}=a_i+a_j$. Indeed, relative to a fixed $o\in R$ the differences
+$M_{ij}-M_{oj}$ are independent of $j\notin\{i,o\}$.
+By symmetry $M_{ij}-M_{io}-M_{oj}$ is constant for distinct $i,j$
+outside $o$. Split that constant in half to obtain the stated form.
+
+Write $x$ for the bits on $T$, $y$ for those on $R$,
+$m=|R|$ and $r=k-\sum_{u\in T}x_u$. On $\sum_{i\in R}y_i=r$ the cut is
+\[
+ C_M(S)=c(x)+\sum_{i\in R} b_i(x)y_i,\qquad
+ b_i(x)=(m-2r)a_i+\sum_{u\in T} M_{iu}(1-2x_u).
+\]
+Indeed the internal cut on $R$ contributes
+$r\sum_{i\in R}a_i+(m-2r)\sum_{i\in R}a_i y_i$.
+Thus $c$ has degree at most two and each $b_i$ is affine in $x$.
+If some $b_i-b_j$ is nonzero as a function, it is nonzero with
+probability at least $1/2-O(1/n)$. For each such $x$ the conditional
+affine estimate gives another factor $1/2-O(1/n)$, uniformly in $x$.
+Otherwise all $b_i$ coincide with a common $b$. The cut is now
+$c(x)+rb(x)$, a nonzero quadratic or lower-degree function of a bounded
+number of bits. The fair-cube estimate finishes the proof of the bound.
+All these estimates are for large $n$, when every assignment on $T$
+is feasible.
+
+\head{Sharpness for recovering the matrix}
+Compare the descending diagram with Gauss word $01231032$ and signs
+$(+,-,-,+)$ to four isolated curls. The word has a spherical realization
+with these first-visit signs, as verified by the six faces of its
+rotation system. Its interlacement graph is the complete bipartite graph
+on $\{0,1\}$ and $\{2,3\}$. Pad both diagrams with $n-4$ isolated curls.
+The difference of cuts is $2(x_0-x_1)(x_2-x_3)$, with $x$ the membership
+bits. The probability of disagreement is exactly
+$4\binom{n-4}{k-2}/\binom nk\to1/4$. Both diagrams are unknots, so this
+example makes no claim of sharpness for separation of knot types.
+\end{proof}
+\newpage
+\section{Decoding, query counts and a central target}\label{sec:queries}
+\begin{proof}[Proof of Theorem~\ref{main}]
+By Lemma~\ref{cut}, a nontrivial diagram has a different signed
+matrix from every unknot diagram. Proposition~\ref{finite} and
+Theorem~\ref{thm:limlayer} apply to every such pair. For the unknot
+its own profile gives distance zero.
+
+There are at most $N=2^n(2n)!$ possible labelled signed matrices by
+counting words and signs. For $m$ independent uniform sets on the
+layer, the probability that some two different realizable matrices
+with zero central coefficient agree on all the samples is at most
+\[
+                  N^2(15/16)^m\le N^2e^{-m/16}.
+\]
+Thus $m\ge16(2\log N+\log(1/\eta))$ suffices for failure probability
+at most $\eta$, with $0<\eta<1$. In particular a single fixed list
+exists that works simultaneously for every diagram of this size.
+If the shadow is given, use $N=2^n$ for that shadow. These estimates
+refer to the number of measurements. One can enumerate spherical
+rotation systems on labelled words, retain the classical diagrams
+with zero central coefficient, and use Lemma~\ref{cut} on a matching
+candidate. No running-time efficiency is claimed.
+\end{proof}
+
+\head{Stability}
+For any $0<\tau<1/4$, sufficiently large $n$ give distance at
+least $\tau$ for every pair of distinct profiles under the promise.
+On the full layer, a fraction of errors below $\tau/2$ is
+correctable by nearest-profile decoding. The same conclusion with any
+smaller constant holds on $O_\tau(n\log n)$ sampled positions by
+Hoeffding's inequality and a union bound over pairs.
+
+\head{What a central proof must show}
+For $0<\alpha<1/4$ consider the following assertion for all large $n$.
+Every $n$-crossing $D$ with $V_D=1$ admits some labelled unknot
+diagram $E$ on $n$ crossings such that
+\[
+                    \Pr_{|S|=k}(p_D(S)=p_E(S))>1-\alpha .
+\]
+This is equivalent to ordinary Jones unknot detection. The forward
+direction follows from the gap, padding a putative counterexample
+with curls to reach arbitrarily large $n$. The reverse takes $E=D$.
+Even an infinite set of sizes on which this assertion holds would
+suffice. Importantly the quantifier is existence of a matching
+unknot profile. Producing the particular profile of a diagram from
+its central polynomial is much stronger and fails in
+Sections~\ref{sec:layerfibers}--\ref{sec:prediction}.
+
+\head{Why one known resolution does not suffice}
+The descending resolution gives a specific unknot on the same shadow,
+but two unknot resolutions themselves can be far apart. The next
+sections instead propagate the central identity by separating
+exponents in a two-strand twist expansion.
+\newpage
+\section{Identities forced by the central polynomial}\label{sec:twists}
+Take a classical one-component shadow with $r$ crossings. At each
+crossing replace the crossing by an oriented two-strand box with odd
+signed writhe $2m_i+1$, with $m\in\Z^r$. The template specifies which
+pair of opposite sides the strands run between. Let $b_i=1$ for
+parallel traversal and $b_i=0$ for antiparallel traversal.
+Write $D(m)$ for the resulting knot. A sequence of mixed signs in a
+box reduces by Reidemeister II to its signed writhe. We allow such
+unreduced presentations when considering switches. Let $A$ be the
+interlacement matrix of the original $r$ crossings and set
+\[
+ H=A+\operatorname{diag}b,\qquad
+ \mathcal L=\{0\}\cup\prod_{i=1}^r\{b_i,b_i+2\}.
+\]
+All ranks and orthogonality in the twist argument are over $\RR$.
+Define the space of short relations at $m$ by
+\[
+ \mathcal R_m=\operatorname{span}
+ \{d\in\mathcal L-\mathcal L: |d\cdot m|\le6r\},\qquad
+ W_m=\mathcal R_m^\perp .
+\]
+The normals have entries in $[-3,3]\cap\Z$.
+Let $\nu(H)=\max(n_+(H),n_-(H))$, where $n_\pm$ count strictly
+positive and strictly negative eigenvalues, respectively.
+
+\begin{theorem}\label{central}
+Suppose $V_{D(m)}=1$. Then
+\[
+ \boxed{\quad V_{D(m+v)}=1\quad(v\in W_m\cap\Z^r),\qquad
+                H|_{W_m\times W_m}=0.\quad}
+\]
+In particular $\dim\mathcal R_m\ge\nu(H)$.
+If $\dim\mathcal R_m\le1$ or $\nu(H)\le1$, the knot is the unknot.
+\end{theorem}
+
+\head{Direct consequences on the layer}
+Let $S$ be any set of crossings of the original expanded diagram.
+Write $s_i(S)$ for the sum of their initial writhe signs in box $i$.
+Switching $S$ changes $m$ to $m-s(S)$. Hence the original polynomial
+one forces $V_{D(m)^S}=1$ whenever $s(S)\in W_m$, including for
+$|S|=k$. No measurements are needed on those diagrams. The criterion
+can force an entire polynomial, beyond its quadratic residue.
+It does not guarantee that enough of the layer lies in this set.
+
+For example, close a two-braid with five successive boxes of signed
+lengths $(2N+1,-2N-1,1,1,-1)$, $N>40$. Its central polynomial is one.
+The direction $(1,-1,0,0,0)$ belongs to $W_m$ because a normal with
+unequal first two entries has absolute pairing at least $N-6>30$.
+The $k=2N+2$ layer thus contains at least
+$\binom{2N+1}{N+1}^2$ forced units, by switching $N+1$ crossings
+in each long box. This example illustrates propagation on a known
+unknot. The theorem itself does not assume a knot type.
+
+\newpage
+\section{How exponent cancellation constrains the twists}\label{sec:exponents}
+\begin{lemma}\label{expansion}
+There are integral Laurent polynomials $P_a$ independent of $m$ such
+that, with $\mathcal A=\prod_i\{b_i,b_i+2\}$,
+\[
+ (t^2-1)^r V_{D(m)}(t)=\sum_{a\in\mathcal A} P_a(t)t^{a\cdot m},
+ \qquad \supp(P_a)\subseteq[-3r/2,9r/2].
+\]
+\end{lemma}
+\begin{proof}
+Here are the normalization details for the two-strand twist expansion
+(cf.\ \cite{CK}). Write $t=v^{-4}$, $\Delta=-v^2-v^{-2}$, and let
+$I,e$ be the through and turnback diagrams with $e^2=\Delta e$.
+A positive oriented crossing including the writhe factor has operator
+$-v^{-3}(vI+v^{-1}e)$ for parallel travel. For opposite travel
+interchange $v,v^{-1}$ inside the parentheses. On the complementary
+idempotents $I-e/\Delta$ and $e/\Delta$, the squared eigenvalues are
+$t,t^3$ in the first case and $t^2,1$ in the second. The negative
+crossing is the inverse. Thus changing $m_i$ gives two powers with
+exponents $b_i$ and $b_i+2$.
+
+If $U_0,U_{-1}$ denote evaluations at $m_i=0,-1$ with the other
+variables held fixed, the two coefficients, after multiplying by
+$t^2-1$, are
+\[
+                t^{b_i+2}U_{-1}-U_0,\qquad
+                t^2U_0-t^{b_i+2}U_{-1}.
+\]
+Tensor this two-point interpolation over the sites. Each starting
+diagram has $r$ crossings. Every smoothing has at most $r+1$ circles
+by successively smoothing a single original component. The bracket
+power, loop factors and writhe correction give absolute $v$-exponent
+at most $r+2r+3r=6r$. The interpolation shifts the $t$-exponent by
+between zero and $3r$, as claimed.
+\end{proof}
+
+\begin{proof}[Proof of propagation in Theorem~\ref{central}]
+Subtract $(t^2-1)^r$ from the expansion, combining it with the row of
+slope zero if present. Each row has the same support bound. At $m$,
+two monomials $c\,t^{j+a\cdot m}$ and $c'\,t^{j'+a'\cdot m}$ can
+meet only if $|(a-a')\cdot m|\le6r$. Such exponents remain equal
+under every displacement $v\in W_m$. The monomials at each exponent
+sum to zero at $m$ and stay together after displacement. This proves
+the identity for every integral point in the stated affine space.
+\end{proof}
+
+\head{Exact description}
+In fact the unit locus is a finite union of intersections of integer
+affine hyperplanes with $\Z^r$. Expand the cleared difference and
+partition its monomials into groups whose scalar coefficients sum
+to zero. For each such partition require equality of exponents within
+every group. These equations suffice even if several groups merge.
+Conversely a unit gives a partition by its actual exponents.
+This observation imposes no torsion or genericity assumption on $t$.
+
+\newpage
+\section{The quadratic coefficient and the exceptional locus}\label{sec:inert}
+\begin{lemma}\label{hess}
+Write $F(m)=[h^2]V_{D(m)}(e^h)$. It is a polynomial of total degree
+at most two in $m$ and its Hessian is $-3H$.
+\end{lemma}
+\begin{proof}
+For a forward difference in box $i$, use a representative of the
+larger writhe with a marked positive crossing. Switching this crossing
+subtracts two from the writhe, realizing the lower endpoint. Several
+differences, including repeated ones, use distinct marked positives,
+adding cancelling pairs if needed. The skein relation makes every
+third difference zero. Mixed second differences equal $-3$ times the
+interlacement of the two marked crossings by Lemma~\ref{cut}.
+Between distinct boxes it is $A_{ij}$. Within a box the two visits
+run through the crossings in the same order for parallel strands
+and reverse order for antiparallel strands. Thus the diagonal second
+differences are $-3b_i$. Equivalently $F(m)+\tfrac32 m^t Hm$ has
+zero second differences and hence is affine on the integer lattice.
+\end{proof}
+
+\begin{proof}[Proof of the inertia bound in Theorem~\ref{central}]
+For $v,w\in W_m\cap\Z^r$ the central identity propagates to
+$m,m+v,m+w,m+v+w$. The mixed difference of $F$ is zero there, so
+$v^tHw=0$. Integral vectors span $W_m$ because its defining equations
+are rational. This proves the asserted restriction of the form.
+A totally isotropic subspace meets every positive or negative definite
+subspace only at zero. The codimension bound follows.
+\end{proof}
+
+\begin{corollary}\label{count}
+Let $M_i$ be independent integer-valued twists with maximum atom
+at most $p$ each. Set $J=|\mathcal L-\mathcal L|\le3^r+2^{r+1}+1$.
+Then
+\[
+ \Pr(V_{D(M)}=1)\ \le\
+ \min\{1,\ [J(12r+1)p]^{\nu(H)}\}.
+\]
+For the event $V_{D(M)}=1,\ D(M)\ne\U$, the bound is zero if
+$\nu(H)\le1$. For a fixed template with $\nu(H)\ge2$ the latter
+probability is $O_r(L^{-\nu(H)/2})$ under independent fair signs
+on odd boxes of lengths at least $L$, and $O_r(L^{-\nu(H)})$
+for independent twists uniform in $[-L,L]\cap\Z$.
+\end{corollary}
+\begin{proof}
+A unit requires $\nu(H)$ independent normals from $\mathcal L-\mathcal L$
+and each right side is an integer in $[-6r,6r]$. For any such system
+fix all variables except a nonsingular set of pivot columns. The
+remaining variables have at most one possible solution, of conditional
+probability at most $p^{\nu(H)}$. Sum over choices. The fair-sign
+model has $M_i$ equal to a shifted binomial of maximal mass
+$O(L^{-1/2})$. The zero assertion follows in the next section.
+\end{proof}
+This bounds the unconditional probability of a false positive for the
+ordinary Jones test in these models. Conditioning on polynomial one
+would require a lower bound on the size of that event.
+
+\newpage
+\section{When the center forces the unknot}\label{sec:testing}
+We finish Theorem~\ref{central} with a geometric classification. The
+condition $\nu(H)\le1$ is equivalent to having at most one positive
+and at most one negative eigenvalue, with no bound on the nullity.
+
+\begin{lemma}\label{form}
+If $\nu(H)\le1$, discard isolated vertices in the expanded diagram's
+interlacement graph. The rest is empty, a clique, a complete bipartite
+graph, or a clique joined to an independent set.
+\end{lemma}
+\begin{proof}
+First work on the template. $H$ is a symmetric zero-one matrix.
+A nonzero rank-one example is positive semidefinite and is an all-ones
+block with zero rows outside. In rank two write
+$H=uv^t+vu^t$ using its positive and negative eigenvectors. If every
+diagonal entry is zero, each nonzero row is of type $u_i\ne0,v_i=0$
+or of the other type. Opposite types have entry one and like types
+entry zero.
+
+If some diagonal entries are one, the corresponding rows satisfy
+$u_i v_i=1/2$. For two such indices the off-diagonal entry is
+$(u_i/u_j+u_j/u_i)/2$. Its only possible value is one, forcing
+$u_i=u_j$. Thus these vertices form a clique. Every remaining
+nonzero row joins the whole clique since its single nonzero coordinate
+pairs nontrivially with it. There cannot be two remaining types,
+since two vertices of opposite types would have mutual entry two
+by the normalization on the clique.
+Now expand each vertex into the crossings in its box. A looped
+vertex becomes a clique and an unlooped vertex an independent set,
+with all external adjacencies unchanged. This retains the classification.
+\end{proof}
+
+\begin{lemma}\label{det}
+For any classical knot diagram with a graph of Lemma~\ref{form},
+$|V(-1)|=1$ implies the unknot.
+\end{lemma}
+\begin{proof}
+Ignore isolated chords, which are nugatory. In a two-part graph
+denote the part sizes by $a,d>0$ and their writhe sums by $X,Y$.
+In the split case the first part is the clique. Plane parity gives
+the restrictions below. For a clique alone let $X$ be its writhe.
+\[
+\begin{array}{c|c|c}
+\text{graph}&\text{sizes}&|V(-1)|\\ \hline
+\text{clique}&a\text{ odd}&|X|\\
+\text{complete bipartite}&a,d\text{ even}&|1-XY|\\
+\text{clique joined to an independent set}&a\text{ even},\ d\text{ odd}
+  &|1+XY|
+\end{array}
+\]
+To see the last column take the bracket at $v=e^{\pi i/4}$, so
+$t=-1$ and the loop factor is zero. A smoothing $s$ contributes just
+when $A_{\rm exp}+\operatorname{diag}s$ is nonsingular over $\F_2$
+by the circle count of Section~\ref{sec:cut}. Its weight, up to the
+common unit phase, is $v^{\sum\eps_i(1-2s_i)}$.
+
+\newpage
+In the two-part cases start with $s=1$ on independent parts and
+$s=0$ on a clique part. The matrix is a diagonal matrix with all
+diagonals one plus the off-block all-ones rectangles and, in the
+split case, the full all-ones square on the clique. A flip changes
+one entry of the diagonal matrix to zero. Two flips in a part give
+identical rows. With at most one per part, the only nonsingular
+choices are no flips and one in each part.
+
+For details, let $\alpha,\beta$ be the sums of the kernel vector on
+the parts and let $e=1$ in the split case, zero otherwise. The
+coordinates on unflipped rows have values $e\alpha+\beta$ and
+$\alpha$, respectively. A flipped row forces its corresponding value
+to vanish and leaves its coordinate free. With no flips, $a$ even
+forces $\alpha=0$ and hence $\beta=0$. With both parts flipped
+$\alpha=\beta=0$ and both free coordinates must vanish. With only
+the first flipped, take $\alpha=1$, $\beta=d\bmod2=e$ and set the
+free coordinate to one. With only the second flipped take $\alpha=0$,
+$\beta=1$ and the free coordinate one. This proves the test.
+
+A flip in an independent part multiplies the weight by $i\eps_j$,
+and in a clique part by $-i\eps_j$. Summing the contributions gives
+the two displayed formulas. For a single odd clique the matrix is
+the all-ones square plus a diagonal with ones except at the flipped
+positions. It is nonsingular exactly at one flip, giving $|X|$.
+
+\head{Realizing the reductions}
+A signed graph determines the unknot predicate by Lemma~\ref{cut}.
+Thus we may realize the graph on a convenient shadow and assign the
+signs in any order within each part, relabelling accordingly.
+An odd clique is the shadow of the closed two-braid. Opposite signs
+cancel until only one crossing is left when $|X|=1$.
+
+For the complete bipartite case start with the two antiparallel
+bigons in the $K_{2,2}$ shadow of Section~\ref{sec:separate}.
+Enlarge the two twist regions to even sizes $a,d$ by inserting pairs.
+Each added crossing is an independent twin of the corresponding
+part. Since $X,Y$ are even, $|1-XY|=1$ forces $XY=0$. Cancel the
+zero-sum twist region. The remaining chords are isolated, giving an
+unknot.
+
+For the split case take the closed three-crossing two-braid. Replace
+one crossing by an odd antiparallel box of size $d$, leaving the other
+two as a single parallel twist region enlarged to even size $a$.
+All $a$ clique crossings interlace each other and all $d$ other
+crossings. If $X=0$, cancellation again leaves isolated chords.
+Otherwise $|1+XY|=1$ gives $XY=-2$, whence $|X|=2,\ |Y|=1$.
+Cancel down to the original three-crossing shadow. Its exponent sum
+is $X+Y=\pm1$, giving the unknot. The empty graph consists entirely
+of nugatory crossings.
+\end{proof}
+
+\begin{proof}[Conclusion of Theorem~\ref{central}]
+The inertia bound handles $\dim\mathcal R_m\le1$ by reducing it to
+$\nu(H)\le1$. Apply Lemmas~\ref{form} and~\ref{det}. Thus a
+nontrivial Jones unit would require at least two independent short
+relations in \emph{every} odd-box presentation.
+\end{proof}
+
+\newpage
+\section{A test with a genuine exponent collision}\label{sec:example}
+A test requiring all exponents to be well separated can fail even
+when the central propagation theorem works. Start with the
+three-crossing trefoil shadow, putting an antiparallel odd box at
+each crossing. For an integer $j\ge10$ take the signed lengths and
+the corresponding parameter vector
+\[
+ (p,q,s)=(2j+1,\,2j^2-1,\,1-2j),\qquad m=(j,j^2-1,-j).
+\]
+
+\begin{proposition}\label{ex}
+These knots have $[h^2]V(e^h)=0$ and $|V(-1)|=1$, but $V\ne1$.
+The central exclusion uses no measurements on switched diagrams.
+\end{proposition}
+\begin{proof}
+The expanded graph is complete tripartite, with the three boxes as
+independent parts. In the quadratic sign polynomial the pair
+contribution is $-\tfrac34(pq+ps+qs)$. A choice of signs summing to
+$(1,1,-1)$ in the respective boxes reduces to the unknot by pair
+cancellation. This fixes the constant term of the sign polynomial,
+so the quadratic coefficient is $-\tfrac34(1+pq+ps+qs)=0$.
+
+For the determinant start with smoothing one everywhere as in
+Lemma~\ref{det}. At most one flip per part is possible for
+nonsingularity. The three unflipped part sizes are odd before any
+flips. With no flips each part sum equals the sum of the other two,
+so the matrix is singular. With one flip, call the affected part
+the first. The sums $(0,1,1)$ give a nonzero kernel vector, taking
+the flipped coordinate zero and setting all other coordinates to the
+sum of the other two parts. With two flips the equations for the
+flipped rows force all three sums equal. The unflipped part then
+has zero sum, and every coordinate vanishes. With three flips a
+nonzero kernel vector has a one at each flipped row and zeros
+elsewhere. Thus exactly two parts must be flipped. Each pair
+contributes minus the product of its two signs up to a common phase.
+The magnitude is $|pq+ps+qs|=1$.
+
+On the other hand $b=0$ and the normals have entries $0,\pm2$.
+For $j\ge10$, $j^2-1-2j>9$. Hence $|d\cdot m|\le18$ forces
+$d_2=0$ and $d_1=d_3$. The relation space is exactly the line
+spanned by $(1,0,1)$. The matrix $H$ has zero diagonal and ones
+elsewhere, with eigenvalues $2,-1,-1$. Theorem~\ref{central}
+requires two independent relations and rules out $V=1$.
+\end{proof}
+
+\head{A direct certificate}
+One may avoid computing eigenvalues. The vector $v=(1,0,-1)$
+is orthogonal to every short relation and $v^tHv=-2$.
+Propagation from a unit would force the quadratic coefficient to
+vanish at $m-v,m,m+v$, in conflict with the second difference six.
+The script \texttt{JVP\_layer\_twists.py} implements this obstruction
+in rational arithmetic and checks the cleared polynomial as well.
+\newpage
+\section{How much information is lost at the center?}\label{sec:layerfibers}
+
+The entire central polynomial, even together with the labelled shadow
+and writhe, need not determine the layer responses. Here the
+\emph{profile} means the function $S\mapsto p_D(S)$ on the prescribed
+layer. Two profiles are considered equivalent under relabelling if a
+permutation of the crossing labels takes one to the other.
+
+\begin{theorem}\label{thm:layerfibers}
+For $n=6r+2$, $r\ge1$, a single reduced shadow has at least $2\cdot6^r$
+distinct labelled profiles of unknot diagrams. At least $6^r/n$
+remain inequivalent under arbitrary relabelling. Fixing writhe two
+still gives at least $6^r/(2n)$ inequivalent profiles.
+\end{theorem}
+
+\begin{proof}
+Use the closure of the alternating sequence of braid generators
+$(ab)^{3r+1}$ on three strands, where $a=\sigma_1$ and $b=\sigma_2$.
+We assign exponents $\pm1$ to these positions. Break the first $6r$
+positions into blocks of six. In each block use signs
+\[
+ (x,y,z,-x,-y,-z),\qquad x=y=z\quad\text{or}\quad x=-z .
+\]
+All six choices give the identity braid. Indeed
+$a^xb^ya^z=b^za^yb^x$ follows from the braid relation, its inverse
+and the mixed relation $aba^{-1}=b^{-1}ab$ with its inverse and
+the interchange of generators. The last two signs are arbitrary.
+The closure of $a^{\pm1}b^{\pm1}$ is the unknot by two
+destabilizations. This gives $4\cdot6^r$ assignments, or $6^r$
+with both last signs positive.
+
+Number the crossings modulo $n$ in braid order starting at zero.
+Following the left strand through repeated copies of the closed
+braid meets labels $3j,3j+1$ and skips $3j+2$, for $0\le j<n$.
+Since $t=2r+1$ satisfies $3t\equiv1\pmod n$, multiplication of the
+labels by $t$ gives the cyclic Gauss word $(j,j+t)_{j\in\Z/n\Z}$.
+The interval between the second entry of pair $-t$ and the first entry
+of pair zero contains just the pairs $-t+1,\ldots,-1$. Their labels
+are $\pm1,\ldots,\pm 2r$, each once. Thus the interlacement graph
+joins precisely the labels at cyclic distance at most $2r$.
+It is connected, so there is no nugatory crossing or proper
+connected-sum cut separating nonempty sets of crossings.
+
+In the complementary graph each open neighborhood is an interval of
+$2r+1$ consecutive labels. Among distinct vertices the pairs with
+largest common neighborhood are exactly cyclic neighbors. Thus
+automorphisms preserve the cycle, and the full group is dihedral
+of order $2n$. On this connected graph, the signed matrix recovers
+the signs up to simultaneous reversal. By single-layer separation
+distinct such matrices give distinct profiles, also after permuting
+labels. Hence at most $4n$ assignments can contribute to one
+equivalence class. For writhe two, simultaneous reversal has
+writhe minus two, leaving at most $2n$ assignments per class.
+\end{proof}
+
+\head{Scope of the obstruction}
+All these diagrams have the same knot type. Their distance to the set
+of unknot profiles is zero. The count obstructs reconstructing the
+profile itself, while leaving open a decision argument that uses only
+the central Jones polynomial.
+
+\newpage
+\section{Moments and the cost of profile recovery}\label{sec:layercost}
+
+\head{A mean determined by the shadow}
+Let $\mu$ denote the average of the integer coefficient $f_D(S)$ over
+all $2^n$ switch sets. This average depends only on the shadow. If
+$V_D=1$, the signed cut formula and $f_D(\varnothing)=0$ give
+\[
+ \mu=\tfrac34\sum_{i<j}B_{ij},\qquad
+ \mathbb E_{|S|=k} f_D(S)=\frac{4k(n-k)}{n(n-1)}\,\mu .
+\]
+Indeed the probability that a fixed edge crosses the cut is $1/2$
+on the full cube and $2k(n-k)/(n(n-1))$ on the layer.
+
+\head{The second moment can change}
+For $r=1$ consider the eight-crossing shadow in
+Theorem~\ref{thm:layerfibers}. Both displayed assignments have writhe
+two and represent the unknot. The middle five columns count residues
+of $f_D(S)$ modulo five over the $56$ triples. The last two columns
+use the integer values before reduction.
+\[
+\begin{array}{c|rrrrr|rr}
+ \text{signs in braid order}&0&1&2&3&4&
+       \sum_S f_D(S)&\sum_S f_D(S)^2\\ \hline
+ {-}{-}{-}{+}{+}{+}{+}{+}&16&0&19&2&19&-180&1098\\
+ {-}{-}{+}{+}{+}{-}{+}{+}&18&0&18&1&19&-180&1080
+\end{array}
+\]
+These counts follow by summing the signed cut over the triples,
+with edges given by differences $\pm2,\pm3$ modulo eight in braid
+order. The script \texttt{JVP\_layer\_fibers.py} checks them
+independently via the Kauffman bracket. Even the unordered histogram
+is therefore undetermined.
+
+\begin{proposition}\label{prop:layercost}
+With the central polynomial given, exact recovery of the full
+labelled profile from mod-five queries requires $\Omega(n\log n)$
+queries in the worst case without the shadow, and $\Omega(n)$
+with the labelled shadow. These bounds allow adaptive queries and
+hold even when all inputs are unknot diagrams.
+\end{proposition}
+\begin{proof}
+A depth-$q$ decision tree has at most $5^q$ leaves. When the shadow is
+unknown, relabelling just one unknot diagram in
+Theorem~\ref{thm:layerfibers} gives at least $n!/(2n)$ distinct
+labelled matrices since its unsigned automorphism group has size
+$2n$. When the labelled shadow is supplied, the same theorem gives
+at least $2\cdot6^r$ different matrices on that shadow. For arbitrary
+large $n$ use the largest $6r+2\le n$ and add at most five curls at
+fixed labels. The original matrices remain distinct, and separation
+on the layer of the new size still applies. Taking logarithms gives
+both bounds.
+\end{proof}
+
+For odd $n$, the closure of a two-braid with exponent sum one gives
+a particularly simple family on a fixed shadow. Every pair interlaces,
+so the $\binom{n}{(n+1)/2}$ choices of positive positions give
+distinct signed matrices. Thus at least $n-O(\log n)$ bits of the signing
+may be needed for full profile recovery. These counting arguments
+give no lower bound on the cost of deciding just the knot type.
+\newpage
+\section{The central polynomial cannot predict the layer}\label{sec:prediction}
+
+For a diagram $D$ let $p_D(S)=f_D(S)\bmod 5$ on the uniform layer
+$|S|=k=\lfloor(n-1)/2\rfloor$. A predictor is any function on this
+layer with values in $\mathbb F_5$. Agreement means the fraction of sets
+on which two functions coincide.
+
+\begin{theorem}\label{thm:predict}
+For $n=3m$ there is a fixed labelled reduced shadow with
+$\exp(\Omega(m))$ unknot resolutions of the same writhe whose pairwise
+agreements are $1/5+O(e^{-cm})$ for some $c>0$. For fixed $a>0$ and
+all large $m$, each predictor agrees with at most $2/a^2$ of these
+profiles on a fraction at least $1/5+a$. Thus even a list of
+$\exp(o(n))$ predictors based on the shadow, writhe and entire central
+polynomial cannot beat chance by a fixed amount on every resolution.
+\end{theorem}
+
+\begin{proof}
+Join $m$ copies of the three-crossing closed two-braid shadow by
+connected sum. Every chord interlaces two others. Choose the unique
+negative crossing in each block according to $x\in\{1,2,3\}^m$.
+Each block closes to the unknot and the writhe is $m$ in total.
+After switching, the block is still an unknot unless all signs agree,
+when it is a trefoil of either hand with quadratic coefficient $-3$.
+By additivity, writing $S_i$ for the local switch set,
+\[
+ p_x(S)=-3\sum_{i=1}^m {\bf1}
+ \{S_i=\{x_i\}\ \text{or}\ S_i=\{1,2,3\}\setminus\{x_i\}\}\pmod5 .
+\]
+
+If $x,y$ differ in $d$ blocks, set $\omega=e^{2\pi i/5}$. For each
+$t=1,2,3,4$ the moment $\mathbb E_S\omega^{t(p_x-p_y)}$ is
+\[
+ \frac{[z^k](1+z)^{3(m-d)}
+ \big[1+(1+2\cos(6\pi t/5))(z+z^2)+z^3\big]^d}{\binom{3m}{k}}.
+\]
+Indeed, in a differing block each switch size one or two yields the
+three differences $0,\pm3$ once each. The sum of absolute coefficients
+of the bracket is at most $2+2\varphi$ where
+$\varphi=(1+\sqrt5)/2$. Character orthogonality bounds the absolute
+deviation of agreement from $1/5$ by
+\[
+ \frac45\frac{2^{3m}}{\binom{3m}{k}}
+       \left(\frac{1+\varphi}{4}\right)^d .
+\]
+Greedily choose words at distance at least $m/4$. Each choice removes
+at most $\sum_{j\le m/4}\binom mj2^j\le 2^{5m/4}$ words, leaving a
+family of size at least $(3/2^{5/4})^m$. The deviation bound on this
+family is $\varepsilon_m=O(e^{-cm})$ by the central binomial estimate.
+
+Map any profile $p$ to $u_p(S)=e_{p(S)}-\mathbf1/5$ in $\mathbb R^5$.
+The averaged inner product is agreement minus $1/5$, with squared norm
+$4/5$. If a predictor achieves the stated agreement with $L$ profiles,
+pair its vector with their sum. Cauchy--Schwarz gives
+$a^2L^2\le(4/5)((4/5)L+\varepsilon_m L^2)$, proving the claim.
+\end{proof}
+All examples represent the unknot. The obstruction concerns recovery
+of a particular profile. Membership in the set of unknot profiles
+remains a distinct question.
+\newpage
+\section{A conditional linear lower bound for queries}\label{sec:layerlower}
+
+Here an algorithm has the number of labelled crossings, the central
+Jones polynomial and access to the oracle $S\mapsto f_D(S)\bmod5$.
+It receives no shadow. Nonadaptive queries are fixed before seeing
+the answers, possibly using private randomness.
+
+\begin{theorem}\label{thm:layerlower}
+If a nontrivial knot $K$ with $V_K=1$ exists, distinguishing its diagrams
+from unknot diagrams with success probability at least $2/3$ on every
+input requires $\Omega_K(n)$ nonadaptive queries. This lower bound holds
+even if switch sets of arbitrary sizes are allowed.
+\end{theorem}
+
+\begin{proof}
+Fix an $s$-crossing diagram of $K$, $s\ge3$, and write
+$b=\binom{s}{2}$. On $s$ labels choose a random unknot uniformly from
+$M=1+3\binom{s}{3}$ diagrams. One has only curls. The others use the
+closed three-crossing two-braid with exactly one negative crossing on
+any triple of labels, in any of the three negative positions, and curls
+elsewhere. Their signed edge vectors $X\in\mathbb F_5^b$ include zero
+and span the space. Indeed on each triple the three rows are permutations
+of $(1,-1,-1)$ with determinant $\pm4$.
+
+Use $L=\lfloor n/s\rfloor$ independent blocks of this kind in connected
+sum, padding with curls. For the alternative input, replace a uniform
+random block by the fixed diagram of $K$, with edge vector $x_*$. Both
+inputs have central polynomial one. For a fixed list of $q$ queries
+the null answer vector has the form
+\[
+                Y=\sum_{i=1}^L A_iX_i\in\mathbb F_5^q
+\]
+by the signed cut formula applied to the individual blocks. The same
+matrices apply to the alternative since each query selects fixed labels.
+
+Write $P$ for the law of $Y$, $R_i$ for the law of the sum without block
+$i$ and $\tau_v$ for translation by $v$. With natural logarithms put
+$I_i=I(X_i;Y)$. For every support point $x$, Pinsker's inequality gives
+\[
+ d_{\rm TV}(P,\tau_{A_i x}R_i)\le \sqrt{M I_i/2}=:e_i ,
+\]
+since $I_i$ is the average relative entropy of the conditional laws
+against $P$. Taking $x=0$ and using the triangle inequality bounds
+$d_{\rm TV}(R_i,\tau_{A_i x}R_i)$ by $2e_i$. Express $x_*$ as a sum of
+at most $4b$ support points using a basis over $\mathbb F_5$.
+Translation invariance and telescoping bound
+$d_{\rm TV}(P,\tau_{A_i x_*}R_i)$ by $(1+8b)e_i$.
+
+Independence and subadditivity of conditional entropy give
+$\sum_i I_i\le I((X_i)_i;Y)\le q\log5$. For the law $P_*$ of the
+alternative answers, convexity and Cauchy--Schwarz now yield
+\[
+ d_{\rm TV}(P,P_*)\le (1+8b)\sqrt{\frac{Mq\log5}{2L}}.
+\]
+The bound persists with the random seed included by averaging over
+seeds. A successful test must separate the two acceptance probabilities
+by at least $1/3$, forcing $q\ge 2L/(9M(1+8b)^2\log5)$.
+\end{proof}
+
+Thus a uniformly successful sublinear nonadaptive algorithm in this
+model would prove ordinary Jones unknot detection. If detection holds,
+the central polynomial alone suffices.
+\newpage
+\section{Decision, recovery and the remaining gap}
+\head{A direct adaptive bound for zero error}
+The connected-sum argument has another consequence when any number
+of copies of a hypothetical counterexample $K$ is allowed. On each
+of $L$ blocks of $s$ crossings use either only curls or a copy of $K$,
+as selected by $z_i\in\{0,1\}$. Every center has polynomial one.
+By additivity every queried residue is a homogeneous linear form in
+$z$ over $\F_5$. By genus additivity only the all-zero vector is
+the unknot. Follow a deterministic adaptive algorithm on the zero
+input. If this takes $q$ queries with forms $\ell_1,\ldots,\ell_q$,
+then on the entire Boolean cube
+\[
+             \prod_{j=1}^q(1-\ell_j(z)^4)=\prod_{i=1}^L(1-z_i).
+\]
+Indeed the transcripts stay zero exactly when every form vanishes.
+The right side has unique multilinear representative of degree $L$,
+whereas the left has degree at most $4q$ after multilinearization.
+Thus $4q\ge L$. This argument does not give the randomized adaptive
+lower bound.
+
+\head{Status}
+The layer measurements certify the unknot using extra diagrams.
+The twist theorem uses the full central polynomial and an a priori
+description of the diagram. Its propagation can become vacuous
+when $\mathcal R_m=\RR^r$, for instance with every box a single
+crossing. The prediction obstruction is witnessed by unknots and
+cannot refute central detection. No assertion is made that any
+nontrivial Jones unit exists.
+
+\head{Reproduction}
+Run the following with Python 3.10 or later and the standard library
+from the directory containing all three scripts.
+\begin{itemize}
+\item \texttt{python3 JVP\_layer\_check.py} tests finite-field cut
+ranks, smoothing counts, exact Jones values, support estimates,
+27 agreement histograms and seven spanning checks.
+\item \texttt{python3 JVP\_layer\_fibers.py} checks the braid identities,
+cycle powers, orbit counts and the eight-crossing histograms.
+\item \texttt{python3 JVP\_layer\_twists.py} imports the first script.
+It checks the two-channel interpolation against 3,336 direct brackets,
+222 Hessian entries, 501 points on a unit line, 64 nonunits and 4,096
+determinant cases. It also verifies the first 100 members of the
+family in Proposition~\ref{ex}.
+\end{itemize}
+These finite checks supplement the proofs. The profile counts,
+asymptotic bounds and conditional decision lower bounds do not rely
+on a search for counterexamples. Compile twice with pdfLaTeX.
+
+\begin{thebibliography}{9}\small
+\bibitem{CK} A.~Champanerkar and I.~Kofman, On links with cyclotomic
+Jones polynomials, \arxiv{math/0605631}, Proposition~2.1.
+\bibitem{KM} P.~B.~Kronheimer and T.~S.~Mrowka, Khovanov homology
+is an unknot-detector, \arxiv{1005.4346}.
+\bibitem{Nik} I.~M.~Nikonov, \href{https://doi.org/10.1070/SM2012v203n08ABEH004260}{Khovanov homology of graph-links}, Sb. Math. 203 (2012), 1196--1210.
+\bibitem{radius} \repo{Detection/15-radius/JVP_radius.tex}{Quadratic Jones data and the logarithmic unknot test}, repository draft, Sections 1--2, revision \texttt{81e539e}.
+\end{thebibliography}
+\end{document}

@@ -4,6 +4,43 @@
 
 [Assessment and proofs (PDF)](JVP_detection.pdf) · [LaTeX source](JVP_detection.tex) · [Exact arithmetic verifier](JVP_rational_check.py)
 
+## Single-layer unknot detection and the central Jones polynomial
+
+**Research draft for review · 22 December 2026**  
+[Proofs (PDF)](JVP_layer.pdf) · [TeX source](JVP_layer.tex) · [Layer checks](JVP_layer_check.py) · [Unknot examples](JVP_layer_fibers.py) · [Twist checks](JVP_layer_twists.py)
+
+**What the center forces (Theorem 6.1).** Every hypothetical nontrivial knot with Jones polynomial one must satisfy at least two independent short linear relations in **every** presentation by odd twist boxes. The general implication $V_K=1\Rightarrow K=U$ remains open.
+
+Take a template with $r$ crossings and replace them by boxes of signed lengths $2m_i+1$. Set $b_i=1$ for parallel traversal and $b_i=0$ otherwise. Let $A$ record which pairs of crossings interlace in the template, $H=A+\operatorname{diag}(b)$ and $\nu(H)$ be the larger of its positive and negative eigenvalue counts. Define
+
+$$
+\mathcal L=\{0\}\cup\prod_i\{b_i,b_i+2\},\qquad
+\mathcal R_m=\operatorname{span}_{\mathbb R}\{d\in\mathcal L-\mathcal L: |d\cdot m|\le 6r\}.
+$$
+
+If $V_{D(m)}=1$, cancellation of equal powers in the Jones expansion gives
+
+$$
+V_{D(m+v)}=1\quad\text{for every } v\in\mathbb Z^r\cap\mathcal R_m^\perp,
+\qquad \dim\mathcal R_m\ge\nu(H).
+$$
+
+**If either $\dim\mathcal R_m\le1$ or $\nu(H)\le1$, the Jones unit is the unknot.** This uses the twist presentation and no switched evaluations. Proposition 10.1 excludes an infinite family with determinant one and vanishing quadratic coefficient. For a fixed template with $\nu(H)\ge2$ and independent uniform integer twists in $[-L,L]$, the probability of a nontrivial knot with $V=1$ is $O_r(L^{-\nu(H)})$ (Corollary 8.2). Propagation gives no new evaluations when the relations span the full space, as happens with single-crossing boxes.
+
+**Separation with switched evaluations (Theorems 1.1 and 4.1).** On a labelled $n$-crossing diagram, $n\ge5$, switch exactly $k=\lfloor(n-1)/2\rfloor$ crossings and record the coefficient of $h^2$ in $V_{D^S}(e^h)$ modulo five. Any nontrivial Jones unit would disagree with every labelled unknot diagram of that size on at least $1/16$ of this layer, and asymptotically at least $1/4-O(1/n)$. The limiting constant is sharp for recovering the signed interlacement matrix. A universal list of $O(n\log n)$ measurements suffices, or $O(n)$ for a given shadow. Decoding may take exponential time.
+
+**A precise target for central detection (Section 5).** It would suffice to show that every diagram with $V=1$ agrees with *some* labelled unknot profile on more than $3/4+\epsilon$ of the layer, for a fixed $0<\epsilon<1/4$ and all sufficiently large sizes. Padding by curls shows this assertion is equivalent to Jones unknot detection.
+
+**Recovery and decision (Sections 11–15).** Even with fixed shadow, writhe and central polynomial one, unknots can have exponentially many different profiles up to relabelling. On another family no subexponential list of predictors using these inputs can guarantee agreement above $1/5$ by any fixed margin. These examples leave open the possibility of deciding membership in the set of unknot profiles. If a nontrivial Jones unit $K$ exists, distinguishing its diagrams from unknots with success at least $2/3$ requires $\Omega_K(n)$ nonadaptive residue queries, even with unrestricted switch sizes, when only $n$ and the central polynomial are given.
+
+Run all three scripts from this directory with Python 3.10 or later and the standard library.
+
+```sh
+python3 JVP_layer_check.py
+python3 JVP_layer_fibers.py
+python3 JVP_layer_twists.py
+```
+
 ## Asymptotic detection for Jones-trivial knots
 
 **Research draft for review · 22 December 2026**  
