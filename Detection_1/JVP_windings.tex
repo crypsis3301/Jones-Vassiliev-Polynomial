@@ -1,0 +1,620 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,microtype,booktabs}
+\usepackage[a4paper,left=23mm,right=23mm,top=23mm,bottom=23mm,headheight=14pt,headsep=7mm]{geometry}
+\usepackage{xcolor}
+\definecolor{sea}{HTML}{006A70}
+\usepackage[colorlinks=true,urlcolor=sea,linkcolor=sea,citecolor=sea,
+pdftitle={Winding restrictions for three simultaneous switches}]{hyperref}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\head}[1]{\par\medskip\noindent{\bfseries\color{sea}#1.}\enspace}
+\raggedbottom
+\title[Three simultaneous switches]{Winding restrictions for three simultaneous switches}
+\date{22 December 2026}
+\begin{document}
+\begin{abstract}
+A three-by-three Fox coloring matrix and van der Blij's lemma
+force nonpositive singleton windings for a Jones unit with
+three simultaneous positive switches.
+For mixed signs one majority-sign winding has absolute value at most
+two. We also derive a fourth-order constraint using the action on
+fourteen planar matchings. In the completely nested equal-sign case
+the windings and three pair parameters vanish, and every resolution
+has determinant one. We give a further test at a sixth root of unity and
+a divisor test for nested mixed signs. These are necessary conditions.
+\end{abstract}
+\maketitle
+
+\section{The setting and the bounds}
+
+Three switches, meaning crossings first visited as underpasses in a
+based oriented diagram, occur in the order $ABC\,\pi(A)\pi(B)\pi(C)$.
+Here $\pi$ is a permutation. Other crossings may occur freely, subject
+to being first visited as overpasses. The intervals from the first to the
+second visits contain a common cut. Use
+\cite[Sections 2, 3, 7, 10]{Asc} and the simultaneous construction
+of \cite{Three}. The terminal signs are $s_i=\pm1$. For each switch
+$i$, the singleton knot obtained by restoring the other two switches
+to descending has Jones polynomial
+\[
+ V_i=a_i+b_i t^{2k_i},\qquad
+ b_i=\frac{1-t^{3s_i}}{1+t^{s_i}},\qquad a_i=1-b_i .
+\]
+The integer $k_i$ is its winding. For $i<j$ in creation order, let
+$e_{ij}=1$ when the two switches interlace, and $0$ otherwise. Define
+\[
+ m=\sum_{i<j} e_{ij}s_i s_j .
+\]
+Reflecting the diagram reverses all signs and windings. Use this to
+make at least two signs positive.
+
+\begin{thm}\label{bounds}
+Suppose $V_K=1$. Then $\sum_i s_i k_i=-m$.
+\begin{enumerate}
+\item If all signs are positive, every winding lies between $-2$ and
+$0$. The list in Section~\ref{positive} applies.
+\item If two signs are positive and one negative, name the two
+positive windings $x,y$ in order of increasing absolute value,
+breaking ties arbitrarily. Then $|x|\le2$ and the negative winding
+is $x+y+m$. If $|y|\ge15$, then $|8x+4m+1|\le9$.
+\end{enumerate}
+\end{thm}
+
+If all pairs interlace, the equal-sign triple is a permutation of
+$(-2,-1,0)$, and the mixed-sign case requires $xy=0$.
+For all pairs nested with positive signs, Section~\ref{nested}
+reduces the ordered possibilities to $(0,0,0)$, $(-1,-1,2)$ and
+$(2,-1,-1)$. The signed determinant eliminates the latter two.
+
+\newpage
+\section{The unitary estimate}
+
+Put $r=b_+/a_+=(1-t^3)/(t(1+t^2))$, $c_+=1$, $c_-=-t$.
+Thus $b_i/a_i=c_i r$ with $c_i=c_{s_i}$. Write $q_i=t^{2k_i}$.
+The normalized fully active gluing for a pair is $Q_{ij}$ and for
+all three is $Q$. In each case insert the active
+projectors on the indicated posts and remove the inactive posts.
+The normalizing factors are the respective powers of $N$ in
+\cite[Section 3]{Asc}. Subtract $1=\prod_i(a_i+b_i)$ from the
+three-post expansion of $V_K$ and divide by $r\prod_i a_i$.
+A Jones unit must satisfy
+\begin{equation}\label{identity}
+ \sum_i c_i(q_i-1)+r\sum_{i<j}c_ic_j(Q_{ij}-1)
+                 +r^2c_1c_2c_3(Q-1)=0 .
+\end{equation}
+The equation is a rational identity. At $t=e^u$,
+$r=-3u/2+3u^2/4+O(u^4)$ and $Q_{ij}(1)=1-4e_{ij}/3$.
+The coefficient of $u$ gives the signed winding sum in
+Theorem~\ref{bounds}.
+
+\begin{lem}
+For $t=e^{\ii\theta}$ with $0<\theta\le 1$ in radians, put
+$R=3|r|+|r|^2$. Then
+\begin{equation}\label{disk}
+ \left|\sum_i c_i(1-q_i)+r\sum_{i<j}c_ic_j+r^2c_1c_2c_3\right|
+ \le R .
+\end{equation}
+\end{lem}
+\begin{proof}
+The pair coefficients satisfy $|Q_{ij}|\le1$ by the two-post
+calculation in \cite{Asc}. We include a check of $|Q|\le1$ to
+specify the arc. Put $d=-2\cos(\theta/2)$, $N=(d^2-1)/d$.
+In the eight-point pairing space take the four matchings with
+no internal pair $(12),(34),(56)$, in lexicographic order of
+their sorted lists of pairs. The endpoints are numbered $0,\dots,7$.
+Apply $f=\prod_{j=1,3,5}(I-e_j/d)$, with $e_j$ the cup-cap operator.
+For the projected matchings the leading minors of the reflected
+Gram matrix before division by $N^3$ are
+\[
+ N^3,\quad N^4(d^2-2),\quad N^5(d^2-2)^2,\quad
+ N^4(d^2-2)^3(d^4-3d^2+1)/d^2 .
+\]
+These follow by gluing matchings with $l$ circles at weight $d^{l-1}$,
+as checked in the script. The other ten matchings are killed by $f$.
+Since $d^2>3$, division of the matrix by $N^3$ gives positive
+leading minors. The projected creation vector has norm one. The
+braid generators preserve reflected gluing and the whole motions
+preserve the projected space. The terminal vector is the corresponding
+reflected creation after exchanges, also of norm one. Thus $|Q|\le1$.
+Equation~\eqref{identity} gives \eqref{disk}.
+\end{proof}
+
+\newpage
+\section{Removing the unbounded part of the search}
+
+\begin{proof}[Proof of Theorem~\ref{bounds} for large windings]
+Let $n=\max_i |k_i|$ for equal signs, and $n=|y|$ for mixed signs.
+Suppose $n\ge15$ and choose
+\[
+ \theta=\pi/(2n)<0.105,\qquad t=e^{\ii\theta}.
+\]
+Since $r=-\ii e^{-\ii\theta/2}\sin(3\theta/2)/\cos\theta$,
+we have $|r|<1.51\theta$ and $R<4.77\theta$. The numerical
+bounds use exact terminating decimals. For equal signs,
+\eqref{disk} gives $|3-\sum q_i|\le 2R$. One $q_i$ is $-1$,
+so the real part of $3-\sum q_i$ is at least two. This is
+impossible.
+
+For mixed signs $-2\le m\le1$, $t^{2y}=-1$ and the negative
+winding is $x+y+m$. Equation~\eqref{disk} gives $|F|\le R$ with
+\[
+ F=3-t+(1-2t)r-tr^2-t^{2x}(1+t^{2m+1}) .
+\]
+It follows that
+\begin{align*}
+ 4\sin(|x|\theta)
+ &= |2-2t^{2x}|\\
+ &\le R+\theta+(1+2\theta)|r|+|r|^2+3\theta
+ <10.84\theta .
+\end{align*}
+Using $\sin v\ge2v/\pi$ for $0\le v\le\pi/2$ gives $|x|\le4$.
+
+A sharper estimate comes from the imaginary part. The term $tr^2$
+is real, and
+\[
+ \operatorname{Im} F=\frac{\tan\theta}{2}
+ -2\sin((2x+m+1/2)\theta)\cos((m+1/2)\theta).
+\]
+Indeed $\operatorname{Im}((1-2t)r)=\sin(3\theta/2)
+\cos(\theta/2)/\cos\theta$. Set $a=2x+m+1/2$. We have
+$|a|\le9.5$, $|a|\theta<1$ and
+$\cos((m+1/2)\theta)>0.98$.
+If $|8x+4m+1|>9$, either $a\ge3.5$ or $a\le-2.5$.
+In the first case
+\[
+ -\operatorname{Im} F\ge
+ 2\sin(3.5\theta)\cdot0.98-0.51\theta>4.77\theta .
+\]
+In the second case
+\[
+ \operatorname{Im} F\ge
+ 2\sin(2.5\theta)\cdot0.98+0.5\theta>4.77\theta .
+\]
+Both use monotonicity of sine up to one radian, $\sin v\ge v-v^3/6$
+on that interval, and $1\le\tan\theta/\theta<1.02$.
+This contradiction proves $|8x+4m+1|\le9$, which implies $|x|\le2$.
+\end{proof}
+
+\newpage
+\section{Finite tables and the completely interlaced case}\label{tables}
+
+\begin{proof}[Finite angular tests and completion for mixed signs]
+For $n\le14$ apply \eqref{disk} at
+\[
+ t=(j+\ii)/(j-\ii),\qquad j=2,\ldots,40 .
+\]
+All these angles are less than one. If $F$ denotes the expression
+inside the modulus in \eqref{disk}, put $v=|r|^2$ and
+$D=|F|^2-9v-v^2$. The exact test is $D\le0$ or $D^2\le36v^3$.
+Thus only rational arithmetic is needed.
+
+For equal signs enumerate sorted triples in $[-14,14]^3$ having
+sum $-m$. The survivors are
+\[
+\begin{array}{c|l}
+ m&\text{sorted windings}\\\hline
+ 0&(-2,0,2),\ (-1,-1,2),\ (-1,0,1),\ (0,0,0)\\
+ 1&(-2,-1,2),\ (-2,0,1),\ (-1,-1,1),\ (-1,0,0)\\
+ 2&(-2,-1,1),\ (-2,0,0),\ (-1,-1,0)\\
+ 3&(-3,-1,1),\ (-3,0,0),\ (-2,-2,1),\ (-2,-1,0),\ (-1,-1,-1)
+\end{array}
+\]
+For mixed signs enumerate $|x|\le|y|\le14$ and use $x+y+m$ for
+the third winding. Combining with the large-winding estimate gives
+the following necessary alternatives. In the middle column, $y$
+has only the stated ordering restriction. In the last column,
+$x:S$ means $y\in S$, with $[a,b]$ denoting integer intervals.
+\[
+\begin{array}{r|c|l}
+ m&x\text{ with unrestricted }y&\text{additional possibilities}\\\hline
+ -2&0,1,2& -2:\{2\},\quad -1:\{-1,1,2,3\}\\
+ -1&0,1&-2:\{2\},\quad -1:[-4,4]\setminus\{0\},\quad 2:\{-2,2,3\}\\
+ 0&-1,0,1&-2:\{-2\}\\
+ 1&-1,0&-2:[-5,-2]\cup[2,3],\quad 1:\{-3,-2,-1,1,2\},\quad 2:\{-2\}
+\end{array}
+\]
+The routines \texttt{cases} and \texttt{mixed} reproduce these tables.
+\end{proof}
+
+\head{All pairs interlaced}
+Here $Q(1)=5/9$, as computed in the next section, and
+$Q_{ij}(e^u)=e^{2(k_i+k_j)u}(-1/3+O(u^2))$. The linear correction
+inside the parentheses vanishes because each differentiated
+projector complement annihilates one of the boundary vectors.
+Substitution in \eqref{identity} gives the following coefficients
+of $u^2$ after eliminating the third winding.
+\[
+ \begin{array}{cc}
+ (+,+,+)&4(x^2+xy+y^2+3x+3y+2)\\
+ (+,+,-)&-4xy
+ \end{array}
+\]
+In the first row $x,y$ are any two windings. The vanishing equation
+is $(x+1)^2+(x+1)(y+1)+(y+1)^2=1$, giving the permutations of
+$(-2,-1,0)$. The second row requires one positive-sign winding zero.
+
+\newpage
+\section{The fourth-order calculation}
+
+Use a terminal exchange word $P$ on the left of a pure motion,
+multiplying on column vectors. The three generators in the
+seven-strand cable, with the exterior endpoint numbered zero, are
+\[
+ X=\sigma_2\sigma_1\sigma_3\sigma_2,\qquad
+ Y=\sigma_4\sigma_3\sigma_5\sigma_4,\qquad
+ Z=\sigma_6\sigma_5^2\sigma_6.
+\]
+For the pure motion let $m_i$ count the linking of post $i$ with
+the traveler, $L_{ij}$ the linking of two post centers, and $a_i'$
+the number of full turns of post $i$ in a fixed frame. Thus
+$k_i=m_i-a_i'$. Put $\ell_{ij}=m_i-L_{ij}$ for $i<j$.
+
+\head{The triple term}
+Write $Q(e^u)=H+Du+O(u^2)$. Then
+\begin{equation}\label{triple}
+ D=2H\sum_i k_i+g-\sum_{i<j}\lambda_{ij}\ell_{ij}.
+\end{equation}
+Here the entries in the last five columns are scaled by nine.
+\[
+\begin{array}{c|cc|rrr}
+ P&9H&9g&9\lambda_{12}&9\lambda_{13}&9\lambda_{23}\\\hline
+ I&9&0&24&-8&24\\
+ X^{-1}&-3&0&0&-8&-8\\
+ Y^{-1}&-3&0&-8&-8&0\\
+ (XY)^{-1}&1&0&0&0&8\\
+ (YX)^{-1}&1&0&8&0&0\\
+ (XYX)^{-1}&5&-8&16&-16&16
+\end{array}
+\]
+To check the table, at $u=0$ every pure motion acts identically.
+Its derivative therefore adds over products and factors through
+the abelianization. The six pairwise linkings give coordinates on
+the abelianization of the pure braid on the centers and traveler,
+by forgetting one point at a time and using the meridians of the
+remaining points. The fixed-frame representatives for the three
+post linkings are $X^2,YX^2Y^{-1},Y^2$ in table order. For the traveler
+linkings they are $XYZY^{-1}X^{-1},YZY^{-1},Z$. Apply each followed by
+$P$ to the projected cups. At $u=0$ the cup-cap diagram matrices
+$e_i$ use loop value $-2$. Their derivatives are zero, as are
+those of the Gram form, $N$ and the projectors. Each signed crossing
+acts to first order by
+\[
+ \sigma_i^\epsilon=I+e_i-\epsilon\,u(I-e_i)/4+O(u^2).
+\]
+Pairing against the cups and dividing by $N^3$ gives $H,g$
+for $P$ alone. Subtracting $g$ from the derivatives with one
+generator gives $\lambda_{ij}$ for a post linking and
+$2H-\sum_{j>i}\lambda_{ij}$ for a traveler linking, verified in
+\texttt{jets}. Each full internal turn contributes $-2H$.
+This proves \eqref{triple}.
+
+\newpage
+\head{The pair terms}
+Write $Q_{ij}=e^{2(k_i+k_j)u}\Theta_{ij}$, using the two-post
+formula in \cite[Section~3]{Asc}. For a nested pair,
+\[
+ \Theta_{ij}=1-\frac83\ell_{ij}u+4\ell_{ij}^2u^2+O(u^3).
+\]
+Indeed, deletion of the third post gives a pure two-post motion.
+Removing $L_{ij}$ powers of the central full twist of its three
+centers leaves meridian exponents $m_i-L_{ij}$ and $m_j-L_{ij}$.
+The former is unchanged by trimming the two ends at the later post.
+The normalized meridians are $P_j+e^{-3u}(I-P_j)$, where the two
+lines have inner product $c=-1/(1+e^u+e^{-u})$. For equal boundary
+vectors on the later line, terms through order two involving the
+later complement vanish since that complement kills either boundary
+if it is the first or last differentiated factor. The remaining
+terms are those of $c^2+(1-c^2)e^{-3\ell_{ij}u}$, giving the formula.
+
+For interlaced pairs, deleting the third post from the specified
+$P$ gives a single negative exchange. The remaining pure motion gives
+a meridian word as above. Let $B_{ij}$ be the sum of products of
+exponents for a later-post syllable left of an earlier-post syllable,
+in matrix multiplication order. Then
+\[
+ \Theta_{ij}=-1/3+(1/9+8B_{ij}/3)u^2+O(u^3).
+\]
+In fact only the indicated pairs of differentiated syllables survive.
+Their matrix coefficient is $9c(c^2-1)=8/3$ at $u=0$, while
+$c=-1/3+u^2/9+O(u^4)$. These pair expansions and \eqref{triple}
+determine the coefficient of $u^3$ in \eqref{identity}, corresponding
+to the fourth Jones order.
+
+\section{The completely nested case with positive signs}\label{nested}
+Here label the windings in creation order, put $K_j=\sum_i k_i^j$,
+and index $\ell$ by the missing post, so
+$(l_1,l_2,l_3)=(\ell_{23},\ell_{13},\ell_{12})$.
+Since $K_1=0$, expanding \eqref{identity} through $u^3$ gives
+\begin{align*}
+ 2\sum l_i&=-K_2,\\
+ \sum_i(6l_i+4v_i)^2&=6K_2+8K_3+16\sum_i v_i^2,\quad
+ v=(k_1,k_2-1,k_3).
+\end{align*}
+The second identity uses the first to complete squares. For each
+ordered triple in the first line of the finite table, bound
+$|6l_i+4v_i|$ by the square root of the right side and test all
+integers in these three intervals. The routine \texttt{lattice} yields
+\[
+ (k,l)=((0,0,0),(0,0,0)),\
+ ((-1,-1,2),(0,-1,-2)),\
+ ((2,-1,-1),(-2,-1,0)).
+\]
+
+\newpage
+\section{A signed determinant for all six orders}\label{fox}
+Write $S_0=\operatorname{diag}(s_1,s_2,s_3)$. Start with a zero
+symmetric matrix $A$ in the three post labels. Apply the following
+updates in chronological order, always tracking the current
+permutation of the labels.
+\begin{itemize}
+\item An exchange $X^\epsilon$ or $Y^\epsilon$ between labels
+$i,j$ adds $\epsilon$ to $A_{ij}$ and $A_{ji}$.
+\item A meridian $Z^\epsilon$ at label $i$ negates the off-diagonal
+entries in its row and column and subtracts $2\epsilon$ from $A_{ii}$.
+\item A full internal turn of sign $\epsilon$ on $i$ adds
+$2\epsilon$ to $A_{ii}$.
+\end{itemize}
+Here $\epsilon=\pm1$. The result has diagonal $-2k_i$. Put
+$n_{ij}=A_{ij}$ for $i\ne j$ and $M=S_0+2A$.
+
+\begin{thm}\label{foxthm}
+For each subset $J$ of switched terminations,
+\[
+ V_{K_J}(-1)=\left(\prod_{i\in J}s_i\right)\det M_{J,J}.
+\]
+Moreover $n_{ij}\equiv e_{ij}\pmod2$. If $V_K=1$, the signature
+of the integral unimodular matrix $M$ is $s_1+s_2+s_3$.
+\end{thm}
+
+\begin{proof}
+Use integral Fox coloring relations with exterior color zero.
+At a positive braid crossing the color update is
+$(a,b)\mapsto(2a-b,a)$. Denote the colors of the two legs of post
+$i$ by $L_i,R_i$, and that of the traveler by $C$. Define
+\[
+ D_i=R_i-L_i,\qquad H_i=\sum_{j\text{ left of }i} D_j-L_i .
+\]
+Initially the consecutive cups give $H=0$, $C=\sum D_i$ and
+three free generators $D_i$. Throughout the middle motion,
+\[
+ C=\sum D_i,\qquad H=AD.
+\]
+Indeed in a positive exchange of adjacent labels $i,j$, with $i$
+on the left, both colors at $j$ decrease by $2D_i$ and pass
+to the left. This adds $D_j$ to $H_i$ and $D_i$ to $H_j$.
+A positive meridian on the last post $i$ gives
+\[
+ C'=C-2D_i,\qquad (L_i',R_i')=(2C'-L_i,2C'-R_i).
+\]
+Thus $D_i'=-D_i$ and $H_i'=-H_i-2D_i'$, giving the stated row
+and column action. A positive full internal turn subtracts $2D_i$
+from both leg colors. The negative updates follow by inversion.
+
+\newpage
+For the rightmost remaining post $i$, use the terminal rule of
+\cite[Section~2]{Three}, namely $\sigma_{2r}^{-2s_i}$ on its right
+leg and the traveler when $r$ posts remain, followed by a cap.
+This adds $2s_i(C-R_i)=2s_i H_i$ to both $R_i$ and $C$.
+The cap relation is $D_i+2s_iH_i=0$. A plain termination instead
+gives $D_i=0$. In either case the traveler then has color $C-D_i$
+modulo that relation, preserving the sum for the next stage.
+The exterior closure relation follows. The final $D_i$ differ from
+the initial ones only by signs. Eliminating the plain entries and
+multiplying the retained rows by $s_i$ gives the presentation
+matrix $M_{J,J}$.
+
+By the standard Fox coloring formula the reduced integral coloring
+group has order $|V_{K_J}(-1)|$ (see \cite[Section~4]{Fox} for
+the coloring determinant and \cite[Section~6]{Asc} for the Jones
+normalization). The preceding eliminations use only integral unit
+pivots. The displayed signed formula follows since both sides are
+$1$ modulo four. For the determinant this follows by expansion
+along permutations, and for Jones from $V(1)=1$, $V'(1)=0$ and
+integral Laurent coefficients.
+
+The off-diagonal parity just counts exchanges. If $V_K=1$,
+$M$ is unimodular, and $w=(1,1,1)^T$ is characteristic because
+$M\equiv I\pmod2$. Now
+\[
+ w^TMw=\sum_i s_i-4\sum_i k_i+4\sum_{i<j} n_{ij}
+ \equiv\sum_i s_i\pmod8,
+\]
+using $\sum_i k_i\equiv -m\equiv\sum n_{ij}\pmod2$.
+Van der Blij's lemma \cite{Blij} gives the signature modulo eight,
+which determines it in rank three.
+\end{proof}
+
+\head{A finer congruence}
+For the negative terminal permutation convention of Section~5,
+\[
+ n_{ij}\equiv -2\ell_{ij}-e_{ij}\pmod4.
+\]
+In a pure motion the pair entries are even. Thus the sign flips
+acting on a preceding pure motion leave those entries unchanged
+modulo four, and the pair entry is additive on pure motions modulo
+four. On the six pure generators of Section~5, it is two for a
+linking of $i$ with $j$ or of the earlier $i$ with the traveler,
+and zero otherwise, modulo four. The terminal negative exchanges
+subtract $e_{ij}$. The sign flips explain why $n_{ij}$ in general
+depends on more than the ordinary linkings.
+
+\newpage
+\section{Consequences of definiteness}\label{positive}
+\begin{thm}
+If $V_K=1$ with three positive signs then $M$ is positive definite.
+In particular $k_i\le0$ for every $i$. Up to simultaneous
+relabeling, the only remaining possibilities are in the table
+below. For every row with three nonzero pair entries their product
+is positive.
+\[
+\begin{array}{c|c|l}
+ m& k & (|n_{12}|,|n_{13}|,|n_{23}|)\\\hline
+ 0&(0,0,0)& (0,0,0)\\
+ 1&(-1,0,0)&(1,0,0),\ (0,1,0)\\
+ 2&(-2,0,0)&(1,1,0)\\
+ 2&(-1,-1,0)&(1,0,1),\ (1,1,0),\ (2,1,1)\\
+ 3&(-2,-1,0)&(1,1,1),\ (3,1,1)
+\end{array}
+\]
+The parities of the three entries must be the interlacement
+indicators in the same labeling.
+\end{thm}
+\begin{proof}
+The signature is three by Theorem~\ref{foxthm}, giving positive
+diagonal entries $d_i=1-4k_i$. Since $\sum k_i=-m$, the possible
+windings for $m\le2$ follow at once. For $m=3$ use the cubic
+equation in Section~4. Every principal two-by-two minor is positive,
+so $4n_{ij}^2<d_id_j$. In these short ranges test
+\[
+ d_1d_2d_3-4(d_1n_{23}^2+d_2n_{13}^2+d_3n_{12}^2)
+ +16n_{12}n_{13}n_{23}=1,
+\]
+retaining exactly $m$ odd entries. This gives the table, as checked
+by \texttt{fox}. The argument in this section is independent of
+the angular estimates for equal signs.
+\end{proof}
+
+\head{Completely nested, equal signs}
+In this case $M=I$ after reflection if needed. Every singleton
+resolution is an unknot and every resolution has determinant one.
+The fourth-order constraint of Section~\ref{nested} now gives
+$\ell_{12}=\ell_{13}=\ell_{23}=0$. In particular both nonzero
+exceptional vectors left there are impossible. With all $k_i=0$
+one has $m_i=a_i'$, $L_{ij}=m_i$ for $i<j$. Removing the suffix
+full twists of \cite{Stab} that cancel the internal turns therefore
+gives a pure braid on the centers and traveler with all pairwise
+linkings zero. It lies in the commutator subgroup of $P_4$.
+
+\newpage
+\section{An additional restriction at the sixth root}
+Still take all pairs nested and the signs positive.
+At $\zeta=e^{\pi\ii/3}$ set $\Phi_6=t^2-t+1$.
+For $k=(0,0,0)$ we obtain
+\[
+ Q_{ij}(\zeta)=Q(\zeta)=1,\qquad
+ \Phi_6^2\mid Q-1,\qquad
+ \Phi_6^2\mid\sum_{i<j}(Q_{ij}-1),
+\]
+where divisibility is in the ring of rational functions regular
+at $\zeta$ over $\mathbb Q$. In particular all proper resolutions
+also have Jones value one there.
+For comparison, before the determinant test, the two exceptional
+triples would require at least two $\Theta_{ij}(\zeta)=-1/2$.
+
+\head{Proof by a finite orbit}
+Use the four-dimensional matrices $X,Y,Z$ in the scaled basis
+of \cite{Three}, with scaling $\operatorname{diag}(1,\sqrt t,\sqrt t,\sqrt t)$.
+Put $h=1+t+t^2$, $b=-t(1+t)/h$. The first gluing row is
+$(1,b,b,b(1+t^2)/h)$. The corresponding two-post matrices and row are
+\[
+ U=\begin{pmatrix}-t&0\\-t&t^2\end{pmatrix},\quad
+ W=\begin{pmatrix}t^2&1-t^2\\0&1/t\end{pmatrix},\quad(1,b).
+\]
+Set $A=UWU^{-1}$, $B=YZY^{-1}$. Divide the traveler meridians in
+each retained block by $t^2$ per linking with a retained post,
+so the scalar from the gluing row is $\Theta_{ij}$ on a pair and
+$Q/(q_1q_2q_3)$ on the triple. The six pure generators on the
+triple followed by the pairs $23,13,12$ then act block diagonally by
+\[
+\begin{array}{c|ccc}
+ X^2 & I&I&U^2\\
+ YX^2Y^{-1}&I&U^2&I\\
+ Y^2&U^2&I&I\\
+ XBX^{-1}/t^2&I&A/t^2&A/t^2\\
+ B/t^2&A/t^2&I&W/t^2\\
+ Z/t^2&W/t^2&W/t^2&I
+\end{array}
+\]
+by deletion. These are the standard pure generators up to meridian
+choices, with the traveler meridians freely generating the kernel
+of forgetting the traveler.
+
+At $t=\zeta$ start with the first coordinate vector in each block.
+Repeatedly apply the six matrices until the set is closed. The routine
+\texttt{sixth\_root} checks that this gives 27 states, working modulo
+$\Phi_6$. Closure under the inverses follows from finite cardinality
+and invertibility. Test \eqref{identity} with all $q_i=1$ or all
+$q_i=\zeta^{-2}$, respectively. Only the initial state passes the first
+test. In the second, twelve states have two pair values $-1/2$ and four
+have three, exhausting the survivors.
+
+For the first test the Gram forms remain positive at $\zeta$ by
+the same minor calculation. All four gluing coefficients are one,
+so their angular derivatives are purely imaginary by unitarity.
+Differentiating \eqref{identity} after dividing by $r$, and using
+$r(\zeta)=-1-\ii\sqrt3$, gives both double zeros.\hfill$\square$
+
+\newpage
+\section{A divisor test for mixed signs with all pairs nested}
+Here $x,y$ are labeled by position, with no size ordering.
+Define $a,b,c$ by the following table.
+\[
+\begin{array}{c|c|ccc}
+(s_1,s_2,s_3)&(k_1,k_2,k_3)&a&b&c\\\hline
+(+,+,-)&(x,y,x+y)&\ell_{13}&\ell_{23}&\ell_{12}\\
+(-,+,+)&(x+y,y,x)&\ell_{13}&\ell_{12}&\ell_{23}\\
+(+,-,+)&(x,x+y,y)&\ell_{12}&\ell_{23}&\ell_{13}
+\end{array}
+\]
+Put $A=3a+3xy-3x-y$ and $B=3b+3xy-x-3y$.
+For a Jones unit we have
+\[
+ c=a+b+xy-x-y
+\]
+and the following additional constraint.
+\begin{align*}
+ (A-2)B &= x(9xy^2-7y-8)/2 &&\text{in rows one and two},\\
+ AB &= xy(9xy-7)/2 &&\text{in row three}.
+\end{align*}
+Indeed the $u^2$ coefficient of \eqref{identity} is
+$4(c-a-b-xy+x+y)$. After substituting for $c$, its $u^3$
+coefficient is $-4/3$ times the difference of the two sides of the
+corresponding constraint, by the expansions of Section~5. The
+routine \texttt{mixed\_lattice} verifies all three identities.
+
+The right sides are integers, by reduction modulo two. Whenever
+the applicable right side is nonzero, list its signed divisors as the
+first factor, take the second factor by division, then recover $a,b,c$
+and retain only integral values. In particular there are just finitely
+many pair parameters for each such triple of windings.
+
+In rows one and two the right side vanishes exactly for $x=0$.
+Indeed $9xy^2=7y+8$ would require $y\mid 8$, and none of the eight
+signed divisors gives integral $x$. For $x=0$ the alternatives are
+$3a=y+2$ or $b=y$. In row three the right side vanishes exactly
+for $xy=0$ and either $A=0$ or $B=0$ is then required.
+
+\section{Scope and verification}
+Run \texttt{python3 JVP\_windings\_check.py} with SymPy installed
+to reproduce the finite calculations.
+The code constructs the pairings, evaluates the six derivatives and
+their 36 perturbations, checks the equal-sign nested coefficient
+identities and the completely interlaced cubic terms, and carries
+out the finite winding and lattice enumerations. The finite grid
+is used only after proving the bounds on the unbounded part.
+
+Neither the singleton windings nor the pairwise linkings encode a
+pure motion. For example, commutators of pure motions have all
+linkings zero and can still act nontrivially on the projected
+vectors. Consequently these calculations alone do not imply that a
+surviving diagram is an unknot, even for the ordered vector $(0,0,0)$
+in the nested case. For a fixed motion the companion three-post
+argument uses the full identity to constrain the remaining turns.
+
+\begin{thebibliography}{9}
+\bibitem{Asc}
+\href{https://github.com/crypsis3301/Jones-Vassiliev-Polynomial/blob/3bbde7a8988a853daaf85730e807c51cf8d2f578/Novel/01-ascending-number-two/JVP_ascending_two.tex}{\emph{Jones unknot detection at ascending number two}},
+working manuscript, revision \texttt{3bbde7a}.
+\bibitem{Three}
+Companion note on the simultaneous three-post representation,
+\texttt{JVP\_three\_post.tex}, \texttt{Detection\_1}.
+\bibitem{Stab} Companion note on the geometric stabilizer,
+\texttt{JVP\_stabilizer.tex}, \texttt{Detection\_1}.
+\bibitem{Fox} S.~Kolay, \href{https://arxiv.org/abs/1910.08044}{\emph{Knot colorings: Coloring and Goeritz matrices}}, 2019.
+\bibitem{Blij} F.~van der Blij,
+\href{https://webhomes.maths.ed.ac.uk/~v1ranick/papers/vdb.pdf}{\emph{An invariant of quadratic forms mod 8}}, 1959.
+\end{thebibliography}
+\end{document}

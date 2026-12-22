@@ -1,0 +1,489 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,microtype,booktabs}
+\usepackage[a4paper,left=23mm,right=23mm,top=24mm,bottom=24mm,headheight=14pt,headsep=7mm]{geometry}
+\usepackage{xcolor}
+\definecolor{sea}{HTML}{006A70}
+\usepackage[colorlinks=true,urlcolor=sea,linkcolor=sea,citecolor=sea,
+pdftitle={Three simultaneous posts and the six visit orders}]{hyperref}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\U}{\mathcal U}
+\newcommand{\head}[1]{\par\medskip\noindent{\bfseries\color{sea}#1.}\enspace}
+\newcommand{\limitL}{9}
+\raggedbottom
+\title[Three simultaneous posts]{Three simultaneous posts and the six visit orders}
+\date{22 December 2026}
+\begin{document}
+\begin{abstract}
+For a fixed motion of three posts and the traveler, the Jones
+coefficients of orders two through four determine at most six integer
+turn triples for equal terminal signs and at most four for mixed signs.
+The bounds apply to arbitrary coefficient data. For unknot detection
+we give an independent exact enumeration through length \limitL{}
+in a specified generating set, allowing unbounded turns. All six
+orders pass. The unrestricted middle motion remains open.
+\end{abstract}
+\maketitle
+
+\section{The part of ascending number three at issue}
+In a based oriented diagram, a switch is a crossing first visited
+as an underpass. The ascending number is the minimum number of
+switches over such diagrams. Use $V_{\U}=1$ and write
+$u_j=[h^j]V_K(e^h)$. The prior argument \cite{Contain} treats
+the case where two of the three switch intervals are disjoint.
+Otherwise there is a common cut between the third and fourth visits.
+Name the switches $A,B,C$ in creation order. We treat
+\[
+ ABCCBA,\quad ABCBCA,\quad ABCCAB,\quad
+ ABCACB,\quad ABCBAC,\quad ABCABC.
+\]
+The intervening descending crossings may be arbitrarily numerous.
+
+\begin{thm}\label{fiber}
+Fix the unframed middle motion of Section~\ref{model} and the three
+terminal signs. For any prescribed $(u_2,u_3,u_4)$, the number of
+labeled internal turn triples realizing the data is at most six
+for equal signs, and at most four for mixed signs.
+\end{thm}
+
+\begin{thm}[Computer-assisted detection]\label{det}
+For any of the six orders, suppose the middle motion admits a word
+of length at most \limitL{} in $X^{\pm1},Y^{\pm1},Z^{\pm1}$,
+with arbitrary internal turns. Then $V_K=1$ implies $K=\U$.
+\end{thm}
+
+The length counts exchanges and traveler meridians, independently
+of the turns. It is neither a crossing bound nor a bound on
+ascending number alone. We use the geometry of \cite[Section~2]{Asc}
+as input throughout. Theorem~\ref{fiber} is algebraic once the
+three-post formula is given. Theorem~\ref{det} uses the analytic
+bounds of \cite{Wind} and actual knot-group calculations. Neither
+theorem assumes a Jones value for any neighboring resolution.
+
+\newpage
+\section{The simultaneous motion}\label{model}
+Place the exterior return $E$, the three directed pairs of legs
+and the traveler $M$ in order
+\[
+ E,L_A,R_A,L_B,R_B,L_C,R_C,M
+\]
+and number them $0,\ldots,7$. The upper cups $H$ are
+$(01)(23)(45)(67)$. The middle motion is a braid of the three
+post centers and $M$, with $M$ returning to the last position,
+together with integer full turns $a_i'$ of the directed pairs.
+In the cabled braid, let $\sigma_i$ be the positive crossing at
+$i,i+1$. Use the letters
+\[
+ X=\sigma_2\sigma_1\sigma_3\sigma_2,\qquad
+ Y=\sigma_4\sigma_3\sigma_5\sigma_4,\qquad
+ Z=\sigma_6\sigma_5^2\sigma_6.
+\]
+Here $X,Y$ exchange posts and $Z$ takes $M$ around the current
+rightmost post. These generate all middle motions with zero turns.
+Indeed, forgetting $M$ gives the three-strand braid group generated
+by the exchanges. The kernel is free on the three traveler meridians
+$Z,YZY^{-1},XYZY^{-1}X^{-1}$ in operator order, by the configuration
+space sequence or the transport of \cite{Asc}. In the enumeration
+a string records events from top to bottom, so the rightmost
+matrix acts first in the corresponding operator product.
+
+Write $p$ for the left-to-right tuple of labels at the bottom.
+First apply the turns, each positive turn being $\sigma_{2i-1}^2$
+at position $i$ counted from one. With $r$ posts remaining, cross
+$R,M$ by $\sigma_{2r}^{-2s}$ at the last post, then cap $L,R$,
+where $s=\pm1$ is its terminal sign. A plain termination skips
+the crossings. Continue right to left and return $M$ to $E$.
+Thus the last three visits read $p$ backwards. Two posts interlace
+exactly when they form an inversion in $p$.
+
+\head{Why the same motion works}
+Apply the post construction and local tube rules of \cite{Asc}.
+Push the three creations to the top in their original order,
+lifting intervening traveler paths to parallel triples. Push the
+three terminations down in their original order by the reverse
+operation. This is possible because every creation precedes every
+termination. At the two ends we may take distinct standard orders
+of the post disks. At the bottom choose that order so each next
+termination is rightmost. Between them one obtains the possibly
+permuting braid above. The lift uses fixed offsets. Any remaining
+rotations are full turns since the legs are ordered, and slide along
+their own labels to the bottom. The tube isotopies outside the
+termination boxes are independent of the three bits. This argument
+requires only the forward construction from a diagram. Searching
+all motions is safe even if some words give redundant presentations.
+
+\newpage
+\section{Four coordinates for all six orders}
+Use $t=v^{-4}$, $x=v^{-2}$, $\delta=-x-x^{-1}$, $S=1+t+t^{-1}$
+and $N=S/\delta$. Insert $f_i=I-e_i/\delta$ on each active pair
+of legs, where $e_i$ here denotes its cup-cap, and $I-f_i$ on
+each inactive one. An inactive post disappears by cap sliding.
+For three active posts take the projections of
+\[
+\begin{array}{ll}
+ (01)(23)(45)(67),&(01)(27)(36)(45),\\
+ (05)(14)(23)(67),&(07)(16)(23)(45)
+\end{array}
+\]
+in row order, scaling by $1,x,x,x$. The other ten matchings have
+an internal post pair and project to zero. The four indicated
+coordinates in the projected columns give a diagonal minor, hence
+a basis. For two posts the analogous columns come from
+$(01)(23)(45),(05)(14)(23)$ with scales $1,x$.
+
+With three posts, the exchange and meridian matrices are
+\[
+ X_3=\begin{pmatrix}
+ -t&t+1&0&0\\0&t^{-1}&0&0\\-t&t&t^2&0\\0&1&0&-t
+ \end{pmatrix},\qquad
+ Z_3=\begin{pmatrix}
+ t^2&1-t^2&0&1-t^2\\0&t^{-1}&0&0\\
+ 0&0&t^2&1-t\\0&0&0&t^{-1}
+ \end{pmatrix}.
+\]
+Conjugating $X_3$ by the transposition of coordinates two and
+three gives $Y_3$. For two posts use
+\[
+ X_2=\begin{pmatrix}-t&0\\-t&t^2\end{pmatrix},\qquad
+ Z_2=\begin{pmatrix}t^2&1-t^2\\0&t^{-1}\end{pmatrix}.
+\]
+For $r$ active posts the incoming vector is the first coordinate
+vector $u$. The row of reflected gluing against $u$ divided by
+$N^r$ is
+\[
+ \lambda_3=\left(1,-\frac{1+t}S,-\frac{1+t}S,
+      -\frac{(1+t)(1+t^2)}{t S^2}\right),\qquad
+ \lambda_2=\left(1,-\frac{1+t}S\right).
+\]
+To reproduce the calculation apply $v(I+xe_i)$ per crossing.
+The operator $e_i$ joins $i,i+1$ and their previous partners,
+multiplying by $\delta$ instead on an existing pair.
+Glue matchings with $l$ circles at weight $\delta^{l-1}$, inverting
+$x$ in the first entry. The normalized three-post Gram matrix has
+leading minors $1,D,D^2,D^3(S^2-S-1)/S^2$ with $D=1-S^{-2}$.
+They are positive for $|\arg t|<2\pi/5$ on the unit circle.
+The symbolic checker derives these actions and minors from the
+matchings.
+
+\newpage
+\section{Removing the three turn parameters}
+Let $n_i$ count signed $Z$ letters when label $i$ is rightmost,
+and set $k_i=n_i-a_i'$. For an active set $J$ keep only exchanges
+of two retained labels and meridians around a retained label.
+Follow the original permutation even for discarded letters.
+Let $\Theta_J$ be the product evaluated between $\lambda_r$ and
+$u$, using the $r=|J|$ matrices above but replacing $Z_r$ by
+$t^{-2}Z_r$ and its inverse accordingly. Set $\Theta_J=1$
+for $r\le1$. Write
+\[
+ b_i=\frac{1-t^{3s_i}}{1+t^{s_i}},\qquad a_i=1-b_i,\qquad
+ Q_J=t^{2\sum_{i\in J} k_i}\Theta_J.
+\]
+Then
+\begin{equation}\label{expansion}
+ V_K=\sum_{J\subseteq\{1,2,3\}}Q_J\prod_{i\in J}b_i
+                   \prod_{i\notin J}a_i .
+\end{equation}
+Indeed by \cite[Sections 3 and 7]{Asc} an active turn contributes
+$t^{-2}$, an active terminal contributes $b_i$ after normalization,
+and the inactive channel contributes $a_i$. A one-post meridian
+acts by $t^2$. Factoring out $t^{2n_i}$ from the meridians gives
+exactly \eqref{expansion}. At $t=1$ the normalized meridians are
+identity and the exchanges act by involutions. In particular
+\[
+ H_{ij}=\Theta_{ij}(1)=1-\tfrac43 e_{ij}\in\{1,-1/3\},
+\]
+where $e_{ij}$ indicates interlacement. For zero through three inversions,
+$\Theta_{123}(1)$ takes the respective values $1,-1/3,1/9,5/9$.
+
+\head{Preparing the coefficients}
+By reflection of the projection plane take at least two signs
+positive, relabeling the two positive ones as $1,2$ in the mixed case.
+Reflection negates $k_i$ and replaces $t$ by $t^{-1}$. Put
+$r=(1-t^3)/(t(1+t^2))$, $c_i=1$ for a positive sign and $c_i=-t$
+otherwise. Since $b_i/a_i=c_i r$, we get
+\begin{equation}\label{formal}
+ F=\frac{V_K-1}{r a_1a_2a_3}
+  =\sum_i c_i(Q_i-1)+r\sum_{i<j}c_i c_j(Q_{ij}-1)
+      +r^2c_1c_2c_3(Q_{123}-1).
+\end{equation}
+At $t=e^h$, $r=-3h/2+3h^2/4+O(h^3)$. Hence prescribing
+$u_2,u_3,u_4$ prescribes the first three coefficients of $F$
+since $V'_K(1)=0$. In particular
+\[
+ u_2=-3\left(\sum_i s_i k_i+m\right),\qquad
+ m=\sum_{i<j}s_i s_j e_{ij}.
+\]
+
+\newpage
+\section{Why order four suffices for a finite list}
+\begin{proof}[Proof of Theorem~\ref{fiber}]
+Write $(k_1,k_2,k_3)=(a,b,z)$. The first equation eliminates $z$.
+Use $P,Q$ for the $h^2,h^3$ coefficients of \eqref{formal}
+minus their targets. They have degrees at most two and three
+in $a,b$, respectively. All derivatives of the turn-free
+$\Theta_J$ are constants for this calculation.
+
+For equal signs, $z=d-a-b$ for a fixed $d$. The highest forms are
+\[
+ P_2=4(a^2+ab+b^2),\qquad Q_3=-4ab(a+b).
+\]
+Indeed only the singleton exponentials contribute to the highest
+forms, giving $2\sum k_i^2$ and $\tfrac43\sum k_i^3$ at those degrees.
+The two forms have no common projective zero. Consequently $P,Q$
+have no common curve, since the top form of any common factor would
+divide both. B\'ezout's theorem gives at most six solutions over
+$\mathbb C$, including multiplicities.
+
+For mixed signs, $z=d+a+b$. Now
+\[
+ P_2=-4ab,\qquad Q_3=-4ab(a+b).
+\]
+Thus $R=Q-(a+b)P$ has degree at most two. Its pure square terms are
+\begin{equation}\label{torsion}
+ [a^2]R=6H_{13},\qquad [b^2]R=6H_{23}.
+\end{equation}
+Here are details of the cancellation. Hold $a$ fixed and put
+$D_a=d+a$. The singleton terms contribute $-4D_a-2$ to both
+$[b]P$ and $[b^2]Q$. The respective pair contributions are
+\[
+ -3(H_{12}-H_{13}-2H_{23}),\qquad
+ -3(H_{12}-H_{13}-4H_{23}).
+\]
+The factor two in the first expression comes from $b+z=2b+D_a$,
+and becomes four in the second. The derivatives of $\Theta_{ij}$
+and the full sector have too low a degree in $b$ to enter.
+Subtract and interchange $a,b$ to get \eqref{torsion}.
+Since both $H_{13},H_{23}$ are nonzero, $R_2$ is nonzero at
+each projective zero of $P_2$. The two conics therefore have at
+most four intersections, even when $P$ factors into two lines.
+Finally, $k_i=n_i-a_i'$ is a bijection on integer triples.
+\end{proof}
+
+\head{Scope}
+This argument bounds the number of candidates for each motion
+independently of its complexity. It gives an exact elimination
+algorithm by intersecting the two plane curves. It gives no
+uniform bound on the sizes of the integers for varying motions.
+
+\newpage
+\section{An integer test for the full polynomial}
+For Theorem~\ref{det} the following independent sieve avoids solving
+two polynomial equations separately for each word. We need only
+two consequences of \cite[Theorem~1]{Wind}. For a Jones unit
+with three positive signs all $k_i$ lie in $[-2,0]$. For signs
+$(+,+,-)$ one of the first two windings has absolute value at most
+two. These use unitarity on an arc and a finite rational grid.
+They require no proper resolution to be a unit.
+
+For positive signs we use the larger box $[-3,2]^3$ with sum $-m$
+so this computation needs only the earlier angular estimate.
+For mixed signs choose the smaller absolute positive winding $a$,
+using either label and fixing ties by index. The triple in this
+label order is $(a,b,a+b+m)$. At $t=-4$ set $U=16^b$.
+Substitution in \eqref{expansion} gives an equation
+$A U^2+B U+C=0$. In particular
+\[
+ A=16^{a+m} b_2 b_3
+       \big(a_1\Theta_{23}+b_1 16^a\Theta_{123}\big)\ne0.
+\]
+Indeed the expression in parentheses reduces modulo five to
+$H_{23}$, since $-4\equiv1$, $S(1)=3$ and the matrices and
+their inverses have entries regular modulo five here. The outer
+factors are nonzero rationals. Thus even before restricting $b$,
+the quadratic cannot be an identity.
+
+Clear denominators. At an integer solution the least of the
+2-adic valuations of the nonzero terms must occur at least twice.
+With $\nu=\nu_2$, this gives
+\[
+ 4b\in\left\{\nu(B)-\nu(A),\quad \nu(C)-\nu(B),\quad
+                 \frac{\nu(C)-\nu(A)}{2}\right\},
+\]
+omitting comparisons involving a zero coefficient. Test each
+integral possibility by exact substitution. This includes
+arbitrarily negative as well as positive exponents.
+
+\head{Implementation details}
+For each letter the state consists of one four-vector for the full
+sector and three two-vectors, one for each omitted label. Multiply
+each action by $64$, including identity actions. At $t=-4$ the
+gluing rows multiplied by $169$ become
+$(169,-156,-156,-204)$ and $(169,-156)$. The pairs $(a_s,b_s)$
+are $(68,-65)/3$ and $(-17,65)/48$ for $s=+1,-1$ respectively.
+The program uses these integers and binary shifts. The symbolic
+checker verifies all six signed actions for all permutations and
+the leading forms in Theorem~\ref{fiber}. A single evaluation
+is used only to discard candidates.
+
+\newpage
+\section{The topological certificates}
+\begin{proof}[Proof of Theorem~\ref{det}]
+Mirror if necessary to retain the all-positive signs and the three
+choices of the negative label. Generate freely reduced strings of
+length at most \limitL. Since $X,Z$ commute, place all $X$ letters
+before all $Z$ letters in blocks between $Y$ letters, including
+inverses. An initial or terminal $Z$ power, even through $X$
+letters, can be absorbed by a turn on the corresponding label.
+Indeed $ZT_{\rm last}$ is the full twist on the last three legs,
+which slides off the creation and either last-position termination
+by \cite[Section 2]{Asc}. These operations do not increase length,
+and preserve all $k_i$. Apply the integer test to every resulting
+word, including the empty one.
+
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+Visits&Words&Surviving assignments&Group calculations\\ \midrule
+ABCCBA&52,929&15,418&737\\
+ABCBCA&53,034&26,820&966\\
+ABCCAB&53,130&21,518&802\\
+ABCACB&52,952&37,484&1,503\\
+ABCBAC&52,952&37,484&1,454\\
+ABCABC&52,832&51,013&2,682\\ \midrule
+Total&317,829&189,737&8,144\\
+\bottomrule
+\end{tabular}
+\end{center}
+The middle count includes the signs and turns. The last column
+counts separate group calculations after the following identification.
+It need not count distinct knot types.
+
+\head{Reusing a calculation}
+Append full twists on any suffix of bottom post disks together
+with the traveler, including one turn of every enclosed post per
+positive twist. These do not alter the closure. Inside the suffix
+a full twist commutes with each terminal crossing and slides past
+each cap until one strand remains. It increments the meridian count
+and the turn of each affected label together. To recognize equal
+motions use the faithful Artin action \cite{GM} on the four center
+meridians. A positive exchange replaces consecutive entries $a,b$
+by $aba^{-1},a$. The traveler letter is the square of the last
+exchange. A full suffix twist conjugates its entries by their product.
+The program chooses successive suffix powers to remove linking
+with the traveler, reading its exponent in the conjugating prefix
+of each post meridian. Any choice of powers is safe. Equality of
+the resulting four reduced words implies equality of the adjusted
+center braids, including the permutation. For identical $k_i$ the
+adjusted turns then agree. We reuse a certificate only with these
+equalities and identical signs.
+
+\newpage
+\head{Certifying an unknot}
+For each remaining assignment reconstruct the entire cabled
+diagram of Section~\ref{model} with turns $a_i'=n_i-k_i$.
+The paths go up $E$, down $L_A$, up $R_A$, down $L_B$ and so on.
+Trace the two visits and oriented sign of every crossing.
+Delete adjacent visits to one crossing and removable bigons.
+For the latter the two crossings have opposite signs, with their
+overpasses consecutive and their underpasses consecutive. The
+projected two-edge circle bounds an empty disk on one side on the
+projection sphere. Indeed the opposite signs and the overpass
+condition put the unused local half-edges on the same side, and
+the projection has one component.
+
+Use one Wirtinger generator on each arc between underpasses.
+With over-arc $x$, incoming and outgoing under-arcs $y,z$ and
+oriented sign $\epsilon$ impose
+\[
+ x^\epsilon y x^{-\epsilon}z^{-1}=1.
+\]
+The opposite meridian convention inverts all generators.
+Freely and cyclically reduce relators. When one generator occurs
+exactly once in a relator, solve for it and substitute throughout,
+eliminating that generator and relator. If a cyclic relator or its
+inverse is $uv$, occurrences of $u$ in another cyclic relator can
+be replaced by $v^{-1}$. These are group-preserving changes of
+presentation. The program varies the elimination order, basepoint,
+orientation or mirror when needed. The mirror has homeomorphic
+exterior. A failed reduction never certifies anything.
+
+Every calculation terminates with the crossing-free diagram or
+a one-generator group. This group is infinite cyclic since a knot
+group has abelianization $\Z$. By the loop theorem the knot is
+trivial \cite{Knot}. This proves Theorem~\ref{det}.
+\end{proof}
+
+\head{Reproduction}
+Run the following from the directory containing these notes. Use
+Python 3.10 or later with assertions enabled and SymPy installed.
+The last command uses only the standard library.
+\begin{verbatim}
+python3 JVP_windings_check.py
+python3 JVP_three_post_algebra.py
+python3 JVP_three_post_check.py
+\end{verbatim}
+The last script accepts an optional maximum length. It stops on
+any surviving assignment for which it cannot certify cyclicity.
+An unreduced group presentation alone supplies no counterexample.
+
+\newpage
+\section{What remains after the six calculations}
+
+\head{Large powers in all orders}
+The companion analysis \cite{Mer} separates the pure motion into
+a lifted two-post word $U$ of expanded length $\ell$ and a
+traveler word $W$ with $n$ syllables after absorbing endpoint
+powers. Write $n_B$ for the number of middle-label syllables.
+If all three labels occur in $W$, put $L=2n+2n_B+9+6\ell$.
+For a Jones unit the least absolute exponent $m_0$ satisfies
+\[
+ 3m_0\le L+6\quad\text{for equal signs},\qquad
+ 3m_0\le 2(L+12)\quad\text{for mixed signs}.
+\]
+The proof uses residues at a primitive cube root and separates
+intervals in the Laurent support. The bound controls just the
+smallest exponent. Large total length may also come from many
+small exponents.
+
+\head{A necessary problem even in the nested order}
+Consider $ABCCBA$ with the additional hypothesis that every
+proper resolution is a Jones unit. By \cite{Stab}, under the
+two-switch and nested-completion results of \cite{Asc}, the
+existence of a counterexample in this subclass is equivalent to
+a two-coordinate incidence. In operator order put
+$C=Z$, $B=YCY^{-1}$ and $A=XBX^{-1}$ on the centers.
+In the free group on these meridians seek a nonempty reduced word
+$w$ that becomes trivial after erasing $A$ and also after erasing
+$B$, and satisfies
+\[
+ (\rho(w)u)_2=(\rho(w)u)_4=0
+\]
+in our one-based four-coordinate system. Here $\rho$ is the
+three-post action. The valuation estimate in \cite{Stab} excludes
+all words in the subgroup generated by the three squares, and an
+exact finite computation excludes such witnesses through free
+length 22. The latter length is measured in the meridians,
+independently of Theorem~\ref{det}. No reduction from a general
+Jones unit to the seven proper conditions is known here.
+
+\head{The missing implication}
+The finite lists of Theorem~\ref{fiber} still depend on the
+middle motion. To complete detection one needs a geometric
+simplification for the surviving motions or an obstruction to
+their satisfying the remaining Laurent identity. The incidence
+problem already occurs in the special situation where every
+proper deletion simplifies. Solving it alone would still leave
+the cases where proper resolutions are nontrivial.
+
+\begin{thebibliography}{9}
+\bibitem{Asc}
+\href{https://github.com/crypsis3301/Jones-Vassiliev-Polynomial/blob/78ad5d51a1447ad0c0dfec146c9930bc1bdc2858/Novel/01-ascending-number-two/JVP_ascending_two.tex}{\emph{Jones unknot detection at ascending number two}},
+working manuscript, revision \texttt{78ad5d5}.
+\bibitem{Contain} \emph{Three switches with no common point},
+\texttt{JVP\_containment.tex} in this directory.
+\bibitem{GM} J.~Gonz\'alez-Meneses, \emph{Basic results on braid groups},
+\href{https://arxiv.org/abs/1010.0321}{arXiv:1010.0321}.
+\bibitem{Knot} S.~Fushida-Hardy,
+\href{https://stanford.edu/~sfh/knot.pdf}{\emph{Knot theory}},
+Section 9.1, Stanford reading course notes.
+\bibitem{Wind} \emph{Winding restrictions for three simultaneous switches},
+\texttt{JVP\_windings.tex}.
+\bibitem{Mer} \emph{A meridian power bound for three simultaneous switches},
+\texttt{JVP\_meridian.tex}.
+\bibitem{Stab} \emph{The three-post stabilizer and a faithfulness obstruction},
+\texttt{JVP\_stabilizer.tex}.
+\end{thebibliography}
+\end{document}

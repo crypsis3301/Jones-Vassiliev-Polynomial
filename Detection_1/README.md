@@ -4,6 +4,58 @@
 
 [Assessment and proofs (PDF)](JVP_detection.pdf) · [LaTeX source](JVP_detection.tex) · [Exact arithmetic verifier](JVP_rational_check.py)
 
+## Three simultaneous switches
+
+**22 December 2026.** The six remaining orders are $ABCCBA$, $ABCCAB$, $ABCBCA$, $ABCACB$, $ABCBAC$ and $ABCABC$. The notes below give detection results in **each** order. The unrestricted ascending-number-three problem remains open. These are research drafts for review, using the simultaneous transport rules in [the working manuscript](../Novel/01-ascending-number-two/).
+
+### Two detection theorems using only the original knot
+
+* **Arbitrary meridian powers.** After reflection to make at least two signs positive, use the specified negative permutation lift in [the syllable note](JVP_syllables.pdf). Suppose the separate lifted two-post motion is empty and the traveler word has at most three syllables after the endpoint slides. Then $V_K=1$ implies that $K$ is the unknot. A syllable is a nonzero power of one meridian. All three exponents and all three internal turns are unrestricted. Labels may repeat.
+* **Short middle motions.** The same conclusion holds for any middle word through length nine in $X^{\pm1},Y^{\pm1},Z^{\pm1}$, again with arbitrary internal turns. Here $X,Y$ exchange adjacent posts and $Z$ loops the traveler around the rightmost post. This test allows independent motion of the post centers. Its length counts whole generators.
+
+The first calculation reduces a Laurent polynomial identity to finitely many affine equations. Across 1,874 systems it leaves 181 individual assignments and 60 lines. On a line one meridian exponent and the corresponding internal turn vary together. Their variable part is a full twist on three strands. A single abelian group surjects onto every knot group on that line, so every integer filling is an unknot. The second calculation tests 317,829 reduced strings and uses 8,144 separate group calculations after identifying equivalent assignments. These counts refer to presentations.
+
+| Result | Note and source | Verification |
+| --- | --- | --- |
+| Simultaneous transfer formula, bounds of six and four turn triples, length-nine theorem | [PDF](JVP_three_post.pdf) · [TeX](JVP_three_post.tex) | [Matrix derivation](JVP_three_post_algebra.py) · [Search and group reductions](JVP_three_post_check.py) |
+| Three syllables of arbitrary powers and a general algorithm for a fixed sequence | [PDF](JVP_syllables.pdf) · [TeX](JVP_syllables.tex) | [Affine equations and group certificates](JVP_syllables_check.py) · [Direct bracket comparison](JVP_direct_check.py) |
+| Fox coloring form, signature, windings and fourth-order constraints | [PDF](JVP_windings.pdf) · [TeX](JVP_windings.tex) | [Check](JVP_windings_check.py) |
+| Residues of the rank-two projections and bounds on the smallest meridian power | [PDF](JVP_meridian.pdf) · [TeX](JVP_meridian.tex) | [Check](JVP_meridian_check.py) |
+| Geometric stabilizer, nested reductions and an all-orders pole test in Section 9 | [PDF](JVP_stabilizer.pdf) · [TeX](JVP_stabilizer.tex) | [Check](JVP_stabilizer_check.py) · [Free-word search](JVP_stabilizer_search.cpp) |
+
+### What holds without a length restriction
+
+For fixed motion and terminal signs, **the Jones coefficients of orders two, three and four leave at most six labeled turn triples for equal signs and four for mixed signs**, even for a prescribed nonunit target. Eliminating the linear constraint leaves a conic and a cubic for equal signs. For mixed signs the cubic reduces to a second conic whose pure square coefficients cannot vanish.
+
+The signed Fox form is unimodular for a Jones unit. Its characteristic vector and van der Blij's lemma force signature $s_1+s_2+s_3$. For three positive signs every winding is in $[-2,0]$. In the fully nested positive case the windings and all three pair parameters vanish, every resolution has determinant one, and the motion after removing suffix twists belongs to $[P_4,P_4]$. Determinant one leaves open the Jones values of the pair resolutions.
+
+There are two unconditional infinite-family exclusions. The meridian note treats the expansion at a primitive cube root and allows an arbitrary lifted word. In particular if the trimmed traveler word uses all three labels, put $L=2n+2n_B+9+6\ell$ for $n$ syllables, $n_B$ of them on $B$, and expanded lifted length $\ell$. A unit requires $3\min |j_r|\le L+6$ for equal signs or $3\min |j_r|\le 2(L+12)$ for mixed signs. Section 9 of the stabilizer note gives a different test at zero. It includes $(ABC)^nAB$ for every $n\ge2$, with zero turns and the specified lifts, in every terminal sign pattern.
+
+### A remaining obstruction
+
+Even the nested order with **all seven proper resolutions assumed Jones units** requires a separate argument. Under the two-switch and nested-completion results of the working manuscript, the existence of a counterexample in this subclass is equivalent to finding a nonidentity word $w$ in the free traveler group such that
+
+* erasing $A$ or erasing $B$ gives the identity in each case, and
+* coordinates two and four of $\rho(w)e_1$ both vanish identically in the four-dimensional action.
+
+The stabilizer note excludes the subgroup generated by the three squares and gives two necessary consecutive-letter tests. Its exact modular calculation excludes all **7,914,014,088** nonempty candidate words through free length 22. Thus a witness would have length at least 24. This bound concerns the word in the incidence test. The reduction to that test requires the extra proper resolutions. No such assumption is used in either detection theorem above.
+
+### Reproducing the three-post results
+
+Run from this directory with Python 3.10 or newer, assertions enabled, SymPy and a C++17 compiler. The C++ search uses about 1 GB of memory. Compile each TeX file twice with pdfLaTeX.
+
+    python3 JVP_three_post_algebra.py
+    python3 JVP_windings_check.py
+    python3 JVP_three_post_check.py
+    python3 JVP_syllables_check.py
+    python3 JVP_direct_check.py
+    python3 JVP_meridian_check.py
+    python3 JVP_stabilizer_check.py
+    g++ -O3 -std=c++17 JVP_stabilizer_search.cpp -o /tmp/jvp_stabilizer_search
+    /tmp/jvp_stabilizer_search
+
+The direct comparison applies crossings and caps to all fourteen unprojected matchings modulo 1,000,003. It checks conventions and sample fillings. The affine elimination and group arguments supply the proof for unbounded powers. The programs take the geometric transport and marked-boundary lemmas as inputs.
+
 ## Stronger results from the original knot
 
 The following are research drafts for independent review. The general Jones unknot problem remains open. The drafts separate arguments with different inputs.

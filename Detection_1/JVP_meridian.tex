@@ -1,0 +1,516 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,microtype,booktabs}
+\usepackage[a4paper,left=23mm,right=23mm,top=23mm,bottom=23mm,headheight=14pt,headsep=7mm]{geometry}
+\usepackage{xcolor}
+\definecolor{sea}{HTML}{006A70}
+\usepackage[colorlinks=true,urlcolor=sea,linkcolor=sea,citecolor=sea,
+pdftitle={A meridian power bound for three simultaneous switches}]{hyperref}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\U}{\mathcal U}
+\newcommand{\ex}{\operatorname{ex}}
+\newcommand{\FT}{\mathrm{FT}}
+\newcommand{\head}[1]{\par\medskip\noindent{\bfseries\color{sea}#1.}\enspace}
+\raggedbottom
+\title[A meridian power bound]{A meridian power bound for three simultaneous switches}
+\date{22 December 2026}
+\begin{document}
+\begin{abstract}
+We give a necessary condition for Jones polynomial one in each of
+the six visit orders with three simultaneously open switches.
+At a primitive cube root, three Hermitian forms control the leading
+terms of products of rank-two projections. If the reduced traveler
+word uses all three meridians, every individual summand in its
+spectral expansion has a pole of the maximum possible order.
+A separation argument then excludes large powers, uniformly in the
+internal turns, and gives a parity test for arbitrary powers.
+\end{abstract}
+\maketitle
+
+\section{Motions and statement}
+Consider a based oriented diagram with three crossings first visited
+as underpasses, called switches, and all other crossings first visited
+as overpasses. Their visits have order $ABC\,\pi(A)\pi(B)\pi(C)$
+for a permutation $\pi$. Use the post construction of
+\cite[Sections 2, 3, 7, 10]{Asc}. The eight points in the common
+level are numbered from zero in order
+\[
+ E,L_A,R_A,L_B,R_B,L_C,R_C,M .
+\]
+The upper cups pair consecutive points starting at zero.
+The last point $M$ is the traveler. With rightmost factors acting
+first, set
+\[
+ X=\sigma_2\sigma_1\sigma_3\sigma_2,\qquad
+ Y=\sigma_4\sigma_3\sigma_5\sigma_4,\qquad
+ C=\sigma_6\sigma_5^2\sigma_6,\quad B=YCY^{-1},\quad A=XBX^{-1}.
+\]
+Here $X,Y$ are the adjacent post exchanges and $A,B,C$ also
+denote the three traveler meridians. Let $R$ be the entry in the
+following table for which $R^{-1}$ puts the posts into their
+terminal positions. The rightmost post terminates first.
+\[
+\begin{array}{c|cccccc}
+ R&I&X&Y&XY&YX&XYX\\
+ \text{termination order}&CBA&CAB&BCA&ACB&BAC&ABC\\
+ D=RCR^{-1}&C&C&B&A&B&A
+\end{array}
+\]
+Use the following form of the common motion, where $T_i$ is a
+positive full turn of post $i$,
+\begin{equation}\label{normal}
+ R^{-1}\left(\prod_{i=A,B,C}T_i^{d_i}\right)W\widehat U,\qquad
+ W=i_n^{j_n}\cdots i_1^{j_1}.
+\end{equation}
+Here $U$ is a two-post meridian word with posts $A,B$.
+The hat replaces its traveler by the translating triple
+$(L_C,R_C,M)$. Use $\ell$ for the length of $U$ with powers expanded.
+Each $i_r$ is one of $A,B,C$, consecutive labels differ, and
+$j_r\ne0$. For $n>0$ impose $i_1\ne C$ and $i_n\ne D$.
+Let $n_B$ count the syllables labeled $B$ and set
+\[
+ L=2n+2n_B+9+6\ell.
+\]
+
+\begin{thm}\label{main}
+Suppose the trimmed word $W$ in \eqref{normal} uses all three
+labels. If $V_K(t)=1$, the smallest absolute syllable exponent
+$m=\min_r|j_r|$ satisfies
+\[
+ 3m\le
+ \begin{cases}
+ L+6&\text{for equal terminal signs},\\
+ 2(L+12)&\text{for mixed terminal signs}.
+ \end{cases}
+\]
+The three turn exponents $d_i$ are unrestricted.
+\end{thm}
+
+For example, take $U$ empty and take the traversal sequence of $W$
+to be $A,C,B$ when $D\ne B$ and $B,C,A$ otherwise.
+Here $L=17$. Exponents of either sign with absolute values at
+least $8$ in the equal-sign case or $20$ in the mixed case
+give a nonunit Jones polynomial. The theorem does not bound the
+other powers when one is small. Section~\ref{sep} gives a separate
+test applicable also in that situation. Section~\ref{two} extends
+the power estimate to words using exactly two of the three labels
+under a stated initial condition.
+
+\head{Justification of the form}
+Use the translating tubes of \cite[Section 2]{Asc} to bring
+the creations together and the terminations together, retaining the
+lifts of intervening motions. Removing $R^{-1}$ leaves a pure motion
+of the four centers, with separate turns. Forget $M$. The pure
+three-center image is a two-post meridian word $U$ times a power
+of the central full twist by the normal form proof in \cite{Asc}.
+Lift the latter twist by the central four-center twist. After
+cabling, it is $\FT_7\prod_i T_i^{-1}$, with $\FT_7$ on strands
+$1,\ldots,7$. Slide $\FT_7$ through the upper cups to remove it,
+retaining the turn corrections. The lift $\widehat U$ projects
+to $U$ after forgetting $M$. Removing it on the right leaves a
+motion with contractible first three center paths. Lifting that
+contraction as in the two-post proof leaves a loop of $M$ in a
+disk punctured at the three posts. The generators above use
+successive approaches past the intervening punctures on one side,
+which can be separated except at the basepoint. They give a
+meridian basis. Gather all turns and freely reduce the word.
+
+The twist $CT_C$ fixes the final creation and either rightmost
+termination by the triple identity of \cite[Section 2]{Asc}.
+It commutes with $\widehat U$ since the latter uses translating
+offsets throughout the triple. Thus replace a rightmost $C^j$
+of $W$ by $T_C^{-j}$. At the other end, $R^{-1}D^j=C^jR^{-1}$
+and the analogous removal gives $T_D^{-j}$ before the exchange.
+Each removal decreases the number of syllables, leaves the other
+motions in the indicated form and works for all terminal choices.
+The condition on the three labels in Theorem~\ref{main} is tested
+\emph{after} these operations. No uniqueness of the form is needed.
+
+\section{Explicit matrices}
+Write $F=\{A,B,C\}$, $x=v^{-2}$, $t=x^2$, $\delta=-x-x^{-1}$,
+$S=1+t+t^{-1}$ and $N=S/\delta$. For signs $s_i=\pm1$ use
+\[
+ b_i=\frac{1-t^{3s_i}}{1+t^{s_i}},\qquad a_i=1-b_i,\qquad
+ k_i=\ex_i W+\ex_i U-d_i,
+\]
+where $\ex$ is signed exponent sum and $\ex_C U=0$.
+These $k_i$ are the singleton windings. Indeed deleting the other
+two posts gives precisely that total meridian exponent minus the
+remaining turn. In each endpoint removal the corresponding exponent
+and turn change by the same amount.
+
+Insert $f=I-e/\delta$ on active posts and $I-f$ on the others,
+using the bracket conventions of \cite[Section 3]{Asc}. The
+inactive caps slide out, and the reflected gluing on each active
+post carries the normalization $N^{-1}$. This gives
+\begin{equation}\label{expansion}
+ V_K=\sum_{J\subseteq F}
+ \left(\prod_{i\notin J}a_i\right)\left(\prod_{i\in J}b_i\right)
+ t^{2K_J}\Theta_J,\qquad K_J=\sum_{i\in J} k_i .
+\end{equation}
+Here $\Theta_J=1$ for $|J|\le1$. In each larger sector divide
+each positive meridian matrix by $t^2$ and use its inverse for
+a negative letter. This normalization leaves the indicated $t^{2K_J}$
+after including the turns.
+
+In the two-post basis $(u,xw)$ of \cite[Section 3]{Asc} the
+normalized meridians, exchange and nested gluing row are
+\[
+ M_A=\begin{pmatrix}1-t^{-1}+t^{-3}&t^{-1}-t^{-3}\\
+ 1-t^{-1}&t^{-1}\end{pmatrix},\quad
+ M_B=\begin{pmatrix}1&t^{-2}-1\\0&t^{-3}\end{pmatrix},
+\]
+\[
+ X_2=\begin{pmatrix}-t&0\\-t&t^2\end{pmatrix},\qquad
+ \lambda=(1,-(1+t)/S).
+\]
+Let $h=(1,0)^t$ and $\U=U(M_A,M_B)$.
+For a pair $J$, delete omitted letters in $W$, relabel the
+survivors in creation order and use the two matrices above.
+Act on $\U h$ for $J=\{A,B\}$ and on $h$ otherwise. Indeed
+deleting $C$ restores $U$. If $C$ survives, the lift is a
+single-post motion before its creation, whose scalar is
+already in $t^{2K_J}$. Finish with row $\lambda$ or
+$\lambda X_2^{-1}$ according as the pair is nested or interlaced.
+This computes $\Theta_J$.
+
+For the full sector let $f_F=f_A f_B f_C$ and take as basis the
+projections by $f_F$ of $p_0,xp_1,xp_2,xp_3$ with
+\[
+\begin{array}{ll}
+ p_0=(01)(23)(45)(67), &p_1=(01)(27)(36)(45),\\
+ p_2=(05)(14)(23)(67), &p_3=(07)(16)(23)(45).
+\end{array}
+\]
+The remaining ten matchings contain a paired post, hence are killed.
+Each of the four projections keeps its original matching coefficient
+and adds only terms with a paired post. Thus the four coordinates
+can be read off directly. In this basis the unnormalized matrices are
+\[
+ X=\begin{pmatrix}
+ -t&t+1&0&0\\0&t^{-1}&0&0\\-t&t&t^2&0\\0&1&0&-t
+ \end{pmatrix},\qquad
+ C=\begin{pmatrix}
+ t^2&1-t^2&0&1-t^2\\0&t^{-1}&0&0\\
+ 0&0&t^2&1-t\\0&0&0&t^{-1}
+ \end{pmatrix}.
+\]
+Conjugating $X$ by the swap of coordinates two and three gives
+$Y$. The terminal row is $\lambda_R=\lambda_I R^{-1}$ with
+\[
+ S^2\lambda_I=(S^2,-(1+t)S,-(1+t)S,-t^2-t-1-t^{-1}).
+\]
+For the matrices, apply $x^{-2}\prod(I+xe_i)$ for the four
+crossings of each braid. For the row, glue against $p_0$, using
+$\delta^{c-1}/N^3$ for $c$ resulting circles. Inserting the last
+creation and projecting gives $\iota(a,b)=(a,0,b,0)^t$ from
+the two-post basis. The lift rule therefore gives
+\begin{equation}\label{transfer}
+ \Theta_F=\lambda_R
+ \prod_{r=n,\ldots,1}
+ (P_{i_r}+t^{-3j_r}Q_{i_r})\,\iota\U h,\qquad
+ P_i=\frac{Z_i-t^{-1}I}{t^2-t^{-1}},\qquad Q_i=I-P_i,
+\end{equation}
+with $Z_A=X Y C Y^{-1}X^{-1}$, $Z_B=YCY^{-1}$ and $Z_C=C$.
+Indeed $C$ has the two indicated eigenvalues and satisfies their
+quadratic. The same expansion holds in a pair sector with
+$Z_i=t^2 M_i$. Keep the individual surviving syllables even if
+their labels become adjacent and equal after deletion.
+
+\section{An exact pole for every choice of projections}
+\begin{lem}\label{res}
+Under the three-label and trimming assumptions of Theorem~\ref{main},
+choose $P$ or $Q$ independently at each position in
+\eqref{transfer}. The individual scalar product so obtained has
+a pole of order $n+2$ at a primitive cube root $\omega$. After
+multiplication by $S^{n+2}$, the values there are all equal up to
+the sign $(-1)^{\#Q}$, with a common nonzero factor.
+\end{lem}
+
+\begin{proof}
+Put $B_i=(t^2 S P_i)|_{t=\omega}$. Replacing $P_i$ by $Q_i$
+negates this value and $t^{-3j_r}$ becomes one. Both
+$S^2\lambda_R$ and $\U$ are regular at $\omega$.
+To prove nonvanishing, use $z=\omega$ and the maps
+\[
+ E_A(a,b)=(a,z^2 b,0,a)^t,\quad
+ E_B(a,b)=(a+zb,a,b,zb)^t,\quad E_C=\iota .
+\]
+The following indefinite Hermitian forms act on their input planes,
+\[
+ H_A=\begin{pmatrix}0&z\\z^2&1\end{pmatrix},\quad
+ H_B=\begin{pmatrix}0&-z\\-z^2&0\end{pmatrix},\quad
+ H_C=\begin{pmatrix}0&z^2\\z&1\end{pmatrix}.
+\]
+The two matrices $M_A(z),M_B(z)$ preserve $H_C$ and are invertible.
+Thus $\U(z)h$ is nonzero and has value zero under $H_C$.
+
+For $i\ne j$ direct substitution gives
+$B_j E_i=E_j T_{ji}$. The table gives $T_{ji}$ up to a scalar
+of modulus one and the loss
+$u^*(H_i-T_{ji}^* H_j T_{ji})u$ for $u=(a,b)^t$.
+\[
+\begin{array}{c|c|c}
+ i\to j&T_{ji}\ \text{up to phase}&\text{loss}\\ \midrule
+ C\to A&\left(\begin{smallmatrix}1&z\\-z^2&0\end{smallmatrix}\right)&|a-b|^2\\[3pt]
+ A\to C&\left(\begin{smallmatrix}1&z^2\\-z&0\end{smallmatrix}\right)&|a-b|^2\\[3pt]
+ C\to B&\left(\begin{smallmatrix}1&0\\0&-z\end{smallmatrix}\right)&|b|^2\\[3pt]
+ B\to C&\left(\begin{smallmatrix}1&z\\0&-z^2\end{smallmatrix}\right)&|b|^2\\[3pt]
+ B\to A&\left(\begin{smallmatrix}1&z\\-z^2&0\end{smallmatrix}\right)&|a|^2\\[3pt]
+ A\to B&\left(\begin{smallmatrix}0&1\\-z&0\end{smallmatrix}\right)&|b|^2
+\end{array}
+\]
+All six matrices are invertible. At each vertex the two outgoing
+zero-loss lines are distinct. Each transition carries its zero-loss
+line onto the zero-loss line for the reverse transition, by the
+displayed matrices. Hence a path of zero total loss on a nonzero
+vector would have to alternate along a single edge.
+The path $C,i_1,\ldots,i_n$ has no self-transition and visits all
+three vertices. Its final vector therefore has strictly negative
+value under $H_{i_n}$.
+
+Finally the kernels of $(t^4 S^2\lambda_R)|_{t=z}E_i$ are given
+in the next table, with $*$ denoting the whole plane and other
+entries the linear form defining the kernel.
+\[
+\begin{array}{c|cccccc}
+ i\backslash R&I&X&Y&XY&YX&XYX\\ \midrule
+ A&a&a-b&a&*&b&*\\
+ B&b&a-b&*&a-b&*&a\\
+ C&*&*&b&a-b&a&a
+\end{array}
+\]
+The whole plane occurs exactly at $i=D$, excluded by trimming.
+Each listed line is nonnegative for the corresponding form.
+Thus the terminal value is nonzero. All auxiliary powers of $t$
+are units at $z$, proving the lemma.
+\end{proof}
+
+\section{Separated degrees and the power bound}\label{sep}
+For each $J\subseteq F$ put $I_J=\{r:i_r\in J\}$. For
+$|J|\ge2$ take all $Q$-choices $T\subseteq I_J$. For smaller
+$J$ use only $T=\varnothing$. Make a list of shifts
+\[
+ d(J,T)=2K_J-3\sum_{r\in T} j_r
+\]
+and add a separate zero shift for the right side of $V_K=1$.
+Keep multiplicities. Join shifts at distance at most $L$.
+
+\begin{thm}\label{parity}
+Under the assumptions of Theorem~\ref{main}, every connected
+component of this graph contains equally many full-sector
+shifts $d(F,T)$ with $|T|$ even and with $|T|$ odd.
+\end{thm}
+
+\begin{proof}
+Multiply the equation $V_K=1$ by
+$S^{n+2}(1-t)^3/\prod_i b_i$. Each resulting summand is Laurent
+with support inside the following interval translated by its shift,
+\begin{equation}\label{interval}
+ [-n-n_B-4-3\ell,\ n+n_B+5+3\ell].
+\end{equation}
+Indeed the relevant entrywise support bounds from the matrices are
+\[
+\begin{array}{l|c}
+ \text{factor}&\text{support}\\ \midrule
+ M_i^{\pm1}&[-3,3]\\
+ SP_i,\ SQ_i\text{ in a pair}&[-1,1]\\
+ SP_i,\ SQ_i\text{ in the full sector for }i=A,C&[-1,1]\\
+ SP_B,\ SQ_B\text{ in the full sector}&[-2,2]\\
+ S\lambda,\ S\lambda X_2^{-1}&[-2,1]\\
+ S^2\lambda_R&[-4,2]\\
+ S(1-t)a_i/b_i,\ S(1-t)/b_i&[-1,2]
+\end{array}
+\]
+For example a pair with $p=|I_J|$ uses $p$ projection factors,
+one terminal row and one inactive ratio, leaving
+$S^{n-p}(1-t)^2$. For the full sector only $(1-t)^3$ remains.
+For $q=|J|\le1$ the $3-q$ inactive ratios leave
+$S^{n-1+q}(1-t)^q$. The right side uses three reciprocal factors
+and $S^{n-1}$. These bounds give \eqref{interval} in every case.
+
+Distinct components have disjoint supporting intervals. Their
+individual sums must vanish identically. At $t=\omega$ all proper
+sectors and the right side vanish after clearing, since
+$p\le n-1$ in each pair and $n\ge3$. Lemma~\ref{res} gives a
+common nonzero value times $(-1)^{|T|}$ in the full sector,
+including the common monomial $t^{2K_F}$ and factor $(1-t)^3$.
+This gives the claimed parity balance in each component.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Write $k_i=p_i u+\epsilon_i$ with $p_i\in\{0,1\}$.
+For equal signs take all $p_i=0$, $u=0$. Then
+$\sum|\epsilon_i|\le3$ since all windings have the same weak sign and their signed sum has magnitude at most three by \cite[Theorem 1]{Wind}.
+For mixed signs, up to a common sign and permutation, the windings
+are $(x,y,x+y+c)$ with $|x|\le2$ and $|c|\le2$ by the same
+theorem. Here $c$ counts the interlacing pairs with their sign
+products. Take $u$ to be the signed copy of $y$,
+$p=(0,1,1)$ in this order and $\sum|\epsilon_i|\le6$.
+Negating all shifts preserves the graph, so negate $k_i,j_r$
+together if needed to take $u\ge0$. Put
+\[
+ L'=L+2\sum_i|\epsilon_i|,\qquad p_J=\sum_{i\in J}p_i .
+\]
+Suppressing the errors changes any difference of shifts by at
+most $L'-L$, including comparisons with the separate zero.
+It suffices to find a component with just one full-sector shift
+for the suppressed shifts joined at distance $L'$. The true graph
+can only split such a component.
+
+Let $T_-$ be the set of negative exponents and
+$H=3\sum_{r\in T_-}|j_r|$. Every suppressed shift can be written
+\[
+ H+2up_J-3\sum_{r\in T\triangle T_-}|j_r|,
+\]
+also using $J=T=\varnothing$ for the separate zero.
+In the equal-sign case the maximum $H$ has just one full-sector
+choice, and every lower value is at least $3m$ below it. This
+proves $3m\le L'$.
+
+For mixed signs suppose $3m>2L'$. The top shift $H+4u$ is
+attained by one full-sector choice. If $2u>L'$ it is separated
+from all smaller shifts, contradicting Theorem~\ref{parity}.
+Assume $2u\le L'$. If at least one negative syllable carries
+a label with $p_i=1$, the shifts with $T=T_-$ lie in
+$[H+2u,H+4u]$. All other shifts are at most $H+4u-3m$,
+strictly more than $L'$ below this group. Again the group contains
+only one full-sector choice.
+
+In the remaining case all syllables on the two labels with
+$p_i=1$ are positive. Take the bottom full-sector choice
+$T_+=\{r:j_r>0\}$. Relative to its shift each difference is
+\[
+ 3\sum_{r\in T\triangle T_+}|j_r|-2u(2-p_J).
+\]
+If $p_J<2$, the symmetric difference contains at least
+$2-p_J$ syllables since each omitted marked label occurs.
+The difference is at least $(2-p_J)(3m-2u)>L'$.
+For $p_J=2$ the difference is either zero or at least $3m$,
+and only one full-sector choice gives zero. This is the last
+contradiction. Substitution of the two bounds for $L'$ proves
+the result.
+\end{proof}
+
+\section{Words using exactly two traveler meridians}\label{two}
+Suppose the trimmed $W$ uses exactly two labels, with set $J_0$.
+Write $o$ for the omitted label. The lift $\widehat U$ is still
+arbitrary. For a pair in creation order, call its earlier and
+later labels left and right respectively.
+
+\begin{thm}\label{tworesult}
+Suppose $i_1$ is the left label in $J_0$. Also allow $J_0=\{A,B\}$
+and $i_1=B$ if the second coordinate of $\U(\omega)h$ is zero,
+for example when $U$ is empty.
+If $V_K=1$, equal signs imply $3m\le L+6$. For mixed signs,
+write $y$ for the majority-sign winding of larger absolute value
+as in the proof of Theorem~\ref{main}. Then
+\[
+ 3m\le\max\{3(L+12),\ L+12+2|y|\}.
+\]
+The simpler bound $m\le L+12$ holds unless all three conditions
+below occur.
+\begin{enumerate}
+\item $J_0=\{B,C\}$ and $R\in\{I,Y\}$,
+\item the second coordinate of $\U(\omega)h$ is zero,
+\item $p_A=1$ in the winding decomposition of Theorem~\ref{main}.
+\end{enumerate}
+\end{thm}
+
+\begin{proof}
+Use the clearing and support bounds of Theorem~\ref{parity}.
+Since $n\ge2$, only the full sector and the pair $J_0$ can
+contribute at $\omega$. In each sector take all $P$ factors and
+define $f$ and $g$ to be the resulting scalar products at $\omega$,
+respectively, with $t^2S$ applied to every projection and
+$t^4 S^2$ or $t^4 S$ applied to the respective rows.
+Neither includes a winding power. After clearing and omitting a
+common nonzero factor, the two contributions at any one choice
+$T\subseteq\{1,\ldots,n\}$ are
+\[
+ (-1)^{|T|}\,\omega^{2k_o} f,\qquad
+ (-1)^{|T|}\,(S a_o/b_o)(\omega)\,g.
+\]
+This uses $\omega^{-3j}=1$. We show that their sum is nonzero.
+
+Both $f$ and $g$ lie in $\Z[\omega]$ by the Laurent tables.
+Reduce modulo $1-\omega$, where the residue field is $\mathbb F_3$
+since $\omega^2+\omega+1=0$. The matrices $M_A(\omega),M_B(\omega)$
+reduce to the identity, so $\U(\omega)h\equiv h$.
+In a pair, the left and right projection residues
+$(t^2 S P_i)(\omega)$ are respectively
+\[
+ \begin{pmatrix}1&-1\\1&-1\end{pmatrix},\qquad
+ \begin{pmatrix}0&\omega\\0&0\end{pmatrix}.
+\]
+The rows $(t^4 S\lambda)(\omega)$ and
+$(t^4 S\lambda X_2^{-1})(\omega)$ are
+$(0,1)$ and $(-\omega,\omega)$.
+Starting on the left gives a nonzero multiple of $(1,1)^t$
+modulo $1-\omega$, and the alternating labels thereafter alternate
+between this line and the line of $h$. Thus $g$ is nonzero
+modulo $1-\omega$ unless the last label is the first of the pair
+to terminate. In that case $g=0$ exactly, by the rows.
+For the extra case starting on the right the hypothesis gives
+$g=0$ at the first projection.
+
+For the two signs we have
+\[
+ (S a_+/b_+)(\omega)=\frac{-\omega}{1-\omega},
+ \qquad (S a_-/b_-)(\omega)=\frac{1}{1-\omega}.
+\]
+Consequently if $g\ne0$, multiplying the putative zero sum by
+$1-\omega$ and reducing modulo $1-\omega$ gives a contradiction.
+
+To handle $g=0$ consider the full-sector path of
+Lemma~\ref{res}. If $J_0=\{A,B\}$ the path starts at $C$ and
+visits all three vertices, so $f\ne0$. For $\{A,C\}$ the
+first transition $C\to A$ has strictly positive loss, since
+$\U(\omega)h\equiv h$ precludes $a=b$. Hence again $f\ne0$.
+For $\{B,C\}$ the first loss is positive unless the second
+coordinate is zero. In the latter case the matrices on this edge
+preserve the first coordinate line. The kernel table and trimming
+then give $f=0$ only for last label $B$ with $R=I$ or last label
+$C$ with $R=Y$. In both cases that label is opposite the first
+of the pair to terminate, so $g\ne0$. This proves the asserted
+noncancellation.
+
+Suppress the winding errors in the shifts as before, retaining
+the actual coefficients when testing at $\omega$. Any group
+separated by more than $L'$ from all other suppressed shifts must
+sum to zero on its own. For equal signs, $3m>L'$ would isolate
+all shifts with $T=T_-$, whose two potentially contributing
+terms have nonzero sum. For mixed signs, if $2u\le L'$ then
+$3m>3L'$ again isolates that group, since its span is at most
+$4u$ and all other shifts are at most $H+4u-3m$.
+
+Finally take $2u>L'$ and $3m>3L'$. At the isolated maximum
+$H+4u$ the full contribution occurs alone if $p_o=1$, or with
+the pair contribution if $p_o=0$, apart from terms vanishing at
+$\omega$. Thus $p_o=1$ and $f=0$ are necessary, giving the listed
+exceptions. Even there, if $3m>L'+2u$, all shifts with $T=T_-$
+and $p_J\ge1$ form a group separated from the rest. It contains
+both contributions since $p_{J_0}=1$. Their nonzero sum is
+impossible, proving the remaining bound.
+\end{proof}
+
+\head{Verification and scope}
+Run \texttt{python3 JVP\_meridian\_check.py} with SymPy to
+reconstruct the matrices from matchings and verify the residue,
+kernel and degree tables exactly. The arguments concern individual
+terms before summing the spectral expansion. When these terms
+occupy overlapping degree intervals the leading residues can cancel.
+The result leaves that case open and does not settle all six orders.
+
+\begin{thebibliography}{9}
+\bibitem{Asc}
+\href{https://github.com/crypsis3301/Jones-Vassiliev-Polynomial/blob/3bbde7a8988a853daaf85730e807c51cf8d2f578/Novel/01-ascending-number-two/JVP_ascending_two.tex}{\emph{Jones unknot detection at ascending number two}},
+working manuscript, revision \texttt{3bbde7a}.
+\bibitem{Wind}
+\emph{Winding restrictions for three simultaneous switches},
+\texttt{JVP\_windings.tex}, \texttt{Detection\_1}.
+\end{thebibliography}
+\end{document}

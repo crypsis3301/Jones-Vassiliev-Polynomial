@@ -1,0 +1,290 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,microtype,booktabs}
+\usepackage[a4paper,left=23mm,right=23mm,top=24mm,bottom=24mm,headheight=14pt,headsep=7mm]{geometry}
+\usepackage{xcolor}
+\definecolor{sea}{HTML}{006A70}
+\usepackage[colorlinks=true,urlcolor=sea,linkcolor=sea,citecolor=sea,
+pdftitle={Detection with three meridian syllables of arbitrary powers}]{hyperref}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\U}{\mathcal U}
+\newcommand{\head}[1]{\par\medskip\noindent{\bfseries\color{sea}#1.}\enspace}
+\raggedbottom
+\title[Detection with three meridian syllables]{Detection with three meridian syllables\\ of arbitrary powers}
+\date{22 December 2026}
+\begin{document}
+\begin{abstract}
+We prove a computer-assisted unknot detection result for a class
+of simultaneous three-post presentations in all six visit orders.
+The traveler may wind any nonzero number of times in each of at most
+three syllables, with arbitrary internal post turns. A separate
+lifted two-post motion is assumed absent. We classify the integer
+solutions of the Laurent identity using linear equations. For each of
+the sixty surviving lines, one abelian group maps onto the knot
+group for every specialization of the free exponent.
+\end{abstract}
+\maketitle
+\section{The unbounded parameters}
+Use the geometry and signs of \cite{Asc,Post}. Label the three
+switches $A,B,C$ in creation order. First reflect the projection
+plane if necessary so at least two terminal signs are positive.
+The convention on reflection matters because of the fixed choice
+of permutation lift below. All formulas use operator order,
+rightmost factor first. Use $X,Y$ for the positive adjacent post
+exchanges and $Z$ for the traveler's positive loop around the
+rightmost post. In a word of meridians write
+\[
+ C=Z,\qquad B=YZY^{-1},\qquad A=XBX^{-1}.
+\]
+Let $T_i$ be the positive internal turn of post $i$. Choose $R$
+according to the visit order in the following table.
+\[
+\begin{array}{c|cccccc}
+ R&I&X&Y&XY&YX&XYX\\\hline
+ \text{visits}&ABCCBA&ABCCAB&ABCBCA&ABCACB&ABCBAC&ABCABC\\
+ D=RCR^{-1}&C&C&B&A&B&A
+\end{array}
+\]
+Here $D$ is the first post to terminate.
+
+\begin{thm}\label{main}
+Suppose a knot admits a simultaneous presentation with middle motion
+\[
+ R^{-1}\left(\prod_{i=A,B,C}T_i^{d_i}\right)
+ i_n^{j_n}\cdots i_1^{j_1},\qquad n\le3,
+\]
+where $i_r\in\{A,B,C\}$, $j_r\in\Z\setminus\{0\}$, $d_i\in\Z$.
+Then $V_K(t)=1$ implies $K=\U$.
+\end{thm}
+
+A syllable is one nonzero power of a meridian. Merge consecutive
+powers on the same label and freely reduce. By the terminal and
+creation slides of \cite{Mer}, absorb $i_1=C$ or $i_n=D$ into the
+turns whenever possible. These operations can only decrease $n$.
+The theorem applies whenever such a form exists. In the general
+normal form of \cite{Mer} an additional $\widehat U$ may occur on
+the right. Here it is the identity. No neighboring Jones values are
+assumed.
+
+\newpage
+\section{A finite algorithm for a fixed sequence}
+We describe why no bound on the magnitudes of the exponents is
+needed. A useful general observation applies to arbitrary finite
+sequences.
+\begin{lem}\label{linear}
+Given finitely many Laurent polynomials $p_i\in\Z[t^{\pm1}]$
+and integer affine functions $L_i$ on $\Z^r$, the solutions of
+\[
+ \sum_i t^{L_i(z)}p_i(t)=0
+\]
+are a computable finite union of sets of integer points on rational
+affine subspaces.
+\end{lem}
+\begin{proof}
+Group terms with equal linear parts, moving constant shifts into
+the Laurent polynomials. Clear rational denominators in exponents
+by replacing $t$ with a common power if necessary. Delete zero
+groups. With no groups the whole current subspace works. With
+one nonzero group there is no solution.
+
+Otherwise at a solution the highest power must occur in at
+least two groups with opposite signs of their top coefficients.
+Equate their top exponents, for each such pair in turn. This
+is a proper affine equation because the linear parts are distinct.
+Restrict to its hyperplane, regroup and recurse. The dimension
+decreases on every branch. A lower-exponent tie gives an equally
+valid list, so at each step use the shorter list. Extraneous ties
+are harmless since a branch is accepted only when every grouped
+coefficient vanishes.
+\end{proof}
+
+\head{Application to arbitrary post motions}
+Fix the sequence of meridians and the remaining motion. On an
+active sector containing the label of a syllable the normalized
+single-letter matrix $M$ has eigenvalues among $1,t^{-3}$ and
+satisfies their quadratic. With $z=t^{-3j}$ this gives
+\begin{equation}\label{matrix}
+ (t^{-3}-1)M^j=(t^{-3}I-M)+z(M-I)
+ \qquad (j\in\Z).
+\end{equation}
+On other sectors take $M=I$. Therefore for any fixed number of
+syllables, after clearing denominators the identity $V_K=1$
+has the form of Lemma~\ref{linear}. The internal turns occur only
+through monomials. A fixed lifted word may also be included.
+Nonzero powers are imposed by discarding points on the corresponding
+coordinate hyperplanes. The lemma by itself says nothing about
+knot type on a surviving subspace.
+
+\newpage
+\section{The finite calculation for Theorem~\ref{main}}
+Let $k_i=\sum_{r:i_r=i}j_r-d_i$ be the singleton windings.
+For each chosen order and sign pattern use the following
+consequences of \cite{Wind}. Write $e_{ij}$ for interlacement and
+$m=\sum e_{ij}s_i s_j$.
+\begin{itemize}
+\item For three positive signs take $k_i\in[-2,0]$ with
+$\sum k_i=-m$. If every pair interlaces the triple is a permutation
+of $(-2,-1,0)$.
+\item For two positive signs call the positive windings $a,b$,
+where $|a|\le |b|$. Try both label orders, with $|a|\le2$.
+The negative winding is $a+b+m$. If every pair interlaces then
+$a=0$. Keep $b$ as an unrestricted integer variable throughout
+the elimination.
+\end{itemize}
+In particular, the only variables in a system are $j_1,\ldots,j_n$
+and possibly $b$.
+
+\head{Clearing the identity}
+Using the notation of \cite{Post}, expand
+\[
+ G=(1+t)^3S^2(t^{-3}-1)^n(V_K-1),\qquad S=1+t+t^{-1}.
+\]
+For each active subset $J$ the turn factor is $t^{2\sum_{i\in J}k_i}$.
+Apply \eqref{matrix} in chronological order to the first vector
+and close with the gluing row multiplied by $S^2$. The exchange
+word at the end is $R^{-1}$ in the full sector, and on a pair it
+is a single negative exchange exactly for an interlaced pair.
+The cleared weights $(1+t)(a_s,b_s)$ for inactive and active posts
+are respectively
+\[
+ (t+t^3,1-t^3),\qquad (1+t^{-2},t-t^{-2})
+\]
+for positive and negative signs. Include the subtraction of one in
+the empty sector. The result is a sum of Laurent polynomials times
+monomials with integer affine exponents.
+
+\head{One optional linear equation}
+Write $t=e^h$. The coefficient $[h^{n+3}]G$ is affine in the
+remaining variables. Indeed the signed winding equation kills
+$[h^2]V_K$. At order three the pair terms use at most first
+derivatives of normalized motions, additive in their powers
+since every normalized meridian is identity at $t=1$. The
+triple contribution uses only its constant motion value. In
+the mixed case the singleton quadratic dependence on $b$
+cancels between $b^2$ and $(a+b+m)^2$ with opposite signs.
+Equivalently, use the formula for $P$ in \cite[Section~5]{Post}
+with $a$ fixed. Thus the code obtains this equation exactly from
+the origin and coordinate vectors, using the moment
+$\sum c_\nu L_\nu^{n+3}$ for $G=\sum c_\nu t^{L_\nu}$.
+
+\newpage
+\section{Outputs and the sixty infinite families}
+Apply the optional equation when nonzero, then Lemma~\ref{linear}.
+After solving an equation, keep the original variables as affine
+functions of the remaining free coordinates with a common
+denominator. Discard a branch if a required nonzero power vanishes
+identically or if a gcd divisibility condition fails. For instance
+$D x=c+\sum a_i z_i$ requires $\gcd(D,a_1,\ldots,a_r)\mid c$.
+These tests only discard impossible integer assignments.
+
+All surviving systems have integral parameterizations. In every one
+of them $b$, when present, is fixed. Apply $|a|\le|b|$, remove
+duplicates, and subsume a point in a line when its data agree
+with all the fixed coordinates of the line. The only free direction
+ever needed is a single syllable exponent, with all windings fixed.
+Even a larger line containing a candidate point could safely be
+used for the group test. The counts below distinguish presentations,
+without attempting to recognize equivalent ones.
+\[
+\begin{array}{c|r|rr}
+ n&\text{systems}&\text{points}&\text{lines}\\\midrule
+ 0&181&50&0\\
+ 1&245&37&4\\
+ 2&479&44&12\\
+ 3&969&50&44\\\midrule
+ \text{total}&1874&181&60
+\end{array}
+\qquad
+\begin{array}{c|rr}
+ \text{visits}&\text{points}&\text{lines}\\\midrule
+ ABCCBA&28&12\\
+ ABCCAB&39&0\\
+ ABCBCA&23&12\\
+ ABCACB&30&8\\
+ ABCBAC&30&4\\
+ ABCABC&31&24
+\end{array}
+\]
+For example in the nested order take the signs $(+,-,+)$,
+$k=(0,-1,-1)$ and the operator word $B^{-1}C^{-1}A^j$.
+The turns are $(j,0,0)$. This illustrates why bounding every
+power separately would lose actual solutions of $V_K=1$.
+
+\begin{lem}\label{fill}
+For a line on which only one meridian power $j$ varies and the
+singleton windings stay fixed, there is one finitely presented
+group surjecting onto every knot group on the line.
+\end{lem}
+\begin{proof}
+The turn of the corresponding post varies by exactly $j$ relative
+to $j=0$. Slide this variable part of the turn along the label to
+the positive or negative traveler loops. After the fixed approach
+to the post, these factors together are the $j$th power of the
+full twist on the adjacent triple $L,R,M$. The fixed approach and
+its inverse stay in the diagram. The product-tube argument is
+relative to the external ends, and integer turns commute with the
+other labeled motions in this sense.
+
+\newpage
+Let $x,y,z$ be the ordered input meridians of that triple in
+the Artin presentation and $q=xyz$. A positive full twist acts
+by conjugation by $q$. Introduce a generator $h$ with the single
+constraint $[h,q]=1$ in place of the exponent and send the three
+inputs to
+\[
+ hxh^{-1},\qquad hyh^{-1},\qquad hzh^{-1}.
+\]
+Keep all other crossing, cup and cap relations. Imposing $h=q^j$
+on this group recovers the knot group by eliminating $h$. The
+mirrored diagram works with the opposite exponent. This proves
+the lemma.
+\end{proof}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{main}]
+For each isolated point use the Wirtinger calculation of
+\cite[Section~7]{Post}. For each line use Lemma~\ref{fill} and
+the following explicit presentation. The top cup meridians are
+$g_1,g_1^{-1},\ldots,g_4,g_4^{-1}$. At an ordinary positive crossing
+on $(a,b)$ the outputs are $(aba^{-1},a)$, at a negative crossing
+$(b,b^{-1}ab)$. Use one new generator with its defining relation
+for each conjugate. The variable triple introduces $h$ and three
+output generators, with four relations. At every cap impose
+that the two incoming meridians multiply to one. This includes
+the exterior return. Thus the initial numbers of relators and
+generators agree.
+
+The exact Tietze reductions of \cite{Post} give a cyclic group
+for each point. For each line they reduce the common presentation
+to two generators with a commutator relator, allowing additional
+relators. In particular it is abelian. By Lemma~\ref{fill} every
+knot group on the line is abelian, hence infinite cyclic by
+abelianization. The unknot criterion now gives the assertion.
+\end{proof}
+
+\head{Reproduction}
+Install SymPy and keep the two scripts together. From the
+directory containing \texttt{JVP\_three\_post\_check.py}, run
+\begin{verbatim}
+python3 JVP_syllables_check.py
+\end{verbatim}
+Keep assertions enabled. The algorithm uses exact integers
+and rational numbers. Any failed certificate stops the program.
+Permuting relators changes only the order of exact eliminations.
+
+\head{Open case}
+The three-syllable limit concerns the freely reduced traveler
+word after a particular factorization. There is no bound here on
+how many syllables a general three-switch diagram requires, or
+on the independent lifted motion. The linear equations still
+apply beyond this range, where their surviving sets may have
+several free coordinates.
+
+\begin{thebibliography}{9}
+\bibitem{Asc} \href{https://github.com/crypsis3301/Jones-Vassiliev-Polynomial/tree/78ad5d51a1447ad0c0dfec146c9930bc1bdc2858/Novel/01-ascending-number-two}{\emph{Jones unknot detection at ascending number two}}, working manuscript.
+\bibitem{Post} \emph{Three simultaneous posts and the six visit orders}, \texttt{JVP\_three\_post.tex}.
+\bibitem{Wind} \emph{Winding restrictions for three simultaneous switches}, \texttt{JVP\_windings.tex}.
+\bibitem{Mer} \emph{A meridian power bound for three simultaneous switches}, \texttt{JVP\_meridian.tex}.
+\end{thebibliography}
+\end{document}
