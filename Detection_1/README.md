@@ -4,6 +4,28 @@
 
 [Assessment and proofs (PDF)](JVP_detection.pdf) · [LaTeX source](JVP_detection.tex) · [Exact arithmetic verifier](JVP_rational_check.py)
 
+## Ribbon doubles and the third Jones color
+
+**22 December 2026 · Research draft for review**  
+[Proofs (PDF)](JVP_ribbon.pdf) · [LaTeX source](JVP_ribbon.tex) · [Exact verifier](JVP_ribbon_check.py)
+
+**The lifting conjecture remains open.** Let $D(K)=K\#(-K)$ with the reversed mirror, and take the reduced zero-framed colors $J_2=V$, $J_3$. Since $J_j(D(K))=J_j(K;t)J_j(K;t^{-1})$, lifting on every ribbon double is equivalent to $V_K=1\Rightarrow J_3(K)=1$ for all knots. The [iteration argument below](#jones-unity-under-geometric-constructions) would then give all colors.
+
+**A test using two ordinary cable coefficients.** For $R(t)=V_{C_2(D(K))}(t)$, where $C_2$ is the winding-two cable with one meridional turn in the preferred framing, set $b=[t^2]R+2[t]R$. Theorem 4.1 proves that for every $K$ with $V_K=1$,
+
+$$
+J_3(K)=1\ \Longrightarrow\ b=0,\qquad
+J_3(K)\ne1\ \Longrightarrow\ b\ge2 .
+$$
+
+Thus a universal upper bound $b\le1$ would suffice. The proof identifies $3+2b$ with the sum of squares of the coefficients of $(t^{-1}+1+t)J_3(K)$. On taking $n$ connected copies of the double before cabling, a failed lift forces the $n$th root of this statistic to converge to a number strictly greater than nine. The cable is an additional measurement. Its unity is precisely what needs proof.
+
+**Restrictions on a failed lift.** The span of $J_3(K)$ must be at least 20 and the span of $J_3(D(K))$ at least 40. Companion span 21 is impossible. Section 3 classifies the formal possibilities at 20 and 22, and makes lifting equivalent to one additional quartic factor of a residual Dubrovnik polynomial. A Jones unit realizing the exceptional Conway polynomial $1-4u^4-u^6$ in the [four-braid note](JVP_four_braid.pdf) would fail lifting already at order four. No such knot is exhibited.
+
+**Sharpness across all equal-Jones pairs.** Put $y=t+t^{-1}$, $B=(1-t)(1-t^2)(1-t^4)(1-t^{10})(1+t^3)$ and $W=t^{-10}B$. For all pairs with $V_K=V_L$, the third-color differences generate exactly $(B)$ in the integral Laurent ring. The differences on their doubles generate $W(2,y^3)$ in $\mathbb Z[y]$. Three explicit braid pairs certify both ideals. All three have nonconstant ordinary Jones value. A stronger result for the special value one remains possible.
+
+Run `python3 JVP_ribbon_check.py` here with Python 3.10 or newer, SymPy and assertions enabled. The script computes parallel brackets and confirms both resultant magnitudes independently by integer matrix determinants. It also checks the Dubrovnik specializations, five direct cable closures, the coefficient identity and finite cases of the span restrictions. Build the PDF with two pdfLaTeX passes.
+
 ## Jones unity under geometric constructions
 
 **22 December 2026 · Research draft for review**  
