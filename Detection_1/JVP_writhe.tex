@@ -1,0 +1,473 @@
+\documentclass[11pt,reqno,oneside]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype,fancyhdr,xcolor}
+\usepackage[a4paper,left=24mm,right=24mm,top=24mm,bottom=25mm,headheight=15pt,headsep=9mm,footskip=11mm]{geometry}
+\definecolor{ink}{HTML}{192F49}
+\definecolor{sea}{HTML}{006959}
+\usepackage[colorlinks=true,urlcolor=sea,linkcolor=sea,citecolor=sea,pdftitle={Low Jones coefficients beyond total writhe}]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\U}{\bigcirc}
+\newcommand{\R}{\mathbb Q[[h]]}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\SL}{\operatorname{sl}}
+\newcommand{\ord}{\operatorname{ord}_h}
+\newcommand{\repo}[2]{\href{https://github.com/crypsis3301/Jones-Vassiliev-Polynomial/blob/a03bfc3da758ca986031b49ca98e04aa31fa7518/#1}{#2}}
+\newcommand{\head}[1]{\par\medskip\noindent{\bfseries\color{ink}#1.}\enspace}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{sea} JONES--VASSILIEV POLYNOMIAL}
+\fancyhead[R]{\small\sffamily\color{ink} Research note \enspace / \enspace 22 December 2026}
+\fancyfoot[L]{\sffamily\footnotesize\repo{Detection_1/README.md}{Companion results at revision a03bfc3}}
+\fancyfoot[R]{\sffamily\small\bfseries\color{ink}\thepage}
+\linespread{1.085}
+\setlength{\parskip}{3pt}
+\raggedbottom
+\newcommand{\F}{\mathbb F}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\supp}{\operatorname{supp}}
+\begin{document}
+\thispagestyle{fancy}
+\begin{center}
+{\sffamily\bfseries\LARGE\color{ink}Low Jones coefficients beyond total writhe\par}
+\vspace{4pt}
+{\sffamily\large Unknot tests on multipartite and triangle-free interlacement graphs}
+\end{center}
+\smallskip
+\section{Two central tests}
+For a classical oriented knot diagram $D$ let $s_i\in\{1,-1\}$ denote
+the writhe sign at crossing $i$. Write
+\[
+ W=\sum_i s_i,\qquad f_j=[h^j]V_D(e^h).
+\]
+We use $V_{\U}=1$ and $V=t+t^3-t^4$ for the positive trefoil.
+The \emph{interlacement graph} has one vertex per crossing. Two vertices
+are adjacent if their visits alternate on the parametrizing circle.
+An independent set contains no adjacent vertices. In a complete
+multipartite graph the vertices are partitioned into independent sets,
+with all possible edges between distinct parts.
+
+\begin{theorem}\label{odd}
+If the interlacement graph is complete multipartite, then
+\[
+             D=\U\quad\Longleftrightarrow\quad f_2=f_3=0 .
+\]
+If the graph has odd order, $f_2=0$ and the knot is nontrivial, then
+$|W|\ge3$ and
+\[
+                 \operatorname{sgn}(W) f_3\ \ge\ (W^2-1)/4 .
+\]
+The bound is attained.
+\end{theorem}
+
+For the next test discard isolated vertices. In a triangle-free
+classical interlacement graph the remaining vertices admit a bipartition
+$X,Y$, as shown below. Within each side group vertices with identical
+neighbor sets. Use $x_i$ and $y_j$ for the writhe sums of these classes,
+and $B_{ij}=1$ if the two classes are adjacent and zero otherwise.
+
+\begin{theorem}\label{matched}
+Suppose the graph is triangle-free and, for a choice of sides and
+possibly a global mirror, $x_i>0$ for every $i$. Put
+$d_j=(B^{\mathsf T}x)_j$ and $\sigma_q=\sum_{j:d_j=q}y_j$.
+Assume some real $\tau$ satisfies
+\[
+ (q-\tau)\sigma_q\ge0\quad\text{for every weighted degree }q .
+\]
+This holds automatically if all $d_j$ coincide. Then
+\[
+            D=\U\quad\Longleftrightarrow\quad f_2=f_3=f_4=0.
+\]
+All three coefficients come from the unmodified knot. The quartic
+coefficient cannot in general be dropped.
+\end{theorem}
+
+Thus on either class $V_D=1$ gives the unknot itself. In the
+single-layer problem of \cite{layer}, taking the labelled comparison
+diagram $E=D$ then gives agreement one. The argument gives no
+unrestricted implication for arbitrary graphs.
+
+\newpage
+\section{Changing the diagram while retaining the signed graph}
+We use the following fact from \cite[Section 2]{layer}. The graph
+together with the vertex signs determines $V_D$ and determines whether
+$D=\U$. We recall its proof to specify exactly what changes of
+presentation are allowed.
+
+Write $A$ for the adjacency matrix over $\F_2$. At each crossing
+use a bit $b_i$, zero for the orientation-preserving smoothing and
+one for the other smoothing. Put $M_b=A+\operatorname{diag}b$.
+The number of circles after smoothing is $1+\dim\ker M_b$. Indeed,
+give each resulting circle a bit, fixing zero on the circle containing
+a marked arc. Along the original traversal the bit changes by a common
+amount $u_i$ on the two visits to crossing $i$. Between the visits
+the accumulated change is $(Au)_i$, which the smoothing requires
+to be $b_i u_i$. Conversely integrating the changes from the marked
+arc recovers the labelling. The normalized bracket with $t=v^{-4}$
+and $\Delta=-v^2-v^{-2}$ is therefore
+\[
+ V_D(t)=(-v^3)^{-W}\sum_b
+        v^{\sum_i s_i(1-2b_i)}\Delta^{\dim\ker M_b}.
+\]
+
+For the unknot predicate, the ungraded reduced Khovanov chain group
+at $b$ over $\F_2$ is the exterior algebra of $(\ker M_b)^*$.
+The variables are the labels of unmarked circles viewed as coordinate
+functions. Direct the edge of the cube at $i$ from zero to one for
+a positive crossing and in reverse for a negative crossing. The smaller
+kernel is the hyperplane $u_i=0$ in the larger one, since the common
+vectors have equal labels on the two circles that merge. The merge
+map restricts exterior forms to that hyperplane. For a split, lift a
+form from the hyperplane and multiply by $u_i$. The result is independent
+of the lift. In circle coordinates these are precisely multiplication
+and comultiplication for the reduced complex over $\F_2$. Hence the
+signed graph determines the total homology rank. This rank is one
+for the unknot and exceeds one otherwise by \cite{KM} and universal
+coefficients.
+
+\head{A planarity constraint}
+Checkerboard color the regions of the shadow. Smoothing along the
+black and the white faces gives complementary states $b,\mathbf1-b$.
+The two circle counts sum to the number of faces, $n+2$ for $n$
+crossings. Thus $M_b$ and $M_b+I$ have nullities summing to $n$.
+Their kernels intersect trivially, so $M_b^2=M_b$. In particular
+every vertex has even degree. For an edge $ij$ in no triangle we
+have $(A^2)_{ij}=0$, whence $b_i+b_j=1$. This proves the bipartition
+asserted for triangle-free graphs. Isolated chords are nugatory
+and may be discarded.
+
+\newpage
+\section{Odd parts and the two lowest nonconstant coefficients}
+In a complete multipartite graph each part has size congruent to the
+total number of vertices modulo two, by even degree. First suppose the
+total is odd. There are $r=2g+1$ parts of odd sizes. Let $p_i$ be
+the writhe sum on part $i$, so $W=\sum_i p_i$.
+A model with this signed graph is the shadow of a closed two-braid with
+$r$ crossings, replacing each crossing by an odd antiparallel twist
+box of the desired size. The two passages through a box list its
+crossings in reverse orders. Distinct boxes retain the original complete
+interlacement. This is the odd pretzel construction. Opposite signs
+in a box cancel by Reidemeister II, leaving a signed length $p_i$.
+
+\begin{lemma}\label{jets}
+For these diagrams
+\[
+ \begin{aligned}
+ A_2&=\sum_i(p_i^2-1), & A_3&=\sum_i p_i(p_i^2-1),\\
+ f_2&=\tfrac38(A_2-W^2+1),&
+ f_3&=W f_2+\tfrac18\bigl(W(W^2-1)-A_3\bigr).
+ \end{aligned}
+\]
+\end{lemma}
+\begin{proof}
+The Jones relation
+$V_+-V_-=(t^2-1)V_-+t(t^{1/2}-t^{-1/2})V_0$
+shows that each crossing difference raises the order in $h$ by
+at least one. Differences of step two in any $p_i$ are implemented
+by switching a marked crossing. For repeated differences, insert
+cancelling pairs to provide enough distinct marked crossings.
+All differences of total order $j+1$ vanish for $f_j$, which is
+therefore a polynomial of degree at most $j$ on the odd lattice by
+finite-difference interpolation. It is symmetric by the signed
+graph formula, and simultaneous negation of the $p_i$ multiplies
+$f_j$ by $(-1)^j$ by mirroring.
+
+For $r=1$ every chord is isolated. For $r=3$, inserting $(1,-1,w)$
+gives an unknot for every odd $w$ by cancelling the adjacent single
+crossings. Write $e_j$ for the elementary symmetric polynomials.
+The even polynomial of degree at most two vanishing on that line is
+a multiple of $1+e_2$. The odd polynomial of degree at most three
+is a combination of $e_1,e_1^3,e_1e_2,e_3$. The line forces the
+coefficient of $e_1^3$ to be zero and the coefficient of $e_1$ to
+equal the sum of the last two coefficients.
+
+\newpage
+The bracket formula of Section 2 gives
+\[
+ V_{1,1,1}=t+t^3-t^4,\qquad
+ V_{3,1,1}=t-t^2+2t^3-t^4+t^5-t^6.
+\]
+Their pairs $(f_2,f_3)$ are $(-3,-6)$ and $(-6,-18)$.
+Substitution determines $f_2=-3(1+e_2)/4$ and
+$f_3=-3(2e_1+e_1e_2+e_3)/8$, exactly the claimed formulas.
+
+For $r\ge5$ specialize the last two entries to $1,-1$. Adjacent
+single crossings cancel, and both proposed formulas are unchanged.
+On symmetric polynomials of degree at most three this specialization
+is injective. Indeed the generators $e_1,e_2,e_3$ go to
+$e_1,e_2-1,e_3-e_1$ in at least three variables, which remain
+algebraically independent. Induction finishes the proof.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{odd} for odd order]
+Suppose $f_2=0$. Then $A_2=W^2-1$. Every term in $A_2$ is nonnegative
+because the $p_i$ are odd. In particular $|p_i|\le |W|$. If $|W|=1$
+all boxes reduce to singletons and the two-braid has exponent sum
+$\pm1$. If $p_i=W$ for some $i$, all other boxes reduce to singletons
+with total zero. Cancel them consecutively in the two-braid away from
+the exceptional box. The remaining crossings are isolated chords.
+Both cases give the unknot.
+
+A nontrivial knot must therefore satisfy $|W|\ge3$ and
+$\operatorname{sgn}(W)p_i\le |W|-2$ for every $i$, by parity. Hence
+\[
+  8\operatorname{sgn}(W)f_3
+   =\sum_i (|W|-\operatorname{sgn}(W)p_i)(p_i^2-1)
+   \ge 2(W^2-1).
+\]
+The presentations $(5,5,-1,-1,-1)$ and $(3,3,3,-1,-1,-1,-1)$ have
+$f_2=0$ and $(W,f_3)=(7,12),(5,6)$, respectively. Their nonzero
+cubic coefficients prove nontriviality, and both give equality.
+\end{proof}
+
+\head{Relation to earlier formulas}
+The low-degree invariants of odd pretzel knots have been computed in
+other conventions, including \cite[Lemma 2.2]{Var}.
+Stipsicz and Szab\'o discuss signed parameters and the simultaneous
+vanishing problem for five strands in \cite[Section 6]{SS}.
+We include the derivation to fix signs and exhibit the quantitative
+inequality. We make no priority claim for the coefficient formulas.
+
+\newpage
+\section{What total writhe misses}
+The elementary two-braid propagation example of \cite[Section 6]{layer}
+is explained by its exponent sum. A different comparison addresses
+the example of \cite[Section 10]{layer}. For $j\ge2$ take one fixed
+labelled shadow of three antiparallel boxes of sizes
+\[
+               (2j+1,\ 2j^2+1,\ 2j-1).
+\]
+Use the following two choices of signed lengths. Every indicated
+length has the required parity and is attainable on that shadow.
+\[
+\begin{array}{c|c|c|c|c}
+ & (p,q,s)&W& f_2& f_3\\ \hline
+ D & (2j+1,\ 2j^2-1,\ 1-2j)&2j^2+1&0&3j^2(j^2-1)\\
+ E & (1,\ 2j^2+1,\ -1)&2j^2+1&0&0
+\end{array}
+\]
+Indeed $e_2=pq+ps+qs=-1$ in both cases. When $e_2=-1$, the cubic
+formula becomes $3(p+q)(q+s)(s+p)/8$.
+Diagram $E$ is an unknot by cancellation and $D$ is nontrivial.
+
+Both have determinant one. To see this directly, in the bracket
+algebra of two strands let $I$ denote the through pairing and $e$
+the turnback pairing, with $e^2=\Delta e$. For antiparallel travel
+the normalized positive crossing is
+\[
+          -v^{-3}(v^{-1}I+ve)=-t I-v^{-2}e .
+\]
+The negative crossing is its inverse. At $t=-1$ we have $\Delta=0$,
+so an integer power $p$ gives $I-pv^{-2}e$. Thus $V(-1)$ is affine
+in each signed length separately. It is symmetric and unchanged
+under simultaneous negation. For three boxes it has the form
+$a+b e_2$. Its values at $(1,1,1)$ and $(1,1,-1)$ are $-3$ and
+$1$ respectively, giving $V(-1)=-e_2$.
+
+The example can have writhe zero by taking both connected sums with
+the same mirror of $E$. The two new diagrams still agree in shadow,
+writhe, determinant and quadratic coefficient. Thus total writhe does
+not decide this family. On the other hand the cubic calculation
+already excludes the entire nontrivial sequence, without separating
+Laurent exponents. The same conclusion applies when $j$ is too small
+for the separation estimate in the earlier proof.
+
+\newpage
+\section{The structure of triangle-free shadows}\label{structure}
+Call two vertices on the same side \emph{twins} if their neighbor sets
+coincide. Discard isolated vertices. Let $C$ denote the original
+bipartite adjacency block before twins are grouped.
+
+\begin{lemma}\label{tree}
+Every twin class has even size. For the block $B$ obtained after
+grouping twins, the matrices $B_{\cdot j}B_{\cdot j}^{\mathsf T}$
+are linearly independent over every field.
+\end{lemma}
+\begin{proof}
+Draw straight chords on the parametrizing circle for all vertices.
+The $X$ chords are disjoint. They divide the disk into regions whose
+dual graph is a tree, with one edge for each $X$ chord. A $Y$ chord
+crosses the edges of a simple path in that tree. Its column of $C$
+is precisely the incidence vector of the path.
+
+For distinct nonempty paths the outer products of their incidence
+vectors are linearly independent. In a putative relation take a
+longest path with nonzero coefficient. Inspect the matrix entry at
+its first and last edges, using a diagonal entry for a single edge.
+A path containing both edges must contain the entire chosen path.
+By maximality only that path contributes, a contradiction.
+
+The diagonal blocks of $M_b^2=M_b$ from Section 2 give
+$CC^{\mathsf T}=C^{\mathsf T} C=0$ over $\F_2$. In particular
+the sum of the column outer products vanishes, so each distinct column
+has even multiplicity. Exchange the colors to get the row statement.
+Now retain one chord from each class. Interlacement between retained
+chords is unchanged and the columns of $B$ remain distinct and
+nonzero. The same path argument gives the asserted independence.
+\end{proof}
+
+\head{A matched presentation}
+On this reduced chord system draw the $X$ chords in one disk of the
+sphere bounded by the circle and the $Y$ chords in the other. Chords
+on each side have disjoint interiors. In a narrow strip along each
+chord bring the two short endpoint arcs of the circle together,
+insert an even twist of the prescribed class size, and return to
+the circle. Both endpoints approach from the same side of the
+oriented circle, so the adjacent passages in the strip are
+antiparallel. Even length preserves the endpoint connections.
+Each visited class occurs twice in reversed orders and its external
+interlacements duplicate the original ones. This realizes the original
+graph and any prescribed signs. This construction uses the matched
+diagram convention of \cite{DS}. Within a box opposite signs cancel,
+leaving the signed total, possibly zero.
+
+\newpage
+\section{A sum of squares from the quartic coefficient}
+Use $t=e^h$, $d=\Delta^{-2}=t/(t+1)^2$, $c=1-d$.
+For a list of signed totals $z$ indexed by a set $I$ put
+\[
+ w_S(z)=\prod_{i\in S}(1-t^{z_i})\prod_{i\in I\setminus S}t^{z_i},
+ \qquad S\subseteq I .
+\]
+These weights sum to one and $w_S(z)=O(h^{|S|})$ as formal series.
+The paired box formula on the matched presentation is
+\[
+ V_D=\sum_{S\subseteq X}w_S(x) F_S,\qquad
+ F_S=\sum_{T\subseteq Y} w_T(y)\,d^{\rank_{\F_2} B_{S,T}},
+\]
+where $X,Y$ now index the twin classes.
+
+Indeed, the operator of Section 4 acts by $-t$ on $I-e/\Delta$
+and by one on $e/\Delta$. Its even power $z$ is
+$t^z I+(1-t^z)e/\Delta$. Select the turnback at the chords in
+$S\cup T$. This reconnects each pair of visits by the oriented
+smoothing. The circle-labelling proof in Section 2 gives one plus
+the nullity of the induced adjacency matrix as the number of circles.
+Its rank is twice the rank of $B_{S,T}$. The bracket contributes
+one factor of $\Delta$ per extra circle, while each selected chord
+contributes $1/\Delta$, proving the formula.
+
+\begin{proof}[Completion of Theorem~\ref{odd}]
+For a complete multipartite graph of even order, all parts have even
+size. Thus $A^2=0$ over $\F_2$ since every common neighborhood has
+even cardinality. The checkerboard equation again gives $b_i+b_j=1$
+on each edge. There are at most two parts. An empty edge set gives
+the unknot. For two parts with sums $x,y$, the paired box formula
+gives $V_D=1-c(1-t^x)(1-t^y)$ and $f_2=-3xy/4$. Vanishing of $f_2$
+forces an entire box to cancel, leaving isolated chords.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{matched}]
+For $S\subseteq X$ put $L_S=\sum_{j:N(j)\cap S\ne\varnothing} y_j$,
+where $N(j)$ denotes the neighbors of $j$. Then
+\[
+ F_S=1+chL_S+O(h^2),\qquad
+ \sum_S w_S(x)L_S=\sum_q \sigma_q(1-t^q).
+\]
+The first equality follows by retaining only the empty set and
+singletons in the sum defining $F_S$ to first order. The second
+follows by summing the weights avoiding $N(j)$.
+
+\newpage
+Set $a=By$. Exactly $F_\varnothing=1$ and
+$F_{\{i\}}=d+c\,t^{a_i}$, since a row has rank one precisely when
+a neighbor is selected. Subtract $1+chL_S$ from each $F_S$.
+The remainders start at order two and are identically zero for
+the empty set. Multiplying by $w_S(x)$ now gives
+\[
+ f_2=-\tfrac34\sum_q q\sigma_q,\qquad
+ f_3=-\tfrac38\left(\sum_i x_i a_i^2+\sum_q q^2\sigma_q\right).
+\]
+Indeed $c=3/4+O(h^2)$ and $w_{\{i\}}=-x_i h+O(h^2)$.
+If $f_2=0$, the last sum is $\sum_q q(q-\tau)\sigma_q\ge0$.
+Vanishing of $f_3$ then forces $a=0$ and $\sigma_q=0$ for $q\ne\tau$,
+since $q>0$. The remaining total at $\tau$, if present, vanishes by
+$f_2=0$. Thus the entire sum of linear terms and all singleton
+remainders disappear at every order.
+
+Fix two rows $i,k$ and put
+$u_{ik}=\sum_j B_{ij}B_{kj}y_j$. Write $u=u_{ik}$.
+The three nonzero column types $10,01,11$ restricted to these rows
+have respective totals $-u,-u,u$, by $a=0$. Rank two occurs exactly
+when at least two types are selected. The weight for selecting no
+column of a given type is $t$ to its total. Grouping by rank gives
+\[
+ F_{\{i,k\}}=d^2+(d-d^2)(t^{-2u}+2)+(1-3d+2d^2)t^{-u}.
+\]
+Since $L_{\{i,k\}}=-u$ and $d(1)=1/4$, expansion yields
+\[
+ F_{\{i,k\}}-1+chu=\tfrac9{16}u^2h^2+O(h^3).
+\]
+All sets of three or more rows contribute only at order five or
+higher after subtraction. We have proved the conditional identity
+\[
+ \boxed{\qquad f_2=f_3=0\quad\Longrightarrow\quad
+ f_4=\frac9{16}\sum_{i<k}x_i x_k u_{ik}^2 .\qquad}
+\]
+If $f_4=0$ then $B\operatorname{diag}(y)B^{\mathsf T}=0$ since its
+diagonal is $a$. Lemma~\ref{tree} gives $y=0$. Every box on the $Y$
+side cancels, leaving isolated chords on the other side. Section 2
+transfers the unknot conclusion back to the original diagram.
+\end{proof}
+
+The same proof permits a separate choice of mirror and threshold
+for each connected component when the assumption is $V_D=1$.
+Realize the components in connected sum. Their Jones polynomials
+multiply to one, so each is a Laurent unit. The knot normalizations
+$V(1)=1$ and $V'(1)=0$ force each polynomial to equal one.
+
+\newpage
+\section{Why the fourth coefficient is needed}
+Take any even $r\ge4$. The reduced chord word is the concatenation,
+for $i=0,\ldots,r-1$, of
+\[
+                  (X_i,Y_{i-1},Y_i,X_i)
+\]
+with indices read modulo $r$. The $X$ chords are mutually disjoint
+and so are the $Y$ chords. Each $Y_i$ crosses $X_i,X_{i+1}$.
+Replace each chord by a matched pair and prescribe
+$x_i=2$, $y_i=2(-1)^i$.
+Here each $d_j=4$, $\sum_j y_j=0$ and $By=0$. The only nonzero
+off-diagonal $u_{ik}$ are on consecutive pairs, each equal to
+$2$ or $-2$. Thus
+\[
+                         f_2=f_3=0,\qquad f_4=9r .
+\]
+On the identical shadow, changing the signs inside each $Y$ box to
+opposites gives the unknot, retaining the writhe $2r$. Both examples
+have $4r$ crossings. This gives a strict obstruction to using total
+writhe, the shadow and the first three coefficients alone.
+
+\head{Scope}
+The sign condition also allows unequal weighted degrees.
+For $r=4$ take $x=(2,2,4,2)$ with the same $y$. The degrees
+$(4,6,6,4)$ give $\sigma_4=\sigma_6=0$ and the quartic coefficient
+is $54$. The argument does not cover arbitrary distributions of
+signs over weighted degrees or resolve unrestricted Jones detection.
+
+\head{Reproduction}
+Place \texttt{JVP\_layer\_check.py} and \texttt{JVP\_layer\_twists.py}
+beside the verifier. Run \texttt{python3 JVP\_writhe\_check.py} with
+Python 3.10 or later. The checks use the standard library,
+integer Laurent polynomials and exact rational arithmetic. In
+particular the sixteen-crossing example is checked by a spherical
+rotation system and all $65\,536$ bracket states.
+
+\begin{thebibliography}{9}\small
+\bibitem{DS} S.~Duzhin and M.~Shkolnikov, Bipartite knots,
+\arxiv{1105.1264}.
+\bibitem{KM} P.~B.~Kronheimer and T.~S.~Mrowka,
+Khovanov homology is an unknot-detector, \arxiv{1005.4346}.
+\bibitem{layer} \repo{Detection_1/JVP_layer.tex}{Single-layer unknot
+detection}, repository research draft, revision \texttt{a03bfc3}.
+\bibitem{SS} A.~I.~Stipsicz and Z.~Szab\'o, Purely cosmetic surgeries
+and pretzel knots, \arxiv{2006.06765}.
+\bibitem{Var} K.~Varvarezos, Alternating odd pretzel knots and
+chirally cosmetic surgeries, \arxiv{2003.08442}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,1106 @@
+\documentclass[11pt,reqno,oneside]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype,fancyhdr,xcolor}
+\usepackage[a4paper,left=24mm,right=24mm,top=24mm,bottom=25mm,headheight=15pt,headsep=9mm,footskip=11mm]{geometry}
+\definecolor{ink}{HTML}{192F49}
+\definecolor{sea}{HTML}{006959}
+\usepackage[colorlinks=true,urlcolor=sea,linkcolor=sea,citecolor=sea,pdftitle={Agreement with unknot profiles under connected sum}]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\U}{\bigcirc}
+\newcommand{\R}{\mathbb Q[[h]]}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\SL}{\operatorname{sl}}
+\newcommand{\ord}{\operatorname{ord}_h}
+\newcommand{\repo}[2]{\href{https://github.com/crypsis3301/Jones-Vassiliev-Polynomial/blob/a03bfc3da758ca986031b49ca98e04aa31fa7518/#1}{#2}}
+\newcommand{\head}[1]{\par\medskip\noindent{\bfseries\color{ink}#1.}\enspace}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{sea} JONES--VASSILIEV POLYNOMIAL}
+\fancyhead[R]{\small\sffamily\color{ink} Research note \enspace / \enspace 22 December 2026}
+\fancyfoot[L]{\sffamily\footnotesize\repo{Detection_1/README.md}{Companion results at revision a03bfc3}}
+\fancyfoot[R]{\sffamily\small\bfseries\color{ink}\thepage}
+\linespread{1.085}
+\setlength{\parskip}{3pt}
+\raggedbottom
+\newcommand{\F}{\mathbb F}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\supp}{\operatorname{supp}}
+\begin{document}
+\thispagestyle{fancy}
+\begin{center}
+{\sffamily\bfseries\LARGE\color{ink}Agreement with unknot profiles\par}
+\vspace{4pt}
+{\sffamily\large The strict three-quarter threshold and connected sums}
+\end{center}
+\smallskip
+\section{What the probability statement would prove}
+Let $D$ be a classical knot diagram with $n\ge5$ labelled crossings. For a
+uniform subset $S$ of size $k=\lfloor(n-1)/2\rfloor$ let
+\[
+ f_D(S)=[h^2]V_{D^S}(e^h),\quad P_D(S)=f_D(S)\bmod5,\quad
+ G(D)=\max_{E\in\mathcal U_n}\Pr[P_D(S)=P_E(S)] .
+\]
+Here $V_{\U}=1$, $D^S$ switches precisely $S$, and $\mathcal U_n$ consists of
+all labelled $n$-crossing unknot diagrams. One $E$ is chosen before $S$.
+It can have any shadow. The maximum exists since there are only finitely
+many profiles. In particular $G(D)=1$ when $D$ is an unknot.
+
+\begin{theorem}\label{thm:threshold}
+The following assertions are equivalent.
+\begin{enumerate}
+\item The Jones polynomial detects the unknot.
+\item Every $D$ with $V_D=1$ has $G(D)>3/4$.
+\item For some fixed $a>0$ and infinitely many sizes $n$, every
+$n$-crossing $D$ with $V_D=1$ has $G(D)\ge1/5+n^{-a}$.
+\end{enumerate}
+Even restricting the second assertion to infinitely many sizes suffices.
+\end{theorem}
+
+\noindent
+This is a reduction. We do not prove that polynomial one implies
+the requested agreement. The earlier separation $1/4-O(1/n)$ in
+\cite{layer} left open the strict threshold without a uniform margin.
+Section~\ref{sec:short} closes that logical gap by an elementary
+argument using connected sums. The main result goes further.
+
+\begin{theorem}\label{thm:chance}
+Fix any diagram of a nontrivial knot $K$ of determinant one.
+Replace each crossing by a parallel triple of signs
+$(\eps,-\eps,\eps)$, preserving the knot by cancellation.
+Write $D_m$ for a diagrammatic sum of $m$ copies of the resulting
+diagram, with any bounded number of extra curls. For a constant
+$c>0$ depending on the diagram,
+\[
+ \boxed{\quad G(D_m)=\tfrac15+O\bigl(\exp(-c m)\bigr).\quad}
+\]
+In fact the difference $P_{D_m}-P_E$ tends to uniform on $\F_5$
+at this rate simultaneously for every $E\in\mathcal U_n$.
+Moreover $G(D_m)-1/5=\exp(-\Theta(m))$ for large $m$.
+\end{theorem}
+
+\noindent
+The positive lower bound uses Section~\ref{sec:floor}. For $n\ge72$
+even an arbitrary five-valued function on this layer agrees with
+some unknot on more than $1/5$. Thus the size of the excess matters.
+This manuscript is a research draft for review.
+\newpage
+\section{The signed matrix and the quantifiers}\label{sec:input}
+A crossing is visited twice. The interlacement matrix $A$ has a one
+for two labels whose visits alternate around the oriented curve and
+a zero otherwise, including on the diagonal. With writhe signs
+$\eps_i$, write $B_D(i,j)=\eps_i\eps_j A_{ij}$. We use two results
+proved in \cite[Section 2]{layer}.
+\begin{enumerate}
+\item The integer quadratic coefficient satisfies
+\[
+ f_D(S)=f_D(\varnothing)+\tfrac32 C_{B_D}(S),\qquad
+ C_M(S)=\sum_{i\in S,\ j\notin S} M_{ij}.
+\]
+Indeed the two-crossing skein difference is $-3$ on interlaced
+visits and zero otherwise, and mirroring eliminates odd sign terms.
+All classical cuts have even cardinality by plane parity.
+\item $B_D$ determines whether the diagram is an unknot. More precisely
+the total reduced Khovanov dimension over $\F_2$ factors over
+interlacement components and is determined by this matrix.
+The smoothing spaces are exterior algebras on dual nullspaces of
+$A+\operatorname{diag}d$ over $\F_2$. Direct sums give tensor
+products, and reversing all signs in a component dualizes its
+complex. The dimension is one exactly for the unknot
+\cite{KM}. This last implication uses universal coefficients.
+\end{enumerate}
+
+\head{Proof of Theorem~\ref{thm:threshold} from Theorem~\ref{thm:chance}}
+If the Jones conjecture holds, take $E=D$. Conversely, fix a putative
+nontrivial $K$ with $V_K=1$. It has determinant $|V_K(-1)|=1$.
+Let the tripled diagram have $N$ crossings. At every sufficiently
+large size $n$ use $m=\lfloor n/N\rfloor$ summands and $n-mN$ curls.
+Multiplicativity gives $V_{D_m}=1$. By Theorem~\ref{thm:chance}
+its best agreement differs from $1/5$ by less than $n^{-a}$ for
+each fixed $a>0$ once $n$ is sufficiently large. This contradicts
+either proposed guarantee, even along an unbounded sequence of sizes.
+\hfill$\square$
+
+\head{A different quantifier}
+Requiring agreement with a predetermined unknot can fail already
+for unknots. The same holds if a single comparison diagram is to
+serve all diagrams with a given shadow, writhe and $V=1$.
+Theorem 13.1 of \cite{layer} supplies exponentially many unknot
+profiles on common inputs with pairwise agreement tending to $1/5$.
+A profile agreeing with each of two of them on more than $3/4$ would
+force those two to agree on more than half the layer.
+\newpage
+\section{A shorter proof at the strict threshold}\label{sec:short}
+This section proves the equivalence of the first two assertions
+without the three-manifold argument. It uses the estimates on
+independent bits from \cite[Section 4]{layer}. In particular it
+requires no twist theorem.
+
+\begin{lemma}\label{lem:bulk}
+Let $M$ be symmetric over $\F_5$ with zero diagonal. For all
+sufficiently large $n$, if $\Pr[C_M(S)\ne0]\le13/50$, there is
+a set of at most $354$ exceptional labels. Off the diagonal the
+remaining square is constant and each exceptional row is constant
+on the remaining columns.
+\end{lemma}
+\begin{proof}
+We use the fact that a fixed number of bits on our layer has law
+within $O(1/n)$ in total variation of independent fair bits. This
+also holds after any bounded number of bits are fixed, by sampling
+without replacement. All implied constants here are absolute.
+
+Consider disjoint pairs $(a,b),(c,d)$ with nonzero contrast
+$M_{ac}-M_{ad}-M_{bc}+M_{bd}$. If 40 such quadruples have disjoint
+labels, condition on the count in each pair and all outside bits.
+A pair of count one supplies an independent fair bit. Each quadruple
+with both counts one gives a nonzero mixed term of the cut, whose
+coefficient is $-2$ times its contrast up to sign. With three such
+disjoint terms a quadratic over $\F_5$ is nonzero on at least $17/64$
+of the fair cube, as proved in \cite[Section 4]{layer}. Thus
+\[
+ \Pr[C_M\ne0]\ge\tfrac{17}{64}\Pr[\mathrm{Bin}(40,1/4)\ge3]
+                  -O(1/n)>13/50
+\]
+for large $n$, a contradiction.
+
+Remove the labels $T$ of a maximal disjoint collection, so $|T|\le156$.
+On $R=[n]\setminus T$, the vanishing contrasts give
+$M_{ij}=a_i+a_j$ off the diagonal. Indeed, with a fixed $o\in R$,
+$M_{ij}-M_{io}-M_{oj}$ is constant for distinct $i,j$ outside $o$.
+Absorb half the constant into each term.
+Condition on the bits $x$ on $T$, and put $r=k-\sum x_u$.
+The cut is affine in the remaining bits $y_i$ of sum $r$, with slopes
+\[
+ b_i(x)=(|R|-2r)a_i+\sum_{u\in T}M_{iu}(1-2x_u).
+\]
+If $b_i=b_j$ identically, the linear coefficients give
+$M_{iu}-M_{ju}=a_i-a_j$ for each $u$. The constant term then gives
+$(n-2k)(a_i-a_j)=0$. Since $n-2k\in\{1,2\}$ the types
+$(a_i,(M_{iu})_{u\in T})$ agree.
+\newpage
+If there are 100 disjoint pairs with different types, each has
+unequal slopes with probability at least $1/2-O(1/n)$ because a
+nonzero affine function is nonzero on at least half the fair cube.
+The expected number of unequal pairs is at least $50-O(1/n)$.
+The probability that at least 12 are unequal is therefore at least
+$39/89-O(1/n)$, by bounding the count by 11 or 100.
+
+For each such $x$, select 12 unequal pairs. Conditional on their
+counts and the other bits, three split pairs give an affine form
+with at least three nonzero slopes on independent fair bits. The
+probability of a nonzero value is at least $5/8$, since the sum of
+three nonzero multiples of fair bits has largest atom at most $3/8$.
+For the latter bound the first two have at most one atom of mass
+$1/2$, all others at most $1/4$, and the last bit averages two distinct
+translates. This gives
+\[
+ \Pr[C_M\ne0]\ge
+ \frac{39}{89}\Pr[\mathrm{Bin}(12,1/2)\ge3]\frac58-O(1/n)
+ >\frac{13}{50}.
+\]
+Thus the endpoints of a maximal matching of unequal types remove
+at most 198 further labels, leaving only one type. The claimed
+row constancy also holds into these newly removed labels by the
+formula $M_{ij}=a_i+a_j$.
+\end{proof}
+
+\head{Application to a hypothetical counterexample}
+Take any nontrivial diagram $D$ with $V_D=1$. The signed matrix
+$B_D$ contains both signs. Otherwise making it descending from
+any basepoint switches a set of cut sum zero, since both central
+coefficients vanish. This set is a union of components when every
+nonzero entry has one sign. Moving the basepoint across one visit
+changes exactly one switch, forcing every vertex to be isolated.
+Then the signed matrix is that of curls, a contradiction.
+
+Form $D'$ from 355 copies of $D$ in connected sum and pad with curls
+to any sufficiently large size. If an unknot $E$ has agreement at
+least $37/50$, apply Lemma~\ref{lem:bulk} to $M=B_{D'}-B_E$.
+One copy avoids the exceptions. The constant on the remaining
+square must be zero. Indeed the differences have unique integer lifts
+in $[-2,2]$, and opposite signs inside this copy rule out either
+strict sign for the constant. Thus $B_E$ agrees on this copy, and
+its signs there cannot be constant since some edge is negative.
+An exceptional row can have only zero entries into this copy,
+because all its entries there agree and a nonzero constant would
+force identical signs. The copy is therefore isolated in $E$.
+The rank factorization of Section~\ref{sec:input} contradicts
+unknottedness. This proves $G(D')<37/50$, which suffices.
+\newpage
+\section{From a matrix rank to uniform residues}\label{sec:fourier}
+The remaining sections prove the stronger Theorem~\ref{thm:chance}.
+For a prime $p\ge5$ work in $\F_p$. Define
+\[
+ r_p(M)=\max_{I\cap J=\varnothing}\rank_{\F_p}M[I,J],
+ \qquad \rho_p=\sqrt{(1+\cos(\pi/p))/2}=\cos(\pi/(2p)).
+\]
+The rank ignores the diagonal. The following estimate is independent
+of realizability by a knot.
+
+\begin{lemma}\label{lem:fourier}
+If $Q$ is a quadratic function of $n$ bits with an invertible
+$r$ by $r$ matrix of mixed coefficients between two disjoint sets,
+then for every $b\in\F_p$ on the uniform weight $k$ layer,
+\[
+ \left|\Pr[Q=b]-\frac1p\right|
+ \le \frac{p-1}{p}\,\frac{2^n}{\binom nk}\rho_p^r .
+\]
+\end{lemma}
+\begin{proof}
+Use independent fair bits and write $\omega=\exp(2\pi i/p)$.
+For $t\ne0$ consider the phase $\omega^{tQ}e^{i\theta |S|}$,
+where $\theta$ is real. Fix all bits outside the two sets. Up to a
+constant of modulus one the phase is
+$g(x)h(y)\omega^{x^tNy}$ with $N$ invertible and
+$|g|=|h|=1$. Here the superscript on $x$ denotes transpose.
+Cauchy--Schwarz in $x$, followed by an independent copy $y'$ of $y$,
+bounds the squared absolute expectation by
+\[
+ \mathbb E_{y,y'}\left|\mathbb E_x\omega^{x^tN(y-y')}\right|
+ \le \mathbb E\prod_{j=1}^r
+ \left(c+(1-c){\bf1}_{(N(y-y'))_j=0}\right),
+ \quad c=\cos(\pi/p).
+\]
+For $d$ specified rows the joint probability of zero is at most
+$2^{-d}$. Condition on $y'$ and on the nonpivot bits of $y$.
+There is at most one solution for the $d$ pivot bits. Expanding
+the product now bounds it in expectation by $((1+c)/2)^r$.
+Averaging over the outside bits preserves the bound on the modulus.
+
+Integrate against $e^{-ik\theta}\,d\theta/(2\pi)$ over one period.
+This inserts the indicator of the layer. Divide by its fair-cube
+probability and use the $p-1$ nonconstant characters in Fourier
+inversion.
+\end{proof}
+For $M=B_E-B_{D_m}$ the difference of quadratic coefficients is a
+constant plus $\tfrac32 C_M$. Its mixed coefficients are $-3M_{ij}$,
+so the lemma applies with $r=r_p(M)$ even if the central coefficients
+differ. The cost $2^n/\binom nk$ is $O(\sqrt n)$ on our layer.
+\newpage
+
+\section{A linear rank bound from repeated chords}\label{sec:pivots}
+
+Suppose $D_m$ contains $m$ copies of a fixed connected interlacement
+component with signed matrix $B$ of size $s$ representing a nontrivial
+knot. They have no edges to one another or to other labels of $D_m$.
+No restrictions are placed on those other labels.
+Let $E$ be a labelled unknot diagram of the same size.
+
+\begin{lemma}\label{lem:pivots}
+Put $M=B_E-B_{D_m}$ and $r=r_p(M)$ for any prime $p\ge5$. If
+\[
+                  m>2r+88sr(2+4\cdot 6^s),
+\]
+five copies can be chosen such that the signs of $E$ on corresponding
+positions are identical, the difference $M(i_a,j_b)$ depends only
+on $i,j$ for distinct labels, and $B_E(u,i_a)$ is independent of the
+copy index $a$ for each outside label $u$. Here $i_a$ denotes the
+$i$th position of copy $a$. These are integer identities.
+\end{lemma}
+\begin{proof}
+Choose disjoint $I,J$ of size $r$ with $N=M[I,J]$ invertible.
+The case $r=0$ would give $B_E=B_{D_m}$ and is impossible by the
+nontrivial isolated component. For distinct $x,y$ outside $I\cup J$,
+bordering $N$ by row $x$ and column $y$ preserves the disjointness of
+the index sets. Maximality of $r$ gives the Schur complement identity
+\[
+                        M_{xy}=M[x,J]N^{-1}M[I,y].
+\]
+All matrix calculations here are over $\F_p$ until values are lifted.
+
+\head{Grouping the copies}
+Discard copies meeting $I\cup J$, at most $2r$. The rows of $B_{D_m}$
+on the remaining copies vanish into the pivot labels $I\cup J$.
+Thus $M$ into those labels is given exactly by the signed chords of $E$.
+The pivot chords cut its circle into $4r$ gaps. If every chord of a
+remaining copy had both ends in a single gap per chord, all its
+rows into the pivots would vanish. The identity above would then
+give zero difference rows everywhere for that copy, isolating a
+nontrivial component in $E$.
+
+For each remaining copy choose one position $i$ spanning two distinct
+gaps $G,H$. Group the copies by $i,G,H$ and the sign at that position
+in $E$. One could simply count gap pairs to get a quadratic
+bound on the number of groups. A second rank argument makes this
+linear. For each occupied unordered gap pair choose a single
+representative chord among the chosen positions. These representatives
+belong to distinct copies. Let $h$ be their number.
+\newpage
+\head{Counting the occupied gap pairs}
+Cut the circle at a pivot endpoint and order the gaps linearly.
+Each representative has a source gap containing its first endpoint
+and a later target gap containing its second. Make a list of the
+representatives in order of second endpoints. Consecutive terms
+within the same target gap have distinct source gaps, by uniqueness
+of the chosen gap pair. There are at least $h-4r$ such transitions.
+
+Color each gap independently red or blue with equal probabilities.
+Use a representative as a row when its source is red and as a column
+when both its gaps are blue. A given transition just counted is a
+row followed by a column with probability $1/8$, since it involves
+three distinct gaps. Choose a coloring with at least $(h-4r)/8$
+such transitions. The unsigned interlacement matrix between the
+row and column chords has rank at most $r$. Indeed, distinct
+representatives come from distinct copies, hence $B_{D_m}$ vanishes
+there. Removing the signs in $B_E$ merely rescales rows and columns.
+
+For a counted transition $x$ to $y$ choose $x'$ to be the next
+representative in second-endpoint order with the same source as $x$.
+It too is a row. Discard the transition if there is no such $x'$.
+At most one is lost per source gap. Subtract the row of $x'$ from
+that of $x$. The interval between the two first endpoints contains
+no endpoint of any column, since it lies in their common red gap.
+Interlacement with a column thus changes precisely when a single
+column endpoint lies between the second endpoints of $x,x'$.
+Every column earlier than $y$ in the list has both ends before the
+second endpoint of $x$. The column $y$ itself has its first end in
+a strictly earlier gap and its second end immediately after that of
+$x$ in the list. Thus the first nonzero entry of the difference
+is $\pm1$ at $y$. These leading columns are distinct.
+
+The row differences are therefore independent over $\F_p$. It follows
+that
+\[
+             r\ge (h-4r)/8-4r,\qquad h\le44r .
+\]
+There are at most $2sh\le88sr$ groups, including choices of the
+position and sign. One group has more than $2+4\cdot 6^s$ members.
+In this group the chords $i_a$ all have the
+same signed rows into the pivots. The identity shows that their
+pairwise signed interlacements in $E$ are constant, since their
+original interlacements across copies were zero.
+\newpage
+\head{Why two gaps suffice for the entire copy}
+Thus the chosen chords form a clique or an independent set.
+Their orders in the two gaps agree or are reversed. Write $b,c$
+for the copies at the two extremes in $G$, also extreme in $H$.
+Let $U$ be the union of the open interval in $G$ between these
+two endpoints and the corresponding open interval in $H$.
+
+Fix any copy $a$ of the group other than $b,c$. Every chord $k_a$
+has the same interlacement with $i_b$ as with $i_c$ by the matrix
+identity, since the corresponding entries in $B_{D_m}$ vanish.
+The exclusive-or of these two interlacements is the parity of the
+number of ends of $k_a$ in $U$. Indeed the two arcs from the $G$
+end to the $H$ end of the extreme chords have symmetric difference
+$U$ away from their endpoints. Thus every chord of copy $a$ has
+both ends inside $U$ or both outside.
+
+Suppose $j_a$ is inside and $k_a$ is outside.
+If both ends of $j_a$ lie in the same interval, its pivot row
+vanishes and $j_a$ misses $k_a$ in $E$. Hence $B_{D_m}(j_a,k_a)=0$.
+Otherwise $j_a$ spans the two intervals. Sliding the endpoints of
+$i_b$ within their closed intervals to those of $j_a$ passes no end
+of $k_a$ and no pivot endpoint. With $\lambda$ the ratio of the
+signs at $j_a$ and $i_b$ in $E$, it follows that
+\[
+ \begin{split}
+ B_E(j_a,k_a)&=\lambda B_E(i_b,k_a),\\
+ M[j_a,J]&=\lambda M[i_b,J],\qquad
+ M_{j_a k_a}=\lambda M_{i_b k_a}.
+ \end{split}
+\]
+Subtracting again gives $B_{D_m}(j_a,k_a)=0$. The absence of edges
+from inside to outside in the original connected component, together
+with $i_a$ being inside, puts the entire copy inside $U$.
+
+\head{Finishing the count}
+Each position now has at most six descriptions, given by its sign
+and whether its ends lie in $G,G$, in $G,H$, or in $H,H$.
+Its description fixes its signed pivot row. Five copies have the
+same ordered list of descriptions. The Schur complement formula
+fixes all required entries modulo $p$, including those into outside
+labels off the pivots. On the pivots this holds by construction.
+All differences have unique integer representatives in $[-2,2]$
+since $p\ge5$. This proves the assertions, including symmetry of
+the common correction by comparing two distinct copies.
+\end{proof}
+\newpage
+\section{Five copies in a classical shadow}\label{sec:copies}
+
+Let $P$ be a nontrivial knot diagram on $s$ crossings with connected
+interlacement graph $A$, writhe signs $\eps_i$ and signed matrix
+$B_{ij}=\eps_i\eps_j A_{ij}$. Suppose every vertex belongs to a
+triangle of \emph{true twins}, meaning that the three closed
+neighborhoods coincide. For a labelled unknot diagram $E$ assume
+there are five disjoint lists $(i_a)_{i=1}^s$, $1\le a\le5$,
+with signs $\eta_i$ independent of $a$. Suppose that for distinct labels
+\begin{equation}\label{eq:fivecopies}
+ B_E(i_a,j_b)={\bf1}_{a=b}B_{ij}+F_{ij},
+\end{equation}
+where $F$ is a symmetric integer matrix, including its diagonal.
+For every label $u$ outside the lists, suppose $B_E(u,i_a)$
+is independent of $a$. We call the list at index $a$ a copy and the
+five labels of fixed $i$ a family. Only the displayed algebraic
+constraints are assumed about their positions.
+
+\begin{lemma}\label{lem:fivecopies}
+The correction $F$ vanishes. In particular the five copies induce
+disjoint connected graphs with signed matrix $B$.
+\end{lemma}
+\begin{proof}
+Draw the chords of $E$ straight in a disk with distinct endpoints.
+In this proof two chords meet if their endpoints alternate.
+Write $C_{ij}=|F_{ij}|\in\{0,1\}$ by comparing different copies.
+A family is a clique if $C_{ii}=1$ and independent otherwise.
+When $A_{ij}=0$ and $i\ne j$, the two families are either completely
+joined or completely nonadjacent. When $A_{ij}=1$, the edges
+between the two families form the matching $i_a j_a$ if $C_{ij}=0$.
+If $C_{ij}=1$, then $F_{ij}=-B_{ij}$ because the entries of $B_E$
+have magnitude at most one. The edges then form the complement
+of the matching between the families. In either case
+\[
+              (\eps_i\eta_i)(\eps_j\eta_j)=(-1)^{C_{ij}}
+                    \qquad(A_{ij}=1).
+\]
+
+\head{Two restrictions on pairs of families}
+The complement of a matching requires both families to be cliques.
+Indeed the complementary regions of five independent chords have a
+dual tree with one edge per chord. Every other chord traverses a
+simple path in this tree. If deleting any single edge leaves the other
+four on a path, every edge must be terminal. In a star four edges
+cannot lie on a path.
+
+Conversely, two cliques cannot have a matching between them. The
+cyclic word of a clique is the same permutation twice. A chord
+meeting only $i_a$ in the clique bounds a short boundary arc
+containing just one endpoint of $i_a$ and no other clique endpoint.
+Indeed the shorter subword by endpoint count has length at most five
+and all its labels are different. The five short arcs for the
+matching contain five distinct clique endpoints. Two such arcs can
+overlap only when their selected endpoints are consecutive in the
+clique word. A member thus meets at most two others in its family.
+Also, any point off the endpoints belongs to at most two short arcs,
+so any further chord meets at most four members of this family.
+
+It follows on every edge $ij$ of $A$ that $C_{ij}=1$ exactly when
+both families are cliques. Around each triangle the sign identity
+forces an even number of such edges. Two or three clique families
+would give one or three, respectively. Since every edge belongs to
+a triangle by the true-twin hypothesis, all edges give matchings.
+
+\head{Excluding clique families}
+Suppose the $i$-family is a clique. Choose a true twin $k\ne i$.
+The preceding short-arc bound applies to the $k$-family.
+No outside chord meets any $k_a$, since it would have to meet all
+five. Similarly, a family indexed by a nonneighbor of $k$ cannot
+meet any $k_a$. The $k$-family itself is independent. Hence the
+neighbors of $k_a$ are exactly $p_a$ with $A_{kp}=1$.
+
+For $a\ne b$, the nonadjacent $k_a,i_b$ now have exactly one
+common neighbor, namely $i_a$. Indeed every other such $p_a$ has
+$A_{ip}=1$ and misses $i_b$. This contradicts plane parity. For
+two noninterlacing labels, choose disjoint parameter intervals
+joining their respective visits and close the intervals by smoothing
+at the two crossings. The two resulting plane curves meet transversely
+at precisely the common neighbors, an even number.
+
+\head{Excluding all remaining joins}
+If some distinct $i,j$ have $C_{ij}=1$, choose such a pair at
+minimum graph distance $d\ge2$ in $A$. Every $j$-chord meets all
+five independent $i$-chords, so their dual tree is a path and every
+$j$-chord has an endpoint in each of the two extreme regions.
+Choose $i_a$ not incident to either extreme region. On a shortest
+path $i=v_0,v_1,\ldots,v_d=j$, the chord $(v_1)_a$ meets just
+$i_a$ among the $i$-chords. It lies in the closures of the two
+adjacent interior regions. For $2\le h<d$, the chord $(v_h)_a$
+misses all $i$-chords by shortest distance and minimality of $d$.
+It meets its predecessor, so remains in one of those two regions.
+
+Thus both endpoints of $(v_{d-1})_a$ lie outside the two extreme
+boundary arcs. Each extreme region meets the boundary circle in
+one arc, because it is cut off by a single chord. All five $j$-chords
+have one endpoint in each of these arcs. Consequently
+$(v_{d-1})_a$ meets all or none of them, contradicting the matching
+with the $j$-family. This proves the lemma.
+\end{proof}
+
+\section{Making two copies consecutive}\label{sec:spacers}
+
+We first record why rearranging a Gauss word without changing its
+labelled interlacement graph is legitimate here.
+
+\begin{lemma}\label{lem:wordrealize}
+Every double-occurrence word with the same labelled interlacement
+graph as a classical knot diagram has a spherical realization.
+Assigning the original signs preserves the unknot predicate.
+\end{lemma}
+\begin{proof}
+Let $G$ be the common adjacency matrix on $n$ labels. Checkerboard
+color the original shadow. The black and white face circuits are
+the smoothings $d$ and $\mathbf1-d$, where zero denotes the oriented
+smoothing. The circle count for any word at $d$ is
+$1+\dim\ker_{\F_2}(G+\operatorname{diag}d)$, by the resolved-circle
+labelling argument of \cite{layer}. The two counts sum to $n+2$
+by Euler's formula on the original sphere. Equivalently,
+$G+\operatorname{diag}d$ is idempotent over $\F_2$, since its
+zero and one eigenspaces span.
+
+For the new word form its connected four-valent graph, with the word
+giving the through transitions. Attach disks along all circuits of
+the same two complementary smoothings. Every edge has two incident
+sides and at each vertex the two pairings form one four-cycle on the
+half-edges. This gives a closed surface on which the through transitions
+are opposite. Its Euler characteristic is $n-2n+(n+2)=2$, so it is
+a sphere. Choose overcrossings to realize the prescribed writhe
+signs. The signed matrix is unchanged, which preserves unknot detection
+by \cite{layer}.
+\end{proof}
+
+\begin{proposition}\label{prop:spacers}
+Under the hypotheses of Section~\ref{sec:copies}, the same signed
+matrix admits a classical unknot diagram in which two copies occupy
+consecutive intervals on each of two strands.
+\end{proposition}
+\begin{proof}
+An outside chord must meet a copy. Otherwise the signed graph of
+a copy would be an isolated component. Its reduced Khovanov rank
+over $\F_2$ exceeds one since $P$ is nontrivial, and the ranks
+multiply over graph components by \cite{layer}, impossible for $E$.
+Choose one such chord $z$ with endpoints $p,q$. By the outside-row
+hypothesis it meets all five copies. In fact every outside chord
+meets either all five copies or none. Call the former transversals.
+
+\head{Order along the two arcs}
+A gap of a copy is an open arc between successive endpoints of that
+copy. Any chord missing the whole copy lies in one gap in the sense
+that both its endpoints lie there. Otherwise its endpoints separate
+the copy into two nonempty sets of chords with no edges between them.
+A second connected copy must therefore have all its endpoints in one
+gap of the first. This gap contains exactly one of $p,q$ since $z$
+meets both copies. Thus along both boundary arcs directed from $p$
+to $q$ the five copies occupy disjoint intervals in the same order.
+Renumber them $1,\dots,5$ accordingly, taking each interval from its
+first to its last endpoint on that arc.
+
+\head{Reordering}
+Every transversal has an endpoint outside the gap of copy $1$
+containing $q$, and an endpoint outside the gap of copy $5$
+containing $p$. These two outer portions are disjoint. In particular
+no transversal endpoint lies inside a middle copy interval or in
+the spaces between successive copies.
+
+Inside any interval of copies $2,3,4$, every extraneous endpoint
+therefore belongs to a chord confined to a single internal gap of
+that copy. All endpoints in this gap are paired within it. Such a
+whole subword may be moved next to $p$ without changing interlacement.
+
+For each pair of successive copies call the two open arcs between
+their intervals a spacer pair. A chord with one endpoint in a spacer
+has both endpoints in that pair. Indeed it misses both copies and
+must lie in the intersection of the earlier copy's $q$-gap and the
+later copy's $p$-gap. Within a pair the chords joining opposite arcs
+meet exactly the transversals among chords outside the pair.
+Chords confined to one arc have no such meetings. To see this, an
+outside chord with ends on opposite sides of the pair necessarily
+meets a copy, whereas every transversal has ends on opposite sides.
+In particular distinct spacer pairs have no mutual interlacements.
+
+Move the spacer pair between copies $2$ and $3$ into the pair between
+$1$ and $2$, placing its two strings just before copy $2$ in the two
+directions from $p$ to $q$. Their internal orders and all the
+interlacements just described are preserved. Lemma~\ref{lem:wordrealize}
+gives a classical unknot realization of the resulting word. In cyclic
+order it has the form
+\[
+                       U_2\,U_3\,R\,V_3\,V_2\,L,
+\]
+where $U_a,V_a$ together contain exactly the endpoints of copy $a$.
+Some crossing joins $U_a$ to $V_a$ for each $a=2,3$ since $z$ meets
+that copy. The two remaining intervals $R,L$ contain the two visits
+to $z$, one in each.
+\end{proof}
+\newpage
+\section{Two nested copies in an unknot diagram}\label{sec:tangles}
+
+\begin{lemma}\label{lem:tangles}
+Let $P$ be a nontrivial knot diagram of determinant one with connected
+interlacement graph and signed matrix $B$. Suppose the cyclic Gauss
+word of $E$ consists of six nonempty consecutive intervals
+\[
+                   X_1\,Y_1\,R_1\,Y_2\,X_2\,R_2 .
+\]
+The three alphabets $X,Y,R$ are disjoint, and each letter occurs twice
+in the two intervals of its alphabet taken together. Suppose a letter
+of $R$ occurs once in each $R$ interval and the restrictions of $B_E$
+to $X$ and $Y$ are copies of $B$. Then $E$ cannot be an unknot.
+\end{lemma}
+
+\begin{proof}
+Work in the smooth category, rounding corners. We first extract two
+specific knot closures from the projection and then show that the
+double branched cover of an unknot cannot accommodate both.
+
+\head{Three tangles}
+Each of $X,Y$ has a letter with one visit in each of its intervals.
+Otherwise the two nonempty intervals would have disjoint,
+noninterlacing alphabets, contradicting connectedness. In the plane
+graph on the projection sphere, each of $X,Y,R$ thus induces a connected
+subgraph. Indeed the two walks for that alphabet have a vertex in
+common. The six transitions between intervals give exactly two edges
+joining each pair of subgraphs.
+
+Each subgraph lies in a disk meeting the diagram in its own vertices,
+internal edges and four short outgoing segments. To construct the
+disk take a thin regular neighbourhood of the subgraph. The other two
+subgraphs are joined to one another, so they lie in a single complementary
+region. Fill the other regions, which contain no edges leaving the
+subgraph. The three disks can be taken disjoint, since the filled regions
+contain neither of the other neighbourhoods. Contracting the disks gives
+a planar triangle with doubled edges. For each pair the two parallel
+edges bound an empty bigon on the side away from the third vertex.
+Thus the disks can be extended to three spherical lunes whose pairwise
+interfaces each cut the two corresponding edges once. Explicitly,
+choose a point in each of the two triangular faces and join the points
+through each bigon by arcs disjoint except at their ends.
+
+Cone the lunes to the two poles on opposite sides of the projection
+sphere in $S^3$. This gives three balls, numbered $1,2,3$ for $X,Y,R$.
+Two balls meet in a disk $F_{ij}$ and all three meet in their common
+boundary circle $\gamma=\partial F_{ij}$. Realize the crossings near
+the vertices. Each $F_{ij}$ meets the knot in two points and each
+ball contains two arcs.
+\newpage
+\head{Closing a sector}
+In ball $i$, join the two endpoints on each of its two faces by a
+short arc on that face pushed just outside the ball. For $i=1,2$
+the projected joins run along the two interface arcs. They introduce
+no crossings and reconnect the two intervals in their original
+cyclic order, preserving the orientation on both. The resulting knots
+$J_1,J_2$ have signed matrix $B$. They are nontrivial by
+\cite[Section 2]{layer}. They also have determinant one. Indeed the
+connected graph recovers the writhe signs up to global reversal.
+The circle count at smoothing $s$ is
+$1+\dim_{\F_2}\ker(|B|+\operatorname{diag}s)$ by the same reference.
+Hence the bracket state sum and writhe correction give the Jones
+polynomial of $P$ up to mirroring, preserving its absolute value at $-1$.
+
+\head{Which slope gives this closure?}
+Suppose $E$ is an unknot. Its double branched cover is $S^3$.
+The three balls lift to compact connected manifolds $M_i$ with torus
+boundary, since each boundary sphere has four branch points. Each
+$F_{ij}$ lifts to an annulus $A_{ij}$, the double cover of a disk
+branched at two points. The two boundary circles are the lifts of
+$\gamma$. Both are essential in each torus, which is the union of
+two such annuli along both boundary circles. Denote their slope on
+$\partial M_i$ by $\alpha_i$.
+
+The exterior arcs added for the closure form a trivial two-string
+tangle. Its double cover is a solid torus, as seen by taking the
+product of the twice-branched disk cover with an interval. A disk
+separating the two arcs has boundary $\gamma$ and lifts to two
+meridian disks. Thus the double cover of $J_i$ is precisely the
+Dehn filling $M_i(\alpha_i)$, which attaches a solid torus with
+meridian of slope $\alpha_i$.
+
+\head{Two restrictions on the fillings}
+For $i=1,2$, the filled manifold is not $S^3$ by the involution
+theorem of Waldhausen \cite{waldhausen}, since $J_i$ is nontrivial.
+Its first homology has order $\det J_i=1$ \cite{detcover}.
+Consequently $M_i$ cannot itself be a solid torus. Otherwise in
+this gluing of two solid tori the meridians would intersect once
+in minimal position, giving $S^3$. Indeed the intersection number
+in absolute value is the order of the resulting cyclic first homology,
+and a meridional twist reduces a gluing of distance one to the
+standard genus-one splitting of $S^3$.
+\newpage
+\head{An annulus in a solid torus}
+For an embedded torus in $S^3$ at least one side is a solid torus,
+and on any side which is not a solid torus the boundary is
+$\pi_1$-injective \cite[Appendix A.3, Lemma 13 and Theorem 14]{torussides}.
+Apply this first to $\partial M_1$. Its other side
+\[
+                      W=M_2\cup_{A_{23}}M_3
+\]
+must be a solid torus. On the other hand $\partial M_2$ is
+$\pi_1$-injective in $M_2$. Thus $\pi_1(M_2)$ contains $\Z^2$ and
+the core of $A_{23}$ has infinite order there.
+
+If the annulus also injected on fundamental groups into $M_3$,
+van Kampen's theorem and the normal form for an amalgamated free
+product would embed $\pi_1(M_2)$ in $\pi_1(W)=\Z$, an impossibility.
+Since the annulus core is essential on $\partial M_3$, the same
+torus theorem now forces $M_3$ to be a solid torus. Noninjectivity
+in its infinite cyclic group means that the core maps to zero.
+As a simple essential curve, it is a meridian of $M_3$.
+
+Take a meridian disk in $M_3$ bounded by a core in the interior of
+$A_{23}$. Adjoining a thin thickening of this disk to $M_2$ attaches
+a two-handle along $\alpha_2$. The result embeds in $S^3$ and its
+boundary is the sphere obtained by compressing the torus along that
+essential curve. By the three-dimensional Schoenflies theorem the
+result is a ball. Capping off the sphere gives $M_2(\alpha_2)$,
+since cutting a filling solid torus along its meridian disk leaves a
+ball. This proves $M_2(\alpha_2)\cong S^3$, contradicting the
+nontriviality of $J_2$.
+\end{proof}
+\newpage
+\section{The agreement bound and its scope}\label{sec:conclude}
+\begin{proof}[Proof of Theorem~\ref{thm:chance}]
+Choose a connected interlacement component of the original diagram
+that represents a nontrivial knot. Here is why that choice is possible.
+The checkerboard idempotence in Lemma~\ref{lem:wordrealize} restricts
+to each connected component. Thus the word restricted to each component
+has a spherical realization by the same surface construction.
+Concatenating the component words by diagrammatic connected sum
+recovers the signed graph. If all these knots were trivial, the original
+would be trivial by Section~\ref{sec:input}. Also, the product of their
+determinants is one. Indeed the original and concatenated diagrams
+have the same signs and circle counts in the bracket, and determinant
+is multiplicative. Every factor therefore has determinant one.
+
+After the parallel replacements, this component gives a diagram $P$
+of the same nontrivial knot. At a parallel box the two visits read
+the three labels in the same order. Each old vertex becomes three
+mutually adjacent true twins with the former external adjacencies.
+The graph stays connected. Write $s$ for its new number of vertices.
+Every connected sum in the theorem contains $m$ isolated copies
+of its signed graph.
+
+For any unknot diagram $E$ and any prime $p\ge5$, put
+$r=r_p(B_E-B_{D_m})$. The five copies in Lemma~\ref{lem:pivots}
+would have zero correction by Lemma~\ref{lem:fivecopies}.
+Proposition~\ref{prop:spacers} and Lemma~\ref{lem:tangles} then
+contradict one another. Consequently
+\[
+ m\le2r+88sr(2+4\cdot6^s),\qquad
+             r\ge c_s m
+\]
+for all sufficiently large $m$, with $c_s>0$ independent of $p,E$.
+Apply Lemma~\ref{lem:fourier} with $p=5$ and $n=O(m)$.
+The square-root factor is absorbed by decreasing the exponential
+constant. For the reverse inequality, Theorem~\ref{thm:floor} gives
+$G(D_m)-1/5\ge1/(5\binom nk)\ge 2^{-n}/5$ once $n\ge72$.
+Together these give the two-sided exponential order.
+\end{proof}
+
+\newpage
+\section{The integer coefficient before reduction}
+\begin{corollary}\label{cor:int}
+Under the hypotheses of Theorem~\ref{thm:chance},
+\[
+ \sup_{E\in\mathcal U_n,\ b\in\Z}
+       \Pr[f_{D_m}(S)-f_E(S)=b]
+       =\Theta(m^{-1/2}).
+\]
+In particular, agreement of the two full switched Jones polynomials
+has probability at most $O(m^{-1/2})$.
+\end{corollary}
+\begin{proof}
+Work with $M=B_E-B_{D_m}$. Choose a maximal collection of disjoint
+quadruples with nonzero contrast modulo five as in Section~\ref{sec:short}.
+If there are $q$ quadruples then $r_5(M)\le 4q+2$.
+Indeed upon deleting their $4q$ labels the remaining off-diagonal
+entries have the form $a_i+a_j$, giving rank at most two on any
+disjoint submatrix. This rank bound also holds if fewer than four
+labels remain. Restoring a deleted label increases rank by at most
+one because it can occur on only one side.
+Section~\ref{sec:conclude} therefore gives $q=\Omega(m)$.
+
+In the independent fair-bit model a quadruple has both its pairs
+split with probability $1/4$, independently across quadruples.
+A binomial tail bound puts the probability of fewer than $q/8$
+such quadruples at $\exp(-\Omega(q))$. Passing to the layer costs
+at most $O(\sqrt n)$ and leaves this exponentially small.
+Condition on the counts within each pair and the bits outside
+all quadruples. Every split pair contributes an independent
+Rademacher variable recording which position is selected.
+
+The difference of the integer coefficients is now a real multilinear
+quadratic in the independent choices. Each of the fully split
+quadruples supplies a nonzero mixed coefficient, since its integer
+contrast is nonzero modulo five. These mixed terms are disjoint.
+Assigning fewer than their number of variables cannot make the
+polynomial constant, since at least one mixed term survives.
+The quadratic Littlewood--Offord theorem of Kwan and Sauermann
+\cite[Theorem 1.1]{KS} bounds every conditional atom by $O(q^{-1/2})$
+when at least $q/8$ quadruples are active. Averaging proves the
+claim. Equality of Jones polynomials implies equality of the
+quadratic coefficients, so the last assertion follows.
+
+For a lower bound take $E$ to consist entirely of curls.
+The integer statistic for $D_m$ is a sum of $m$ bounded block
+statistics by Jones multiplicativity and $V'(1)=0$. On any two
+blocks the layer law is within $O(1/m)$ of independent bits in
+total variation. Hence each pairwise covariance is $O(1/m)$ and
+the total variance is $O(m)$. Chebyshev's inequality puts at least
+half the mass on $O(\sqrt m)$ consecutive integers, giving the lower
+bound for some $b$. It need not give it at $b=0$.
+\end{proof}
+\newpage
+\section{Why a strict advantage over chance is automatic}\label{sec:floor}
+In this section $P$ is any $\F_5$-valued function on the layer.
+No diagram is required. Put $N=\binom nk$ and let $G(P)$ denote
+the best agreement with a labelled unknot profile.
+
+\begin{theorem}\label{thm:floor}
+For every $n\ge72$ and every such function,
+\[
+                  G(P)\ \ge\ \frac15+\frac{1}{5N}.
+\]
+The explicit cutoff uses the integer certificate described below.
+\end{theorem}
+\begin{proof}
+Let $H$ be the probability vector of the five values of $P$, and
+let $\pi=(1,1,1,1,1)/5$. For an unknot with residue distribution
+$\mu$, the mean agreement after a uniform random relabelling is
+$\langle H,\mu\rangle$, since every fixed mask is sent to a uniform
+mask. Suppose every agreement is at most $1/5$.
+
+\head{Forcing a uniform histogram}
+Use a three-crossing closed two-braid with signs $(-,+,+)$.
+This is an unknot. Its switched residue is two exactly when
+the first bit differs from the other two equal bits, because then
+one obtains a trefoil of either hand with $f_2=-3$. Otherwise the
+residue is zero. Use $\ell$ independent blocks in connected sum,
+filling spare positions by curls. Write $\mu_\ell$ for their
+distribution on our layer. We claim that $\pi$ is an interior point
+of the convex hull of these five probability vectors, in their
+four-dimensional affine space. The block counts are
+\[
+                       \ell\in(0,1,10,13,24).
+\]
+Indeed the full-rank and positive-dependence certificate is given
+on the next page. Since
+$\langle H,\mu_\ell-\pi\rangle\le0$ for all five, the claim forces
+$H=\pi$. Now every unknot has mean agreement $1/5$ over its
+relabellings. Our supposition forces \emph{every} labelled unknot
+to have agreement exactly $1/5$.
+
+The second part of the proof rules out this simultaneous equality.
+This step matters when $N$ is divisible by five, since integrality
+alone then permits uniform histograms.
+
+\newpage
+\head{Finite certificate for the convex hull}
+Write $n=2h+e$ with $e=1,2$, so $k=h$, and put
+$(x)_d=x(x-1)\cdots(x-d+1)$. Let $c_{\ell,w,j}$ be the coefficient
+of $z^w u^j$ in
+\[
+        \left(1+(2+u^2)(z+z^2)+z^3\right)^\ell
+                     \pmod{u^5-1}.
+\]
+These count the unrestricted assignments on the $3\ell$ positions
+by weight and residue. Each individual such assignment of weight
+$w$ has layer probability
+$(h)_w(h+e)_{3\ell-w}/(2h+e)_{3\ell}$. Form the five by four matrix
+\[
+ L_{\ell j}=5\sum_w c_{\ell,w,j}(h)_w(h+e)_{3\ell-w}
+                   -(2h+e)_{3\ell},\qquad j=1,2,3,4.
+\]
+Its rows are positive multiples of the centered distributions
+with coordinate zero omitted. Index rows by $i=0,\dots,4$ in
+the displayed order of $\ell$. Put
+$D_i(h)=(-1)^{i+1}\det L_{\widehat i}$ with row $i$ deleted.
+This vector lies in the left kernel by cofactor expansion.
+
+Each $D_i$ has degree at most $3(0+1+10+13+24)=144$.
+With $\Delta$ the forward difference, the exact checks in
+\texttt{JVP\_agreement\_floor.py} give
+\[
+\begin{array}{c|c|c|c}
+e&h_0&\#\{i:D_i(h_0)>0\}&
+\#\{(i,j):0\le j\le144,\ \Delta^jD_i(h_0)<0\}\\ \hline
+1&36&5&0\\
+2&35&5&0
+\end{array}
+\]
+The computation needs only polynomial evaluation, four by four
+determinants and repeated subtraction. Thus for every integer $t\ge0$
+\[
+              D_i(h_0+t)=\sum_{j=0}^{144}
+                        \binom tj\Delta^jD_i(h_0)>0 .
+\]
+Consequently the rows have rank four and a strictly positive
+dependence for every $n\ge72$. Undo the positive rescalings and
+normalize the coefficients to sum to one to obtain the claim.
+
+\head{Asymptotic check independent of the certificate}
+Under independent fair bits, the two nonconjugate Fourier
+coefficients of the one-block law are nonreal with distinct
+moduli strictly between zero and one. The centered powers cannot
+lie in a closed half-space through zero. Indeed any nonzero real
+linear functional on the centered space gives a sum of two real
+oscillations with distinct decay rates. The slowest nonzero term
+has both signs bounded away from zero after division by its rate
+along subsequences, by periodicity or density of rotations.
+Thus a finite set of powers already surrounds zero by compactness
+of the unit sphere of functionals. Their layer laws converge to
+the fair laws, proving the interior assertion for large sizes.
+\newpage
+\head{Excluding simultaneous equality}
+Write $n=4l+b$, choosing $b$ from the following table to match
+$n$ modulo four. Set $k_b=\lfloor(b-1)/2\rfloor$, so $k=2l+k_b$.
+On each four-label block take either four curls or the average of
+two unknot diagrams with switched coefficients
+$\pm3(x_1-x_2)(x_3-x_4)$. These use the complete bipartite
+$K_{2,2}$ shadow with opposite signs on each side, reversing
+the signs of the second side between choices. In either case
+one pair cancels and leaves isolated chords. Take the signed
+difference of the average and the curls. For a given mask this
+difference of residue laws is zero unless both pairs split.
+When they split it is
+\[
+                   \lambda=(\delta_3+\delta_{-3})/2-\delta_0 .
+\]
+Take a connected sum over all blocks and a tail unknot on $b$ labels,
+averaging uniformly over permutations in the tail. Expand the
+product of the signed differences. Each summand is an average
+of unknot comparisons, and the coefficients sum to zero since
+$l\ge1$. Under simultaneous equality the result is zero.
+
+Only masks splitting all pairs survive. Such masks have weight $k_b$
+in the tail. If $H_*$ counts their $P$ values and $\mu$ is the
+tail's layer law, we thus have
+$\langle H_*,\lambda^{*l}*\mu\rangle=0$, where $*$ denotes cyclic
+convolution. Use five tails padded by curls. The first is all
+curls. On bits $a,c,d,e,f,g$ the other four residues are
+\[
+ \begin{array}{ll}
+ 3(a-c)(d-e),& 3(a-c)(1-d-e-f+g),\\
+ 2{\bf1}_{a\ne c=d},&
+ 2({\bf1}_{a\ne c=d}+{\bf1}_{e\ne f=g}).
+ \end{array}
+\]
+The second formula uses the $K_{2,4}$ shadow with signs $(+,-)$
+and $(+,+,+,-)$, again cancelling the first pair. The last two
+use the three-crossing blocks above. Direct counting gives the
+following determinants of their last four residue count rows
+on columns $1,2,3,4$, in the order just displayed.
+\[
+\begin{array}{c|r|r|r}
+ b&k_b&\binom b{k_b}&\det\\ \hline
+ 8&3&56&960\\
+ 9&4&126&28000\\
+ 14&6&3003&6845731200\\
+ 11&5&462&4630500
+\end{array}
+\]
+Thus the five laws span $\RR^5$. Convolution by $\lambda$ is
+symmetric and has eigenvalues $\cos(6\pi j/5)-1$, vanishing only
+on constants. Hence $H_*$ is constant. Its total
+$4^l\binom b{k_b}$ is indivisible by five, a contradiction.
+Some agreement exceeds $1/5$, so discreteness gives the bound.
+\end{proof}
+\newpage
+\section{What the central polynomial would still need to supply}
+Write $\omega=\exp(2\pi i/5)$. For a fixed comparison diagram,
+\[
+ \Pr[P_D=P_E]-\frac15=
+ \frac25\sum_{t=1}^2
+    \operatorname{Re}\mathbb E_S\omega^{t(P_D(S)-P_E(S))}.
+\]
+The result isolates a smaller target than a three-quarter match.
+For example, it would suffice to find a positive inverse-polynomial
+lower bound on this signed sum for some unknot $E$ for every Jones
+unit. Even an absolute inverse-polynomial lower bound on a single
+nonconstant character for some $E$ would suffice. Indeed
+Lemma~\ref{lem:fourier} bounds each such expectation on the amplified
+diagrams by an exponential. When $D$ is trivial one may
+always take $E=D$. More generally one may replace $n^{-a}$ in
+Theorem~\ref{thm:threshold} by any prescribed positive margin
+$\epsilon_n\to0$ with $\log(1/\epsilon_n)=o(n)$, since the
+number of summands in the obstruction grows linearly in $n$.
+
+\head{What the proof uses}
+The three-quarter argument uses only additivity at order two,
+the signed matrix and connected sums. The sharper bound adds circle
+geometry and double branched covers. The parallel triples are
+Reidemeister II insertions used to mark a graph by triangles.
+No implication from the total writhe or from varying twist lengths
+is required. The only use of the full central polynomial in reducing
+Jones detection to this probability bound is that the hypothetical
+counterexamples and their connected sums still have polynomial one
+and hence determinant one.
+
+\head{What the proof does not give}
+The limit theorem is for the specified connected sums.
+It gives no claim of exponential convergence for every diagram of
+the same knot. A positive deviation above $1/5$ without a quantitative
+margin is automatic for large sizes by Theorem~\ref{thm:floor}. The comparison diagram
+must be fixed before the random switch set is chosen. Finally,
+we have no argument forcing the required nonnegligible correlation
+from $V_D=1$ for general $D$. This is the unsolved implication in
+Theorem~\ref{thm:threshold}.
+
+\head{A check on the role of writhe}
+The companion note \cite{writhe} examines the previous odd-box
+example independently. It gives diagrams on the same shadow with
+equal writhe, determinant and quadratic coefficient, distinguished
+by the cubic coefficient. Thus total writhe alone loses information
+even in this example. The low-order calculation also explains why
+this family is not evidence for the general correlation bound.
+
+\newpage
+\section{Finite checks}
+The following files use Python 3.10 or later and the standard library.
+Run them in \texttt{Detection\_1} with
+\texttt{JVP\_layer\_check.py} present.
+\begin{itemize}
+\item \texttt{python3 JVP\_agreement\_check.py} checks the numerical
+margins in Lemma~\ref{lem:bulk}, selected Fourier estimates, the
+pivot reconstruction and the two-interval argument. It also computes
+exact layer histograms for repeated copies of a fixed nontrivial
+determinant-one example against a specified unknot.
+\item \texttt{python3 JVP\_agreement\_geometry.py} tests the matching
+and complementary matching constraints on chord families, including
+all 945 pairings of ten endpoints. It checks 48 rearrangements on
+24 to 48 crossings by face counts and signed matrices. These use
+unknot pieces so that the rearrangements can be tested on realizable
+inputs.
+\item \texttt{python3 JVP\_agreement\_floor.py} certifies the 1,450
+nonnegative forward differences, positive initial values and four
+tail determinants in Theorem~\ref{thm:floor}. This verifier is
+standalone and uses integer arithmetic throughout.
+\end{itemize}
+
+\head{Example}
+For the three antiparallel lengths $(5,7,-3)$, the bracket gives
+determinant one, $f_2=0$ and $f_3=36$ at the center. This is a
+nontrivial knot. After parallel tripling there are 45 crossings per
+block. Against an all-curl diagram, the maximum absolute difference
+of a residue probability from $1/5$ is as follows, rounded from exact
+counts by the first verifier.
+\[
+\begin{array}{c|r|r}
+ m&n&\text{maximum deviation}\\\hline
+ 1&45&5.89\cdot10^{-3}\\
+ 2&90&8.84\cdot10^{-5}\\
+ 4&180&2.00\cdot10^{-8}\\
+ 8&360&1.12\cdot10^{-15}
+\end{array}
+\]
+This is one fixed comparison at each size. It does not compute the
+maximum over all comparison diagrams.
+
+The computations check finite identities and examples. They do not
+test every comparison diagram, verify a three-manifold theorem by
+enumeration, or establish Jones detection. The uniform estimates
+come from the proofs. Compile the manuscript twice with pdfLaTeX.
+
+\begin{thebibliography}{9}\small
+\bibitem{layer} \repo{Detection_1/JVP_layer.tex}{Single-layer unknot
+detection}, repository research draft, revision \texttt{a03bfc3},
+Sections 2--5 and 13.
+\bibitem{writhe} \href{https://github.com/crypsis3301/Jones-Vassiliev-Polynomial/blob/main/Detection_1/JVP_writhe.tex}{Low Jones coefficients
+beyond total writhe}, companion research note in this directory.
+\bibitem{KM} P.~B.~Kronheimer and T.~S.~Mrowka,
+Khovanov homology is an unknot-detector, \arxiv{1005.4346}.
+\bibitem{KS} M.~Kwan and L.~Sauermann, Resolution of the quadratic Littlewood--Offord problem, \arxiv{2312.13826}.
+\bibitem{torussides} P.~de la Harpe and C.~Weber,
+\href{https://doi.org/10.5802/cml.12}{On malnormal peripheral
+subgroups of the fundamental group of a 3-manifold},
+Confluentes Math. 6 (2014), no.~1, 41--64.
+\bibitem{waldhausen} F.~Waldhausen,
+\"Uber Involutionen der 3-Sph\"are, Topology 8 (1969), 81--91.
+\bibitem{detcover} KnotInfo,
+\href{https://knotinfo.org/descriptions/determinant.html}{Determinant},
+description of the first homology formula for the double branched cover.
+\end{thebibliography}
+\end{document}

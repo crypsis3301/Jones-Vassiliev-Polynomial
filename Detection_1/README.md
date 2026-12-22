@@ -4,6 +4,37 @@
 
 [Assessment and proofs (PDF)](JVP_detection.pdf) · [LaTeX source](JVP_detection.tex) · [Exact arithmetic verifier](JVP_rational_check.py)
 
+## Agreement with unknot profiles under connected sum
+
+**Research drafts for review · 22 December 2026**  
+[Agreement proofs (PDF)](JVP_agreement.pdf) · [TeX](JVP_agreement.tex) · [Rank and probability checks](JVP_agreement_check.py) · [Geometry checks](JVP_agreement_geometry.py) · [Integer certificate](JVP_agreement_floor.py)  
+[Low Jones coefficients beyond total writhe (PDF)](JVP_writhe.pdf) · [TeX](JVP_writhe.tex) · [Bracket checks](JVP_writhe_check.py)
+
+For a labelled $n$-crossing diagram, switch a uniform set $S$ of $k=\lfloor(n-1)/2\rfloor$ labels. Let $P_D(S)=[h^2]V_{D^S}(e^h)\bmod 5$. Write $G(D)$ for the maximum of $\Pr[P_D(S)=P_E(S)]$ over all labelled $n$-crossing unknot diagrams $E$. Choose one $E$ before drawing $S$.
+
+**The strict three-quarter threshold (Theorem 1.1).** Proving $V_D=1\Rightarrow G(D)>3/4$ for all diagrams would settle Jones unknot detection. The two statements are equivalent even without any fixed margin above $3/4$. Section 3 gives a short independent proof using 355 connected summands and padding by curls. The unrestricted implication remains open.
+
+**A stronger reduction (Theorems 1.2 and 11.1).** Fix any diagram of a nontrivial knot of determinant one. Replace each crossing by three parallel crossings of signs $(\varepsilon,-\varepsilon,\varepsilon)$, which cancel back to the original crossing. Let $D_m$ be the connected sum of $m$ copies with a bounded number of extra curls. Then
+
+$$
+G(D_m)-\frac15=\exp(-\Theta(m)).
+$$
+
+The upper bound holds uniformly over **all** labelled unknot diagrams of that size. The proof gives a linear rank bound on the signed interlacement difference using chord order and double branched covers. Before reduction modulo five, the probability of equality of the quadratic coefficients, hence also of equality of the full switched Jones polynomials, is $O(m^{-1/2})$ (Corollary 10.1). The estimates concern these connected-sum diagrams.
+
+For $n\ge72$ even an arbitrary five-valued function on this layer agrees with some unknot profile on at least $1/5+1/(5\binom nk)$ of the masks. A strict improvement over $1/5$ alone is therefore automatic. A guarantee of $1/5+1/n$ for all Jones units at infinitely many sizes would already prove Jones detection, since a hypothetical counterexample would retain polynomial one under the construction.
+
+**What writhe explains (companion Theorems 1.1 and 1.2).** On complete multipartite interlacement graphs, vanishing of the second and third Jones coefficients at $t=e^h$ detects the unknot. On triangle-free graphs satisfying the sign and weighted degree hypothesis in the companion, vanishing through degree four suffices. Both give $G(D)=1$ for Jones units in those classes. The earlier two-braid example follows from exponent sum. Section 4 of the companion shows that two resolutions of the same shadow can agree in total writhe, determinant and quadratic coefficient while the cubic coefficient proves one nontrivial and cancellation proves the other unknotted.
+
+Run the following in this directory with Python 3.10 or later. The scripts use the standard library and the existing `JVP_layer_check.py` and `JVP_layer_twists.py` modules.
+
+```sh
+python3 JVP_agreement_check.py
+python3 JVP_agreement_geometry.py
+python3 JVP_agreement_floor.py
+python3 JVP_writhe_check.py
+```
+
 ## Single-layer unknot detection and the central Jones polynomial
 
 **Research draft for review · 22 December 2026**  
