@@ -1,0 +1,668 @@
+\documentclass[11pt,reqno,oneside]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype,fancyhdr,xcolor}
+\usepackage[a4paper,left=24mm,right=24mm,top=24mm,bottom=25mm,headheight=15pt,headsep=9mm,footskip=11mm]{geometry}
+\definecolor{ink}{HTML}{192F49}
+\definecolor{sea}{HTML}{006959}
+\usepackage[colorlinks=true,urlcolor=sea,linkcolor=sea,citecolor=sea,pdftitle={Jones detection by iterated Whitehead doubles and a four-column obstruction}]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\U}{\bigcirc}
+\newcommand{\R}{\mathbb Q[[h]]}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\SL}{\operatorname{sl}}
+\newcommand{\ord}{\operatorname{ord}_h}
+\newcommand{\repo}[2]{\href{https://github.com/crypsis3301/Jones-Vassiliev-Polynomial/blob/f37d97811845b982cc3829267123566042d44661/#1}{#2}}
+\newcommand{\head}[1]{\par\medskip\noindent{\bfseries\color{ink}#1.}\enspace}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{sea} JONES--VASSILIEV POLYNOMIAL}
+\fancyhead[R]{\small\sffamily\color{ink} Research note \enspace / \enspace 22 December 2026}
+\fancyfoot[L]{\sffamily\footnotesize\repo{Detection_1/README.md}{Repository assessment at revision f37d978}}
+\fancyfoot[R]{\sffamily\small\bfseries\color{ink}\thepage}
+\linespread{1.115}
+\setlength{\parskip}{3pt}
+\raggedbottom
+\begin{document}
+\thispagestyle{fancy}
+\begin{center}
+{\sffamily\bfseries\LARGE\color{ink}Jones detection by iterated Whitehead doubles\par}
+\vspace{5pt}
+{\sffamily\large A finite reconstruction theorem and a four-column HOMFLY obstruction}
+\end{center}
+\smallskip
+\noindent
+Write $J_n(K)$ for the reduced zero-framed colored Jones polynomial with
+$n$ the representation dimension. Thus $J_1=1$, $J_2=V$ is the ordinary
+Jones polynomial and $J_n(\U)=1$. Fix a sequence of signs and let
+$K_0=K$, $K_{k+1}=W_{\epsilon_{k+1}}(K_k)$, where $W_\pm$ is the untwisted
+Whitehead double with the specified clasp. Use the same signs for $L_k$.
+A jet through order $s$ means reduction modulo $(q-1)^{s+1}$, equivalently
+modulo $h^{s+1}$ at $q=e^h$.
+
+\section{What the ordinary polynomials determine}
+
+\begin{theorem}\label{main}
+For any knots $K,L$,
+\[
+\boxed{\quad V_{K_k}=V_{L_k}\ \text{for infinitely many }k\ge0
+ \quad\Longleftrightarrow\quad J_n(K)=J_n(L)\ \text{for every }n\ge1.\quad}
+\]
+More precisely, suppose the first nonzero coefficient of
+$J_n(K;e^h)-J_n(L;e^h)$, viewed as a polynomial in $n$, occurs in order
+$r$ and has degree $2d$. At most $d-1$ indices $k\ge0$ give equal ordinary
+polynomials. For any $0\le k_1<\cdots<k_d$ at least one difference at those
+indices has order at most $r+\sum_i k_i$.
+\end{theorem}
+
+\begin{corollary}\label{finite}
+For any $D\ge1$ choose \emph{any} $D$ distinct depths $k_i\ge0$.
+The ordinary Jones jets at those depths through order $2D+\sum_i k_i$
+determine the jets of every $J_n(K)$ through order $2D$. If the symmetric
+Alexander polynomial $\Delta_K$ has breadth at most $2D$, they determine
+$\Delta_K$ exactly. For the first $D$ depths, starting at zero, it suffices to use
+order $D(D+3)/2$.
+\end{corollary}
+
+\head{An unknot theorem}
+On knots with $g(K)\le G$ and $\deg_t\Delta_K=g(K)$, including fibered
+knots in this genus range, the jets at depths $0$ through $G-1$ detect
+the unknot for $G\ge1$. Here $\deg_t$ is the largest exponent of the
+symmetric normalization. In genus at most three in this class one may
+use $K,W(K),W^2(K)$ through order nine. Section~\ref{applications} gives
+a sharper result for genus three and a family where a \emph{single} final
+polynomial suffices.
+
+\head{A smaller test with one determinant}
+For $G\ge2$, take $D=G-1$ and use any $D$ depths. Add the condition
+$|V_K(-1)|=1$ on the original knot. If the ordinary jets agree with
+the unknot, then $\Delta_K=1$ for every $K$ of genus at most $G$.
+In fact reconstruction gives $\Delta_K=1+c(t+t^{-1}-2)^G$.
+The determinant condition gives $|1+c(-4)^G|=1$, forcing $c=0$
+since $c$ is an integer. Thus for genus at most three and
+$\deg_t\Delta_K=g(K)$, the determinant and the two jets at depths
+zero and one through order five suffice.
+
+\head{Scope}
+Theorem~\ref{main} recovers the information of the full colored tower
+from ordinary polynomials on other knots. Applying it with $L=\U$ leaves
+two open questions. Does $V_K=1$ alone imply equality at further depths?
+Does equality of all colors with the unknot force $K=\U$? Section~\ref{sparse}
+gives a separate result using $V_K$ alone, including strongly quasipositive
+knots of braid index at most four and their mirrors.
+
+\newpage
+\section{Coordinates for the Whitehead operation}
+Work over $R=\R$, with $q=e^h$, $v=q^{1/2}$ and
+$[n]=(v^n-v^{-n})/(v-v^{-1})$. Set
+\[
+ y_n=q^n+q^{-n},\quad H_i(y)=\prod_{a=1}^i(y-y_a),\qquad
+ X_i(n)=h^{-2i}H_i(y_n),\qquad
+ X_i^0(n)=\prod_{a=1}^i(n^2-a^2).
+\]
+The constant term of $X_i$ is $X_i^0$. The cyclotomic expansion
+\cite[(11)--(12)]{GL} gives, for the difference $f(n)=J_n(K)-J_n(L)$,
+\begin{equation}\label{coords}
+ f(n)=\sum_{j\ge1}c_j X_j(n),\qquad c_j\in h^{2j}R .
+\end{equation}
+At a fixed color $n$ only $j<n$ occur. The diagonal entries $X_j(j+1)$
+are units, giving unique interpolation. In particular $f(2)=X_1(2)c_1$.
+If $f\ne0$, let $r=\min_j\ord c_j$ and $d$ be the largest index attaining
+it. The polynomials $X_j^0$ have distinct degrees, so $[h^r]f$ has
+degree $2d\le r$.
+
+\head{Whitehead link}
+For one choice of clasp, Habiro's formula for the two-component,
+zero-framed Whitehead link, reduced by both quantum dimensions, is
+\cite[p.~225, \S1.4]{BBL}
+\begin{equation}\label{habiro}
+ \sum_{i\ge0} h^{-i}u_i(h)H_i(y_n)H_i(y_\mu),\qquad
+ u_i=h^i\frac{(-1)^i q^{i(i+1)/2}(1-q)}
+                  {\prod_{a=i+1}^{2i+1}(1-q^a)} .
+\end{equation}
+The two shifted factorials for color $n$ have product $(-1)^i q^{i(i+1)/2}H_i(y_n)$. Thus $u_i(0)=i!/(2i+1)!$.
+Mirroring substitutes $-h$ for $h$, changing the leading unit by $(-1)^i$.
+Expand uniquely
+\[
+ H_i(y_\mu)=\sum_{\ell=0}^i a_{i\ell}(h)
+        \frac{[(2\ell+1)\mu]}{[\mu]},\qquad a_{ii}=1 .
+\]
+The quotients are $\sum_{b=-\ell}^{\ell}q^{b\mu}$, monic of degree $\ell$
+in $y_\mu$. Define $L_i f=\sum_{\ell=0}^i a_{i\ell}[2\ell+1]f(2\ell+1)$.
+
+\begin{lemma}\label{matrix}
+On the column of coefficients $c$ in \eqref{coords} a Whitehead step acts by
+\[
+ c'=Tc,\qquad T_{ij}=h^i B_{ij},\qquad
+ B_{ij}=u_i L_i X_j\in R,\qquad B_{ij}=0\quad(j>2i).
+\]
+\end{lemma}
+\begin{proof}
+The normalized Hopf pairing of core color $m$ with an axis of color $\mu$,
+dividing by $[\mu]$ only, is $[m\mu]/[\mu]$ \cite[\S6.3.2]{Hab}.
+These characters are independent, so the expansion identifies the
+solid-torus skein element of the pattern divided by $[n]$. Embedding
+along $K$ replaces that character by $[m]J_m(K)$. Subtract the $L$
+evaluation in \eqref{habiro}. The constant color cancels, and
+$h^{-i}H_i(y_n)=h^iX_i(n)$. The last assertion follows from $X_j(m)=0$
+for $j\ge m$.
+\end{proof}
+
+\head{The first step}
+For the clasp used in \eqref{habiro}, substitute $n=2$ and $L=\U$.
+Here $W(\U)=\U$, and only the first nonconstant row contributes. One gets
+\[
+ V_{W(K)}-1=\frac{(q-1)[3]}{q(1+q)}(J_3(K)-1).
+\]
+The other clasp inverts $q$ in the prefactor. Thus a single Whitehead
+observation tests exactly the third color. The next observation uses
+the third color of the double, which can see colors through five of $K$.
+
+\newpage
+\section{Determinants at arbitrary depths}
+For a matrix $B$ write $B^0=B(0)$, $I_m=\{1,\ldots,m\}$. All rows used
+below have finite support. We compute orders of minors in $R$ with
+$\ord 0=+\infty$.
+
+\begin{lemma}\label{units}
+For either sign of the clasp and every $m\ge1$ both of the matrices
+\[
+ B^0_{I_m,I_m},\qquad B^0_{I_m,\{2,\ldots,m+1\}}
+\]
+are invertible over $\mathbb Q$.
+\end{lemma}
+\begin{proof}
+On functions with $p(1)=0$, the equations $L_i^0p=0$ for $1\le i\le m$
+are equivalent to $p(3)=p(5)=\cdots=p(2m+1)=0$. This follows successively
+from $a_{ii}=1$ and $[2i+1](0)=2i+1$. In the first minor the polynomials
+$p$ lie in the span of $X_1^0,\ldots,X_m^0$. They have degree at most $m$
+in $n^2$ and now have $m+1$ distinct roots in that variable, including
+$n^2=1$. In the second minor the degree bound is $m+1$, and there is an
+additional automatic root $n^2=4$. In both cases the kernel vanishes.
+\end{proof}
+
+For observations at depths $0\le k_1<\cdots<k_D$, let $M$ have rows
+$e_1^{\mathsf T}T_{k_i}\cdots T_1$, with the empty product the identity.
+Here $T_j$ uses the sign at step $j$. Put
+\[
+ \lambda(k_1,\ldots,k_D)=\sum_{i=1}^D(D-i+1)k_i .
+\]
+
+\begin{lemma}\label{minors}
+Every $D$-column minor of $M$ has order at least $\lambda$. Its first
+$D$ columns attain equality.
+\end{lemma}
+\begin{proof}
+Induct on $D+\sum k_i$, starting with the empty determinant. If $k_1>0$,
+strip the common right factor $T_1$ from all rows. The remaining depths
+are $k_i-1$ in the sequence starting at step two. By Cauchy--Binet, each
+intermediate column set $S$ of size $D$ contributes a term of order at
+least
+\[
+ \lambda(k_1-1,\ldots,k_D-1)+\sum_{j\in S}j .
+\]
+The unique minimizing set is $I_D$, giving $\lambda$. For the first $D$
+output columns its leading contribution is nonzero by induction and
+the first minor of Lemma~\ref{units}.
+
+If $k_1=0$, expand along $e_1^{\mathsf T}$. A surviving minor uses column
+one. For $D=1$ this finishes the proof. Otherwise strip $T_1$ from the
+remaining rows. The unique minimizing intermediate set is $I_{D-1}$, with
+cost
+\[
+ \lambda(k_2-1,\ldots,k_D-1)+D(D-1)/2=\lambda(k_1,\ldots,k_D).
+\]
+For the first $D$ output columns the remaining columns are $2,\ldots,D$,
+so the second minor of Lemma~\ref{units} gives the nonzero leading term.
+All Cauchy--Binet sums here are finite by row finiteness.
+\end{proof}
+
+\head{Example}
+At depths $0,1,2$ the first determinant has order $4$, even though
+the row minima sum to $3$. The extra order records cancellation of the
+first coordinates in the last two rows. For example, for the
+clasp in the convention of \eqref{habiro} the two minors of $B^0$ for $m=2$ use the first two
+and the last two columns respectively of
+\[
+ \begin{pmatrix}4&20&0\\0&32&672\end{pmatrix}.
+\]
+In particular the entry $20$ gives the leading determinant $20h$
+at depths zero and one. At depths zero, one and two the leading term
+is $20^2\cdot672\,h^4$ for this choice of signs.
+
+\newpage
+\section{Recovery and additional satellite operations}
+\begin{proof}[Proof of Theorem~\ref{main} and Corollary~\ref{finite}]
+Let $A$ be the first $D$ columns of $M$ and write $M=(A\ C)$. Let $y$
+be the vector of observed ordinary differences divided by the unit $X_1(2)$.
+Then
+\[
+ c_{\le D}=A^{-1}y-A^{-1}C c_{>D}.
+\]
+By Cramer's rule every entry of $A^{-1}C$ belongs to $R$, using
+Lemma~\ref{minors} for a determinant with one column replaced.
+If a cofactor omits row $i$, its order is at least the cost of the depth
+list with $k_i$ omitted. Subtracting that cost from the full cost gives
+\[
+ \sum_{j<i} k_j+(D-i+1)k_i\ \le\ \sum_{j=1}^D k_j .
+\]
+Thus multiplication by $A^{-1}$ loses at most $\sum k_j$ orders.
+
+Take $D=d$. If all observations vanish through order $r+\sum k_i$, the
+first term vanishes through $r$. The second does too, by the choice of
+$d$ as the last index attaining $r$. This contradicts $\ord c_d=r$.
+This proves the quantitative claim. If all colors agree, every observation
+agrees by Lemma~\ref{matrix}, proving the converse.
+
+For arbitrary $D$, the tail $c_{>D}$ is divisible by $h^{2D+2}$. Taking
+$L=\U$ now reconstructs $c_{\le D}$ through order $2D$ from the stated
+jets. The Melvin--Morton--Rozansky theorem \cite[Thm.~1.2]{GL} gives
+\[
+ [n^j h^j]J_n(K;e^h)=[h^j]\Delta_K(e^h)^{-1}.
+\]
+Hence one recovers $\Delta_K(e^h)$ through order $2D$ by series inversion.
+Under the breadth assumption, $\Delta_K(q)$ is a polynomial of degree
+at most $D$ in $q+q^{-1}-2=h^2+O(h^4)$. This triangular substitution
+recovers every coefficient. For a fibered knot a fiber gives a Seifert
+matrix with determinant $\pm1$, so $\deg_t\Delta_K=g(K)$. This proves
+the stated application.
+\end{proof}
+
+\head{Nonzero windings between observations}
+One can also perform any fixed finite list of satellite operations of
+nonzero algebraic winding at each depth, before observing the polynomial
+and proceeding to the next double. Use the same operations on both inputs.
+The comparison is with the actual second output, which may differ from
+the unknot if a pattern knots the unknot.
+
+Indeed their composite acts on differences by a row-finite matrix $S$
+over $R$ in \eqref{coords}. The solid-torus skein expansion at each fixed
+color is finite and regular at $h=0$ (the quantum dimensions are units),
+and interpolation uses unit pivots. At $h=0$ encode an input polynomial
+$p(n)$, even with $p(1)=0$, by
+\[
+ Q_p(x)=\tfrac12\big((x+1)p(x+1)-(x-1)p(x-1)\big).
+\]
+This is the evaluation of a loop of winding $x$ on the input difference
+at $h=0$. In the character ring the trace of the $x$th power is the
+difference of the characters of dimensions $x+1$ and $x-1$ for $x\ge2$.
+Division by the fundamental dimension gives the formula. At $x=1$ use
+$p(2)$, and at zero the difference is zero.
+
+\newpage
+At $h=0$ crossing changes and framing twists disappear, so a loop is
+determined in the skein by its free homotopy class. Composing the outside
+loop with the pattern of absolute winding $m$ gives
+$Q_{S(0)p}(x)=Q_p(mx)$. To see that the output is polynomial, the map
+$p\mapsto Q_p$ carries the space of polynomials of degree at most $j$
+in $n^2$ vanishing at $1$ bijectively to those of degree at most $j$
+in $x^2$ vanishing at zero. The leading coefficient multiplier in degree
+$j$ is $2j+1$. The values $Q_p(x)$ at positive integers determine the
+entire input sequence recursively, starting with $p(1)=0$.
+Consequently $S(0)$ is upper triangular with diagonal $m^{2j}$.
+
+In the determinant proof the depth-zero row is $e_1^{\mathsf T}S_0$,
+and every positive depth row ends on the right in $T_1S_0$.
+After treating the common Whitehead step, multiplying the full row
+matrix by $S_0$ preserves the lower bound by Cauchy--Binet. For the
+first $D$ columns the sole leading contribution uses $I_D$, since
+$S_0(0)$ is upper triangular with invertible diagonal. This argument
+works at each induction step, including the depth-zero case where the
+row $e_1^{\mathsf T}$ is expanded before multiplying by $S_0$.
+The recovery bounds are unchanged.
+
+\section{When one ordinary polynomial suffices}\label{applications}
+\begin{corollary}\label{exception}
+Suppose $\Delta_K\ne1$ and $b$ is the first positive index with
+$a_{2b}=[z^{2b}]\nabla_K(z)\ne0$, where $\Delta_K(t)=
+\nabla_K(t^{1/2}-t^{-1/2})$. At most $b-1$ depths $k\ge0$ have
+$V_{K_k}=1$. If $V_K=1$, at most $b-2$ positive depths do.
+\end{corollary}
+\begin{proof}
+The diagonal identity gives $r\le 2b$, hence $d\le b$. Apply
+Theorem~\ref{main} to the unknot. Depth zero already counts when $V_K=1$.
+In that case $\Delta_K(-1)=1$, as explained below, so $b$ cannot
+be the last nonzero index as well. Hence $b\le g(K)-1$ and at most
+$g(K)-3$ positive depths can give one when $\Delta_K\ne1$.
+\end{proof}
+
+\head{One polynomial on a connected sum}
+Fix any $G$ distinct positive depths. Consider inputs $K=\U$ or
+$\Delta_K\ne1$ with $b\le G$. On the knots
+$\mathop{\#}_{i=1}^{G} K_{k_i}$ the ordinary Jones polynomial detects the
+unknot, although every such sum has Alexander polynomial one.
+Indeed each Whitehead double has trivial Alexander polynomial by the
+satellite formula. If the product of the Jones polynomials is one,
+each is a Laurent unit, hence one by $V(1)=1,V'(1)=0$.
+Corollary~\ref{exception} excludes every allowed nontrivial input.
+
+\head{Exact first terms}
+Write $p(n)=[h^r](J_n(K;e^h)-1)$ at the first nonzero order.
+By Lemma~\ref{matrix}, a Whitehead double has zero difference through
+$r$, and its coefficient at $r+1$ is
+\[
+ \pm\tfrac12 p(3)(n^2-1).
+\]
+Indeed only row one contributes and $u_1(0)=\pm1/6$,
+$L_1^0p=3p(3)$. Thus if $p(3)\ne0$, every positive depth has
+\[
+ \ord(V_{K_k}(e^h)-1)=r+k,\qquad
+ \big|[h^{r+k}](V_{K_k}(e^h)-1)\big|=\tfrac32|p(3)|\,4^{k-1}.
+\]
+
+\newpage
+\head{A Jones unit of genus at most three}
+For any $K$ with $V_K=1$, the order-two and order-three colored
+coefficients vanish, since each is a multiple of $n^2-1$ and vanishes
+at $n=2$. Hence $a_2=0$ by the diagonal identity. If $a_4\ne0$ then
+\[
+ p(n)=-a_4(n^2-1)(n^2-4),\qquad r=4.
+\]
+This gives order $4+k$ and absolute leading coefficient
+$60|a_4|4^{k-1}$ for every positive depth. In particular, the exceptional
+four-braid Conway polynomial $1-4z^4-z^6$ in \cite{Repo} would give
+$240\cdot4^{k-1}$. This is a conditional prediction about that polynomial.
+
+In fact $\Delta_K(-1)=1$ since its absolute value equals $|V_K(-1)|$
+and $\Delta_K(-1)\equiv1\bmod4$. Thus $\nabla_K(z)-1$ is divisible
+by $z^4(z^2+4)$. For genus at most three either $\Delta_K=1$ or
+$a_4\ne0$. Consequently, for any fixed $k>0$, the pair $V_K,V_{K_k}$
+detects the unknot among knots with $\deg_t\Delta_K=g(K)\le3$.
+It suffices to check $|V_K(-1)|=1$, the original jet through order four
+and the jet of the double at depth $k$ through order $4+k$.
+Indeed these are precisely the data used above. In the case $k=1$,
+when the original jet through order four agrees with the unknot
+and $a_4\ne0$, the absolute fifth coefficient on $W(K)$ is
+$60|a_4|\ge240$ since $4\mid a_4$ under the determinant condition.
+
+\begin{theorem}[Four blocks and arbitrary iterations]\label{blocks}
+Start with a knot closure $K$ of
+$\sigma_1^i\sigma_2^j\sigma_1^l\sigma_2^m$ on three strands with
+arbitrary integer exponents. Apply any finite sequence of
+\begin{itemize}
+\item untwisted Whitehead doubles of either sign, and
+\item zero-framed satellite patterns $P$ with $P(\U)=\U$ and nonzero winding.
+\end{itemize}
+If $k$ steps are Whitehead doubles, the ordinary Jones polynomial of the
+final knot through order $4+k$ detects the unknot. The order is sharp
+for each $k$. This corollary uses the four-block calculation in \cite{Repo}.
+\end{theorem}
+\begin{proof}
+A nontrivial four-block input has first ordinary order $r=2,3$ or $4$
+by the quantitative manuscript, \S12. The colored order agrees since
+orders two and three vanish in all colors whenever they vanish at color two.
+Let $u=[h^r](V_K(e^h)-1)$. For $r=2,3$ one has $Q_p(x)=ux^2$.
+For $r=4$ the three-braid formula in \cite{Repo} gives $u=-3a_4$.
+The diagonal identity and interpolation at $1,2$ now give
+\[
+ p(n)=(n^2-1)\big(u/3-a_4(n^2-4)\big),\qquad
+ Q_p(x)=u x^2(5x^2-2)/3 .
+\]
+Neither expression for $Q_p(x)$ vanishes at a positive integer.
+If the initial nonzero windings have product of magnitudes $M$, use
+$Q_p(M)$ for the output with no double. At the first double the
+ordinary coefficient in order $r+1$ is $\pm Q_p(2M)$ because
+$Q_f(2)=3f(3)/2$. All subsequent leading polynomials are multiples
+of $n^2-1$. A step of winding $m\ne0$ then multiplies the ordinary
+coefficient by $m^2$, and a double shifts the order by one and
+multiplies its magnitude by four. This proves exact order $r+k$.
+The input $(5,-3,-2,2)$ realizes $r=4$ with $u=12$.
+\end{proof}
+
+\head{Worked example}
+For this input with no intervening satellites,
+$Q_p(x)=4x^2(5x^2-2)$. The first double has leading term of
+magnitude $Q_p(2)=288$ in order five. The second has magnitude
+$1152$ in order six. Thus every fixed jet eventually agrees with
+the unknot along this sequence, although the Jones polynomial
+never does.
+\newpage
+\section{Detection from the original knot alone}\label{sparse}
+Use the HOMFLY polynomial in the convention
+$A^{-1}P_+-A P_-=(q-q^{-1})P_0$, $P_{\U}=1$. Count the distinct
+powers of $A$ with nonzero coefficients as \emph{columns}, allowing gaps.
+For a knot use $X=A^2$, $t=q^2$ and write $P(X,t)$ for the resulting
+Laurent polynomial. Its coefficients in $X$ are integral Laurent
+polynomials in $t$, invariant under $t\mapsto t^{-1}$, by the usual
+parity of the knot polynomial. In this section $t$ is the Jones variable.
+
+\begin{theorem}\label{columns}
+Suppose $P$ has at most four columns and $V_K=1$. Either $P=1$ or, up
+to mirroring, the $X$-exponents are four distinct positive integers
+$a<b<c<d$. With $S=a+b+c+d$ and $E=\sum_{i<j}t^{d_i+d_j}$ for
+$(d_1,d_2,d_3,d_4)=(a,b,c,d)$, the latter case satisfies
+\[
+ \boxed{\quad \Delta_K(t)=1-\frac{\prod_i(1-t^{d_i})}{E(t)},\qquad
+    \deg_t\Delta_K=a+b,\qquad \Delta_K(e^{4\pi\mathrm i/S})<-1/15 .\quad}
+\]
+In particular $\Delta_K$ has a positive real root greater than one and
+$a_4=-abcd/6$. No braid presentation is required.
+\end{theorem}
+\begin{proof}
+The specializations $P(t,t)=1$ and $P(t^2,t)=V_K(t)$ give
+$P(t^k,t)=1$ at $k=-2,-1,1,2$. At $A=q$ the value
+$(-1)^{\ell-1}$ on $\ell$-component links satisfies the specialized skein
+relation, proving the first equality. We also have $P(1,t)=\Delta_K(t)$.
+
+Any four distinct columns $t^{k d_i}$ in these equations are independent
+over $\mathbb Q(t)$. Indeed for $x_i=t^{d_i}$ their determinant, in
+increasing row order, is
+\[
+ \Big(\prod_i x_i^{-2}\Big)\prod_{i<j}(x_j-x_i)\,
+          e_2(x_1,x_2,x_3,x_4).
+\]
+Multiply the columns by $x_i^2$ and reduce the last row $x_i^4$ using
+$\prod_j(u-x_j)$ to see the formula. The elementary symmetric function
+$e_2$ is nonzero. Fewer columns are independent by extension.
+Applying this to $P-1$ shows that $P\ne1$ requires exactly four columns,
+all with nonzero exponents. Write their coefficients as $C_i(t)$.
+
+Apply the functional $F(f)=\sum_i C_i(t)f(x_i)-f(1)$ to
+$u^{-2}\prod_i(u-x_i)$. It kills the powers $u^{\pm1},u^{\pm2}$
+and $F(1)=\Delta_K-1$. Hence
+\[
+ E(\Delta_K-1)=-\prod_i(1-x_i).
+\]
+Two negative and two positive exponents would make the quotient have
+degree zero at infinity. Symmetry would then make it constant, impossible
+since it vanishes at one and is nonzero. Also Cramer's rule and the
+displayed determinant, replacing one exponent by zero and taking $t\to1$,
+give
+\[
+ \lambda_i=C_i(1)=\prod_{j\ne i}\frac{d_j}{d_j-d_i}\ \in\Z .
+\]
+A lone negative exponent makes its $\lambda_i$ strictly between zero
+and one. Mirroring excludes a lone positive exponent too.
+
+\newpage
+\noindent\emph{Proof of Theorem~\ref{columns}, continued.}
+Take all exponents positive. At infinity the quotient has leading term
+$t^{a+b}$. This proves the degree claim and gives the real root by
+continuity from $\Delta_K(1)=1$. At $t=e^h$ the order-four coefficient
+of $\Delta_K-1$ is $-abcd/6$, as claimed.
+
+\head{A phase with negative Alexander value}
+Put $s=a+b$. Since $|\lambda_d|\ge1$ (subscripts now name the exponents),
+\[
+ (d-a)(d-b)(d-c)\le abc,\qquad d-c\le\sqrt{ab}.
+\]
+For the second inequality, if $d-c\ge a$ then $d-a\ge c$ and
+$d-b\ge d-c$. Otherwise $d-c<a$. Also
+\[
+ \lambda_c+\lambda_d=\frac{ab}{d-c}\left(
+ \frac{d}{(c-a)(c-b)}-\frac{c}{(d-a)(d-b)}\right)>0.
+\]
+This integer is at least one. Subtracting one and putting the fractions
+over a common denominator gives numerator
+$cd\{ab-(c-s)(d-s)\}$, so $c\le s+\sqrt{ab}$. Consequently
+\[
+       2d<S,\qquad 2s<S\le3s+3\sqrt{ab}\le9s/2 .
+\]
+Write $\theta=4\pi/S$. The expression
+$e^{-\mathrm i S\phi/2}E(e^{\mathrm i\phi})$ is real by complementary
+pairs and starts at six. It has no zero for $0<\phi\le\theta$ because
+$E$ divides $\prod_i(1-t^{d_i})$ in the Laurent ring and
+$\theta<2\pi/d$. Thus $0<E(e^{\mathrm i\theta})\le6$.
+At this point $t^S=1$ and the formula for $\Delta_K$ gives
+\[
+ E\Delta_K=2\left(\sum_i\cos(d_i\theta)-1\right).
+\]
+The cosine sum equals
+\[
+ 2\cos(2\pi s/S)
+ \big\{\cos(2\pi(b-a)/S)+\cos(2\pi(d-c)/S)\big\}.
+\]
+The braces are positive since $(b-a)+(d-c)<S/2$, using $d-c<b<c$.
+If the first cosine is positive the sum is at most $4\cos(4\pi/9)<4/5$,
+and otherwise it is nonpositive. This proves the bound.
+\end{proof}
+
+\begin{corollary}\label{bennequin}
+For a nontrivial knot of at most four columns with $V=1$, every braid
+on $n$ strands of writhe $w$ representing it or its mirror satisfies
+$w-n\le g(K)-2$. Thus the Jones polynomial detects the unknot on the
+class of at most four columns where $K$ or its mirror realizes
+$w-n\ge g(K)-1$, with the unknot included. In particular it detects
+strongly quasipositive knots of braid index at most four and their mirrors.
+\end{corollary}
+\begin{proof}
+If $w-n<0$ the inequality is immediate. Otherwise Morton--Franks--Williams
+\cite[(2)--(3)]{Kal} gives $\min\deg_A P\ge w-n+1>0$. Thus $P\ne1$ and
+$g\ge a+b\ge2a+1\ge w-n+2$. At braid index at most four the same
+inequalities bound the column count by four. A strongly quasipositive
+braid has a surface of disks and positive bands with $2g_{\rm surface}-1=w-n$,
+so $w-n\ge 2g(K)-1$. It need not be the minimum-strand representative.
+\end{proof}
+
+\newpage
+\section{Consequences and status}
+\linespread{1.02}\selectfont
+\head{Two more detection classes}
+If a knot with at most four columns satisfies $\deg_t\Delta_K=g(K)$
+and either has no positive real Alexander root or has
+$\Delta_K(e^{\mathrm i\phi})\ge0$ for every $\phi$, then $V_K=1$
+forces $P=1$, hence $g=0$. In particular this holds for fibered knots
+of finite algebraic concordance order with at most four columns.
+Indeed, a negative Alexander value at a nonsingular phase forces a
+nonzero Levine--Tristram signature. For a genus-$g$ Seifert matrix $D$
+and $\omega\ne1$ on the circle,
+\[
+ \det\big((1-\omega)D+(1-\bar\omega)D^{\mathsf T}\big)
+       =(-1)^g|1-\omega|^{2g}\Delta_K(\omega).
+\]
+A nonsingular Hermitian form of signature zero in dimension $2g$ has
+determinant sign $(-1)^g$. A metabolic Seifert form gives a half-dimensional
+isotropic subspace and hence signature zero at every nonsingular phase.
+Apply additivity to a metabolic direct sum of copies.
+
+\head{Joining the two arguments}
+With at most four columns, $V_K=1$ and $P\ne1$, the first Whitehead
+double has ordinary order five, and the $k$th double for $k>0$ has
+absolute leading coefficient $10abcd\,4^{k-1}$ in order $4+k$.
+Thus $V_K=V_{K_k}=1$ at even one positive depth forces $P=1$.
+This pair detects the unknot when $\deg_t\Delta_K=g(K)$, with
+no genus ceiling. In the four-strand case the repository's stronger
+writhe estimate restricts the displayed exponents to $1,2,3,4$ up to
+mirror. The arguments here do not require that estimate.
+
+\head{What is known and what is proposed}
+The satellite implication from all colors to all colors of doubles is
+standard \cite[Rem.~3.8]{ST}. Stoimenow \cite[Cor.~4.6]{Sto} treats
+twofold doubles with nonzero second Conway coefficient. The repository
+\cite{Repo} treats iteration with a path of absolute winding product
+greater than one. Every path through a Whitehead double has winding zero.
+The proposed additions are the reverse determination from sparse depths,
+the finite jet bound, and the column and phase restrictions. The latter
+extend the four-strand interpolation approach of \cite{KLS}. Priority
+remains provisional. No step uses the disputed clasped-twist descent or
+assumes that a nontrivial knot has a nontrivial colored tower.
+
+\head{A distinction about quantifiers}
+For a single knot, $V_{W(K)}=1$ is exactly $J_3(K)=1$. For a fixed
+clasp sign, the \emph{universal} statement
+\[
+ \forall K,\quad V_K=1\ \Longrightarrow\ V_{W(K)}=1
+\]
+would propagate to all depths. By Theorem~\ref{main} it is equivalent
+to universal lifting of Jones unity to every color. Even an implication
+for every knot to \emph{some} positive depth, with that depth and its
+clasp signs depending on the knot, would suffice. Concatenate the finite
+sign lists successively at each new Jones unit. This gives infinitely
+many matching depths along a single sign sequence. Conversely a trivial
+tower gives unity at every depth for every sign sequence.
+
+\head{What the first obstruction costs}
+If $V_K=1$ and $\Delta_K\ne1$, then among \emph{any} $g(K)-2$ distinct
+positive depths at least one must violate Jones unity by
+Corollary~\ref{exception}. In particular, producing a single later unit
+at genus three would force $\Delta_K=1$. There is no inference here
+from $\Delta_K=1$ to the unknot for a general knot.
+
+\newpage
+\section{Comparison with the repository}
+The comparison uses \repo{Detection_1/README.md}{the detection drafts}
+at revision \texttt{f37d978}. Their geometric results below are inputs
+from working manuscripts. Theorem~\ref{main} and Theorem~\ref{columns}
+are independent of their geometric lemmas.
+
+\head{The original diagram}
+In a based oriented diagram mark the crossings first met as underpasses.
+Their two visits determine closed intervals on the traversal, and
+the minimum number of such marks is the ascending number.
+The \repo{Novel/01-ascending-number-two/JVP_ascending_two.tex}{ascending-number manuscript}
+proves detection through two marks. The
+\repo{Detection_1/JVP_containment.tex}{containment supplement} adds three
+marks with no common point of their intervals. The
+\repo{Detection_1/JVP_path.tex}{path argument} also handles stars of
+arbitrary size with at most one nonzero leaf winding. Section~4 of
+\repo{Detection_1/JVP_unity_extensions.tex}{the geometric constructions note}
+allows both terminal twists of the two-post presentation to have arbitrary
+integer powers. Its examples with span $6m+9$ for $m\ge2$ show why the
+presentation goes beyond ascending number two.
+
+The ascending-number proof needs one geometric presentation compatible
+with all terminal choices. The three-mark extension also uses a tangle
+replacement relative to its marked boundary. The arithmetic checks do
+not certify those geometric inputs. The three-mark condition leaves all
+six orders in which the three first visits precede the three second
+visits, except for special families treated in later notes. An upper bound
+on ordinary unknotting number or on bridge number does not supply the
+ascending-number bound.
+
+\head{Combining classes}
+Each result using the original knot alone passes to arbitrary finite
+connected sums across the proven classes, by the Laurent-unit argument
+in Section~\ref{applications}. Applied to the switch diagrams, the
+separation lemma in the ascending-number paper permits the tests
+component by component in the interval intersection graph. Neither a
+bound on the total number of marks nor vanishing on neighboring
+resolutions is required for that conclusion.
+
+\head{Reproduction}
+Run \texttt{python3 JVP\_Whitehead\_check.py} with Python 3.10 or newer.
+It checks 24 leading minors over the rationals through size 12,
+164 rational link and clasp evaluations, and 1,365 observation minors
+modulo $1{,}000{,}000{,}007$ through order 20. It also checks
+10,626 interpolations at $t=2$ and the rational inequalities used in the
+phase estimate for all 285 integral-weight cases through exponent 24.
+These are consistency checks. The proofs for arbitrary depths use Lemmas~\ref{units}
+and~\ref{minors}.
+
+\begin{thebibliography}{9}\small
+\bibitem{BBL} A.~Beliakova, C.~Blanchet and T.~T.~Q.~L\^e,
+\href{https://www.impan.pl/shop/en/publication/transaction/download/product/88321}{Unified quantum invariants and their refinements for homology 3-spheres with 2-torsion}, Fund. Math. 201 (2008), p.~225.
+\bibitem{GL} S.~Garoufalidis and T.~T.~Q.~L\^e,
+Asymptotics of the colored Jones function of a knot, \arxiv{math/0508100}.
+\bibitem{Hab} K.~Habiro, A unified Witten--Reshetikhin--Turaev invariant for integral homology spheres, \arxiv{math/0605314}.
+\bibitem{Kal} T.~K\'alm\'an, Meridian twisting of closed braids and the Homfly polynomial, \arxiv{0803.0103}.
+\bibitem{KLS} D.~Korzun, E.~Lanina and A.~Sleptsov, Closed 4-braids and the Jones unknot conjecture, \arxiv{2402.02553}.
+\bibitem{Repo} \repo{Detection_1/JVP_unity_extensions.tex}{Jones unity under geometric constructions}, \S1 and \S4,
+\repo{Novel/03-quantitative-realization/JVP_quantitative.tex}{Quantitative manuscript}, \S12, and
+\repo{Detection_1/JVP_four_braid.tex}{A writhe bound for Jones-trivial closed four-braids}, Cor.~2. Working drafts at \texttt{f37d978}.
+\bibitem{Sto} A.~Stoimenow, \href{https://doi.org/10.4153/CMB-2006-056-8}{On the Polyak--Viro Vassiliev invariant of degree 4}, Canad. Math. Bull. (2006).
+\bibitem{ST} A.~Stoimenow and T.~Tanaka, \href{https://stoimenov.net/stoimeno/homepage/papers/cjp12a.pdf}{Mutation and the colored Jones polynomial}, Remark 3.8.
+\end{thebibliography}
+\end{document}

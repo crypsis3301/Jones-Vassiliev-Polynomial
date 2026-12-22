@@ -4,6 +4,19 @@
 
 [Assessment and proofs (PDF)](JVP_detection.pdf) · [LaTeX source](JVP_detection.tex) · [Exact arithmetic verifier](JVP_rational_check.py)
 
+## Iterated Whitehead doubles and four HOMFLY columns
+
+**Research note for review**  
+[Proofs (PDF)](JVP_Whitehead.pdf) · [TeX source](JVP_Whitehead.tex) · [Verification](JVP_Whitehead_check.py)
+
+**The ordinary Jones polynomials at any infinite set of Whitehead depths determine the entire reduced colored Jones tower.** Use the same sequence of untwisted clasp signs on each input. If the first differing Taylor coefficient of the colored towers has degree $2d$ in the color, at most $d-1$ depths give equal ordinary polynomials, counting the input as depth zero. At any $D$ distinct depths $k_i$, ordinary jets through $2D+\sum k_i$ recover the jets of every color through $2D$. Theorem 1.1 uses Habiro's Whitehead-link expansion. Whitehead doubling has winding zero.
+
+For $V_K=1$ and $\Delta_K\ne1$, at most $g(K)-3$ positive depths have polynomial one. In genus three each positive depth $k$ has first nonzero coefficient in order $4+k$. This needs additional measurements. Neither universal lifting from the original Jones polynomial nor unknot detection by the full tower is proved here.
+
+**Using the original knot alone.** With at most four distinct powers of $A$ in HOMFLY, any nontrivial Jones unit and its mirror satisfy $w-n\le g(K)-2$ on every braid representative. This gives detection for strongly quasipositive knots of braid index at most four and their mirrors. If HOMFLY is nonconstant, Theorem 6.1 also gives a phase with strictly negative Alexander value.
+
+Run `python3 JVP_Whitehead_check.py` with Python 3.10+ and the standard library. The checks cover rational link evaluations, Taylor series of the observation determinants and four-column interpolation. Compile the note twice with pdfLaTeX.
+
 ## Parallel ribbon disks and the geometric upper bound
 
 **22 December 2026 · Research draft for review**  
