@@ -36,7 +36,7 @@ coefficient by coefficient. The first nonzero Taylor term of $V_K-1$ at $1$ can 
 | Theorem 12.2 and Corollary 16.3 | Derivative of order $j\ge 1$ at either primitive cube root | #P-hard even on alternating knot diagrams in the unknot's four-move class |
 | Theorem 17.1 | The same derivative on general knot diagrams | #P-hard even with a fixed four-move class, finite Jones list and branched-cover group with linking form |
 
-Both cube-root problems are complete for $\mathrm{FP}^{\#\mathrm{P}}$ under polynomial-time Turing reductions. The algorithm at $-1$ uses planar matchings and handles singular Pfaffian matrices. At a primitive cube root the reduction recovers planar two-terminal reliability.
+Both cube-root problems are complete for FP<sup>#P</sup> under polynomial-time Turing reductions. The algorithm at $-1$ uses planar matchings and handles singular Pfaffian matrices. At a primitive cube root the reduction recovers planar two-terminal reliability.
 
 **Theorem 17.1** allows all three restrictions simultaneously. For example, for any fixed $d\ge 2$ the input may be promised to reduce to the unknot by four-moves, have determinant one and satisfy
 
