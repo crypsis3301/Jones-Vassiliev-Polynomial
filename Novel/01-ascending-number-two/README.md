@@ -31,9 +31,9 @@ The span is $6m+1$ and the determinant is $36m-3$. The extreme coefficients $2$ 
 **Limits of finite tests.** For every odd $j\ge 3$, §§6.2–6.3 construct a knot $X_j$ of determinant one with
 
 $$
-\operatorname{ord}_{t=1}(V_{X_j}-1)=j+2,
+\mathrm{ord}_{t=1}(V_{X_j}-1)=j+2,
 \qquad
-\operatorname{ord}_{t=-1}(V_{X_j}-1)=j.
+\mathrm{ord}_{t=-1}(V_{X_j}-1)=j.
 $$
 
 Every finite-type invariant of degree at most $j+1$ agrees on $X_j$ and the unknot. [Kalfagianni](https://arxiv.org/abs/math/0411384) previously obtained arbitrarily high finite-type agreement for hyperbolic knots. Here both orders are explicit and the ascending number stays equal to two.

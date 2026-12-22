@@ -1,0 +1,3441 @@
+\documentclass[11pt,reqno,oneside]{amsart}
+\usepackage{amssymb,geometry,lmodern,microtype,xcolor,booktabs,tikz}
+\geometry{letterpaper,textwidth=6.20in,textheight=9.09in,centering,headsep=17pt}
+\definecolor{ink}{HTML}{19526C}
+\definecolor{rust}{HTML}{A04920}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdftitle={Arithmetic and complexity of the Jones polynomial}]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{prop}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Sp}{\operatorname{Sp}}
+\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\coker}{\operatorname{coker}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{\mbox{arXiv:#1}}}
+\newcommand{\J}{\mathcal J}
+\newcommand{\U}{\mathsf U}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\g}{\gamma}
+\newcommand{\head}[1]{\par\smallskip\noindent\textbf{#1.}\enspace}
+\newcommand{\braid}[1]{V_{\widehat{#1}}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\C}{\mathbb C}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\FP}{\mathrm{FP}}
+\newcommand{\hard}{\#\mathrm P}
+\newcommand{\pf}{\operatorname{Pf}}
+\newcommand{\PM}{\operatorname{PM}}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{1.6em}
+\raggedbottom
+\linespread{1.032}
+\title[Arithmetic and complexity of the Jones polynomial]{Arithmetic and complexity of the Jones polynomial}
+\date{}
+\subjclass[2020]{Primary 57K14, 57K10. Secondary 57K31, 68Q17, 05C31}
+\keywords{Jones polynomial, finite-type invariant, branched cover, linking form,
+four-move, braid, Pfaffian, network reliability}
+\begin{document}
+\begin{abstract}
+We determine which groups with linking form occur as the first
+homology of a double branched cover when finite-type invariants
+through order \(n\ge2\) are fixed. The only restriction is a congruence
+on the order of the group modulo \(2^{n+2}\), up to sign. We also
+classify the finite Jones lists and realize each compatible list
+and paired group in every \(4\)-move class. For every modulus
+supported on \(2,3,5\) we construct four-braid knots with nonconstant
+Jones polynomial congruent to one, with control of the first
+nonzero order and the crossing number.
+
+At \(-1\), all derivatives through a fixed order \(j\) can be computed
+on links in \(O_j(N^3+N^j)\) field operations and polynomial bit
+time, including at zero determinant. At a primitive cube root
+every fixed positive derivative is \(\hard\)-hard on alternating
+knots reducible by \(4\)-moves to the unknot. On general diagrams
+hardness persists with the \(4\)-move class, a finite Jones list and
+the entire paired group fixed simultaneously.
+\end{abstract}
+\maketitle
+\setcounter{tocdepth}{1}
+\tableofcontents
+\clearpage
+
+\section{Introduction}
+Let \(V_K(t)\) be the Jones polynomial of an oriented knot in
+\(S^3\), normalized to be one on the unknot \(U\). Its values at
+\(1\) and at a primitive cube root are always one. Its value at
+\(-1\) gives, up to sign, the order of the first homology of the
+double branched cover. We study what happens when these three
+values are supplemented by finitely many derivatives. At \(t=1\) the
+derivatives constrain which covers can occur. At the other two
+points the computational costs of the derivatives differ sharply.
+
+\subsection{Arithmetic and realization}
+Write \(\Sigma_2(K)\) for the oriented double cover of \(S^3\)
+branched over \(K\). Put
+\[
+ \HH(K)=H_1(\Sigma_2(K);\Z),\qquad
+ D(K)=|\HH(K)|=|V_K(-1)|.
+\]
+The pairing on this group, denoted by \(\lambda_K\), is the linking
+form with values in \(\Q/\Z\). A paired group in this paper means a
+finite abelian group equipped with a nonsingular symmetric bilinear
+form with these values. Nonsingularity means that the adjoint map
+to the dual is an isomorphism.
+
+Fix \(n\ge2\) and prescribe all rational finite-type invariants of
+\(K\) through order \(n\). Theorem~\ref{th:main} realizes a given
+paired group \((G,\lambda)\) subject exactly to
+\begin{equation}\label{introcond}
+                  |G|\equiv\pm D(K)\pmod{2^{n+2}} .
+\end{equation}
+The same condition suffices if only the Taylor coefficients of
+\(V_K\) through order \(n\) at \(1\) are prescribed. The construction
+controls the bridge number, and preserves even finite-type invariants
+with torsion coefficients. This answers Stoimenow's Question~5.4
+\cite{St}. Corollaries~\ref{cor:func} and~\ref{cor:signedorder}
+classify finite-type invariants of the paired group and determine
+the exact order of the signed determinant modulo powers of two.
+
+Write \(h=t-1\). Theorem~\ref{th:jets} characterizes the reductions
+of \(V_K\) modulo \(h^{N+1}\), also relative to prescribed lower
+finite-type data. Theorem~\ref{th:gen} realizes every admissible
+list by sums of three-braid knots. This has a geometric consequence.
+A \(4\)-move inserts or deletes four half-twists of the same handedness
+on adjacent strands, with either relative orientation. We write
+\(\equiv_4\) for the equivalence generated by isotopy and these moves.
+Every class realizes every admissible list. Theorem~\ref{joint}
+shows that one can also prescribe the entire paired group, subject
+to the same congruence. The key step is to use the next free Taylor
+coefficient to compensate for the extra factor of two needed by a
+braid insertion made of \(4\)-moves.
+
+\subsection{Divisibility of the whole polynomial}
+Pagel \cite[Problem 2 and \S5]{Pa} singled out modulus six in the
+question of detecting the unknot modulo an integer.
+For every \(m>1\) supported on \(2,3,5\), Theorem~\ref{th:mod}
+constructs four-braid knots with \(V_K\ne1\) and \(V_K\equiv1\bmod m\)
+coefficient by coefficient. Any first nonzero order \(q\ge7\) of
+\(V_K-1\) at one can be prescribed, and \(q\ge3\) suffices if
+\(5\nmid m\). All finite-type invariants below order \(q\) can
+simultaneously agree with the unknot's. Theorem~\ref{th:fast}
+gives a crossing bound \(O(q^{\log_\varphi 2})\) at every order
+at least eight times the largest prime exponent of \(m\), where
+\(\varphi=(1+\sqrt5)/2\).
+
+\subsection{Exact computation}
+We address parts of Kirby Problem 1.90 \cite{Ki}. For a link diagram
+of size \(N\), Theorem~\ref{easy} computes the Taylor coefficients at
+\(-1\) through fixed order \(j\) using \(O_j(N^3+N^j)\) field
+operations. The construction expands around a planar perfect
+matching problem. It allows the base Pfaffian to vanish.
+
+Theorem~\ref{hard} gives counting hardness at primitive cube roots
+on alternating knots. A derivative determines a graph polynomial
+that records the expected number of connected components. We recover
+two-terminal reliability while forcing the medial diagram to simplify
+by \(4\)-moves. A signed version of the replacement makes the
+determinant one. Theorem~\ref{fixed-hard} then corrects an arbitrary
+fixed number of coefficients at one without losing hardness. In
+particular, exact computation remains hard on the set
+\[
+ \{K:K\equiv_4 U,\quad \HH(K)=0,\quad
+                V_K(t)\equiv1\pmod{(t-1)^{d+1}}\}
+\]
+for each fixed \(d\). Here we allow general diagrams. Indeed, for a reduced
+alternating knot diagram the checkerboard graph has no loops or
+bridges. If it has an edge, deleting a tree edge and reconnecting
+the two pieces by another edge gives a second spanning tree.
+Thus the determinant, which counts these trees by the state formula
+below, is at least two.
+
+The main external inputs are stated where used. They include
+congruence subgroup theorems, results on \(C_n\)-equivalence,
+the \(4\)-move theorem for closed three-braids and hardness of
+planar reliability. No earlier manuscript in this series is required.
+
+\section{Conventions and integral Jones coefficients}\label{basis}
+
+Work with tame links and their diagrams on the oriented sphere.
+At a crossing take the two smoothings with weights \(A_0,A_0^{-1}\),
+where the first is the through smoothing of a positive downward
+braid generator. The negative generator interchanges the weights.
+For a diagram \(D\) let \(w(D)\) be the sum of its oriented crossing
+signs. Put \(x=A_0^{-2},\ t=x^2,\ \delta=-x-x^{-1}\).
+We use the normalized Kauffman bracket
+\[
+ V_D(t)=(-A_0^3)^{-w(D)}
+   \sum_\sigma A_0^{a(\sigma)-b(\sigma)}
+          \delta^{s(\sigma)-1},
+\]
+where \(a,b\) count the two choices in a state \(\sigma\) and
+\(s\) counts the resulting circles. Recall briefly its invariance.
+The cup-cap operations \(e_i\) concatenate by erasing a circle at
+cost \(\delta\), so \(e_i^2=\delta e_i\),
+\(e_i e_{i\pm1}e_i=e_i\), and distant generators commute.
+The elements \(A_0 I+A_0^{-1}e_i\) and \(A_0^{-1}I+A_0 e_i\)
+are inverse since \(A_0^2+\delta+A_0^{-2}=0\). The difference
+of the two three-factor braid products is
+\(A_0^{-1}(A_0^2+\delta+A_0^{-2})(e_i-e_{i+1})\).
+These identities, with rotation of the local disks, give the
+second and third Reidemeister moves. The two curls have factors
+\(-A_0^{\pm3}\), cancelled by the writhe. Joining two knot diagrams
+merges one pair of state circles, so \(V_{K\#J}=V_K V_J\).
+Expanding a crossing and its switch gives
+\[
+       t^{-1}V_+-tV_-=(x-x^{-1})V_0 ,
+\]
+where \(0\) is the oriented smoothing. This convention gives
+\(t+t^3-t^4\) for the positive trefoil. For links we specify a local
+branch of \(x\) at each evaluation. For \(\ell\) components,
+\(V_D\in x^{\ell-1}\Z[t^{\pm1}]\), by skein induction starting with
+the unlink and using the parity change under smoothing.
+
+An invariant with values in an abelian group has \emph{order at most
+\(n\)} if the alternating sum over independent crossing changes at
+any \(n+1\) specified crossings vanishes. The signs in this sum are
+the products of the local signs, positive minus negative. Write
+\(K'\sim_n K\) if all rational-valued invariants of order at most \(n\)
+agree. The crossing number \(c(K)\) is the minimum number of crossings
+of a diagram of \(K\). Write \(B_s\) for the braid group on \(s\)
+strands with Artin generators \(\sigma_i\), and \(\widehat{w}\)
+for the closure of a braid \(w\).
+
+\head{Integral coordinates}
+Set \(x^2=t\) and \(p=x-x^{-1}\). As in Carmi--Cohen
+\cite[\S3]{CC}, use
+\[
+ \Z[x^{\pm1}]\simeq\Z[p,x]/(x^2-px-1).
+\]
+The inverse sends \(x^{-1}\) to \(x-p\). The monic relation gives the
+free basis \(1,x\) over \(\Z[p]\). Simultaneously changing the signs
+of \(p,x\) fixes \(V_K(x^2)\), so exactly one coordinate is available
+at each order for knots. Define \(u_j(K)\in\Z\) by
+\begin{equation}\label{eq:jvp}
+ V_K(t)=\sum_{j\ge0}u_j(K)x^{j\bmod 2}p^j
+       =\sum_{j\ge0}u_j(K)t^{-\lfloor j/2\rfloor}(t-1)^j .
+\end{equation}
+Thus if \(a_j+b_jx\) is the coefficient of \(p^j\), then
+\(u_{2k}=a_{2k}\), \(u_{2k+1}=b_{2k+1}\), and \(u_0=1\).
+We call these the Jones--Vassiliev (JVP) coefficients.
+Write \(\J_n(K)=(u_1,\ldots,u_n)\).
+
+\begin{lemma}\label{lem:coords}
+Each \(u_j\) has order at most \(j\), and \(u_j(K)=0\) for \(j>3c(K)\).
+For \(A=\Z\) or \(\Z/m\Z\), equality of \(\J_n\) over \(A\) is equivalent
+to divisibility of \(V_{K'}-V_K\) by \((t-1)^{n+1}\) in \(A[t^{\pm1}]\).
+\end{lemma}
+\begin{proof}
+In the Jones skein relation
+\(x^{-2}V_+-x^2V_-=pV_0\), the difference \(V_+-V_-\)
+is \(p\) times a linear combination of \(V_-,V_0\), since
+\(x^4-1=px(x^2+1)\). Iterating at \(r\) distinct sites makes the
+alternating sum a multiple of \(p^r\). Freeness proves the order claim.
+For a diagram with \(N\) crossings, each bracket state has at most
+\(N+1\) circles. Its bracket exponents in the variable \(A_0\) have
+absolute value at most \(3N\), and writhe normalization adds at most
+\(3N\). Since \(x=A_0^{-2}\), the absolute \(x\)-degrees are at most
+\(3N\). Each multiplication by \(x\) or \(x^{-1}\) raises the \(p\)-degree
+by at most one. Finally the second basis in \eqref{eq:jvp} is triangular
+at \(t=1\) with diagonal entries one, also over \(A\).
+\end{proof}
+
+In particular, for \(V_K\ne1\) define \(q(K)=\ord_{t=1}(V_K-1)\).
+Then \(q(K)\) is the first positive index with \(u_j\ne0\), and
+\(u_{q(K)}=[h^{q(K)}](V_K(1+h)-1)\). The coefficientwise congruence
+\(V_K\equiv1\pmod m\) is exactly the finite list
+\(m\mid u_j(K)\) for \(1\le j\le 3c(K)\). Finite recovery with a given degree bound also follows from
+Kofman--Rong \cite[\S3]{KR} and Bataineh \cite{Ba}. Here the
+same integral basis works for every crossing number, and every
+individual polynomial has a terminating expansion.
+
+\section{The exact homology condition}\label{sec:hom}
+
+Write \(d(G)\) for the least number of generators of a finite abelian
+group, with \(d(0)=0\). The bridge number \(b(K)\) is the least number
+of arcs on each side of a sphere splitting \(K\) into two trivial
+tangles. In a trivial tangle the arcs cobound disjoint disks with arcs
+of the boundary sphere.
+
+\begin{theorem}\label{th:main}
+Fix \(n\ge2\), a knot \(K\) and a finite abelian group \(G\).
+The following three conditions are equivalent.
+\begin{enumerate}
+\item Some \(K'\sim_n K\) has \(\HH(K')\simeq G\).
+\item Some \(K'\) with \(\J_n(K')=\J_n(K)\) has \(\HH(K')\simeq G\).
+\item \(\displaystyle |G|\equiv \pm D(K)\pmod{2^{n+2}}\).
+\end{enumerate}
+If (3) holds, one can prescribe any nonsingular symmetric linking
+pairing \(G\times G\to\Q/\Z\) and preserve all invariants of orders
+at most \(n\) with arbitrary abelian target. One may simultaneously
+require
+\[
+ d(G)+1\ \le\ b(K')\ \le\ \max\{3,b(K),d(G)+1\}.
+\]
+The lower bound holds for every knot with this group.
+\end{theorem}
+
+\subsection{From the Jones polynomial to the determinant}
+
+We give the special-value arguments explicitly. The checkerboard
+calculation will also explain the role of plane graphs in the
+complexity results.
+
+\begin{lemma}\label{lem:homdelta}
+For any knot \(K\) we have
+\[
+ V_K(1)=1,\qquad V'_K(1)=0,\qquad
+ V_K(e^{2\pi i/3})=1,\qquad V_K(i)\in\{1,-1\}.
+\]
+The group \(\HH(K)\) is finite of odd order \(|V_K(-1)|\), and
+\(V_K(-1)\equiv1\pmod4\).
+\end{lemma}
+
+\begin{proof}
+At \(x=1\) the skein relation makes crossing changes invisible, so
+a link of \(\ell\) components has value \((-2)^{\ell-1}\) by the
+unlink formula. At a knot crossing the oriented smoothing has two
+components. Differentiating the skein relation at \(t=1\), with
+\(x=1\), therefore gives \(V'_+(1)-V'_-(1)-2=-2\). This proves
+the derivative assertion by unknotting. Thus \((t-1)^2\) divides
+\(V_K-1\) integrally, proving the signed congruence at \(-1\).
+For \(x=e^{\pi i/3}\) the values \((-1)^{\ell-1}\) satisfy both
+the skein relation and the unlink formula, since a smoothing changes
+the parity of \(\ell\). These data determine the values uniquely.
+Indeed switch crossings to make the ordered components descending
+with earlier components over later ones. This gives an unlink, and
+all the smoothing terms have fewer crossings.
+
+\head{The signed graph}
+Checkerboard color a knot diagram on the sphere. The black regions
+are the vertices of a connected plane graph \(H\). An edge joins the
+two black sectors of each crossing, and the white regions are the
+dual vertices. Allow loops and parallel edges. Put \(\epsilon_e=1\)
+if the smoothing joining the black sectors has bracket weight \(A_0\),
+and \(\epsilon_e=-1\) if it has weight \(A_0^{-1}\). Give each edge
+an arbitrary direction, and let \(B\) be the oriented incidence
+matrix with one vertex row deleted. The column of a loop is zero.
+The reduced signed Laplacian is
+\[
+ L=B\diag(\epsilon_e)B^T .
+\]
+
+\head{The group}
+We show \(\HH(K)\simeq\coker L\), including the coloring argument
+for this version of the Goeritz presentation
+\cite[Theorems 14--15]{Traldi}. In the Wirtinger presentation of
+the knot group, impose \(s_a^2=1\) for each meridian generator
+\(s_a\). The kernel of the map sending every \(s_a\) to \(1\in\Z/2\)
+in the resulting group is \(\pi_1(\Sigma_2(K))\). Indeed before
+imposing these squares the kernel gives the double cover of the
+exterior. Filling to make the branched cover kills the lift of a
+meridian traversed twice. Its conjugates from the two sheets give
+the same normal closure in the kernel, since the meridian itself
+interchanges sheets and commutes with its square.
+
+Choose an arc \(a_0\), put \(s=s_{a_0}\), and set \(z_a=s_a s\).
+Then \(z_{a_0}=1\) and \(s z_a s=z_a^{-1}\). At a crossing with
+overpass \(o\) and underpasses \(a,b\) the relation becomes
+\(z_b=z_o z_a^{-1}z_o\). Sending each generator \(z_a\) to its
+inverse preserves these relations and defines an involution.
+The presentation is therefore a semidirect product of the group
+on the \(z_a\) with the order-two group on \(s\). Its kernel is
+the first factor. Abelianizing gives a presentation of \(\HH(K)\)
+by arc variables, with the chosen variable zero and relations
+\(z_a+z_b=2z_o\).
+
+To pass to region variables, set the two regions incident to a
+chosen segment of \(a_0\) equal to zero, taking its black region
+as the deleted vertex. The value on any segment is to be the sum
+of the two incident region values. Starting at the chosen white
+region, propagate by subtracting the known region value from the
+segment value. The propagation is consistent around each crossing
+exactly by the arc relation. It is then consistent on the sphere,
+since the dual faces of the projection generate all closed walks
+as products of conjugates of face boundaries. Conversely, sums of
+adjacent region values give the arc relations as soon as the two
+sums along each overpass are equal.
+
+Orient a black edge from \(u\) to \(v\), with white faces \(l,r\)
+on its left and right. The overpass equality expresses \(w_r-w_l\)
+as \(\epsilon_e(b_v-b_u)\) up to one common sign, where \(b,w\)
+denote black and white values. Indeed the overpass equates either
+\(b_u+w_l\) to \(b_v+w_r\) or \(b_u+w_r\) to \(b_v+w_l\), and switching
+the crossing reverses both signs. White values are thus determined
+by the black ones, starting at the fixed white region. They exist
+exactly when the prescribed differences sum to zero around each
+dual face. These are the signed Laplacian equations at the black
+vertices. One equation is redundant since their sum is zero.
+All substitutions are integral and reversible, giving the claimed
+presentation by the symmetric matrix \(L\).
+
+\head{One-circle states}
+For a set \(F\) of edges smooth toward black on \(F\) and toward
+white elsewhere. The circles bound a regular neighborhood of the
+spanning subgraph with edges \(F\). If it has \(k(F)\) components
+and \(H\) has \(v\) vertices, their number is
+\begin{equation}\label{eq:checkercircles}
+ 2k(F)-v+|F|=k(F)+\bigl(|F|-v+k(F)\bigr)
+\end{equation}
+by Euler characteristic. At \(A_0=e^{-\pi i/4}\) one has \(t=-1\)
+and the loop value \(\delta=-A_0^2-A_0^{-2}\) vanishes. Only the
+spanning trees give one circle. Relative to the product of the
+white smoothing weights, each black choice contributes
+\(A_0^{2\epsilon_e}=-i\epsilon_e\). All trees have \(v-1\) edges,
+and writhe normalization has absolute value one. Thus
+\[
+ |V_K(-1)|=\left|\sum_{T\ {\rm tree}}\prod_{e\in T}\epsilon_e\right|
+          =|\det L|.
+\]
+Indeed Cauchy--Binet weights each term by the square of its incidence
+minor. This minor vanishes on a cycle and is \(\pm1\) on a tree
+by successive leaf removal. The signed congruence already proved
+makes \(\det L\) odd, so the presentation gives the asserted order.
+The empty minor has determinant one.
+
+\head{A binary sum at \(i\)}
+Now \(A_0=e^{-\pi i/8}\), \(t=i\) and \(\delta=-\sqrt2\).
+By \eqref{eq:checkercircles} and
+\(\delta A_0^{2\epsilon_e}=-1+i\epsilon_e\),
+\[
+ |V_K(i)|=2^{-(v+1)/2}
+ \left|\sum_{F\subseteq E(H)}2^{k(F)}
+       \prod_{e\in F}(-1+i\epsilon_e)\right|.
+\]
+Count \(2^{k(F)}\) by assigning bits to vertices, constant across
+edges in \(F\). For a fixed assignment the sum over \(F\) gives
+\(i^{\epsilon_e}\) at every edge with equal endpoint bits and one
+at each other edge. Complementing all bits has no effect. Fix the
+deleted vertex at zero and remove a common unit factor. We obtain
+\[
+ |V_K(i)|=2^{-(v-1)/2}
+    \left|\sum_{z\in\F_2^{v-1}} i^{q(z)}\right|,
+ \qquad
+ q(z)=-\sum_{e=uv}\epsilon_e [z_u\ne z_v]\pmod4 ,
+\]
+where brackets denote an indicator. Addition of bits gives
+\(q(z+y)-q(z)-q(y)=2z^TLy\bmod4\). The squared modulus of the sum is
+\(\sum_y i^{q(y)}\sum_z(-1)^{z^TLy}=2^{v-1}\), since \(L\) is
+invertible modulo two. Thus \(V_K(i)\) is a Gaussian integer of
+norm one. It is congruent to \(1\) modulo \((i-1)^2\), excluding
+both \(i\) and \(-i\).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:main}, necessity]
+The implication (1) to (2) follows from Lemma~\ref{lem:coords}.
+Under (2), write \(F=V_{K'}-V_K=(t-1)^{n+1}B(t)\) integrally.
+By Lemma~\ref{lem:homdelta}, \(F(i)\) is zero or \(\pm2\). Since
+\((i-1)^3\) does not divide \(2\) in \(\Z[i]\), it must be zero.
+Hence \(B(i)=0\). Clearing Laurent powers and dividing by the
+monic polynomial \(t^2+1\) gives
+\begin{equation}\label{eq:obs}
+ F=(t-1)^{n+1}(t^2+1)H(t),\qquad H(t)\in\Z[t^{\pm1}].
+\end{equation}
+Evaluating at \(-1\) proves (3). The third-root value in the lemma
+also gives a factor \(t^2+t+1\) in \(H\), which equals one at
+\(-1\). Compare Nikkuni's divisibility result for
+\(C_{n+1}\)-equivalence \cite[Theorem 1.2]{Ni}.
+\end{proof}
+
+\begin{example}[Stoimenow's proposed modulus]
+Question 5.4 in \cite{St} uses \(4^{\lfloor(n+1)/2\rfloor}\).
+For \(K=U\) and \(n=3\), order \(17\) passes the proposed test
+modulo \(16\) but fails (3) modulo \(32\). This rules out both
+the determinant and the group assertions in that question. The
+converse below realizes order \(33\). More generally it realizes
+\(1+2^{n+2}\) relative to \(U\), so the exponent cannot be increased.
+\end{example}
+
+\subsection{Pure braid insertions and symplectic congruences}
+For a group \(P\) put \(\g_1P=P\), \(\g_{r+1}P=[\g_rP,P]\),
+where \([u,v]=uvu^{-1}v^{-1}\). Let \(P_s\) be the pure braid group
+on \(s\) strands.
+
+We recall why \([\g_iP,\g_jP]\subseteq\g_{i+j}P\).
+For normal subgroups \(X,Y,Z\), suppose
+\([[Z,X],Y]=[[Z,Y],X]=1\). Conjugation by \(z\in Z\)
+takes \(x\in X,y\in Y\) to \(cx,dy\), where \(c\in[Z,X]\)
+centralizes \(Y\) and \(d\in[Z,Y]\) centralizes \(X\).
+Then \(c,d\) commute and both centralize \([x,y]\in X\cap Y\).
+Consequently \([cx,dy]=[x,y]\) and \([[X,Y],Z]=1\).
+Induct on \(i\) for all \(j\), starting with \(i=1\).
+In \(P/\g_{i+j}P\) apply this observation to the images of
+\(X=\g_{i-1}P,\ Y=P,\ Z=\g_jP\). The hypotheses follow from
+the induction assumption at \((i-1,j)\) and \((i-1,j+1)\).
+
+\begin{lemma}\label{lem:ins}
+Inserting a braid of \(\g_{n+1}P_s\) into a trivial braid portion
+of a knot preserves all finite-type invariants of order at most
+\(n\) with values in any abelian group. The strand orientations
+are arbitrary.
+\end{lemma}
+\begin{proof}
+Let \(I\) be the kernel of the coefficient sum
+\(\Z[P_s]\to\Z\). If \(u-1\in I^a\) and \(v-1\in I^b\), then
+\[
+ [u,v]-1=((u-1)(v-1)-(v-1)(u-1))u^{-1}v^{-1}\in I^{a+b}.
+\]
+The condition \(w-1\in I^r\) is closed under products and inverses,
+so induction gives \(w-1\in I^{n+1}\) for \(w\in\g_{n+1}P_s\).
+The additive generators of \(I\) are \(u-1\) for pure \(u\).
+Such a difference telescopes into crossing differences. Indeed,
+imposing the relations \(\sigma_j^2=1\) in the braid presentation
+gives the symmetric group. Thus \(u\) is a product of conjugates
+of \(\sigma_j^{\pm2}\), and one switch cancels each conjugated
+square. A product of \(n+1\) differences expands into alternating
+sums with a marked crossing in each of \(n+1\) disjoint portions.
+Purity fixes the endpoint connections, so all closures remain
+knots with consistent orientations. Every invariant in the
+statement kills these sums.
+\end{proof}
+
+For \(g\ge2\) let
+\(\Gamma(m)=\ker(\Sp_{2g}(\Z)\to\Sp_{2g}(\Z/m\Z))\), using the
+form with matrix \(\left(\begin{smallmatrix}0&I\\-I&0\end{smallmatrix}\right)\).
+For a unimodular \(R\), distinct \(i,j\), and symmetric \(B\), set
+\[
+ D(R)=\diag(R,R^{-T}),\qquad D_{ij}(a)=D(I+aE_{ij}),\qquad
+ \U(B)=\begin{pmatrix}I&B\\0&I\end{pmatrix}.
+\]
+Here \(E_{ij}\) is a matrix unit and \(R^{-T}=(R^{-1})^T\).
+
+\begin{lemma}\label{lem:sp}
+For every \(n\ge1\), \(\Gamma(2^{n+2})\subseteq\g_{n+1}\Gamma(2)\).
+\end{lemma}
+\begin{proof}
+The sign change \(H_i=D(I-2E_{ii})\) lies in \(\Gamma(2)\).
+For \(i\ne j\) it conjugates \(D_{ij}(a)\) to \(D_{ij}(-a)\).
+Thus \([D_{ij}(a),H_i]=D_{ij}(2a)\). Starting with \(D_{ij}(2)\),
+induction gives \(D_{ij}(2^r)\in\g_r\Gamma(2)\). This step uses only
+two indices and works already in genus two. Conjugating
+\(\U(B)\) by \(D(R)\) replaces \(B\) by \(RBR^T\). Applying this
+to \(F_{ij}=E_{ij}+E_{ji}\) gives
+\[
+ [D_{ij}(2^n),\U(2F_{ij})]=\U(2^{n+2}E_{ii})\in\g_{n+1}\Gamma(2).
+\]
+The subgroup on the right is normal in the full symplectic group,
+being characteristic in a normal subgroup. The displayed shear is,
+up to inversion, the \(2^{n+2}\)-th power of the transvection
+\(z\mapsto z+\langle z,e_i\rangle e_i\). Every primitive vector
+extends to a symplectic basis. Indeed unimodularity pairs it to
+one with some vector, and their plane splits off orthogonally
+over the integers. Thus all such powers for primitive vectors
+lie in the subgroup. Nonprimitive vectors give powers of these.
+Mennicke's generation theorem \cite[\S10]{Me}, also stated in
+\cite[p.~2]{BH}, says that for \(g\ge2\) the \(m\)-th powers of
+symplectic transvections generate \(\Gamma(m)\). Apply it with
+\(m=2^{n+2}\).
+\end{proof}
+
+\subsection{The bridge sphere and the linking pairing}
+
+Place \(K\) in bridge position with \(g+1\) bridges. We can increase
+this number by one at a time by pushing a small subarc across the
+bridge sphere. The sphere has \(2g+2\) branch points. Its double
+branched cover \(F\) has genus \(g\) by the Euler characteristic
+formula. The two balls lift to handlebodies \(X,Y\). In fact a ball
+with its trivial tangle is the product of a disk with \(g+1\) marked
+points and an interval. Its cover is the product of the branched
+cover of the disk with the interval. The surface in this product has
+nonempty boundary and Euler characteristic \(1-g\), so the product
+is a handlebody of genus \(g\).
+
+Use a plat presentation, in which identically paired trivial tangles
+cap a braid on \(2g+2\) strands. To obtain it, identify each trivial
+tangle with the model by straightening its boundary disks. In a
+collar between the models, the identification of the two marked
+spheres is a motion of the points, since an orientation-preserving
+sphere homeomorphism is isotopic to the identity after forgetting
+the points. The motion can miss one auxiliary point and so can be
+drawn as a disk braid. Here the two models are drawn with the same
+sphere coordinates in the collar. Their induced boundary orientations
+are opposite.
+
+Orient \(F=\partial X\) by the outward normal first. Choose a
+symplectic homology basis \((a_1,\ldots,a_g,b_1,\ldots,b_g)\)
+with \(a_i\cdot b_j=\delta_{ij}\), using meridians of \(X\) for
+the \(a_i\). Write \(L=\Z^g\oplus0\) for their span. The meridian
+lattice of \(Y\) in these coordinates is \(SL\), where
+\[
+ S=\begin{pmatrix}A&B\\ C&D\end{pmatrix}\in\Sp_{2g}(\Z)
+\]
+is the action of the lifted motion from the \(Y\) model to the
+\(X\) model. The motion acts symplectically because we use a single
+orientation throughout the collar. Either lift gives the same
+lattice since the deck involution extends over the model tangle
+cover. Each boundary map to a handlebody is onto on first homology
+with kernel its meridian lattice. Mayer--Vietoris therefore gives
+\begin{equation}\label{eq:group}
+ \HH(K)=\Z^{2g}/(L+SL)\simeq\Z^g/C\Z^g,\qquad |\det C|=D(K).
+\end{equation}
+In particular \(d(\HH(K))\le g\) in every such presentation,
+including the genus-zero case.
+
+For disjoint cycles \(x,y\) in the oriented three-manifold, use
+the linking pairing \((P\cdot y)/k\bmod\Z\), where \(k>0\) and
+\(\partial P=kx\). A change of \(P\) adds an intersection with a
+closed cycle, which vanishes because \([y]\) is torsion. Comparing
+common multiples shows independence of \(k\), and changing either
+representative changes the result by an integer. With our
+conventions the pairing in \eqref{eq:group} has matrix
+\begin{equation}\label{eq:pair}
+ -AC^{-1}\pmod{\Z}.
+\end{equation}
+For comparison see \cite[Theorem 1.3]{CFH}, where the matrix
+describes an orientation-reversing gluing in boundary coordinates.
+
+Indeed represent the first class by \((0,x)\), using \(x\in\Z^g\)
+for its coordinates in the \(b_i\). Over \(\Q\) write
+\[
+ (0,x)=(-AC^{-1}x,0)+S(C^{-1}x,0).
+\]
+Clear denominators by \(k\). Bound the two meridian terms by
+integral sums of disks in \(X\) and \(Y\), respectively, adding
+a chain in \(F\) to correct the boundary from homology to cycles.
+Push the second representative \((0,y)\) slightly into \(X\).
+Only the disks in \(X\) contribute. In a collar they meet the
+push-off with the signs of their oriented boundaries intersecting
+\((0,y)\) on \(F\), since the outward normal is first for both
+disk and handlebody. Dividing by \(k\) gives
+\((-AC^{-1}x)^T y\). Symmetry follows from \(A^TC=C^TA\).
+The pairing is nonsingular even for an abstract symplectic \(S\)
+with \(\det C\ne0\). In fact if \(AC^{-1}x\) is integral, then
+\(S(C^{-1}x,0)=(AC^{-1}x,x)\) is integral, hence so is \(C^{-1}x\).
+This proves injectivity into the dual, which has the same order.
+
+\head{Permitted changes of the gluing}
+Assume \(g\ge2\). A disk containing \(2g+1\) branch points lifts to
+a genus \(g\) surface with one boundary component. The complementary
+disk with one branch point lifts to a disk, so capping leaves first
+homology unchanged. Choose lifts of disk braids fixing the boundary
+of the covering surface and extend over the cap by the identity.
+A'Campo's theorem \cite{Ac}, in the form
+\cite[Theorem 3.3(1)]{BM}, gives a surjection
+\(P_{2g+1}\twoheadrightarrow\Gamma(2)\) on this homology.
+This assertion is independent of the chosen symplectic basis
+because \(\Gamma(2)\) is normal. A surjection carries each lower
+central term onto the corresponding term, by lifting successive
+commutators. Consequently for any integral symplectic matrix
+\[
+ S'\equiv S\pmod{2^{n+2}}
+\]
+we may insert a braid in \(\g_{n+1}P_{2g+1}\) lifting
+\(S'S^{-1}\), by Lemma~\ref{lem:sp}. Insert it on the \(X\) side
+of the original braid with the last strand fixed. The new action
+is \(S'\). The plat remains a knot with the same number of bridges
+in the presentation, and Lemma~\ref{lem:ins} preserves all the
+specified invariants.
+
+\subsection{Prescribing the group and pairing}
+
+\begin{proof}[Proof of Theorem~\ref{th:main}, sufficiency]
+Assume (3), put \(m=2^{n+2}\), and choose a nonsingular symmetric
+pairing \(\lambda\) on \(G\). Such a pairing always exists by
+taking the orthogonal sum of pairings \(1/d\) on cyclic factors of
+order \(d\). Use the preceding plat construction with
+\[
+ g=\max\{2,b(K)-1,d(G)\}.
+\]
+
+\head{Diagonal form with few summands}
+The order of \(G\) is odd. Distinct primary parts are orthogonal
+since their orders are coprime. On a primary part of exponent
+\(\ell^a\), choose an element \(x\) of that order. Nonsingularity
+gives \(y\) with \(\lambda(x,y)\) of order \(\ell^a\).
+If neither self-pairing has this order, that of \(x+y\) does, since
+\(2\) is invertible modulo \(\ell\). The resulting element generates
+a nonsingular cyclic summand. To project any element orthogonally
+off this summand, subtract the multiple of the generator having
+the same pairing with it. Induction gives a diagonal splitting on
+each primary part.
+
+The number of factors for \(\ell\) is
+\(\dim_{\F_\ell}(G/\ell G)\le d(G)\). Collect the first cyclic
+summand from each prime together, then the second from each, and
+so on. Each collection forms a cyclic group by coprimality, and
+its pairing is nonsingular. Thus after padding with trivial factors
+we have \(g\) mutually orthogonal cyclic summands with orders
+\(d_i\) and self-pairings \(u_i/d_i\) on generators,
+\(\gcd(u_i,d_i)=1\).
+
+\head{A symplectic presentation}
+Choose signs \(\eta_i\in\{1,-1\}\) so that the matrix
+\(T=\diag(\eta_i d_i)\) satisfies \(\det T\equiv\det C\pmod m\).
+This is possible by (3) and \eqref{eq:group}. Construct a symplectic
+matrix \(S_0\) with lower left block \(T\) and upper left block
+\(\diag(-\eta_i u_i)\). In each plane \((a_i,b_i)\) the specified
+column is primitive, so B\'ezout's identity completes it to an
+\(\SL_2(\Z)\) matrix. By \eqref{eq:pair} the resulting presentation
+gives precisely \((G,\lambda)\).
+
+Three modifications of an integral symplectic matrix preserve
+this presentation up to isometry. Right multiplication by \(D(R)\)
+changes the first block column from \(\binom AC\) to
+\(\binom{AR}{CR}\), leaving both \(C\Z^g\) and \(AC^{-1}\)
+unchanged. Right multiplication by \(\U(B_0)\) leaves the column
+fixed. Left multiplication by \(\U(B_0)\) adds the integral symmetric
+matrix \(B_0\) to \(AC^{-1}\) without changing \(C\).
+
+\head{Matching the original matrix}
+Work first over \(R_m=\Z/m\Z\). The blocks \(T\) and \(C\) are
+invertible there. Since \(T^{-1}C\) has determinant one, it lifts
+to some \(R\in\SL_g(\Z)\). Indeed, over the local ring \(R_m\)
+an invertible column has a unit entry. Elementary elimination with
+unit pivots reduces an invertible matrix to diagonal form. For
+\(e_{ij}(u)=I+uE_{ij}\) the product
+\[
+ e_{12}(u)e_{21}(-u^{-1})e_{12}(u)
+ =\begin{pmatrix}0&u\\-u^{-1}&0\end{pmatrix}
+\]
+on the indicated coordinates supplies a signed interchange at \(u=1\).
+Multiplying the displayed matrix by the inverse interchange gives
+\(\diag(u,u^{-1})\). Thus each determinant-one diagonal is also
+elementary, by successively pairing entries with the last one.
+Lift the entries of all elementary factors to integers.
+
+The matrix \(S_1=S_0D(R)\) now has lower left block \(C\) modulo
+\(m\). Every symplectic matrix with that block over \(R_m\) factors
+as
+\begin{equation}\label{eq:fac}
+ \begin{pmatrix}A&B\\ C&D\end{pmatrix}
+ =\U(AC^{-1})
+   \begin{pmatrix}0&-C^{-T}\\C&0\end{pmatrix}
+   \U(C^{-1}D).
+\end{equation}
+In fact \(A^TC=C^TA\) and \(CD^T=DC^T\) give symmetry of the
+two shear parameters, while \(A^TD-C^TB=I\) gives
+\(B=AC^{-1}D-C^{-T}\). The middle factors for \(S_1\) and \(S\)
+are therefore equal. Subtract the left and right parameters for
+\(S_1\) from the corresponding ones for \(S\), and lift both
+differences to integral symmetric matrices by lifting their
+upper triangles. Multiplying \(S_1\) on the left and right by
+these two shears gives an integral \(S'\) congruent to \(S\)
+modulo \(m\), still presenting \((G,\lambda)\).
+
+Only \(S'S^{-1}\) needs a braid lift. The permitted insertion
+above produces \(K'\) with the required pairing and finite-type
+values, using \(g+1\) bridges. This proves all assertions.
+\end{proof}
+
+\begin{remark}
+If \(d(G)\ge\max\{2,b(K)-1\}\), the construction attains the
+minimum possible bridge number \(d(G)+1\). At finite-type order one
+there is no restriction beyond odd order. Indeed a first difference
+of an order-one invariant is unchanged by any other crossing
+switch. A one-double-point knot can be turned by such switches
+into a singular kink, whose two resolutions are isotopic. To see
+this, fix a small ball about the double point and homotope the
+two exterior arcs relative to their endpoints to the arcs of the
+kink. The exterior ball is simply connected, and a generic homotopy
+of the arcs has only isolated crossing changes. Thus the invariant
+is constant. All odd orders and pairings occur by applying
+Theorem~\ref{th:main} with \(n=2\) and bases \(T(2,d)\) for
+\(d=1,3,5,7\). The standard two-strand diagram has checkerboard
+graph two vertices with \(d\) parallel edges of equal sign, hence
+determinant \(d\). These cover the odd residues modulo \(16\) up
+to sign.
+\end{remark}
+
+\section{Invariants determined by the group}
+
+The last part of Stoimenow's Question 5.4 \cite{St} asks whether
+a nonconstant invariant of \(\HH(K)\) can have finite type.
+The coefficient group matters. We may even allow dependence on
+the linking pairing.
+
+\begin{corollary}\label{cor:func}
+Let \(v\) take values in an abelian group \(A\) and depend only on
+the isometry type of \(\HH(K)\) with its linking pairing, or only
+on the underlying group. It has finite type if and only if, up to
+a constant, it is a function of \(D(K)\) modulo \(2^r\) up to
+sign for some \(r\ge1\), with values in a finite \(2\)-subgroup
+of \(A\). In particular every such rational-valued invariant is
+constant.
+\end{corollary}
+\begin{proof}
+Suppose \(v\) has order at most \(n\), increasing \(n\) to at least
+two if necessary. Given two knots whose determinants agree up to
+sign modulo \(2^{n+2}\), realize the paired group of the second
+while preserving \(v\) on the first by Theorem~\ref{th:main}.
+Thus \(v\) factors through the indicated classes with \(r=n+2\).
+
+On \(T(2,2j+1)\), \(j\in\Z\), the determinants \(|2j+1|\)
+visit every such class. The resulting sequence \(f\) has period
+\(P=2^r\). For the forward difference \(\Delta\) we have
+\(\Delta^{n+1}f=0\), since \(n+1\) extra full twists can each
+be cancelled by switching a crossing in its own slot.
+On the subgroup generated by translates of \(f\) the relation
+\((1+\Delta)^P=1\) gives
+\[
+ P\Delta=-\sum_{k=2}^P\binom Pk\Delta^k .
+\]
+Iterating raises the minimum difference order by one at each
+step, so \(P^n\Delta f=0\). Every difference of values is a sum
+of adjacent differences. There are only finitely many such
+differences, each killed by a power of two, proving necessity.
+
+Conversely, discard the constant and let the finite group of
+values have exponent dividing \(2^e\), \(e\ge1\). Extend the
+function to a \(2^r\)-periodic function \(f\) on signed integers,
+symmetric under negation, by setting it to zero at even residues.
+The binomial theorem gives \(\Delta^{2^r}\) as twice an integral
+combination of shifts on periodic sequences, since all interior
+binomial coefficients are even. Thus \(\Delta^{e2^r}f=0\).
+Newton interpolation gives
+\[
+ f(z)=\sum_{0\le j<e2^r}\binom zj\Delta^jf(0)
+ \qquad(z\in\Z).
+\]
+For \(z\ge0\) this is the binomial expansion of \((1+\Delta)^z\)
+applied at zero. For negative \(z\) it follows by running the
+difference recurrence backwards, since both sides satisfy the
+recurrence and its trailing coefficient is a unit.
+By \eqref{eq:jvp},
+\[
+ Z(K)=\sum_{0\le j<r}(-1)^{\lfloor j/2\rfloor}(-2)^j u_j(K)
+       \equiv V_K(-1)\pmod{2^r}.
+\]
+This integer invariant has finite type. The product rule for
+differences adds order bounds, since each switch must act on
+at least one factor. Hence each \(\binom{Z(K)}j\), a polynomial
+over \(\Q\), has finite type. Its high differences vanish in
+\(\Z\) as well, by integrality. The displayed combination with
+coefficients in \(A\) evaluates \(f(Z(K))=v(K)\), as required.
+\end{proof}
+
+\begin{corollary}\label{cor:signedorder}
+For \(r\ge3\), the invariant \(V_K(-1)\bmod 2^r\) with values
+in \(\Z/2^r\Z\) has exact finite-type order
+\(2\lfloor(r-1)/2\rfloor\). It is determined by the group alone.
+\end{corollary}
+\begin{proof}
+By Lemma~\ref{lem:homdelta}, the signed value is the unique choice
+of sign of \(D(K)\) that is \(1\bmod4\). Write
+\(k=\lfloor(r-1)/2\rfloor\). At \(x=i\) the skein relation is
+\(V_+-V_-=-2iV_0\). A mixed difference at \(2k+1\) crossings is
+therefore \((-2i)^{2k+1}\) times the value on the oriented
+smoothing of all these crossings. The latter link has an even
+number \(\ell\) of components. Its value is divisible by two in
+\(\Z[i]\). Indeed its polynomial belongs to
+\(x^{\ell-1}\Z[t^{\pm1}]\), as follows by skein induction from the
+unlink, and the Laurent factor takes an even value at \(t=1\),
+hence also at \(-1\). The difference is an integer divisible by
+\(2^{2k+2}\), which suffices for the upper bound.
+
+Take a connected sum of \(k\) copies of the closure of
+\(\sigma_1^3\), marking two crossings in each factor. Switching
+either or both gives the unknot in that factor. The trefoil has
+signed value \(-3\), so the two-crossing difference is
+\(-3-1-1+1=-4\). The Jones polynomial multiplies under connected
+sum, since joined bracket states merge one pair of circles and
+writhes add. The mixed difference at all \(2k\) crossings is
+therefore \((-4)^k\), nonzero modulo \(2^r\).
+\end{proof}
+
+\section{The arithmetic of finite lists}\label{sec:jets}
+
+Jones's polynomial realization problem \cite[Problem 1.2]{Oh}
+has a precise finite version. Write \(h=t-1\),
+\(E=(t^2+t+1)(t^2+1)\), and \(T=t+t^3-t^4\), the Jones
+polynomial of one trefoil. Let \(\Lambda=\Z[t^{\pm1}]\).
+A list through order \(N\) is identified by \eqref{eq:jvp} with a
+class, called the jet \(j_N V\), in \(R_N=\Z[h]/(h^{N+1})\) by setting \(t=1+h\). We give an exact description, including
+a version relative to any prescribed finite-type class.
+
+\begin{theorem}\label{th:jets}
+For \(N\ge2\) the lists through order \(N\) realized by knots are
+precisely the reductions modulo \(h^{N+1}\) of
+\begin{equation}\label{eq:cosets}
+ (1+h^2 E\Lambda)\ \cup\ (T+h^2 E\Lambda).
+\end{equation}
+Fixing \(K'\sim_n K\), \(2\le n\le N\), the attainable lists are
+precisely the reductions of \(V_K+h^{n+1}E\Lambda\).
+For any representative \(F\) in the indicated sets, one may at the
+same time prescribe any finite abelian group with nonsingular
+symmetric linking pairing whose order satisfies
+\[
+ |G|\equiv \pm F(-1)\pmod{2^{N+2}}.
+\]
+This last condition is also necessary.
+\end{theorem}
+
+\begin{proof}
+All knot polynomials satisfy
+\(V(1)=1,\ V'(1)=0,\ V(e^{2\pi i/3})=1,\ V(i)=\pm1\)
+by Lemma~\ref{lem:homdelta}. The polynomials \(1,T\) take opposite values at \(i\).
+Subtract the matching one. The difference is divisible by
+\(h^2\), \(\Phi_3=t^2+t+1\), and \(\Phi_4=t^2+1\). These are monic
+and relatively prime over \(\Q\), so the product divides integrally.
+For the relative version, Lemma~\ref{lem:coords} and \eqref{eq:obs}
+give \(h^{n+1}\Phi_4\), and the third-root value supplies \(\Phi_3\).
+
+We recall precisely the clasper results used for sufficiency.
+For knots, \(C_j\)-equivalence is generated by surgery on simple
+tree claspers of degree \(j\), or equivalently by local \(C_j\)-moves.
+Such a tree has \(j+1\) disk leaves each pierced once by the knot.
+We use the following consequences of Habiro's theorems
+\cite[Theorems 5.4 and 6.18]{Ha}. This equivalence respects
+connected sum, \(C_{j+1}\)-equivalence implies \(C_j\)-equivalence,
+the quotient by \(C_j\) is a group, and \(C_j\)-equivalent knots
+agree on all finite-type invariants of orders below \(j\), with
+arbitrary abelian target. The group assertion applies to long knots
+by taking one-strand string links in a disk. Cutting and closing
+at a regular point give the usual correspondence with knots in
+\(S^3\), and all local moves can be performed away from that point.
+
+To realize the lists, we need knots that change one coefficient
+at a time. For \(j\ge3\), Nikkuni \cite[Theorem 1.3]{Ni} gives
+\(C_j\)-equivalent knots \(L_j,M_j\) with difference of Jones
+polynomials equal to \(\pm h^j E\).
+Take a connected-sum inverse \(B_j\) to \(M_j\) modulo \(C_{j+1}\).
+Then \(L_j\# B_j\) is \(C_j\)-equivalent to \(U\) and has
+\[
+ V_{L_j\#B_j}\equiv 1\pm6 h^j\pmod{h^{j+1}},
+\]
+by multiplicativity, \(V_{B_j}(1)=1\), and \(E(1)=6\).
+Interchanging \(L_j,M_j\) supplies the other sign. For \(j=2\)
+the connected sum of two trefoils and the connected sum of two
+figure-eight knots supply the increments \(-6\) and \(6\), respectively.
+Both take value \(1\) at \(i\). The increments for \(j\ge3\)
+also have value \(1\) at \(i\) by \eqref{eq:obs}.
+
+In the unrestricted case start with the unknot or trefoil matching
+\(F(i)\) and begin at \(j=2\). In the relative case start with
+\(K\) at \(j=n+1\). If the current difference is divisible by
+\(h^j\), it is still divisible by \(E\), so the coefficient
+of \(h^j\) is a multiple of six. Connected sums with the required
+number of the appropriate increment knots remove it without changing
+any earlier coefficient. In the relative case they preserve the
+fixed invariants as well. Induction through \(j=N\) produces a knot
+\(K_0\) with \(F-V_{K_0}\in h^{N+1} E\Lambda\).
+Every knot matching this list has the same signed value modulo
+\(2^{N+2}\) at \(-1\) by \eqref{eq:obs}. Since \(E(-1)=2\),
+this value is \(F(-1)\) modulo \(2^{N+2}\).
+Now apply Theorem~\ref{th:main} to \(K_0\) at order \(N\).
+\end{proof}
+
+\begin{corollary}
+Among knots \(K'\sim_n K\) with \(n\ge2\), the possible next
+coefficients are exactly \(u_{n+1}(K)+6\Z\).
+\end{corollary}
+\begin{proof}
+Use \(N=n+1\) and \(E(1)=6\) in the relative assertion.
+\end{proof}
+
+\head{Approximation and exact realization}
+For an integral Laurent polynomial \(F\), matching through every
+finite order, allowing a different knot for each order, is equivalent
+to membership in \eqref{eq:cosets}. For necessity, comparison at
+\(\omega=e^{2\pi i/3}\) forces \(F(\omega)-1\) to be divisible by
+arbitrarily high powers of \(\omega-1\), of norm three. At \(i\)
+one of the signs recurs for unbounded orders, and \(i-1\) has norm
+two. Thus \(F(i)\) is that sign. The conditions at \(1\) are immediate,
+so the divisibility argument applies.
+
+As observed by Kanenobu, Kishimoto and Sumi \cite[\S3]{KKS}, the polynomial
+\[
+ F_*(t)=t^3+t^4-t^7=1-(t+1)h^2 E
+\]
+cannot occur. Its squared absolute value at \(e^{\pi i/3}\) is seven,
+whereas a knot gives a power of three. To see the latter assertion
+directly, repeat the calculation in Lemma~\ref{lem:homdelta} with
+\(A_0=e^{-\pi i/12}\) and \(\delta=-\sqrt3\). Write
+\(\omega=e^{2\pi i/3}\). Now \(1+\delta A_0^{2\epsilon_e}
+=\omega^{\epsilon_e}\). Assign three colors to the vertices and
+fix the deleted vertex at zero. Since the indicator of equality
+of \(z_a,z_b\) in \(\F_3\) is \(1-(z_a-z_b)^2\), we get
+\[
+ |V_K(e^{\pi i/3})|=
+ 3^{-(v-1)/2}\left|\sum_{z\in\F_3^{v-1}}\omega^{-z^TLz}\right| .
+\]
+Squaring the modulus and summing first over \(z\) for a fixed
+difference \(y\) leaves only \(Ly=0\), by character orthogonality
+and invertibility of two. The squared value is
+\(|\ker(L\bmod 3)|\). Yet \(F_*(-1)=1\), so
+Theorem~\ref{th:jets} realizes each finite list by a knot with
+\(\HH=0\). Since the \(p\)-degree of \(F_*\) is \(13\), any knot
+matching through \(N\ge13\) must have \(3c(K)>N\), or else the list
+would give exact equality by Lemma~\ref{lem:coords}. More generally,
+existence of approximants of uniformly bounded crossing number
+at all orders is equivalent to exact realization.
+
+For sparse targets one can sharpen the numerical bound.
+If \(F\) has \(s\) terms, \(V_K\ne F\), and the two agree through
+order \(N\), then \(c(K)\ge N+1-s\). Indeed a nonzero Laurent
+polynomial with \(r\) distinct exponents has order at \(1\) at most
+\(r-1\), by the Vandermonde matrix of the first \(r\) values of
+\((t\,d/dt)^j\) at \(1\), starting at \(j=0\).
+The classical Jones span bound \(\operatorname{span} V_K\le c(K)\)
+\cite[\S1]{KKS} gives at most \(c(K)+1+s\) terms in the difference,
+which must have at least \(N+2\).
+For completeness, on a connected \(c\)-crossing knot projection
+the all-\(A_0\) and all-\(A_0^{-1}\) states have circle counts
+\(s_+,s_-\) with \(s_++s_-\le c+2\). Attach a saddle at each
+crossing between these states, join along the diagram edges and
+cap the boundary circles by disks. This gives a connected closed
+surface with Euler characteristic \(s_++s_--c\le2\).
+Changing one smoothing alters the circle count by one, so the
+state formula bounds the bracket span by
+\(2c+2(s_++s_--2)\le4c\). Writhe normalization shifts the exponents
+and passage to \(t\) divides this bound by four. Thus for \(F_*\) the stronger bound
+is \(c(K)\ge N-2\).
+
+The same test applies to the two candidates of \cite[Question 3.2]{KKS},
+\[
+ f_8=2t^8+2t^{10}-2t^{11}+t^{12}-2t^{13},\qquad
+ f_{19}=t^6+t^7+t^9-t^{10}-t^{12}.
+\]
+Direct substitution places \(f_8\) in the first set of
+\eqref{eq:cosets} and \(f_{19}\) in the second. Every finite list can
+therefore be matched even with determinant fixed to nine and three,
+respectively. This leaves their exact realization undecided.
+
+\section{Finite lists in every four-move class}
+
+A \emph{4-move} inserts or deletes four successive half-twists of the
+same handedness on two parallel strands, with either relative orientation.
+Write \(K\equiv_4 J\) for equivalence under these moves and isotopy.
+Nakanishi's 1979 conjecture asks whether every knot is equivalent to the
+unknot \cite[Problem 1.59(3)(a)]{Ki}. See also Nakanishi and Suzuki
+\cite[Conjecture A, Fig.~2]{NS}. Askitas \cite{As} has reported that
+every class contains a knot with trivial Alexander polynomial.
+
+\begin{theorem}\label{th:move}
+For every pair of knots \(K,J\) and every integer \(N\ge 0\), there
+is a connected sum \(L\) of knots that are closures of three-strand
+braids such that
+\[
+ K\#L\equiv_4 K,\qquad
+ V_{K\#L}(t)\equiv V_J(t)\pmod{(t-1)^{N+1}}.
+\]
+\end{theorem}
+
+In particular, taking \(J\) to be the unknot kills the first \(N\)
+positive-order Taylor coefficients in any class. If a knot invariant with
+values in any set factors through \(j_NV_K\) for a fixed \(N\) and is
+unchanged by 4-moves, it is constant.
+
+\head{Dependence on the order}
+The knot \(L\) may depend on \(N\). The conclusion gives no uniform
+crossing bound for these representatives as the order increases. Thus
+it leaves both exact Jones triviality in a prescribed class and
+Nakanishi's conjecture open.
+\subsection{The group of allowed jets}\label{jetsgroup}
+
+Put
+\[
+ T=t+t^3-t^4,\quad D=h^2E,\quad
+ G_N^+=1+DR_N,\quad G_N=G_N^+\cup T G_N^+ .
+\]
+Here \(D\) without an argument denotes the polynomial \(h^2E\), and we use the same letter for a series and its reduction
+when \(N\) is fixed. Write \(M_N\) for the multiplicative monoid of
+jets of connected sums of closed three-braid knots.
+\begin{theorem}\label{th:gen}
+For every \(N\), \(M_N=G_N\).
+\end{theorem}
+\noindent
+We first establish the inclusion and give the three-braid formula
+used in the proof of the converse.
+
+\head{Divisibility}
+The classical evaluations for a knot are
+\(V(1)=1,\ V'(1)=0,\ V(e^{2\pi i/3})=1,\ V(i)=\pm1\)
+\cite{KKS}. Since \(T(i)=-1\), subtracting \(1\) or \(T\) according
+to the sign at \(i\) gives a multiple of \(D\) in \(\Z[t^{\pm1}]\).
+Indeed the three monic factors \(h^2,t^2+t+1,t^2+1\) are relatively
+prime over \(\Q\) and one may clear negative powers of \(t\).
+Since \(T\) is a unit in \(R_N\), this places every knot jet in \(G_N\).
+The ideal \(DR_N\) is nilpotent and \(T^2-1\) is divisible by \(D\),
+so both \(G_N^+\) and \(G_N\) are groups. For \(N\ge2\) the two
+cosets are disjoint, since
+\[
+ T=1-3h^2+O(h^3),\qquad D=6h^2+O(h^3).
+\]
+It follows that the kernel of \(G_j\to G_{j-1}\) is
+\(1+3\Z h^2\) at \(j=2\) and \(1+6\Z h^j\) at \(j\ge3\).
+For the latter, in \(1+Dr\) the first nonzero coefficient after the
+constant equals six times the first nonzero coefficient of \(r\).
+Each reduction map is surjective.
+
+\head{Testing a proposed list}
+Theorem~\ref{th:gen} gives a direct test over \(\Z\). Require constant
+term one and linear term zero. For \(N\ge2\), subtract \(1\) or \(T\)
+so the quadratic coefficient is a multiple of six, rejecting the
+list if neither choice works. At order \(j=2,\ldots,N\), let \(c\)
+be the current coefficient of \(h^j\). If \(6\) divides \(c\), subtract
+\((c/6)h^{j-2}D\). Otherwise reject. The test succeeds exactly when
+the given jet belongs to \(G_N\).
+
+\head{Three-braid formula}
+Use the reduced Burau representation
+\[
+ X=\rho(\sigma_1)=\begin{pmatrix}-t&1\\0&1\end{pmatrix},
+ \qquad
+ Y=\rho(\sigma_2)=\begin{pmatrix}1&0\\t&-t\end{pmatrix},
+ \qquad s=t+t^{-1}.
+\]
+For a braid \(w\) of exponent sum \(e(w)\), Birman's formula
+\cite{Bi} in this convention is
+\begin{equation}\label{eq:three}
+ \braid w=(-\sqrt t)^{e(w)}(s+\tr\rho(w)).
+\end{equation}
+To check the normalization, divide by the prefactor. The skein
+relation \(t^{-1}V_+-tV_-=(t^{1/2}-t^{-1/2})V_0\) now reads
+\(F_+-tF_-=(1-t)F_0\), as it does for \(s+\tr\rho\) by
+\(X^2=(1-t)X+tI\) and the same identity for \(Y\). Remove negative
+letters, then squares. A remaining alternating word of length at
+least four acquires a square by the braid relation. The cases of
+length at most two have values \(s+2,\ 1+t^{-1},\ t^{-1}\)
+for the empty word, one letter, and two distinct letters, respectively,
+on both sides. Cyclic permutation reduces length three to the square case.
+
+\subsection{A group of index a power of two}\label{inc3}
+
+Write \(a=\sigma_1^2,\ b=\sigma_2^2,\ p=\sigma_1\sigma_2^{-1}\),
+\(q=\sigma_1\sigma_2\), and use group commutators
+\([u,v]=uvu^{-1}v^{-1}\). Both \(p,q\) close to unknots.
+Prepending a pure braid preserves their cyclic permutation, so the
+closures below are knots. Put
+\[
+ A=t^{-1}X^2=\begin{pmatrix}t&-h/t\\0&t^{-1}\end{pmatrix},
+ \qquad
+ B=t^{-1}Y^2=\begin{pmatrix}t^{-1}&0\\-h&t\end{pmatrix}.
+\]
+Both have determinant one. The scalar factors disappear in commutators.
+
+\begin{lemma}\label{lem:increments}
+For every \(j\ge2\) the monoid \(M_j\) contains
+\(1\pm3\cdot2^{j-2}h^j\).
+\end{lemma}
+\begin{proof}
+Set \(W_2=[a,b]\) and \(W_{r+1}=[W_r,a]\). Let \(A_1,B_1\) be
+the coefficients of \(h\) in \(A,B\). With \(\{P,Q\}=PQ-QP\),
+\[
+ H=\{A_1,B_1\}=\begin{pmatrix}1&-2\\2&-1\end{pmatrix},
+ \qquad \{\{H,A_1\},A_1\}=4H .
+\]
+The identity \([P,Q]-I=(PQ-QP)P^{-1}Q^{-1}\) shows that group
+commutators take leading terms to matrix brackets. For even \(r\ge2\),
+\[
+ \rho(W_r)=I+U,\qquad U=2^{r-2}h^r H+O(h^{r+1}).
+\]
+Put \(P=\rho(p)\) and \(Q=t\rho(q)\), including the prefactors of
+\eqref{eq:three}. Direct multiplication gives
+\[
+ P(1)=Q(1)=\begin{pmatrix}0&-1\\1&-1\end{pmatrix},\qquad
+ (Q-P)'(1)=\begin{pmatrix}1&-3\\2&-3\end{pmatrix}.
+\]
+Tracing \(H\) against the two displayed matrices gives \(-3\) and
+\(-6\), respectively. For \(\epsilon=\pm1\), the polynomial
+\(\braid{W_r^\epsilon p}\) equals \(1+\epsilon\tr(UP)+O(h^{2r})\),
+giving the even orders. For the odd orders use the product
+\[
+ \braid{W_r^\epsilon p}\,\braid{W_r^{-\epsilon}q}
+ =1+\epsilon\tr(U(P-Q))+O(h^{2r})
+ =1+\epsilon\,6\cdot2^{r-2}h^{r+1}+O(h^{r+2}).
+\]
+The error terms are divisible by \(h^{r+2}\) because \(r\ge2\).
+Each \(W_r\) has exponent sum zero, so the only Jones prefactors
+are those absorbed in \(P,Q\).
+\end{proof}
+
+\begin{prop}\label{prop:index}
+The monoid \(M_j\) is a group, and \([G_j:M_j]\) is a power of two.
+\end{prop}
+\begin{proof}
+Induct from \(j=1\), where both groups are trivial. In the cyclic
+kernel of \(G_j\to G_{j-1}\), the monoid contains a subgroup of
+index a power of two by Lemma~\ref{lem:increments}. Its own intersection
+with the kernel is a group. Indeed, if \(x\) lies in this intersection,
+some positive power \(x^d\) belongs to the subgroup just found. Then
+\(x^{d-1}(x^d)^{-1}\) is an inverse in the monoid.
+
+Every element of \(M_{j-1}\) lifts to \(M_j\) by using the same
+connected sum. For \(y\in M_j\), lift the inverse of its projection
+to \(z\in M_j\). The kernel argument gives \((yz)^{-1}\in M_j\), hence
+\(y^{-1}\in M_j\). Writing \(K_j=\ker(G_j\to G_{j-1})\) we obtain
+\[
+ [G_j:M_j]=[G_{j-1}:M_{j-1}]\,[K_j:K_j\cap M_j].
+\]
+The last factor divides \(2^{\max(0,j-3)}\), as required.
+\end{proof}
+
+\head{Multiplicity}
+Whenever one representative realizes a requested jet, there are
+infinitely many with distinct Jones polynomials in the same 4-move
+class. Take connected sums with repeated copies of the positive
+increment from Lemma~\ref{lem:increments} at order
+\(\max(2,N+1)\). This changes the coefficient at that order by a
+fixed nonzero amount each time. The 4-move argument at the end of
+the proof of Theorem~\ref{th:move} applies to every copy.
+
+\section{Removing the remaining power of two}
+
+The preceding increments alone need not give the smallest possible
+step at each order. For example, at order four they give \(\pm12\).
+Let \(F_8=t^2-t+1-t^{-1}+t^{-2}\) be the figure-eight polynomial.
+The product \(T(t)T(t^{-1})F_8(t)^2=1-30h^4+O(h^5)\) combines with
+two or three positive steps of size twelve to give \(-6\) or \(6\).
+We now remove the entire remaining index uniformly.
+
+For integral series use the weight
+\[
+ v\left(\sum c_i h^i\right)=\min_i(i+2v_2(c_i)),\qquad v(0)=+\infty ,
+\]
+where \(v_2\) is the usual 2-adic valuation. This weight is additive
+on products. Indeed, the terms of smallest weight yield a nonzero
+polynomial over \(\F_2\) by replacing \(2^{v_2(c_i)}h^i\) by
+\(U^{v_2(c_i)}H^i\) and discarding odd units. The two such polynomials
+multiply without vanishing. Use the minimum entry weight for matrices.
+A bar denotes coefficientwise reduction modulo two.
+\begin{lemma}\label{lem:weighted}
+Define
+\[
+ C_1=[a,b],\qquad C_2=C_1^2,\qquad
+ C_3=[[C_1,a],b],\qquad C_{k+1}=[C_k,a]\quad(k\ge3).
+\]
+Then \(R_k=\rho(C_k)\) satisfies
+\[
+ v(R_k-I)\ge2k,\qquad
+ \overline R_k=I+h^{2k}I+O(h^{2k+1}).
+\]
+\end{lemma}
+\begin{proof}
+For \(k=1\) this follows from the leading matrix \(H\) of
+Subsection~\ref{inc3}. Squaring \(I+(R_1-I)\) gives \(k=2\). At \(k=3\),
+multiplication of \(A,B\) through order seven gives \(R_3-I\)
+congruent modulo \(h^8\) to
+\[
+\begin{pmatrix}
+ -2h^4-h^6+h^7 & 4h^4-2h^5+4h^6-17h^7\\
+ -4h^4+10h^5-26h^6+41h^7 & 2h^4+h^6-h^7
+\end{pmatrix}.
+\]
+For \(k\ge3\) write \(r=2k\) and \(R_k=\left(\begin{smallmatrix}
+ u&b'\\c&d\end{smallmatrix}\right)\). Maintain also the bounds
+\(v(b'),v(c)\ge r+1\) and
+\(\bar c=h^{r+1}+O(h^{r+2})\). Since \(\det R_k=1\),
+\(u+d-2=-\det(R_k-I)\), so \(v(u-d)\ge r+2\).
+Writing \(l=t-t^{-1}\), we have
+\[
+ R_kA-AR_k=
+ \begin{pmatrix}
+ hc/t & (d-u)h/t-lb'\\
+ lc & -hc/t
+ \end{pmatrix}.
+\]
+Here \(v(l)=2\) and \(\bar l=h^2+O(h^3)\). Thus the diagonal has
+weight at least \(r+2\) with that exact order modulo two. Both
+off-diagonal entries have weight at least \(r+3\), attained modulo
+two at the lower left. In detail,
+\[
+ \bar l=h^2/(1+h),\qquad
+ \bar c\,h/\bar t=h^{r+2}+O(h^{r+3}),\quad
+ \bar l\bar c=h^{r+3}+O(h^{r+4}).
+\]
+Right multiplication by \(R_k^{-1}=I+O_v(r)\),
+where \(O_v(r)\) means weight at least \(r\), changes all entries by
+terms of weight at least \(2r+2\). Finally \(A^{-1}\) is upper
+triangular, with diagonal entries \(1+O(h)\) and upper-right entry
+of order one. This preserves all the stated conclusions for
+\(R_{k+1}-I\).
+\end{proof}
+
+\subsection{An odd index from logarithmic coordinates}
+
+Let \(P=\rho(p),\ F=\tr P\), so \(s+F=1\). Define
+\(\delta_k=\tr((R_k-I)P)\). Since \(\tr P(1)=-1\),
+Lemma~\ref{lem:weighted} gives
+\[
+ v(\delta_k)\ge2k,\qquad \ord_h\bar\delta_k=2k .
+\]
+The full twist \(Z=(\sigma_1\sigma_2)^3\) has
+\(\rho(Z)=t^3I\). Thus the two closures \(\widehat{ZC_kp}\) and
+\(\widehat{Zp}\) have respective Jones polynomials
+\(t^3(s+t^3F+t^3\delta_k)\) and \(t^3(s+t^3F)\).
+We will use two series families. Their jets belong to \(M_N\)
+by Proposition~\ref{prop:index}, even when we take a quotient.
+\begin{align}
+ g_{2k-4}&=\braid{C_kp}=1+\delta_k &&(k\ge2),\label{eq:even}\\
+ g_{2k-1}&=\frac{\braid{ZC_kp}}{\braid{Zp}\,\braid{C_kp}}
+ =1+\frac{s(t^3-1)\delta_k}{(s+t^3F)(s+F+\delta_k)}
+ &&(k\ge1).\label{eq:odd}
+\end{align}
+In the quotient the term \(t^3F\delta_k\) cancels. The remaining
+factor \(s(t^3-1)\) will give the odd indices. The denominators
+are units at \(h=0\).
+
+\begin{lemma}\label{lem:rows}
+For every \(m\ge0\) we have \(g_m=1+Dr_m\) with
+\(r_m\in\Z[[h]]\), \(v(r_m)\ge m\), and
+\(\ord_h\bar r_m=m\).
+\end{lemma}
+\begin{proof}
+In \eqref{eq:even} the coefficient of \(h^2\) is \(-6\) for \(k=2\)
+and zero thereafter, using \(R_2=R_1^2\) and the commutators defining
+\(C_k\). This forces the coset of \(1\) by Subsection~\ref{jetsgroup}, so \(D\)
+divides the difference integrally. In \eqref{eq:odd} the difference
+of the numerator and denominator Jones products vanishes at \(i\)
+by \(s(i)=0\), at primitive cube roots, and to order at least two
+at \(1\). Thus \(D\) divides that difference, and we may divide back
+by the denominator in \(\Z[[h]]\).
+Now both the weight and the order modulo two of \(D,s,t^3-1\)
+are \(4,2,1\), respectively. Subtraction of the weight and order
+of \(D\) gives precisely the bounds stated.
+\end{proof}
+
+\head{Logarithmic coordinates}
+Fix \(N\ge2\). On \(G_N^+\) take the additive coordinates
+\[
+ \mathcal L(g)=\frac{\log g}{D}\pmod{h^{N-1}}\in\Q[h]/(h^{N-1}).
+\]
+The logarithm is formal at \(1\). Since \(D\) starts with \(6h^2\),
+division loses exactly two orders and the map is well defined and
+injective. The group \(G_N^+\) has a basis \(1+Dh^m\) for
+\(0\le m\le N-2\). At each successive order the leading multiple
+of six determines a unique integer power to remove, ending with
+the identity. Their images have triangular coefficient matrix with
+unit diagonal. Hence \(\mathcal L(G_N^+)\) is a lattice of covolume
+one in the ordinary coefficient coordinates.
+
+\head{The role of the logarithm}
+Reduction of \(r_m\) modulo two gives a triangular matrix with
+diagonal one. But the parameters in \(1+Dr_m\) compose by
+\((r,r')\mapsto r+r'+Drr'\), and \(D\) remains nonzero modulo two
+as a series. The logarithm makes the group law additive. The weight
+estimate controls the powers of two in its denominators.
+
+\begin{proof}[Proof of Theorem~\ref{th:gen}]
+Form the \((N-1)\)-square matrix \(B_N\) with rows
+\(\mathcal L(g_m)\), \(0\le m\le N-2\), and columns indexed by
+\(h^j\), \(0\le j\le N-2\). In the expression
+\[
+ \mathcal L(g_m)=r_m+
+ \sum_{d\ge2}\frac{(-1)^{d+1}}{d}D^{d-1}r_m^d
+ \pmod{h^{N-1}},
+\]
+every summand after \(r_m\) has weight at least
+\(4(d-1)+dm-2v_2(d)\ge m+2\). Here we extend the weight to a
+series divided by an integer by subtracting twice its 2-adic valuation.
+In particular the diagonal entries are 2-adic units, and
+\[
+ v_2((B_N)_{mj})\ge (m-j)/2,
+ \qquad\text{strictly if }j>m.
+\]
+The strict inequality follows from integrality of \(r_m\) and the
+stronger weight bound on the correction terms.
+
+Each nonidentity permutation has some \(j=\pi(m)>m\). Since
+\(\sum_m(m-\pi(m))=0\), every nondiagonal permutation product has
+strictly positive 2-adic valuation. The diagonal product is a unit,
+so the determinant is a unit at two. In particular it is nonzero.
+Its absolute value equals the index of the subgroup generated by
+the \(g_m\) in \(G_N^+\), by the covolume calculation. That index is
+therefore odd.
+
+The group \(G_N^+/(M_N\cap G_N^+)\) injects into \(G_N/M_N\),
+a group of order a power of two. It also has odd order by the preceding
+paragraph. Thus \(G_N^+\subset M_N\), and the order-two step
+in Lemma~\ref{lem:increments} supplies the other coset by lifting
+from \(M_2\) to \(M_N\). The cases \(N=0,1\) are immediate.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:move}]
+Apply Theorem~\ref{th:gen} to \(j_NV_J/(j_NV_K)\in G_N\).
+This gives an actual connected sum \(L\) with the required jet,
+by multiplicativity of the Jones polynomial. Przytycki
+\cite[Theorem 3.6(a) in the preprint]{Pr} proves that every knot
+which is a closed three-braid is 4-move equivalent to the unknot.
+The equivalence respects connected sum. Indeed, for a single move
+tie the other summand into a small arc outside the move ball.
+The connected sum is independent of the chosen arc, and the same
+argument applies at each step. Hence \(K\#L\equiv_4 K\).
+\end{proof}
+
+\section{The next order and the determinant}
+
+The same calculation lets us prescribe exactly where agreement
+with the unknot stops. We use the signed value \(V(-1)\) before
+passing to the determinant \(\det K=|V_K(-1)|\).
+
+\begin{corollary}\label{co:exact}
+Fix any 4-move class of knots and \(N\ge2\). In that class one can
+realize
+\[
+ u_1=\cdots=u_N=0,\qquad u_{N+1}=6b
+\]
+for every integer \(b\). These are all possible next coefficients.
+If \(b\) is odd, every such representative \(K\) satisfies
+\[
+ v_2\!\left(V_K(-1)-1\right)=N+2,\qquad
+ \det K\ge 2^{N+2}-1,\qquad c(K)\ge N+3 .
+\]
+In addition, one may require the determinant to be divisible by any
+prescribed positive odd integer.
+\end{corollary}
+\begin{proof}
+The jet \(1+b h^{N-1} D\) belongs to \(G_{N+1}^+\). By
+Theorem~\ref{th:gen} it is realized by a knot, and by
+Theorem~\ref{th:move} it is realized in the chosen class. The change
+to JVP coordinates is unitriangular. Conversely, by the divisibility
+argument of Subsection~\ref{jetsgroup} the vanishing quadratic term forces
+\(D\mid V_K-1\). Removing further powers of \(h\) gives
+\[
+ V_K(t)-1=(t-1)^{N+1}(t^2+t+1)(t^2+1)R(t),
+ \qquad R\in\Z[t^{\pm1}].
+\]
+Hence \(u_{N+1}=6R(1)\). If \(R(1)=b\) is odd, \(R(-1)\) is also
+odd. Evaluation at \(-1\) gives the asserted valuation and lower
+bound for the determinant.
+
+At \(A_0=e^{-\pi i/4}\) only one-circle states contribute to the
+bracket, each with absolute value one after writhe normalization.
+Switching a smoothing changes the number of circles by one in a
+classical planar diagram. Pairing states at a fixed crossing of a
+minimal diagram therefore gives \(\det K\le 2^{c(K)-1}\) whenever
+\(c(K)>0\). The lower bound already excludes the unknot. This proves
+the crossing estimate.
+
+For odd \(d>0\), first sum a representative with the torus knot
+\(T(2,d)\). Its stabilization is a closed three-braid, so this
+preserves the class. Its determinant is \(d\). Indeed in the
+two-strand bracket the cup-cap generator squares to zero at this
+point. In expanding \(d\) crossings only the \(d\) terms containing
+exactly one such generator survive closure, all with the same phase.
+Now apply Theorem~\ref{th:move} to the modified representative and
+the desired jet. The resulting knot retains this summand, so its
+determinant is a multiple of \(d\).
+\end{proof}
+
+\begin{example}
+For \(N=2\) take the connected sum of the positive trefoil and the
+figure-eight. Their Jones polynomials have product
+\(1-6h^3+O(h^4)\), with value \(-15\) at \(-1\). This attains the
+determinant bound. Mirroring the trefoil changes the cubic term to
+\(6h^3\).
+\end{example}
+
+\subsection{Consequences for invariants}
+
+Let \(\mathcal K\) be the set of knots and let \(\mathcal C\) be any
+4-move class. Collecting the two theorems gives the exact image
+\[
+ j_NV(\mathcal C)= j_NV(\mathcal K)
+ =\bigl(1+DR_N\bigr)\cup T\bigl(1+DR_N\bigr).
+\]
+This statement distinguishes two questions about the finite
+expansion. There is an integral test for a list to come from an
+actual knot, given in Subsection~\ref{jetsgroup}. Once it passes, the same list
+cannot exclude \emph{any} 4-move class. For example, allowing
+nonlinear functions, congruences, or joint tests of all the
+coefficients through order \(N\) gives no additional obstruction.
+
+Even the following more flexible formulation has the same answer.
+Give the space of integral JVP sequences the topology in which a
+basic neighborhood fixes a finite initial list. Restrict it to
+sequences of actual knots. If a function of the JVP is continuous
+at the unknot with values in a Hausdorff space and is invariant under
+4-moves, it is constant. Indeed, in each class choose a sequence
+as in Corollary~\ref{co:exact} with \(b=1\) and \(N\) increasing.
+Their JVPs converge to the unknot sequence. The function is constant
+along this sequence, and uniqueness of limits identifies the value.
+
+The finite expansion for any one knot is compatible with this
+phenomenon. The representatives in the sequence have crossing numbers
+tending to infinity, so a stopping rule based on a known crossing
+bound for one diagram does not give a uniform stopping rule for
+the sequence. In particular, the argument does not turn convergence
+to the unknot sequence into the existence of a single representative
+with \(V=1\).
+
+\section{Simultaneous realization in a prescribed class}\label{sec:joint}
+
+Theorem~\ref{th:jets} restricts a knot by its finite-type invariants.
+We now prescribe a \(4\)-move class instead, along with the group,
+its pairing and the Jones coefficients.
+
+\begin{theorem}\label{joint}
+Let \(N\ge2\), let \(\mathcal C\) be any \(4\)-move class of knots,
+and let \(F\) belong to \eqref{eq:cosets}. Give a finite abelian group
+\(G\) a nonsingular symmetric pairing \(\lambda\) into \(\Q/\Z\).
+There exists \(K'\in\mathcal C\) with
+\[
+ j_N V_{K'}=j_N F,\qquad
+ (\HH(K'),\lambda_{K'})\simeq (G,\lambda)
+\]
+if and only if
+\[
+                    |G|\equiv\pm F(-1)\pmod{2^{N+2}} .
+\]
+Whenever such a knot exists, there are infinitely many with distinct
+Jones polynomials.
+\end{theorem}
+
+\begin{lemma}\label{fourlift}
+In the bridge construction of Section~\ref{sec:hom}, every change
+\(S\mapsto S'\) with \(S'\equiv S\bmod 2^{N+3}\) can be made
+by a pure braid insertion preserving finite type through order \(N\)
+and undoable by \(4\)-moves.
+\end{lemma}
+\begin{proof}
+Set \(s=2g+1\), \(g\ge2\), and let \(H\) be the normal closure
+in \(B_s\) of \(\sigma_1^4\). This lies in \(P_s\). An insertion
+of an element of \(H\) can be undone by \(4\)-moves. Delete the
+four twists inside each conjugate and cancel the conjugating braid.
+
+We use Banerjee--Huxford \cite[Theorem A]{BH}. For \(s\ge5\)
+the inverse image of the level-four congruence subgroup under the
+integral Burau action is generated by \(H\) and the kernel of the
+action. For odd \(s\) this is the action on homology of the
+branched disk used above, with a trivial rank-one summand if the
+unreduced action is used. Since the pure image is \(\Gamma(2)\),
+the image of \(H\) is exactly \(\Gamma(4)\).
+
+Set \(H_1=H,\ H_{a+1}=[H_a,P_s]\). Its images \(I_a\) satisfy
+\[
+ I_1=\Gamma(4),\qquad I_{a+1}=[I_a,\Gamma(2)].
+\]
+In particular \(I_a\) is normal in the full symplectic group by
+induction, even though the full symplectic group need not lift to
+braids. The calculation in Lemma~\ref{lem:sp}, now starting at
+\(D_{ij}(4)\), gives
+\[
+ D_{ij}(2^{a+1})\in I_a,\qquad
+ [D_{ij}(2^{N+1}),\U(2F_{ij})]=\U(2^{N+3}E_{ii})\in I_{N+1}.
+\]
+Normality and Mennicke's theorem give
+\(\Gamma(2^{N+3})\subseteq I_{N+1}\). Lift \(S'S^{-1}\)
+to \(H_{N+1}\subseteq H\cap\g_{N+1}P_s\), and use
+Lemma~\ref{lem:ins}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{joint}]
+Necessity follows from Theorem~\ref{th:jets}. Choose the sign of
+\(d=\pm|G|\) so that \(d\equiv F(-1)\bmod 2^{N+2}\).
+For \(a\in\Z\) put
+\[
+ F_a=F+a h^{N+1}E,\qquad
+ F_a(-1)=F(-1)+(-1)^{N+1}2^{N+2}a .
+\]
+Thus one parity of \(a\) gives \(F_a(-1)\equiv d\bmod 2^{N+3}\).
+Theorems~\ref{th:move} and~\ref{th:gen} supply \(K_a\)
+in \(\mathcal C\) with \(j_{N+1}V_{K_a}=j_{N+1}F_a\).
+By the necessity in Theorem~\ref{th:jets} its determinant agrees
+with \(|G|\) up to sign modulo \(2^{N+3}\).
+Perform the matrix construction of Theorem~\ref{th:main} with this
+larger modulus and the desired paired group. The proof there only
+requires the congruence of the determinants and invertibility modulo
+the modulus. Lemma~\ref{fourlift} realizes the resulting change
+within \(\mathcal C\), preserving the first \(N\) coefficients.
+
+For multiplicity apply this existence assertion at order \(N+1\)
+to every \(F_a\) of the chosen parity. The resulting coefficients
+of \(h^{N+1}\) differ by \(6(a-a')\), proving the assertion.
+\end{proof}
+
+\begin{example}
+For \(N=3\) and the unknot list, group order \(17\) is excluded
+even without any move constraint. In every \(4\)-move class one
+can realize order \(33\) with either choice of local square class
+of the linking form at each of \(3\) and \(11\). Indeed a cyclic
+pairing of prime order \(\ell\) is determined up to isometry by
+its numerator in \(\F_\ell^\times/(\F_\ell^\times)^2\), since a
+change of generator multiplies it by a square.
+\end{example}
+
+\begin{corollary}\label{pairnoise}
+Even when the entire paired group is supplied together with an
+arbitrary fixed number of Jones coefficients, every invariant of
+\(4\)-move classes determined by those data is constant.
+\end{corollary}
+\begin{proof}
+Every class contains a knot with that many coefficients equal to
+the unknot's and with trivial group, by Theorem~\ref{joint} with
+\(F=1\), increasing the order to two if necessary.
+\end{proof}
+
+\section{Modular Jones polynomials of four-braid closures}\label{modular}
+Pagel proved that existence at a modulus implies existence at its
+powers by connected sums \cite{Pa}. The issue for \(6\) is to impose
+two distinct prime conditions on the same knot. We impose them before
+taking a braid closure.
+
+\begin{theorem}\label{th:mod}
+Let \(m>1\) have all prime factors in \(\{2,3,5\}\). For each \(q\ge7\)
+there is a knot \(K\) presented by a four-braid such that
+\begin{equation}\label{eq:mod}
+ K\sim_{q-1} U,\qquad q(K)=q,\qquad V_K\equiv1\pmod m .
+\end{equation}
+If \(5\nmid m\), every \(q\ge3\) is possible. In particular, the
+coefficient \(u_q\) distinguishes \(K\) from \(U\) over \(\Z\), although
+every \(u_j\) with \(j>0\) vanishes modulo \(m\).
+\end{theorem}
+
+\head{A trace identity}
+Write \(\sigma_i\) for the Artin generators and \(B_s\) for
+the braid group. Use the unreduced Burau matrices \(\rho_s\) with
+block
+\[
+ \rho_s(\sigma_i)\big|_{i,i+1}=
+ \begin{pmatrix}1-t&t\\1&0\end{pmatrix}.
+\]
+The fold \(f\colon B_4\to B_3\) sends \(\sigma_3\) to \(\sigma_1\)
+and fixes the other generators. Set \(P=\sigma_1\sigma_2\sigma_3\)
+and \(Q=\sigma_2\sigma_1\sigma_3\). The defining braid relations show that the fold is a homomorphism.
+Both \(P,Q\) close to the unknot
+by cyclic permutation and destabilization.
+
+\begin{lemma}\label{lem:trace}
+For \(W\in P_4\cap\ker f\), \(R=P\) or \(Q\), and \(K=\widehat{WR}\),
+\begin{equation}\label{eq:trace}
+ (1+t)(V_K(t)-1)
+  =t(t^2+t+1)\tr\big((\rho_4(W)-I)\rho_4(R)\big).
+\end{equation}
+In particular, \(\rho_4(W)\equiv I\pmod m\) implies \(V_K\equiv1\pmod m\).
+\end{lemma}
+\begin{proof}
+Here are details of the trace normalization. Put \(d=-x-x^{-1}\)
+and use the Temperley--Lieb generators \(e_i\), in which a closed
+circle contributes \(d\). The braid operators are \(1+x e_i\)
+with inverses \(1+x^{-1}e_i\). Denote by \(\tau\) the closure
+with a factor \(d\) for \emph{each} circle. The normalized bracket
+of a braid of writhe \(w\) is \((-x)^w\tau/d\), by factoring
+\(A_0\) from each positive crossing and using \(x=A_0^{-2}\).
+
+On a space with basis \(v_1,v_2,v_3\), let \(e_i v_j\) be
+\(d v_i\) if \(i=j\), \(v_i\) if \(|i-j|=1\), and zero otherwise.
+On a two-dimensional space use the same rule for \(e_1,e_2\),
+with \(e_3=e_1\). On a one-dimensional space all \(e_i=0\).
+These actions satisfy \(e_i^2=de_i\), \(e_ie_{i\pm1}e_i=e_i\)
+and distant commutation. Denote their traces by
+\(\tau_3,\tau_2,\tau_1\), respectively. Then
+\[
+ \tau=(d^4-3d^2+1)\tau_1+(d^2-1)\tau_3+\tau_2 .
+\]
+Here is a direct check. Write a string of digits for a product
+of the corresponding \(e_i\)'s, and write \(\varnothing\) for the identity.
+The fourteen words below span, since the relations reduce each of
+their right multiples by a generator to a scalar times a listed word.
+Closing the diagrams and evaluating the three matrices give the same
+values for the two sides,
+\[
+\begin{array}{c|l}
+ d^4&\varnothing\\
+ d^3&1,2,3\\
+ d^2&12,21,23,32,13,2132\\
+ d&123,321,132,213 .
+\end{array}
+\]
+
+The three-dimensional braid action is reduced Burau. In the
+unreduced space with coordinate vectors \(z_i\), the basis
+\(x^{1-i}(t z_i-z_{i+1})\), \(1\le i\le3\), gives exactly this
+action and the quotient is trivial. Thus its trace is
+\(\tr\rho_4-1\). The two-dimensional braid action factors through
+\(f\). Subtracting the closure of \(R\) cancels this part and the
+one-dimensional part. The fold preserves exponent sum, so \(w=3\)
+for both braids. Substitution gives \eqref{eq:trace}. The factor
+\(1+t\) is monic, hence cancellable even over \(\Z/m\Z\).
+\end{proof}
+
+\head{Three input words}
+A signed integer \(j\) denotes \(\sigma_{|j|}^{\mathrm{sgn}(j)}\).
+Use the following words from Lee--Song \cite[\S3]{LS} and
+Gibson--Williamson--Yacobi \cite[\S5, word \(\kappa_1\)]{GWY}.
+\begin{align*}
+ a&=(-1,2,1,3,-2,-3)^4,\\
+ b&=(2,2,1,-2,-2,-3,-3,2,-1,-1,-1,-2,3,-2,1,2,2,-3,-3,-1,-2,-2,\\
+ &\hspace{12pt}1,-2,-2,1,3,-2,3,2,2,2,1,-2,3,-2,1,-2,-2,1,3,3,2,-3),\\
+ c&=(123121)^{-29}\alpha .
+\end{align*}
+Positive strings use one digit per letter. The three lines of
+\(\alpha\) are concatenated in order.
+\begin{center}\small\ttfamily
+1213221313222131221312213131232112322131232213132221312213\\
+1222131232213123221312321131313221312213122213221313212131\\
+3212131232113221332213322131232113212131321213132213222131
+\end{center}
+The commutator observation for Burau matrices modulo \(6\)
+already appears in \cite[\S6.1]{GWY}. A Burau congruence alone
+leaves a second trace in the four-strand Jones calculation. We use
+the fold to control it and compute the first surviving integral term.
+
+\head{Finite matrix checks}
+Write \(h=t-1\). At \(t=1\) use the orthonormal basis of the
+sum-zero subspace of \(\Q^4\) given by half of each of
+\[
+ (1,1,-1,-1),\quad(1,-1,1,-1),\quad(1,-1,-1,1).
+\]
+If \(\rho_4(w)=I+h^r M+O(h^{r+1})\), \(r>0\), then \(M\) kills the
+constant vector and has image in this subspace. Indeed the Burau
+action fixes the constant vector and the row \((1,t,t^2,t^3)\) on
+the left. We display only the three-dimensional block of \(M\).
+The three words are pure. The gcd of all integer coefficients of
+the entries of \(\rho_4(w)-I\) is \(2,3,5\), respectively. Their
+first terms occur at \(r=1,2,4\), with matrices
+\begin{equation}\label{eq:abc}
+ A=\begin{pmatrix}4&0&4\\0&0&0\\4&0&-4\end{pmatrix},\quad
+ B=\begin{pmatrix}0&-6&-6\\6&0&6\\6&-6&0\end{pmatrix},\quad
+ C=\begin{pmatrix}0&80&160\\-80&0&0\\-160&0&0\end{pmatrix}.
+\end{equation}
+For reproducibility, start with the identity and update the two
+affected entries \(y,z\) of each row by
+\[
+ (y,z)\mapsto
+ \begin{cases}
+ ((1-t)y+z,ty)&\text{for a positive letter},\\
+ (t^{-1}z,y+(1-t^{-1})z)&\text{for a negative letter}.
+ \end{cases}
+\]
+Subtract the identity at the end. For each Laurent entry
+\(\sum d_k t^k\), its coefficient at \(h^j\) is
+\(\sum d_k\binom{k}{j}\) using generalized binomial coefficients.
+Two further finite checks are used below. Each of \(b,c\) has zero
+signed crossing sum for each pair of labeled strands. Deleting any
+single strand from \(c\) gives a three-braid with zero quadratic
+Burau coefficient. To delete a strand, follow its label, skip the
+letters meeting it, and decrement the index of each letter strictly
+to its right. The accompanying \texttt{JVP\_arithmetic\_check.py} implements
+these recursions over the integers.
+
+\begin{lemma}\label{lem:depth}
+We have \(b\in\g_2P_4\), \(c\in\g_3P_4\) and
+\(c\bar c\in\g_4P_4\), where the bar reverses all crossing signs
+without reversing the word. The first Burau term of \(c\bar c\)
+is \(2C h^4\) in the displayed coordinates.
+\end{lemma}
+\begin{proof}
+The standard pure generators \(A_{ij}\) are conjugates of a
+generator square, one for each pair. They generate by successively
+forgetting the last point in the ordered configuration space. The
+kernel is generated by the last point going around each earlier one.
+The pairwise linking numbers (half the signed sums) give the
+coordinate basis on these generators, hence the abelianization.
+This proves \(b,c\in\g_2P_4\).
+
+For clarity, \(\g_2P_4/\g_3P_4\) is generated by at most four
+elements. Indeed forgetting the last point splits by placing that
+point away from the other strands. The pure action on the abelianized
+kernel is trivial since it fixes the punctures. Modulo \(\g_3\), a
+mixed commutator therefore lies in the subgroup generated by
+commutators of kernel generators. At step \(s\) this adds at most
+\(\binom{s-1}{2}\) generators, giving \(1+3=4\) in all.
+For each triple \(i<j<k\) use \([A_{ij},A_{jk}]\).
+Its images under three-strand deletion vanish except on that triple.
+There the quadratic coefficient is the nonzero bracket of the two
+matrices \((z_1-z_2)(z_1-z_2)^T\) and
+\((z_2-z_3)(z_2-z_3)^T\), obtained from the adjacent squares.
+The four coefficient maps together thus have rank four, and kill
+\(\g_3\) because every pure braid is the identity at \(t=1\).
+A group generated by at most four elements and mapping onto a
+free abelian group of rank four is free of rank four here, since
+the source is abelian. Hence these maps jointly detect the quotient.
+The deletion checks prove \(c\in\g_3P_4\).
+
+Mirroring negates linking numbers, so it acts by \((-1)^r\)
+on \(\g_r/\g_{r+1}\), generated by brackets of degree-one classes.
+This gives the fourth-order membership. On the reduced action in
+the basis used in Lemma~\ref{lem:trace}, the generator has diagonal
+entry \(-x^2\) in row \(i\) and neighbouring entries \(x\) there.
+Inversion replaces \(x\) by \(x^{-1}\). Thus mirroring replaces
+\(h\) by \(-h+O(h^2)\) and preserves the leading fourth-order matrix.
+The change of basis is regular at \(x=1\) on the invariant summand,
+so the leading matrices add as asserted.
+\end{proof}
+
+\head{Closing the words}
+Put \(F=\sigma_1\sigma_3^{-1}\) and form
+\[
+ W_6=[[a,F],b],\qquad W_5=[c,F],\qquad W_{30}=[W_6,c\bar c].
+\]
+All three words are pure and have trivial fold. For invertible
+matrices \(X,Y\) the identity
+\[
+ [X,Y]-I=\big((X-I)(Y-I)-(Y-I)(X-I)\big)X^{-1}Y^{-1}
+\]
+shows that divisibilities multiply in a commutator. Thus
+\(\rho_4(W_s)\equiv I\pmod s\) for \(s=6,5,30\).
+The same identity for powers of \(h\) gives the Lie bracket
+\([M,N]_{\rm Lie}=MN-NM\) on leading matrices. If just the
+first argument is the identity at \(h=0\), replace its leading
+matrix \(M\) by \(M-Y(0)MY(0)^{-1}\).
+
+In our coordinates \(D=\rho_4(F)|_{t=1}=\diag(1,-1,-1)\).
+Consequently the leading matrices of \(W_6,W_5,W_{30}\) are
+\[
+ M_6=[A-DAD,B]_{\rm Lie},\qquad M_5=C-DCD,\qquad
+ M_{30}=[M_6,2C]_{\rm Lie}
+\]
+in degrees \(3,4,7\), respectively. At \(t=1\) the closing
+permutations and the first-order term of \(\sigma_1^2\) are
+\[
+ R_P=\begin{pmatrix}0&0&1\\0&-1&0\\-1&0&0\end{pmatrix},\quad
+ R_Q=\begin{pmatrix}0&-1&0\\1&0&0\\0&0&-1\end{pmatrix},\quad
+ L=\begin{pmatrix}0&0&0\\0&1&1\\0&1&1\end{pmatrix}.
+\]
+In \eqref{eq:trace} the leading scalar is
+\(\tfrac32\tr(M_s R_*)\). The following table gives the exact
+computations. Length counts letters before free reduction. Content
+is the gcd of the coefficients of \(V-1\), equivalently of the coefficients \(u_j\) for \(j>0\). The last column is the largest index
+with \(u_j\ne0\).
+\begin{center}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Braid & Length & Exponents of \(V-1\) & Content & \(q\) & \(u_q\) & Last\\
+\midrule
+\(W_6 Q\) &195& \([-40,44]\)&6&3&144&87\\
+\(W_5 P\) &703& \([-57,61]\)&5&4&\(-960\)&121\\
+\(W_{30} P\)&1779& \([-202,207]\)&30&7&23040&413\\
+\bottomrule
+\end{tabular}
+\end{center}
+These are support bounds with both endpoints attained. For example,
+the first knot has
+\[
+ V_K(x^2)=1+144xp^3-1008p^4+3864xp^5+O(p^6).
+\]
+The full polynomial, including all higher layers, is congruent to
+one modulo six. Its signed value \(V_K(-1)=-44141492276593762175\)
+is a second certificate of nontriviality.
+
+\begin{proof}[Proof of Theorem~\ref{th:mod}]
+Choose \((s,r,R)=(6,3,Q)\) if \(5\nmid m\) and \((30,7,P)\)
+otherwise. By Lemma~\ref{lem:depth} and the lower central inclusion
+\([\g_i,\g_j]\subseteq\g_{i+j}\), \(W_s\in\g_rP_4\).
+Let \(b_m=m/\gcd(m,s)\) and define
+\[
+ T_0=W_s^{b_m},\qquad T_{j+1}=[T_j,\sigma_1^2].
+\]
+Then \(\rho_4(T_0)\equiv I\pmod m\). Indeed
+\((I+\ell^a Y)^\ell\equiv I\pmod{\ell^{a+1}}\)
+for every prime \(\ell\) and \(a\ge1\), so it suffices to check each
+prime power dividing \(m\). The fold and congruence conditions persist,
+and \(T_j\in\g_{r+j}P_4\).
+
+Let \(\mathcal D(M)=ML-LM\). The coefficient of \(h^{r+j}\)
+in \(\rho_4(T_j)-I\) is \(b_m\mathcal D^j(M_s)\), with all lower
+coefficients zero. Dividing the corresponding Jones coefficient by
+\(b_m\) gives the following values by \eqref{eq:trace}.
+\[
+\begin{array}{c|rrr}
+  &j=0&j=1&j=2\\ \hline
+ s=6 &144&-144&288\\
+ s=30&23040&-299520&46080
+\end{array}
+\]
+Since \(L^2=2L\), one has \(\mathcal D^3=4\mathcal D\).
+All subsequent values are nonzero. Taking \(j=q-r\), the knot
+\(\widehat{T_jR}\) satisfies \eqref{eq:mod} by
+Lemmas~\ref{lem:ins} and~\ref{lem:trace}. In particular its order
+\(q\) coefficient distinguishes it from \(U\) while all invariants
+of smaller order agree.
+\end{proof}
+
+\section{A crossing bound at every sufficiently large order}\label{sec:fast}
+
+Let \(\varphi=(1+\sqrt5)/2\) and \(\alpha_0=\log_\varphi 2\).
+The power construction in Theorem~\ref{th:mod} can use long words
+when the modulus has large prime exponents. We give a bound uniform
+in the modulus by increasing the order and the divisibility together.
+
+\begin{theorem}\label{th:fast}
+Let \(m=2^a3^b5^c>1\) and \(k=\max(a,b,c)\). For every integer
+\(q\ge8k\) there is a four-braid of length \(O(q^{\alpha_0})\)
+whose closure \(K\) satisfies \eqref{eq:mod} at exactly order \(q\).
+The implied constant is absolute. In particular for every \(N\ge1\)
+one may take \(q=\max(N,8k)\) and
+\(c(K)=O((N+k)^{\alpha_0})\). The least crossing number among knots
+with \(V_K\ne1\) and \(V_K\equiv1\pmod m\) is
+\(O((\log m)^{\alpha_0})\) for these moduli.
+\end{theorem}
+
+\begin{proof}
+\head{Leading matrices}
+Put \(Z=[W_{30},\sigma_1^2]\). Then \(Z\in\g_8 P_4\cap\ker f\),
+\(\rho_4(Z)\equiv I\pmod{30}\), and its first term after the
+identity is \(h^8 X\), where \(X=\mathcal D(M_{30})\).
+The trace table in the proof of Theorem~\ref{th:mod} gives \(X\ne0\).
+The matrix \(M_6\) is symmetric, being the bracket of a symmetric
+and a skew-symmetric matrix. For the same reason \(M_{30}\) is
+symmetric. Since \(L\) is symmetric, \(X\) is skew-symmetric.
+
+Let \(\mathfrak s\) be the space of skew-symmetric matrices on the
+three-dimensional sum-zero space with the orthonormal basis of
+\eqref{eq:abc}. The permutation group on the four original coordinates
+acts irreducibly on \(\mathfrak s\) by conjugation. Indeed, the
+permutations fixing the first coordinate permute the three basis
+vectors arbitrarily. The double transpositions, together with the
+identity, give all diagonal sign changes with an even number of
+minus signs. On the three lines spanned by \(E_{ij}-E_{ji}\),
+\(1\le i<j\le3\), these sign changes act by distinct characters.
+Averaging the group action against each character projects onto its
+line. Thus a nonzero invariant subspace contains at least one line,
+and permuting the basis vectors supplies all three.
+
+At \(t=1\) any such permutation is the Burau matrix of a braid
+of length at most six, by sorting four letters with adjacent swaps.
+Conjugation by this braid therefore conjugates the first nonzero
+coefficient by the chosen permutation. It preserves every \(\g_dP_4\), since
+these subgroups are characteristic in the normal subgroup \(P_4\)
+of \(B_4\). It preserves the fold kernel and all congruences of
+the Burau matrix to the identity, since these conditions also
+define normal subgroups.
+
+\head{Fibonacci orders}
+Choose a permutation braid \(g\) such that the leading coefficient
+\(Y\) of \(gZg^{-1}\) is independent of \(X\). This is possible
+because the orbit of \(X\) spans \(\mathfrak s\). Use the two-word
+recursion of Elkasapy \cite[\S2]{El} with initial words
+\[
+ A_0=Z,\qquad B_0=gZg^{-1},\qquad
+ A_{i+1}=A_iB_i,\qquad B_{i+1}=A_i^{-1}B_i^{-1}.
+\]
+Every word stays in the fold kernel. Direct multiplication gives
+\(A_{i+2}=[A_i,B_i]=[A_{i+1},A_i^{-1}]\). Write
+\(f_0=f_1=1\), \(f_{i+2}=f_{i+1}+f_i\). We claim that
+\begin{equation}\label{eq:fast-fib}
+\begin{aligned}
+ A_i&\in\g_{8f_i}P_4,\qquad \rho_4(A_i)\equiv I\pmod{30^{f_i}},\\
+ \rho_4(A_i)&= I+h^{8f_i}X_i+O(h^{8f_i+1}),\qquad
+                 0\ne X_i\in\mathfrak s .
+\end{aligned}
+\end{equation}
+At indices zero and one the matrices are \(X_0=X\) and \(X_1=X+Y\),
+which are independent. Using the second commutator expression for
+\(A_{i+2}\), the lower central indices add, the moduli multiply,
+and the leading coefficient at the sum of the two orders is
+\[
+ [X_{i+1},-X_i]_{\rm Lie}=[X_i,X_{i+1}]_{\rm Lie}.
+\]
+Identifying a skew matrix with the map \(v\mapsto u\times v\)
+for its unique vector \(u\), this bracket corresponds to the vector
+cross product. It is nonzero and independent of each of the two
+inputs whenever they are independent. This completes the induction.
+The displayed two-word recursion doubles the maximum word length at
+most, so \(A_i\) has length \(O(2^i)\).
+
+\head{Filling the gaps}
+Write \(q=8r+s\) with \(0\le s<8\), so \(r\ge k\).
+Greedily subtract the largest Fibonacci number at most the current
+remainder, using indices at least one. This gives
+\[
+ r=f_{i_1}+\cdots+f_{i_\ell},\qquad
+ i_\ell\ge1,\qquad i_{j+1}\le i_j-2.
+\]
+Indeed a subtraction of \(f_i\) leaves less than
+\(f_{i+1}-f_i=f_{i-1}\), and the step at \(i=1\) leaves zero.
+
+Start with \(A_{i_\ell}\). For \(j=\ell-1,\ldots,1\), replace
+the current word by its commutator with a permutation conjugate of
+\(A_{i_j}\). Each time choose the conjugate so that its leading
+matrix is independent of the current one, using irreducibility.
+By the same commutator argument as in \eqref{eq:fast-fib},
+the resulting word \(H\) lies in \(\g_{8r}P_4\cap\ker f\), satisfies
+\(\rho_4(H)\equiv I\pmod{30^r}\), and has leading term \(h^{8r}Y_0\)
+with \(0\ne Y_0\in\mathfrak s\).
+
+In this order of assembly the longest word is introduced last.
+The block of index \(i_j\), including its bounded conjugation cost,
+is copied at most \(2^j\) times. Thus the length is at most a
+constant times
+\[
+ \sum_{j=1}^{\ell}2^j2^{i_j}
+ \le 2^{i_1}\sum_{j=1}^{\ell}2^{2-j}
+ \le 4\cdot2^{i_1}.
+\]
+Since \(f_i\ge\varphi^{i-1}\) for \(i\ge1\) by induction and
+\(f_{i_1}\le r\), this is \(O(r^{\alpha_0})\).
+
+\head{Choosing the final trace}
+The functional on \(\mathfrak s\) given by
+\[
+ Y'\longmapsto \tr\!\bigl(\mathcal D^s(Y')R_P\bigr)
+\]
+is nonzero. Indeed its value at \(X=\mathcal D(M_{30})\) is
+\(\tr(\mathcal D^{s+1}(M_{30})R_P)\), which is nonzero by the trace
+table and \(\mathcal D^3=4\mathcal D\). The orbit of \(Y_0\) spans
+\(\mathfrak s\), so we can conjugate \(H\) by one more permutation
+braid to obtain \(H_0\) with leading matrix \(Y'\) on which this
+functional does not vanish. For \(0\le j<s\), set
+\(H_{j+1}=[H_j,\sigma_1^2]\). The coefficient of \(h^q\) in
+\(\rho_4(H_s)-I\) is \(\mathcal D^s(Y')\), with all lower
+coefficients zero. Also \(H_s\in\g_qP_4\cap\ker f\) and
+\(\rho_4(H_s)\equiv I\pmod{30^r}\), hence modulo \(m\).
+
+Since \(H_s\) is pure, \(\widehat{H_sP}\) is a knot.
+Lemma~\ref{lem:ins} gives the finite-type agreement with the unknot.
+Lemma~\ref{lem:trace} gives the congruence and shows that the first
+nonzero coefficient of \(V_K-1\) is
+\(\tfrac32\tr(\mathcal D^s(Y')R_P)\) at order \(q\).
+At most seven final commutators and the fixed closing braid preserve
+the asserted length bound. Taking \(q=8k\) gives the last assertion
+since \(k\le\log_2 m\).
+\end{proof}
+
+\head{Lower bounds}
+For a knot diagram with \(d\) crossings, there are \(2^d\) bracket
+states, each with at most \(d+1\) circles. The sum of absolute
+coefficients from each state is therefore at most \(2^d\).
+If \(V_K-1\ne0\) is divisible by \(m\), this gives
+\[
+ m\le\|V_K-1\|_1\le4^{c(K)}+1.
+\]
+Also \(q(K)\le c(K)+1\) by the sparse-target argument in
+Section~\ref{sec:jets} with \(F=1\). Thus any such knot with
+\(q(K)\ge N\) satisfies
+\[
+ c(K)\ge\max\{N-1,\log_4(m-1)\}.
+\]
+The lower and upper bounds leave a gap in the exponent.
+
+\section{The complexity of derivatives}
+For the rest of the paper use \(A\) for the bracket variable
+and \(A_0\) for its value at the determinant point. The size
+parameter \(N\) below refers to the diagram, independently of
+the orders used in the arithmetic sections.
+
+Kirby's list dated 22 December 1995 \cite[pp.~68--70]{Ki} records
+several conjectures of Przytycka and Przytycki as Problem 1.90.
+Part (1) asks for polynomial-time Taylor truncation of the Jones
+polynomial at \(-1\), with a proposed time bound \(n^{3+2j}\) for
+coefficient \(j\). Part (2) asks whether fixed derivatives are
+tractable at the listed easy points. Parts (3) and (4) ask related
+questions for the two-variable skein and Kauffman polynomials.
+
+Let \(D\) be a nonempty oriented link diagram with \(n\) crossings, \(w(D)\) its writhe,
+and \(V_D(t)\) the Jones polynomial with unknot value one. Use
+\[
+ t=A^{-4},\qquad x=A^{-2},\qquad \delta=-A^2-A^{-2},\qquad
+ V_D(t)=(-A^3)^{-w(D)}\langle D\rangle ,
+\]
+with the bracket of one circle equal to one. Fix a branch of \(x\)
+for links. We measure size by \(N=1+n+\ell\), where \(\ell\) is the
+number of components. In particular \(N=O(n+1)\) for bounded \(\ell\).
+
+We take as input a plane diagram with its cyclic edge orders,
+overpasses and oriented components. We count crossingless circles
+separately. We use the standard bit model with algebraic outputs given by
+rational coordinates in a specified basis of a fixed number field.
+An arithmetic operation counts an addition, subtraction,
+multiplication or division in that field. The notation
+\(\widetilde O\) suppresses logarithmic factors.
+The class \(\FP\) denotes deterministic polynomial-time functions, and \(\hard\) consists of counts of accepting paths of
+polynomial-time nondeterministic machines. A polynomial-time Turing
+reduction uses an exact oracle, possibly several times, to compute
+the required output in polynomial time. Hardness means that every
+such counting function reduces to the indicated evaluation.
+
+\begin{theorem}\label{easy}
+For every fixed \(j\ge0\), all coefficients through order \(j\)
+at \(t=-1\) can be computed in \(O_j(N^3+N^j)\) arithmetic
+operations over a fixed number field and in polynomial bit time.
+For \(j\ge1\) a bit bound is
+\(\widetilde O_j(N^4+N^{j+1})\).
+\end{theorem}
+
+\begin{theorem}\label{hard}
+Let \(\omega=e^{2\pi\ii/3}\). For each fixed integer \(j\ge1\),
+computing \(V_D^{(j)}(\omega)\) exactly is \(\hard\)-hard under
+polynomial-time Turing reductions, even when \(D\) is an alternating
+diagram of a single knot in the \(4\)-move class of \(U\). The same holds at \(\bar\omega\).
+\end{theorem}
+
+The comparison with \(n^{3+2j}\) in (1)(b) uses the arithmetic model,
+as in the determinant example in the problem. For \(j\ge1\) even the
+displayed bit bound is below that exponent. At \(j=0\) we assert a
+cubic arithmetic bound and polynomial bit time. The hardness statement
+is unconditional. Excluding a polynomial-time algorithm from it
+requires \(\FP\ne\hard\) for nonnegative integer functions, as usual for exact counting problems.
+We do not claim a classification at every root in part (2).
+
+\head{Where the finite expansion enters}
+In the coordinates of Section~\ref{basis} the Laurent
+ring in \(x\) is free on \(1,x\) over \(\Z[p]\), \(p=x-x^{-1}\).
+At \(t=-1\) the useful variable is the rotated coordinate
+\[
+ X=-\ii x,\qquad p_-=X-X^{-1}=-\ii(x+x^{-1})=\ii\delta,
+ \qquad X^2=-t .
+\]
+The same monic relation \(X^2=p_-X+1\) gives a free module after
+adjoining \(\ii\). For knots,
+\begin{equation}\label{trans}
+ V_K(t)=\sum_{r\ge0}d_r X^{r\bmod2}p_-^r
+       =\sum_{r\ge0}d_r(-t)^{-\lfloor r/2\rfloor}(-t-1)^r ,
+ \qquad d_r\in\Z .
+\end{equation}
+Indeed apply the ordinary two-term basis to the Laurent polynomial
+\(V_K(-X^2)\) and use the simultaneous sign change of \(X,p_-\).
+The bracket of an \(n\)-crossing knot has normalized \(A\)-exponents
+of absolute value at most \(6n\) by the state formula. Thus the sum
+ends by \(3n\), since each multiplication by \(X^{\pm1}\) raises the
+\(p_-\)-degree by at most one. Conversion to the Taylor coefficients
+at \(-1\) is triangular with diagonal \((-1)^r\).
+
+The \(d_r\) are coordinates centered at the determinant point.
+We make no assertion that they have Vassiliev order \(r\).
+The essential algorithmic observation is that the error in the
+four-port planar matching identity for a crossing is a unit times
+\(p_-\). This supplies a second finite expansion with local terms that
+are efficient to evaluate. At the cube root it is the identity
+\(p^2+4=t+2+t^{-1}\) that identifies the relevant graph parameter.
+
+
+\section{A finite expansion at the determinant point}\label{sec:tensor}
+
+\subsection{A two-state convention without division by the loop value}
+
+Assume the link is nonempty. If \(n=0\) its polynomial is
+\(\delta^{\ell-1}\). Otherwise set aside the \(r\) components with
+no crossings. They contribute a factor \(\delta^r\) which we restore
+after the calculation. In the remaining projection put a mark on
+one edge incident to the unbounded face. We shall make the state circle
+through the mark contribute one, even when \(\delta=0\).
+
+Use a small box at each crossing with ports at top left, top right,
+bottom right and bottom left, in that clockwise order. Strands are
+vertical near the ports. At the mark use a straight vertical strand
+with the exterior on the right when going up. The choice of vertical
+direction at the mark can be made before fitting the crossing boxes.
+These conventions describe a drawing for purposes of the proof.
+We explain below how to work just with the plane graph.
+
+Put \(s=\ii A\). Assign a bit to each end of each wire, splitting
+the marked edge at the mark. For a smooth arc traversed from one
+vertical end to the other, let \(u=1\) for an upward start and
+\(u=-1\) for a downward start. Write \(k\) for the signed change of
+tangent angle in units of \(\pi\), positive counterclockwise.
+Give the arc the two-port tensor
+\[
+ T_{u,k}(b,c)=
+ \begin{cases}
+ s^{-u(-1)^b k},&c\equiv b+k\pmod 2,\\
+ 0,&\text{otherwise}.
+ \end{cases}
+\]
+Here the tangent angle is lifted continuously along the arc.
+Reversal changes \((u,k)\) to \((-u(-1)^k,-k)\) and exchanges the
+bits, preserving the weight. Along a concatenation the sign
+\(u(-1)^b\) is unchanged. Thus summing over shared bits adds the
+turns in the exponent.
+
+In a box, straight arcs have the identity tensor. Both the upper
+and the lower pair of a cup-cap smoothing have tensor
+\[
+ C=\begin{pmatrix}0&s\\s^{-1}&0\end{pmatrix}
+\]
+when read from left to right. Indeed the upper arc starts down
+and turns by \(\pi\), and the lower arc starts up and turns by
+\(-\pi\). At the mark require both bits to be zero and multiply
+by \(s^2\). After smoothing all crossings, each simple closed
+curve turns by \(2\pi\) or \(-2\pi\). The two choices of starting
+bit give the sum \(s^2+s^{-2}=\delta\) on an unmarked circle.
+The exterior face still meets the right side of the mark after
+any smoothing, since a path from that side to infinity can be
+chosen away from the crossing boxes. The marked circle, followed
+upwards from the mark, turns by
+\(2\pi\) since its exterior is on the right. Its weight is
+\(s^{-2}\) before the factor \(s^2\). This proves the claimed
+normalization by direct contraction.
+
+For the through and cup-cap smoothings take the bracket weights
+\((a,b)=(A,A^{-1})\) or the reverse as appropriate. Using clockwise
+port order, the crossing tensor \(F\) has entries
+\begin{equation}\label{gate}
+\begin{aligned}
+ F_{0000}=F_{1111}&=a,& F_{0101}=F_{1010}&=b,\\
+ F_{0110}&=a+bs^2,& F_{1001}&=a+bs^{-2},
+\end{aligned}
+\end{equation}
+with all others zero. In particular one of the last two entries
+is identically zero. At \(A_0=e^{-\pi\ii/4}\) the other equals
+\(2a\). For the opposite branch of the link variable one can use
+\(\bar A_0\) throughout.
+
+\subsection{Finding the wire turns from the embedding}
+
+The following construction avoids any dependence on the number of
+bends in a drawing. Work separately in each connected component of
+the plane projection. Choose a direction on every wire. Its port
+directions prescribe the parity of \(k\), since its last direction
+is \(u(-1)^k\). Traverse each face boundary with the face on the
+left, adding \(k\) for a forward traversal of a wire and \(-k\) for
+a backward one. At a crossing the boundary goes from an incoming
+port to the next port clockwise. Add one for a corner joining the
+two upper or the two lower ports and zero for a side corner.
+At the mark add zero. The sum must be \(2\) on bounded faces and
+\(-2\) on the exterior face. Indeed the boundary curves of a thin
+regular neighborhood, rounded at the corners, are simple closed
+curves with precisely these turns. A wire used in both directions
+is counted twice with opposite signs.
+
+Start with the values zero or one having the prescribed parities.
+Every discrepancy in the face equations is even, since the turns
+of a drawing solve them. Their sum is zero, since every change of
+a wire turn cancels in the sum. Choose a spanning tree of the plane
+dual rooted at the exterior face. Starting at the leaves, correct
+each nonroot face by adding the required even integer, with the
+appropriate sign, to the wire separating it from its parent.
+Only the equation at the parent is then affected. This solves the
+system. The sum of the initial absolute discrepancies is \(O(N)\),
+so the resulting wire turns are \(O(N)\) in absolute value.
+
+These turns need not be realized by a new drawing. Their differences
+from the geometric turns sum to zero on each face, hence around each
+simple cycle by addition of the enclosed face equations, and on
+every closed walk by decomposition into cycles and backtracks.
+Each state circle follows just such a walk, with the turns inside
+the boxes unchanged. Its total weight is therefore correct. This
+gives \(O(N)\) tensors using only the cyclic orders, crossing data
+and face incidences. The construction also works for loops and
+multiple edges.
+
+\subsection{An explicit matching representation}
+
+In a weighted plane graph with specified boundary vertices called
+ports, the value of a bit string is the sum of products of edge
+weights in perfect matchings after deleting the ports with bit one.
+Such a port is reserved for an external match. A unit edge between
+ports of two graphs contracts their bits by equality. A path of two
+unit edges contracts by inequality, since its middle vertex matches
+exactly one end. Adding a new port by a unit edge to an old port
+therefore complements that bit. We use these elementary instances
+of the planar matching construction of \cite[\S\S2,5]{CG}.
+
+For \eqref{gate} the difference
+\[
+ F_{1100}F_{0011}-F_{1010}F_{0101}+F_{1001}F_{0110}
+                   -F_{0000}F_{1111}
+ =ab(s^2+s^{-2})=\delta
+\]
+vanishes at \(A_0\). Here is the corresponding graph explicitly.
+In this paragraph evaluate at \(A_0\). Let \(\beta\) be the index
+in \(\{0110,1001\}\) with value \(2a\), and define
+\(H(\tau)=F(\tau\oplus\beta)/(2a)\) by bitwise addition modulo two.
+Then \(H(0000)=1\). Its two opposite-pair entries, its four-bit
+entry and all its odd entries vanish. The consecutive-pair entries
+\(h_{ij}=H(e_i+e_j)\) satisfy
+\[
+ h_{12}h_{34}+h_{23}h_{41}=\frac{a^2+b^2}{(2a)^2}=0.
+\]
+Draw a square with these weights and attach a port to each corner by
+a unit edge. Each retained port must cover its corner. The deleted
+ports select precisely the corners to match on the square. In the
+four-deletion case the two matching weights cancel by the displayed
+identity. This realizes \(H\). Complement the two bits indicated by
+\(\beta\) and restore the scalar \(2a\).
+
+For a diagonal wire tensor with entries \(z_0,z_1\ne0\), attach
+two ports by unit edges to the ends of an edge of weight \(z_1/z_0\)
+and use scalar \(z_0\). One complement handles an antidiagonal tensor.
+A port joined to a private leaf pins its bit to zero. Glue the
+graphs in the prescribed cyclic orders, using a connecting edge
+for every shared bit after the local complements. This gives a
+plane graph \(\Gamma\) with \(O(N)\) vertices and edges. Up to the
+known scalars its perfect matching sum realizes the contraction
+at \(A_0\). More precisely, the contribution with a prescribed
+assignment of logical bits is obtained by requiring the corresponding
+connecting edges to be present for ones and absent for zeros. All
+internal matching sums, including the cancellation on a square,
+are still performed.
+
+\subsection{Boolean expansion of the perturbation}
+
+Put \(y=A/A_0\), so \(t=-y^{-4}\). Let \(\mathcal V\) index the
+tensors including pins and the zero-port factor \(s^2(-A^3)^{-w(D)}\).
+For each local bit string the tensor entry is either identically
+zero or nonzero at \(A_0\), by \eqref{gate} and the wire formula.
+On the support form the ratio
+\[
+ R_v(y,b)=T_v(A_0y,b)/T_v(A_0,b),
+\]
+extending it by one off the support. Since \(R_v(1,b)=1\), write
+\(R_v=1+(y-1)U_v\) with \(U_v\) Laurent in \(y\).
+If \(B(b)\) is the product of all base entries for the global bit
+assignment \(b\), and \(b_v\) its restriction at \(v\), we obtain
+\begin{equation}\label{local}
+ V_D(-y^{-4})=\delta(A_0y)^r
+ \sum_{S\subseteq\mathcal V}(y-1)^{|S|}
+ \sum_b B(b)\prod_{v\in S} U_v(y,b_v).
+\end{equation}
+The factor for crossingless circles stays outside the ratios.
+
+Only \(|S|\le j\) contributes through order \(j\). Each function of
+at most four bits is a multilinear polynomial on the Boolean cube.
+Indeed the indicators of individual strings are products of \(b_i\)
+and \(1-b_i\). Expand and use \(b_i^2=b_i\). Each of the
+\(O_j(N^j)\) resulting terms needs a sum of base weights with at
+most \(4j\) specified bits forced to one. By the matching construction
+it suffices to force that many connecting edges in the same graph.
+Repeated edges need be forced only once, and distinct forced edges
+with a common endpoint give zero.
+
+\section{Computing the coefficients}
+
+\subsection{The orientation and its sign}
+
+We give the planar Pfaffian argument to keep track of signs under
+these constraints. Number the vertices. The Pfaffian of an even
+skew matrix is the sum over pairings of the product of the entries
+\(M_{i_1j_1}\cdots M_{i_hj_h}\) times the sign of the list
+\((i_1,j_1,\ldots,i_h,j_h)\). The order of pairs and the orientation
+of each pair do not affect its term. The empty Pfaffian is one.
+
+Orient each connected component of \(\Gamma\) so that each bounded
+face has an odd number of edges pointing along its clockwise walk.
+Starting with any orientation, one can impose the parities in the
+same leaf-to-root order of a dual tree as above, reversing a parent
+edge when necessary. A bridge contributes once to the clockwise
+count on its incident face. Let \(M_{ij}\) be the sum of the weights
+of edges directed from \(i\) to \(j\) minus the reverse sum.
+An odd component precludes a perfect matching, in which case all
+required sums vanish.
+
+All matchings in \(\pf M\) have the same combinatorial sign.
+Indeed the symmetric difference of two matchings is a union of disjoint
+alternating even cycles. For one such cycle let \(v\) be its number
+of interior vertices in the component, \(e\) the number of edges
+strictly inside apart from possible endpoints, and \(f\) the number
+of enclosed faces. The interior vertices are matched among themselves,
+so \(v\) is even. Euler's formula gives \(f=e-v+1\).
+Adding the face parities shows that the clockwise edge count on
+the cycle is \(f-e\equiv1\pmod2\). In cyclic order the two lists of
+matched pairs differ by a cyclic shift of one position, with sign
+\(-1\). The product of orientation signs also changes by \(-1\)
+because an odd number of its edges face against the traversal.
+Thus switching
+the matching on the cycle preserves its sign. This includes a cycle
+of two parallel edges.
+
+Compute the common sign \(\epsilon\) by a second Pfaffian using
+the same orientations and replacing every weight by one. Its
+integer value is \(\epsilon\) times the number of perfect matchings,
+so zero means there are none. For disjoint forced edges, list their
+ordered endpoint pairs first and then the other vertices in increasing
+order. Let \(D\) be the set of listed endpoints of the forced edges
+and \(\sigma\) the sign of that permutation. The forced sum is
+\[
+ \epsilon\,\sigma
+ \left(\prod_{\text{forced edges}} \text{signed edge weight}\right)
+ \pf M_{\bar D,\bar D},
+\]
+where each sign in the product refers to the chosen endpoint order.
+This follows by restricting the original expansion, so no orientation
+condition on the punctured graph is needed. The permutation sign
+uses only the selected positions, by counting how many preceding
+vertices each selected vertex must pass.
+
+\subsection{Small complementary minors, including singular matrices}
+
+\begin{lemma}\label{minor}
+Let \(M\) be a skew-symmetric matrix of even size \(m\) over a field
+of characteristic different from two. After \(O(m^3)\) field
+operations, each query \(\pf M_{\bar D,\bar D}\) with \(|D|\le b\)
+even costs \(O_b(1)\) operations. No invertibility is required.
+\end{lemma}
+
+\begin{proof}
+For a change of basis \(P\), the identity
+\(\pf(P^{\mathsf T}MP)=\det(P)\pf M\) follows by alternating
+multilinearity in the columns of \(P\). In particular, for an
+invertible leading skew block \(H\) one has
+\[
+ \pf\begin{pmatrix}H&B\\-B^{\mathsf T}&C\end{pmatrix}
+   =\pf H\,\pf(C+B^{\mathsf T}H^{-1}B).
+\]
+Indeed the block upper triangular basis change with identity diagonal
+and upper right block \(-H^{-1}B\) makes the matrix block diagonal.
+
+Bring any nonzero off-diagonal entry and its transpose to the first
+two positions by a simultaneous permutation and eliminate that
+two-by-two block. Continue on the Schur complement until it is zero.
+Each step removes two dimensions of rank. The original principal
+block \(H\) on the pivot indices is invertible, since eliminating
+within it uses precisely the same pivots. Record the sign \(\pi\)
+of the resulting order, the positions of all original indices, and
+the arrays \(\pf H,H^{-1},H^{-1}B\). Here \(B,C\) are the other
+blocks in the permuted original matrix. Elimination costs \(O(m^3)\)
+operations and gives \(C+B^{\mathsf T}H^{-1}B=0\). Empty blocks are
+allowed.
+
+Let \(d=|D|\) and \(\nu=m-\operatorname{rank}M\). If \(\nu>d\)
+the queried matrix is singular and its Pfaffian is zero by the
+same elimination. Otherwise let \(E\) have columns the coordinate
+vectors of \(D\) in increasing order, and border the original matrix by
+\[
+ L=\begin{pmatrix} M&E\\-E^{\mathsf T}&0\end{pmatrix}.
+\]
+Each new index must pair with its designated old index. Listing
+these old-new pairs first, in column order, and then the remaining
+old indices in order has sign \(\eta\), computable from \(D\) in
+\(O_b(1)\) time. Hence \(\pf L=\eta\pf M_{\bar D,\bar D}\).
+Permute just the old indices into pivot order and write the resulting
+row blocks of \(E\) as \(E_1,E_2\). The block formula gives
+\[
+ \pf M_{\bar D,\bar D}=\eta\pi\,\pf H\,
+ \pf\begin{pmatrix}
+  0 & W\\
+  -W^{\mathsf T} & E_1^{\mathsf T}H^{-1}E_1
+ \end{pmatrix},
+ \qquad W=E_2-(H^{-1}B)^{\mathsf T}E_1 .
+\]
+This last Pfaffian has size \(\nu+d\le2b\). Since each column of
+the permuted \(E\) is a unit vector, the required entries are table
+lookups and signs. The sign \(\pi\) is fixed for all queries.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{easy}]
+Apply Lemma~\ref{minor} with \(b=8j\) to \eqref{local}. Each local
+ratio through degree \(j\) at \(y=1\) is found by the binomial
+formula in \(O_j(1)\) field operations. The exponents are \(O(N)\)
+and base powers of \(A_0\) depend only on the exponent modulo eight.
+Precompute the overall scalar in the matching representation once.
+Truncated products per query have bounded size for fixed \(j\).
+The factor \(\delta(A_0 y)^r\) can be included by repeated truncated
+multiplication. The change \(t+1=1-y^{-4}\) has linear coefficient
+four at \(y=1\), so triangular conversion costs \(O_j(1)\) further
+operations. This proves the arithmetic bound over \(\Q(A_0)\).
+
+\head{Integer sizes}
+The desired coefficients in \(y-1\) are in \(\Z[A_0]\) and have
+\(O_j(N)\) bits in the basis \(1,A_0,A_0^2,A_0^3\). There are \(2^n\)
+bracket states, each with at most \(n+\ell\) circles, as each
+smoothing changes the number of components by at most one. Expanding
+the loop factors gives coefficient norm at most \(2^{2n+\ell}\)
+and normalized exponents of absolute value at most \(6n+2\ell\).
+Substitution of \(A=A_0y\) therefore costs at most an additional
+factor \((6n+2\ell+j+1)^j\) in the coefficient bound. The all-ones
+Pfaffian has absolute value at most \(2^{|E(\Gamma)|}\). These
+bounds also suffice if we defer the common sign correction until
+after integer reconstruction.
+
+\head{Modular computation}
+Use odd primes up to \(L=O_j(N)\) whose product exceeds twice both
+bounds. Such a cutoff follows directly from
+\(\binom{2a}{a}\ge 4^a/(2a+1)\). In this binomial coefficient the
+valuation at \(p\) is at most \(\lfloor\log_p(2a)\rfloor\), by
+counting multiples of \(p^i\) in the factorials. Prime powers beyond
+the first thus contribute at most \(\sqrt{2a}\log(2a)\) to its
+logarithm. Consequently the product of the odd primes up to \(2a\)
+grows at least exponentially in \(a\).
+
+For each prime \(p\) work in \(\mathbb F_{p^2}\). The polynomial
+\(X^4+1\) splits there with distinct roots since \(8\mid p^2-1\).
+A quadratic nonresidue for constructing the field can be found by
+listing the squares, and the four roots by testing all field elements
+in \(\widetilde O(p^2)\) bit operations. Evaluate separately at all
+four roots, with \(\ii=A_0^{-2}\) for the specified branch, and
+interpolate the degree-at-most-three representative modulo \(p\).
+The conjugate branch may instead be obtained by conjugating the
+output. All local denominators at the base point are units at odd
+primes. Compute binomial coefficients of integer exponents as
+integers before reduction, even when \(p\le j\). A change in rank
+modulo \(p\) causes no problem, since the pivots are chosen afresh.
+Compute the all-ones Pfaffian modulo each prime as well, without
+using its residue to decide whether matchings exist.
+
+Each prime takes \(O_j(N^3+N^j)\) operations on numbers of
+\(O_j(\log(N+1))\) bits, apart from the field setup just described.
+Ordinary Chinese remaindering on \(O_j(N)\) primes recovers the
+signed integer coordinates and the all-ones Pfaffian. The sign
+correction and triangular conversion now take place in characteristic
+zero. Even with schoolbook integer arithmetic for reconstruction
+the total bit cost is \(\widetilde O_j(N^4+N^{j+1})\).
+\end{proof}
+
+\section{A derivative that counts components}\label{sec:components}
+
+Let \(G\) be a connected loopless plane multigraph with \(v\) vertices
+and \(m\ge1\) edges. Put a crossing at the middle of each edge and
+connect consecutive crossings around each vertex. Color the vertex
+regions black. At every crossing choose the overpass so that the
+\(A\)-smoothing joins the two black regions. The resulting medial
+diagram \(D\) is alternating. Indeed, when moving out of a crossing,
+the color on the left distinguishes an overpass from an underpass,
+with the same rule at every crossing. Along the intervening arc that
+color is constant, and reversing the direction at the next endpoint
+interchanges left and right. Orient the components and compute the
+writhe \(w\) by traversal.
+
+For \(F\subseteq E(G)\), let \(k(F)\) count the components of the
+spanning subgraph with edges \(F\), including isolated vertices.
+Use the \(A\)-smoothing on \(F\) and the other smoothing elsewhere.
+The state circles are the boundary of a regular neighborhood of this
+subgraph in the sphere. Its Euler characteristic is \(v-|F|\), and
+each component has genus zero. The number of circles is therefore
+\(2k(F)-v+|F|\). The corresponding term of the bracket is
+\[
+ A^{2|F|-m}\delta^{2k(F)-v+|F|-1}.
+\]
+Put
+\[
+ q=\delta^2=t+2+t^{-1},\qquad z=A^2\delta=-1-t^{-1},\qquad
+ r=\frac{z}{1+z}=1+t .
+\]
+Summing the terms and extracting the common factors gives
+\begin{align}
+ V_D(t)&=C_D(t)\,\Phi_G(q(t),r(t)),\label{state}\\
+ C_D(t)&=(-A^3)^{-w} A^{-m}\delta^{-v-1}(1+z)^m,\nonumber\\
+ \Phi_G(q,r)&=\sum_{F\subseteq E(G)}q^{k(F)}
+                    r^{|F|}(1-r)^{m-|F|}.\nonumber
+\end{align}
+
+Take \(\omega=e^{2\pi\ii/3}\), \(\zeta=1+\omega=e^{\pi\ii/3}\),
+and the local branch \(A(\omega)=e^{-\pi\ii/6}\). Then \(C_D\) is
+regular and nonzero, \(q(\omega)=1\), \(r(\omega)=\zeta\) and
+\(q'(\omega)=1-\omega^{-2}\ne0\).
+As \(\Phi_G(1,r)=1\) identically, its \(r\)-derivative vanishes
+there. Define the component polynomial
+\[
+ \kappa_G(r)=\sum_{F\subseteq E(G)} k(F)r^{|F|}(1-r)^{m-|F|}.
+\]
+Differentiation of \eqref{state} gives
+\begin{equation}\label{component}
+ \boxed{\displaystyle
+ \kappa_G(\zeta)=
+ \frac{V'_D(\omega)-C'_D(\omega)}
+ {C_D(\omega)(1-\omega^{-2})}.}
+\end{equation}
+In particular the value at the root gives only \(C_D(\omega)\), while
+the first derivative recovers the component polynomial at \(\zeta\).
+Both prefactors are computable in the fixed field
+\(\Q(e^{\pi\ii/6})\) using \(A'/A=-1/(4t)\).
+
+For separate edge parameters \(r_e\) the same notation denotes the
+sum with weights \(\prod_{e\in F}r_e\prod_{e\notin F}(1-r_e)\).
+For independent edges with retention probabilities in \([0,1]\)
+this is the expected number of components. Below we use probabilistic
+language also for complex parameters. Each resulting identity holds
+on the real probability cube and hence as a polynomial identity.
+
+\begin{lemma}\label{odd}
+The medial diagram is a knot if and only if the number of spanning
+trees of \(G\) is odd.
+\end{lemma}
+\begin{proof}
+At \(t=-1\) take \(A_0=e^{-\pi\ii/4}\). In the unfactored bracket
+only states with one circle survive. The circle count is \(k(F)\)
+plus the cycle rank \(|F|-v+k(F)\), so those states are precisely
+the spanning trees. Each has \(|F|=v-1\). Thus \(V_D(-1)\) equals
+the tree count times the same unit
+\((-A_0^3)^{-w}A_0^{2(v-1)-m}\).
+In \(\Z[A_0]/(1-A_0)\cong\mathbb F_2\) this unit becomes one.
+The normalized bracket in the same quotient is its value at \(A=1\)
+reduced modulo two. At \(A=1\) a crossing change preserves the bracket
+and changes the writhe by two, leaving the normalization unchanged.
+Reduction to an unlink therefore gives \((-2)^{\ell-1}\) for a link
+with \(\ell\) components. Its residue is one precisely for a knot.
+\end{proof}
+
+\section{Hardness on a single alternating component}
+
+\subsection{Two-terminal replacements}
+A network \(H\) here is a connected graph drawn in a disk with two
+distinct terminals on the boundary. Give each edge parameter
+\(\zeta\). Write \(u_H\) for the probability that the terminals are
+connected, and \(h_H\) for the expected number of components meeting
+neither terminal. Let \(T_H\) count spanning trees and \(F_H\) count
+spanning forests with exactly two components separating the terminals.
+A single edge gives \((u,h,T,F)=(\zeta,0,1,1)\).
+
+Append an edge in series by the operation \(S\), or add a parallel
+edge between the current terminals by \(P\). In terms of the old
+values the updates are
+\[
+\begin{array}{@{}ccccc@{}}
+\toprule
+ &u'&h'&T'&F'\\
+\midrule
+ S &\zeta u&h+(1-u)(1-\zeta)&T&F+T\\
+ P &1-(1-u)(1-\zeta)&h&T+F&F\\
+\bottomrule
+\end{array}
+\]
+Indeed the old terminal made internal by \(S\) contributes a new
+internal component exactly when both connections fail. For \(S\) a
+tree must include the new edge, and a separating forest can omit it
+only if the old network is in a tree state. For \(P\) a separating
+forest must omit the new edge, and a tree using it requires an old
+separating forest.
+
+Fix \(L\in\{2,4\}\). Begin \(H_0^T\) with a path of \(L\) edges
+and \(H_0^F\) with \(L\) parallel edges. To obtain \(H_i^T,H_j^F\)
+apply \(i,j\) rounds, respectively, of \(L\) series additions followed
+by \(L\) parallel additions. Write
+\[
+ \alpha=\zeta^L,\qquad \beta=1-\zeta^{-L}.
+\]
+Since \(1-\zeta=\zeta^{-1}\), a round sends \(u\) to
+\(1-(1-\zeta^L u)\zeta^{-L}=u+\beta\). Each of \(S^L,P^L\)
+preserves the pair \((T,F)\) modulo two. The path has counts
+\((1,L)\) and the parallel bundle has counts \((L,1)\). Thus
+\begin{equation}\label{grid}
+\begin{array}{@{}ccc@{}}
+\toprule
+\text{Network}&u&(T,F)\bmod 2\\
+\midrule
+ H_i^T&\alpha+i\beta&(1,0)\\
+ H_j^F&\beta+j\beta&(0,1)\\
+\bottomrule
+\end{array}
+\end{equation}
+Here \(\beta\ne0\) for either choice of \(L\). When \(L=2\),
+\((\alpha,\beta)=(\omega,2+\omega)\).
+
+Choose a spanning tree \(B\) of \(G\) and put \(b=|B|\).
+Replace each tree edge by \(H_i^T\) and each remaining edge by
+\(H_j^F\), placing each network in its own edge neighborhood.
+Write \(G_{ij}\) for the result. More generally, for any such
+replacement with networks \(H_e\), the number of spanning trees is
+\[
+ \sum_{B'\text{ spanning tree of }G}
+     \prod_{e\in B'}T_{H_e}\prod_{e\notin B'}F_{H_e}.
+\]
+In fact a spanning tree restricts to an acyclic subgraph of each
+network in which every component meets a terminal. The networks
+connecting their terminals therefore project to a connected acyclic
+spanning subgraph of \(G\). Conversely a tree of \(G\) with these
+local choices lifts to a spanning tree, since the separating forests
+only attach branches to it. For \(G_{ij}\), exactly \(B'=B\)
+contributes an odd integer. Lemma~\ref{odd} makes every query an
+alternating knot.
+
+\begin{lemma}\label{move-medial}
+For \(L=4\) the queries are \(4\)-move equivalent to the unknot.
+The diagrams come with an explicit sequence of such moves.
+\end{lemma}
+\begin{proof}
+Use an edge rectangle with the two black vertex regions at its left
+and right ends. A path of four edges has three internal degree-two
+vertices. The corresponding black regions are three consecutive
+bigons of the medial diagram. Their boundaries form the two strands
+of a horizontal four-crossing twist. In a parallel bundle of four
+edges, the three intervening faces give the white bigons of a vertical
+four-crossing twist. In either case the crossings are successive
+half-twists of the same handedness, since the diagram alternates.
+Deleting them in the path case leaves two horizontal arcs, joining
+the black end regions across the rectangle. In the parallel case
+it leaves two vertical arcs, separating the black end regions.
+These are exactly the two smoothing choices, respectively inclusion
+and omission of the edge in the black subgraph.
+
+In the network construction put every appended path in a new strip
+on the terminal side, and every new parallel bundle in an empty
+strip along the boundary. Undo the rounds from last to first.
+Removing the four parallel twists deletes the entire new bundle.
+Removing the four series twists identifies the new terminal with
+the old one. Both operations leave the previous medial tangle
+unchanged up to isotopy relative to its ports, since the strips
+contain only the added crossings. Finally the two initial networks
+reduce to their respective smoothings. The resulting diagram bounds
+a regular neighborhood of \(B\), a disk, and is a single crossingless
+circle.
+\end{proof}
+
+Let \(\kappa_G(u,v')\) give edges of \(B\) parameter \(u\) and
+the complement parameter \(v'\). Components of a replacement graph
+that meet original vertices are counted by the graph on those vertices
+in which an edge is retained precisely when its network connects.
+Distinct networks have independent terminal connections. All remaining
+components are internal to individual networks. Linearity of expectation
+gives
+\begin{equation}\label{internal}
+ \kappa_{G_{ij}}(\zeta)
+ =b h_{H_i^T}+(m-b)h_{H_j^F}
+       +\kappa_G(\alpha+i\beta,\beta+j\beta).
+\end{equation}
+This does not require independence between the internal component
+count and the connection event in the same network.
+
+\subsection{Recovering reliability}
+By \eqref{component} and \eqref{internal}, a first-derivative oracle
+gives the values of \(\kappa_G(u,v')\) on the rectangular grid
+\(0\le i\le b\), \(0\le j\le m-b\). The coordinates in each
+variable are distinct. The bidegree is at most \((b,m-b)\), so
+successive univariate interpolation gives
+\(\kappa_G(1/2,1/2)=\kappa_G(1/2)\).
+There are \(O((m+1)^2)\) queries, each on \(O((m+1)^2)\) crossings.
+
+All operations have polynomial bit complexity. The grid coordinates
+have \(O(\log(m+1))\) bits in a fixed integral basis. The products
+in each Lagrange weight have \(O(m\log(m+1))\) bits before division.
+A network of \(M\) edges has \(u,h\) given by sums of at most \(2^M\)
+roots of unity with multipliers at most \(M+1\), since both
+\(\zeta\) and \(1-\zeta\) are roots of unity. The normalized bracket
+on \(M\) crossings expands into at most \(2^{O(M)}\) signed monomials
+of exponent \(O(M)\) for a knot. At a fixed root of unity any fixed
+derivative has \(O_j(M+1)\) bits. These bounds and the polynomial
+number of terms also bound the cost of exact summation, even using
+the product of the denominators as a common denominator.
+
+For distinct cofacial vertices \(s,t\) of \(G\), let \(G+e\) add
+an edge between them in the common face. Parallel edges are allowed.
+Write \(R_{st}(G;1/2)\) for the probability that the terminals are
+connected under independent fair edge retention. The extra edge
+reduces the component count by one precisely when it is present
+and the terminals were disconnected. Thus
+\[
+ R_{st}(G;1/2)=
+ 1-2\bigl(\kappa_G(1/2)-\kappa_{G+e}(1/2)\bigr).
+\]
+
+We use Provan's \(\hard\)-hardness theorem for undirected
+source--sink planar reliability \cite{Provan}. Here source--sink
+planarity means that the two specified vertices can be put on one
+face. If the embedding is absent, embed the graph with the extra
+edge first \cite{Embed}, then remove that edge. Multiple edges can
+be subdivided for the embedding step. Loops can be discarded.
+Disconnected instances either have reliability zero or reduce to
+the component containing both terminals.
+
+To see directly that fair retention suffices even if rational
+probabilities are supplied, let \(D_0\) be the product of their
+denominators. Approximate each probability to within \(1/(3mD_0)\)
+by a dyadic strictly between zero and one with odd numerator.
+This requires \(O(\log(mD_0+1))\) bits. Starting with a fair edge,
+the maps \(u\mapsto u/2\) and \(u\mapsto(1+u)/2\) prepend a zero
+or one to its binary fraction. Read the desired fraction from
+right to left starting at its last one, appending fair edges in
+series or parallel. This preserves the embedding. Coupling each
+old and new edge event by the same uniform random variable bounds
+the change of reliability by the sum of the errors, at most
+\(1/(3D_0)\). The original reliability times \(D_0\) is an integer,
+so rounding recovers it exactly. This proves Theorem~\ref{hard}
+for order one, with the additional restriction of
+Lemma~\ref{move-medial}.
+
+\subsection{One derivative query for a reliability instance}
+
+The grid uses quadratically many queries on diagrams of quadratic
+size. A larger diagram allows the same information needed for a
+reliability instance to be read from one value.
+
+\begin{prop}\label{single-query}
+For a connected plane graph with \(m\ge1\) edges and two distinct
+cofacial terminals, fair two-terminal reliability reduces in polynomial
+time to a single exact first derivative at \(\omega\) on an alternating
+knot with \(O(m^3)\) crossings in the \(4\)-move class of the unknot.
+\end{prop}
+\begin{proof}
+Use \(L=4\). The twelve-edge network \(H_1^T\) has
+\(u=\alpha+\beta=2\zeta^{-1}\). In its construction interchange
+series and parallel at every step to get another network \(J\).
+Its effective parameter is \(1-\overline u=1-2\zeta\).
+Indeed the involution \(u\mapsto1-\overline u\) fixes \(\zeta\)
+and interchanges the two update rules. Interchanging the rules
+also exchanges the two tree parities and interchanges the two
+smoothings in Lemma~\ref{move-medial}.
+
+For a positive multiple \(d\) of six, \(d\) copies of \(H_1^T\)
+in series give parameter \(2^d\). The same number of copies of
+\(J\) in parallel give parameter \(1-2^d\). The former reduces to
+the joining smoothing, the latter to the separating smoothing.
+Indeed, after the moves inside the individual copies, the horizontal
+arcs concatenate in the series strip and the vertical arcs concatenate
+in the parallel strip, creating no extra circle.
+Internal component counts are computable along these compositions.
+For two networks of parameters \(u_1,u_2\), parallel composition adds
+their internal expectations. Series composition adds those expectations
+and \((1-u_1)(1-u_2)\) for the junction.
+
+Keep the spanning tree \(B\) of \(G\) and the added edge \(e\).
+Set \(c=m-b\). In \(G+e\) let \(H(x,y,z)\) be the component
+polynomial with parameter \(x\) on \(B\), \(1-y\) on the other
+edges of \(G\), and \(1-z\) on \(e\). Its degrees are at most
+\(b,c,1\) and its coefficients are integers. The sum of their
+absolute values is at most \(v3^{m+1}\). In fact each retained or
+absent edge supplies one of a variable and its complement, of
+coefficient norms one and two, and every state has at most \(v\)
+components.
+
+Take \(D=6(m+1)\) and \(X=2^D>2v3^{m+1}\), using \(v\le m+1\).
+The three network lengths in copies are \(D,D(b+1)\) and
+\(D(b+1)(c+1)\), respectively. Use series copies on \(B\) and
+parallel copies elsewhere. The total edge count is \(O(m^3)\).
+As in Lemma~\ref{move-medial}, all networks reduce to the tree
+state. By \eqref{component}, subtracting internal expectations
+as in \eqref{internal} gives the single integer
+\[
+ H\bigl(X,X^{b+1},X^{(b+1)(c+1)}\bigr).
+\]
+The monomials \(x^i y^j z^k\) have distinct resulting exponents
+\(i+(b+1)j+(b+1)(c+1)k\) in the stated degree ranges. Each
+coefficient is strictly between \(-X/2\) and \(X/2\).
+Taking a centered residue modulo \(X\), subtracting it, and dividing
+by \(X\) successively recovers all coefficients. The integer has
+\(O(m^3)\) bits, and there are \(O(m^2)\) digits. When \(z=1\)
+the added edge is absent and when \(z=0\) it is certain. Hence
+\[
+ R_{st}(G;1/2)=1-H(1/2,1/2,1)+H(1/2,1/2,0).
+\]
+This proves the claim.
+\end{proof}
+
+\subsection{Higher derivatives}
+
+Choose the alternating trefoil \(T\) with
+\(P(t)=V_T(t)=t+t^3-t^4\). Then
+\(P(\omega)=1\) and \(P'(\omega)=3(\omega^2-1)\ne0\).
+For every knot \(K\), \(V_K(\omega)=1\) by Lemma~\ref{lem:homdelta}.
+
+For \(j\ge1\), query the \(j\)th derivative on \(K\#T^{\#d}\) for
+\(d=0,\ldots,j-1\). Alternating diagrams can be joined along arcs
+chosen so that the overpasses and underpasses continue to alternate
+at both joins. The trefoil is \(4\)-move equivalent to the unknot,
+since the two-strand word \(\sigma^3\) can be written
+\(\sigma^4\sigma^{-1}\). Its reduction is local away from the
+joining arc. Thus our original query restriction is preserved.
+Subtract the known \((P^d)^{(j)}(\omega)\). By multiplicativity
+and Leibniz's rule the remainder is a polynomial in \(d\) of degree
+at most \(j-1\) with coefficient of \(d^{j-1}\) equal to
+\[
+ j V'_K(\omega)P'(\omega)^{j-1}.
+\]
+Indeed \((P^d)^{(r)}(\omega)\) has leading term
+\(d^rP'(\omega)^r\) by expanding \((1+(P-1))^d\).
+Interpolation recovers \(V'_K(\omega)\). Conjugation handles
+\(\bar\omega\), proving Theorem~\ref{hard}.
+
+\begin{corollary}\label{derivative-complete}
+For every fixed \(j\ge1\) the exact Jones derivative of order \(j\)
+at either primitive cube root is complete for \(\FP^{\hard}\)
+under polynomial-time Turing reductions, even on alternating knots.
+The hardness queries can all be taken in the \(4\)-move class
+of the unknot.
+\end{corollary}
+\begin{proof}
+Here \(\FP^{\hard}\) denotes functions computable in polynomial
+time with a counting oracle. The hardness just proved suffices to
+simulate such an oracle. For membership, nondeterministically choose
+a smoothing at every crossing and one of the two monomials of each
+remaining loop factor in the normalized bracket. This gives one
+signed monomial \(\epsilon A^e\) per branch, with \(|e|=O(N)\).
+Write \(A_*=e^{-\pi\ii/6}\). Its contribution to \(4^jV^{(j)}(\omega)\)
+is
+\[
+ \epsilon A_*^e\omega^{-j}
+       \prod_{s=0}^{j-1}(-e-4s).
+\]
+The coordinates in the integral power basis of \(\Z[A_*]\) are
+polynomial-time computable integers of polynomial bit length.
+For each coordinate, count positive and negative contributions
+separately, giving an integer weight of magnitude \(w\) exactly
+\(w\) accepting continuations by guessing a binary integer in
+\([0,w)\) with a fixed sufficient bit length. Subtract the counts
+and divide by \(4^j\). Conjugation gives the other root.
+\end{proof}
+
+\section{Hardness with the arithmetic data fixed}\label{fixed}
+
+In this section the input can be any knot diagram. The restrictions
+will be on the knot itself.
+
+\begin{theorem}\label{fixed-hard}
+Fix a knot \(J\), integers \(N\ge2,\ j\ge1\), and a primitive cube
+root \(\omega\). Computing \(V_K^{(j)}(\omega)\) exactly is
+\(\FP^{\hard}\)-complete under polynomial-time Turing reductions
+even with all three promises
+\[
+ K\equiv_4 J,\qquad
+ \J_N(K)=\J_N(J),\qquad
+ (\HH(K),\lambda_K)\simeq(\HH(J),\lambda_J).
+\]
+In particular one may require determinant one, agreement with the
+unknot through any fixed order and a reduction by \(4\)-moves to
+the unknot. By Theorem~\ref{joint}, the fixed data can be any
+compatible triple.
+\end{theorem}
+
+We will first fix the group by an edge replacement.
+We then correct the list at one by connected sums of determinant-one
+knots. In this section \(N\) is the fixed order of the list and we
+measure complexity in the number of crossings of the input.
+
+\subsection{A signed replacement with determinant one}
+Let the signs \(\epsilon_e\) of the checkerboard edges be as in
+Lemma~\ref{lem:homdelta}. With \(q=\delta^2\), the state calculation
+of \eqref{state} applies with
+\[
+ z_e=A^{2\epsilon_e}\delta=-1-t^{-\epsilon_e},\qquad
+ r_e=1+t^{\epsilon_e},\qquad
+ C_D=(-A^3)^{-w}\delta^{-v-1}
+              \prod_e A^{-\epsilon_e}(1+z_e).
+\]
+Indeed the white weights are \(A^{-\epsilon_e}\), and each
+black choice multiplies the term by \(z_e\) apart from the
+component factor. When \(t=\omega=e^{2\pi\ii/3}\), the two edge
+parameters are \(\zeta,\bar\zeta\). The multivariate identity
+\(\Phi_G(1,\mathbf r)=1\) kills every parameter derivative, so
+\eqref{component} still recovers the expected component count at
+these parameters. The tree and two-forest counts now carry the
+product of the signs on their edges. For two networks in series
+or parallel the rules are
+\[
+\begin{array}{c|cc}
+ & T & F\\ \hline
+ \text{series}&T_1T_2&F_1T_2+T_1F_2\\
+ \text{parallel}&T_1F_2+F_1T_2& F_1F_2 .
+\end{array}
+\]
+They follow by restriction of the forests, as in the unsigned case.
+A single signed edge gives \((\epsilon_e,1)\).
+
+\begin{lemma}\label{signed-block}
+There are eleven-edge signed plane networks \(B_T,B_F\) with
+the following data, where \(u=2\omega-1\) and \(|u|^2=7\).
+\[
+\begin{array}{c|cc|cc}
+ &T&F&\text{connection parameter}&
+          \text{internal component expectation}\\ \hline
+ B_T&1&0&u&6+8\omega\\
+ B_F&0&-1&1-\bar u&1+\omega
+\end{array}
+\]
+Their medial tangles reduce by \(4\)-moves and isotopy to the
+joining and separating smoothings respectively.
+\end{lemma}
+
+\begin{proof}
+Put a path of three negative edges in parallel with a path of two
+positive edges. Put this combination in series with a path of six
+negative edges to form \(B_T\) (Figure~\ref{fig:network}). Interchange series and parallel
+everywhere, keeping the signs, to form \(B_F\).
+The three paths have \((T,F)=(-1,3),(1,2),(1,-6)\).
+The parallel pair gives \((1,6)\), so the series product has
+\((1,0)\). For a path of \(a\) edges of common sign \(\epsilon\)
+these values are \((\epsilon^a,a\epsilon^{a-1})\), while a bundle
+has \((a\epsilon,1)\). Thus the dual construction starts with
+\((-3,1),(2,1),(-6,1)\), then gives \((-6,-1)\) and \((0,-1)\).
+
+For a path of length \(a\) with parameter \(z\), the connection
+parameter and internal expectation are \(z^a\) and
+\(a(1-z)-1+z^a\). Each missing edge increases the number of path components by
+one, and the terminals occupy one or two components. A bundle
+instead gives \(1-(1-z)^a\) and zero. Use
+\(z=\bar\zeta,\zeta,\bar\zeta\) in the three positions.
+For \(B_T\) the first two paths give \(-1,\omega\), hence together
+\(1-2(1-\omega)=u\). The last path has parameter one. Internal
+counts add in parallel, and in series there is the extra
+\((1-z_1)(1-z_2)\) at a junction of networks with parameters
+\(z_1,z_2\). Substitution gives the first row. For \(B_F\) the
+three bundles give \(2,1-\bar\omega,0\). Thus the connection
+parameter is \(2(1-\bar\omega)=1-\bar u\), and the only internal
+contribution is \(-\bar\omega=1+\omega\).
+
+Change the three signed twist lengths \((-3,2,-6)\) to
+\((1,-2,-2)\) by one \(4\)-move in each strip, allowing cancellation
+of inverse pairs. The resulting medial tangle is rational.
+Use fraction \(\infty\) for joining and \(0\) for separating. A
+positive parallel twist adds one to the fraction, and a positive
+series twist adds one to its reciprocal, by the usual integer and
+reciprocal tangle rules \cite{KL} up to a simultaneous mirror.
+Starting with the second strip, the fraction becomes
+\[
+              \infty\ \longmapsto\ -1/2\
+              \longmapsto\ 1/2\ \longmapsto\ \infty .
+\]
+For a direct isotopy verification call the positive parallel
+half-twist \(x\) and the negative series half-twist \(y\). These
+are half-twists of the same handedness at two adjacent pairs of
+boundary points sharing an endpoint. The word
+\(y^2xy^2=(xy)^3x^{-1}\) by \(xyx=yxy\). The full twist on
+these three points is a boundary twist about the complementary
+single point on the sphere. It is isotopic to the identity for
+unframed endpoints, by rotating the disk containing that one point.
+Extend this boundary isotopy over a collar of the ball, keeping
+the short radial strands at the marked points fixed. The corrected
+ball homeomorphism fixes the boundary and is isotopic to the identity
+relative to it by the Alexander trick.
+The last \(x^{-1}\) on the joining smoothing is a removable curl.
+A quarter-turn followed by switching the crossings interchanges
+the two compositions while keeping the checkerboard signs.
+This proves the second reduction as well.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=.93,vertex/.style={circle,fill=black,inner sep=1.5pt},
+ plus/.style={line width=1.05pt,draw=ink},minus/.style={line width=1.05pt,draw=rust}]
+ \draw[minus] (0,0)--(1,.80)--(2,.80)--(3,0);
+ \draw[plus] (0,0)--(1.5,-.8)--(3,0);
+ \draw[minus] (3,0)--(9,0);
+ \foreach \p in {(0,0),(1,.8),(2,.8),(1.5,-.8),(3,0),(4,0),(5,0),(6,0),(7,0),(8,0),(9,0)}
+   \node[vertex] at \p {};
+ \foreach \p in {(0,0),(9,0)} \draw[line width=.65pt] \p circle (.115);
+ \node[above,rust] at (1.5,.89) {\small $-3$};
+ \node[below,ink] at (1.5,-.89) {\small $+2$};
+ \node[above,rust] at (6,.10) {\small $-6$};
+ \node[left] at (-.17,0) {$s$};
+ \node[right] at (9.17,0) {$t$};
+\end{tikzpicture}
+\caption{The signed network \(B_T\). Labels give signed path lengths.
+The circled vertices are its terminals. Exchanging series and
+parallel in the construction gives \(B_F\).}\label{fig:network}
+\end{figure}
+
+Fix a spanning tree \(B\) of \(G\). Replace each of its edges by
+\(a\ge1\) copies of \(B_T\) in series and every other edge by
+\(b\ge1\) copies of \(B_F\) in parallel. The signed pairs are
+\((1,0)\) and \((0,(-1)^b)\). Thus only \(B\) contributes to
+the signed tree formula, and the sum is \(\pm1\). The medial
+diagram reduces to the tree state by Lemma~\ref{signed-block},
+so it is a knot in the \(4\)-move class of \(U\), of determinant
+one by Lemma~\ref{lem:homdelta}. Its effective parameters are
+\[
+                         u^a,\qquad 1-\bar u^{\,b}.
+\]
+In each variable they are distinct since \(|u|>1\). As in
+\eqref{internal}, subtract the internal component expectations
+and interpolate, now with \(1\le a\le |B|+1\),
+\(1\le b\le m-|B|+1\). This recovers fair reliability from first
+derivatives. Internal expectations are computed by the rules above.
+The parameter bit sizes are \(O(m+1)\) and products of the
+interpolation differences have polynomial bit size. This proves
+hardness with both the move restriction and trivial homology,
+before prescribing the list.
+
+\subsection{Polynomial cost of correcting a fixed list}
+
+Call a knot auxiliary in this section if it has determinant one
+and is \(4\)-move equivalent to \(U\). Both properties are preserved
+by connected sum. The sphere separating two summands lifts to
+a sphere, since it has two branch points. Capping the pieces yields
+the two branched covers, so the group and linking pairing are the
+orthogonal sum of the individual ones. Bounding chains and disjoint
+push-offs can be chosen in their respective summands.
+
+\begin{lemma}\label{correct}
+For fixed \(N\ge2\), given an \(n\)-crossing diagram of an auxiliary
+knot \(K\), one can construct in polynomial time an auxiliary knot
+\(L\) with \(j_N V_{K\# L}=1\). The construction supplies \(V'_L(\omega)\)
+in polynomial time, with absolute value bounded by a polynomial in
+\(n+1\).
+\end{lemma}
+\begin{proof}
+Let \(G_N\) be as in Theorem~\ref{th:gen}. The rule
+\[
+ \chi_N(j_N F)= F(-1)\pmod{2^{N+2}},\qquad
+                   F\ \text{in \eqref{eq:cosets}},
+\]
+defines a homomorphism from \(G_N\) to the odd units modulo
+\(2^{N+2}\). Indeed two such representatives with equal jets lie
+in the same coset by the quadratic term. Their difference is divisible
+by both \(E\) and \(h^{N+1}\), hence by the product, giving the
+same residue. Representatives multiply within the union by the
+conditions at \(1,i,\omega\). By Theorem~\ref{joint} the jets of
+auxiliary knots form exactly \(\ker\chi_N\), since
+\(V_K(-1)\equiv1\bmod4\) fixes the sign.
+
+In \(h^2\Q[h]/(h^{N+1})\), truncated logarithm is an injective
+additive coordinate map on this multiplicative group. Its inverse
+is the truncated exponential. The image of \(\ker\chi_N\) lies in
+a fixed denominator lattice, since the logarithm only uses
+denominators \(1,\ldots,N\). It contains \(N-1\) independent vectors,
+by taking the \(2^{N+2}\)-th powers of \(1+h^j E\), \(2\le j\le N\).
+These powers have trivial \(\chi_N\) by the order of the unit
+group, and the logarithms have different initial degrees. Choose
+a lattice basis for the image and fix auxiliary knots for each basis
+vector and its negative. There are finitely many such constants.
+
+They can also be found by enumeration. Use the generators
+\(T,1+h^j E\) of \(G_N\), enumerate their exponent vectors
+modulo \(2^{N+2}\) mapping to the identity under \(\chi_N\),
+and include the full powers. The logarithms of the resulting
+generators give the kernel lattice by integer row reduction
+after clearing denominators. Enumerate finite \(4\)-move and
+Reidemeister sequences from \(U\), testing determinants and jets
+by the bracket, until both signs of each basis vector occur.
+
+For clarity, fixed-order Taylor data of an input knot are polynomially
+bounded and polynomial-time computable. Use the skein relation to
+switch crossings to a descending diagram, solving for the unswitched
+value at each step. The switched coefficient is a power of \(t\),
+and the smoothing coefficient is \(x-x^{-1}\) times a signed power
+of \(t\). This gives the descending unlink term and at most \(n\)
+smoothing branches, each requiring one less order. Apply the same
+procedure on each branch. There are at most \(N+1\) components
+after \(N\) smoothings. A term with more smoothings can be discarded.
+The \(O_N((n+1)^N)\) terms have total monomial exponents \(O_N(n+1)\),
+at most \(N\) factors \(x-x^{-1}\) and at most \(N\) factors
+\(-x-x^{-1}\) from the unlink. Expansion by the binomial formula
+at \(x=(1+h)^{1/2}\) gives the claimed bounds.
+
+The coordinates of \(-\log j_N V_K\) in our fixed basis are
+therefore polynomially bounded integers, computed by fixed rational
+linear algebra. Use their absolute values as repetition counts for
+the knots of the appropriate signs. The resulting \(L\) has polynomial
+size and the required jet. Since every knot has value one at
+\(\omega\), the derivative of a connected sum there is the sum
+of the derivatives. The derivative of \(L\) is thus an explicit
+sum of fixed constants with the asserted bound.
+\end{proof}
+
+\subsection{A shift for every positive derivative order}
+We need a knot that can be adjoined repeatedly while preserving
+all three promises and having a nonzero first derivative. The
+following family gives one without any complexity assumption.
+
+\begin{prop}\label{expfamily}
+For each \(k\ge1\) there is an auxiliary knot \(D_k\) with a
+\(22k\)-crossing diagram and
+\[
+ \operatorname{Re}\frac{V'_{D_k}(\omega)}{1-\omega^{-2}}
+                     =-|1-u^k|^2 .
+\]
+Consequently for each fixed \(N\) there exists an auxiliary knot
+\(R\) with \(j_N V_R=1\) and \(V'_R(\omega)\ne0\).
+\end{prop}
+\begin{proof}
+Start with two parallel edges and apply the signed construction
+with one edge in the tree, using \(a=b=k\). The graph has \(11k+1\)
+vertices. The first two
+paths of \(B_T\) share both endpoints, giving five vertices in all.
+The last path adds six vertices. Thus \(B_T\) has nine internal
+vertices, \(B_F\) has one, and \(2+9k+k+(k-1)=11k+1\).
+
+Put \(U_k=u^k\). The series side has internal expectation
+\(k(6+8\omega)+k(1-u)-1+U_k\), using the path formula on the
+junctions, and the parallel side contributes \(k(1+\omega)\).
+The two original vertices contribute \(1+(1-U_k)\bar U_k\).
+Consequently
+\[
+ \kappa=k(9+7\omega)+U_k+\bar U_k-7^k .
+\]
+At the root \(C_D(\omega)=V_D(\omega)=1\). Moreover
+\(\delta'/\delta=q'/2\) there, while
+\(A'/A=-1/(4t)\) and \((1+z_e)'/(1+z_e)=-\epsilon_e/t\).
+Writing \(v=11k+1\) gives
+\[
+ \frac{V'_D(\omega)}{q'(\omega)}
+ =\kappa-\frac{v+1}{2}
+    +\frac{3(w-\sum_e\epsilon_e)}{4\omega q'(\omega)} .
+\]
+The last term is purely imaginary since
+\(\omega q'(\omega)=\omega-\omega^{-1}\). The real part of the
+first two terms is \(U_k+\bar U_k-7^k-1\), as claimed.
+
+Apply Lemma~\ref{correct} to each \(D_k\). Its correction contributes
+a derivative of size polynomial in \(k\), whereas
+\(|1-u^k|^2\ge(7^{k/2}-1)^2\). Therefore every sufficiently large
+corrected example has nonzero derivative. One such example can be
+fixed once for each \(N\), or found by testing consecutive \(k\).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{fixed-hard}]
+Start with a signed derivative query \(K\) from the reliability
+reduction, let \(L\) be its correction, and put \(M=J\# K\# L\).
+Use \(R\) from Proposition~\ref{expfamily}. Each of the \(j\)
+knots \(M\#R^{\#d}\), \(0\le d<j\), has the required paired
+group, jet and \(4\)-move class. The moves on the signed networks
+are explicit, and the finitely many correction knots and \(R\)
+come with fixed reductions. By the interpolation in the proof of
+Theorem~\ref{hard}, their derivatives of order \(j\) determine
+\(V'_M(\omega)\), with nonzero multiplier \(jV'_R(\omega)^{j-1}\)
+after subtracting the known derivatives of \(V_R^d\).
+Subtract \(V'_J(\omega)+V'_L(\omega)\) to obtain the original
+answer. Diagram sizes and computation times are polynomial for
+the fixed parameters. Conjugation and the counting upper bound of
+Corollary~\ref{derivative-complete} complete the proof.
+For membership under these promises, unrestricted evaluation is
+a total extension. No test for \(4\)-move equivalence is needed.
+\end{proof}
+
+\section{Consequences for the two skein polynomials}
+
+Use the skein conventions of \cite[Problem 1.90]{Ki}.
+The first-derivative reductions extend to higher orders because the
+first derivatives of the HOMFLY polynomial at the chosen point are
+proportional and a trefoil gives a nonzero first derivative in the
+needed directions.
+
+\begin{corollary}\label{skeincor}
+Each fixed partial derivative in the following table is
+\(\hard\)-hard to compute exactly under polynomial-time Turing
+reductions, even on alternating diagrams of knots in the \(4\)-move
+class of the unknot. Here \(r,s\) are nonnegative integers.
+\[
+\begin{array}{@{}lcl@{}}
+\toprule
+ \text{Polynomial}&\text{Point}&\text{Partial derivative}\\
+\midrule
+ P_D(a,z)&(e^{-\pi\ii/6},-\sqrt3)&
+      \partial_a^r\partial_z^s,\quad r+s\ge1\\
+ \Lambda_D(a,u)&(\ii,\sqrt3)&\partial_a^r,\quad r\ge1\\
+\bottomrule
+\end{array}
+\]
+In particular each universal assertion in (3)(a), (4)(a) and (4)(b)
+of Problem 1.90 would imply \(\FP=\hard\). The Alexander
+specialization in part (3)(b) is a separate question.
+\end{corollary}
+
+\begin{proof}
+\head{Skein uniqueness and products}
+For both polynomials below, uniqueness follows by switching crossings
+to make the components descending in a chosen traversal order.
+Solve the skein relation for the incoming crossing. The switched
+term has one fewer crossing encountered first as an underpass, and
+each smoothing has fewer crossings. Descending diagrams give unlinks,
+with the prescribed curl corrections in the framed case.
+Applying the relation to a curl gives the factors
+\((a+a^{-1})/z\) and \((a+a^{-1})/u-1\), respectively, for adding
+a disjoint trivial circle. This also proves multiplicativity for
+diagrammatic connected sums. Carry out the reduction on one side
+of the joining band with its cut arc marked, starting the traversal
+there. The descending marked component straightens to the arc, with
+its framing correction, and all other components become split trivial
+circles. The unchanged second diagram therefore contributes its
+polynomial to every term as a common factor.
+
+\head{HOMFLY}
+Use \(aP_++a^{-1}P_-=zP_0\) with unknot value one. Substituting
+\[
+ a(t)=\ii t^{-1},\qquad z(t)=\ii(x-x^{-1}),\qquad x^2=t
+\]
+gives the Jones skein relation multiplied by \(\ii\), so
+\(V_D(t)=P_D(a(t),z(t))\). On \(z=-(a+a^{-1})\) one has
+\(P_D=(-1)^{\ell-1}\) by substitution and uniqueness, since oriented
+smoothing changes the parity of \(\ell\). Differentiation along
+this curve gives \(P_a=(1-a^{-2})P_z\). Choosing \(x=\zeta\) at
+\(t=\omega\) gives the indicated point \((a_*,z_*)\), where
+\(c=1-a_*^{-2}\ne0\). Moreover
+\[
+ z(t)+a(t)+a(t)^{-1}
+ =\ii(x-x^{-1})(1-x-x^{-1})
+\]
+has a simple zero there. Thus \(V'_D(\omega)\) is the nonzero
+derivative of this last expression times \(P_z(a_*,z_*)\).
+Either first partial recovers the Jones derivative.
+
+At this point the series of a knot in \(X=a-a_*,Y=z-z_*\) begins
+\[
+ P_K=1+b_K(cX+Y)+\text{terms of degree at least two},
+ \qquad b_K=(P_K)_z(a_*,z_*).
+\]
+In particular \(b_T\ne0\) for the trefoil above. Put \(k=r+s\ge1\).
+For \(d=0,\ldots,k-1\) take the specified partial on \(K\#T^{\#d}\)
+and subtract the same partial of \(P_T^d\), which is known since
+\(T\) and \(k\) are fixed. The difference equals \(r!s!\) times
+the coefficient of \(X^rY^s\) in \((P_K-1)P_T^d\). As a polynomial
+in \(d\) its degree is at most \(k-1\). Only the term
+\(\binom d{k-1}(P_K-1)(P_T-1)^{k-1}\) can contribute to its top
+degree. The coefficient of \(d^{k-1}\) in the difference is therefore
+\[
+ k c^r b_K b_T^{k-1}.
+\]
+Interpolation gives \(b_K\) and hence the first Jones derivative.
+
+\head{Framed Kauffman polynomial}
+Use \(\Lambda_++\Lambda_-=u(\Lambda_0+\Lambda_\infty)\)
+with positive curl multiplier \(a\), negative curl multiplier
+\(a^{-1}\), and unknot value one. Adding the two crossing expansions
+of the bracket and checking the curl factors gives
+\[
+ \langle D\rangle=\Lambda_D(-A^3,A+A^{-1}).
+\]
+At \(A=A_*=e^{-\pi\ii/6}\) this is \((a,u)=(\ii,\sqrt3)\).
+We claim that identically in \(u\),
+\begin{equation}\label{const}
+ \Lambda_D(\ii,u)=\ii^{w(D)}(-1)^{\ell-1}.
+\end{equation}
+Reversing a component changes \(w(D)\) by a multiple of four since
+its total number of intersections with the other components is even.
+Thus the expression is independent of orientation. It has the
+correct curl factors and value on a circle. The two crossing terms
+cancel since their writhes differ by two.
+
+For the smoothing terms remove the crossing disk. The outside
+diagram consists of two arcs and possibly closed components.
+Starting with the oriented smoothing, the other smoothing can be
+oriented by reversing one outside arc. Its intersections with closed
+components are even in number. The two outside arcs intersect oddly
+exactly when their endpoints alternate on the boundary of the disk,
+by the mod-two intersection rule for arcs in a disk. This happens
+when the crossing joins two distinct components. Then the two
+smoothings have the same component count and their writhes differ
+by two modulo four. At a self-crossing the arcs intersect evenly,
+the smoothed writhes agree modulo four, and the component counts
+differ by one. In both cases the proposed smoothing values cancel.
+Skein uniqueness over \(\C(u)\) proves \eqref{const}.
+
+In particular \(\Lambda_u(\ii,\sqrt3)=0\). Put \(a(t)=-A(t)^3\),
+so \(a'(\omega)=-3\ii/(4\omega)\ne0\). For a knot diagram \(D\)
+write \(b_D=\ii^{-w(D)}(\Lambda_D)_a(\ii,\sqrt3)\).
+Differentiating the normalized bracket gives
+\[
+ V'_D(\omega)=a'(\omega)\bigl(b_D-w(D)/\ii\bigr).
+\]
+In the trefoil diagram above,
+\(\ii b_T=w(T)-4\omega V'_T(\omega)/3=w(T)-4(1-\omega)\ne0\).
+At \(u=\sqrt3\) the polynomial
+\(F_D(a)=\ii^{-w(D)}\Lambda_D(a,\sqrt3)\) has value one at \(a=\ii\)
+and derivative \(b_D\). The normalization is constant in \(a\)
+and multiplicative under connected sum. An order-\(r\) query on
+\(D\#T^{\#d}\) therefore gives the order-\(r\) derivative of
+\(F_D F_T^d\) by multiplying by a known phase. Subtracting the
+derivative of \(F_T^d\) and taking the coefficient of \(d^{r-1}\)
+as above gives \(r b_D b_T^{r-1}\), and hence \(V'_D(\omega)\).
+All the joins preserve both restrictions on the input diagrams.
+
+The HOMFLY point lies on the curve included in (3)(a). The framed
+Kauffman point lies on the locus \((-q^3,q+q^{-1})\) with
+\(q=e^{-\pi\ii/6}\), \(q^{24}=1\), in (4)(a). It also has \(a=\ii\)
+as in (4)(b). An algorithm producing the partial derivative symbolically
+in \(u\) would in particular allow evaluation at \(\sqrt3\).
+Conjugation gives the corresponding result at \(a=-\ii\).
+\end{proof}
+
+\section{Examples and computational checks}
+\head{The parity constraint}
+Use \(L=2\) in \eqref{grid} for this small example.
+Consider two vertices joined by two parallel edges. The medial
+diagram is the two-crossing Hopf link. The graph has two spanning trees.
+Choose one edge for \(B\) and replace it by a two-edge path. Replace
+the other by a parallel pair. The resulting graph has five spanning
+trees, one using both path edges and four using one edge of each
+type. Its medial diagram is a knot. The two original vertices are
+disconnected precisely when neither network connects them, so
+\[
+ \kappa_G(u,v)=1+(1-u)(1-v).
+\]
+The path contributes one extra internal component exactly when its
+two edges are absent. Thus the derivative query on this first
+replacement measures
+\[
+ \kappa_{G_{00}}(\zeta)=1+(1-\alpha)(1-\beta)+(1-\zeta)^2.
+\]
+Subtracting the last term recovers the first grid value. Three
+further queries give the bidegree \((1,1)\) interpolation and hence
+\(\kappa_G(1/2)=5/4\). A third parallel edge changes this to \(9/8\),
+so the reliability identity returns \(3/4\), as expected.
+
+\head{Reproduction}
+The accompanying program \texttt{JVP\_arithmetic\_check.py} uses only
+the standard library of Python 3.10 or later. Run
+\begin{center}
+\texttt{python3 JVP\_arithmetic\_check.py}
+\end{center}
+with assertions enabled. No input files are needed.
+
+\smallskip
+\noindent\emph{Braid and lattice calculations.}
+For the three words of Section~\ref{modular}, the program computes
+the full Laurent polynomial both by \eqref{eq:trace} and by
+multiplication in the planar pairing basis of the bracket. To convert
+to \eqref{eq:jvp}, the extreme power \(t^k\), \(k>0\), first appears
+at index \(2k-1\), and \(t^{-k}\) first appears at \(2k\), each
+with coefficient one. Subtract the term of largest index required
+by the two ends and repeat. The two calculations give contents
+\(6,5,30\), respectively. The program also checks the leading
+matrix construction of Section~\ref{sec:fast} at orders \(8\)
+through \(2055\), using the matrices in place of the long words.
+For the three-strand construction the determinants of the logarithmic
+matrices in the stated row order at \(N=3,5,7,9\) are
+\(3,-45,-27945,-396659835\). All orders through \(15\) give odd
+integers.
+
+\smallskip
+\noindent\emph{Tensor and graph calculations.}
+Over each field of order \(97,193,241\) the program compares
+\(62\) two-strand tensor expansions through order four with the direct
+bracket, and checks \(619\) Pfaffian minor queries, including
+singular cases. It checks \eqref{grid} for both strip lengths.
+For unsigned replacements with at most fourteen edges it enumerates
+the bracket states directly, and for larger grids uses the original
+component polynomial. It tests the centered-digit recovery of
+Proposition~\ref{single-query} on \(28\) examples.
+
+For the signed blocks it enumerates all \(4096\) subsets across the
+two graphs in Lemma~\ref{signed-block}. A second calculation processes
+edges while retaining the connectivity partition of the active
+vertices. It checks \(68\) grid values, five reliability reductions,
+and the real-part formula of Proposition~\ref{expfamily} for
+\(1\le k\le12\). These tests supplement the proofs. They provide
+neither a general isotopy test nor an implementation of the full
+algorithm of Theorem~\ref{easy}.
+
+\head{Scope}
+The realization theorems prescribe a finite list. The representatives
+can vary with its length. The modular examples separate coefficientwise
+congruence from equality over the integers. The complexity bounds
+concern exact computation at a fixed order. They leave open
+approximation, a classification of derivatives at all roots of unity,
+and the general question whether \(V_K=1\) implies \(K=U\).
+
+\begin{thebibliography}{99}
+\bibitem{Ac} N. A'Campo, \emph{Tresses, monodromie et le groupe symplectique},
+Comment. Math. Helv. \textbf{54} (1979), 318--327.
+\bibitem{As} N. Askitas, \emph{The 4-move kills the Alexander polynomial},
+preprint (2026), \arx{2606.24268}.
+\bibitem{BH} I. Banerjee and P. Huxford,
+\emph{Generators for the level \(m\) congruence subgroups of braid groups},
+preprint (2024), \arx{2409.09612}, Theorem A and p.~2.
+\bibitem{Ba} K. Bataineh,
+\href{https://doi.org/10.5539/jmr.v4n6p97}{\emph{On the coefficients of Jones polynomial and Vassiliev invariants}},
+J. Math. Res. \textbf{4} (2012), no.~6, \S4.
+\bibitem{Bi} J. S. Birman, \emph{On the Jones polynomial of closed 3-braids},
+Invent. Math. \textbf{81} (1985), 287--294.
+\bibitem{BM} T. E. Brendle and D. Margalit, \emph{The level four braid group}, J. Reine Angew. Math. \textbf{735} (2018), 249--264, \arx{1410.7416}.
+\bibitem{CG} J.-Y. Cai and A. Gorenstein,
+\href{https://theoryofcomputing.org/articles/v010a007/}{\emph{Matchgates revisited}},
+Theory Comput. \textbf{10} (2014), 167--197.
+\bibitem{CC} A. Carmi and E. Cohen,
+\emph{On trivial Jones--Vassiliev polynomials}, \arx{2606.22410},
+Lemma 3.1 and Corollary 3.7.
+\bibitem{Embed} N. Chiba, T. Nishizeki, S. Abe and T. Ozawa, \href{https://doi.org/10.1016/0022-0000(85)90004-2}{\emph{A linear algorithm for embedding planar graphs using PQ-trees}}, J. Comput. System Sci. \textbf{30} (1985), 54--76.
+\bibitem{CFH} A. Conway, S. Friedl and G. Herrmann, \emph{Linking forms revisited}, \arx{1708.03754}.
+\bibitem{El} A. Elkasapy, \emph{A new construction for the shortest non-trivial
+element in the lower central series}, \arx{1610.09725}.
+\bibitem{GWY} J. Gibson, G. Williamson and O. Yacobi,
+\emph{4-strand Burau is unfaithful modulo 5},
+J. Experimental Mathematics \textbf{1} (2025), 36--50, \arx{2310.02403}.
+\bibitem{Ha} K. Habiro, \href{https://msp.org/gt/2000/4-1/gt-v4-n1-p01-p.pdf}{\emph{Claspers and finite type invariants of links}},
+Geom. Topol. \textbf{4} (2000), 1--83.
+\bibitem{KKS} T. Kanenobu, K. Kishimoto and T. Sumi,
+\href{https://da.lib.kobe-u.ac.jp/da/kernel/0100498237/0100498237.pdf}{\emph{Jones polynomial of a knot with small span}},
+Kobe J. Math. \textbf{42} (2025), 25--31.
+\bibitem{KL} L. H. Kauffman and S. Lambropoulou, \emph{On the classification of rational tangles}, \arx{math/0311499}.
+\bibitem{Ki} R. Kirby (ed.),
+\href{https://aimath.org/~farmer/tmp/kirbyproblems.pdf}{\emph{Problems in
+low-dimensional topology}}, Berkeley, 22 December 1995,
+Problem 1.59 and Problem 1.90 (T. Przytycka and J. H. Przytycki), pp.~68--70 for the latter.
+\bibitem{KR} I. Kofman and Y. Rong,
+\emph{Approximating Jones coefficients and other link invariants by
+Vassiliev invariants}, \arx{math/0007093}.
+\bibitem{LS} S. J. Lee and W. T. Song,
+\emph{The kernel of \(\mathrm{Burau}(4)\otimes\Z_p\) is all pseudo-Anosov},
+\arx{math/0403347}.
+\bibitem{Me} J. Mennicke, \emph{Zur Theorie der Siegelschen Modulgruppe},
+Math. Ann. \textbf{159} (1965), 115--129.
+\bibitem{NS} Y. Nakanishi and S. Suzuki,
+\href{https://www.i-repository.net/contents/osakacu/sugaku/111F0000002-02401-13.pdf}{\emph{On Fox's congruence classes of knots}},
+Osaka J. Math. \textbf{24} (1987), 217--225.
+\bibitem{Ni} R. Nikkuni, \emph{\(C_n\)-moves and the difference of Jones
+polynomials for links}, \arx{1602.02584}.
+\bibitem{Oh} T. Ohtsuki (ed.), \emph{Problems on invariants of knots and
+3-manifolds}, Geom. Topol. Monogr. \textbf{4} (2002), 377--572,
+Problem 1.2 (V. F. R. Jones).
+\bibitem{Pa} G. Pagel, \href{https://doi.org/10.5802/crmath.106}{\emph{On the modular Jones polynomial}},
+C. R. Math. \textbf{358} (2020), 901--908.
+\bibitem{Pr} J. H. Przytycki,
+\href{https://doi.org/10.1142/S0218216516410145}{\emph{On Slavik Jablan's work on 4-moves}},
+J. Knot Theory Ramifications \textbf{25} (2016), no.~9, 1641014,
+\arx{1512.09162}.
+\bibitem{Provan} J. S. Provan,
+\href{https://doi.org/10.1137/0215050}{\emph{The complexity of reliability
+computations in planar and acyclic graphs}}, SIAM J. Comput.
+\textbf{15} (1986), 694--702.
+\bibitem{St} A. Stoimenow, \emph{Vassiliev invariants and rational knots of
+unknotting number one}, Topology \textbf{42} (2003), 227--241,
+\arx{math/9909050}, Question 5.4.
+\bibitem{Traldi} L. Traldi, \emph{Link colorings and the Goeritz matrix}, J. Knot Theory Ramifications \textbf{26} (2017), no.~8, 1750045, \arx{1701.04308}.
+\end{thebibliography}
+\end{document}
