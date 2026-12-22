@@ -1,0 +1,881 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,microtype,booktabs}
+\usepackage[a4paper,left=26mm,right=26mm,top=23mm,bottom=24mm,headheight=15pt,headsep=7mm]{geometry}
+\usepackage{xcolor}
+\definecolor{sea}{HTML}{006A70}
+\usepackage[colorlinks=true,urlcolor=sea,linkcolor=sea,citecolor=sea,
+pdftitle={Independent Jones evaluations on a switch cube}]{hyperref}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\su}{\mathfrak{su}}
+\newcommand{\SU}{\mathrm{SU}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\head}[1]{\par\medskip\noindent{\bfseries\color{sea}#1.}\enspace}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\linespread{1.135}
+\title[Independent Jones evaluations]{Independent Jones evaluations on a switch cube}
+\date{22 December 2026 \quad$\cdot$\quad Research draft}
+\begin{document}
+\begin{abstract}
+For every number of simultaneous switches we obtain a product of special
+unitary groups from the traveler alone. At any finite list of sufficiently
+large prime levels the normalized active coefficients fill a product of
+closed disks after taking closure. One may fix all proper resolutions
+as knots and still vary the top coefficient densely, even while prescribing
+agreement to arbitrary finite order at finitely many roots of unity.
+A spectral gap gives exponential rarity of Jones units for a specified
+random walk, uniformly over internal turns. The exact intersection
+required for unknot detection stays open.
+\end{abstract}
+\maketitle
+
+\section{What can be inferred from the rest of the cube?}
+Take a based oriented knot diagram and call a crossing first seen
+underneath a switch. Suppose the $q$ first visits to the switches
+precede their second visits. This allows every knot type
+if $q$ can grow. By Belousov and Malyutin \cite{BM} every knot has a
+diagram made of two simple arcs. Start at an endpoint and traverse
+one arc first. Every crossing has one visit on each arc. This need
+not minimize $q$.
+
+Put $F=\{1,\ldots,q\}$, let $K_T$ retain the switches in $T$ and
+restore the others to descending, and put $V_T=V_{K_T}$ with
+$V_\varnothing=1$. We use the post construction of \cite{repo}
+as geometric input. The results about motions below can equivalently
+be read for the explicit tangles in Section~\ref{sec:model}.
+
+\begin{thm}[Keeping the proper resolutions]\label{thm:fixed}
+Let $q\ge2$. Fix any such presentation, any finite set $E$ of roots
+of unity and any $n\ge0$. There are insertions in its middle, made
+by moving just the traveler, with the following properties.
+\begin{enumerate}
+\item Every $K_T$ for $T\subsetneq F$ stays isotopic to its original value.
+\item All finite-type invariants through degree $n$ stay fixed.
+So do the derivatives of $V_F$ through order $n$ at each point of $E$.
+\item For any finite list of distinct sufficiently large primes $p$,
+put $t_p=\exp(2\pi\ii/p)$. Among these insertions the closure of the
+joint values of $V_F(t_p)$ is exactly
+\[
+ \prod_p\bigl(C_p+R_p\,\overline{\mathbb D}\bigr),\qquad
+ R_p=\prod_{i\in F}|b_i(t_p)|>0.
+\]
+Here $\overline{\mathbb D}$ is the closed unit disk. The center $C_p$
+is determined by the proper resolutions and the signs in
+\eqref{eq:exp}. The same insertion is used at every prime.
+\end{enumerate}
+\end{thm}
+\newpage
+\head{Consequence for a proposed proof}
+Start with the identity middle motion, nested endings and zero turns.
+The consecutive terminal curls remove from the inside out, for every
+resolution. Theorem~\ref{thm:fixed} now gives infinitely many distinct
+Jones polynomials of nontrivial knots with all proper resolutions
+unknots and all the stipulated finite data equal to those of the
+unknot. This works for each $q\ge2$. We make no minimality claim.
+It rules out determining whether the top polynomial is one from
+these data. It does not rule out deductions in the other direction
+using the entire top polynomial.
+
+\begin{thm}[Detection under a random motion]\label{thm:walk}
+Fix $q\ge2$. Between \emph{any} two fixed parts of a simultaneous
+middle motion, insert $m$ independent letters uniformly chosen from
+the identity and the $q$ traveler meridians and their inverses.
+For some $c,C>0$ depending only on $q$, the probability is at most
+$C e^{-cm}$ that there exist terminal signs, integer internal turns
+and distinct $S,T\subseteq F$ with $\max(|S|,|T|)\ge2$ such that
+$V_S=V_T$. Even equality at one fixed sufficiently large prime level
+obeys this estimate, with constants allowed to depend on that level.
+\end{thm}
+
+In particular, outside this event every resolution with at least two
+retained switches has Jones polynomial different from one, for
+\emph{every} filling. The two fixed motions can be arbitrarily long.
+They are chosen before sampling. This is a distribution on words.
+There is no implied counting measure on knot types or minimal diagrams.
+
+\section{The projected coefficients}\label{sec:model}
+The live strands are the exterior return, $q$ ordered pairs
+$(L_i,R_i)$ and the traveler $M$. At the top connect consecutive
+endpoints by cups, beginning with the exterior return and $L_1$.
+A braid of the pairs as disks and $M$ may permute the disks.
+On the way down put full turns on the labeled pairs and terminate
+from right to left. A switched ending first applies
+$\sigma_{R_i,M}^{-2s_i}$ with $s_i=\pm1$, then caps $L_i,R_i$.
+A plain ending just caps them. Close the traveler to the exterior.
+As in \cite{repo}, transport the creations upwards and the endings
+downwards in their orders, using parallel copies of the intervening
+paths. The common cut ensures that this never requires exchanging a
+creation with a termination. The argument uses the forward transport
+and the cap slides of the working manuscript.
+
+Put $t=v^{-4}$, $x=v^{-2}$, $\delta=-x-x^{-1}$, $N=\delta-\delta^{-1}$.
+On each pair split the identity into the cup-cap $e_i/\delta$ and
+$f_i=I-e_i/\delta$, called inactive and active. Set
+\[
+ b_i=\frac{1-t^{3s_i}}{1+t^{s_i}},\quad a_i=1-b_i,\qquad
+ a_D=\prod_{i\in D}a_i,\quad b_D=\prod_{i\in D}b_i.
+\]
+Then
+\begin{equation}\label{eq:exp}
+ V_T=\sum_{D\subseteq T}a_{T\setminus D} b_D Q_D,\qquad
+ Q_\varnothing=1,\quad Q_{\{i\}}=t^{2k_i}.
+\end{equation}
+Here $k_i$ is the traveler winding after the other posts are deleted
+minus the internal turn. At a prime level $C_p$ is the sum for
+$T=F$ omitting $D=F$. Triangular inversion determines every proper
+$Q_D$ from the proper $V_T$ since $b_D(t_p)\ne0$.
+
+
+\newpage
+\head{Normalization and positivity}
+Use $\sigma_i=v(I+xe_i)$, $e_i^2=\delta e_i$, and reflected gluing
+with $l$ circles worth $\delta^{l-1}$. An inactive cap slides through
+the cable and deletes its post. For a creation $h$, $h^*fh=N I$.
+With $d$ the plain cap, $df=0$ and $d e_{R,M}=h^*$, so the normalized
+switched row $v^{-6s}d\sigma_{R,M}^{-2s}$ on the active space is
+$b_s h^*f/N$ and on the inactive space is $a_s d$. The normalized
+turn $v^6\sigma^2$ contributes $t^{-2}$ on $f$ and one otherwise.
+This proves \eqref{eq:exp}. Thus $Q_D$ is the coefficient between
+projected cups, with metric divided by $N^{|D|}$, including the turn
+phases. The projected cups have norm one by induction.
+
+For $r=|D|$, the normalized metric on the $2r+2$ point matching space
+is positive for $t=e^{\ii\theta}$, $x=e^{\ii\theta/2}$ and
+$|\theta|<2\pi/(r+2)$. Indeed the meander determinant
+\cite[Eq.~(5.6)]{DF} has no zeros for
+$\delta<-2\cos(\pi/(r+2))$. The sign after normalization is positive
+by diagonal dominance as $\delta\to-\infty$ and continuity.
+The crossings preserve the metric since reflection inverts them.
+Cabled motions transport the orthogonal projections. In particular
+$|Q_D|\le1$ on this arc.
+
+Let $\mathcal F_q$ be the free group of the traveler in the disk
+with the $q$ post centers removed, with meridians $Z_i$. We take
+standard paths from the right, so forgetting posts erases their
+generators. On the fully active space the matrix of a positive
+meridian satisfies
+\begin{equation}\label{eq:local}
+ (Z_i-t^2 I)(Z_i-t^{-1} I)=0 .
+\end{equation}
+For the adjacent pair this follows by multiplying
+$\sigma_2\sigma_1^2\sigma_2$ on $I-e_1/\delta$ in the three-strand
+algebra, or by the calculation in Section~\ref{sec:jets}.
+Transport gives the general case. In particular $Z_i^p=I$ at $t_p$
+for $p>3$. There is no normalization by a winding-dependent phase in
+this action.
+
+\section{Why the traveler has enough independent directions}
+We give the argument since density for ordinary braid generators
+\cite{FLW,Kup} alone would leave a gap for this subgroup and cabling.
+Write $V_j$ for the spin-$j$ irreducible of $\SU(2)$, of dimension
+$2j+1$. For $0\le l\le r$ put
+\[
+ W_{r,l}=\operatorname{Hom}_{\SU(2)}
+ (V_{l+1/2}, V_{1/2}\otimes V_1^{\otimes r}),\qquad
+ d_{r,l}=\dim W_{r,l},\quad d_r=d_{r,0}.
+\]
+At $t=1$ the fully active space is $W_{r,0}$. Indeed a cup represents
+the alternating tensor on two copies of $\C^2$, and $I+e$ is the swap
+at $\delta=-2$. The noncrossing cup tensors are independent by their
+distinct leading parenthesis words and span by the Clebsch--Gordan
+dimension count. Each $f$ selects the symmetric square. Moving the
+exterior spin-$1/2$ to the other side of the invariant tensor gives
+the asserted Hom space. The rank stays constant nearby by idempotency.
+\newpage
+Write $\mathbf S_0$ for the spin of the traveler and $\mathbf S_i$
+for the $i$th spin one, with Casimir $j(j+1)$ on spin $j$. Take
+$H_i=2\mathbf S_0\cdot\mathbf S_i$, with eigenvalues $-2,1$.
+In a smoothly orthonormalized frame at zero,
+\begin{equation}\label{eq:der}
+ Z_i(e^{\ii\theta})=I-\ii\theta H_i+O(\theta^2)
+ \quad\text{on } W_{r,0}.
+\end{equation}
+Indeed the derivative of a crossing in $\log t$, multiplied by its
+inverse at one, is $(I-2P)/4=-\mathbf s\cdot\mathbf s'$ on two
+half-spins with swap $P$. The loop crosses each leg twice. The
+derivatives of the conjugating path cancel, as do those of the frame,
+since the loop acts as the identity at zero.
+
+\begin{lem}[Spin calculation]\label{lem:lie}
+The derived Lie algebra generated by the $\ii H_i$ on the multiplicity
+spaces is $\bigoplus_{l=0}^r\su(W_{r,l})$.
+\end{lem}
+\begin{proof}
+Adding a spin one gives old blocks $W_{r-1,a}$ with
+$a\in\{l-1,l,l+1\}\cap[0,r-1]$. The first dimension rows, beginning
+at $r=1$, are
+\[
+ (1,1),\qquad (2,2,1),\qquad (4,5,3,1),\qquad (9,12,9,4,1).
+\]
+For $r=2$ the two nontrivial spaces have both eigenvalues for
+each $H_i$. On them $H_1+H_2$ has respectively spectra
+$\{0,-2\}$ and $\{1,-3\}$ by adding the two old spin ones first.
+Commuting matrices would give gaps zero or six. Thus each derived
+projection is $\su(2)$. They cannot be identified diagonally.
+Indeed a Lie isomorphism of the two copies preserves the Killing
+norm of the traceless sum, whereas the gaps are two and four.
+Here the traceless tuple belongs to the derived image since the
+center acts by scalars in each irreducible block.
+
+\head{Mixing consecutive blocks}
+Suppose the old spins including the traveler have adjacent possible
+totals $j=L-1/2,j+1$ in a new total $J=l+1/2$. Choose the first
+$r-1$ posts alone to have spin $L$. This occurs since $1\le L\le r-1$.
+In the resulting two coupling channels $J=j$ or $j+1$. Projected to
+the first channel the diagonal of $H_r$ is
+\[
+ -\frac{J(J+1)-j(j+1)-2}{2L+1}
+ \ \in\ \left\{\frac{2}{2L+1},-\frac{2L-1}{2L+1}\right\}.
+\]
+In fact the compression of $\mathbf S_0$ to old spin $j$ is a multiple
+of the old total spin by the multiplicity-one spin-one summand of
+$\operatorname{End}(V_j)$. Dotting with the old total gives the
+multiplier $[j(j+1)+3/4-L(L+1)]/[2j(j+1)]$.
+Both displayed entries are strictly between $-2$ and $1$, so the
+off-diagonal block cannot vanish.
+
+\newpage
+\head{Generating each target}
+By induction the old special unitary Lie algebras act independently.
+Between dimensions $a,b$ the skew-Hermitian off-diagonal block is
+the real space underlying $\operatorname{Hom}(\C^a,\C^b)$.
+If either dimension is at least three it is irreducible over $\R$,
+since the complex tensor representation is irreducible and
+inequivalent to its conjugate. For dimensions two and one it is
+also real irreducible since $\SU(2)$ is transitive on the unit sphere.
+These modules can be extracted from a nonzero component by taking
+the span under conjugation by the old groups. For two nontrivial
+ends their two acting factors distinguish them from each other and
+from the diagonal blocks. For a one-dimensional end there is only
+one such end, and the defining module differs from the adjoint and
+trivial diagonal modules. This uses complete reducibility of compact
+groups. Brackets of all off-diagonal elementary matrices with their
+adjoints give the traceless diagonal directions, and brackets along
+a path give all missing off-diagonal blocks. Thus connected mixing
+suffices. For $r\ge4$ every old dimension except the last is at
+least three, by the dimension recursion.
+
+At $r=3$ the $2+2+1$ target first joins the adjacent $2+1$ into
+a three, then uses the same argument for $2+3$. The $2+1$ target
+is immediate. In the $2+2$ target of final spin $1/2$, average
+$\ii H_3$ under the two old $\SU(2)$ groups. The block means before
+multiplication by $\ii$ are
+\[
+ (-2+2/3)/2=-2/3,\qquad (-5/3+1)/2=-1/3,
+\]
+using the compression above with old post spins $0,1$ and $1,2$.
+The adjoint action of this average rotates the off-diagonal space by
+a nonzero scalar times $\ii$. A double bracket isolates its nonzero
+off-diagonal component. Its complex span under the old groups is the
+entire block by complex irreducibility. This resolves the real
+reducibility issue in dimension $2+2$.
+
+\head{Separating the targets}
+A subalgebra projecting onto each simple summand is a sum of
+diagonals over isomorphic factors. This follows by induction,
+projecting off the last factor. The kernel in that factor is either
+the whole factor or zero, and a surjection from a sum of simple
+factors to a simple one factors through one summand.
+For $r=3$ the nontrivial dimensions differ. For $r\ge4$ the sets
+$\{l-1,l,l+1\}\cap[0,r-2]$ of nontrivially acting old factors
+are distinct for $0\le l<r$. An identification would give the same
+set. This completes the induction.
+\end{proof}
+
+\begin{lem}[Large prime levels]\label{lem:level}
+For fixed $r\ge2$ and all sufficiently large primes $p$ the closure
+of the traveler action on the fully active space at $t_p$ contains
+$\SU(d_r)$. Its commutator subgroup has dense image there.
+\end{lem}
+
+
+\newpage
+\begin{proof}
+For small nonzero $\theta$ the traceless logarithms of the meridians
+generate $\su(d_r)$. Divide by $\theta$ and use \eqref{eq:der}.
+A finite list of Lie words independent at the limit stays independent.
+In particular some two meridians $U,V$ do not commute. The closure
+is infinite even at the prime levels. Indeed, take
+$V_0=V,\ V_{k+1}=[U,V_k]$ with $[a,b]=aba^{-1}b^{-1}$. Then
+\[
+ \|V_{k+1}-I\|\le 2\|U-I\|\,\|V_k-I\|.
+\]
+Take the first factor below one and $\|V-I\|<1$. If $[U,G]$
+commutes with $U$ and $\|G-I\|<1$, then $GUG^{-1}$ commutes
+with $U$. For every eigenspace $L$ of $U$, $GL$ is $U$-invariant
+and projects injectively onto $L$ by the norm bound. Its decomposition
+under $U$ forces $GL=L$. Thus $G$ commutes with $U$, so the sequence
+never reaches the identity.
+
+At prime levels determinants lie in a finite group by
+\eqref{eq:local}. The infinite closed matrix group has a nonzero Lie
+algebra in $\su(d_r)$, invariant under every $\operatorname{Ad} Z_i$.
+It is therefore invariant under the convergent logarithms of these
+operators, equal near identity to $\operatorname{ad}(\log Z_i)$.
+Subtracting scalar parts has no effect. This makes the Lie algebra
+a nonzero ideal in a simple Lie algebra, proving the first assertion.
+The second follows by continuity and perfectness.
+\end{proof}
+
+\begin{thm}[Independence]\label{thm:product}
+For fixed $q$ and any finite set of sufficiently large distinct primes,
+the joint closure of $[\mathcal F_q,\mathcal F_q]$ on all active sets
+$D$ of size at least two and at all the given levels is exactly
+\[
+             \prod_p\prod_{\substack{D\subseteq F\\|D|\ge2}}
+                         \SU(d_{|D|}).
+\]
+Consequently for fixed exterior motions, signs and turns, the joint
+closure of the corresponding $Q_D(t_p)$ is the full product of
+closed unit disks. The singleton coefficients stay fixed.
+\end{thm}
+\begin{proof}
+Each coordinate is onto in the closure by Lemma~\ref{lem:level}.
+For distinct sets $D,D'$ at one prime take $i\in D\setminus D'$,
+reversing them if needed. The normal closure of $Z_i$ dies on $D'$
+and projects onto a group containing $\SU(d_{|D|})$ in closure
+on $D$. Indeed $Z_i$ is nonscalar by the spin calculation and
+permutation symmetry, and commutation with the special unitary group
+gives a noncentral normal subgroup there. Taking commutators of this
+normal closure retains the full special unitary projection and kills
+determinants. Thus no diagonal linkage is possible in the Lie algebra.
+The subdirect argument of Lemma~\ref{lem:lie} proves independence.
+Across primes, powers of each generator isolate any one level by
+\eqref{eq:local} and the Chinese remainder theorem, also before taking
+commutators. Finally, $\SU(d)$ for $d\ge2$ sends a fixed unit vector
+to any unit vector. This gives precisely the disks.
+\end{proof}
+
+\newpage
+\section{Invisibility at prescribed levels}\label{sec:jets}
+The extra requirement in Theorem~\ref{thm:fixed} is exact agreement
+at \emph{other} levels. We work locally on five strands before
+embedding into more posts. This order matters when the specialized
+algebra fails to be semisimple.
+
+\head{A two-post insertion}
+Take the rightmost two posts and $M$. In operator order put
+\[
+ B=\sigma_4\sigma_3^2\sigma_4,\quad
+ X=\sigma_2\sigma_1\sigma_3\sigma_2,\quad A=XBX^{-1}.
+\]
+Thus $A,B$ are traveler meridians. Over $\C(x)$ the five-strand
+Temperley--Lieb algebra acts faithfully on the direct sum of link
+state modules with $1,3,5$ through strands. On the subspaces with
+both posts active the following table gives the spectra.
+\[
+\begin{array}{c|cc|cc}
+ \text{Through strands}&\text{Dimension}&\text{Active}&B&AB\\\hline
+ 1&5&2&t^2,t^{-1}&1,t^2\\
+ 3&4&2&t^2,t^{-1}&t^3,t^{-1}\\
+ 5&1&1&t^{-1}&t^{-2}
+\end{array}
+\]
+Here are reproducible details of the calculation. Use noncrossing
+partial pairings with the specified number of free ends, none under
+an arc. A cup-cap joins adjacent ends and reconnects their old
+partners, producing $\delta$ on an existing pair and zero if the
+number of free ends drops. For four positive crossings use
+$t^{-1}\prod(I+xe_i)$ in the given order. Project by
+$f_1 f_3$ in strand indices, where $f_j=I-e_j/\delta$.
+The columns from states without a post pair have the identity minor
+in those rows. In the order of the accompanying script, the resulting
+$A,B$ for through counts one and three are respectively
+\[
+ \begin{array}{c|cc}
+ & A&B\\\hline
+ 1&\begin{pmatrix}(x^6-x^4+1)/x^2&(x^4-1)/x^3\\
+ x^5-x^3&x^2\end{pmatrix}&
+ \begin{pmatrix}x^4&(1-x^4)/x\\0&x^{-2}\end{pmatrix}\\[6pt]
+ 3&\begin{pmatrix}(x^6-x^2+1)/x^2&(x^2-1)/x^4\\
+ x^6-x^2&1\end{pmatrix}&
+ \begin{pmatrix}x^4&1-x^2\\0&x^{-2}\end{pmatrix}.
+ \end{array}
+\]
+Both act by $t^{-1}$ on the last line. Faithfulness can be checked
+by taking the span of products of the four cup-caps at $x=1$
+modulo $101$. The script obtains rank $42=5^2+4^2+1$, the number
+of planar algebra diagrams. Thus reconstruction in the diagram
+basis uses a fixed rational linear inverse. Inactive sectors see
+at most one of $A,B$, so see every commutator as the identity.
+
+\newpage
+\head{Preserving jets}
+Choose $L$ divisible by the orders in $E$ (take $L=1$ for the empty
+set). Within $\mathcal F_2=\langle A,B\rangle$ let $N_2$ be the normal
+closure of
+\[
+                    [B^L,(AB)^3].
+\]
+In each of the displayed active modules this word is identity at
+each prescribed root. Away from $t^3=1$ the eigenvalues of $B$ are
+distinct in dimension two, and $B^L=I$. At $t=1$, $B=I$.
+At either primitive cube root, $AB$ has distinct cube-root eigenvalues
+in the two-dimensional modules and $(AB)^3=I$ in every module.
+The displayed matrices and their inverses are regular at all these
+points for both choices of $x$.
+
+Write $\gamma_1(G)=G$ and
+$\gamma_{j+1}(G)=[G,\gamma_j(G)]$. In the active coordinates
+$\gamma_j(N_2)$ is identity to order at least $j$ at each prescribed
+root. Indeed commutators add orders of agreement with identity by
+subtracting the products before multiplying by the inverses.
+Conjugation in the local free group preserves each order.
+Returning to all link states and then to algebra diagrams costs a
+bounded pole order independent of the word and $j$. Explicitly,
+the difference from identity on each link module is the active
+difference multiplied on the left by the projected columns and on
+the right by the coordinate rows of the projector. The subsequent
+reconstruction is the fixed inverse just described. Take $j$ so
+large that after these losses the difference in diagrams vanishes
+to order $n+1$ at every lift of every prescribed root. Passing
+between $x$ and $t=x^2$ preserves local orders there.
+
+Only now embed the subgroup in $\mathcal F_q$ and take its normal
+closure $N_q^*$ there. Inserting or conjugating the resulting
+diagram differences introduces no poles at nonzero roots, by the
+ordinary unprojected bracket rules. This proves jet preservation even
+at singular levels. Also take $j>n$. The local words belong to
+$\gamma_j(\mathcal F_q)$, as do their conjugates and products.
+Their cabled pure braids are in the corresponding lower central
+term. Thus the finite-type assertion follows from Stanford
+\cite{Stanford}, or from the fact that subtracting identity gives
+a group-ring element in augmentation degree at least $j$, with each
+pure braid difference a sum of crossing differences.
+
+\head{Why reconstruction matters}
+At a primitive cube root the link-state summands over the function
+field need not give a direct sum decomposition after specialization.
+The argument does not infer an identity in the specialized algebra
+from the three specialized blocks. The loss of orders under the fixed
+inverse is paid before passing to $q$ posts.
+
+\head{What survives at fresh primes}
+Take the primes sufficiently large and coprime to $3L$.
+On the two-post through-one space $B^L,(AB)^3$ generate the same
+image as $A,B$, since $B,AB$ have order $p$ there. The normal closure
+of their commutator contains the derived group of this image, since
+the quotient is abelian. Hence $N_2$ and every $\gamma_j(N_2)$ have
+closure $\SU(2)$ there. This holds jointly for the primes by
+Theorem~\ref{thm:product}, taking powers to invert $L$ and three
+simultaneously modulo their product.
+
+
+\newpage
+\begin{proof}[Completion of Theorem~\ref{thm:fixed}]
+The local through-one module occurs inside the fully active
+$q$-post space. Attach $q-2$ projected creations to the exterior end
+of the local two-post matching space. Reflection and gluing of those
+extra cups gives $N^{q-2}I$, so this intertwiner is injective at the
+fresh levels. Thus the projection of $N_q^*$ at each fresh level
+contains a nonscalar element. Its joint closure in the product of
+the fully active special unitary groups is normal under that product,
+by Theorem~\ref{thm:product}. Consequently the closure is the whole
+product. Indeed commuting with one factor at a time gives a
+noncentral normal subgroup in that factor alone.
+
+To fix every proper resolution as a knot, let $D_i$ be the normal
+closure of $Z_i$ in $\mathcal F_q$. Each $D_i$ projects in closure
+onto a group containing that same product, by the identical
+noncentrality argument. Replace $N_q^*$ successively by its
+commutator with $D_1,\ldots,D_q$. Each step preserves density in the
+product by perfectness, and puts the result in the intersection of
+the two normal subgroups. A word in the final subgroup becomes
+the identity as a free word upon erasing any label. A plain ending
+deletes that post by isotopy, proving the required geometric
+assertion. The top coefficient now ranges densely over the product
+of disks, with every lower contribution fixed. Substitute into
+\eqref{eq:exp}.
+\end{proof}
+
+\section{A quantitative consequence of the product}
+\begin{proof}[Proof of Theorem~\ref{thm:walk}]
+Fix one sufficiently large prime $p$. Track all nonempty active sets
+at that level, relabeling at the insertion point. Write $K$ for the
+compact closure of the traveler action, and
+\[
+ G=\prod_{|D|\ge2}\SU(d_{|D|}).
+\]
+By Theorem~\ref{thm:product}, $G\subseteq K$. The quotient $K/G$
+is finite since each determinant and each singleton has finite
+image by \eqref{eq:local}. In particular $G=K^\circ$.
+All generator matrices in appropriate orthonormal bases are
+algebraic. The diagrams and projectors are algebraic here and
+Gram--Schmidt needs only algebraic operations and square roots.
+
+The lazy symmetric step measure $\mu$ has an $L^2$ spectral gap on
+$K$. To see this, the words mapping into $G$ form a finite-index
+subgroup of the free group, hence have a finite generating list.
+Their images are dense in $G$ since it is open. For some $a$,
+$\mu^{*a}$ dominates a positive multiple of a symmetric lazy
+probability measure supported on that list, its inverses and the
+identity. He and de Saxc\'e \cite[Theorem~1.4]{HS} give a spectral
+gap for this latter measure on $G$. Their algebraicity hypothesis on
+the adjoint action holds in the standard traceless skew-Hermitian
+bases. On functions of zero mean on each coset, convolution by
+$\mu^{*a}$ therefore strictly contracts the $L^2$ norm. On functions
+constant on cosets, use the irreducible lazy finite walk. Thus for
+some $\rho<1$ the norm on mean-zero functions after $m$ steps is
+$O(\rho^m)$.
+
+\newpage
+Take $S,T$ as in the statement and choose one, say $S$, of size
+at least two with $S\not\subseteq T$. On any component of $K$,
+condition Haar measure on all special unitary factors except $S$.
+The difference $V_S-V_T$ is now
+\[
+                      z+b_S\,\langle u,U w\rangle ,
+\]
+where $U$ is Haar on $\SU(d_{|S|})$ and $u,w$ are unit vectors.
+All fixed phases can be absorbed into the vectors. In particular
+the coefficient has planar density
+$(d-1)(1-|z'|^2)^{d-2}/\pi$ on the disk for $d=d_{|S|}\ge2$,
+by the uniform distribution on the complex unit sphere.
+The Haar mass where the absolute difference is $\le\eta$ is
+$O_{q,p}(\eta^2)$ uniformly over the fixed motions. This estimate
+also holds with any constant target in place of $V_T$.
+
+Smooth the starting point by normalized Haar measure on a ball of
+radius $\epsilon$ in $G$. Its density has $L^2$ norm
+$O(\epsilon^{-\dim G/2})$. With a bi-invariant metric the two walks
+using the same increments stay within $\epsilon$ of each other.
+The expressions in \eqref{eq:exp} are uniformly Lipschitz there by
+unitarity. Thus the probability of exact equality for the original
+walk is at most
+\[
+       O_{q,p}\bigl(\epsilon^2+
+              \rho^m\epsilon^{-\dim G/2}\bigr).
+\]
+Take $\epsilon=e^{-\alpha m}$ with $\alpha>0$ small. Union over the
+finitely many resolution pairs, signs and turns modulo $p$.
+The constants for a single prime fixed as a function of $q$ now
+depend only on $q$.
+\end{proof}
+
+\head{A version with no cancellation of inverse letters}
+The same exponential estimate holds for uniform freely reduced
+traveler words of length $m$. Conditional on reduced length $m$,
+the lazy walk is uniform on that sphere. Its radial probabilities
+away from zero are $(2q-1,1,1)/(2q+1)$ for an upward, downward
+or stationary step. Choose a time $k$ within a constant of
+$m(2q+1)/(2q-2)$. Integer counts within $O(1)$ of the means with
+upward minus downward count $m$ and total $k$ exist by rounding
+the downward count first. For independent increments these counts
+have probability $\gg_q k^{-1}$ by Stirling's formula. At least
+a $1/k$ fraction of their orderings have strictly positive partial
+sums, by rotating after the last minimum. Each such path has at
+least as much probability for the radial process, since the first
+upward probability is larger. Conditioning costs only a polynomial.
+
+\head{A deterministic interpretation}
+At any finite list of fresh prime levels and for fixed turns and
+signs, the Jones-unit condition cuts out a set of real codimension at
+least two per level in the joint compact closure on each component,
+if nonempty. Indeed on fixing the other factors the last coordinate is a specified complex
+coordinate of a unit sphere, of codimension two in the interior
+and $2d-1$ at its boundary. Stratify by interior and boundary.
+Arbitrary turns still give only finitely many choices at these
+levels. This is a statement about the compact model. The original
+free group is countable.
+
+\newpage
+\section{Two deterministic restrictions on the turns}
+These estimates address integer variables that disappear modulo a
+prime level. The second one does not require a common cut.
+
+\begin{thm}[Opposite signs]\label{thm:pairs}
+If $V_F=1$, list the $k_i$ for positive signs and negative signs
+separately. Pad the shorter list by zeros and sort both in increasing
+order, obtaining $(x_j)$ and $(y_j)$. Then
+\[
+                         |x_j-y_j|\le 3q^2 .
+\]
+The bound is independent of the length and the choice of the motion.
+\end{thm}
+\begin{proof}
+The one-post case follows from \eqref{eq:exp}. For $q\ge2$, mirror if
+needed to have at most $q/2$ negative signs. Mirroring negates the
+windings and interchanges the lists. Put $t=e^{\ii\theta}$,
+$r=(1-t^3)/(t(1+t^2))$ and $c_i=1$ for positive signs, $-t$ otherwise.
+Then $b_i/a_i=c_i r$. Subtract $1=\prod_i(a_i+b_i)$ from
+\eqref{eq:exp} and divide by $r a_F$. On $0<|\theta|\le2/(3q)$
+we have $|Q_D|\le1$ and
+$|r|=|\sin(3\theta/2)/\cos\theta|\le1.6|\theta|$.
+Replacing $c_i$ by $s_i$ in the singleton terms costs at most
+$q|\theta|$. Thus
+\begin{align*}
+ |P(\theta)|&=\left|\sum_i s_i(e^{2\ii k_i\theta}-1)\right|
+ \le q|\theta|+2\sum_{j=2}^q\binom qj |r|^{j-1}\\
+ &\le q|\theta|+\tfrac32 q^2|r|\le 3q^2|\theta|.
+\end{align*}
+For the middle bound use $2(e^u-1-u)/u^2\le 3/2$ for
+$0<u\le16/15$, by its increasing series. Outside the arc
+$|P|\le2q$ gives the same last bound.
+
+Let $G(a)=\sum_j({\bf1}_{x_j\le a}-{\bf1}_{y_j\le a})$.
+It has compact support and for the Fourier convention $e^{-\ii\omega a}$
+its transform satisfies
+$|\widehat G(\omega)|=|P(-\omega/2)|/|\omega|\le3q^2/2$
+away from zero. Between $x_j$ and $y_j$ the function has a fixed
+sign and absolute value at least one, by sorting. Place a triangular
+tent of height one on that interval of length $D>0$. Its Fourier
+transform has $L^1$ norm $2\pi$, since after centering it is
+nonnegative and the tent has value one at the origin. Integration
+against $G$ and Fourier inversion give $D/2\le3q^2/2$.
+\end{proof}
+
+Thus fixing the orderings and bounded differences leaves at most
+$\min(\#\{s_i=1\},\#\{s_i=-1\})$ unbounded integer parameters.
+
+\newpage
+\begin{thm}[One rational value]\label{thm:one}
+Fix the posted diagram except for $q\ge1$ internal turns.
+Let $z>0$ be rational, $z\ne1$, with $\nu_2(z-1)\ge2$,
+for example $5$, $9$ or $13/5$. For any prescribed $V_F(z)$ there
+are at most
+\[
+                         \left[\binom{2^q}{2}\right]^q
+\]
+integer turn vectors, and they are effectively enumerable.
+\end{thm}
+\begin{proof}
+Use the expansion from \cite[Draft 13, Section 2]{repo} with $m_i$
+inverse turns inserted. Here $V_R$ denotes the resolution before
+inserting the turns and $\Delta_S V=\sum_{R\subseteq S}
+(-1)^{|S|-|R|}V_R$. By expanding the switched row into the turned
+row and a plain cap, or by inversion of \eqref{eq:exp}, we have
+\[
+ V(\mathbf m;z)=\sum_{D\subseteq F} A_D z^{2\sum_{i\in D}m_i},
+ \qquad A_D=a_{F\setminus D}\sum_{S\subseteq D}
+                    b_{D\setminus S}\Delta_S V
+\]
+at $z$. The skein difference at each switch brings one factor of
+$t-1$ locally at one. Indeed
+$V_+-V_-=(t^2-1)V_-+t(t^{1/2}-t^{-1/2})V_0$.
+Iterate at disjoint crossing balls. Since the original alternating
+sum is an integral knot Laurent polynomial, division by
+$(t-1)^{|S|}$ remains integral by monic division.
+Put $h=\nu_2(z-1)$. Then $\nu_2(b_i)=h-1$, $\nu_2(a_i)=0$ and
+$\nu_2(\Delta_S V(z))\ge h|S|$. The empty $S$ uniquely minimizes
+valuation in $A_D$, giving
+\[
+                       \nu_2(A_D)=(h-1)|D|.
+\]
+
+Subtract the target in the constant term. On an affine lattice of
+possible vectors, choose an integral origin and group terms with the
+same linear part on its direction space, absorbing the origin into
+the coefficients. In positive dimension choose a direction $d$
+with $P=\{i:d_i>0\}$ nonempty, reversing it if needed. The group
+containing $P$ has positive slope along $d$, and every other member
+of that group adds only indices with $d_i=0$. Hence $P$ uniquely
+minimizes its 2-adic valuation since $z$ is a 2-adic unit.
+A nonconstant group survives.
+
+Choose a prime $\ell$ with $\nu_\ell(z)\ne0$. For a sum of surviving
+terms $C_j z^{2L_j}$ to vanish, at least two of
+$\nu_\ell(C_j)+2\nu_\ell(z)L_j$ must tie for the minimum.
+Each pair gives a proper affine hyperplane since slopes are distinct.
+Intersect with the lattice, discard empty intersections and recurse.
+There are at most $\binom{2^q}{2}$ choices at each of at most $q$
+steps. Test the final points directly. All lattice steps are ordinary
+linear Diophantine equations.
+\end{proof}
+
+
+\newpage
+\section{Can the full value force a neighboring unit?}
+This is the other direction of the detection question. The conclusion
+below concerns approximation at finite levels. It is useful because
+the input includes an actual common motion for the entire cube.
+
+\begin{cor}\label{cor:approach}
+For every $q\ge3$ there are fixed signs, turns and a nested order
+with the following property. At any nonempty finite list of distinct
+sufficiently large prime levels one can make the top Jones values
+arbitrarily close to one while keeping \emph{every nonempty proper}
+resolution bounded away from one at each selected level. The separation
+can depend on the list, but is independent of the approximation error.
+One can require the top polynomial to be nonunit and
+$[h^2]V_F(e^h)=0$ exactly.
+\end{cor}
+\begin{proof}
+Use positive signs, identity initial motion and windings $+1,-1$ in
+pairs for even $q$. For odd $q$ take $(2,-1,-1)$ and then such
+pairs. Set $K_j=\sum k_i^j$, $P=\binom q2$ and $J=\binom q3$.
+Then $K_1=0$. In \eqref{eq:exp} the initial coefficients are
+$Q_D=t^{2\sum_{i\in D} k_i}$. The top polynomial is the product
+of the singleton polynomials, so its quadratic coefficient is
+$-3K_1=0$. We can preserve this coefficient in applying
+Theorem~\ref{thm:product}, as justified below.
+
+For each $t=e^{\ii\theta}$ at a selected level put $r=b_+/a_+$ and
+$D=\sum_i(1-t^{2k_i})$. Prescribe the following limiting deficits
+$1-Q_S$ by cardinality for $|S|\ge2$.
+\[
+ \delta_2=\frac{-D/r-r}{P},\qquad
+ \delta_3=1/J,\qquad \delta_m=0\quad(m>3).
+\]
+The normalized top difference is zero since
+$D+rP\delta_2+r^2J\delta_3=0$. The pair coordinates are strictly
+inside their disks. In fact,
+\[
+ P\delta_2=\ii(3/2-4K_2/3)\theta+
+ (2K_2/3+8K_3/9+3/4)\theta^2+O(\theta^3).
+\]
+For $(K_2,K_3)=(q,0)$ or $(q+3,6)$ respectively,
+\[
+ 2P(2K_2/3+8K_3/9+3/4)>(3/2-4K_2/3)^2 .
+\]
+This follows by expansion for even $q\ge4$ and odd $q\ge3$.
+Hence $2\operatorname{Re}\delta_2>|\delta_2|^2$ for small positive
+$\theta$. Now perturb the pair deficits a little with their sum
+fixed. Every proper subset of size at least two contains a pair and
+omits a pair. Its equation $V_T=1$ therefore removes just a proper
+affine hyperplane of these perturbations. Avoid their finite union.
+All singletons already differ from one. Take nearby targets with
+top value slightly different from one and use joint density.
+Finiteness gives the claimed separation.
+\end{proof}
+
+\newpage
+\head{Why the jet restriction is legitimate}
+In the proof of Theorem~\ref{thm:fixed}, use the subgroup $N_q^*$
+before intersecting with the deletion kernels. Repeat its construction
+for every pair of posts by transporting the chosen pair to the last
+two positions, inserting the local subgroup and undoing the transport.
+Conjugation preserves the jet and finite-type conclusions. Generate
+a normal subgroup of the traveler group from all these insertions.
+Its image lies in the product of special unitary groups of
+Theorem~\ref{thm:product}. On each set $S$ of size at least two,
+choose a pair inside $S$. Deleting outside labels still leaves the
+transport of that pair, up to conjugation by the surviving motion.
+The through-one injection on $|S|$ posts shows noncentrality in that
+factor at each fresh prime. Normality under the full product therefore
+gives density in the entire product, by commuting with one factor at
+a time. This proves the assertion used in Corollary~\ref{cor:approach}
+and allows arbitrary prescribed finite jets of the \emph{initial}
+cube to be preserved at a fixed, separate list of levels. For a
+resolution deleting one of the chosen pair the insertion vanishes
+geometrically. For a resolution retaining both it preserves the jets
+by the local diagram identity.
+
+\head{A version matching the unknot to high order}
+Use zero windings instead, still starting with the nested identity
+motion. Now all original resolutions are unknots. The same limiting
+deficits work with $D=0$, since $2P(3/4)>9/4$ for $q\ge3$.
+The pair perturbation still excludes every proper resolution of size
+at least two. The singletons stay unknots. In exchange, the top and
+every proper resolution can be required to match the unknot on
+all finite-type invariants through any fixed degree and to any fixed
+finite orders at finitely many prescribed roots. The approximation
+levels must be sufficiently large after these data are fixed.
+
+\head{An exact consequence on the boundary}
+When every resolution is a Jones unit, inversion of \eqref{eq:exp}
+gives $Q_D=1$ for all $D$. At small angles the full cabled motion,
+including normalized internal turns, must then carry the entire
+unprojected top cup vector to the standard bottom cup vector.
+Indeed decompose both by the orthogonal choices of $f_i$ and
+$I-f_i$, following the terminal permutation. Inactive cup-cap
+factors slide away, giving the same norm at both ends of each
+sector and normalized overlap $Q_D$. Thus all corresponding vectors
+coincide by equality in Cauchy--Schwarz. Summation and continuation
+give an identity of bracket vectors over the rational function field. This argument requires every
+resolution, and cannot assume this input from a unit at the top.
+
+\head{Logical scope}
+For a fixed list of fresh primes, even with the quadratic equation
+imposed exactly, there is no estimate forcing one nonempty proper
+resolution to approach one as the top approaches one in the product
+of those evaluations. This includes every one-switch restoration.
+The examples for different accuracies may use different words.
+This observation leaves open an implication using the full Laurent
+polynomial, exact equality at the selected levels, or minimality of
+a hypothetical counterexample. In particular the approximation
+argument cannot reverse the implication in
+Theorem~\ref{thm:fixed} at the level of polynomial identities.
+
+\newpage
+\section{The remaining exact question}
+The earlier finite-jet bound in Draft 13 of \cite{repo} fixes the
+motion and uses a number of Taylor coefficients growing with the
+number of posts. Theorem~\ref{thm:one} replaces that list by a single
+exact rational evaluation. Its bit length can grow. Neither bound
+limits the independent motion. Theorem~\ref{thm:product} tells us
+what the free part of that motion can do at finite sets of large
+prime levels. Theorem~\ref{thm:walk} controls the frequency of exact
+equality, without ruling it out.
+
+\head{An exact target}
+Write $C(t)=\sum_{D\subsetneq F}a_{F\setminus D}b_D Q_D(t)$.
+Any unit must satisfy
+\[
+                 Q_F(t)=\frac{1-C(t)}{b_F(t)}
+\]
+as a rational identity. At any fresh prime the right side must be
+in the closed unit disk. Even with the entire proper cube fixed,
+Theorem~\ref{thm:fixed} shows that the disk bound is sharp in closure
+at every finite list of such primes simultaneously. For example,
+starting at the nested unknot, one can approach the top value one
+arbitrarily closely at all the fresh levels with nonunit polynomials,
+while matching all the jets and proper knots in that theorem.
+The quantifier that matters is whether \emph{one word} hits the exact
+target at infinitely many levels. Infinitely many hits for one word
+imply the rational identity by clearing denominators.
+
+\head{A concrete next test}
+If all the proper polynomials are one then triangular inversion gives
+$Q_D=1$ for every proper $D$. In this case a unit requires $Q_F=1$.
+On the positive arc this forces equality of the two unit vectors,
+including their phase. In particular in the nested zero-turn case,
+with a word that erases to the identity whenever any post is deleted,
+the exact problem is the stabilizer of the projected cups over the
+rational function field. A useful target is to show that each such
+stabilizing motion admits a geometric removal. This would address
+that special case. For the general problem one still has to handle
+nonconstant targets with interior values. Minimality alone supplies no such
+values for the proper resolutions.
+
+\head{Verification and scope}
+Run \texttt{python3 JVP\_global\_check.py} with SymPy. The program
+checks the five-strand rank, the local matrices and spectra, the
+initial gaps, examples of the rational valuation, the strict disk
+inequalities for all $q\ge3$ and the branching bookkeeping through
+60 posts. An independent highest-weight computation modulo 101
+gives traceless Lie ranks $3,15,80$ for two through four posts. The induction, density and topological
+statements rely on the proofs above. This is a research draft for
+independent review. No priority claim or solution of general Jones
+unknot detection is intended.
+
+\begin{thebibliography}{99}
+\bibitem{BM} Y. Belousov and A. Malyutin, \emph{Meander diagrams
+of knots and spatial graphs}, Topology Appl. 274 (2020), 107122.
+\arx{1803.10879}.
+\bibitem{DF} P. Di Francesco, O. Golinelli and E. Guitter,
+\emph{Meanders and the Temperley--Lieb algebra}.
+\arx{hep-th/9602025}.
+\bibitem{FLW} M. Freedman, M. Larsen and Z. Wang,
+\emph{The two-eigenvalue problem and density of Jones representation
+of braid groups}, Comm. Math. Phys. 228 (2002), 177--199.
+\bibitem{HS} W. He and N. de Saxc\'e,
+\href{https://doi.org/10.4171/JEMS/1052}{\emph{Sum-product for real
+Lie groups}}, J. Eur. Math. Soc. 23 (2021), 2127--2151.
+\bibitem{Kup} G. Kuperberg, \emph{Denseness and Zariski denseness of
+Jones braid representations}. \arx{0909.1881}.
+\bibitem{repo} \href{https://github.com/crypsis3301/Jones-Vassiliev-Polynomial/tree/b42f25bb15aeaa5e659bfeac5d6e68c087c18877}{Jones--Vassiliev--Polynomial, revision b42f25b}.
+See Novel/01, Sections 2--3, Detection/13, Section 2, and
+the three-post, winding and detection notes in Detection\_1.
+\bibitem{Stanford} T. Stanford,
+\href{https://msp.org/pjm/1996/174-1/pjm-v174-n1-p08-p.pdf}{\emph{Braid
+commutators and Vassiliev invariants}}, Pacific J. Math. 174 (1996),
+269--276.
+\end{thebibliography}
+\end{document}
