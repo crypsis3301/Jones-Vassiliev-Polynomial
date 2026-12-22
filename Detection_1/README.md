@@ -4,6 +4,39 @@
 
 [Assessment and proofs (PDF)](JVP_detection.pdf) · [LaTeX source](JVP_detection.tex) · [Exact arithmetic verifier](JVP_rational_check.py)
 
+## The pseudo-Anosov residual
+
+**22 December 2026 · Research draft for review**  
+[Proofs (PDF)](JVP_residual.pdf) · [LaTeX source](JVP_residual.tex)
+
+**The intersection question is equivalent to a two-plane test with no deletion or level hypothesis.** Write $\widetilde N_5$ for the preimage in $P_4$ of the fifth-power subgroup on the capped sphere. Let $G=\ker d_B$ push the middle post, $R=BY^2$, $U=\langle B,R\rangle$, $V=\langle X^2,R\rangle$, and $E_J=\langle e_1,e_2\rangle$. In the motion note’s conventions, $u=e_1$ and $G=U*_{\langle R\rangle}V$. Theorem 1 proves
+
+$$
+\mathcal N\cap\widetilde N_5\cap\operatorname{Stab}_{\rho}(u)=1
+\quad\Longleftrightarrow\quad
+\{g\in G:\rho(g)u\in E_J\}=U .
+$$
+
+Equivalently, one must exclude returns to $E_J$ by $v_k h_{k-1}v_{k-1}\cdots h_1v_1$ with each $v_i\in V$ and $h_i\in U$ outside $\langle R\rangle$. A failed test gives a **nonidentity witness trivial under all five deletions** via $[C,[J,g^{-1}]]$, with $J=CR$. The general test for $k\ge3$ remains open.
+
+* **Every possible witness needs at least six alternating factors.** An exact difference of pole orders between the two blocks settles the incidence test for $k=1,2$ with arbitrary factor lengths. In the original intersection, each of the two factor groups must occur at least three times in the reduced form of Section 3. These are two different counts.
+* **A cancellation test applies at every length.** Section 3 gives necessary local inequalities for a product and its inverse. It excludes a six-factor family satisfying all five deletions and the fifth-power condition. For a second six-factor family with eight independent signed exponents, Theorem 8 requires each of three specified products of four exponents to be divisible by $616$. The certificate checks 112,184,562 residue tuples across three specializations, with equality only in the 41,834 cases forced by identity factors.
+* **A second free basis uses conjugates of the boundary loop $D=CBA$.** Sections 4–5 exclude any cyclic core supported on two such indices and give an explicit infinite set of indices on which no nonempty balanced reduced word fixes $u$. They also prove two free cancellation conditions for sufficiently large common powers.
+* **Finite cyclotomic tests have a precise limitation.** For every prescribed finite set of roots and derivative orders, Section 6 constructs nontrivial pseudo-Anosov motions in $\mathcal N\cap\widetilde N_5$ passing even the full matrix tests and all five deletions. Their rational matrices move $u$. Section 7 also exhibits an obstruction in the fourth coordinate that disappears on taking the level-five Gram quotient.
+
+### Exact checks for the residual note
+
+Run from this directory with Python 3, SymPy and assertions enabled. The six-factor certificate also uses NumPy. Keep [JVP_conductor12_check.py](JVP_conductor12_check.py) alongside the scripts. Compile the TeX source twice with pdfLaTeX.
+
+| Check | Command |
+| --- | --- |
+| Free product, rank-one matrices and finite jets | [JVP_residual_check.py](JVP_residual_check.py) · `python3 JVP_residual_check.py` |
+| Block degrees, signs and cancellation inequalities | [JVP_grid_gap_check.py](JVP_grid_gap_check.py) · `python3 JVP_grid_gap_check.py` |
+| Six-factor finite-field certificate | [JVP_six_factor_check.py](JVP_six_factor_check.py) · `python3 JVP_six_factor_check.py` |
+| Infinite set of boundary meridians | [JVP_infinite_axes_check.py](JVP_infinite_axes_check.py) · `python3 JVP_infinite_axes_check.py` |
+| Large powers and parity projections | [JVP_large_powers_check.py](JVP_large_powers_check.py) · `python3 JVP_large_powers_check.py` |
+| Fourth coordinate at level five | [JVP_mirror_check.py](JVP_mirror_check.py) · `python3 JVP_mirror_check.py` |
+
 ## Motion rigidity and geometric removal
 
 **22 December 2026 · Research draft for review**  
