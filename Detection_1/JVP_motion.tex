@@ -1,0 +1,1720 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,microtype,booktabs}
+\usepackage[a4paper,left=24mm,right=24mm,top=24mm,bottom=24mm,headheight=14pt,headsep=7mm]{geometry}
+\usepackage{xcolor}
+\definecolor{sea}{HTML}{006A70}
+\usepackage[colorlinks=true,urlcolor=sea,linkcolor=sea,citecolor=sea,
+pdftitle={Motion rigidity in three-post Jones evaluations}]{hyperref}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\U}{\mathcal U}
+\newcommand{\BG}{\mathcal B}
+\newcommand{\Br}{\mathcal N}
+\newcommand{\FT}{\mathrm{FT}}
+\newcommand{\head}[1]{\par\medskip\noindent{\bfseries\color{sea}#1.}\enspace}
+\raggedbottom
+\newcommand{\ii}{\mathrm i}
+\newcommand{\C}{\mathbb C}
+\setlength{\emergencystretch}{1.7em}
+\title[Motion rigidity]{Motion rigidity in three-post Jones evaluations}
+\date{22 December 2026 \quad$\cdot$\quad Research draft for review}
+\begin{document}
+\begin{abstract}
+We restrict the motion of the three post centers and the traveler
+in the simultaneous Jones calculation. At the fourth root of unity
+a Gaussian integral orbit and its derivative rule out the last
+reducible curve in the problem with all proper resolutions trivial.
+At the fifth root, the Deligne--Mostow ball quotient confines
+possible exceptions to a specified subgroup of pseudo-Anosov
+motions. We also obtain unknot detection from the original knot
+alone for arbitrary post braids with equal signs or with zero
+internal turns. The case of an unrestricted traveler remains open.
+\end{abstract}
+\maketitle
+\section{Which motion has to disappear?}
+Use the conventions and geometric input of the repository
+\cite{repo}. Three switches (crossings first visited underneath)
+have first visits $A,B,C$ before any second visit. Their posts
+are three ordered pairs of oppositely oriented legs. At a common
+cut the endpoints in order are
+\[
+ E,L_A,R_A,L_B,R_B,L_C,R_C,M ,
+\]
+where $E$ is the exterior return and $M$ the traveler.
+The upper tangle $H$ pairs consecutive ends. A braid of the
+post disks and $M$ acts on these cups, together with integral
+internal turns of the posts. Read products with the rightmost
+factor acting first. Take the terminations from right to left.
+At an active termination cross the right leg and $M$ by
+$\sigma^{-2s_i}$, then cap the two legs, with $s_i=\pm1$.
+A plain termination omits the crossings and deletes the post
+by sliding the cap. Here an active \emph{termination} means
+a switch retained in the knot. The active \emph{sector} below
+refers to the projection on its two legs.
+
+An assertion about these explicit closures is independent of
+the general transport question for a based diagram. To apply it
+to such diagrams we assume the simultaneous transport of the
+ascending-number manuscript. We distinguish two conclusions.
+\begin{itemize}
+\item A motion is removable from the upper cups if it preserves $H$
+up to isotopy relative to the marked boundary. This is a strong
+statement even before closing.
+\item A closed knot may be trivial without its motion preserving $H$.
+In particular a permutation of posts need not disappear in the
+marked problem. In the results for all six orders we prove triviality
+of the closed knot.
+\end{itemize}
+
+\head{The sector formula}
+Let $F_0=\{A,B,C\}$ and $K_D$ retain the terminations in $D$.
+With $V_{\U}=1$ write
+\begin{equation}\label{sector}
+ b_i=\frac{1-t^{3s_i}}{1+t^{s_i}},\qquad a_i=1-b_i,\qquad
+ V_{K_D}=\sum_{J\subseteq D}Q_J\prod_{i\in J} b_i
+                            \prod_{i\in D\setminus J}a_i .
+\end{equation}
+Here $Q_\varnothing=1$ and $Q_J=\langle u_J,\rho_J(\beta)u_J\rangle$
+in the scaled matching coordinates, deleting unretained posts.
+The gluing form inverts $t$ on the first entry. The cup vector
+$u_J$ is the first basis vector and has norm one. We include
+the phases of the internal turns, $t^{-2}$ per positive active
+turn. This is the projection and cap calculation of the three-post
+note, Sections 2--4. On a short unit-circle arc at one these
+actions are unitary in a positive form. For the full sector write
+$u=e_1$, $Q=Q_{F_0}$ and $\rho=\rho_{F_0}$.
+The gluing row $\lambda=\langle u,\cdot\rangle$ is
+\[
+ S=1+t+t^{-1},\qquad
+ \lambda=\left(1,-\frac{1+t}S,-\frac{1+t}S,
+                      -\frac{(1+t)(t+t^{-1})}{S^2}\right).
+\]
+The matrices in the next section fix the conventions throughout.
+
+\head{Nested order}
+For $ABCCBA$ the motion is pure. The full twists of suffixes
+beginning at $L_A,L_B,L_C$ and ending at $M$ commute and slide
+off the cups. A unique product $Z(\mathbf m)$ of these twists
+has the same turn vector as $\beta$, by taking successive
+differences of its entries. Set
+\[
+         \alpha=\beta Z(\mathbf m)^{-1}\in P_4,\qquad
+         \Br=\bigcap_{j=A,B,C}\ker(d_j:P_4\to P_3),
+\]
+where $d_j$ forgets a post. The stabilizer note proves that $\alpha=1$
+is precisely removability. Using geometric results of the working manuscript it also identifies
+$\alpha\in\Br$ with all seven proper resolutions being Jones units
+(the empty one is automatic). One may always impose the deletion
+condition directly. When $\alpha\in\Br$, subtract the trivial
+motion in \eqref{sector}. The full unit equation becomes
+$\lambda\rho(\alpha)u=1$. Positivity on the arc makes this equivalent to
+\begin{equation}\label{unitvector}
+                    \rho(\alpha)u=u
+\end{equation}
+as a rational identity. In particular no implication from the single
+unit equation to trivial deletions is assumed.
+
+\head{A direct algebraic deletion argument}
+In fact the equivalence between seven proper units and
+$\alpha\in\Br$ for these explicit closures also follows directly
+from \eqref{sector}. Remove the suffix twists first, retaining every
+resolution. Triangular inversion gives $Q_J=1$ for each proper
+$J$, since the $b_i$ are nonzero rational functions. For singletons
+the only remaining exponent is twice the linking with $M$, so
+all three such linkings vanish. On a retained pair $i,j$, positivity
+on the arc gives a fixed first vector. The pure three-center braid
+is generated by the adjacent twists $U^2,W$ of
+Lemma~\ref{lem:twoplane} below and the central full twist,
+where the first letter exchanges two posts twice and the second
+takes $M$ around the adjacent one. The central exponent is the
+linking of the first post with $M$, so it vanishes. The total
+exponent of $W$ likewise vanishes. At $t=1$ both matrices are
+identity. The derivative of the second entry of $U^2 e_1$
+is $-1$, so the fixed-vector equation kills the remaining
+exponent sum as well. The word has determinant one and fixes
+a nonzero vector in a positive unitary two-space on the arc.
+It is therefore identity, and freeness in Lemma~\ref{lem:twoplane}
+makes the deleted braid trivial. This works for each pair.
+The converse follows by putting the standard cups into
+\eqref{sector}. Thus for the explicit closures the deduction of
+trivial deletions needs no recognition theorem for the smaller knots.
+
+\head{Main restriction}
+Under the deletion condition, a Jones unit has either $\alpha=1$
+or a pseudo-Anosov class in the subgroup generated by fifth powers
+of curve twists on the five-marked sphere. Indeed $\Br\subset[P_4,P_4]$ since each pair survives some
+deletion and the six linkings give the abelianization. Apply
+Theorems~\ref{thm:pseudo} and~\ref{dmthm}. We will also give
+a test using two different powers of one motion, treat products of
+conjugated meridians and prove a length bound from the full
+polynomial for moving post centers alone.
+
+\section{Conjugates of the three-post braid group}\label{sec:affine}
+
+Use the four-dimensional fully active action $\rho$ and the cup vector
+$u=e_1$ in the scaled matching basis of the three-post note. Let $P_3$
+move the three post centers, leaving the traveler $M$ stationary outside
+their disk. Include it in $P_4$ with zero internal turns. The following
+result concerns the action over $\Q(t)$.
+
+\begin{thm}\label{thm:affine}
+For $g\in P_4$ and $\beta\in P_3$,
+\[
+          \rho(g\beta g^{-1})u\in\Q(t)u
+               \quad\Longrightarrow\quad \beta=1 .
+\]
+\end{thm}
+
+The key point is that a fixed projective vector at $t=\ii$ would give
+a closed orbit of affine maps on a Gaussian integer lattice. Following
+this orbit forces all syllable exponents to be even. The derivative
+of the action would then require half-integral coordinates.
+
+\begin{proof}
+In this and the next two sections the post exchanges are $X,Y$ and the last traveler meridian is $Z$. The local names $A,B$ for squared exchanges in this proof are separate from the traveler generators used later.
+We write the same symbols for their matrices. They are
+\[
+ X=\begin{pmatrix}
+ -t&t+1&0&0\\0&t^{-1}&0&0\\-t&t&t^2&0\\0&1&0&-t
+ \end{pmatrix},\qquad
+ Z=\begin{pmatrix}
+ t^2&1-t^2&0&1-t^2\\0&t^{-1}&0&0\\0&0&t^2&1-t\\0&0&0&t^{-1}
+ \end{pmatrix},
+\]
+with $Y$ given by swapping rows two and three and columns two and
+three of $X$. Each matrix and its inverse has integral Laurent entries.
+At $t=1$, $Z$ becomes the identity and $X,Y$ act by involutions
+satisfying the braid relation. Consequently every pure motion in
+$P_4$ becomes the identity, by the decomposition into a motion of
+post centers and a traveler word in conjugates of $Z$.
+
+Put $A=X^2$, $B=Y^2$, $D=(XYX)^2$. These generate $P_3$.
+Indeed $D$ is central, $YAY^{-1}=A^{-1}DB^{-1}$ and
+$XBX^{-1}=B^{-1}DA^{-1}$. The subgroup they generate is therefore
+normal in the three-strand braid group, and the quotient by it is
+the permutation group on three letters. Modulo the line of $u$, the
+derivatives at $1$ of $Au,Bu,Du$ are $-e_3,-e_2,-e_4$ respectively.
+These derivatives add on products of pure motions and are invariant
+under pure conjugation. Thus the hypothesized line condition forces
+all three exponent sums to vanish. Move $D$ to the end and cancel it.
+Freely and cyclically reduce the remaining word, absorbing any conjugator
+in $g$. A nonempty result must alternate nonzero powers of $A$ and $B$
+cyclically, since both exponent sums vanish.
+
+For the post action, pass to the quotient by the invariant line
+$\Q(t)e_4$. Project $v(t)=\rho(g)^{-1}u$ to the first three coordinates
+$(x,y,z)$. Use the fixed basis over $\Q(\ii)$ given by
+\[
+          (1+\ii,0,1),\qquad (-1+\ii,\ii,0),\qquad (1,0,0).
+\]
+Its coordinates are $p=z$, $q=-\ii y$, $h=x-(1+\ii)(y+z)$.
+At $t=\ii$ each of $X,Y,Z$ sends the row defining $h$ to its negative
+by right multiplication in four dimensions. In particular $h(\ii)=\pm1$.
+Also $p(\ii),q(\ii)$ are divisible by $\ii-1$ in $\Z[\ii]$, since
+$v(1)=u$. Hence the affine coordinates
+\[
+                     a=p/h,\qquad b=q/h
+\]
+are regular at $\ii$, their values are divisible by $\ii-1$, and their
+$t$-derivatives there belong to $\Z[\ii]$. The line condition makes
+this projected point fixed by $\beta$.
+
+At $t=\ii$ write $P=a/(\ii-1)$, $Q=b/(\ii-1)$. Direct multiplication
+gives the two maps
+\[
+ A(P,Q)=(-P+2Q+1,-Q),\qquad
+ B(P,Q)=(-P,-Q-2P-\ii).
+\]
+They and their inverses preserve $\Z[\ii]^2$. Follow the purported closed
+orbit, recording the endpoints of each syllable. For $r=\Re P$ and
+$s=\Re Q$, any signed nonzero powers act by
+\[
+ A^j(r,s)=\big((-1)^j(r-2js)+\epsilon_j,(-1)^j s\big),
+ \qquad B^k(r,s)=(-1)^k(r,s+2kr),
+ \qquad \epsilon_j=\frac{1-(-1)^j}{2}.
+\]
+Let $H$ be the largest of $|r|,|s|$ at all the endpoints. Suppose
+$H\ge1$. If $|s|=H$, the adjacent $A^j$ has
+$2|j|H\le |r_{\rm in}|+|r_{\rm out}|+1$.
+Integrality gives $|r|=H$ at some endpoint. At such a point the
+adjacent $B^k$ forces $|k|=1$ and $|s|=H$ at both ends. Its two
+$r$ values are opposite. Start from its end with $r=H$ and follow
+the adjacent $A$ syllable away from it, inverting if needed.
+The same inequality gives $|j|=1$, so the new $r$ is
+$1-H\pm 2H$, outside $[-H,H]$. This is impossible. The identical
+argument applies to $(r,s)=(-\Im Q,-\Im P)$ with $A,B$ exchanged
+and the exponents negated. Thus all endpoints are $(P,Q)=(0,0)$.
+Every exponent is even.
+
+Finally differentiate at $t=\ii$, retaining the same basis and using
+the unscaled chart $(a,b)$. At the origin $X^4,Y^4$ fix the point
+at this specialization. On the derivatives $(a',b')$ their actions are
+\[
+ X^4:(a',b')\mapsto (a'-4b'+2+2\ii,b'),\qquad
+ Y^4:(a',b')\mapsto (a',b'+4a'+2-2\ii).
+\]
+For example, the two linear parts are the upper left blocks in this
+basis at $\ii$, and the translations are the first two entries of
+the derivatives of the last columns. In both cases the last column
+at $\ii$ is $(0,0,1)^T$, so the denominator contributes nothing
+to the derivative at the origin. These affine maps share the fixed point
+\[
+                 ((-1+\ii)/2,(1+\ii)/2).
+\]
+Translate it to zero. The remaining maps are shears with parameters
+$-4$ and $4$. In a closed alternating orbit let $H'$ be the largest
+coordinate modulus at a syllable endpoint. If the first coordinate has
+modulus $H'$, the adjacent nonzero power of the second shear changes
+the other coordinate by at least $4H'$, whereas both endpoint values
+have modulus at most $H'$. Interchanging the coordinates gives the
+same conclusion when the second is maximal. Thus $H'=0$. The displayed
+fixed point is the only possible derivative, contradicting Gaussian
+integrality. No nonempty cyclic word remains.
+\end{proof}
+
+\begin{cor}\label{cor:ME}
+In the nested order $ABCCBA$, remove the upper suffix twists to
+obtain the zero-turn pure motion $\alpha$ as in the stabilizer note.
+Suppose the full Jones polynomial is one and either all terminal
+signs agree or all seven proper resolutions have Jones polynomial one.
+If $\alpha$ preserves a curve separating $\{M,E\}$ from the three
+post centers on the capped sphere, then $\alpha=1$ and the original
+motion is geometrically removable.
+\end{cor}
+\begin{proof}
+The pairwise linkings of $\alpha$ vanish. For equal signs this is the
+nested winding and determinant calculation of the winding note, after
+reflection if necessary. Under the proper-resolution assumption it
+follows because every single-post deletion is trivial by the direct deletion
+argument of Section~1. A pure mapping class carries the stated curve to the standard
+one by matching the two marked disks on its sides. Lift the conjugator
+to $P_4$. The pure stabilizer on the sphere is represented by braids
+on the three posts, since on the other side the two-point pure braid
+is just a boundary twist, which can be moved to the post side. Lifting
+back to $P_4$ leaves a possible power of the four-strand full twist,
+the kernel of capping. Its exponent is zero by linking with $M$.
+Hence $\alpha=g\beta g^{-1}$ with $\beta\in P_3$ of zero pairwise
+linkings. Deleting any post from $\beta$ leaves a two-strand pure
+braid of linking zero, which is trivial. The same deletions of
+$\alpha$ are therefore trivial. The fully active vector criterion
+of the stabilizer note gives $\rho(\alpha)u=u$. Theorem~\ref{thm:affine}
+now gives $\alpha=1$. The removed suffix twists slide off the
+marked cups, and the remaining nested closures reduce by local curls.
+\end{proof}
+
+In particular, with seven proper Jones units every nonidentity
+exceptional normalized motion would have to be pseudo-Anosov.
+The other possible curve partitions were already excluded for that
+subclass in the stabilizer note.
+
+\section{The remaining separating curves}\label{sec:otherparts}
+
+\begin{thm}\label{thm:pseudo}
+Let $\alpha$ belong to $[P_4,P_4]$. If $\rho(\alpha)$ preserves the
+line of $u$ and $\alpha\ne1$, then its action on the sphere marked
+by $A,B,C,M,E$ is pseudo-Anosov.
+\end{thm}
+
+This uses a two-dimensional calculation which we give explicitly.
+In the following lemma the letter $W$ denotes a matrix.
+\begin{lem}\label{lem:twoplane}
+Put
+\[
+ U=\begin{pmatrix}-t&0\\-t&t^2\end{pmatrix},\qquad
+ W=\begin{pmatrix}t^2&1-t^2\\0&t^{-1}\end{pmatrix}.
+\]
+The images of $U^2,W$ freely generate a free group of rank two in
+$\mathrm{PGL}_2(\Q(t))$.
+\end{lem}
+\begin{proof}
+Set $W'=UWU^{-1}$. Since $WUWU=t^4 I$, projectively
+$U^2=(WW')^{-1}$. It suffices to prove freeness for $W,W'$,
+as the two substitutions are inverse free changes of generators.
+Their $t^2$ spectral projections $P,Q$ satisfy
+\[
+ P=\frac{W-t^{-1}I}{t^2-t^{-1}},\qquad
+ Q=UPU^{-1},\qquad c=\operatorname{tr}(PQ)=\frac{t^2}{(1+t+t^2)^2}.
+\]
+The two rank-one idempotents are symmetric in a common basis over an
+algebraic extension. Indeed diagonalize $P$. Then $Q$ has diagonal
+$c,1-c$ and its off-diagonal entries have product $c(1-c)\ne0$,
+so rescaling the basis makes these entries equal.
+For any cyclic list $R_1,\ldots,R_l$ from $P,I-P,Q,I-Q$ we have
+\[
+ \operatorname{tr}(R_1\cdots R_l)^2
+       =\prod_{j=1}^l\operatorname{tr}(R_jR_{j+1}),
+       \qquad R_{l+1}=R_1,
+\]
+by writing the symmetric idempotents as $v_jv_j^T$ with $v_j^Tv_j=1$.
+
+A nonzero power of one generator is nonscalar. Otherwise cyclically
+reduce to a nonempty alternating list of powers of $W,W'$ of
+exponents $k_1,\ldots,k_l$, with distinct generators also across
+the cyclic join. Expand the trace by choosing one eigenvalue and
+projection at each step. Each adjacent factor in the last display
+is $c$ for like projection choices (both original or both
+complementary), or $1-c$ for unlike choices. Hence the order at
+$t=0$ of the trace of the projection product is exactly the number
+of like adjacent pairs. Select the lower-order eigenvalue at every
+step. Flipping any one choice costs $3|k_j|$ in eigenvalue order,
+and can save at most two in the projection product. Thus the
+lowest-order term is unique. If the resulting number of like pairs
+is $b$, the matrix $L$ of the word satisfies
+\[
+     \operatorname{ord}_0\frac{(\operatorname{tr} L)^2}{\det L}
+                   =2b-3\sum_j|k_j|<0 .
+\]
+The ratio for a scalar is four, proving the claim.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:pseudo}]
+The eigenvalue on $u$ is a unit of $\Z[t,t^{-1}]$, since both
+the matrix and its inverse preserve the line and have Laurent integral
+entries. Its value at one is one and its derivative there vanishes
+because $\alpha$ is a product of commutators of pure motions.
+Hence it is identically one.
+
+Suppose an essential curve is preserved. For the partition
+$\{M,E\}$ against the three posts, the argument of
+Corollary~\ref{cor:ME} using zero linkings and Theorem~\ref{thm:affine}
+gives the identity directly. For the other partitions, allow a
+permutation of the posts to put the pair on the smaller side in
+the form $AE$, $CM$ or $AB$. A conjugator $g$ can be chosen as
+a permutation lift and a pure braid carrying the standard curve to
+the specified curve. In these coordinates $g^{-1}\alpha g$ fixes
+$v=\rho(g)^{-1}u$ and still has all linking numbers zero.
+
+The table lists three packets and the positive twists $L,R$ about
+the first two and last two packet centers, with no internal twists.
+Here a two-letter packet is moved as one disk.
+Put $D=(XYX)^2$ as before and $J=ZYZY$, the full twist of $B,C,M$.
+The latter formula follows by writing $Y=\sigma_1$, $Z=\sigma_2^2$
+on those three centers and applying the braid relation.
+\[
+\begin{array}{c|c|cc|c}
+ \text{pair}&\text{packets}&L&R&\text{ordered basis in the active space}\\\hline
+ AE&B,C,M&Y^2&Z&e_1,e_2\\
+ CM&A,B,CM&X^2&JZ^{-1}&e_1,e_3\\
+ AB&AB,C,M&DX^{-2}&Z&(1+t)e_1+e_3,\ (1+t)e_4
+\end{array}
+\]
+In the first row, capping shows that the stabilizer is represented
+by pure braids on $B,C,M$ and a possible four-center full twist.
+In the last two rows, restrict to the disk outside the small pair
+and collapse its boundary to a point. The resulting motion is a pure
+three-packet braid. The only additional freedom is a power of the
+twist of the small pair, since the two-point disk has cyclic pure
+braid group and a boundary twist on either side can be moved to
+the other. These descriptions follow also by isotoping the motion
+to fix the separating circle pointwise and gluing the two disk maps.
+In all three rows, zero pairwise linkings kill the additional twist
+and give zero linkings between the three packets. In the first row
+one reads the additional exponent from any linking with $A$. In the
+other rows one reads it inside the two-letter packet. A pure
+three-packet braid is generated by $L,R$ and the central packet full
+twist. Only the last generator links the outside packets.
+Consequently the motion is a word in $L,R$ with both exponent sums zero.
+
+Direct multiplication using $X,Y,Z$ shows that on each listed plane
+the matrices of $L,R$ are exactly $U^2,W$, respectively.
+For small angles on the unit circle the action is unitary in the
+positive gluing metric of the three-post note, so orthogonal
+projection onto this plane commutes with the action of the word.
+This projection of $v$ is nonzero near $t=1$. To see this, the
+normalized Gram matrix at one is
+\[
+ G(1)=\frac19\begin{pmatrix}
+  9&-6&-6&-4\\-6&12&4&0\\-6&4&12&0\\-4&0&0&8
+ \end{pmatrix}.
+\]
+The possible matrices of $\rho(g)^{-1}$ there are represented by
+$I,X,Y,XY,YX,XYX$. In this order the first entries of $9G(1)v(1)$
+are $9,-3,-3,1,1,5$, and the fourth entries are
+$-4,4,4,-4,-4,4$. Use $e_1$ in the first two rows and $e_4$ in
+the last.
+
+It follows that the action on this plane is unitary with a fixed
+nonzero vector. Its determinant is one because the two exponent
+sums vanish. Thus it is the identity on an arc and hence as a
+rational matrix. Lemma~\ref{lem:twoplane} makes the word freely
+trivial. This excludes all invariant essential curves for nonidentity
+$\alpha$.
+
+A pure mapping class cannot permute distinct components of a
+reducing multicurve on this sphere. Disjoint curves enclosing the
+same two labels are isotopic. A periodic pure class fixing the five
+marked points is trivial, and the kernel of capping is the group of
+central twists, excluded by zero linkings. The Nielsen--Thurston
+alternatives now give the assertion, as in the stabilizer note.
+\end{proof}
+
+\section{Reducibility without the linking assumption}\label{sec:multitwist}
+
+\begin{thm}\label{thm:multitwist}
+If $\gamma\in P_4$ preserves the projective cup line and its
+capped class is reducible, that class is a product of twists on
+disjoint curves. Every curve with nonzero exponent cuts off
+$\{A,E\}$ or $\{C,M\}$. The label pairs specify the partitions.
+The isotopy classes of the curves remain undetermined.
+\end{thm}
+\begin{proof}
+We sharpen Lemma~\ref{lem:twoplane}. In the free generators
+$W,W'$, a nontrivial word with a Laurent monomial eigenvalue must be
+conjugate to a power of $W,W'$ or $WW'$. Indeed, use the cyclic
+alternating expansion of that lemma. The two eigenvalues are Laurent
+monomials since the determinant is one monomial. Their orders differ by
+$3\sum |k_j|-2b\ge l\ge2$. Consequently the next coefficient after
+the lowest trace coefficient must vanish.
+
+In the unique dominant term, the trace of the product of the
+projections is
+\[
+    \pm t^b(1-bt+O(t^2)),
+\]
+by the squared trace formula and $c=t^2(1-2t+O(t^2))$.
+Only a single flip with $|k_j|=1$ and both incident edges like can
+contribute at the next order. It contributes $+1$ relative to the
+leading coefficient, since the two neighboring projections are
+the same rank-one idempotent and the flip multiplies the term by
+$t^3(1-c)/c$. This calculation includes $l=2$ by cyclicity and
+idempotence. If $0<b<l$, there are fewer than $b$ such vertices since
+each maximal run of like edges has fewer interior vertices than
+edges. If $b=l$, cancellation requires $|k_j|=1$ everywhere,
+giving a power of $WW'$ up to conjugacy. Finally if $b=0$, any
+changed choice costs at least three orders, while the dominant
+projection trace is $\pm(1-c)^{l/2}$, with a nonzero relative
+coefficient $-l/2$ at order two. The eigenvalue gap is then at
+least $3l$, a contradiction. This proves the sharpening.
+
+Use the curve decomposition in the preceding section. In the
+$\{M,E\}$ case remove the four-center full twist, which acts by
+a scalar. Theorem~\ref{thm:affine} applies to the remainder. In
+the other three cases the additional twist in the table's construction
+acts by a scalar monomial on the indicated plane. The four-center
+full twist acts by $t^6$ on the full sector, and $Z$ in the $CM$
+row or $X^2$ in the $AB$ row acts by $t^2$ on the plane. The packet
+full twist is scalar there as well. In the first row it acts by
+$WUWU=t^4I$. In the last two rows it is the four-center full twist
+times the inverse internal twist of the double packet. Remove
+these commuting powers. Projecting the eigenvector as in
+Theorem~\ref{thm:pseudo} gives a Laurent monomial eigenvalue for
+the remaining word in $U^2,W$. Here $W$ and $(WW')^{-1}$ are the
+two adjacent packet twists projectively, and $W'$ represents a
+twist of the outside two packets. Indeed in the three-packet group
+modulo its center the third twist is the inverse product of the
+other two, up to conjugacy. The sharpening and freeness show that
+the remaining word is conjugate modulo the packet center to one
+packet twist power. On the capped sphere the packet center is
+trivial or a power of the original separating twist. This gives
+the disjoint-curve claim.
+
+Write $m_i$ for the linking with $M$ and $L_{ij}$ for the linking
+of posts. The three numbers
+\[
+         (m_A-L_{AB},m_A-L_{AC},m_B-L_{BC})
+\]
+must vanish. Indeed subtract the linkings with $M$ by multiplying
+by powers of the unframed suffix twists of $A,B,C$ through $M$.
+They preserve the projective line since the omitted turns act by
+scalars, and each has the three displayed differences zero.
+The derivative at one now depends only on the three post linkings
+by additivity on pure braids. It detects all three by the
+independent derivatives in Theorem~\ref{thm:affine}.
+
+For a positive curve twist the three differences are
+\[
+\begin{array}{c|rrrrrrrrrr}
+ & AB&AC&BC&AM&BM&CM&AE&BE&CE&ME\\\hline
+ 1&-1&0&0&1&0&0&0&1&0&-1\\
+ 2&0&-1&0&1&0&0&0&0&1&-1\\
+ 3&0&0&-1&0&1&0&0&0&1&-1
+\end{array}
+\]
+by taking the disk on the side away from $E$. Changing the lift
+by a central power does not affect these differences. There are at
+most two nonparallel disjoint curves, and their small label pairs
+are disjoint. No two nonzero proportional columns have disjoint
+pairs. Only the zero columns remain, proving the assertion.
+\end{proof}
+
+\section{Geometric control modulo fifth powers}\label{dm}
+Cap the disk of four centers $A,B,C,M$ by the exterior mark $E$.
+Write $P=P_4/\langle Z\rangle$, where $Z$ is the full twist
+of the four centers. This is the pure mapping class group of the
+sphere with the five indicated marks. Let $N_5$ be the subgroup of
+$P$ generated by fifth powers of Dehn twists about all essential
+simple closed curves. Write $\Gamma=P/N_5$ and $\bar g$ for the
+image of a braid. On the punctured sphere a curve is specified
+here up to isotopy, not merely by the partition of its labels.
+Write $C$ also for the positive twist enclosing the adjacent pair
+$C,M$, and put $J=CBY^2$, the full twist of $B,C,M$, which on
+the sphere encloses the complementary pair $E,A$.
+Use $B=YCY^{-1}$ and $A=XBX^{-1}$ for the other two traveler
+meridians from here on. Let $F=\langle A,B,C\rangle$ denote the free group pushing $M$
+in the four-punctured sphere. Let $F_{(5)}$ be the subgroup
+generated by $s^5$ for loops $s$ freely homotopic to simple
+closed curves there, including peripheral loops.
+
+\begin{thm}\label{dmthm}
+Use the four-dimensional matrices of the simultaneous three-post
+action and put $u=e_1$, $U_C=\langle e_1,e_3\rangle$.
+At any primitive fifth root $t$ the following hold.
+\begin{enumerate}
+\item For any pure $g$, the line of $u$ in the quotient by the
+Gram radical is fixed precisely when
+$\bar g\in\langle\bar C,\bar J\rangle\simeq(\mathbb Z/5)^2$.
+In particular for $g\in[P_4,P_4]$,
+\[
+ \lambda\rho(g)u=1\quad\Longleftrightarrow\quad
+ \bar g=1\quad\Longleftrightarrow\quad \rho(g)=I_4 .
+\]
+\item For $w\in F$, let $k$ be the signed exponent sum of $C$.
+Then
+\[
+ \rho(w)u\in U_C
+ \quad\Longleftrightarrow\quad w C^{-k}\in F_{(5)}
+ \quad\Longleftrightarrow\quad \rho(w)=\rho(C)^k .
+\]
+In particular a witness erasing to the identity upon either
+$A$- or $B$-deletion must lie in $F_{(5)}$.
+\end{enumerate}
+\end{thm}
+
+\begin{proof}
+We give details of the monodromy identification, since the
+specialization has dimension four while the uniformizing space is
+a complex ball of dimension two. It suffices by conjugacy to take
+$t=\exp(-4\pi i/5)$. Write $S=1+t+t^{-1}$, $D=1-S^{-2}$.
+For a column $(z_1,x,y,z)^t$ change coordinates to
+$(\lambda v,x-z/S,y-z/S,z)^t$, where $v$ is this column.
+The normalized Gram form becomes
+\[
+ \operatorname{diag}\bigl(1,D,D,D\Phi_5(t)/\Phi_3(t)^2\bigr)
+\]
+by multiplication in the generic form. Thus the quotient has
+signature $(1,2)$, with $u$ a positive unit vector. A matrix
+coefficient equal to one forces the image of $u$ to equal $u$
+in this quotient, since its orthogonal complement is negative
+definite.
+
+The following matrix kills the radical and its first three columns
+have determinant $1+t^2$.
+\[
+ L=\begin{pmatrix}
+ 0&0&1&1+t^2+t^3\\
+ 1&t^3&0&t^3\\
+ 1+t+t^3&0&0&-t
+ \end{pmatrix}.
+\]
+Let $R_i$ be the identity of order three with row $i$ replaced,
+respectively, by $(-t,1,0)$, $(t,-t,1)$, $(0,t,-t)$.
+Reduction modulo $\Phi_5$ gives
+\[
+ L(-X/t)=R_1L,\qquad L(-Y/t)=R_2L,\qquad
+ L(C/t^2)=R_3^2 L .
+\]
+Here and below a braid in a matrix expression denotes its action.
+These three braids generate the subgroup needed, since conjugates
+of $C$ give the traveler group and $X,Y$ generate post braids.
+
+The invariant Hermitian form on the quotient is unique up to real scale. Indeed the three adjacent squared Burau generators have distinct eigenvalues on their exceptional coordinate axes and their fixed planes. An endomorphism commuting with them preserves the three axes, and the adjacent off-diagonal entries force all three diagonal entries equal. Compare two nondegenerate invariant forms by their ratio, using that a projective similitude has scale one here by the determinant. Thus the ball in the period description is the space of positive lines for our signature convention.
+
+Put $E$ at infinity and take the rank-one local system of
+$\prod_{j=1}^4(z-z_j)^{-2/5}$ on the punctured sphere. Its four
+finite meridians have monodromy $t$, and $t^{-4}=t$ at infinity.
+On a bouquet of the four meridians the boundary of each basis edge
+is $t-1$. The three successive differences of edges form a basis
+of twisted homology. The Artin substitution
+$(a,b)\mapsto(aba^{-1},a)$ has edge block
+$\left(\begin{smallmatrix}1-t&1\\t&0\end{smallmatrix}\right)$
+by following the local coefficient around the three letters.
+On differences this gives the stated $R_i$. Thus the projective
+action is the equal-weight Deligne--Mostow monodromy on twisted
+cycles. Passing to dual periods, or conjugating the local
+system, preserves the projective kernel. The weights sum to two,
+each pair has $(1-2/5-2/5)^{-1}=5$, and no subset has weight one.
+Deligne--Mostow \cite[\S\S3,9--10, especially (10.8)]{DM}
+therefore uniformize the ordered stable configuration space by
+the complex two-ball. The only collisions are pairs. Their divisors
+are smooth and intersect normally for two disjoint pairs, with
+branch order five on each. This is the fifth-root orbifold of
+$\overline{M}_{0,5}$, since each colliding pair has a unique
+three-pointed bubble. See also
+\cite[\S\S2,6.2]{DeMa}. Consequently the projective kernel on $P$
+is exactly $N_5$, by adjoining the fifth powers of the boundary
+meridians. The image is discrete, and its finite subgroups have
+order at most $25$ since they fix points in the ball and the local
+groups have orders $1,5,25$.
+
+The stabilizer of the positive line $[Lu]$ is finite by compactness
+of a point stabilizer and discreteness. It contains $\bar C,\bar J$
+since $Cu=t^2u$ and $Ju=t^4u$. These commute and are independent
+in pairwise linking numbers modulo five modulo the all-ones vector
+of $Z$. In fact their vectors are the single edge $CM$ and the
+three edges of the triangle $BCM$. This quotient of linking numbers
+factors through $\Gamma$ and distinguishes the $25$ products.
+The stabilizer must equal their group, and its only element with
+zero reduced linking vector is the identity.
+
+No radical ambiguity survives for a pure $g$ with $\bar g=1$
+and zero linking vector modulo five in $P_4$. Indeed the lifts
+of the pair twists can be chosen as full twists of two or three
+centers in disks avoiding $E$. Up to conjugation by post exchanges
+and pure braids the four cases are $X^2,C,J,(XY)^3$.
+Each fifth power acts as $I_4$ by direct substitution. Also
+$Z=(XY)^3 CBA$ acts as $tI_4$ at this root. The remaining
+central power in such a lift is a multiple of five by linking
+numbers, proving the first assertion.
+
+For incidence, $\overline{w^{-1}Cw}$ stabilizes $[Lu]$ and has
+the same linking vector as $\bar C$. Thus $\bar w$ centralizes
+$\bar C$. We record why this leaves only powers of $\bar C$ for
+the traveler. In the ball uniformization the fixed mirror of
+$\bar C$ is a lift of the $CM$ collision divisor. Its stabilizer
+modulo $\langle\bar C\rangle$ is the orbifold group of that divisor
+with its three points of order five. Indeed away from intersections
+the normal inertia is exactly $\langle\bar C\rangle$. The lifted
+mirror is a disk, and at each intersection the other collision
+acts on that disk with order five. Distinct lifts of this same
+labelled divisor are disjoint, by the local product charts, so
+the mirror modulo its stabilizer gives the entire divisor.
+Forgetting $M$ identifies this divisor with
+$\overline M_{0,4}$ with the same three orders. On groups this
+means that forgetting $M$ is injective on the mirror stabilizer
+modulo its normal inertia. Equivalently one may lift loops along
+the smooth part of the divisor to a small punctured normal
+neighborhood. Their only normal ambiguity is a power of $C$,
+and their projections are the original four-point loops.
+Since $w$ forgets to the identity, $\bar w\in\langle\bar C\rangle$.
+Linking numbers give $\bar w=\bar C^k$ and the full linking vector
+of $wC^{-k}$ vanishes modulo five.
+
+Finally, the twisted Birman sequence
+\cite[Remark 3]{DeMa} identifies $F\cap N_5=F_{(5)}$.
+The same lift argument now gives the full matrix equality.
+Conversely this equality gives incidence directly.
+\end{proof}
+
+\section{Two distinct powers of a motion}\label{sec:powers}
+Fix any pure framed motion $\beta$ in nested order with equal
+terminal signs. Power the whole motion, including the turns,
+leaving the terminations fixed. Denote the resulting knot by $K(n)$.
+
+\begin{thm}\label{powers}
+If $V_{K(n)}=V_{K(m)}=1$ for distinct nonzero integers $n,m$,
+then every active matrix of $\beta$ fixes its cup vector. In
+particular all eight resolutions at every power are Jones units.
+If the normalized motion $\alpha=\beta Z(\mathbf m)^{-1}$ is
+reducible or periodic on the capped sphere, $\beta$ consists
+only of removable suffix twists. In particular a class outside $N_5$ cannot have two such powers.
+\end{thm}
+\begin{proof}
+Reflect to take positive signs and put $t=\exp(\ii\theta)$,
+$\theta>0$ small. Write $z=b_+/a_+=-3\ii\theta/2+O(\theta^2)$.
+For each nonempty $J$ let $M_J=\rho_J(\beta)$ and
+$D_J(k)=1-\langle u_J,M_J^k u_J\rangle$.
+Both unit equations are
+$\sum_{J\ne\varnothing} z^{|J|-1}D_J(k)=0$ by \eqref{sector}.
+The matrices are unitary and tend to the identity by purity.
+Apply to each term the combination
+\[
+             H_J=\frac{2(mD_J(n)-nD_J(m))}{mn(n-m)}.
+\]
+For an eigenvalue $e^{\ii x}$, with $x\to0$, its contribution
+per unit of spectral weight is $x^2+O(|x|^3)$.
+Consequently $H_J$ lies in an arbitrarily narrow sector about
+the positive real axis for small $\theta$, or vanishes. Vanishing
+is equivalent to $M_Ju_J=u_J$. This uses nonnegative spectral
+weights and holds uniformly over the finitely many eigenvalues.
+
+For singletons $x=2k_i\theta$, where $k_i$ are the windings.
+All other $H_J$ are $O(\theta^2)$ by regularity of $M_J$ at one.
+The coefficient of $\theta^2$ therefore forces
+$4\sum k_i^2=0$. The remaining equation reads
+$\sum_{|J|=2}H_J+z H_{F_0}=0$. The two sectors of possible
+directions have limiting arguments $0,-\pi/2$. They cannot
+cancel for small $\theta$, so each term vanishes. Rationality
+gives all asserted vector identities. The geometric conclusion
+follows by applying the nested reduction, Theorems~\ref{thm:pseudo} and~\ref{dmthm} to $\beta$ itself.
+\end{proof}
+
+Thus a nonremovable motion of either excluded type has at most
+one nonzero exponent realizing polynomial one. One must first
+power $\beta$, since suffix normalization need not commute with
+taking powers.
+
+\section{Removing products of conjugated turns}\label{fifthjet}
+Here commutators mean $[g,h]=ghg^{-1}h^{-1}$. Work with the
+normalized three-post motion $\alpha$ in the nested order, with
+trivial deletions at the three posts. Thus we use the proper-resolution
+hypothesis of the stabilizer note. Recall that $V_K=1$ implies the
+rational vector identity $\rho(\alpha)u=u$, and that $\alpha=1$
+makes the motion geometrically removable. Put
+\[
+ P(t)=\frac{\rho(C)-t^2 I}{t^{-1}-t^2},\qquad
+ v_g(t)=\rho(g)P(t)\rho(g)^{-1}u .
+\]
+This is the projection to the complementary meridian plane,
+conjugated by the motion and applied to $u$.
+
+\begin{thm}\label{fifthind}
+Suppose
+$\alpha=\prod_{j=1}^r [g_j,C^{5n_j}]$ with integral $n_j$,
+in any prescribed order. The $g_j$ may be any pure motions
+for which the product has the required deletions.
+At a primitive fifth root $t_0$, a Jones unit forces
+\[
+                 \sum_{j=1}^r n_j v_{g_j}(t_0)=0 .
+\]
+In particular, if the displayed columns are independent over
+$\mathbb Q$, every $n_j$ vanishes and the motion is removable.
+The maximal possible rank is fourteen, and this is attained even
+with all $g_j$ in $W=\ker d_A\cap\ker d_B$ inside the traveler group.
+\end{thm}
+
+\begin{proof}
+Set $P_g=\rho(g)P\rho(g)^{-1}$. On the full four-dimensional space,
+\[
+ \rho([g,C^{k}])=
+ (I+(t^{-3k}-1)P_g)(I+(t^{3k}-1)P).
+\]
+When $k=5n$ both factors equal the identity at $t_0$. Apply
+$t\,d/dt$ to the vector identity at this point and use $Pu=0$.
+Each commutator contributes $-15 n v_g(t_0)$. This uses all
+four coordinates before taking the Gram quotient. In particular
+no derivative of a map on a varying quotient is being assumed.
+
+Write $K_5=\mathbb Q(t_0)$. The coefficient $\lambda v_g(t_0)$
+is real since the conjugated projection is self-adjoint for
+gluing. This remains true at the degenerate form by specialization.
+Thus the columns in $K_5^4$ lie in a rational subspace of dimension
+$16-2=14$, since $\lambda u=1$ and the real subfield has degree two.
+To attain the bound set $a=A^{-1}, b=B^{-1}, c=C^{-1}$,
+and $g_s=s[A,B]s^{-1}$ for $s$ in the following order.
+\[
+ 1, A, B, C, a, b, c, AA, AB, AC, Ab, Ac, BA, BB .
+\]
+Every $g_s$ erases under either indicated deletion, so each
+commutator also deletes trivially at $C$. Expand each of the four
+entries of each column successively in $1,t_0,t_0^2,t_0^3$.
+With rows numbered from one the minor on rows $1$ through $12$,
+$14$ and $15$ has determinant
+$86\,207\,701\,264\,648\,437\,500$, as computed in
+\texttt{JVP\_fifth\_check.py}. Any of these conjugators may be
+multiplied independently on either side by any word in
+$F_{(5)}\cap W$, without changing its column or the deletion
+conditions, by Theorem~\ref{dmthm}. This allows unbounded lengths,
+for instance by inserting arbitrary powers of $[A^5,B]$.
+\end{proof}
+
+\begin{thm}[One sign, with no bound on the number of factors]\label{fifthsign}
+Let $\alpha=\prod_{j=1}^r [g_j,C^{k_j}]$ have the same deletion
+hypotheses, where all $k_j$ are strictly positive or all strictly
+negative. A Jones unit forces
+$\rho(g_j^{-1})u\in U_C$ identically for every $j$.
+Consequently if the $g_j$ are travelers, each must lie in
+$\langle C\rangle F_{(5)}$. In particular if the conjugators belong
+to $W$ and each is either trivial or outside $F_{(5)}$, the
+motion is removable whenever $V_K=1$.
+\end{thm}
+
+\begin{proof}
+Let $t=\exp(i\theta)$ near one. The normalized Gram form is
+positive definite there, and $P$ extends through $t=1$ since
+$\rho(C)(1)=I$ and the denominator has a simple zero.
+Each $P_g$ and $P$ is then an orthogonal projection.
+Expand the displayed product of pairs of factors in the preceding
+proof between $u$ and $u$. Put
+$S(\theta)=\sum_j\|P_{g_j}u\|^2$. The terms with one projection
+sum to
+\[
+       -3i\theta\sum_j k_j\|P_{g_j}u\|^2
+                 +O(\theta^2 S(\theta)).
+\]
+A term with at least two projections is zero if its first or last
+projection is $P$. Otherwise its matrix coefficient before the
+scalar factors is bounded by the product of the norms of the first
+and last projections applied to $u$, hence by $S(\theta)$.
+All scalar factors are $O(|\theta|)$, so the total remainder is
+$O(\theta^2 S(\theta))$ for this fixed word. If the coefficient
+equals one, the common sign gives
+$3|\theta| S(\theta)\le O(\theta^2 S(\theta))$.
+Thus $S(\theta)$ vanishes throughout a small arc and all
+$P_{g_j}u$ vanish identically by rationality. This is the stated
+incidence for the inverse motions. Apply Theorem~\ref{dmthm}
+to obtain the traveler assertions.
+\end{proof}
+
+These arguments leave open mixed-sign products with dependent
+columns and the individual incidence problem inside $F_{(5)}$.
+A fifth power of a Dehn twist need not be topologically trivial.
+
+
+\begin{cor}[Arbitrarily many independent exponents]\label{prank}
+For any prime $p\ge5$, let $H=[A,B]$ and take
+$g_j=C^j H C^{-j}$, $0\le j<p$. For any order of the factors
+and any integers $n_j$, the nested motion
+\[
+               \alpha=\prod_{j=0}^{p-1}[g_j,C^{p n_j}]
+\]
+has polynomial one exactly when all $n_j$ vanish.
+Each $g_j$ may be multiplied independently on either side by
+traveler words in $W$ acting trivially at $t=\zeta_p$.
+\end{cor}
+
+\begin{proof}
+The deletions are trivial. The derivative argument of
+Theorem~\ref{fifthind} at $\zeta_p$ gives
+$\sum_j n_j v_{g_j}=0$ with factor $-3p$ in place of $-15$.
+As $Cu=t^2u$ in the matrix notation, the columns have the form
+\[
+ v_{g_j}=(I-P)v_H+t^{-3j}P v_H.
+\]
+Both components are nonzero. With $\Phi_d$ the cyclotomic
+polynomials, the second coordinate of $Pv_H$ equals
+\[
+ -\frac{(t-1)^2(t+1)^2\Phi_6(t)}{t^6\Phi_3(t)}
+ (2t^8-t^7-t^6+4t^5-2t^4-t^3+3t^2-1).
+\]
+The first coordinate of $(I-P)v_H$ is
+\[
+ \frac{(t-1)^4(t+1)^5\Phi_6(t)^2}{t^7\Phi_3(t)^2}
+ (2t^4+t^3+3t-1).
+\]
+These identities follow by multiplication with the matrices
+in Section~2 and are checked in \texttt{JVP\_fifth\_check.py}.
+Neither final polynomial is divisible by $\Phi_5$ or $\Phi_7$
+by division. All larger prime cases follow by degree.
+Apply $P$ to the column relation. The only rational relation
+among all $p$ powers of $t^{-3}$ is their sum, so the $n_j$
+are equal. Applying $I-P$ shows their sum is zero.
+This forces all exponents to vanish. For example the permitted
+modifications include arbitrary powers of $[A^p,B]$, since
+$\rho(A)$ has eigenvalues $t^2,t^{-1}$ and is diagonalizable
+at this level.
+\end{proof}
+
+\section{Two conjugate meridians with arbitrary exponents}\label{sec:two}
+Here the integral form of the matrices controls all alternations,
+including cancellations between powers of opposite sign.
+In this section $A,B,C$ are traveler meridians as in
+Section~\ref{dm}, and the letter $P$ denotes a projection.
+Let $h\in P_4$, $D=hCh^{-1}$, and let $E_C=U_C=\langle e_1,e_3\rangle$.
+Use the notation of Section~\ref{dm}.
+
+\begin{thm}\label{twoaxis}
+Let $L$ be a freely reduced word on the two symbols $C,D$ which
+contains $D$ or $D^{-1}$. For every $v\in E_C$ over $\Q(t)$,
+\[
+     \rho(L)v\in E_C
+      \quad\Longleftrightarrow\quad
+     \rho(h)^{-1}v\in E_C .
+\]
+Consequently two pure conjugates of the last meridian either
+have the same matrix or freely generate a group of projective
+matrices.
+\end{thm}
+
+\begin{proof}
+Set
+\[
+ P=\frac{t\rho(C)-I}{t^3-1},\qquad Q=\rho(h)P\rho(h)^{-1},
+ \qquad R=P(I-Q)|_{E_C}.
+\]
+These projections are orthogonal on a small unitary arc at one.
+The entries of $P,Q$ belong to $S^{-1}\Z[t,t^{-1}]$ since
+$t\rho(C)-I$ vanishes at one. The plane $E_C$ is constant.
+Thus $S^2R$ has Laurent integral entries. On the arc $R$ is a
+positive contraction, and $R(1)=0$ since $h$ is pure.
+Suppose $v\ne0$. On the cyclic space generated by $v$ under
+$R$, let $f$ be the trace of $R$. This is either the full trace
+or the eigenvalue on $v$. In both cases $S^2 f$ is Laurent
+integral. For the second case use the monic characteristic
+polynomial of $S^2 R$ and integral closedness of
+$\Z[t,t^{-1}]$ (a unique factorization domain). Also
+$f(t^{-1})=f(t)$ by reality on the arc.
+
+\head{A pole is unavoidable unless $Qv=v$}
+At $t=-1$ all pure generators
+$X^2,Y^2,YX^2Y^{-1},A,B,C$ are lower triangular in coordinate
+order $1,4,2,3$, by direct substitution. So are $P,Q$, and
+they have identical diagonals. Thus $P(I-Q)$ is strictly
+triangular there, and $f(-1)=0$. Also $f(1)=0$.
+If $f$ has no pole at zero it is bounded at infinity as well.
+Then $S^2 f$ is a symmetric integral Laurent polynomial supported
+in $[-2,2]$, hence a polynomial in $S$ of degree at most two
+with integer coefficients. Its two zeros give
+\begin{equation}\label{tracefactor}
+                f=c\,(3-S)(S+1)/S^2,\quad c\in\Z .
+\end{equation}
+
+Take $t=\exp(2\pi\ii/5)$, where $S=\varphi=(1+\sqrt5)/2$.
+The Gram calculation of Section~\ref{dm} gives a positive
+semidefinite metric of rank three, with radical transverse
+to $E_C$ (the last coordinate of its generator is one).
+The same holds for $\rho(h)E_C$. Both projections descend
+to orthogonal projections of rank two on the three-dimensional
+positive quotient. Hence the induced $R$ on $E_C$ has rank at
+most one and eigenvalues in $[0,1]$. Its trace or either
+specialized eigenvalue thus lies in $[0,1]$. In
+\eqref{tracefactor} the multiplier of $c$ is $3-\varphi>1$.
+Consequently $c=0$. Positivity back on the small arc implies
+$Rv=0$, hence $Qv=v$ by $\langle v,Rv\rangle=\|(I-Q)v\|^2$.
+This remains a rational identity.
+
+\head{A pole prevents return to the plane}
+If $Qv\ne v$, some eigenvalue $z$ on that cyclic space has
+negative order at zero. Work in an algebraic extension with
+a valuation above $t=0$, normalized by $\operatorname{ord}(t)=1$.
+Only a quadratic equation is needed, so one can equivalently
+use formal series in $t^{1/2}$ and take a square root of the
+leading unit by its binomial series. The operator $R$ is
+diagonalizable over the extension. Indeed a repeated root
+identically would force the full two-dimensional matrix to be
+scalar by self-adjointness on the arc. The projection of $v$
+to the $z$-eigenspace is nonzero by cyclicity.
+
+The operator $(P-Q)^2$ commutes with $P,Q$ and restricts to $R$
+on $E_C$. Thus the component just found cannot cancel with one
+from a different eigenvalue in testing $(I-P)\rho(L)v=0$.
+Let $a$ be that nonzero component and $b=(I-P)Qa$.
+Since $PQa=(1-z)a$,
+\[
+ Q a=(1-z)a+b,\qquad Q b=z(1-z)a+z b.
+\]
+In particular $b\ne0$ because $z(1-z)\ne0$. On this invariant
+plane, in the basis $a,b/\sqrt{z(1-z)}$, $P$ is the first
+coordinate projection and $Q$ is a symmetric rank-one projection
+with diagonal $1-z,z$. Write $Q$ and $I-Q$ as $ss^t$ using
+$s=(\sqrt{1-z},\sqrt z)^t$ and
+$s=(\sqrt z,-\sqrt{1-z})^t$ respectively, choosing compatible
+roots. Every entry of both columns has the same negative order.
+
+Discard exterior powers of $C$, which preserve $E_C$ and act
+by scalars on it. The remaining word begins and ends in
+nonzero powers of $D$, alternating with powers of $C$.
+Expand its matrix entry from the first to the second basis
+vector, using the spectral projections at each syllable.
+A $C$ projection selects a coordinate and each $D$ projection
+supplies two entries of the displayed columns. All projection
+products in this entry are nonzero and have exactly the same
+order, since successive projections alternate between the two
+bases. At a syllable of exponent $k$ the eigenvalues are
+$t^{2k},t^{-k}$. Choosing the lower order independently at
+every syllable therefore gives a unique lowest term. The entry
+cannot vanish. This excludes return to $E_C$. Conversely $Qv=v$
+makes every letter scalar on $v$, proving the equivalence.
+
+If a projective relation involved $D$, the equivalence applied to
+every $v$ in $E_C$ would give identical images of $P$ and $Q$.
+Orthogonality on the arc then forces $P=Q$. A nonzero power of
+$C$ alone is nonscalar. Conjugate the pair to obtain the last
+assertion for any two pure conjugates.
+\end{proof}
+
+\begin{cor}\label{cor:twoaxis}
+Let $h\in W=\ker d_A\cap\ker d_B$ in the free traveler group
+and $h\notin F_{(5)}$. In the nested order take
+$\alpha=L(C,hCh^{-1})$ for any word with total exponent sum
+zero across the two letters. Then $V_K=1$ forces $\alpha=1$,
+for every choice of terminal signs.
+\end{cor}
+\begin{proof}
+Erasing $A$ or $B$ makes both letters $C$ and erasing $C$
+kills both, so all three deletions are trivial. After free
+reduction a nonempty word must contain the conjugate. By
+\eqref{unitvector} and Theorem~\ref{twoaxis},
+$\rho(h^{-1})u\in U_C$. At level five Theorem~\ref{dmthm}
+forces $h\in F_{(5)}$ since its $C$ exponent is zero.
+This is a contradiction. The condition is nonempty, for example
+$h=[A,B]$ passes the exclusion, as its fifth-root matrix is
+nonidentity by the nonzero first projected column computed
+in Section~\ref{fifthjet}.
+\end{proof}
+The same conclusion holds whenever the single incidence of
+$h^{-1}$ is excluded by any other means. In particular arbitrary
+alternation adds no new incidence solutions to the one-conjugator
+test. The theorem alone does not exclude that single incidence.
+
+\head{Allowing any traveler conjugator}
+In the corollary one can instead assume $h\in F$, the three
+deletions of $\alpha$ trivial and $h\notin\langle C\rangle F_{(5)}$.
+Indeed, let $L$ be nonempty after formal free reduction.
+Erasing $A$ makes $L$ trivial on $C$ and its conjugate by $d_A h$
+in the free group on $B,C$. If $d_A h$ were not a power of $C$, strip its two exterior
+$C$ powers. The remaining word begins and ends with a $B$ letter
+of either sign. Expanding a reduced alternation of powers of $C$
+and powers of its conjugate now leaves those $B$ letters on both
+sides of every intervening nonzero $C$ power. Thus no such word
+can be trivial. Hence $d_Ah$ is a power of $C$. The same holds on erasing $B$.
+Consequently $hC^{-k}\in W$, with $k$ the $C$ exponent of $h$.
+It defines the very same conjugate and is outside $F_{(5)}$.
+The total exponent of $L$ vanishes by deletion, so the corollary
+applies.
+
+\section{Recovering the motion of the post centers}\label{sec:decoder}
+
+Suppose the normalized nested braid $\alpha=\gamma w$ becomes trivial
+on deleting any one post. Here $\gamma\in P_3$ moves just the post
+centers and $w\in F$ moves the traveler. Every two-post linking
+number of $\gamma$ vanishes by deleting the third post and then
+the traveler. In particular the exponent sum of $\gamma$ is zero.
+The fixed-vector criterion of \texttt{JVP\_stabilizer.tex},
+Section 3, gives a necessary equation for polynomial one,
+\[
+                   \rho(w)e_1=\rho(\gamma^{-1})e_1 .
+\]
+We recover the entire braid on the right from just the projective
+class of the first three coordinates on the left.
+
+\begin{thm}[Post-center decoder]\label{thm:decoder}
+On the quotient by $\langle e_4\rangle$, the projective stabilizer
+of $[e_1]$ in the post braid group $B_3$ is
+$\langle\Delta\rangle$, where $\Delta=XYX$.
+For fixed $w$ at most one post braid $\gamma$ in the above
+deletion class can give a Jones unit. It can be recovered or
+excluded by a finite calculation. In particular, if $w=1$ then
+polynomial one forces $\gamma=1$, and the original motion is
+geometrically removable.
+\end{thm}
+
+\begin{proof}
+The exchange matrices preserve the fourth coordinate line.
+On the quotient the matrices for $X$, $y=Y^{-1}$ and $\Delta$
+are respectively
+\[
+ \begin{pmatrix}-t&1+t&0\\0&t^{-1}&0\\-t&t&t^2\end{pmatrix},
+ \quad
+ \begin{pmatrix}-t^{-1}&0&1+t\\-t^{-2}&t^{-2}&t^{-1}\\0&0&t\end{pmatrix},
+ \quad t^2\begin{pmatrix}1&0&0\\0&0&1\\0&1&0\end{pmatrix}.
+\]
+Every braid can be written $\Delta^\epsilon W\Delta^n$,
+$\epsilon\in\{0,1\}$, $n\in\Z$, with $W$ a positive word in
+the alphabet $X,y$. Indeed modulo the central $\Delta^2$, the
+generators $S=\Delta$, $R=XY$ satisfy $S^2=R^3=1$, with
+$RS=y$ and $R^{-1}S=X$. Reduce to alternating factors and if
+necessary append $S$ to pair the last $R^{\pm1}$, compensating
+on the right. No uniqueness assertion about this expression is
+needed.
+
+Take the leading projective vector at zero by dividing out the
+lowest power of $t$ and setting $t=0$. A final run $X^k$, $k\ge0$,
+has projective vector
+\[
+ [1,0,f_k],\qquad f_k=\frac{1-(-t)^k}{1+t}.
+\]
+Applying $y$ to this vector gives leading direction $e_2$.
+Both $X$ and $y$ preserve that leading direction. Thus if $W$
+contains $y$ the leading direction before the optional swap is
+$e_2$. If $W=X^k$ with $k>0$ it is $(1,0,1)^t$. Neither can
+give $[e_1]$ even after the swap, proving the stabilizer assertion.
+
+For a nontrivial target the leading direction determines
+$\epsilon$ by these same alternatives. Undo the swap. While the
+leading direction is $e_2$, the current vector $v$ determines
+the first letter by
+\[
+ \left.\frac{v_3}{t^2 v_2}\right|_{t=0}=
+ \begin{cases}
+ 1&\text{for }X,\\
+ 0&\text{for }y.
+ \end{cases}
+\]
+Indeed a first $X$ here acts on a vector leading in $e_2$,
+and a first $y$ acts on such a vector or on $[1,0,f_k]$.
+The displayed matrices give the two values directly.
+Strip the indicated letter by its inverse. Finish by checking
+the exact $X^k$ formula. The identity $1-(1+t)f_k=(-t)^k$
+determines $k$. For target $[e_1]$ take $W$ empty and
+$\epsilon=0$.
+
+To bound even unsuccessful attempts, clear denominators of the
+target, divide out the common polynomial factor, and let $b$ be
+the largest remaining degree. A zero target is impossible.
+For a successful target, $b$ is the difference of the greatest
+and least exponents among all entries of $W e_1$, since all three
+matrices are invertible over $\Q[t,t^{-1}]$. If $W$ is nonempty
+of length $N$ and its last run of equal letters has length $k$,
+then
+\[
+ b=\begin{cases}
+ k-1 & W=X^k,\\
+ k   & W=y^k,\\
+ 3N-2k-1 & \text{otherwise}.
+ \end{cases}
+\]
+For details, the least exponents for $X^k,y^k$ are $k,-2k$ and
+the greatest are $2k-1,-k$ respectively. In the mixed case
+write $a=\#X$, $c=\#y$. At zero each further $X$ decreases
+the least exponent by one and each $y$ by two, once the first
+$y$ acts on the final $X$ run or on $e_1$. The least exponent
+is $-a-2c+2k$ for a final $X$ run and $-a-2c$ otherwise.
+At infinity $X^k e_1$ has nonzero third coordinate in its leading
+vector, while $y^k e_1$ leads in $e_1$. The first $X$ applied
+to the latter raises degree by one and makes the leading third
+coordinate nonzero. With that coordinate nonzero each further
+$X$ raises degree by two and each $y$ by one, retaining the
+property. Thus the greatest exponent is $2a+c-1$ for a final
+$X$ run and $2a+c-2k-1$ otherwise. This proves the bound
+$N\le b+1$.
+
+Reject a failed test or a length exceeding this bound. The
+exponent-sum equation $3(\epsilon+n)+\#X-\#y=0$ fixes $n$ or
+excludes integrality. Test the candidate $\gamma^{-1}$ for
+purity, the required deletions of $\gamma w$, and the full
+four-coordinate equality. These checks are sufficient by the
+same fixed-vector criterion. If $w=1$ the stabilizer and zero
+exponent sum give $\gamma=1$. Only suffix twists remain,
+which slide off the marked cups.
+\end{proof}
+
+\section{Detection with arbitrary post braids}\label{sec:post}
+This section uses only the Jones polynomial of the knot being tested.
+Let $g\in B_3$ act on the post centers with the traveler stationary
+outside their disk. Allow independent internal turns $-k_i$.
+All six visit orders are allowed.
+
+\begin{thm}\label{postthm}
+For every such $g$, polynomial one implies that the knot is trivial
+if either
+\begin{enumerate}
+\item the terminal signs agree, with arbitrary turns, or
+\item the turns are zero, with arbitrary terminal signs.
+\end{enumerate}
+The same conclusion holds if one first removes products of suffix
+full twists adjacent to either boundary to obtain the indicated form.
+\end{thm}
+
+The suffix assertion refers to the actual consecutive positions at
+the respective end. In either boundary tangle a suffix beginning
+at the left leg of a post and ending at $M$ is attached to the
+rest by just one strand. At the lower boundary take exactly the
+first several terminations. A twist of the whole suffix slides
+through this tangle and leaves a twist on the single strand,
+trivial without framing. Explicitly the full twist is a rotation
+of the transverse disk through one turn. Carry that rotation along
+the consecutive tangle levels, sliding past crossings by braid
+isotopy and past cups and caps by the curl move. This argument
+does not interchange the order of terminations.
+
+\subsection*{A bound on the word from the required polynomial}
+Index $n_i$ by the omitted post, so $n_i$ is the signed number
+of exchanges between the other two labels. Write
+$e=\sum_i n_i$, $K=\sum_i k_i$, $T=t+t^{-1}=S-1$,
+$q_i=t^{2k_i}$. For the pair missing $i$ the gluing coefficient is
+\[
+ Q_{F_0\setminus\{i\}}=t^{2(K-k_i)}\Theta(n_i),\qquad
+ \Theta(n)=\frac{T(-t)^n+t^{2n}}S .
+\]
+Indeed the first column of $U^n$ from Lemma~\ref{lem:twoplane}
+is $(-t)^n(1,(1-(-t)^n)/(1+t))^t$ and the row is
+$(1,-(1+t)/S)$. Let $R(g)$ be the three-dimensional quotient
+matrix in Section~\ref{sec:decoder}, and define
+\[
+ \ell=(S^2-T,-(1+t)S,-(1+t)S),\qquad
+ W(g)=\ell R(g)e_1 .
+\]
+The row $(1,0,0,-1-t)$ is a left eigenvector of $X,Y$ of
+eigenvalue $-t$. Separating this row from $S^2\lambda$ gives
+\[
+                  S^2Q=t^{2K}\big(W(g)+T(-t)^e\big).
+\]
+Thus for any fixed six integers $n_i,k_i$ and signs, the single
+equation $V_K=1$ prescribes $W(g)$ exactly. Put
+$R_0=(1+t^2)/((1-t)S)$ and $d_i=1$ for positive signs,
+$d_i=-1/t$ for negative signs. Since $a_i/b_i=d_iR_0$,
+subtracting the all-one coefficients in \eqref{sector} gives
+the target
+\begin{align}
+ W_*={}&S^2t^{-2K}\Big[1+R_0^2\sum_i d_jd_l(1-q_i)\notag\\
+ &\hspace{18mm} +R_0\sum_i d_i(1-t^{2(K-k_i)}\Theta(n_i))\Big]
+                  -T(-t)^e,\label{target}
+\end{align}
+where $\{j,l\}=F_0\setminus\{i\}$ in each summand.
+
+\begin{lem}[Width bound]\label{width}
+Write $g=\Delta^{d-\epsilon}w\Delta^\epsilon$, $\epsilon=0,1$,
+with $w$ a word in $X,y=Y^{-1}$ of length $N$, containing $a$
+copies of $X$ and $b$ of $y$. Take $\epsilon=0$ for the empty
+word. Then $W(g)=t^{2d}W(w)\ne0$, $3d+a-b=e$ and
+\[
+                        N\le \operatorname{span}W(g).
+\]
+For a mixed word let $l_X,l_y$ count the occurrences of each
+letter in the first and last constant runs together. The least
+and greatest degrees of $W(w)$ are
+\begin{align*}
+  -N-b-1+2l_X+\mathbf1_{b=1},\qquad
+   N+a+1-2l_y-\mathbf1_{a=1}.
+\end{align*}
+For $X^N$, $N>0$, they are $N-2,2N+1-\mathbf1_{N=1}$.
+For $y^N$ negate and reverse these two numbers.
+\end{lem}
+\begin{proof}
+Section~\ref{sec:decoder} gives this form by moving even powers
+of $\Delta$ to the left. The scaled swap for $\Delta$ acts
+on both $\ell$ and $e_1$ by $t^2$. The empty word has
+$W=S^2-T$. For $p\ge0$, multiplication or induction gives
+\[
+ \ell R(X)^p=\big((-t)^p T^2+t^{2p}S,
+  -(1+t)((-t)^pT+t^{2p}),-(1+t)S t^{2p}\big).
+\]
+This proves the pure $X$ formula including the cancellation for $N=1$.
+For the dual statement, gluing gives
+$W(w^{-1})(t)=W(w)(1/t)$ by subtracting the fourth-coordinate
+term from the full coefficient. Conjugation by $\Delta$ preserves
+$W$, so inversion followed by this conjugation reverses the word
+and interchanges $X,y$.
+
+For the minimum, let $p,q$ count the initial and final $X$ runs,
+possibly zero, so $p+q=l_X$. The row $\ell R(X)^p R(y)$ has
+entry orders $p-2,p-3,\ge p$ at zero. For example its first
+entry is $(-t)^p(1-t)T/t-t^{2p}$. The vector $R(X)^q e_1$
+has first entry $(-t)^q$, second zero and third of order at
+least $q$. Thus if $b=1$ the least order is $p+q-2$.
+If $b\ge2$, the rightmost $y$ applied to this vector gives
+order $q-2$ with leading direction $e_2$. Every intervening $X$
+or $y$ preserves that direction, lowering order by one or two
+respectively. The left row reads this leading term with order
+$p-3$. Adding gives the asserted minimum. Duality gives the
+maximum. Subtract the two endpoints and use $l_X+l_y\le N$.
+\end{proof}
+
+\subsection*{Equal signs}
+Reflect for all positive signs. By the winding note, Sections 6--7,
+the Fox form is positive definite, $-2\le k_i\le0$, and
+$\sum k_i=-\sum(n_i\bmod 2)$, taking residues in $\{0,1\}$.
+Its off-diagonal entries are $2n_i$ because there is no traveler
+meridian. The winding table gives $|n_i|\le3$. With $a_i'=s_i-4k_i$
+the signed determinant condition is
+\begin{equation}\label{detpost}
+       a_1'a_2'a_3'-4\sum_i a_i'n_i^2+16 n_1n_2n_3
+                     =s_1s_2s_3 .
+\end{equation}
+Compute \eqref{target} on this box and discard non-Laurent
+or zero results. The maximal width is nine. Lemma~\ref{width}
+reduces the remaining calculation to both choices of final
+half twist and all binary words of length at most nine. This bounds the binary part of the quotient normal form. The input braid may have arbitrary length. The complete check is below.
+
+\subsection*{Mixed signs and zero turns}
+Reflect so the unique negative sign is at $j$. The quadratic
+coefficient gives $2(n_j\bmod2)=\sum(n_i\bmod2)$.
+Thus all entries are even, or $n_j$ and one other are odd.
+The unit equation is
+\begin{equation}\label{mixedpost}
+           \sum_i d_i(\Theta(n_i)-1)+R_0^{-1}(Q-1)=0 .
+\end{equation}
+At $t=e^x$, $x=0$, the pair values are $1,-1/3$ for even
+and odd $n$, and their derivatives are $4n/3,0$ respectively
+by the pair formula. The full coefficient at one is $1$ or
+$1/9$ in the two cases by the three-post note. For all even
+entries differentiation yields $n_j=n_p+n_q$ on the other
+two indices $p,q$. Substitution in \eqref{detpost} gives
+$2n_p n_q(1+2n_j)=0$. With two odd entries the derivative of
+$d_j$ contributes $-4/3$, cancelling $(-3/2)(1/9-1)$
+from the last term. The even entry must vanish, and the
+determinant makes the two other absolute values equal.
+
+Hence either $n=0$ or there are two entries of magnitude
+$r=|n_j|>0$, one at $j$. Opposite entries are possible only
+for odd $r$. For $r\ge5$ exclude that possibility by taking
+$\theta=2\pi/(3r)$ and $t=e^{\ii\theta}$. Here $|Q|\le1$ by
+positivity on $|\theta|<2\pi/5$. The two odd pair values are
+$H\pm\ii\sqrt3/2$, $H=(T-1)/(2S)$. The modulus of the pair
+sum in \eqref{mixedpost} is at least
+\[
+ \sqrt3\cos(\theta/2)-2(1-H)\sin(\theta/2)>1.32,
+\]
+by multiplying by $e^{\ii\theta/2}$ and taking imaginary parts.
+But $2|R_0^{-1}|=2\sin(3\theta/2)/\cos\theta<1.30$.
+For example use $\cos\theta>0.91$, $H>0.14$,
+$\cos(\theta/2)>0.977$, $\sin(\theta/2)<0.21$ and
+$\sin(\pi/5)<0.59$, from the alternating Taylor bounds.
+
+Suppose now the two entries are identical $s=\pm r$ with $r\ge4$.
+Equation~\eqref{target} simplifies to $W_*=S+(-t)^sT^2$
+of width $r+3$. Since each half twist adds one crossing on
+each pair, $N\ge\sum_i|n_i-d|\ge r$. For a pure-letter
+word the width formula forces $N=r$ and hence $d=s$.
+For a mixed word, the width is at least $N+1$ since $N\ge4$,
+so $N\le r+2$. For $s>0$ the only possible values of $d$ are
+$r,r-1,r-2$, by $2|r-d|+|d|\le r+2$. If $d=r-2$,
+the lower bound on $N$ gives $N=r+2$ and the exponent
+equation gives $a=4,b=r-2$. Both counts are at least two,
+forcing width at least $N+2=r+4$, a contradiction.
+If $d=r$, the sum $a-b=2r-3d=-r$ forces
+$N=r+2$ with one $X$. Equality in the width bound requires
+only two constant runs. The run of $r+1$ identical $y$ letters
+would then give $-(r+1)$ on one pair, and the single $X$
+crosses a different pair. This cannot give the required
+$(-r,0,0)$ up to permutation. If $d=r-1$, parity forces
+$N=r+1$, with two $X$ and $r-1$ copies of $y$.
+Again only two runs are possible. A run of two $X$ letters
+crosses the same pair twice, whereas the required residual
+counts are $1,1,1-r$. This too is impossible. For $s<0$
+negate the counts and interchange $X,y$ in this counting argument.
+
+Thus only $\Delta^{s-\epsilon}y^r\Delta^\epsilon$ for $s>0$
+or $\Delta^{s-\epsilon}X^r\Delta^\epsilon$ for $s<0$
+remains. These are precisely motions of a single post past
+a rigid adjacent pair $r$ times with the indicated crossing sign.
+Indeed $\Delta Y^{-1}=YX$ and $\Delta^{-1}X=Y^{-1}X^{-1}$,
+and conjugation by $\Delta$ exchanges the crossing indices.
+Factoring successive letters gives alternating two-crossing
+blocks, each moving the singleton from one side of the pair
+to the other. The rightmost half twist option reflects the
+choice of adjacent pair by the same conjugation.
+
+The two posts in the rigid pair have opposite signs, since
+the omitted index of their zero crossing count is not $j$.
+Their common upper cup slides down the translating pair of
+disks. In local order $L,R,L',R',M$ this cup joins $R,L'$.
+After the first termination, its $L',R'$ cap and the slid cup
+form a bend along the left of the crossings on $R',M$.
+Straightening the bend identifies the strand entering at $R'$
+with the one exiting at $R$. The two crossing boxes on that
+strand and $M$ now compose as $\sigma^{2}\sigma^{-2}$ or its
+reverse. Cancel them and straighten the two remaining bends.
+This replaces the two terminations by plain caps on the two
+posts. Equivalently the cup, the first cap and the two opposite
+boxes straighten to the same arc as with both boxes empty.
+Plain caps delete both posts. The remaining singleton has zero
+turns and no traveler motion, so is an unknot.
+
+\subsection*{Finite verification and conclusion of Theorem~\ref{postthm}}
+The mixed calculation only needs $r\le3$ including $r=0$.
+The program \texttt{JVP\_motion\_check.py} uses integer Laurent
+coefficients. It enumerates the positive box above and the mixed
+patterns $(0,\pm r,\pm r)$ in all positions with the prescribed
+entry at $j$, filtering by \eqref{detpost}. For each target it
+enumerates $0\le N\le\operatorname{span}W_*$ and all $2^N$
+words. Solve $3d=e-a+b$, discard nonintegral $d$, and compare
+the two extreme degrees, the three labeled crossing counts and
+finally every coefficient. Both options for $\epsilon$ are used
+when $N>0$. The surviving counts are grouped below by the second visits.
+\[
+\begin{array}{l|r|rrrrrr}
+ &\max\text{ width}&ABC&ACB&BAC&BCA&CAB&CBA\\\hline
+ \text{all positive}&9&26&14&14&4&4&1\\
+ \text{mixed},\ r\le3&14&0&12&12&0&0&11
+\end{array}
+\]
+Each presentation is checked again at $-4$ with the unreduced
+four-dimensional matrices. The program then uses the three-post
+checker's Wirtinger presentations and Tietze reductions on
+the actual cabled diagram, reading the braid in chronological
+order. Every presentation reduces to a cyclic knot group, hence
+is an unknot by the knot-group criterion used in the three-post
+note. These are counts of presentations. The proof does not
+impose an input word-length bound.
+
+\section{A pole test with moving post centers}\label{sec:runs}
+Here only the original knot is tested. The post centers may move
+independently of the traveler. The argument keeps the leading term
+of entire runs of letters whose successive leading matrices multiply
+to zero. In particular it treats arbitrarily long occurrences of
+the exceptional triples of \texttt{JVP\_stabilizer.tex}, Section 7.
+
+Use Sections 1 and 9 of that note, or Section 2 of
+\texttt{JVP\_meridian.tex}, with rightmost factors acting first.
+Write the motion as
+\[
+ \gamma\,w\,T_A^{\ell_A}T_B^{\ell_B}T_C^{\ell_C} Z .
+\]
+Here $Z$ is a product of stabilizing full twists on nested suffixes,
+$T_j$ is a positive post turn, $w$ is a freely reduced traveler word
+and $\gamma$ moves the post centers while fixing the traveler.
+Write $X,Y$ for the positive exchanges of the first two and last
+two posts, $C$ for the last traveler meridian, $B=YCY^{-1}$,
+$A=XBX^{-1}$ and use lower case for inverses.
+We allow $w$ empty. The terminal signs are $s_j=\pm1$ and
+$N_-$ counts the negative signs.
+
+Split $w$, in written order, into maximal runs in which each pair
+of consecutive letters belongs to
+\[
+             CB,\ BA,\ AC,\ ab,\ bc,\ ca .
+\]
+Repeated letters start separate runs. Give a positive run weight
+$1$ and a negative run of length $3h+r$, $0\le r<3$, weight
+$2h+1+r$. Let $D$ be the total weight and $m_j$ the number of
+singleton runs on $j$ of either sign.
+
+Use the three rays $A=(1,1)^t,B=(1,0)^t,C=(0,1)^t$ in a separate
+two-dimensional coordinate space. A two-letter entry $PQ$ denotes
+a rank-one matrix with image $P$ and kernel $Q$, up to nonzero
+scalar, even if $P=Q$. For each run $v$ define $I_v$ by taking
+the image specified by its first letter and the kernel specified by
+its last letter from the following table.
+\[
+\begin{array}{c|cccccc}
+ &A&B&C&a&b&c\\ \hline
+ &AC&BA&CB&CA&AB&BC
+\end{array}
+\]
+Define $O_v$ by the following rules.
+\begin{itemize}
+\item For a positive singleton take the identity. For a longer
+positive run, first letters $C,B,A$ give images $C,A,B$ respectively,
+and last letters $B,A,C$ give kernels $B,C,A$ respectively.
+\item For a negative run read the column of its first letter.
+\[
+\begin{array}{c|ccc}
+ r&a&b&c\\ \hline
+ 0&CC&BB&AA\\
+ 1&\mathrm{Id}&\mathrm{Id}&\mathrm{Id}\\
+ 2&AC&CB&BA
+\end{array}
+\]
+\end{itemize}
+Set $L(w)=\prod_v(O_v\otimes I_v)$ in written order, with
+$L(1)=\mathrm{Id}_4$. All the inner factors $I_v$ transmit a
+nonzero vector between successive runs, since a mismatch there
+would mean a free cancellation or one of the six linked pairs.
+For the outer factors one simply skips identities and checks that
+no kernel equals the next image.
+
+\begin{thm}[Simultaneous post and traveler motion]\label{thm:runs}
+Let $\gamma$ be a word in $X$ and $y$ starting with $y$ and
+containing at least one $X$. Put
+\[
+ d=\#X+2\#y-1,\qquad
+ R=\begin{cases}
+ (0,1,0,0)&\text{last letter }X,\\
+ (-1,1,0,0)&\text{last letter }y .
+ \end{cases}
+\]
+If $R L(w)e_1\ne0$ and $\ell_j\ge0$ for every post, $V_K$
+has a pole of exact order
+\[
+                  d+D+2\sum_j\ell_j+2N_-
+\]
+at zero. Thus $V_K\ne1$ for every choice of terminal signs.
+\end{thm}
+
+\begin{cor}[Six short lifts]\label{cor:runs}
+The same pole formula holds for the following lifts if
+$R L(w)e_1\ne0$, the displayed pole order is positive, and
+$\ell_j\ge0$ for all $j$. When $d=0$ require in addition
+$m_j+2\ell_j+\mathbf{1}_{s_j=+1}>0$ at each post.
+\[
+\begin{array}{c|c|r|c}
+ \text{order}&\gamma&d&R\\ \hline
+ ABCCBA&1&0&(1,0,0,0)\\
+ ABCCAB&x&1&(0,0,-1,0)\\
+ ABCBCA&y&1&(0,-1,0,0)\\
+ ABCBAC&xy&0&(0,1,0,-1)\\
+ ABCACB&yx&0&(0,0,1,-1)\\
+ ABCABC&xyx&1&(1,-1,-1,1)
+\end{array}
+\]
+\end{cor}
+
+For example, choose any nonempty concatenation of blocks from
+one row of this list, with $p\ge1$ chosen independently each time.
+\[
+\begin{array}{c|c|c}
+ &\text{block}&\text{image of }e_1\text{ under }L\\ \hline
+ 1&A(CBA)^p b^p a^{p+1}c^p&B\otimes A\\
+ 2&c^p b^p(CBA)^p C a^p c&C\otimes B\\
+ 3&c^p A(CBA)^p b^p a^{p+1}&B\otimes B
+\end{array}
+\]
+Every block has zero exponent sum on every post, weight $6p+3$
+and at least one singleton on each post. Runs do not join at
+the indicated block boundaries. The outer and inner kernels
+of the three block products are respectively $(C,C),(A,C),(C,A)$,
+so their images persist under concatenation in each row.
+For the short lifts $1,y,xy$ use row 1, and for $x,yx,xyx$ use
+row 2. In Theorem~\ref{thm:runs} use row 1 for final $X$ and row 3
+for final $y$. All six permutations occur in the latter theorem
+as $X,y$ induce the two adjacent transpositions and $(yX)^3$
+is pure. One can even use $\gamma=(yX)^{3n}$ with $n\ge1$,
+where every pair of posts has signed crossing sum zero.
+
+There is a corresponding geometric conclusion in the nested order.
+Suppose after removing $Z$ the motion has no turns and is a pure
+traveler motion. Allow the empty word, and for a nonempty word
+assume the row test for the identity lift and the singleton
+condition in Corollary~\ref{cor:runs}. Then polynomial one forces
+the empty reduced word. The original motion consists only of
+suffix twists, removable relative to the marked boundary by sliding
+each twist through its cups. The resulting nested knot is the unknot
+by successive removal of the last cup and its terminal curl.
+
+\subsection*{Matrix calculation and proof}
+Use the four fully active coordinates in Section 2 of
+\texttt{JVP\_meridian.tex} and change them by
+$H=\operatorname{diag}(1,1,1,t^{-1})$.
+On two active posts change the corresponding two coordinates by
+$K_2=\operatorname{diag}(1,t^{-1})$. This second change is important
+for the estimates after a deletion. Pole order at most $d$ for
+a matrix means $t^d$ times the matrix is regular at zero.
+
+\begin{lem}\label{lem:runs}
+A run $v$ of weight $b$ satisfies
+\[
+ (t^b H\rho(v)H^{-1})\big|_{t=0}
+       \ \propto\ O_v\otimes I_v
+\]
+with nonzero scalar. Its restrictions to any proper active subset
+have pole order at most $b$ in the above coordinates. Each omitted
+singleton saves at least one in this last bound.
+\end{lem}
+\begin{proof}
+Here are finite verification details, implemented in
+\texttt{JVP\_runs\_check.py}. For the two-post calculation erase
+the missing letter and relabel the others in creation order.
+Before the change by $K_2$ the two positive matrices are
+\[
+ \begin{pmatrix}t^2-t+t^{-1}&t-t^{-1}\\ t^2-t&t\end{pmatrix},
+ \qquad
+ \begin{pmatrix}t^2&1-t^2\\0&t^{-1}\end{pmatrix}.
+\]
+For each of the three cyclic starts of $CBA$ and $abc$, form
+the products on the first $n=1,\ldots,6$ letters of the repeated
+triple. Multiply by $t^b$ after the indicated coordinate changes.
+At zero the four-dimensional products give the two tables above,
+and all three two-dimensional products are regular. For instance
+$CBA$ has changed matrix
+\[
+ t^2\mathrm{Id}+(1-t^2)e_4e_4^t+(t-1)t^{-1}e_4e_1^t .
+\]
+For each positive triple its matrix $Q$ in either dimension
+satisfies $(Q-\mathrm{Id})(Q-t^2\mathrm{Id})=0$ by multiplication.
+For negative triples the same holds with $Q$ equal to $t^2$
+times the matrix. Hence for a fixed cyclic start the products
+$G_n$ normalized by their run weights satisfy
+\[
+ G_{n+6}=(1+t^2)G_{n+3}-t^2G_n\qquad(n\ge1).
+\]
+This proves regularity and repeats the values from lengths
+$4,5,6$ periodically. On a single retained post the positive
+meridian acts by $t^2$ and in a negative run its inverse occurs
+at most $h+\mathbf{1}_{r>0}$ times. The empty restriction is
+the identity, as is an omitted singleton on any subset.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:runs} and Corollary~\ref{cor:runs}]
+Let $\lambda$ be the active gluing row. In the new coordinates the
+leading values of the indicated rows and matrices are
+\[
+\begin{aligned}
+ t\lambda\rho(y)H^{-1}\big|_0&=-e_2^t,\\
+ t H\rho(X)H^{-1}\big|_0&=(e_2+e_4)e_2^t,\\
+ t^2 H\rho(y)H^{-1}\big|_0&=e_2(e_2-e_1)^t .
+\end{aligned}
+\]
+These follow from the exchange matrices in the same section of
+\texttt{JVP\_meridian.tex}. Multiplying in written order gives
+the claimed $d,R$ for the full terminal row up to overall sign.
+For the six short lifts direct multiplication gives the displayed
+table. The vector of cups remains $e_1$. Lemma~\ref{lem:runs} and
+the nonvanishing test therefore give exact pole order $d+D$
+before the turns and terminal factors.
+
+For two retained posts the gluing row before changing coordinates
+is $\lambda_2=(1,-(1+t)/(1+t+t^{-1}))$ and the exchange is
+\[
+ X_2=\begin{pmatrix}-t&0\\-t&t^2\end{pmatrix}.
+\]
+Both $\lambda_2 K_2^{-1}$ and $\lambda_2 X_2^{-1}K_2^{-1}$ are
+regular, covering every short lift. For a general $X,y$ word the
+remaining post motion reduces to a power $X_2^j$ with
+$j\ge-\#y$. Nonnegative powers are regular. Since
+$\lambda_2 X_2^{-1}$ and $X_2^{-1}$ have pole orders at most
+one and two respectively, a negative power gives row order
+at most $2\#y-1<d$, including the final factor $K_2^{-1}$.
+With fewer than two posts the row is just one.
+
+Finally the active-subset formula of Section 9 of
+\texttt{JVP\_stabilizer.tex} gives pole orders $0,2$ for the
+positive and negative active terminal factors, and $-1,2$ for
+their inactive replacements. On an active post the turn factor
+is $t^{-2\ell_j}$. Thus for the term retaining a proper subset
+$J$ the pole order falls below the proposed full order by at least
+\[
+ d-d_J+\sum_{j\notin J}
+      (m_j+2\ell_j+\mathbf{1}_{s_j=+1}),
+\]
+where $d_J$ is the restricted terminal row order. This is strictly
+positive in each claimed case. The full leading term survives.
+\end{proof}
+
+The proof also works with any given post braid and arbitrary
+integral turns if the full row and its restrictions are computed
+directly, the proposed order is positive, and the last inequality
+is strict for every proper subset. When the row test fails, lower
+terms can matter. No conclusion about that case is implicit here.
+
+
+\head{A test independent of the post braid}
+In the setting of Theorem~\ref{thm:decoder}, a nonempty traveler
+word with $e_1^t L(w)e_1\ne0$ excludes every choice of the
+post braid $\gamma$ compatible with trivial deletions.
+Indeed $D>0$, and the first coordinate of $H\rho(w)e_1$ has
+pole order $D$ by Lemma~\ref{lem:runs}. Its fourth coordinate
+has order at most $D$. But the row
+$\phi=(1,0,0,-1-t)$ obeys $\phi\rho(\gamma)=\phi$ by the
+zero exponent sum. Thus the necessary equality
+$\phi\rho(w)e_1=1$ is impossible because its fourth-coordinate term
+has the extra factor $t(1+t)$ in the changed coordinates.
+
+\section{Scope and verification}
+For a fixed traveler the recovery argument gives a candidate
+in the class with trivial deletions. It does not bound the traveler.
+The fifth-power quotient and the incidence theorem restrict the
+remaining words. A nonidentity pseudo-Anosov element in the fifth-power
+subgroup can still have trivial deletions. For example take
+$[[A^5,B],C]$. It is nonempty in the free traveler group and
+every single deletion is trivial. The curve argument in the
+stabilizer note makes it pseudo-Anosov. Its fifth-root action
+is trivial. Yet a Jones unit would imply incidence for the inverse
+of the shorter word $[A^5,B]$ by Theorem~\ref{twoaxis}, contradicting
+the length-$22$ exclusion of the stabilizer note. Neither membership in that subgroup nor
+the Nielsen--Thurston type is a sufficient unit test. The general
+implication from polynomial one to trivial knot type remains open.
+
+Run the six scripts below in \texttt{Detection\_1/} with Python
+3.10 or newer, SymPy and assertions enabled. The first two
+check the affine action, invariant planes and linking calculations.
+The third checks the level-five quotient matrices and rank.
+The fourth tests recovery of a post braid. The fifth performs
+the finite part of Theorem~\ref{postthm} and checks projection
+and row identities. The last checks the run tables.
+\begin{verbatim}
+python3 JVP_affine_check.py
+python3 JVP_twoplane_check.py
+python3 JVP_fifth_check.py
+python3 JVP_decoder_check.py
+python3 JVP_motion_check.py
+python3 JVP_runs_check.py
+\end{verbatim}
+Keep the earlier \texttt{JVP\_conductor12\_check.py} and
+\texttt{JVP\_three\_post\_check.py} alongside them.
+The geometric inputs, the uniformization theorem and the arguments
+for arbitrary words are mathematical inputs to the computation.
+
+\begin{thebibliography}{9}
+\bibitem{repo}
+\href{https://github.com/crypsis3301/Jones-Vassiliev-Polynomial/tree/b4db563f90a10a197ac99ba02ad8d67f8349b65c}
+{Jones--Vassiliev--Polynomial, revision b4db563}.
+See the ascending-number manuscript in \texttt{Novel} (first subdirectory) and
+the three-post, winding, meridian, stabilizer, global and arithmetic
+rigidity notes in \texttt{Detection\_1}. The marked tangle inputs
+are working results from those notes.
+
+\bibitem{DM} P. Deligne and G. D. Mostow,
+\href{https://www.numdam.org/item/PMIHES_1986__63__5_0/}
+{Monodromy of hypergeometric functions and non-lattice integral monodromy},
+Publ. Math. IH\'ES 63 (1986), 5--89.
+\bibitem{DeMa} B. Deroin and J. March\'e,
+\href{https://arxiv.org/abs/2207.09952}
+{Toledo invariants of Topological Quantum Field Theories},
+arXiv:2207.09952.
+\end{thebibliography}
+\end{document}
