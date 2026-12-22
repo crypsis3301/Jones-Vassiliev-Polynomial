@@ -4,6 +4,52 @@
 
 [Assessment and proofs (PDF)](JVP_detection.pdf) · [LaTeX source](JVP_detection.tex) · [Exact arithmetic verifier](JVP_rational_check.py)
 
+## Arithmetic rigidity of Jones evaluations
+
+**22 December 2026 · Research draft for review**  
+[Proofs (PDF)](JVP_rigidity.pdf) · [TeX](JVP_rigidity.tex) · [Exact lifting and examples](JVP_rigidity_check.py) · [Conductor-12 calculation](JVP_conductor12_check.py)
+
+**The internal turns may change at every prime.** Fix the rest of a posted diagram and its terminal signs, and let $V_m$ use $q$ additional inverse full turns $m\in\mathbb Z^q$. Write $\zeta_p=\exp(2\pi i/p)$. Above the explicit threshold $P$ in Section 2, reduction modulo $p$ gives a bijection
+
+$$
+\{u\in\mathbb Z^q : V_u(t)=1\}
+\quad\longrightarrow\quad
+\{\bar m\in\mathbb F_p^q : V_m(\zeta_p)=1\}.
+$$
+
+Thus a single exact hit above the threshold forces a unique polynomial solution in that residue class. All such solutions satisfy $2\lVert u\rVert_1\le P$. The proof uses Galois conjugation to group terms by their exponents modulo $p$. The odd knot determinant at $-1$ then rules out fractional lifts.
+
+**Testing the original turns.** Adding $p$ turns is invisible at level $p$. Either of the following extra tests removes that ambiguity, even for unbounded turns.
+
+- For $p>P_9$, the two values $V_m(\zeta_p)=V_m(9)=1$ are equivalent to $V_m(t)=1$.
+- For $p>P+B+1$, the value one and vanishing derivatives through order $q$ at $\zeta_p$ suffice. **Two derivatives suffice through eight simultaneous posts**, and for any number of posts if one sign occurs at most three times. A first derivative alone can fail already at two posts.
+
+The bounds on the prime depend on the reference diagram. They grow at most linearly in its crossing count for fixed $q$. No neighboring Jones values are required to apply the two tests using the crossing-count bounds.
+
+**A Galois gap for every knot.** For a prime $p>3$, either $V_K(\zeta_p)=1$ or
+
+$$
+\sum_{a=1}^{p-1}|V_K(\zeta_p^a)-1|^2\ge 4p.
+$$
+
+Section 7 gives a separate orbit bound for the integral active coefficients. It explains why approximating one chosen embedding at each of several prime levels can miss a large discrepancy at a conjugate.
+
+**Restrictions with no word-length bound.** For three simultaneous posts at any prime $p\ge5$, any prescribed Jones value leaves at most six turn residues for equal signs and four for mixed signs, for each fixed motion. Sections 6–7 give bounds for arbitrary $q$ even if a different motion is chosen at every prime. Section 8 identifies the extra balanced sign changes at large orders congruent to two modulo four. Section 9 uses both embeddings up to conjugation at conductor twelve. In the nested incidence test of the [stabilizer note](JVP_stabilizer.pdf), a witness must preserve both eigenspaces of the last meridian there.
+
+These criteria decide **polynomial one** in the indicated presentations. General unknot detection still requires a geometric argument for the remaining exact solutions.
+
+### Relation to the density result
+
+[Independent Jones evaluations on a switch cube (PDF)](JVP_global.pdf) · [TeX](JVP_global.tex) · [Checker](JVP_global_check.py)
+
+The preceding draft proves joint density of the special unitary actions on the active sectors at finitely many sufficiently large prime levels. It gives exponential rarity of Jones units under a specified random traveler walk, uniformly over turns. The arithmetic note addresses exact equality when the internal turns vary and makes explicit where control of the remaining motion is still needed.
+
+Run the three checks from this directory with Python 3.10 or newer, SymPy and assertions enabled.
+
+    python3 JVP_rigidity_check.py
+    python3 JVP_conductor12_check.py
+    python3 JVP_global_check.py
+
 ## Three simultaneous switches
 
 **22 December 2026.** The six remaining orders are $ABCCBA$, $ABCCAB$, $ABCBCA$, $ABCACB$, $ABCBAC$ and $ABCABC$. The notes below give detection results in **each** order. The unrestricted ascending-number-three problem remains open. These are research drafts for review, using the simultaneous transport rules in [the working manuscript](../Novel/01-ascending-number-two/).
