@@ -1,0 +1,525 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype,fancyhdr,xcolor}
+\usepackage[a4paper,left=23mm,right=23mm,top=24mm,bottom=24mm,headheight=15pt,headsep=9mm,footskip=11mm]{geometry}
+\definecolor{ink}{HTML}{1A3248}
+\definecolor{teal}{HTML}{006E6B}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,pdftitle={Jones unity under geometric constructions}]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\repo}[2]{\href{https://github.com/crypsis3301/Jones-Vassiliev-Polynomial/blob/8365f5c5bfd1bd0a3f09194c940d147b5fb18f9c/#1}{#2}}
+\newcommand{\asc}[1]{\repo{Novel/01-ascending-number-two/JVP_ascending_two.tex}{#1}}
+\newcommand{\U}{\bigcirc}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\newcommand{\head}[1]{\par\medskip\noindent{\bfseries\color{ink}#1.}\enspace}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{teal} JONES--VASSILIEV POLYNOMIAL}
+\fancyhead[R]{\small\sffamily\color{ink} Research draft \enspace / \enspace 22 December 2026}
+\fancyfoot[L]{\sffamily\footnotesize\href{https://github.com/crypsis3301/Jones-Vassiliev-Polynomial/tree/8365f5c5bfd1bd0a3f09194c940d147b5fb18f9c}{Source manuscripts at revision 8365f5c}}
+\fancyfoot[R]{\sffamily\small\bfseries\color{ink}\thepage}
+\setlength{\parskip}{2pt}
+\raggedbottom
+\begin{document}
+\thispagestyle{fancy}
+\begin{center}
+{\sffamily\bfseries\LARGE\color{ink}Jones unity under geometric constructions\par}
+\vspace{6pt}
+{\sffamily\large Connected sums, satellites, periodic knots and two terminal twists}
+\end{center}
+
+\noindent Write $V_{\U}=1$ and call $V_K=1$ \emph{Jones unity}. The detection results below require the Jones polynomial only of the knot being tested. No condition is imposed on neighboring crossing changes. There are three different mechanisms.
+\begin{itemize}
+\item Determinant one and a sign calculation allow arbitrary iteration of connected sums and odd-winding satellites, starting with alternating knots, torus knots and three-braid knots. A fourth-order argument permits even winding for a different class.
+\item In a periodic presentation, Jones unity restricts the linking number with the rotation axis modulo a power of each prime dividing the period.
+\item In the two-post presentation, both terminal full twists can be raised to arbitrary integer powers. Comparing two consecutive coefficients at each end of a matrix element gives detection for all these fillings, including knots of ascending number greater than two.
+\end{itemize}
+These are deductions for review. Sections 1 and 4 use specific results of the linked working manuscripts. Section 2 describes separately what becomes accessible with an extra cable polynomial. No assertion of priority or universal unknot detection is made.
+
+\head{What connected sum alone gives}
+For any knots $K_i$,
+\[
+ V_{\#_i K_i}=1\quad\Longleftrightarrow\quad V_{K_i}=1\quad\text{for every }i.
+\]
+Every factor of a Laurent unit is a Laurent unit. The identities $V(1)=1$ and $V'(1)=0$ reduce $\pm t^j$ to $1$. This lets one take arbitrary sums across all the classes proved below. Any counterexample has a prime counterexample among its factors.
+
+There is a converse reduction that uses only two copies. Put $D(K)=K\#(-K)$, with $-K$ the reversed mirror. Then $D(K)$ is ribbon by the usual doubled-arc construction, and
+\[
+ [t^0]V_{D(K)}=\sum_j ([t^j]V_K)^2 .
+\]
+Thus the general Jones conjecture is equivalent to the assertion that this constant term is greater than one for every nontrivial $K$. Indeed, equality forces a signed monomial, and $D(K)$ is unknotted exactly when $K$ is. This condition is already equivalent to the full problem before higher connected powers are taken.
+
+\head{A general limit on preservation arguments}
+Theorem~\ref{iter} and Corollary~\ref{mirroriter} concern any fixed expression $F(X)$ using copies of $X$, constants, connected sums, mirrors, reversals and fixed satellite operations, with $V_{F(\U)}=1$. Suppose the product of winding magnitudes on at least one path from $X$ to the output is at least two. Then
+\[
+ \big(\forall K,\ V_K=1\Rightarrow V_{F(K)}=1\big)
+ \ \Longleftrightarrow\
+ \big(\forall K,\ V_K=1\Rightarrow J_n(K)=1\text{ for all }n\big).
+\]
+In particular, the universal implication $J_2=1\Rightarrow J_3=1$ would already force the whole tower to be trivial on every Jones unit. The same holds with $J_4$ in place of $J_3$ (Section 2). Detection by the full tower is a further question.
+
+\head{Conventions}
+Use $V_K(t)=\sum_{j\ge0}u_j(K)t^{-\lfloor j/2\rfloor}(t-1)^j$. The first nonconstant term agrees in order and coefficient with that of $V_K(e^h)$. In particular, $u_2=[h^2]V_K(e^h)$ and $u_3=[h^3]V_K(e^h)$. When $u_2=u_3=0$, also $u_4=[h^4]V_K(e^h)$.
+\newpage
+\section{Detection under connected sums and satellites}
+
+A pattern $P$ is a knot in a solid torus. Embed that torus along a knot $K$ using its zero framing, and write $P(K)$ for the resulting satellite. Let $m$ be the absolute value of the algebraic winding number of $P$. This allows arbitrarily many geometric intersections with a meridional disk. Set
+\[
+ \Delta_K(t)=\nabla_K(t^{1/2}-t^{-1/2}),\qquad
+ \nabla_K(z)=1+a_2(K)z^2+a_4(K)z^4+\cdots .
+\]
+We use $\det K=|\Delta_K(-1)|=|V_K(-1)|$ and $u_2=-3a_2$.
+
+\begin{theorem}[Odd winding]
+Start with all alternating knots, torus knots and closed three-braid knots. Allow arbitrary finite connected sums and the operation $P(K)$ whenever $m$ is odd and both $K$ and $P(\U)$ have already been obtained. In this class
+\[
+ V_K=1\quad\Longleftrightarrow\quad
+ \det K=1\ \text{and}\ u_2(K)=0\quad\Longleftrightarrow\quad K=\U .
+\]
+In general the same conclusion holds for any starting class in which all nontrivial determinant-one knots have $a_2$ strictly of one common sign.
+\end{theorem}
+\begin{proof}
+The \href{https://www.math.buffalo.edu/~xinzhang/characterizing-agt.pdf\#page=22}{satellite formula (5-1)}
+$\Delta_{P(K)}(t)=\Delta_{P(\U)}(t)\Delta_K(t^m)$ gives
+\[
+ a_2(P(K))=a_2(P(\U))+m^2a_2(K),\qquad
+ \det P(K)=\det P(\U)\det K\quad(m\text{ odd}).
+\]
+For sums the same rules hold with $m=1$. Determinant one therefore passes to both inputs. The common sign persists, with equality only when both inputs are unknots. This proves the induction.
+
+A nontrivial alternating knot has determinant greater than one, by the spanning-tree formula for a reduced alternating diagram. Its Tait graph is connected with at least one edge and no loops or bridges. For a nontrivial torus knot $T(p,q)$ the standard Alexander formula, expanded at one, gives $a_2=(p^2-1)(q^2-1)/24>0$.
+
+For a three-braid knot put $A=\sigma_1$, $B=\sigma_2$, $C=(AB)^3$ and let $w$ be the exponent sum. With the reduced Burau matrices of \repo{Novel/03-quantitative-realization/JVP_quantitative.tex}{the quantitative manuscript, Section 12}, we have
+\[
+ (t+1+t^{-1})\Delta_{\widehat\beta}
+ =t^{w/2}+t^{-w/2}-t^{-w/2}\mathrm{tr}\,\Psi_t(\beta),
+ \qquad \Psi_t(C)=t^3 I .
+\]
+See \href{https://arxiv.org/pdf/1911.01289}{Lee--Vafaee, (2) and Theorem 2}, with the opposite generator convention. Thus determinant one gives $\mathrm{tr}\,\Psi_{-1}(\beta)\in\{1,3\}$. By Schreier's normal form, after conjugation and removing a power of $C$, a knot closure has word $(AB)^{\pm1}$ or a positive word in $A,B^{-1}$ containing both letters. At $-1$ these two generators act by the upper and lower elementary shears with off-diagonal entry one. A cyclic word containing both has trace at least three, with equality only for $AB^{-1}$ up to cyclic shift. Indeed start at an adjacent unlike pair, whose product is strictly positive of trace three. Every further letter strictly increases the trace. A central power only changes the sign at $-1$.
+
+Hence $\beta=C^k\beta_0$ with $\beta_0=(AB)^{\pm1}$ or $AB^{-1}$. Each closes to the unknot, with writhe $w_0=\pm2$ or $0$. The normalized trace is unchanged by $C^k$. Subtracting the formula for $\beta_0$ and taking $[h^2]$ at $t=e^h$ gives
+\[
+ a_2(\widehat\beta)=\frac{(6k+w_0)^2-w_0^2}{12},
+\]
+strictly positive for $k\ne0$.
+\end{proof}
+
+\subsection*{The first effect of a companion at any winding}
+Use the reduced zero-framed colored Jones polynomials $J_n$, with $J_1=1$, $J_2=V$ and $J_n(\U)=1$. For $j\ge1$ put $p_j(n)=[h^j](J_n(K;e^h)-1)$. By the cyclotomic expansion and the Melvin--Morton--Rozansky theorem
+(\href{https://arxiv.org/pdf/math/0508100}{Garoufalidis--L\^e, (11)--(12) and Theorem 1.2}), $p_j$ is even of degree at most $j$, $p_j(1)=0$, and
+\[
+ [n^j]p_j(n)=[h^j]\Delta_K(e^h)^{-1}.
+\]
+
+\begin{lemma}
+If $p_j=0$ for $j<r$ and $p=p_r$, then $V_{P(K)}-V_{P(\U)}$ vanishes through order $r-1$ and
+\[
+ [h^r]\big(V_{P(K)}(e^h)-V_{P(\U)}(e^h)\big)
+ =Q(m):=\frac{(m+1)p(m+1)-(m-1)p(m-1)}{2}.
+\]
+\end{lemma}
+\begin{proof}
+At $A=-e^{-h/4}$ expand the framed pattern in the
+\href{https://users.math.msu.edu/users/kalfagia/paper2-2.pdf\#page=5}{Chebyshev basis of the solid-torus bracket skein}.
+The element $e_{n-1}$ evaluates along the zero-framed companion to its unknot value times $J_n(K)$. Use the pattern framing that induces zero framing on $P(\U)$. It induces the same framing on $P(K)$, since changing a solid-torus embedding changes the linking of two curves by their winding product times the change in longitude framing. Dividing by the unknot bracket, a unit at $h=0$, gives the difference as a finite sum $\sum_n c_n(h)(J_n(K)-1)$ with regular coefficients.
+
+Only $c_n(0)$ matter at order $r$. At $A=-1$ a crossing switch preserves the skein element and a curl has factor one. Two loops of the same winding, after orientation choice, are freely homotopic in the solid torus, hence related by isotopy and crossing changes. We may therefore compute using the winding-$m$ cable with one meridional turn. For $m\ge2$ the
+\href{https://arxiv.org/pdf/1501.01574}{cabling formula (3)} gives the two weights
+$t^{(m-1)/2}[m+1]/[2]$ and $-t^{(m+1)/2}[m-1]/[2]$
+on colors $m+1,m-1$, where $[j]=\sinh(jh/2)/\sinh(h/2)$. Their limits give $Q$. For $m=0,1$ use a circle in a ball or the core, giving $0,p(2)$ respectively.
+\end{proof}
+
+\begin{corollary}[A restriction on preserving Jones unity]
+Suppose $V_K=1$ and choose $r$ least with $p_r\ne0$, if it exists. If $\deg p_r=2d$, then at most $d-2$ distinct windings $m\ge2$ can satisfy $V_{P(K)}=V_{P(\U)}$, even with a different pattern for each winding. If $\Delta_K\ne1$, then $d\le g(K)$, the Seifert genus. Equality of the two Jones polynomials at infinitely many distinct windings is equivalent to triviality of every reduced color of $K$.
+\end{corollary}
+\begin{proof}
+$Q$ is even of degree $2d$, with leading coefficient $(2d+1)[n^{2d}]p_r$. As a polynomial in $m^2$ it already has roots $0,1$. If $\Delta_K\ne1$, the first nonzero term of $\Delta_K(e^h)-1$ occurs by order $2g(K)$ from the Alexander breadth bound. The diagonal identity then gives $r\le2g(K)$. If every color is trivial the skein expansion gives equality for every pattern.
+\end{proof}
+
+\subsection*{How much can a unity-preserving construction prove?}
+There is a useful way to keep track of arbitrarily many sums and satellites at once. Form a finite expression with seed knots at its leaves. Each internal node is either a connected sum or $P(K)$, with two children representing $P(\U)$ and $K$. For each leaf $i$, let $M_i$ be the product of the absolute windings on the path to the root, counting a winding only when the path comes from the companion child. Sums contribute a factor one.
+
+\begin{theorem}[Composition law]\label{tree}
+Suppose all leaf colors agree with the unknot through order $r-1$, $r\ge1$. For each leaf put $p_i(n)=[h^r](J_n(K_i;e^h)-1)$ and form $Q_i$ as in the lemma. If $L$ is the output then
+\[
+             V_L(e^h)=1+h^r\sum_i Q_i(M_i)+O(h^{r+1}).
+\]
+In particular a common strict sign of the contributions from all nontrivial leaves detects the unknot on the entire class of such expressions.
+\end{theorem}
+\begin{proof}
+Prove the formula with an arbitrary outside pattern $R$ of winding magnitude $b$, replacing the left difference by $V_{R(L)}-V_{R(\U)}$ and the arguments by $b M_i$. This is the lemma at a leaf. At a satellite node insert and subtract $V_{R(P(\U))}$. The companion child now has outside pattern $R\circ P$ of winding magnitude $bm$ and the pattern child has outside pattern $R$. Composition uses the framing of $P$ inducing framing zero on $P(\U)$, which works for every companion by the linking argument above. A connected sum is the same calculation with a core tied locally into one summand. Induction and the choice of the core for $R$ prove the formula. If all leaves are unknots, evaluation from the leaves up gives the unknot.
+\end{proof}
+
+\begin{theorem}[Iterated constructions]\label{iter}
+Fix any expression $F(X)$ built from copies of a knot variable $X$, arbitrary constant knots, connected sums and fixed zero-framed satellite operators. For a variable occurrence $i$ let $M_i$ be the product of the absolute windings of the operators above it. Suppose at least one $M_i\ge2$. Write $F^k$ for iteration by substitution. For every knot $K$,
+\[
+ \boxed{\quad V_{F^k(K)}=V_{F^k(\U)}\ \text{for infinitely many } k\ge1
+             \quad\Longleftrightarrow\quad J_n(K)=1\ \text{for all }n.\quad}
+\]
+If $V_K=1$ but a first nonzero colored coefficient $p_r$ exists with $\deg p_r=2d$, equality holds for at most $d-2$ positive integers $k$, hence at most $g(K)-2$ if $\Delta_K\ne1$.
+
+In particular, suppose $V_{F(\U)}=1$. Then the following universal implications are equivalent.
+\[
+\begin{aligned}
+ &\text{For every }K,\quad V_K=1\ \Longrightarrow\ V_{F(K)}=1.\\
+ &\text{For every }K,\quad V_K=1\ \Longrightarrow\ J_n(K)=1\text{ for all }n.
+\end{aligned}
+\]
+\end{theorem}
+\begin{proof}
+Change the variable occurrences one by one from $\U$ to $K$, keeping every other input fixed during that change. The output at each change is a single satellite in the variable being changed. A sum with a fixed knot just ties it locally into the core. Hence the outside winding is the product along that path. This works regardless of the colors of any fixed inputs. If all colors of $K$ are trivial, the skein expansion makes every difference zero.
+
+Otherwise take the first nonzero $p_r$ and write $Q(x)=\sum_{j=1}^d c_j x^{2j}$, $c_d\ne0$, using $Q(0)=0$. The occurrences in $F^k$ are indexed by strings of $k$ occurrences in $F$, with windings equal to the products along the strings. The lemma therefore gives, for $k\ge0$,
+\[
+ [h^r]\big(V_{F^k(K)}(e^h)-V_{F^k(\U)}(e^h)\big)
+     =\sum_{j=1}^d c_j B_j^k,\qquad B_j=\sum_i M_i^{2j}.
+\]
+We have $0<B_1<\cdots<B_d$. A nonzero sum of $d$ exponentials with distinct real exponents has at most $d-1$ distinct real zeros. Divide by the smallest exponential and differentiate, then apply Rolle's theorem and induction. Here the exponents are $\log B_j$. For $V_K=1$ the zeroth iterate already accounts for one zero. The genus estimate follows from the preceding root bound. Finally, universal preservation gives equality of the two iterated outputs at every step by induction, and the converse follows from the single-occurrence argument.
+\end{proof}
+
+\begin{corollary}[Allowing mirrors]\label{mirroriter}
+Allow mirror images and orientation reversals anywhere in $F$. The universal equivalence still holds. For an individual $K$ set $D(K)=K\#(-K)$. Then
+\[
+ V_{F^k(D(K))}=V_{F^k(\U)}\ \text{for infinitely many } k\ge1
+             \quad\Longleftrightarrow\quad J_n(K)=1\ \text{for all }n .
+\]
+\end{corollary}
+\begin{proof}
+Push mirrors and reversals down the expression, reflecting or reorienting fixed patterns as needed. Their absolute windings do not change. Each variable leaf is now $D(K)$ or its image under these symmetries. All have colors $J_n(K;t)J_n(K;t^{-1})$. These are all trivial exactly when the original colors are, since a Laurent unit with value one and zero first derivative at one is constant. Hence the same exponential sum proof applies to $D(K)$. If $V_K=1$, then $V_{D(K)}=1$ automatically, so universal preservation again suffices. In the converse direction, triviality of all colors passes to every reflected or reoriented input, allowing the same occurrence-by-occurrence replacement.
+\end{proof}
+
+\subsection*{Even winding and the sign at order four}
+If $V_{P(\U)}=1$ and $m\ne0$, vanishing of $u_2,u_3$ on $P(K)$ is equivalent to their vanishing on $K$. Indeed for $j=2,3$ the polynomial $p_j$ is a multiple of $n^2-1$, so the lemma scales the first nonzero term by $m^2$. Under this vanishing hypothesis $p_2=p_3=0$ and $p_4(2)=u_4(K)$. Interpolating at $1,2$ with the prescribed leading coefficient gives
+\[
+ p_4(n)=(n^2-1)\left(\frac{u_4(K)}3-a_4(K)(n^2-4)\right).
+\]
+The lemma and the Alexander formula now give
+\[
+ u_4(P(K))=m^2\big(u_4(K)-5(m^2-1)a_4(K)\big),\qquad
+ a_4(P(K))=a_4(P(\U))+m^4a_4(K).
+\]
+In particular if $V_K=1$ and $a_4(K)\ne0$, every such satellite with $m\ge2$ has nontrivial Jones polynomial.
+
+\begin{theorem}[Four blocks and arbitrary nonzero winding]
+Let $K=\widehat{A^iB^a A^j B^b}$ be a knot, with arbitrary integer powers. If $P(\U)=\U$ and $m\ne0$, vanishing through order four detects the unknot on $P(K)$. This order is sharp. Starting with the four-block knots satisfying $u_2=u_3=0$, one can also interleave arbitrary connected sums and satellites of nonzero winding with both inputs $K,P(\U)$ in the generated class. Every nontrivial result then has $u_4>0$ and $a_4<0$.
+\end{theorem}
+\begin{proof}
+Assume $u_2(K)=u_3(K)=0$. We use
+\repo{Novel/03-quantitative-realization/JVP_quantitative.tex}{Section 12, Theorem 12.1 and its coefficient formulas}. The identity $u_3-wu_2=w(w^2-4)/8$ allows $w=0,2$ up to mirror. The Burau formulas for these writhes give
+\[
+ V_K-1=-t^w(t+1+t^{-1})(\Delta_K-1),\qquad u_4(K)=-3a_4(K).
+\]
+We check the sign in the four factorizations there. Set $s=i+j$ and $E=16u_4$.
+
+If all exponents are odd, set $l=s/2$, $u=((i-j)/2)^2$, $v=((a-b)/2)^2$. At $w=0$ we have
+$E=((l-1)^2-u)((l+1)^2-u)\ge0$, since $\sqrt u$ has parity opposite to $l$ and no allowed square lies strictly between the endpoints. At $w=2$ put $f=(l-1)^2-u=v-l^2$. Then $E=f(f-4l+2)$. If $l>0$ and $f>0$, the parity $\sqrt v\equiv l\bmod2$ gives $f\ge4l+4$. If $l\le0$ and $f<0$, the parity of $\sqrt u$ gives $-f\ge8-4l$. In the other cases the product is visibly nonnegative.
+
+Otherwise the knot permutation allows a cyclic shift and relabeling with $i,a$ odd and $j,b$ even. If $jb=0$ the order-two equation gives $|s|=|w-s|=1$ and the closure is trivial. For $jb\ne0$ and $w=0$, $jb=1-s^2$ and $|s|\ge3$, so
+\[
+ j^2E=(s^2-1)(i^2-1)(2s^2+sj+2j^2-2)\ge0.
+\]
+For $w=2$ put $z=s-1$ and $d=z-j$, an even integer. Then
+\[
+ j^2E=z^2d\big((5d+6)j^2+(5d^2+3d)j+2d^3\big).
+\]
+For $d\ne0$ the discriminant $d^2(-15d^2-18d+9)$ is negative and the leading coefficient has the sign of $d$. Thus $E\ge0$ always. Equality forces the unknot by Theorem 12.1.
+
+For $P(\U)=\U$ we obtain $u_4(P(K))=m^2(5m^2-2)u_4(K)/3$. The example $(5,-3,-2,2)$ has $u_4=12$ and vanishes through order three. Finally, when both inputs vanish through order three, the satellite formulas above hold with the additional summand $u_4(P(\U))$ on the Jones side, by the difference lemma. Both fourth coefficients add under connected sum. Hence the two strict signs persist if either input is nontrivial. If both are trivial so is the output.
+\end{proof}
+
+\newpage
+\section{Two colors from one cable of a mirror double}
+
+Use the zero-framed reduced colored Jones polynomials indexed by dimension,
+$J_1=1$, $J_2=V$, $J_j(\U)=1$. Put $\ell_j=\mathrm{span}_t J_j(K)$ and
+$D_n=\#^n(K\#(-K))$, where $-K$ is the reversed mirror. Then
+$V_{D_n}=(V_K(t)V_K(t^{-1}))^n$, so $V_K=1$ implies $V_{D_n}=1$.
+Let $C_m$ denote the cable of winding $m$ with one meridional turn in the
+preferred framing.
+
+\begin{theorem}
+For every knot $K$ and $m,n\ge2$,
+\[
+ \min\deg_t V_{C_m(D_n)}
+   =\min\{-n\ell_{m+1},\,1-n\ell_{m-1}\}.
+\]
+This degree is zero exactly when $J_{m+1}(K)=J_{m-1}(K)=1$,
+equivalently when $V_{C_m(D_n)}=1$.
+
+Suppose $V_K=1$ and $g(K)\le G$ for an integer $G\ge2$. Set
+$s=\lceil(G-1)/2\rceil$ and $L=\#_{i=1}^s C_{4i}(D_2)$. Then
+\[
+                  \min\deg_t V_L=0\quad\Longrightarrow\quad \Delta_K=1 .
+\]
+\end{theorem}
+
+\begin{proof}
+By \href{https://arxiv.org/abs/1501.01574}{Kalfagianni--Tran, formula (3)}
+in the convention of the
+\repo{Detection/02-connected-sums/JVP_sums.tex}{connected-sum manuscript},
+multiplicativity and mirror inversion give, with $X_j=J_j(K;t)J_j(K;t^{-1})$,
+\[
+ V_{C_m(D_n)}=\frac{1-t^{m+1}}{1-t^2}X_{m+1}^n
+              -t\frac{1-t^{m-1}}{1-t^2}X_{m-1}^n .
+\]
+The order of $X_j$ at zero is $-\ell_j$. The two orders on the right
+are distinct modulo $n$, so their lowest terms cannot cancel. Both
+spans are nonnegative integers. Thus the minimum is zero precisely
+when both spans vanish. A monomial $J_j$ is one by $J_j(1)=1$
+and $J_j'(1)=0$. Substitution proves the equivalence.
+
+Minimum degrees add under connected sum and each here is nonpositive.
+Hence degree zero for $L$ forces $J_{4i-1}=J_{4i+1}=1$ for $1\le i\le s$.
+Together with $J_1,J_2$ this gives $2s+2>G$ distinct trivial colors.
+By the \href{https://arxiv.org/abs/math/0508100}{cyclotomic expansion
+and Melvin--Morton--Rozansky theorem}, $P_r(j)=[h^r]J_j(K;e^h)$
+is polynomial in $j^2$ of degree at most $\lfloor r/2\rfloor$, with
+$[j^r]P_r=[h^r]\Delta_K(e^h)^{-1}$ for the symmetric normalization.
+Thus $P_r=0$ for $1\le r\le2G$. The polynomial
+$t^G(\Delta_K(t)-1)$ has degree at most $2G$ and vanishes to order
+at least $2G+1$ at one, proving the claim.
+\end{proof}
+
+\head{A single extra color in a universal implication}
+Write $\mathcal H_n$ for the statement that \emph{every} knot with $J_2=1$ satisfies $J_n=1$. The quantifier over all knots is essential.
+\begin{corollary}
+$\mathcal H_3$, $\mathcal H_4$ and the implication from ordinary unity to full colored unity are equivalent. For either $\mathcal H_3$ or $\mathcal H_4$ it even suffices to prove the statement just on the ribbon knots $D_1=K\#(-K)$.
+\end{corollary}
+\begin{proof}
+For $m=2,3$ the same cabling identity without doubling reads
+\[
+ V_{C_m(K)}-1
+ =\frac{1-t^{m+1}}{1-t^2}(J_{m+1}(K)-1)
+ -t\frac{1-t^{m-1}}{1-t^2}(J_{m-1}(K)-1).
+\]
+On Jones units the second term vanishes. Thus $\mathcal H_3$ or $\mathcal H_4$ supplies universal preservation under $C_2$ or $C_3$, respectively, and Theorem~\ref{iter} applies. Conversely full colored unity includes both colors. Finally $V_K=1$ implies $V_{D_1}=1$ and $J_n(D_1)=1$ forces $J_n(K)=1$ by the Laurent-unit argument. This proves the restriction to doubles.
+\end{proof}
+
+These are reductions. Neither auxiliary cable unity nor a universal $\mathcal H_n$ for $n\ge3$ follows here from ordinary unity alone.
+\newpage
+\section{A restriction from a periodic presentation}
+Suppose $K$ is invariant under a rotation of order $N=p^a>1$ about an unknotted axis disjoint from $K$. Let $Q$ be its quotient in the solid torus. The absolute winding $\lambda$ of $Q$ equals the absolute linking number of $K$ with the axis. It is coprime to $N$ since the lift is connected.
+
+\begin{theorem}\label{period}
+If $V_K=1$, then $\lambda$ is odd and
+\[
+ \boxed{\quad \lambda\equiv\pm1\pmod{2p^{a+1}}.\quad}
+\]
+In particular a knot closure of $\beta^{p^a}$ on $b>1$ strands has nonconstant Jones polynomial whenever $b\not\equiv\pm1\bmod 2p^{a+1}$. This holds for every $2\le b\le2p^{a+1}-2$. For composite periods the restriction applies to each prime-power subgroup, with signs allowed to vary.
+\end{theorem}
+
+\begin{proof}
+Use the writhe-normalized annular bracket $F_Q(A,z)$ in which a contractible circle contributes $\delta=-A^2-A^{-2}$ and an essential circle contributes $z$. Specializing $z=\delta$ gives $\delta V_Q(t)$, $t=A^{-4}$. For background on the annular lift congruence see \href{https://arxiv.org/pdf/1707.03279}{Zhang, Section 7}. Modulo $p$, every nonfixed state orbit of the lift vanishes since its size is a positive power of $p$. Invariant states correspond to quotient states. A contractible circle lifts to $N$ circles and an essential one lifts to one. Writhe and crossing exponents multiply by $N$. Frobenius gives
+\[
+             \delta V_K(t)\equiv F_Q(A^N,\delta)\pmod p .
+\]
+Put $Y=\delta^2=2+t+t^{-1}$. If $\lambda$ is odd then $F_Q=z f(t,z^2)$, and if even then $F_Q=A^2 f(t,z^2)$, for $f\in\Z[t^{\pm1}][y]$. Indeed the parity of the essential count is fixed by mod-two homology. In any state with $j$ essential circles, replacing $z$ by $\delta$ gives only $A$-exponents congruent to $2$ modulo four. This follows in the oriented smoothing from Seifert's formula for the parity of its circle count, and every change of smoothing changes the crossing exponent by two and the total circle count by one. Before replacement the exponent class is therefore $2-2j$.
+
+If $\lambda$ is even then $N$ is odd, and unity requires
+$f(t^N,Y)=-t^{(N-1)/2}(1+t)$ modulo $p$. At $t=-1$ the right side has a simple zero. The left side cannot have a simple zero since $t^N+1$ and $Y$ both vanish to order at least two. Thus $\lambda$ is odd.
+
+Cancel $\delta$ to obtain $f(t^N,Y)=1$ over $\F_p(t)$. Over $\F_p(t^N)$ the minimal polynomial of $Y$ has degree $N$. Indeed $Y^N=2+t^N+t^{-N}$, while $Y^{N/p}$ has a pole of order $N/p$ at zero. Alternatively the powers $1,Y,\ldots,Y^{N-1}$ are independent by their distinct pole orders modulo $N$. Monic division therefore gives
+\[
+       y^N-(2+t+t^{-1})\ \mid\ f(t,y)-1
+            \quad\text{in }\F_p[t^{\pm1},y].
+\]
+At $t=1$ the divisor becomes $(y-4)^N$. At $A=-1$ and $z=-x-x^{-1}$ a single loop of winding $\lambda$ evaluates to $-x^\lambda-x^{-\lambda}$. This follows from the skein relation since the product of traces of windings $u,v$ is the sum of the traces of $u+v,u-v$, with a minus sign on each circle. It holds on crossingless states and hence on all diagrams. Consequently in $\F_p[x^{\pm1}]$,
+\[
+ (x+x^{-1})(x-x^{-1})^{2N}
+ \ \mid\ x^\lambda+x^{-\lambda}-x-x^{-1}
+ =x^{-\lambda}(x^{\lambda-1}-1)(x^{\lambda+1}-1).
+\]
+Take $\lambda>1$. At $x=1$ the right side has order
+$p^{v_p(\lambda-1)}+p^{v_p(\lambda+1)}$. For odd $p$ one summand is one and the total is at least $2N$, so the other summand is at least $pN$. Use oddness of $\lambda$ to get modulus $2pN$. For $p=2$ the left side has order $4N+2$, and one summand is two. The other is at least $4N$, as required. A closed braid power has $\lambda=b$, proving the application.
+\end{proof}
+\noindent The argument also shows that when the quotient has geometric wrapping number below $2N+1$, its normalized annular bracket must equal $z$ modulo $p$. Indeed $\deg_y f<N$ by evaluating a diagram meeting a meridional cut minimally, since smoothing cannot increase the number of intersections. This places no automatic bound on the geometric wrapping of a knot with a given annular bracket.
+\newpage
+\section{Detection at two arbitrary terminal powers}\label{terminal}
+The construction in this section changes the knot geometrically. It uses two paired strands, called posts, and allows either terminal twist to be repeated with either sign. We specify the whole class by braid words so the statement can be used without finding a traversal.
+
+\head{Presentation}
+Number six points $0,\ldots,5$ and start with the pairs $(01)(23)(45)$. Strand 0 is the exterior return. The posts consist of strands $(1,2),(3,4)$, and strand 5 is the traveler. With $\sigma_i$ crossing positions $i,i+1$ and rightmost factor acting first, set
+\[
+ X=\sigma_2\sigma_1\sigma_3\sigma_2,\quad B=\sigma_4\sigma_3^2\sigma_4,
+ \quad A=XBX^{-1},\quad T_A=\sigma_1^2,\quad T_B=\sigma_3^2.
+\]
+Use any integer turns $d_A,d_B$, any word $W(A,B)$, and middle motion
+\[
+                     X^{-e}T_A^{d_A}T_B^{d_B} W,\qquad e=0,1 .
+\]
+For $e=0$ terminate $B$ then $A$ (nested order $ABBA$). For $e=1$ terminate $A$ then $B$ (interlaced order $ABAB$). A termination of power $p$ first twists the right leg of that post with the traveler by $\sigma^{-2p}$, then caps the two legs. Finally join the traveler to the return. The powers assigned to $A,B$ are $s,r$ respectively. Pure turns preserve the endpoint matching, so these are knots.
+
+\begin{theorem}\label{boxes}
+For every such presentation, with $s,r$ arbitrary integers, $V_K=1$ implies $K=\U$. In the nested order, if both powers are nonzero and give unity, every simultaneous scaling $(s,r)\mapsto(ns,nr)$ also gives the unknot, for every integer $n$.
+\end{theorem}
+
+\head{Inputs and their range}
+We use the \asc{ascending-number manuscript, Sections 2--5}, including the two-post transfer and the original theorem for $|s|=|r|=1$. The extra work here is to control arbitrary powers. Put
+\[
+ a=\exp_A W-d_A,\qquad b=\exp_B W-d_B,
+ \qquad z=t^{-1},\quad S=1+z+z^{-1},\quad c=-1/S .
+\]
+Here $\exp_i$ means exponent sum, so $a,b$ are windings. Trim $W$ as in the normal form of Section 2. A rightmost power of $B$ can be absorbed into the adjacent cup by replacing $B^j$ there with $T_B^{-j}$. The corresponding left endpoint rule uses $B$ if $e=0$ and $A$ if $e=1$, using $X^{-1}A=BX^{-1}$. These slides use the three-strand full twist commuting with the terminal braid and passing through the cap. They work for every power and preserve $a,b$. Thus a nonempty reduced word starts on the right with $A$ and ends on the left with $A$ if nested and $B$ if interlaced. A syllable means a nonzero power of one letter.
+
+Set $B_p=S(1-t^{2p})/(S+1)$ and $A_p=1-B_p$. The transfer is
+\begin{equation}\label{transfer}
+ V=A_s A_r+B_s A_r t^{2a}+A_s B_r t^{2b}
+                +B_s B_r t^{2(a+b)}\Theta .
+\end{equation}
+Take unit vectors $v_A,v_B$ with overlap $c$, and $P_i$ the projections on their lines. Then $M_i=P_i+z^3(I-P_i)$ and
+$\Theta=\langle v_D,W(M_A,M_B)v_B\rangle$ where $D=B,A$ for $e=0,1$. One may first use real orthonormal bases on a short unit arc about $t=1$, then extend the matrix coefficient rationally.
+To verify the power dependence, on the terminal strands $\sigma=vI+v^{-1}E$ with $t=v^{-4}$, $E^2=\delta E$, $\delta=-v^2-v^{-2}$. The normalized power $v^{-6p}\sigma^{-2p}$ acts by $1$ on $E/\delta$ and by $t^{2p}$ on the complement. Its cap row is affine in $t^{2p}$. At $p=0,1$ the transfer is exactly the one in the manuscript, determining both coefficients for every $p$. The middle matrices are independent of the terminations.
+
+A zero power deletes that post. The single-post formula $1+B_p(t^{2a}-1)$ forces zero winding if $p\ne0$ and $V=1$, and the cup slide makes the knot trivial. Henceforth $sr\ne0$. At order two in $t=e^h$, equation \eqref{transfer} gives
+\begin{equation}\label{linear}
+ sa+rb+esr=0 .
+\end{equation}
+In fact $B_p=-3ph/2+O(h^2)$ and $\Theta(1)=1-4e/3$. At full order $V=1$ is equivalent to
+\begin{equation}\label{target}
+ \Theta=F=z^{2(a+b)}\left[1+g_r(1-z^{-2a})+g_s(1-z^{-2b})\right],
+ \qquad g_p=\frac{z^{2p}+S}{S(z^{2p}-1)} .
+\end{equation}
+For the empty word $\Theta=1$ or $c$ according as $e=0,1$.
+
+\subsection*{Two consecutive terms at each end}
+For a nonempty trimmed word with $q$ syllables, let $L_+,L_-$ be the sums of absolute exponents of each sign, $H$ the number of same-sign adjacencies and $E_+,E_-$ the two end counts, counting both ends of a single syllable. Let $\mu,\nu$ be the lowest power at zero and the highest power at infinity of $\Theta$. Write $c_0,c_\infty$ for its leading coefficients and $d_0,d_\infty$ for the relative next coefficients. Thus at zero the expansion is $c_0z^\mu(1+d_0 z+O(z^2))$, and at infinity it is $c_\infty z^\nu(1+d_\infty z^{-1}+O(z^{-2}))$.
+
+\begin{lemma}\label{ends}
+One has $c_0,c_\infty\in\{\pm1\}$, $c_0c_\infty=(-1)^H$, and
+\[
+ \mu=-3L_-+H+E_+,\qquad \nu=3L_+-H-E_-,
+ \qquad \mu\le q+1\le\nu-\mu+1.
+\]
+Equality throughout requires all exponents $+1$. Consider the $q+1$ gaps, including the two boundary gaps. At either end mark all same-sign interior gaps. At zero also mark boundary gaps next to a positive syllable, and at infinity those next to a negative one. If $D$ is the number of marked gaps and $N$ counts syllables of absolute exponent one flanked by two marked gaps, the corresponding relative next coefficient is $-D+N$.
+
+In particular each maximal run of marked gaps costs at least one in $D-N$. A relative next coefficient of zero means there are no marks. A coefficient of $-1$ means exactly one run, with every syllable between its successive gaps of absolute exponent one.
+\end{lemma}
+\begin{proof}
+In the expansion of each $M_i^j$ choose its line or complement. Between alternating bases the change matrix is $\left(\begin{smallmatrix}c&d\\d&-c\end{smallmatrix}\right)$, $d^2=1-c^2$. Paths start and finish on the first line, so only even powers of $d$ occur. At infinity select the complement for positive syllables and the first line for negative ones. Reverse the choices at zero. Equal consecutive choices are exactly the marked gaps. Each costs one order through $\pm c$. A change at $k$ syllables costs at least $3k$ orders in the powers of $z$ and saves at most $2k$ in the gaps. This proves uniqueness and the two order formulas. Only first-to-first gaps contribute negative leading signs. Across the two paths these occur once per same-sign adjacency and once per boundary, giving the sign product. The inequalities follow from $H\le q-1$ and $\nu-\mu=3(L_++L_-)-2H-2$.
+
+In the local variable $x=z$ or $z^{-1}$ at the relevant end, $c=-x(1-x+O(x^2))$ and $d=1+O(x^2)$. The leading path contributes $-D$ at relative order one. Only a single change at a unit syllable between two marked gaps can contribute further. It replaces two identical diagonal overlaps by two off-diagonal overlaps, with relative leading sign positive. This gives $N$. A run of $b$ marks has at most $b-1$ such syllables.
+\end{proof}
+
+\subsection*{Arithmetic of the two powers}
+If $|s|>|r|$, substitute a primitive $2|s|$-th root in \eqref{transfer}. Then $B_s=0$, $B_r\ne0$, and $S$ and $S+1$ are nonzero, so $s\mid b$. Equation \eqref{linear} gives $r\mid a$. The other strict inequality is symmetric. When $s=r$ and $|s|>1$, differentiate at that same root. Since $B_s$ has a simple zero, we get $t^{2a}+t^{2b}=2$. Both powers equal one, giving the same divisibility. For unit powers it is automatic. We treat $s=-r$ separately.
+
+In comparing the target to Lemma~\ref{ends}, one may exchange $(s,a)$ with $(r,b)$ since $F$ is symmetric. One may also negate all four integers and replace $z$ by $z^{-1}$. This just negates the word exponents in the matrix calculation. These are algebraic reductions. We return to the actual turns before making geometric conclusions.
+
+\head{Same signs}
+Take $s,r>0$. Write $a=rd$, $b=-s(d+e)$, and exchange the pairs to take $d\ge0$. At $d=0$ one gets $1$ or $c$, hence the empty word by the width bound. For $d\ge1$ geometric summation in \eqref{target} gives
+\begin{align*}
+ SF={}&S z^{2b}+(1+S)\sum_{j=1}^{d-1}z^{2(b+jr)}+z^{2(a+b)}\\
+     &-(1+S)\sum_{j=1}^{d+e-1}z^{2(a+b+js)}-z^{2a}.
+\end{align*}
+At zero $F$ has order $2b$ and relative next coefficient zero. At infinity its degree is $2a-1$ with relative next coefficient $-1$ or $0$. This requires a nonempty word with alternating signs and both ends negative. If $q=1$, then $\nu=-2$. Otherwise the two marked boundary gaps at infinity lie in different runs, giving $d_\infty\le-2$. Both are impossible.
+
+\head{Opposite signs of unequal magnitude}
+Take $s>0$, $r=-R<0$. Now $a=Rd$, $b=s(d-e)$, and exchange and invert together if necessary to replace $d$ by $e-d$. We may take $d\ge e$. For $d=e$ we again get $1$ or $c$. Otherwise $a,b>0$ and
+\begin{align*}
+ SF={}&z^{2(a+b)}+S z^{2a}-z^{2b}\\
+ &+(1+S)\left(\sum_{j=1}^{d-e-1}z^{2(a+js)}
+                         -\sum_{j=1}^{d-1}z^{2(b+jR)}\right).
+\end{align*}
+The high degree is $2(a+b)-1$ and $d_\infty$ is $-1$ or $0$. If $a<b$, then $\mu=2a>0$ but $d_0=0$, impossible since no marks would give $\mu\le0$. If $a=b$, the magnitudes force $e=1$, while $\mu=2a,\nu=4a-1$ force $q=2a-1$ odd, impossible for interlacing.
+
+For $a>b$, we have $R\ge2$, $\mu=2b+1$, and leading signs $-,+$. Thus $H$ is odd. In the nested case $q$ is odd, so the end signs are opposite. At infinity the marked negative boundary must belong to the unique run containing all $H$ same-sign adjacencies. This implies $L_-\ge H+1$, contradicting $\mu>0$.
+
+In the interlaced case $q$ is even, so the end signs agree. If $a=b+1$, equality in the degree bound forces all exponents $+1$. This gives $d_0=-1$, whereas the $S z^{2a}$ term makes the target's $d_0=-2$. If $a>b+1$ then $d_0=-1$. Two positive ends now force all gaps marked at zero and all exponents $+1$. The equality $\nu=2\mu-1$ for such a word gives $a=b+1$, a contradiction. Two negative ends force all gaps marked at infinity and all syllables negative, again contradicting $\mu>0$.
+
+\head{Opposite signs of equal magnitude}
+Let $r=-s$, $p=|s|$, $J=a+b$. By inversion take $J\ge0$. For $e=0$ we have $a=b=k$ and
+\[
+                    SF=z^{2J}+(z+z^{-1})z^J.
+\]
+If $k=0$ the word is empty. For $k>0$ we have $\mu=J$ and $\nu=2J-1$. The lemma forces $q=J-1$ with all exponents $+1$. Thus $W=(AB)^{k-1}A$, with turns $(0,-1)$. Reverse the endpoint slide at the left to restore $B$, giving $C^k$ with $C=BA$ and zero turns. For the original negative $k$ the exponents are $-1$, the turns are $(0,1)$, and restoring $B^{-1}$ on the right gives $C^k$ as well.
+
+For $e=1$ we have $a-b=s$, $J\equiv p\bmod 2$, and
+\[
+                     SF=z^{2J}-(z^p+z^{-p})z^J .
+\]
+At $J=p$ this gives $c$ for $F$, hence the empty word. For $J>p$ we have $\mu=J-p+1>0$, $\nu=2J-1$ with leading signs $-,+$. Both relative next coefficients are $-1$ because $J-p,2p\ge2$. Thus $H$ is odd, and the even syllable count makes the end signs agree. Two negative ends force the entire word negative by the single run at infinity. Two positive ends force every exponent $+1$ by the single run at zero. Then $\nu=2\mu-1$, giving $p=1$, already covered by the original theorem.
+
+Suppose $0\le J<p$. The orders are $\mu=J-p+1$, $\nu=J+p-1$ with signs $-,-$ and both relative next coefficients $-1$. Now $H$ is even and the ends have opposite signs. Each same-sign adjacency must lie in the run adjoining the positive boundary at zero and in the run adjoining the negative boundary at infinity. That would require a common sign along the entire word. Thus $H=0$ and
+\[
+                       3L_-=p-J,\qquad 3L_+=p+J.
+\]
+At zero the leading path has just one marked gap, at a boundary. Changing one choice cannot save any order in the gaps, since it toggles two gaps. Changing two or more choices costs at least six orders and can save at most one. Hence
+\[
+ S\Theta=-z^{-3L_-}\left((1-c^2)^{q/2}+O(z^3)\right).
+\]
+The relative coefficient at order two is $-q/2$. Yet
+$SF=-z^{J-p}(1-z^{J+p}+z^{2p})$ has no such term, as $J+p$ and $2p$ are positive multiples of three. This rules out the last range.
+
+\subsection*{The surviving knots}
+We complete the proof of Theorem~\ref{boxes}. Apart from the original unit-power theorem the list is now as follows, in the actual order of the labels.
+\begin{itemize}
+\item Nested, zero turns, with empty word or with $W=C^k$ and $s=-r$.
+\item Interlaced, empty word, with turns $(r,0)$ or $(0,s)$.
+\end{itemize}
+For completeness we check the geometry. Read from the termination end as in \asc{Section 5}. A crossing acts on meridians by $(p,q)\mapsto(pqp^{-1},p)$, so a full twist conjugates a block by its product. A cup introduces inverse meridians and a cap sets the paired product equal to one. With traveler $x$, exterior return $x^{-1}$, and first entries $\alpha,\beta$ at the successive cups, the group is generated by $x,\alpha,\beta$. For successive full-twist exponents $\epsilon,\lambda$ set
+\begin{align*}
+ U&=(\alpha^{-1}x)^\epsilon,& c'&=U\alpha^{-1}U^{-1},& d&=UxU^{-1},\\
+ D&=(\beta^{-1}d)^\lambda,& f&=D\beta^{-1}D^{-1},& g&=DdD^{-1}.
+\end{align*}
+The tuple is $(x^{-1},\alpha,c',\beta,f,g)$. Write $R=\alpha c'$, $T=\beta f$ and $H=RT$. Then $c'd=\alpha^{-1}x$, $d=R^{-1}x$ and $g=T^{-1}d$.
+
+\head{Nested}
+Here $\epsilon=-s$ and $\lambda=-r$. With empty word the outer and middle caps give $\alpha=x$ and then $\beta=x$. For $C^k$ use the identity $C=\mathrm{FT}_5\mathrm{FT}_4^{-1}$ in \asc{Section 2}, where the full twists act on positions $1,\ldots,5$ and $1,\ldots,4$. The word for $C$ reads the same backwards. The middle four entries are therefore conjugated together by $x^kH^{-k}$. The middle cap gives $c'\beta=1$. Since $\lambda=-\epsilon$, we get $D=(c'd)^{-\epsilon}=U^{-1}$, $f=\alpha^{-1}$ and $H=1$. The exterior cap now gives $x^k\alpha x^{-k}=x$, hence $\alpha=\beta=x$. This calculation survives every common scaling of the powers, including zero.
+
+\head{Interlaced}
+Here $\epsilon=-r$ and $\lambda=-s$. The four inverse crossings of $X^{-1}$ take the middle four entries to $(\beta,f,T^{-1}\alpha T,T^{-1}c'T)$. For turns $(r,0)$ conjugate the first pair by $T^r$. The last cap gives $T^{-1}c'T=g^{-1}=d^{-1}T$, so $T=c'd=\alpha^{-1}x$. Thus $U=T^{-r}$ and $d=T^{-r}xT^r=\beta$ by the exterior cap. Hence $D=1$, $T=1$ and $\alpha=\beta=x$.
+
+For turns $(0,s)$ conjugate the second pair by $T^{-1}R^sT$. The exterior cap gives $\beta=x$. The middle cap gives
+\[
+         \beta f\beta^{-1}=TfT^{-1}=R^s\alpha^{-1}R^{-s}.
+\]
+But $\beta D\beta^{-1}=(d\beta^{-1})^{-s}=R^s$, so the left side equals $R^s\beta^{-1}R^{-s}$. Again $\alpha=\beta=x$.
+
+In every case the group is cyclic. The preferred longitude is null-homotopic since its abelianization vanishes, and Dehn's lemma gives the disk proving triviality. This completes the proof.\hfill$\square$
+
+\newpage
+\subsection*{Why the extension is strict}
+\begin{proposition}
+For each $m\ge2$ take the nested presentation
+\[
+ s=2,\quad r=1,\quad (d_A,d_B)=(2,-2),\qquad
+ W_m=A^m B A^{-m}B^{-1}A .
+\]
+The resulting knots have ascending number greater than two and pairwise distinct Jones polynomials. All have $u_2=0$.
+\end{proposition}
+\begin{proof}
+Assume $u_2=0$ and write
+\[
+             j=-[h^3]V(e^h)/6,\qquad k=[h^4]V(e^h).
+\]
+For ascending number at most two, \asc{Sections 2--4} give the transfer with unit powers. If the two visit intervals are disjoint, the product of the two one-post formulas is the nested transfer with empty word. A single switch with $u_2=0$ gives the unknot. Inverting $t$ if necessary makes $s=1$ in the transfer, and changes $(j,k)$ to $(-j,k)$. Write $x=a$ and $\ell=\exp_A W$. Eliminating $b$ by \eqref{linear} gives the following necessary conditions.
+\[
+\begin{array}{c|r|l|l}
+ e&r& j& k\ \text{when needed}\\ \hline
+ 0& 1&x^2+\ell&9\ell^2+3\ell-15j\\
+ 0&-1&x-\ell&-6xj-9j^2\\
+ 1& 1&x(x+1)&\\
+ 1&-1&0&
+\end{array}
+\]
+For the expansion, use
+\[
+ B_s=-\tfrac32s h-\tfrac32s^2 h^2-(s^3+s/8)h^3+O(h^4).
+\]
+In the nested case $\Theta=1-8\ell h/3+4\ell^2h^2+O(h^3)$. Indeed each nonidentity factor in the product expansion is a multiple of $I-P_i$ of order at least one. Through order two every term involving $I-P_B$ annihilates one of the boundary vectors. Thus one may use $c^2+(1-c^2)e^{-3\ell h}$. In the interlaced case $\Theta=-1/3+O(h^2)$ by the same boundary argument at first order. Substitution in \eqref{transfer} gives the table.
+
+For $W_m$ we have $(a,b)=(-1,2)$, $\ell=1$. Using the same expansions with $(s,r)=(2,1)$ gives
+\[
+             V(e^h)=1-24h^3-102h^4+O(h^5).
+\]
+Neither $(4,-102)$ nor $(-4,-102)$ satisfies the table. The first row requires $k\ge-60$, the second requires $12\mid k$, and neither sign of four occurs in the last two rows.
+
+Finally $H=2$, $E_+=2$, $L_+=m+2$, $L_-=m+1$ in Lemma~\ref{ends}. Thus $\mu=-3m+1$, $\nu=3m+4$. In the variable $t=z^{-1}$ the last term of \eqref{transfer} has order $-3m-2$ at zero and degree $3m+7$ at infinity. All three other terms have order at least $-2$ and degree at most $10$. Thus the Jones span is $6m+9$.
+\end{proof}
+
+\head{Finite verification}
+Run \texttt{JVP\_unity\_check.py} with Python 3.10 or later beside the repository's \repo{Detection/08-two-switches/JVP_two_switches_check.py}{two-switch verifier}. It compares the transfer to direct brackets, checks both ends on 21,844 reduced words, compares 6,288 integral targets with that word list, tests the example family through $m=12$ and checks the determinant-one formula in 6,512 three-braid knot words, 1,272 of determinant one. It also tests the iterated coefficient formula on 168 cases with synthetic color polynomials. These tests check identities and sample ranges. The unbounded assertions and the geometric conclusions rely on the arguments above.
+\end{document}

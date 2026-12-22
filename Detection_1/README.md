@@ -4,6 +4,39 @@
 
 [Assessment and proofs (PDF)](JVP_detection.pdf) · [LaTeX source](JVP_detection.tex) · [Exact arithmetic verifier](JVP_rational_check.py)
 
+## Jones unity under geometric constructions
+
+**22 December 2026 · Research draft for review**  
+[Proofs (PDF)](JVP_unity_extensions.pdf) · [LaTeX source](JVP_unity_extensions.tex) · [Exact checks](JVP_unity_check.py)
+
+**One additional color would suffice as a universal implication.** Write $J_n$ for the reduced zero-framed colored Jones polynomial, $J_1=1$, $J_2=V$, and $D(K)=K\#(-K)$ for the ribbon double with the reversed mirror. Theorem 1.5 and Corollaries 1.6 and 2.2 prove the equivalence of these three statements.
+
+1. Every ribbon double with $V_{D(K)}=1$ satisfies $J_3(D(K))=1$.
+2. Every ribbon double with $V_{D(K)}=1$ satisfies $J_4(D(K))=1$.
+3. Every knot with $V_K=1$ has $J_n(K)=1$ for all $n$.
+
+**All three statements remain open.** The quantifier over all knots allows iteration. Two trivial colors on an individual knot do not supply the induction. Unknot detection by the full tower is a further question.
+
+More generally, fix a construction $F(X)$ using copies of $X$, constant knots, sums, mirrors, reversals and zero-framed satellites. Assume $V_{F(U)}=1$ for the unknot $U$. If the product of absolute windings on at least one path from $X$ to the output exceeds one, universal preservation of Jones unity by $F$ is equivalent to statement 3. The first nonzero colored coefficient on the iterated doubles gives a sum of exponentials with distinct positive bases. For pure connected sums those bases coincide.
+
+### Detection using the original knot alone
+
+* **Sums and satellites, Theorems 1.1 and 1.7.** Start with alternating knots, torus knots and closed three-braid knots. Allow arbitrary connected sums and odd-winding satellites $P(K)$ when both $P(U)$ and $K$ already belong to the class. Here determinant one and $u_2=0$ together detect the unknot. For four-block three-braid companions and $P(U)=U$, vanishing through order four suffices at any nonzero winding.
+* **Periodicity, Theorem 3.1.** A Jones unit with an axis of period $p^a$ must have axis linking number congruent to $\pm1$ modulo $2p^{a+1}$. In particular a knot closure of $\beta^{p^a}$ on $2\le b\le 2p^{a+1}-2$ strands cannot have polynomial one.
+* **Two arbitrary terminal powers, Theorem 4.1.** In the [two-post presentation](../Novel/01-ascending-number-two/), either terminal twist can have any signed integer power. Both the nested and interlaced orders admit arbitrary internal turns and traveler word. Polynomial one forces the unknot. Proposition 4.3 gives an infinite family of ascending number greater than two with Jones span $6m+9$ for $m\ge2$.
+
+### When satellites can preserve unity
+
+If $V_K=1$ and $\Delta_K\ne1$, then at most $g(K)-2$ distinct winding magnitudes $m\ge2$ can satisfy $V_{P(K)}=V_{P(U)}$, even allowing a different pattern for each winding. At order four the difference in the Jones expansions at $t=e^h$ has coefficient $-5m^2(m^2-1)a_4(K)$, where $a_4$ is the fourth Conway coefficient.
+
+The nontrivial Alexander case here starts in genus **at least three**. Indeed, set $z=t+t^{-1}-2$. The symmetric Alexander polynomial is $1+a_2z+a_4z^2+\cdots$. Jones unity gives $a_2=0$ and determinant one. At $t=-1$ the value is $1$ modulo four and therefore $+1$. Thus $\Delta_K-1$ is divisible by $z^2(z+4)$ in $\mathbb Z[z]$, so $4$ divides $a_4$ and genus at most two forces $\Delta_K=1$.
+
+### Reproducing the checks
+
+From this directory run `python3 JVP_unity_check.py` with Python 3.10 or later and assertions enabled. It loads the [two-switch verifier](../Detection/08-two-switches/JVP_two_switches_check.py) from the checkout. Compile the TeX file twice with pdfLaTeX.
+
+The script checks 21,844 trimmed words, 6,288 integral targets, 384 powered closures, 6,512 three-braid knot words and 168 examples of the iteration identity. The unbounded and geometric arguments rely on the proofs and the cited working manuscripts.
+
 ## The pseudo-Anosov residual
 
 **22 December 2026 · Research draft for review**  
