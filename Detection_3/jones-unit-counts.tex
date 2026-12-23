@@ -1,0 +1,1351 @@
+% This file contains its references, figures and any computational appendices.
+% Build with pdfLaTeX three times for the page references and bookmarks.
+\RequirePackage{fix-cm}
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[english]{babel}
+\usepackage[left=26mm,right=26mm,top=25mm,bottom=24mm,
+ headheight=17pt,headsep=12pt,footskip=27pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{mathpazo,tgpagella}
+\usepackage[scaled=.91]{helvet}
+\renewcommand{\ttdefault}{lmtt}
+\usepackage{microtype,xcolor,graphicx,booktabs,tabularx,array}
+\usepackage{enumitem,needspace,titlesec,fancyhdr,lastpage}
+\usepackage{tikz,listings,xurl}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\usepackage[pdfencoding=auto,psdextra]{hyperref}
+\definecolor{ink}{HTML}{172F43}
+\definecolor{body}{HTML}{192C39}
+\definecolor{muted}{HTML}{486172}
+\definecolor{line}{HTML}{AEC8C7}
+\definecolor{accent}{HTML}{006468}
+\definecolor{pale}{HTML}{EAF4F2}
+\definecolor{rust}{HTML}{8C4B23}
+\hypersetup{pdftitle={Counting knots with Jones polynomial one},pdfauthor={},
+ pdfsubject={Jones unknot detection, absolute counts and connected powers, December 2026},
+ colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent,
+ bookmarksnumbered=true,bookmarksopen=false}
+\urlstyle{same}
+\linespread{1.04}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 0.7pt minus 0.4pt}
+\setlength{\emergencystretch}{2.3em}
+\setlength{\abovedisplayskip}{6pt plus 1pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 1pt minus 2pt}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\renewcommand{\arraystretch}{1.2}
+\setlength{\tabcolsep}{5pt}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcommand{\smallcaptext}[1]{{\sffamily\bfseries\fontsize{8.3}{10}\selectfont\textls[90]{#1}}}
+\newcommand{\eyebrow}[1]{\textcolor{accent}{\smallcaptext{#1}}}
+\newcommand{\minor}[1]{\par\addvspace{4pt}\noindent{\small\color{muted}#1\par}}
+\newcommand{\keyline}{\par\noindent{\color{line}\rule{\linewidth}{0.5pt}}\par}
+\newcommand{\openingtitle}[2]{%
+ \thispagestyle{first}\pdfbookmark[0]{Counting knots with Jones polynomial one}{intro}%
+ {\color{accent}\rule{12mm}{2.2pt}}\hspace{3mm}\eyebrow{RESEARCH DRAFT}\hfill
+ {\color{muted}\smallcaptext{23 DECEMBER 2026}}\par
+ \vspace{7pt}
+ {\fontsize{26}{29.6}\selectfont\bfseries\color{ink}\raggedright #1\par}
+ \vspace{4pt}
+ {\sffamily\large\color{muted}#2\par}\vspace{2pt}\keyline}
+\newcommand{\introtext}[1]{{\large\color{ink}#1\par}\vspace{3pt}}
+\newcommand{\panel}[2]{\par\addvspace{6pt}\noindent
+ \begingroup\setlength{\fboxsep}{9pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}
+ {\eyebrow{#1}\par\vspace{3pt}\color{ink}#2}}\endgroup\par\addvspace{4pt}}
+\titleformat{\section}{\color{ink}\Large\bfseries}
+ {\sffamily\bfseries\color{accent}\thesection}{.65em}{}
+\titleformat{\subsection}{\color{ink}\large\bfseries}
+ {\sffamily\bfseries\color{accent}\thesubsection}{.6em}{}
+\titleformat{\subsubsection}{\sffamily\bfseries\color{accent}}{\thesubsubsection}{.6em}{}
+\titlespacing*{\section}{0pt}{13pt plus 2pt}{4pt}
+\titlespacing*{\subsection}{0pt}{9pt plus 1pt}{2pt}
+\titlespacing*{\subsubsection}{0pt}{7pt}{1pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{muted}Counting knots with Jones polynomial one}
+\fancyhead[R]{\eyebrow{RESEARCH DRAFT}}
+\let\plainheadrule\headrule
+\renewcommand{\headrule}{{\color{line}\plainheadrule}}
+\newcommand{\footline}{\small\sffamily\color{muted}\thepage\enspace/\enspace\pageref*{LastPage}}
+\fancyfoot[L]{\color{muted}\smallcaptext{JONES DETECTION \enspace / \enspace ABSOLUTE COUNTS}}
+\fancyfoot[R]{\footline}
+\fancypagestyle{first}{\fancyhf{}\renewcommand{\headrule}{}%
+ \fancyfoot[L]{\color{muted}\smallcaptext{JONES DETECTION \enspace / \enspace ABSOLUTE COUNTS}}%
+ \fancyfoot[R]{\footline}}
+\newtheoremstyle{results}{7pt}{5pt}{\itshape}{}{\color{ink}\bfseries}{.}{.55em}
+ {\thmname{#1}\thmnumber{ #2}\thmnote{ \normalfont\color{accent}(#3)}}
+\theoremstyle{results}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\renewcommand{\proofname}{\color{ink}\bfseries Proof}
+\renewcommand{\qedsymbol}{\textcolor{accent}{\ensuremath{\blacksquare}}}
+\lstdefinestyle{check}{language=Python,columns=fullflexible,keepspaces=true,
+ basicstyle=\ttfamily\fontsize{8.1}{9.7}\selectfont\color{body},
+ keywordstyle=\bfseries\color{accent},commentstyle=\itshape\color{muted},
+ stringstyle=\color{rust},showstringspaces=false,breaklines=true,
+ breakatwhitespace=false,breakindent=10pt,numbers=left,numbersep=7pt,
+ numberstyle=\sffamily\fontsize{6.4}{8}\selectfont\color{muted},xleftmargin=17pt,
+ firstnumber=1,aboveskip=6pt,belowskip=8pt,tabsize=4}
+\setcounter{tocdepth}{1}
+\raggedbottom
+\widowpenalty=6500\clubpenalty=6000\displaywidowpenalty=5000
+\begin{document}\color{body}
+
+
+
+\openingtitle{Counting knots with\\Jones polynomial one}{Connected powers, twist families and the third color}
+\introtext{How many knot types could have the same ordinary Jones polynomial as the unknot? We bound their number and describe its asymptotic growth in terms of the prime examples.}
+
+\section{A count with two cutoffs}\label{sec:main}
+Let \(V_K(t)\in\mathbb Z[t^{\pm1}]\) be the ordinary Jones polynomial of a classical knot in \(S^3\), normalized by \(V_U=1\) for the unknot \(U\). For a diagram \(\mathcal D\) with \(n\) crossings and \(s_0\) Seifert circles put \(h(\mathcal D)=(n-s_0+1)/2\). This is the genus of the surface given by Seifert's algorithm. Define
+\[
+ \begin{aligned}
+ \mathcal K(N,g)&=\{K:\text{some diagram }\mathcal D\text{ of }K
+                 \text{ has }n\le N,\ h(\mathcal D)\le g\},\\
+ B(N,g)&=\#\{K\in\mathcal K(N,g): V_K=1\}.
+ \end{aligned}
+\]
+Count distinct unoriented types, including \(U\), and distinguish different mirrors. Both constraints apply to the same diagram. We call a knot with \(V_K=1\) a \emph{Jones unit}. Throughout, \(\log\) is natural.
+
+\begin{theorem}[Absolute count and frequency]\label{thm:main}
+For integers \(g\ge2,\ N\ge 2^{15g}\), with absolute implicit constants,
+\begin{align}
+ B(N,g)&\le 2^{(33/16)g^2+O(g\log(g+1))} N^{4g-4}, \label{eq:main}\\
+ \Pr_{\mathcal K(N,g)}(V_K=1)&\le
+       2^{(33/16)g^2+O(g\log(g+1))}N^{-2g-1}. \label{eq:prob}
+\end{align}
+The probability gives each type equal mass.
+\end{theorem}
+
+If \(g\to\infty\) and \(g=o(\log N)\), every fixed knot eventually enters the population. The probability in \eqref{eq:prob} is then at most \(N^{-(2-o(1))g-1}\). Despite this decay, \eqref{eq:main} still allows every fixed polynomial growth rate in \(g\).
+
+\panel{THE DETECTION QUESTION}{We prove that \(B=o(g)\) along even one such exhaustion is equivalent to unknot detection. More precisely, \(B/g\) has an extended limit which distinguishes zero, one and at least two oriented prime examples. The upper bound leaves all three cases open.}
+
+\clearpage
+\subsection{What determines the growth rate?}
+An oriented prime example means an oriented nontrivial prime Jones unit, counted up to ambient isotopy preserving the orientation of the knot. An unoriented noninvertible prime thus contributes two oriented types. Let \(q\) count all oriented prime examples, allowing infinity.
+
+\begin{theorem}[Growth classification]\label{thm:classification}
+Let \(g\to\infty\) and \(N/g\to\infty\). The following three alternatives hold, where in the middle case \(c>0\) is independent of the choice of cutoffs.
+\[
+ \begin{array}{ll}
+ B(N,g)=1 & (q=0),\\
+ B(N,g)\sim c g^q & (0<q<\infty),\\
+ B(N,g)/g^d\longrightarrow\infty\quad\text{for every fixed }d\ge0
+       & (q=\infty).
+ \end{array}
+\]
+Formula~\eqref{eq:volume} gives \(c\) as a volume with a correction for orientation.
+\end{theorem}
+
+The first step is the identity \(V_{K^{\#m}}=V_K^m\). A normalized knot polynomial can stay fixed at two different powers only if it is one. We use this observation twice. First we count powers and mixtures of primes using the minimum genus of a diagram. Then we ask which changes in the twist parameters of a diagram preserve unity. A power saving in \eqref{eq:main} comes from allowing a change of twist totals that preserves the knot itself.
+
+\subsection{The route through the proofs}
+\begin{tabularx}{\linewidth}{@{}p{.29\linewidth}Y@{}}
+\toprule
+\textbf{Section} & \textbf{Contribution}\\
+\midrule
+\ref{sec:growth}\enspace Connected powers &
+ An exact leading term if there are finitely many prime examples, and a test in any realized polynomial fiber.\\
+\ref{sec:templates}\enspace Twist parameters &
+ An expansion with binary slopes and affine spaces on which monomials cancel in groups.\\
+\ref{sec:binary}\enspace Counting spaces &
+ A circuit restriction and differentiation at \(i\) bound the number of spaces needed to cover all solutions.\\
+\ref{sec:det}\enspace The largest spaces &
+ A determinant excludes equality unless twists can be transferred between two strips.\\
+\ref{sec:finish}\enspace Summation &
+ The savings in the number of spaces and in the number of types per space hold simultaneously.\\
+\ref{sec:satellite}\enspace Satellites &
+ A nontrivial unit for the reduced third color would produce many distinct prime ordinary units.\\
+\bottomrule
+\end{tabularx}
+
+\minor{This research draft builds on the twist and population arguments of \cite{prior}. We give the details needed for the count and separately indicate where classical theorems enter. The accompanying finite checks are independent of the proofs.}
+\clearpage
+
+
+\section{Connected powers and the leading constant}\label{sec:growth}
+
+For a knot \(K\) write \(g_3(K)\) for its ordinary Seifert genus, and
+\[
+ a(K)=\min_{\mathcal D\ \mathrm{of}\ K}h(\mathcal D).
+\]
+We use oriented connected sum, denoted by \(\#\), with the empty sum equal to \(U\). Reversing a knot orientation leaves its Jones polynomial unchanged. All mirrors are taken in the usual oriented ambient sphere.
+
+\subsection{Three facts about connected sum}
+We use the uniqueness of prime decomposition for oriented knots \cite[Theorem 7.12]{schubert}. The following facts specify the cost and the algebra of adding summands.
+
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item Joining diagrams on exterior arcs adds crossing counts and joins two smoothing circles into one. Thus the diagram genera add. It follows that \(a\) is subadditive, and the same construction simultaneously controls the crossings.
+\item Ordinary genus is additive \cite{genus}. For completeness, boundary connected sum gives the upper bound. Intersect a minimal genus surface for a sum transversely with a decomposing sphere meeting the knot at two points. There is one arc and possibly circles. An innermost circle on the sphere on a side away from the arc bounds a disk disjoint in its interior from the surface. Surgery along the disk, discarding any closed component, does not increase genus. Repeat until just the arc remains. Cutting along it gives the two spanning surfaces, whose genera add to at most the initial genus. This proves the lower bound. A genus-zero knot bounds a disk and is unknotted.
+\item By the connected-sum formula \cite[Theorem 6]{jones},
+ \(V_{J\#K}=V_JV_K\). Also \(V_K(1)=1\) and \(V'_K(1)=0\) \cite[Theorems 15--16]{jones}. For a nonzero Laurent polynomial let its span be the difference between its highest and lowest exponents. Span adds under multiplication because neither extreme coefficient in the product vanishes. In particular, every factor knot of a Jones unit has span zero. A monomial with those two normalizations is one.
+\end{enumerate}
+
+\begin{proposition}[Powers and prime length]\label{prop:length}
+For distinct nonnegative integers \(m,n\),
+\[
+ V_{K^{\#m}}=V_{K^{\#n}}\quad\Longleftrightarrow\quad V_K=1 .
+\]
+Fix any polynomial \(P\) realized by a knot \(J\). Let \(L_P(N,g)\) be the maximal number of nontrivial prime summands, with multiplicity, of a member of \(\mathcal K(N,g)\) with polynomial \(P\), when the fiber is nonempty. If the ordinary Jones polynomial detects \(U\), then \(L_P\le\operatorname{span}P\). If detection fails, then \(L_P=\Theta(g)\) when \(g\to\infty,\ N/g\to\infty\), with constants allowed to depend on the fixed knots.
+\end{proposition}
+\begin{proof}
+The span of \(V_K^m\) is \(m\operatorname{span}V_K\), proving the first assertion by (iii). Under detection, every nontrivial factor has span at least one, proving the bound. In all cases (ii) bounds the length by \(g\). If \(H\ne U\) is a Jones unit, every \(J\# H^{\#m}\) has polynomial \(P\), and these types are distinct by (ii). Choose fixed diagrams of genera \(b_J,b_H\) with \(b_H>0\). Take \(m=\lfloor(g-b_J)/b_H\rfloor\). Eventually this costs \(O_{J,H}(g)\le N\) crossings and gives at least \(m\) prime factors.
+\end{proof}
+
+\subsection{Multiplicity vectors}
+\begin{proof}[Proof of Theorem~\ref{thm:classification}]
+By (iii) and oriented prime decomposition, an oriented Jones unit is determined by its multiplicities of oriented prime examples. Every finite multiset is realized. Forgetting orientation identifies precisely the orbits under simultaneous reversal, each of size one or two. This proves the case \(q=0\).
+
+Given any fixed \(r\ge1\) distinct oriented prime examples, choose diagrams with diagram genus at most \(b\) and at most \(p\) crossings each. Allow each multiplicity from zero through \(\lfloor g/(rb)\rfloor\). These sums have diagram genus at most \(g\) and at most \(pg/b\le N\) crossings eventually. Therefore
+\begin{equation}\label{eq:lowerpowers}
+ B(N,g)\ge \tfrac12\big(1+\lfloor g/(rb)\rfloor\big)^r .
+\end{equation}
+For infinite \(q\), choose \(r>d\) to obtain the claimed divergence.
+
+Now suppose \(0<q<\infty\). Write \(K(v)\) for the knot corresponding to \(v\in\mathbb Z_{\ge0}^q\) and abbreviate \(a(K(v))\) by \(a(v)\). Ordinary genus gives \(a(v)\ge\sum_i v_i\). Let
+\[
+ \mathcal C=\overline{\operatorname{conv}}\left(
+   \{0\}\cup\{v/a(v): 0\ne v\in\mathbb Z_{\ge0}^q\}\right).
+\]
+This is a compact convex set in the standard simplex, of positive \(q\)-dimensional volume since it contains \(e_i/a(e_i)\) for all coordinate vectors \(e_i\) and also the origin. Use Euclidean volume with unit cube of volume one.
+
+Let \(A_o(N,g)\) count the admissible oriented Jones units. Every admissible vector belongs to \(g\mathcal C\), since \(a(v)\le g\). Thus
+\[
+ \limsup\frac{A_o(N,g)}{g^q}\le \operatorname{vol}_q(\mathcal C).
+\]
+Indeed the number of lattice points of a dilated compact convex body \(tH\), divided by \(t^q\), tends to \(\operatorname{vol}_q(H)\) by Riemann sums. The boundary has measure zero since contractions by factors tending to one about an interior point are in the interior and have volumes tending to the full volume.
+
+For the reverse inequality take a fixed full-dimensional polytope
+\[
+ H=\operatorname{conv}\{0,w_1/a(w_1),\dots,w_k/a(w_k)\}
+\]
+from this list. Choose diagrams attaining the minima for these vectors and fixed diagrams of the individual primes. Each lattice point \(v\in tH\) can be written
+\[
+ v=\sum_i r_i w_i,\qquad r_i\ge0,\qquad \sum_i r_i a(w_i)\le t .
+\]
+Use \(\lfloor r_i\rfloor\) copies of the chosen diagram of \(K(w_i)\). The remainder \(v-\sum_i\lfloor r_i\rfloor w_i\) is nonnegative and integral, bounded coordinatewise by \(\sum_i w_i\). Fill it with individual primes. The resulting single diagram has genus at most \(t+C_H\) and crossing count at most \(C'_H(t+1)\), with constants depending only on the fixed list and the diagrams. Setting \(t=g-C_H\) satisfies both bounds eventually. This proves
+\(\liminf A_o(N,g)/g^q\ge\operatorname{vol}_q(H)\).
+
+Take increasing finite hulls exhausting the defining list, starting with the axis vectors. Their union contains every interior point of \(\mathcal C\). Indeed such a point lies strictly inside a small simplex in the interior. Approximate its vertices by finite convex combinations of points on the list, closely enough to preserve strict containment. The resulting simplex uses only finitely many vectors. Since the boundary has measure zero, the hull volumes tend to \(\operatorname{vol}_q(\mathcal C)\). This proves the oriented asymptotic.
+
+Reversal permutes the \(q\) coordinates and preserves both diagram costs. If this permutation is nonidentity, its fixed vectors satisfy at least one equality between different coordinates, so at most \(O(g^{q-1})\) fixed vectors occur. All remaining orbits have size two. It follows that
+\begin{equation}\label{eq:volume}
+ c=\operatorname{vol}_q(\mathcal C)
+ \begin{cases}
+  1 &\text{if all oriented prime examples are invertible},\\
+  1/2 &\text{otherwise}.
+ \end{cases}
+\end{equation}
+Here invertibility means equivalence to the orientation reverse. The proof uses neither additivity of \(a\) nor additivity of minimal crossing number.
+\end{proof}
+
+\begin{corollary}[The linear scale]\label{cor:scale}
+Under the hypotheses of Theorem~\ref{thm:classification},
+\[
+ \lim\frac{B(N,g)}{g}=
+ \begin{cases}
+ 0 & q=0,\\
+ 1/\gamma(H) & q=1,\\
+ +\infty & q\ge2 .
+ \end{cases}
+\]
+When \(q=1\), \(H\) is the unique oriented prime example and
+\(\gamma(H)=\inf_{m\ge1} a(H^{\#m})/m\).
+For a fixed integer \(d\ge0\), \(B=O(g^d)\) is equivalent to \(q\le d\).
+Moreover \(B=o(g^2)\) is equivalent to \(q\le1\), and \(B=o(g)\) to detection.
+\end{corollary}
+\begin{proof}
+If \(q=1\), reversal and reflection preserve primality and unity, so \(H\) is invertible and amphichiral. Here \(g_3(H)\le\gamma(H)\le a(H)\), and \(\mathcal C=[0,1/\gamma(H)]\). Apply the theorem. The other assertions follow from the three growth rates.
+\end{proof}
+
+In particular a subsequence with \(B/g\to0\) suffices. For uniform sampling among the distinct types, the conditional probability of the unknot given \(V_K=1\) is exactly \(1/B(N,g)\).
+
+
+\section{From diagrams to affine spaces}\label{sec:templates}
+We now prove the upper estimate. The reduction follows the template construction of \cite[\S\S2--3]{prior}. We include it because both the dimension bound and the transfer of twists depend on the geometry of the strips.
+
+\subsection{Circles, cuts and strips}
+Orient the diagram and read its crossings in order along a traversal. Each crossing occurs twice. Two crossings interlace if their visits alternate. The interlacement matrix is symmetric, with a one on interlacing pairs and zero elsewhere, including the diagonal. The Seifert graph has one vertex per oriented smoothing circle and one edge for each crossing. A binary cut vector consists of differences of vertex labels in \(\mathbb F_2\) at the two ends of every edge.
+
+\begin{lemma}\label{lem:kernel}
+The binary kernel of the interlacement matrix is the cut space of the Seifert graph. The binary rank is \(2h\), where \(h\) is the diagram genus. The all-ones vector lies in the kernel.
+\end{lemma}
+\begin{proof}
+For a crossing vector \(y\) start on one arc with label zero and add \(y_i\) at each visit to crossing \(i\). The label is consistent after one traversal. At each smoothing the incoming arc at one visit is joined to the outgoing arc at the other. The discrepancy of the two labels is the sum of the changes strictly between the visits, since the two endpoint changes cancel. It equals the sum of \(y\) on the interlacers. Vanishing of every discrepancy says exactly that labels are constant around the smoothing circles. The jumps are then differences of circle labels. Conversely labels on the circles give those jumps, and one may add a common constant to start with zero. Since the graph is connected the kernel dimension is \(s_0-1\), proving the rank formula. Finally smooth just crossing \(i\). The two resulting closed curves have even mod-two intersection on the sphere. Their mutual crossings are exactly the interlacers of \(i\).
+\end{proof}
+
+\begin{lemma}[Finite templates]\label{lem:templates}
+For each \(h>0\) it suffices to use \(2^{O(h\log(h+1))}\) templates of antiparallel two-strand twist strips. Their connected bridgeless multigraph \(G\) has \(v\) vertices of degrees \(d_w\ge3\) and \(r\) edges. In particular
+\[
+ r-v+1=2h,\qquad D=6h-3-r=\sum_w(d_w-3)\ge0 .
+\]
+Each edge has a signed crossing total \(x_i\) of fixed parity, with \(\sum_i |x_i|\le N\) for an original diagram of at most \(N\) crossings. A template and the totals determine a knot. Write \(A\) for interlacement on one representative per strip and \(C\) for the binary cut space of \(G\). Then
+\[
+ \operatorname{rank}_{\mathbb F_2} A=2h,\qquad
+ \ker_{\mathbb F_2} A=C,\qquad \bar x=x\bmod 2\in C .
+\]
+\end{lemma}
+\begin{proof}
+A bridge gives a cut consisting of one edge, hence a zero column by Lemma~\ref{lem:kernel}. Conversely a zero column gives such a cut. At an isolated chord the portions between its visits have no mutual crossings. In a small disk about the crossing each portion uses two adjacent ends. Outside that disk take a regular neighborhood of one portion, filling complementary regions away from the other. Its separating boundary can be closed through the crossing. Thus the crossing is nugatory. Untwisting it reverses at most one whole visit block and preserves all other interlacements. Its deletion preserves genus by the rank formula. Repeat until no bridge remains.
+
+In a crossing disk the two oriented smoothing arcs are parallel with the same direction. They cannot belong to one Jordan circle, since its interior would have to lie on incompatible sides of the intervening strip. Represent each crossing by a short trace joining the two arcs. A circle separates the sphere. On any occupied side there are at least two incidences, since a unique trace to that side would be a bridge. In particular a bivalent circle has both attachments on one side, and its opposite disk is empty by connectedness. It gives an empty bigon. At a crossing the two smoothing arcs occupy opposite sectors, so successive such bigons continue along an antiparallel strip. This also describes a strip as a narrow band joining intervals on the remaining circles, by concatenating traces across the empty disks. Its two strands run in opposite directions. A single crossing uses the antiparallel axis.
+
+Suppress all bivalent vertices. A graph entirely bivalent would have cycle rank one, impossible here. Suppression preserves cycle rank, connectedness and absence of bridges. Summing the new degrees gives the displayed identities. The two traversal blocks of a strip visit its crossings in reverse order, so no pair within a strip interlaces. Their interlacers outside the strip are identical. If \(S\) sums bits in each strip, the old matrix is \(S^{\mathsf T} A S\). Since \(S\) is onto, its application to the old kernel gives the new kernel. Summing differences along each suppressed path gives exactly the new cuts, with zero on a loop. Applying \(S\) to the all-ones vector proves the parity assertion.
+
+Inverses in a two-strand twist cancel. Keep a marked model with one crossing per odd strip and two per even strip. Record axes, orientations and locations of the strips. Replacing their totals by any integers of the same parities preserves the endpoint connections, hence gives a knot. A cancelling pair can represent zero. To bound the number of models, record the paired half-edges and their cyclic orders on this connected plane diagram of \(O(h)\) crossings, together with the local decorations and the grouping into strips. These data determine the embedding on the sphere up to equivalence, allowing a choice of ambient orientation. Encoding \(O(h)\) indices each of size \(O(h)\) takes \(O(h\log(h+1))\) bits. The original signed totals are bounded in absolute sum by the original crossing count.
+\end{proof}
+
+\subsection{The polynomial on a template}
+Use the bracket normalization of \cite{kauffman}, with \(t=a^{-4}\), \(t^{1/2}=a^{-2}\), loop value \(\delta=-a^2-a^{-2}\), and writhe correction \((-a^3)^{-\mathrm{wr}}\). A state with \(k\) circles contributes the loop factor \(\delta^{k-1}\). In a strip let \(I\) be the through pairing and \(f\) the turnback pairing at its two ends. Multiplication stacks tangles, so \(f^2=\delta f\). A normalized positive antiparallel crossing acts by
+\[
+ -a^{-3}(a^{-1}I+af)=-tI-t^{1/2}f .
+\]
+On the idempotents \(f/\delta\) and \(I-f/\delta\) its eigenvalues are \(1\) and \(-t\), respectively. Negative crossings give the inverse. Consequently the operator at total \(X_i\) is
+\begin{equation}\label{eq:box}
+ f/\delta+(-t)^{X_i}(I-f/\delta).
+\end{equation}
+This computation is first made over the rational function field. At a zero of \(\delta\) one must simplify before specializing.
+
+Expand all strips for the prescribed parity class and absorb the signs in the coefficients. With \(b\in\{0,1\}^r\), this gives
+\begin{align}
+ V(X)&=\sum_b P_b(t)t^{b\cdot X},\label{eq:raw}\\
+ (1+t)^r(V(X)-1)&=\sum_b R_b(t)t^{b\cdot X}.\label{eq:cleared}
+\end{align}
+The \(P_b\) may be rational in \(t^{1/2}\). Since \(\delta=-t^{-1/2}(1+t)\), clearing denominators as in \eqref{eq:cleared} gives Laurent polynomials \(R_b\) with half-integral exponents bounded in magnitude by \(O(h)\). Indeed a closure of the strip pairings uses at most \(2r\) strands in its circles. All signs and coefficients here are independent of \(X\). Collect each slope \(b\) first, discarding only zero coefficients. A monomial of the resulting expansion has exponent \(b\cdot X+c\).
+
+\subsection{Cancellation and the change of parity}
+Fix an integral solution \(x\) with \(V(x)=1\). Call a rational affine subspace through \(x\) a \emph{cancellation space} if, on grouping the monomials of \eqref{eq:cleared} by equality of their affine exponent functions on the space, every group has coefficient sum zero. Choose such a space \(T\) of smallest codimension \(j\). It exists because the singleton works. We regard rational spaces also as real spaces by scalar extension. Write
+\[
+ U_T=\operatorname{dir}T,\qquad
+ \Lambda=U_T\cap\mathbb Z^r,\qquad L=\Lambda\bmod 2 .
+\]
+Rationality gives \(\operatorname{rank}\Lambda=r-j\), and \(\Lambda\cap2\mathbb Z^r=2\Lambda\) gives \(\dim_{\mathbb F_2}L=r-j\) even when a particular set of defining equations loses rank modulo two.
+
+\begin{lemma}[Propagation]\label{lem:propagation}
+For \(X\in T\) integral of the prescribed parity and \(u\in\Lambda\),
+\[
+ \sum_b P_b(t)t^{b\cdot X}z^{b\cdot u}=1
+\]
+as an identity in independent indeterminates. In particular \(V(x+2u)=1\). Every binary parity assignment in \(\bar x+L\) gives a one-component closure of the strips.
+\end{lemma}
+\begin{proof}
+Within each exponent group every difference of slopes annihilates \(u\), so multiplication by \(z^{b\cdot u}\) acts by a common factor, including on the target of slope zero. Divide the cleared identity by \((1+t)^r\). Setting \(X=x,\ z=t^2\) proves the first consequence.
+For the second choose \(X=x,\ z=-1,\ a=1\). The factor in \eqref{eq:box} multiplying the second idempotent now has sign \((-1)^{x_i+u_i}\). Since \(\delta=-2\), the operator is either \(I\) or \(-I-f\). These are precisely a straight strip or a single normalized crossing at \(a=1\). A change of parity may alter the traversal, so orient the new components afresh. The normalization at \(a=1\) uses only the parity of the crossing count. Crossing changes do not affect the bracket there. By changing to an unlink, a closure with \(k\) components has absolute value \(2^{k-1}\). The identity forces \(k=1\).
+\end{proof}
+
+
+\clearpage
+\section{Binary restrictions and the number of cancellation spaces}\label{sec:binary}
+
+Fix a template of genus \(h>0\), a solution \(x\), and a cancellation
+space \(T\) through \(x\) of minimum codimension \(j\). We first bound
+the dimension of \(T\) using the two specializations \(t=i\) and \(t=1\).
+We then count the possible spaces by recovering their defining equations
+from binary data and a short list of exponent coincidences.
+
+Write
+\[
+ H=C\cap L,\qquad \ell=\dim AL,\qquad s=\dim(C/H).
+\]
+Here and below dimensions of binary spaces are over \(\mathbb F_2\).
+As \(C=\ker A\) has dimension \(r-2h\) and \(\dim L=r-j\),
+\begin{equation}\label{eq:binary-s}
+ \dim H=r-j-\ell,\qquad s=j-2h+\ell .
+\end{equation}
+
+\subsection{A quadratic sign at the fourth root}
+
+For \(u\in\mathbb F_2^r\), use its zero-one lift to define
+\[
+ F(u)=V(x+2u)(i)=\sum_b(-1)^{b\cdot u} i^{b\cdot x}P_b(i).
+\]
+Use a fixed local choice of \(t^{1/2}\) near \(i\). The formula follows
+from \(i^2=-1\), and the signed identity gives \(F|_L=1\).
+
+\begin{lemma}\label{lem:binary-sign}
+For all \(u,w\in\mathbb F_2^r\),
+\[
+ F(u+w)=F(u)F(w)(-1)^{u^{\mathsf T}Aw}.
+\]
+In particular \(\ell\le h\).
+\end{lemma}
+\begin{proof}
+For a knot \(K\), the integral Laurent polynomial \(V_K\) has
+\(V_K(1)=1\) and \(V'_K(1)=0\), so
+\[
+ V_K(t)=1+(t-1)^2R_K(t),\qquad R_K\in\mathbb Z[t^{\pm1}].
+\]
+By Jones \cite[Theorems~2, 15, 16, Definition~17 and Theorem~19]{jones},
+\((1-V_K(i))/2\) is the Arf invariant, with values zero and one.
+Accordingly \(R_K(i)\) is \(0\) or \(-i\). Reduction in
+\(\mathbb Z[i]/(i-1)=\mathbb F_2\) gives
+\[
+ V_K(i)=(-1)^{R_K(1)},\qquad R_K(1)=[z^2]V_K(e^z).
+\]
+
+Consider the integer function \(f(u)=[z^2]V(x+2u)(e^z)\) on the
+Boolean cube. Fix two distinct coordinates \(k,m\) and fix all the
+others. The difference \(f_{11}-f_{10}-f_{01}+f_{00}\) is realized
+by two crossing changes. At the upper corner choose a positive
+crossing in each of the two strips, inserting cancelling pairs as
+needed. Changing either crossing to negative lowers its total by two.
+In our convention the skein identity is
+\[
+ V_+-V_-=(t^2-1)V_-+t(t^{1/2}-t^{-1/2})V_0 ,
+\]
+where the subscript zero denotes oriented smoothing. At \(t=e^z\)
+the two multipliers start with \(2z\) and \(z\), respectively.
+After applying the identity at both crossings, only the values
+of the four resulting link polynomials at \(t=1\) enter the
+quadratic coefficient. A link with \(k'\) components has value
+\((-2)^{k'-1}\) there, as crossing changes
+preserve the value and can turn the link into an unlink.
+Either single smoothing splits the knot. The second smoothing joins
+the two components precisely when the visits interlace, a condition
+unchanged by the inserted pairs. Writing \(k'\) for the number
+of components after smoothing both crossings, we obtain
+\[
+ 4+2(-2)+2(-2)+(-2)^{k'-1}=-3A_{km},
+\]
+since \(k'=1\) for interlacing and \(k'=3\) otherwise.
+
+Modulo two, subtracting \(\sum_{k<m}A_{km}u_ku_m\) from \(f\)
+leaves every mixed difference zero. Each first difference is then
+independent of all the other coordinates, so the remainder is affine.
+Its constant is zero since \(V(x)=1\). Polarization now gives the
+claimed identity. As \(F|_L=1\), the image of \(L\) in
+\(\mathbb F_2^r/C\) is totally isotropic for the nonsingular
+alternating form induced by \(A\). Its dimension is \(\ell\), and
+containment in its orthogonal complement gives \(\ell\le 2h-\ell\).
+\end{proof}
+
+\subsection{How many changes can produce one circuit?}
+
+Call the binary vector of edges with exactly one end at a vertex
+its \emph{star}. A loop contributes zero. We need lower bounds for
+the length of a representative of \(\bar x+L\), using either stars
+or individual edges as generators.
+
+\begin{lemma}\label{lem:binary-circuits}
+Every vector in \(\bar x+L\) has weight at least \(2h-2D\).
+If a sum of \(p\) stars belongs to \(\bar x+L\), then \(p\ge h-D\).
+\end{lemma}
+\begin{proof}
+Regard each strip as a narrow band joining intervals on the
+remaining smoothing circles. The disjoint bands are obtained by
+joining the crossing rectangles across the empty bigons. In the
+all-through state the strands run along the two sides of each band.
+At a circle the ends of the attachment intervals are paired by
+the intervening circle arcs. Swapping the two ends of an interval
+interchanges the through and crossed connections of its band.
+Thus a star can be implemented with the bands kept straight by
+conjugating the circle pairing by all such swaps at that vertex.
+Two swaps on the same band cancel, in particular at a loop.
+
+Call a circle mixed when it has attachments on both sides. Split
+each of the \(b_0\) mixed circles into two copies, keeping on each
+copy the intervals from one side in their cyclic order. Each split
+separates a connected piece into two connected pieces. Indeed the
+circle separates the sphere, and every part on one side is joined
+to the copy on that side. Cutting the sphere and capping the cuts
+gives \(1+b_0\) plane pieces. Use the caps as vertex disks and
+the empty disks on the unused sides of unsplit circles as the other
+vertex disks. The all-through circuits after splitting are precisely
+the boundary curves of the disks joined by the bands. These surfaces
+are planar and retract onto graphs with \(v+b_0\) vertices and \(r\)
+edges in total. Their number of boundary curves is consequently
+\[
+ 2(1+b_0)-(v+b_0)+r=1+2h+b_0 .
+\]
+
+At a vertex \(w\) of degree \(d_w\), any prescribed pairing of
+the \(2d_w\) interval ends can be reached in at most \(d_w-1\)
+switches of two pairs. Each switch can fix one desired pair without
+breaking any already fixed, and the last pair is forced. Cutting
+and rejoining two arcs loses at most one circuit per switch.
+For a sum of \(p\) stars mark the vertices occurring an odd number
+of times. Restore the mixed vertices and the marked vertices, using
+the conjugated pairing at each marked vertex and treating every
+vertex in the union just once. The number of switches available is
+at most \(D+2(b_0+p)\), by \(d_w-1=(d_w-3)+2\).
+The one-circuit property of \(\bar x+L\) requires a loss of
+\(2h+b_0\) circuits. Every occupied side has at least two attachments,
+so each mixed vertex contributes at least one to \(D\) and
+\(b_0\le D\). It follows that
+\[
+ 2h\le D+b_0+2p\le 2D+2p .
+\]
+Restoring just the mixed vertices with the original pairings leaves
+at least \(1+2h+b_0-(D+2b_0)\ge1+2h-2D\) all-through circuits.
+Changing one edge connection loses at most one circuit, which proves
+the weight bound.
+\end{proof}
+
+The stars span \(C\), so some subset gives a basis modulo \(H\).
+Expanding \(\bar x+H\) in that basis gives a sum of at most \(s\)
+stars in \(\bar x+L\). Thus \(s\ge h-D\). Define the \emph{excess}
+\(e=j-2h+D\). By \eqref{eq:binary-s} and Lemma~\ref{lem:binary-sign},
+\begin{equation}\label{eq:binary-excess}
+ e=s+D-\ell\ge h-\ell\ge0,\qquad \dim T=r-j=4h-3-e .
+\end{equation}
+
+\subsection{Equations determined by the binary directions}
+
+Fix \(L\) and the residue of \(x\) modulo four. Let \(c\) count
+the distinct nonzero coordinate functionals restricted to \(AL\).
+We measure the cost of a choice by the base-two logarithm of the
+number of possibilities.
+
+\begin{lemma}\label{lem:binary-equations}
+One has \(\ell\le c\le j\). For the fixed template, \(L\) and residues,
+the cost of specifying \(T\) is at most
+\[
+ j(j-c)+O(h\log(h+1)).
+\]
+\end{lemma}
+\begin{proof}
+For each \(\eta\in L\) apply \(t\,d/dt\) to the signed identity
+at \(X\in x+4\Lambda\), keeping the signs fixed. The interpretation
+by a twist shift at \(i\) was only an equality of values. Evaluating
+the derivative at \(i\) gives
+\[
+ \sum_b (-1)^{b\cdot\eta}i^{b\cdot x}P_b(i)\, b\cdot X
+ =-\sum_b(-1)^{b\cdot\eta}i^{b\cdot x}iP'_b(i).
+\]
+Both the normal \(n_\eta\) and the right side are determined by the
+fixed data. The equation holds throughout \(T\) since \(x+4\Lambda\)
+affinely spans \(T\). For the \(k\)-th coordinate vector \(e_k\),
+subtracting the two sign sums at \(\eta\) and \(\eta+e_k\) retains
+twice the terms with \(b_k=1\). Hence
+\[
+ (n_\eta)_k=\frac{F(\eta)-F(\eta+e_k)}2
+ =\frac{1-F(e_k)(-1)^{(A\eta)_k}}2 .
+\]
+In particular the normals are integral and each right side equals
+\(n_\eta\cdot x\), so the equations are rational.
+
+For each distinct nonzero functional \(\lambda\) in the count \(c\),
+average \((-1)^{\lambda(A\eta)}n_\eta\) over \(L\).
+Any nontrivial character has average zero, since translation by an
+element where it is negative negates its sum. The resulting vector
+has entries \(-F(e_k)/2\) exactly where the coordinate functional
+equals \(\lambda\), and zeros elsewhere. These \(c\) vectors have
+disjoint nonempty supports. All annihilate \(U_T\), giving \(c\le j\).
+The coordinate functionals span the dual of \(AL\), so \(c\ge\ell\).
+
+Choose \(c\) independent original equations by a fixed ordering.
+Their common solution space contains \(T\). On any current rational
+affine space containing \(T\) of codimension less than \(j\), group
+the monomials in the cleared difference by equality of their exponent
+functions there. By minimality of \(j\) some group has nonzero
+coefficient sum. Order all monomials once and for all and represent
+each group by its first monomial. Choose the first group with
+nonzero sum in this order.
+On restriction to \(T\) it must merge with another group, since
+its sum must cancel. Branch on the choice of this partner and impose
+equality of the two representative exponents. A correct choice
+increases codimension by one, as the exponents were distinct and
+agree on the nonempty \(T\).
+
+The difference of the representative slopes annihilates \(\Lambda\)
+and so reduces into \(L^\perp\), a space of size \(2^j\).
+Each possible residue determines the partner slope uniquely because
+slopes are zero-one vectors. The cleared polynomial has only \(O(h)\)
+shifts per slope. Hence \(O(h2^j)\) choices per step suffice, always
+retaining some branch containing \(T\). After \(j-c\) steps that
+branch equals \(T\) by dimension. Taking logarithms proves the bound.
+\end{proof}
+
+\subsection{Counting the binary spaces}
+
+\begin{lemma}\label{lem:binary-generators}
+Let \(n_*\) specified vectors span an \(n\)-dimensional binary space.
+Consider its quotients of dimension \(q\) in which some element needs
+at least \(q-u\) of the given generators, for an integer \(u\ge0\).
+The cost of specifying the kernel is at most
+\[
+ 3u(n-q)+O(n_*\log(n_*+1)).
+\]
+\end{lemma}
+\begin{proof}
+Take a shortest expression for such an element, of length \(p\).
+The images used are independent since a dependency would let us
+delete terms. Extend them to a quotient basis of generator images.
+The element now has ones in the first \(p\) positions and zeros
+elsewhere. Greedily choose generators, each covering at least two
+previously uncovered positions among the first \(p\), until none
+qualifies. Suppose \(k\) generators cover \(w\) positions.
+
+Add a uniform random subset of these \(k\) generators to the element.
+Every covered bit flips with probability one half. Each position
+outside the first \(p\) becomes one with probability at most one half.
+Express the resulting vector in the quotient basis and add back the
+chosen subset. This expresses the original element with expected
+length at most
+\[
+ p-w/2+(q-p)/2+k/2 .
+\]
+Minimality gives \(w-k\le q-p\le u\), and \(w\ge2k\) gives \(w\le2u\).
+Mark the covered positions and the last \(q-p\) positions as
+exceptional. Outside these at most \(3u\) positions every generator
+has weight at most one by maximality.
+
+Record the generator indices of the ordered quotient basis and
+the exceptional positions. Extend the indicated lifts to a domain
+basis using \(n-q\) more generators and record their indices.
+For each additional image specify its exceptional bits and at most
+one other position. This determines the quotient map in the chosen
+coordinates, hence its kernel, at the stated cost. The argument allows
+zero and repeated generators and includes \(q=0\).
+\end{proof}
+
+Apply Lemma~\ref{lem:binary-generators} first to the stars generating
+\(C\) with quotient \(C/H\). The target \(\bar x+H\) needs at least
+\(h-D\) stars by Lemma~\ref{lem:binary-circuits}, and
+\(s=\ell-D+e\). Put \(z=h-\ell\). By \eqref{eq:binary-excess},
+\(0\le z\le e\). Thus \(u=e-z=s-(h-D)\) suffices. Since
+\(\dim H=3h-3-e+z\), specifying \(H\) costs at most
+\[
+ 3(e-z)(3h-e+z)+O(h\log(h+1)).
+\]
+There is also a direct bound \(s\dim H+O(h\log(h+1))\) by fixing
+a basis of \(C\) and recording a reduced row echelon basis for \(H\).
+After the pivot indices there remain only \(s\) nonpivot entries per row.
+
+There are two ways to finish specifying \(L\). First, in the now
+known space \(\mathbb F_2^r/H\) of dimension \(j+\ell\), take the
+images of the individual edges as generators and quotient by \(L/H\).
+The target \(\bar x+L\) needs at least \(2h-2D=j-(D+e)\) edges.
+Taking \(u=D+e\) gives additional cost at most
+\[
+ 3hD+3he+O(h\log(h+1)),
+\]
+since the kernel has dimension \(\ell\le h\).
+
+Alternatively, label each coordinate by its class among the \(c\)
+functionals or by zero. Keeping one coordinate per nonzero class
+identifies \(AL\) with an \(\ell\)-space in \(c\) coordinates.
+Pivot positions and \(\ell(c-\ell)\) bits suffice for a reduced
+row echelon basis. Restore the repeated and zero coordinates.
+Each basis vector has \(2^s\) possible lifts under \(A\) modulo
+\(H\), since the kernel modulo \(H\) is \(C/H\). These lifts together
+with \(H\) determine \(L\). The additional cost is therefore at most
+\[
+ \ell(c-\ell+s)+O(h\log(h+1)).
+\]
+
+\begin{proposition}[Number of cancellation spaces]\label{prop:cost}
+Every minimum-codimension cancellation space through a solution has
+nonnegative excess \(e\) and dimension \(4h-3-e\). For fixed integers
+\(h\ge1\) and \(e\ge0\), the number of pairs consisting of a marked
+template of genus \(h\) and such a space of excess \(e\) is at most
+\[
+ 2^{(33/16)h^2+15he+O(h\log(h+1))}.
+\]
+This counts spaces before any projection of their integral points.
+\end{proposition}
+\begin{proof}
+The dimension assertion is \eqref{eq:binary-excess}. Add the cost
+\(j(j-c)\) of Lemma~\ref{lem:binary-equations} to each of the two
+additional costs above, suppressing \(O(h\log(h+1))\) throughout.
+Both resulting expressions are nonincreasing in \(c\), since
+\(j\ge\ell\). We may thus bound them at \(c=\ell\).
+First suppose \(0\le e\le h\), and put \(D'=\min(D,h)\). Add the first
+cost for \(H\) to the cost of the exponent coincidences. Since
+\(j=2h-D+e\) and \(j-\ell=h-D+e+z\), the sum is at most
+\begin{align*}
+ &3(e-z)(3h-e+z)+(2h-D'+e)(h-D'+e+z)\\
+ &\hspace{12mm}\le (2h-D')(h-D')+12he .
+\end{align*}
+Indeed the first line minus the right hand side is
+\(-2D'e-2e^2-(7h+D'-7e)z-3z^2\le0\).
+For the remaining cost at \(c=\ell\) we can use
+\(\ell s\le h(h-D')+he\). For \(D\le h\) we also have
+\(3hD'+3he\). Hence in all cases the remaining cost is at most
+\(\min\{3hD',h(h-D')\}+3he\).
+Writing \(y=1-D'/h\), we obtain a total of at most
+\[
+ h^2\bigl(y+y^2+\min\{y,3(1-y)\}\bigr)+15he .
+\]
+The expression in parentheses increases as \(2y+y^2\) up to
+\(y=3/4\) and decreases as \(3-2y+y^2\) thereafter, with maximum
+\(33/16\).
+
+If \(h\le e\le4h-3\), use the direct cost for \(H\) and the lift
+through \(AL\). Since \(\dim H+\ell=r-j\), \(s\le h+e\) and
+\(j\le2h+e\), this gives total cost at most
+\begin{align*}
+ s(r-j)+j(j-\ell)&\le(h+e)(4h-e)+(2h+e)^2\\
+ &=8h^2+7he\le15he.
+\end{align*}
+Larger excess is impossible by nonnegativity of the dimension.
+The templates, the \(4^r\) residue choices and the possible values
+of \(j,\ell,c\) together cost \(O(h\log(h+1))\).
+Restoring these terms and exponentiating proves the claim.
+\end{proof}
+
+
+\section{Two-edge cuts in the equality case}\label{sec:det}
+
+The dimension bound for a cancellation space has a useful geometric
+refinement. When the dimension reaches $4h-3$ and $h\ge2$, one parameter
+can vary by even steps without changing the knot type. We first give a
+second proof of the dimension bound that records what equality requires
+of the graph.
+
+\subsection{A forest on the split vertices}
+
+\begin{lemma}\label{lem:splitforest}
+Choose $\dim L$ edges on which coordinate projection maps $L$ onto the
+full binary space. At each vertex of degree $d\ge4$, partition the ends
+into consecutive pairs in the circle order, with one singleton if $d$
+is odd. Split the vertex into one vertex for each part, leaving trivalent
+vertices intact. The chosen edges form a forest for every such splitting.
+In particular $\dim T\le4h-3$. In equality every such forest is a
+spanning tree and all degrees of $G$ are three or four.
+\end{lemma}
+
+\begin{proof}
+The projection exists by choosing pivot columns of a basis matrix.
+We may prescribe all chosen parities independently in $\bar x+L$.
+Suppose the chosen edges contain a simple cycle after splitting,
+allowing a loop or a digon. Each turn uses two consecutive ends on an
+original circle, since at a trivalent vertex every pair is consecutive.
+Take the gap arc between those ends. These arcs are disjoint even if
+the cycle visits several parts of one original vertex. At each cycle
+strip the two possible parities give the two bijections between its
+ports at opposite ends. Choose the one joining the specified gap arcs.
+This closes a component using just one strand of each cycle strip.
+The other strand of any such strip must belong to another component,
+contrary to the one-circuit property.
+
+Writing $d_w$ for the original degrees, we obtain
+\[
+ \dim T=\dim L
+ \le v-1+\sum_{d_w\ge4}\bigl(\lceil d_w/2\rceil-1\bigr)
+ \le v-1+D=4h-3 .
+\]
+Equality forces a spanning tree for every splitting, and excludes
+$d_w\ge6$ since then $\lceil d_w/2\rceil-1<d_w-3$.
+
+Suppose a vertex has degree five. Each end can be the singleton, so
+every end must be chosen to avoid an isolated vertex. Fix all other
+splittings and separate the five ends completely. This undoes two
+vertex identifications in a tree, leaving a forest with three components.
+Color the five ends by these components. Any two disjoint adjacent
+pairs must, upon identification, join the three components into a tree.
+Thus adjacent colors differ, and the same unordered color pair cannot
+occur on disjoint adjacencies. Each color pair occurs at most twice,
+since any three edges of a pentagon include two disjoint edges. Yet the
+three pair multiplicities have the same parity, as each color has even
+total incidence among the five adjacencies. Their sum is five, forcing
+all three odd and one at least three. This contradiction proves the
+lemma.
+\end{proof}
+
+\begin{corollary}\label{cor:allcuts}
+For all integers $N,g\ge1$,
+\[
+ B(N,g)\le 3^{12g^2+O(g\log(g+1))}N^{4g-3}.
+\]
+\end{corollary}
+
+\begin{proof}
+The equalities of exponents within the cancelling groups cut out $T$.
+Indeed their common solution space contains $T$ and still has cancellation,
+so minimum codimension gives equality. By Lemma~\ref{lem:splitforest}
+we can retain $k=\max(0,r-4h+3)\le2h$ independent equalities. Each has
+a normal in $\{-1,0,1\}^r$ and $O(h)$ possible right sides. There are
+at most $(O(h)3^r)^k$ ordered choices, each leaving at most
+$(2N+1)^{r-k}$ integral vectors by projection onto nonpivot coordinates.
+Now $rk\le12h^2$ and $r-k\le4h-3$. Sum over templates and $1\le h\le g$
+and include the genus-zero unknot.
+\end{proof}
+
+\subsection{Transferring a full twist}
+
+\begin{proposition}\label{prop:transfer}
+Let $h\ge2$ and let $T$ be any cancellation space of minimum codimension
+through a solution $x$, with $\dim T=4h-3$. Then $G$ has a two-edge cut.
+For any such cut $\{p,q\}$, put $d=\mathbf e_p-\mathbf e_q$ in strip
+coordinates. We have $d\in U_T=\operatorname{dir}T$, and translation by
+$2d$ preserves knot type on the prescribed parity grid.
+Every type represented in $T$ on this grid with $|X_k|\le N$ has a
+representative in
+\[
+ T\cap\{X_p=\epsilon_p\},\qquad
+ \epsilon_p\in\{0,1\},\quad \epsilon_p\equiv x_p\pmod 2,
+ \qquad |X_k|\le 2N+1 .
+\]
+Consequently at most $(4N+3)^{4h-4}$ such types occur on $T$.
+\end{proposition}
+
+\begin{proof}
+We first prove the assertions given a cut. Since $G$ is connected and
+bridgeless, deleting the two edges leaves two connected components.
+On the projection sphere take a thin regular neighborhood of the circles
+and strips of one component, extending halfway along the two cut strips.
+Its complementary regions are disks because the neighborhood is connected.
+The opposite component and the remaining half-strips lie in a single
+one of these disks. Filling all the other regions gives a disk whose
+boundary crosses just the two cut strips. Arrange all crossings away
+from the boundary, so that each strip meets it in two strands.
+
+Thicken this disk to a ball enclosing the tangle. In a spherical shell
+around its boundary straighten the four short strands to radial segments
+in two small antipodal patches, one pair near each pole. Such coordinates
+are obtained by placing the two transverse strip sections in the polar
+patches on the sphere and extending the placement through a product
+collar. Use the same placement on each level, keeping the two strand
+pairs straight in their respective strip coordinates.
+Rotate a sphere of radius $\rho$ about the polar axis by
+$2\pi\tau f(\rho)$, where $f$ decreases from one at the inner boundary
+to zero at the outer boundary. Rotate the whole inner ball by $2\pi\tau$
+and fix the exterior. This is an ambient isotopy for $0\le\tau\le1$.
+At the end the inner ball is fixed pointwise. In the shell the two pairs
+have each acquired a full twist. The senses are opposite in transverse
+disks oriented by the outward radial directions, since these directions
+are opposite at the poles. Both pairs are antiparallel. Relative to
+orienting all strands outward, reversing one strand per pair reverses
+the signs of both crossings in each twist. The changes in signed totals are
+$+2$ and $-2$, in either order by reversing the rotation.
+
+Apply this invariance to the cleared expansion on the entire product
+grid $X\in x+2\mathbb Z^r$. The polynomial
+\[
+ \sum_b R_b(t)\bigl(t^{2b\cdot d}-1\bigr)\prod_k Y_k^{b_k}
+\]
+vanishes at $Y_k=t^{X_k}$. Over $\mathbb Q(t^{1/2})$ each coordinate
+ranges independently over an infinite set, so successive univariate
+interpolation gives the zero polynomial. Each retained $R_b$ is nonzero,
+whence $b\cdot d=0$. All exponent equalities used on $T$ persist on
+$T+\mathbb Qd$. Minimum codimension implies $d\in U_T$.
+
+For any original vector $X$ as in the statement, transfer to
+$X+(\epsilon_p-X_p)d$. This fixes the $p$th total and replaces the
+$q$th by $X_q+X_p-\epsilon_p$, of magnitude at most $2N+1$. The slice
+has dimension $4h-4$ since $d_p=1$. Projection onto that many independent
+coordinates is injective, giving the claimed count. We count the entire
+bounded integral slice, without imposing any residues modulo four used
+earlier to specify $T$.
+
+\medskip
+\noindent\textit{The determinant in the absence of a cut.}
+Suppose henceforth that $G$ has no two-edge cut. By
+Lemma~\ref{lem:splitforest} all degrees are three or four. There is more
+than one vertex, since a single vertex would have at most two loops and
+cycle rank at most two. A loop would leave at most two edges joining its
+vertex to the rest of $G$, which is impossible. If a circle has
+attachments on both sides, the edges on the less populated side number
+at most two. Their deletion separates the vertices on that side from
+the circle by the Jordan curve theorem, again impossible. Thus every
+circle bounds an empty disk on its unused side by connectedness. These
+disks are disjoint, so capping the circles gives a plane graph with the
+strips as bands.
+
+Put $n=2h$. Orient the edges arbitrarily and let $Z$ be the $n\times r$
+matrix whose rows are the integral fundamental cycles for a spanning
+tree. Define
+\[
+ M(X)=Z\operatorname{diag}(X)Z^{\mathsf T}.
+\]
+For integral $X$ of the prescribed parity we claim
+\begin{equation}\label{eq:treedet}
+ V(X)\big|_{t=-1}=(-1)^h\det M(X).
+\end{equation}
+Indeed, take $t^{1/2}=\mathrm i$. The loop value is zero and the
+turnback, denoted here by $J$, satisfies $J^2=0$. The normalized strip
+operator is $(I-\mathrm iJ)^{X_k}=I-\mathrm i X_kJ$, also for negative
+totals. The circles of a state bound a regular neighborhood of all
+vertex disks together with the bands where $I$ was chosen. A turnback
+simply closes off each end of the omitted band. Only one-circle states
+contribute. A planar neighborhood has one boundary circle precisely
+when it is a disk, equivalently when the chosen bands form a spanning
+tree. There are $n$ omitted edges, contributing $(-\mathrm i)^n=(-1)^h$
+times the product of their totals.
+
+In the Cauchy--Binet expansion of $\det M(X)$ the coefficient of
+$\prod_{k\in F}X_k$ for an $n$-edge set $F$ is the square of the
+corresponding minor of $Z$. It is one if the complementary edges form
+a tree, since prescribing integral circulation values off a tree
+determines the remaining values uniquely and integrally by leaf
+elimination. Otherwise the $v-1$ complementary edges contain a cycle,
+giving a nonzero circulation vanishing on $F$ and hence a zero minor.
+This proves \eqref{eq:treedet}.
+
+Jones unity on $x+2\Lambda$ now gives $\det M(X)=(-1)^h$ throughout
+$T$ by polynomial interpolation along a lattice basis. In particular
+we may reduce the determinant at \emph{all} points of $x+\Lambda$ modulo
+two. This step needs no Jones identity at the changed parities.
+
+\medskip
+\noindent\textit{The binary affine space.}
+Every vector of $\bar x+L$ has weight at least $n$, since each nonzero
+coordinate contributes at most one to the rank of $M$ modulo two.
+The coset has codimension $j$, so solving its equations with all
+nonpivot coordinates zero gives $j\ge n$. But $r-j=4h-3$ and
+$r=6h-3-D$ force $j=n$ and $D=0$. Thus $G$ is trivalent.
+
+Write the binary equations with an identity pivot block. The right side
+is all ones by the same weight bound. A column of weight at least two
+would replace two or more pivot ones by a single one in a solution,
+which is impossible. Call zero-column edges \emph{free} and group the
+other, \emph{active}, edges into $n$ classes according to their unit
+columns. A transversal selects one edge of each class and no free edges.
+Its indicator lies in $\bar x+L$, so the corresponding columns of
+$\bar Z=Z\bmod 2$ form a basis by nonsingularity of $M$. Their complement
+is a tree. Fix one transversal, call its edges representatives, and
+use its complementary tree to define $Z$, making the representative
+columns of $\bar Z$ the unit vectors $\mathbf e_i$ in class order.
+
+We claim that $S=\bar ZL$ is totally isotropic for the binary dot
+product. Lift the chosen transversal indicator to $y\in x+\Lambda$,
+so $M(y)\equiv I\pmod2$. For $u,w\in\Lambda$, take the mixed second
+derivative of the constant $\log|\det M|$ on the real affine span of
+$T$ at $y$. With $M=M(y)$ this gives
+\[
+ 0=\operatorname{tr}\bigl(M^{-1}M(u)M^{-1}M(w)\bigr)
+ \equiv (\bar Z\bar u)^{\mathsf T}(\bar Z\bar w)\pmod2 .
+\]
+Indeed $M^{-1}$ is integral by unimodularity. Writing $z_k$ for the
+columns of $\bar Z$, the reduced trace is
+$\sum_{k,l}\bar u_k\bar w_l(z_k^{\mathsf T}z_l)^2$, and squaring fixes
+each binary scalar. This proves the claim.
+
+\medskip
+\noindent\textit{Circuits of active edges.}
+Toggling a free edge or exchanging two edges of one class gives a
+direction in $L$. Thus free columns of $\bar Z$ belong to $S$, while a
+column in class $i$ has the form $\mathbf e_i+s$ with $s\in S$ and
+$s_i=0$. The last condition follows by exchanging this column for its
+representative in the basis. Every $s\in S$ has even weight by isotropy.
+Consequently the active indicator is the sum of the rows of $\bar Z$.
+It is a binary cycle, hence a union of vertex-disjoint circuits by
+trivalence.
+
+Each circuit contains a representative, since restriction to the
+representatives determines every cycle. At a vertex of the circuit
+the two active columns sum to the third, free column by conservation
+in each row. Summing these relations along the arc between any two
+representatives $i,j$ shows that $\mathbf e_i+\mathbf e_j\in S$. Three representatives
+would give two such sums with dot product one.
+
+The entire class of each representative lies on its circuit. Indeed
+the circuit indicator is the sum of the rows indexed by its representatives,
+as seen by restriction to the transversal. With just one representative
+$i$, every column in its class has $i$th entry one. With two, $i,j$,
+orthogonality to $\mathbf e_i+\mathbf e_j$ gives $s_i=s_j$ for all
+$s\in S$, so the two rows sum to one on both classes. This proves the
+assertion for every circuit. Now $\bar x$ has odd sum on each class
+by the binary equations, and even sum on each circuit because
+$\bar x\in C$ is a cut. Thus every circuit contains exactly two classes.
+
+\medskip
+\noindent\textit{The final contradiction.}
+The classes are now paired. Each $s\in S$ is constant on each pair,
+and for a column $\mathbf e_i+s$ it vanishes on the pair containing $i$.
+Draw an arrow from a pair to another if some column of the first pair
+has $s$ equal to one on the second. A shortest directed cycle would
+have no additional arrows among its vertices, since any such arrow
+would shorten it. For each arrow on the cycle replace the representative
+of the witnessing class by the witnessing column. This is still a
+transversal. Expanding its determinant on the unchanged unit columns
+leaves the identity plus a cyclic permutation matrix, because just one
+row per pair on the cycle remains. The all-ones vector is in its binary
+kernel, a contradiction.
+
+There is therefore a sink pair. All its columns have $s=0$, so each
+of its classes is a singleton. Indeed, two identical columns of $\bar Z$
+would give a two-edge cut by cycle--cut orthogonality. The circuit of
+this pair is a digon. The two vertices
+have just two remaining ends, and the graph is connected with
+$v=4h-2>2$. Both ends must lead outside the digon, giving the forbidden
+two-edge cut. This proves existence and completes the proposition.
+\end{proof}
+
+
+\section{Summing over spaces and knot types}\label{sec:finish}
+
+\subsection{The absolute estimate}
+\begin{proof}[Proof of \eqref{eq:main}]
+Throughout, use the minimum-codimension spaces of Section~\ref{sec:templates}. The determinant argument only needs unity on \(x+2\Lambda\) and the circuit condition on \(\bar x+L\), so it applies to exactly the spaces counted in Proposition~\ref{prop:cost}. Additional exponent coincidences at a single point need not persist on the space.
+
+Fix \(2\le h\le g\) and excess \(e\). A rational affine space of dimension \(d\) has a coordinate projection onto \(d\) coordinates which is injective there. Thus for \(e\ge1\) there are at most \((2N+1)^{4h-3-e}\) integral points of interest per space. The excess cost of Proposition~\ref{prop:cost} is absorbed by the spare powers of \(N\), since
+\[
+ 2^{15he}N^{4h-3-e}
+  =2^{15h}N^{4h-4}\left(2^{15h}/N\right)^{e-1}
+  \le 2^{15h}N^{4h-4}.
+\]
+The factor \(2^{15h}\) is covered by the error term. When \(e=0\), Proposition~\ref{prop:transfer} bounds the number of \emph{types} per space by \((4N+3)^{4h-4}\). In each case the resulting bound at fixed \(h,e\) is
+\[
+ 2^{(33/16)h^2+O(h\log(h+1))}N^{4h-4}.
+\]
+There are \(O(g^2)\) parameter pairs. Genus one contributes \(O(N)\) by Corollary~\ref{cor:allcuts}, and genus zero only the unknot. Summing proves the assertion.
+\end{proof}
+
+Omitting the transfer and using projection throughout gives
+\(2^{(33/16)g^2+O(g\log(g+1))}N^{4g-3}\) for all \(g\ge1\) when
+\(N\ge 2^{15g}\). For \(g\ge2\) the refined cutoff in \eqref{eq:main}
+also covers \(N\ge3^{12g}\), because \(3^{12}>2^{15}\).
+We can remove the range restriction altogether at a higher cost in \(g\).
+
+\begin{corollary}[Uniform in the crossing cutoff]\label{cor:unrestricted}
+For all integers \(g\ge2\) and \(N\ge1\),
+\[
+ B(N,g)\le 2^{12g^2+O(g\log(g+1))}N^{4g-4}.
+\]
+\end{corollary}
+\begin{proof}
+For \(h\ge2,\ e=0\) the preceding proof uses no lower bound on \(N\).
+For \(e\ge1\), fix a template and set \(k=\max(0,r-4h+4)\). Since
+\(r-j=4h-3-e\), we have \(k\le j\), and \(r\le6h-3\) gives
+\(k\le2h+1\).
+
+Start with the entire ambient space. On each current affine space group
+the monomials of \eqref{eq:cleared} by identical exponent functions there.
+If all sums cancel, stop this branch. Otherwise pick a group of nonzero
+sum by a fixed rule and branch on equality of its exponent with that of
+each other group, keeping only nonempty intersections. Distinct exponent
+functions give proper intersections, so each step costs one dimension.
+
+For every relevant \(T\) a branch containing it exists through depth \(k\).
+Indeed, at smaller depth minimum codimension rules out complete cancellation
+on any ancestor containing \(T\). The chosen group must merge with at
+least one other group on \(T\). Each step has at most \(O(h2^r)\) choices
+since each binary slope has \(O(h)\) possible shifts. Thus the depth-\(k\)
+spaces cost at most \(rk+O(h\log(h+1))\) bits, where
+\(rk\le(6h-3)(2h+1)\le12h^2\). They have dimension \(r-k\le4h-4\).
+Count their bounded integral points by projection, sum over templates
+and genera, and include the \(O(N)\) contribution in genus at most one.
+\end{proof}
+
+\subsection{The population denominator}
+\begin{lemma}\label{lem:population}
+For \(g\ge1,\ N\ge24g,\ s=6g-3\),
+\[
+ |\mathcal K(N,g)|\ge\frac1{s!}\left(\frac{N}{4s}\right)^s .
+\]
+\end{lemma}
+\begin{proof}
+We recall the construction of \cite[\S4]{prior}. By Stoimenow \cite[\S3.1, Definition 5.1 and Theorem 7.1]{generators}, applied with one component and Euler characteristic \(1-2g\), there is a prime reduced alternating maximal generator with \(s\) crossing classes of sizes \(b_i\in\{1,2\}\). For the exceptional \(g=1\) take the trefoil with three singleton classes. Here two crossings belong to one class when they have the same interlacement column. We use the identification of these classes for knots and their invariance under flypes, and the alternating primality and flyping theorems as in \cite[\S2.7 and Theorems 2.1, 2.5]{flypes}.
+
+At one crossing in each class insert \(j_i\) antiparallel full twists preserving alternation, with \(0\le j_i\le\lfloor N/(4s)\rfloor\). These odd-length replacements preserve the endpoint connections, duplicate the respective interlacement rows and columns, and introduce no interlacements inside a strip. Hence the binary rank and the genus remain unchanged. Old columns that differed still differ on old representatives, so the class sizes are exactly \(b_i+2j_i\). The crossing cost is at most \(2s+N/2\le N\).
+
+To justify the primality condition, a nontrivial diagrammatic sum disconnects interlacement. Conversely a connected component of a disconnected interlacement graph leaves at least one nonempty cyclic gap in its visits. Each outside chord has both ends in the same gap. Otherwise the two intervals between those ends would split the component into two nonempty, mutually noninterlacing parts. Thus the chosen nonempty gap is paired internally. Its arc and the remaining arc have disjoint interiors on the sphere. A small neighborhood of one arc, filling complementary components away from the other, separates a diagrammatic summand. The starting reduced prime diagram therefore has connected interlacement. Duplicating nonisolated vertices with their neighborhoods intact preserves connectedness. This excludes a nontrivial diagrammatic sum and any nugatory crossing. The new reduced alternating diagrams are prime.
+
+Diagrams of the same prime alternating knot in this collection have the same multiset of class sizes by flyping. There are at most \(s!\) assignments of that multiset to the original ordered classes, and each determines the \(j_i\). Dividing the number of choices by \(s!\) proves the bound.
+\end{proof}
+\begin{proof}[Proof of \eqref{eq:prob}]
+The assumed crossing bound implies \(N\ge24g\). Divide \eqref{eq:main} by Lemma~\ref{lem:population}. The multiplier \(s!(4s)^s\) is \(2^{O(g\log(g+1))}\), and \((4g-4)-(6g-3)=-2g-1\).
+\end{proof}
+
+For comparison, the earlier span-zero count in \cite[\S3]{prior} was
+\(3^{6g^2+O(g\log(g+1))} N^{5g-4}\). The power in \eqref{eq:main} saves \(g\) powers of \(N\). On the specified exhaustions the new upper estimate still has logarithm \((4+o(1))g\log N\). The growth criterion in Corollary~\ref{cor:scale} consequently remains out of reach of this estimate.
+
+
+\section{A lower bound from the third color}\label{sec:satellite}
+
+Let $J_3$ denote the reduced, zero-framed colored Jones polynomial for
+the three-dimensional representation, so $J_3(U)=1$. A single failure
+of unknot detection by $J_3$ would supply prime Jones units of bounded
+diagram genus with a parameter that can grow linearly in the crossing
+budget.
+
+\begin{theorem}\label{thm:satellite}
+Suppose that $K\ne U$ and $J_3(K)=1$. Fix any diagram of $K$ with
+$c$ crossings and writhe $w$, and set $C=4c+2|w|$ and $b=c+1$.
+For each integer $m\ge2$ there is a prime knot $P_m(K)$ with
+$V_{P_m(K)}=1$ admitting a diagram of $C+2m$ crossings and
+Seifert-algorithm genus at most $b$. These knots are pairwise distinct
+even after forgetting orientation. In particular, if
+\[
+ k=\left\lfloor g/b\right\rfloor\ge1,\qquad
+ M=\left\lfloor\frac{N/k-C}{2}\right\rfloor\ge2,
+\]
+then $B(N,g)\ge\binom{M+k-2}{k}$. Along every exhaustion with
+$g\to\infty$ and $g=o(\log N)$ this gives
+\[
+ \log B(N,g)\ \ge\ \left(\frac1{c+1}-o(1)\right)g\log N .
+\]
+\end{theorem}
+
+\subsection{The pattern and its diagram}
+
+Take the two boundary curves of a narrow blackboard annulus about the
+given diagram. Measure its framing by the linking number of the two
+parallels oriented in the same direction. Each original crossing
+contributes two mixed crossings of its sign, so the framing is $w$.
+Insert $-w$ full twists in a short vertical strip of the annulus to
+give framing zero. Now orient the parallels oppositely, as boundary
+curves.
+
+On a second, vertical strip remove the two vertical boundary arcs.
+In their place draw a two-strand braid running from left to right
+with $2m$ crossings. Its top strand joins the two upper endpoints
+and its bottom strand the two lower endpoints. Thus the two former
+components join to form one knot, and the braid strands are oppositely
+directed. Choose the handedness giving positive oriented crossings.
+Denote the knot by $P_m(K)$. The same construction with $m=0$ gives
+the two horizontal caps bounding, together with the exterior strands,
+the rectangle left by cutting the annulus across the strip. In
+particular $P_0(K)=U$.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,line cap=round,line join=round,
+  strand/.style={line width=1.2pt,draw=accent},
+  tag/.style={font=\small\sffamily,text=ink}]
+\foreach \offset/\desc in {0/Parallels,4.85/Caps,9.7/Two full twists}{
+ \begin{scope}[xshift=\offset cm]
+  \draw[line,dashed] (-.3,-.82) rectangle (3.5,.82);
+  \foreach \x in {0,3.2}{
+   \draw[strand] (\x,.45)--(\x,1.0);
+   \draw[strand] (\x,-.45)--(\x,-1.0);}
+  \node[tag] at (1.6,-1.34) {\desc};
+ \end{scope}}
+\foreach \x in {0,3.2}{\draw[strand] (\x,.45)--(\x,-.45);}
+\begin{scope}[xshift=4.85cm]
+ \foreach \sy in {1,-1}{
+  \draw[strand] (0,.45*\sy) .. controls (0,0) and (3.2,0) .. (3.2,.45*\sy);}
+\end{scope}
+\begin{scope}[xshift=9.7cm]
+ \foreach \i in {0,1,2,3}{
+  \begin{scope}[xshift=.8*\i cm]
+    \draw[strand] (0,.45) .. controls (.38,.45) and (.42,-.45) .. (.80,-.45);
+    \draw[strand,preaction={draw=white,line width=4pt}] (0,-.45)
+      .. controls (.38,-.45) and (.42,.45) .. (.80,.45);
+  \end{scope}}
+\end{scope}
+\end{tikzpicture}
+\par\small\color{muted}Local pairings in the second strip, drawn up to reflection. The exterior stays fixed.
+\end{center}
+
+The diagram for $m\ge2$ has $4c+2|w|+2m$ crossings. To count its
+Seifert circles, start with the oppositely oriented double before
+either insertion. In each four-crossing square the oriented smoothing
+turns around the central region and around each of the four outer
+corners. Indeed, the boundaries of the two crossing strips run in
+opposite directions on opposite sides of each strip. The four inner
+turns close one small circle. The outer turns follow the boundary
+of a regular neighborhood of the connected plane shadow, one circle
+per face. Euler's formula with $c$ vertices and $2c$ edges gives
+$c+2$ faces, hence $2c+2$ circles in all.
+
+In a braid of $d>0$ antiparallel crossings, each smoothing pairs
+the two ends on each side transverse to the braid axis. Successive
+smoothings close $d-1$ internal circles. Thus if $w\ne0$ the framing
+correction contributes $2|w|-1$ internal circles and replaces the
+vertical arcs by caps, merging at most two old circles into one.
+The net increase is at least $2|w|-2$, a bound valid also for $w=0$.
+The horizontal braid restores the vertical pairing upon smoothing,
+adding $2m-1$ circles. Consequently the circle count $s$ satisfies
+\[
+ s\ge 2c+2|w|+2m-1,\qquad
+ \frac{C+2m-s+1}{2}\le c+1 .
+\]
+
+\subsection{Framing and the Jones evaluation}
+
+For this calculation take a diagram $D_0$ of $K$ of writhe zero
+by adding curls away from the marked vertical strip before doubling.
+Its blackboard annulus gives the same pattern. Indeed, after identifying
+the cores by isotopy fixed on the strip, framings relative to the strip
+are classified by the winding of the normal vector, and the difference
+of these windings is the difference of the two framing numbers.
+Both numbers are zero. In this presentation each exterior crossing
+square contributes two signs of each kind, so the entire writhe
+normalization comes from the horizontal braid.
+
+Write $[D]$ for the unreduced bracket, with $[\varnothing]=1$
+and a factor $\delta$ for each circle. The blackboard two-parallel
+$D_0^{(2)}$ satisfies
+\[
+ [D_0^{(2)}]=1+(\delta^2-1)J_3(K).
+\]
+Indeed the Chebyshev cabling formula \cite[\S2]{kalfagianni}
+uses $S_2(z)=z^2-1$ in color three. The writhe factor is one,
+and the value of $S_2$ on the zero-framed unknot is $\delta^2-1$,
+which we divide out to reduce the invariant.
+
+Use the horizontal direction as the braid axis. Its through pairing
+$I$ gives the caps of $P_0(K)$, an unknot of writhe zero, with
+unreduced bracket $\delta$. The turnback $e$ gives the vertical
+pairing and hence $D_0^{(2)}$. Since $e^2=\delta e$, the normalized
+positive antiparallel crossing $-tI-t^{1/2}e$ raised to the power
+$2m$ is $t^{2m}I+(1-t^{2m})e/\delta$. Closing and dividing by
+$\delta$ gives the identity
+\[
+ V_{P_m(K)}-1
+ = (1-t^{2m})\frac{\delta^2-1}{\delta^2}\bigl(J_3(K)-1\bigr).
+\]
+In particular these knots are Jones units under the stated hypothesis.
+
+\subsection{The double branched covers}
+
+We distinguish the knots by varying a filling slope on a fixed
+composite knot exterior. Compare the one-full-twist case of
+Manolescu and Owens \cite[Proposition~6.1]{mo}. The distance from
+the meridian suffices, so we need no sign convention for surgery.
+
+Let $Q$ be the ball of the horizontal braid. Start with $m=0$ and
+let $R$ be the rectangular spanning disk of $P_0(K)$. Join the
+cap midpoints by the straight arc $\gamma$ in $Q$ across the missing
+strip, disjoint from the interior of $R$. Its union with the long
+midline of $R$ is the core $K$. The double cover branched over
+$\partial R$ is obtained by cutting $S^3$ open along $R$ and
+gluing two copies crosswise along the two disk faces. Each cut-open
+copy is a ball by the Schoenflies theorem applied to the boundary
+of a regular neighborhood of $R$. Their common boundary sphere meets
+the lift of $\gamma$ at the two branch endpoints. In each ball the lifted arc closes
+along a copy of the midline on the boundary to give $K$. Both balls
+carry the orientation induced from the base, while a traversal goes
+in opposite directions on the two arcs. Thus the cover is $S^3$ and
+the lift is $L=K\mathbin{\#}K^r$, where $r$ reverses orientation.
+
+The capped tangle in $Q$ is a disk with two marked points times
+an interval, with $\gamma$ joining the points in a middle disk.
+The double cover of the disk branched at these points is an annulus,
+in which the joining segment lifts to a core circle. Thus the lift
+of $Q$ is a solid torus with core $L$. The exterior cover stays
+fixed when we change the braid, and each new tangle also has solid
+torus cover, being obtained by twisting the two right endpoints.
+
+On $\partial Q$ take standard circles separating top from bottom
+and right from left. Their lifts on the covering torus give two
+parallel copies each of slopes $\mu$ and $\eta$, respectively, with
+$\Delta(\mu,\eta)=1$ in geometric intersection number. Indeed the
+quotient of $\mathbb R^2/\mathbb Z^2$ by $x\mapsto-x$ places the
+four branch points at the images of the half-lattice points. The two
+separations lift to horizontal and vertical pairs of lines. The first
+circle bounds a disk separating the caps, so $\mu$ is the meridian
+of $L$. A full twist of the right endpoints acts by a Dehn twist
+about the second circle. Its annular support lifts homeomorphically
+on each of two annuli, giving two twists of the same sign about
+$\eta$. Hence the new meridian has class $\mu\pm2m\eta$ up to sign
+and distance $2m$ from $\mu$. In meridian--longitude coordinates
+the new cover is therefore $p/q$ surgery on $L$ with $|q|=2m$.
+
+Since $K\ne U$, the knot $L$ is composite. The piece of its JSJ
+decomposition incident to the exterior boundary is the composing
+space, a product of a circle with a disk with one open disk removed
+per prime summand \cite[proof of Proposition~8.3]{sorya}. The fiber
+on the filling torus is meridional.
+By \cite[Theorem~3.1 and Propositions~3.5(2), 3.6, 3.8(2)]{sorya},
+since $|q|>2$, all the other JSJ pieces persist, and the filled
+composing space $X_m$ is itself a JSJ piece. Its base is planar
+with $d\ge2$ boundary circles and one cone point of order $2m$.
+In particular the cover contains an incompressible torus, so it
+cannot be the double branched cover $S^3$ of an unknot.
+
+The homeomorphism type of $X_m$ determines $m$. In the composing
+space the circle factor $f$ is central, and the boundary loop $u$
+of the base at the filling torus is one member of a free basis of
+the base group. Indeed any $d$ of its $d+1$ boundary loops, based
+along disjoint paths, freely generate. Filling adds just the relation
+$f^\ell u^{2m}=1$ for some integer $\ell$, since the slope has distance
+$2m$ from the fiber. Thus
+\[
+ \pi_1(X_m)/\langle f\rangle\ \cong\
+ F_{d-1} * \bigl(\mathbb Z/(2m)\bigr).
+\]
+The free product has trivial center by reduced word form, so the fiber generates the
+entire center. Every finite-order element is conjugate into a factor,
+since a cyclically reduced word of length at least two has powers of
+unbounded length. Thus the maximum torsion order in the quotient by
+the center is $2m$. A homeomorphism of covers preserves the multiset
+of homeomorphism types of JSJ pieces. Cancelling the common multiset
+leaves $X_m$, so distinct $m$ give distinct covers and hence distinct
+unoriented knots.
+
+Finally, $P_m(K)$ bounds an orientable surface obtained from the
+zero-framed annulus by attaching a band between its boundary curves
+along the two removed vertical arcs. Run its interior above the strip
+and put $m$ full twists in it, so its free edges form the horizontal
+braid. The boundary orientations extend over the band and the surface
+has one boundary component and Euler characteristic $-1$. Nontriviality
+now gives Seifert genus one. Genus additivity forces primality.
+
+\clearpage
+\subsection{Counting the sums}
+
+Choose one orientation of each prime constructed above. For every
+multiset of $k$ indices from $\{2,\ldots,M\}$ take their connected
+sum. The resulting diagrams cost at most $k(C+2M)\le N$ crossings
+and $kb\le g$ in genus. Multiplicativity gives Jones polynomial one.
+Prime decomposition distinguishes the multisets even under simultaneous
+reversal, since the underlying unoriented primes are distinct.
+This proves the binomial bound of Theorem~\ref{thm:satellite}.
+
+For the specified exhaustions $k=g/b+O(1)$ and $M\sim N/(2k)$.
+Thus
+\[
+ \log B(N,g)\ge k\log(M-1)-\log(k!)
+ \ge k\bigl(\log N-2\log k-O(1)\bigr).
+\]
+Since $\log k=o(\log N)$, this proves the asymptotic bound.
+The error may depend on the chosen diagram of $K$. In particular,
+$\log B=o(g\log N)$ along even one such exhaustion would imply
+unknot detection by $J_3$. The argument gives no implication from
+$V_K=1$ to $J_3(K)=1$.
+
+
+\section{What remains to be controlled}\label{sec:open}
+Connected sum preserves unity and creates distinct types by prime decomposition. The full-twist transfer in Proposition~\ref{prop:transfer} instead changes the diagram while preserving its type. The distinction affects the last counting step. A positive-dimensional space of twist vectors can contain many presentations of one knot. Counting all its points separately then overestimates the number of candidates.
+
+For a fixed template and a cancellation space \(T\), which directions give only finitely many prime knot types on the prescribed parity lattice? A general answer would still have to control the number of contributing spaces as \(h\) grows. Theorem~\ref{thm:satellite} gives a reason to test such a finiteness assertion carefully. If its premise holds, there are already infinitely many distinct prime examples of bounded diagram genus, hence infinitely many in some fixed template and cancellation space. Indeed there are finitely many templates and spaces at each bounded genus by Proposition~\ref{prop:cost}. Neither the existence of that companion nor ordinary detection is settled here.
+
+\subsection*{Reproducibility}
+The accompanying Python programs test finite circuit models and the numerical inequalities in the counting estimates. The circuit models include loops, parallel edges, a wheel, a prism and interleavings of two bundles. The arithmetic checks include the exceptional coordinates in the quotient argument, the maximum \(33/16\), and the absorption of the excess. These checks are supplementary. No deduction above depends on the outcome of an enumeration.
+
+Run the two checks with Python 3.10 or later from the directory containing the source.
+\begin{lstlisting}[style=check,numbers=none,xleftmargin=0pt,language={}]
+python3 -I -B check_circuits.py
+python3 -I -B check_count_costs.py
+\end{lstlisting}
+
+\clearpage
+\begin{thebibliography}{10}
+\small
+\bibitem{prior} \emph{Jones span and polynomial frequencies across knot types}.
+Jones--Vassiliev Polynomial project, research draft, revision
+\href{https://github.com/crypsis3301/Jones-Vassiliev-Polynomial/blob/809962fa1dcb40a519c1a0b1e5ed16378a0e4f06/Detection_2/jones-three-skill.tex}{809962f}, \S\S2--4.
+
+\bibitem{schubert} G.~Burde and H.~Zieschang.
+\href{https://webhomes.maths.ed.ac.uk/~v1ranick/papers/burdzies.pdf\#page=108}{\emph{Knots}}, 2nd revised and extended ed., de Gruyter, 2003. Theorem~7.12 gives Schubert's prime decomposition theorem.
+
+\bibitem{genus} R.~Gardner. \href{https://faculty.etsu.edu/gardnerr/Knot-Theory/Notes-Livingston/Livingston-Knot-4-5.pdf\#page=5}{\emph{Connected sums of knots and prime decompositions}}. Notes on Livingston, \S4.5, Theorem~4.5.10.
+
+\bibitem{jones} V.~F.~R.~Jones. \href{https://metaphor.ethz.ch/x/2019/fs/401-3574-61L/files/Jones_original_1985.pdf}{A polynomial invariant for knots via von Neumann algebras}.
+\emph{Bull. Amer. Math. Soc.} \textbf{12} (1985), 103--111.
+
+\bibitem{kauffman} L.~H.~Kauffman.
+\href{https://doi.org/10.1016/0040-9383(87)90009-7}{State models and the Jones polynomial}.
+\emph{Topology} \textbf{26} (1987), 395--407.
+
+\bibitem{generators} A.~Stoimenow.
+\href{https://stoimenov.net/stoimeno/homepage/papers/3angwsv6.pdf}{On dual triangulations of surfaces, Lie algebra invariants, and alternating link volumes}. See \S3.1, Definition~5.1 and Theorem~7.1.
+
+\bibitem{flypes} A.~Stoimenow.
+\href{https://arxiv.org/pdf/1101.3390}{Diagram genus, generators and applications}.
+arXiv:1101.3390. See Theorems~2.1 and~2.5 and \S2.7.
+
+\bibitem{kalfagianni} E.~Kalfagianni.
+\href{https://arxiv.org/pdf/1601.03307\#page=4}{A Jones slopes characterization of adequate knots}.
+\emph{Indiana Univ. Math. J.} \textbf{67} (2018), 205--219.
+
+\bibitem{mo} C.~Manolescu and B.~Owens.
+\href{https://web.stanford.edu/~cm5/conc.pdf\#page=11}{A concordance invariant from the Floer homology of double branched covers}. \emph{Int. Math. Res. Not.} (2007), rnm077.
+
+\bibitem{sorya} P.~Sorya.
+\href{https://arxiv.org/pdf/2307.00739v2\#page=7}{Characterizing slopes for satellite knots}.
+\emph{Adv. Math.} \textbf{450} (2024), 109746.
+\end{thebibliography}
+\end{document}
