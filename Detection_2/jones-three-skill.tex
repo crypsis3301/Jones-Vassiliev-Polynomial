@@ -1,0 +1,1306 @@
+% This file contains its references, figures and any computational appendices.
+% Build with pdfLaTeX three times for the page references and bookmarks.
+\RequirePackage{fix-cm}
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[english]{babel}
+\usepackage[left=26mm,right=26mm,top=25mm,bottom=24mm,
+ headheight=17pt,headsep=12pt,footskip=27pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{mathpazo,tgpagella}
+\usepackage[scaled=.91]{helvet}
+\renewcommand{\ttdefault}{lmtt}
+\usepackage{microtype,xcolor,graphicx,booktabs,tabularx,array}
+\usepackage{enumitem,needspace,titlesec,fancyhdr,lastpage}
+\usepackage{tikz,listings,xurl}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\usepackage[pdfencoding=auto,psdextra]{hyperref}
+\definecolor{ink}{HTML}{172F43}
+\definecolor{body}{HTML}{192C39}
+\definecolor{muted}{HTML}{486172}
+\definecolor{line}{HTML}{B7C8CD}
+\definecolor{accent}{HTML}{1A597B}
+\definecolor{pale}{HTML}{EAF2F7}
+\definecolor{rust}{HTML}{8C4B23}
+\hypersetup{pdftitle={Jones span and polynomial frequencies across knot types},pdfauthor={Frontier mathematics study},
+ pdfsubject={Jones unknot detection, paired research study, December 2026},
+ colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent,
+ bookmarksnumbered=true,bookmarksopen=false}
+\urlstyle{same}
+\linespread{1.05}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 0.7pt minus 0.4pt}
+\setlength{\emergencystretch}{1.8em}
+\setlength{\abovedisplayskip}{6pt plus 1pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 1pt minus 2pt}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\renewcommand{\arraystretch}{1.2}
+\setlength{\tabcolsep}{5pt}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcommand{\smallcaptext}[1]{{\sffamily\bfseries\fontsize{8.3}{10}\selectfont\textls[90]{#1}}}
+\newcommand{\eyebrow}[1]{\textcolor{accent}{\smallcaptext{#1}}}
+\newcommand{\minor}[1]{\par\addvspace{4pt}\noindent{\small\color{muted}#1\par}}
+\newcommand{\keyline}{\par\noindent{\color{line}\rule{\linewidth}{0.5pt}}\par}
+\newcommand{\openingtitle}[2]{%
+ \thispagestyle{first}\pdfbookmark[0]{Jones span and polynomial frequencies across knot types}{intro}%
+ {\color{accent}\rule{12mm}{2.2pt}}\hspace{3mm}\eyebrow{THREE-SKILL DRAFT}\hfill
+ {\color{muted}\smallcaptext{23 DECEMBER 2026}}\par
+ \vspace{7pt}
+ {\fontsize{26}{29.6}\selectfont\bfseries\color{ink}\raggedright #1\par}
+ \vspace{4pt}
+ {\sffamily\large\color{muted}#2\par}\vspace{2pt}\keyline}
+\newcommand{\introtext}[1]{{\large\color{ink}#1\par}\vspace{3pt}}
+\newcommand{\panel}[2]{\par\addvspace{6pt}\noindent
+ \begingroup\setlength{\fboxsep}{9pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}
+ {\eyebrow{#1}\par\vspace{3pt}\color{ink}#2}}\endgroup\par\addvspace{4pt}}
+\titleformat{\section}{\color{ink}\Large\bfseries}
+ {\sffamily\bfseries\color{accent}\thesection}{.65em}{}
+\titleformat{\subsection}{\color{ink}\large\bfseries}
+ {\sffamily\bfseries\color{accent}\thesubsection}{.6em}{}
+\titleformat{\subsubsection}{\sffamily\bfseries\color{accent}}{\thesubsubsection}{.6em}{}
+\titlespacing*{\section}{0pt}{13pt plus 2pt}{4pt}
+\titlespacing*{\subsection}{0pt}{9pt plus 1pt}{2pt}
+\titlespacing*{\subsubsection}{0pt}{7pt}{1pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{muted}Jones span and polynomial frequencies}
+\fancyhead[R]{\eyebrow{THREE-SKILL DRAFT}}
+\let\plainheadrule\headrule
+\renewcommand{\headrule}{{\color{line}\plainheadrule}}
+\newcommand{\footline}{\small\sffamily\color{muted}\thepage\enspace/\enspace\pageref*{LastPage}}
+\fancyfoot[L]{\color{muted}\smallcaptext{JONES DETECTION \enspace / \enspace PAIRED STUDY 01}}
+\fancyfoot[R]{\footline}
+\fancypagestyle{first}{\fancyhf{}\renewcommand{\headrule}{}%
+ \fancyfoot[L]{\color{muted}\smallcaptext{JONES DETECTION \enspace / \enspace PAIRED STUDY 01}}%
+ \fancyfoot[R]{\footline}}
+\newtheoremstyle{results}{7pt}{5pt}{\itshape}{}{\color{ink}\bfseries}{.}{.55em}
+ {\thmname{#1}\thmnumber{ #2}\thmnote{ \normalfont\color{accent}(#3)}}
+\theoremstyle{results}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\renewcommand{\proofname}{\color{ink}\bfseries Proof}
+\renewcommand{\qedsymbol}{\textcolor{accent}{\ensuremath{\blacksquare}}}
+\lstdefinestyle{check}{language=Python,columns=fullflexible,keepspaces=true,
+ basicstyle=\ttfamily\fontsize{8.1}{9.7}\selectfont\color{body},
+ keywordstyle=\bfseries\color{accent},commentstyle=\itshape\color{muted},
+ stringstyle=\color{rust},showstringspaces=false,breaklines=true,
+ breakatwhitespace=false,breakindent=10pt,numbers=left,numbersep=7pt,
+ numberstyle=\sffamily\fontsize{6.4}{8}\selectfont\color{muted},xleftmargin=17pt,
+ firstnumber=1,aboveskip=6pt,belowskip=8pt,tabsize=4}
+\setcounter{tocdepth}{1}
+\raggedbottom
+\widowpenalty=6500\clubpenalty=6000\displaywidowpenalty=5000
+\begin{document}\color{body}
+
+\openingtitle{Jones span and polynomial\\frequencies across knot types}{A growing genus bound and deterministic tests for matched diagrams}
+\introtext{How often can distinct knots have the same Jones polynomial? We give a uniform upper bound in a sequence of finite sets that eventually includes every classical knot. The bound applies even when the specified polynomial varies with the set.}
+
+\eyebrow{ABSTRACT}\quad
+We count twist parameters subject to the exponent coincidences forced by a small span or a fixed polynomial. The second Jones coefficient restricts the dimension of each possible set of parameters. A real rank improvement in the trivalent case yields an additional inverse power of the crossing bound. We then give deterministic tests for nonunity on matched diagrams, including mixed signs on both sides. The general implication from Jones unity to the unknot remains open.
+
+\section{The population and the bounds}\label{p:main}
+All knots are classical in \(S^3\). Write \(U\) for the unknot, \(V_U=1\), and
+\(\operatorname{span}V=\max\{j:[t^j]V\ne0\}-\min\{j:[t^j]V\ne0\}\).
+For a diagram \(D\) with \(n\) crossings and \(s\) Seifert circles put
+\(h(D)=(n-s+1)/2\), the genus produced by Seifert's algorithm. Define
+\[
+ \mathcal K(N,g)=\{K:\text{some diagram }D\text{ of }K
+                   \text{ has } n(D)\le N,\ h(D)\le g\}.
+\]
+Give equal mass to distinct unoriented types in this set. A chiral knot and its mirror therefore count separately. A type represented many times still receives one vote. The same diagram must meet both cutoffs.
+
+\begin{theorem}[Span and individual polynomial frequencies]\label{p:bounds}
+For integers \(g\ge1\), \(N\ge24g\), \(L\ge0\), with absolute constants in the error terms,
+\begin{align}
+ \Pr(\operatorname{span}V_K\le L)
+ &\le \exp\!\big(6g^2\log 3+O(g\log(g+1))\big)
+       \left(\frac{1+L}{N}\right)^{g+1}, \label{p:span}\\
+ \sup_{P\in\mathbb Z[t^{\pm1}]}\Pr(V_K=P)
+ &\le \exp\!\big(6g^2\log 4+O(g\log(g+1))\big)N^{-g-1}.\label{p:fib}
+\end{align}
+\end{theorem}
+
+\noindent
+In particular, \eqref{p:span} at \(L=0\) bounds both \(\Pr(V_K=1)\) and the joint probability \(\Pr(K\ne U,\ V_K=1)\). Indeed, a span-zero polynomial is a monomial, and the two normalizations \(V_K(1)=1\), \(V'_K(1)=0\) force it to be one.
+
+\minor{Research draft from the coordinator with the mathematical planner. The common research baseline is the frozen project revision \cite{snapshot}. The arguments below expand the submitted proofs for mathematical review.}
+
+\clearpage
+\begin{corollary}[An exhaustion of all knot types]\label{p:exhaust}
+Suppose \(g=g(N)\) is nondecreasing and integer valued, tends to infinity and satisfies \(g=o(\log N)\). For fixed \(0<\epsilon<1\),
+\[
+ \Pr(\operatorname{span}V_K\le N^{1-\epsilon})
+ \le N^{-(\epsilon-o(1))(g+1)}.
+\]
+In particular, the largest probability of any specified polynomial eventually falls below \(N^{-A}\) for every fixed \(A>0\).
+\end{corollary}
+\begin{proof}
+Any fixed diagram has finite \(n\) and \(h\), so its knot belongs eventually. In \eqref{p:span} put \(L=\lfloor N^{1-\epsilon}\rfloor\). After taking logarithms the positive error, including \(6g^2\log 3\), is \(o((g+1)\log N)\). The logarithm of the last factor is at most \((g+1)(-\epsilon\log N+\log 2)\). Apply the same comparison to \eqref{p:fib}.
+\end{proof}
+
+There is a distinction between a small probability of passing the test and the probability of an unknot given a pass. If a nontrivial \(J\) with \(V_J=1\) exists, fix a diagram with \(c\) crossings and genus \(b>0\). At least
+\(\lfloor\min(N/c,g/b)\rfloor\) positive connected powers of \(J\) belong to the set. Their diagrams come from summing copies of this diagram and their polynomials multiply. The powers are distinct by additivity of Seifert genus. For the latter, boundary connected sum gives one inequality. In the reverse direction put a minimal surface transverse to a decomposing sphere. The boundary meets the sphere twice, giving one intersection arc. Any intersection circle has a disk on the sphere away from the arc. Surgery on an innermost such disk and deletion of closed components eliminate the circles without increasing genus. Cutting along the remaining arc gives surfaces for the two summands with genera adding to the genus of the surface. Thus along the exhaustion a counterexample would imply
+\[
+ \Pr(K=U\mid V_K=1)\le
+ \bigl(1+\lfloor\min(N/c,g/b)\rfloor\bigr)^{-1}=O_J(1/g).
+\]
+The theorem gives no estimate for sampling with only a minimal crossing number cutoff.
+
+\subsection{Plan of the count}
+We shall bound two quantities separately. The genus-\(h\) diagrams break into finitely many templates with at most \(6h-3\) twist parameters each. Under either constraint in Theorem~\ref{p:bounds}, at most \(5h-4\) parameters can vary freely once a small collection of integer equations has been fixed. A separate family of alternating diagrams supplies at least \(N^{6g-3}\exp(-O(g\log(g+1)))\) distinct types. It is essential that this last estimate count types. Counting the same alternating knot many times could invalidate the probability bound.
+
+\section{From a diagram to a finite list of templates}
+The first step develops the Seifert graph argument in \cite[\texttt{JVP\_quantitative}, \S6]{snapshot}. In the cyclic word read along the oriented diagram each crossing is visited twice. The interlacement matrix \(M\) is symmetric with zero diagonal. Its \(ij\) entry is one if \(i,j\) occur alternately and zero otherwise. The Seifert graph has a vertex per oriented smoothing circle and an edge per crossing, joining the two circles at that smoothing.
+
+\begin{lemma}[Bits on the arcs]\label{p:kernel}
+For a one-component traversal, the binary kernel of \(M\) equals the cut space of the smoothing graph. The number of oriented smoothing circles is \(1+\dim_{\mathbb F_2}\ker M\). In particular \(\operatorname{rank}_{\mathbb F_2}M=2h(D)\). The kernel identity also holds on an abstract cyclic double-occurrence word.
+\end{lemma}
+\begin{proof}
+Given \(y\in\mathbb F_2^n\), start one arc at zero and add \(y_i\) when passing either visit to \(i\). Each bit is added twice, so the labels close up. Between the first and second visits to \(i\), the sum of changes strictly between the visits is \((My)_i\). A label visited twice there contributes zero. The complementary interval gives the same sum. These differences are precisely the two differences across the oriented smoothing at \(i\).
+
+Thus \(My=0\) means that every smoothing circle has a constant label. Conversely, labeling the circles gives each edge the difference of its endpoint labels and so reconstructs \(y\). The graph is connected since switching back at its edges recovers one traversal. Its vertex labels have only the global additive ambiguity, giving cut dimension \(s-1\) and rank \(n-s+1\). The construction uses just the visit order.
+\end{proof}
+
+\begin{lemma}[Twist templates]\label{p:templates}
+At genus \(h>0\) there are at most \(\exp(O(h\log(h+1)))\) marked templates needed to represent all knot types having such a diagram. Each has \(r\le6h-3\) antiparallel twist boxes. Each box has a signed total \(x_i\) in a fixed parity class. For diagrams with at most \(N\) crossings the representative totals can be chosen with \(|x_i|\le N\). The matrix \(A\) on one representative per box has binary rank \(2h\).
+\end{lemma}
+\begin{proof}
+A bridge of the Seifert graph is equivalent to a singleton edge cut, which by Lemma~\ref{p:kernel} is equivalent to a zero column of \(M\). The two portions between the visits to that crossing have no crossings with each other. On the sphere a separating curve through the crossing can therefore be drawn by taking a boundary of a thin neighborhood of one portion. This makes it nugatory. Untwisting it deletes that crossing, possibly reversing one of the two blocks of visits. All other interlacements persist, and the binary rank and genus are unchanged. Repeat to remove bridges.
+
+The two coherently parallel arcs of an oriented smoothing cannot be on the same oriented Jordan curve. In the strip between two such arcs one side would have to be both interior and exterior. In particular the Seifert graph initially has no loops. Consider a bivalent circle. If the two attachments lie on opposite sides, any alternate path connecting the attachments without the circle would cross it. This makes the incident edges bridges. When both are on the same side, the opposite disk is empty by connectedness and gives a bigon of the original diagram. Consecutive such bigons meet in opposite sectors at a crossing. The resulting strip is an antiparallel twist box. Single edges between higher valence vertices count as length-one strips, using the antiparallel choice of axis.
+
+Suppress the bivalent vertices. A connected all-bivalent graph would have cycle rank one, whereas here the cycle rank is \(2h\). If the remaining numbers of vertices and edges are \(v,r\), then \(3v\le2r\) and \(r-v+1=2h\), giving \(r\le6h-3\). Suppression preserves bridgelessness. Each strip is traversed in two reverse blocks, so crossings of one strip have identical external interlacements and do not interlace each other. Replacing repeated rows and columns by one copy preserves the binary rank. This gives \(A\).
+
+Keep one or two crossings according to the parity of each strip. Mark the box, its axis, its ends and the parity. There are \(O(h)\) crossings and \(O(h)\) marks. Pairing and ordering the half-edges and specifying the marks costs at most \((C h)^{C h}\) choices for an absolute \(C\), even counting nonplanar encodings. For a fixed box axis, inverse crossings cancel. The integer \(x_i\) therefore determines its tangle. Any total of the same parity is realized by inserting a suitable signed twist, using cancelling pairs if needed to keep a marked box. The endpoint permutation and number of components stay fixed. The original total is bounded by the number of crossings in its strip.
+\end{proof}
+
+\subsection{The real rank of a trivalent template}
+\begin{lemma}\label{p:real}
+If \(r=6h-3\), then \(\operatorname{rank}_{\mathbb R} A\ge2h+1\).
+\end{lemma}
+\begin{proof}
+Equality in the valence count means that all vertices are trivalent. Shorten the two reverse visit blocks for each strip to a single pair of visits, as an operation on the abstract word. Write \(\alpha\) for partner exchange and \(\phi\) for cyclic advance on its \(2r\) positions. Smoothing sends a visit to the successor of its partner. Thus the cycles of \(\sigma=\phi\alpha\) describe the vertices. In a strip with blocks \(i_1,\ldots,i_m\) and \(i_m,\ldots,i_1\), the successor-of-partner rule gives one two-cycle between each adjacent pair of crossings. Shortening the strip deletes these \(m-1\) two-cycles and retains the two external connections. Hence the shortened word has exactly the suppressed vertices, including for even strips. No planar realization of the shortened word is required.
+
+Number the positions from 1 to \(2r\). There are \(r+1\) weak descents \(\sigma(j)\le j\). Every later visit is one, and among earlier visits only the partner of the last position gives a descent, by wraparound. A three-cycle contributes one descent if its cyclic order agrees with the traversal and two if reversed. Since \(r+1>2r/3\), a reversed vertex exists. Its three incident edges are distinct, since a loop at a trivalent vertex would leave the third edge a bridge.
+For such a cycle \((a,b,c)\) the successive pairs of positions
+\[
+  (\alpha c,a),\qquad(\alpha b,c),\qquad(\alpha a,b)
+\]
+occur in the indicated cyclic order. Their edge labels are therefore \(c,a,b,c,a,b\) when restricted to these six positions. All three chords interlace pairwise.
+
+Let \(u\) be the zero-one vector of these three edges. It is a cut, so \(Au\) is even by Lemma~\ref{p:kernel}. Yet \(u^{\mathsf T}Au=6\). There is a \(2h\)-row, \(2h\)-column minor \(B=A_{I,J}\) of odd determinant by the binary rank. If real rank were also \(2h\), the selected columns would span and
+\[
+ A=A_{*,J}B^{-1}A_{I,*}.
+\]
+Multiply by \(u^{\mathsf T}\) and \(u\), then by \(\det B\). The right side is divisible by four since both outside vectors are even and the adjugate is integral. The left side is six times an odd integer, a contradiction.
+\end{proof}
+
+\section{Counting twist vectors by polynomial constraints}
+We now fix one of the templates in Lemma~\ref{p:templates}. The argument extends the twist calculations in \cite[\texttt{JVP\_layer}, \S\S6--8]{snapshot} to all of its parity classes. Write \(V(x)\) for the Jones polynomial at a vector of signed crossing totals \(x\). In this section all differences in a coordinate have step two.
+
+\begin{lemma}[Expansion in twist boxes]\label{p:boxes}
+There are Laurent polynomials \(P_a\), allowing half-integer exponents, independent of \(x\), and an absolute \(C>0\) such that
+\begin{equation}\label{p:exp}
+ (1+t)^r V(x)=\sum_{a\in\{0,1\}^r}P_a(t)t^{a\cdot x},
+ \qquad \operatorname{supp} P_a\subset[-Ch,Ch].
+\end{equation}
+\end{lemma}
+\begin{proof}
+Use \(t=v^{-4}\), loop value \(\delta=-v^2-v^{-2}\) and the two-strand through and turnback diagrams \(I,e\), where \(e^2=\delta e\). The bracket with writhe normalization gives an antiparallel positive crossing the operator
+\[
+ -v^{-3}(v^{-1} I+ve)=-t I-v^{-2}e.
+\]
+Its eigenvalues on the two complementary idempotents \(I-e/\delta\) and \(e/\delta\) are respectively \(-t\) and \(1\). The negative crossing gives the inverse. The box of total \(x_i\) therefore has operator
+\[
+ (-t)^{x_i}(I-e/\delta)+e/\delta .
+\]
+The parity absorbs the sign into a fixed coefficient. Choose a summand at each box and expand the idempotents. Each term has at most \(r\) factors \(\delta^{-1}\). A closure of the chosen smoothings has \(O(r)\) circles, since each meets a box and there are only \(4r\) endpoints. Its bracket contributes \(\delta^{\#\text{circles}-1}\). Since \(1+t=-t^{1/2}\delta\), multiplication by \((1+t)^r\) clears all denominators. All remaining shifts have magnitude \(O(r)=O(h)\). Collecting choices gives \eqref{p:exp}.
+\end{proof}
+
+\begin{lemma}[The quadratic coefficient]\label{p:hess}
+On the parity lattice the function \(f_2(x)=[z^2]V(x)(e^z)\) is a polynomial of degree at most two with Hessian \(-3A/4\).
+\end{lemma}
+\begin{proof}
+For clarity, \(V(x)(e^z)\) means the substitution \(t=e^z\) in \(V(x)\).
+Use the skein relation in the form
+\[
+ V_+-V_-=(t^2-1)V_-+t(t^{1/2}-t^{-1/2})V_0.
+\]
+The coefficient factors on the right start with \(2z\) and \(z\). The link value at \(1\) is \((-2)^{c-1}\) for \(c\) components. Indeed crossing changes do not affect that value and one can change crossings to obtain an unlink. For a knot the first-order crossing difference vanishes, since \(2+(-2)=0\). Thus \(V_K'(1)=0\) by comparison with the unknot, and the constant term is one.
+
+Each additional marked crossing difference raises the order by at least one. Realize steps of two by switching a marked positive crossing to negative, starting at the larger total. Any required number of distinct positive crossings can be provided by inserting cancelling pairs. Third differences vanish, including repeated coordinate differences. For two marked crossings the quadratic coefficient of the mixed difference is
+\[
+ 4+2(-2)+2(-2)+(-2)^{c-1},
+\]
+where \(c\) counts the components after smoothing both. The first smoothing splits the knot. The second rejoins the pieces exactly for interlaced visits. Thus \(c=1\) for interlacing and \(c=3\) otherwise, giving \(-3\) and zero, respectively. Within one strip the marked visits are nested. Between strips their status is \(A_{ij}\). Subtracting the quadratic \(-3x^{\mathsf T}Ax/8\) leaves a function whose second differences all vanish, hence an affine function on the parity lattice. This proves the assertion.
+\end{proof}
+
+\subsection{The number of equations that must hold}
+Let
+\[
+ k=h+\mathbf 1_{\{r=6h-3\}}.
+\]
+A constraint on \(x\) will be described by equations with integer coefficient vectors. We need bounds on both their number and their rank.
+
+\begin{lemma}[Finite lists of equations]\label{p:equations}
+In the span problem, there is a list of \(O((L+h)3^r)\) affine equations such that every solution of \(\operatorname{span}V(x)\le L\) satisfies \(k\) linearly independent equations in the list. For \(V(x)=P\) the analogous list has size \(O(h4^r)\), uniformly in \(P\).
+\end{lemma}
+\begin{proof}
+First take a solution to the span problem. For every normal \(a-b\) with \(a,b\in\{0,1\}^r\) for which
+\[
+ |(a-b)\cdot x|\le L+r+2Ch ,
+\]
+record the equation \((a-b)\cdot X=(a-b)\cdot x\) in a variable \(X\). There are at most \(3^r\) different normals and \(O(L+h)\) integer right sides for each. Let \(E\) be the rational common kernel of the recorded normals.
+
+If \(u\in E\cap (2\mathbb Z)^r\), any monomials in \eqref{p:exp} that had the same exponent at \(x\) move together at \(x+u\). In particular, a group of summands with zero total coefficient remains zero. The surviving exponents lie in an interval of length at most \(L+r\), the span after multiplication by \((1+t)^r\). The inequality used to select the normals therefore connects every pair of surviving exponents, even after allowing the two shifts in \([-Ch,Ch]\). All surviving groups undergo one common translation. It follows that \(V(x+u)=t^j V(x)\) for some integer \(j\). Differentiation at \(1\) gives \(j=0\).
+
+For the fixed-polynomial problem the empty fiber needs no equations. Otherwise choose one solution \(x^*\) for this template and subtract the expansion at \(x^*\) from the one at \(X\). At a solution \(x\), group together the terms having the same exponent. Each group sums to zero. Coincidences between two variable terms have one of \(3^r\) normals and \(O(h)\) right sides. A coincidence between a variable and a fixed term has the form
+\[
+ a\cdot X=b\cdot x^*+j,\qquad |j|\le2Ch.
+\]
+There are at most \(4^r\) pairs and \(O(h)\) choices of \(j\), even allowing half-integer shifts. No equation is needed between two fixed terms. The even integral vectors in the common kernel \(E\) preserve all the original cancellations. Once more \(V(x+u)=V(x)\).
+
+In both cases even integral vectors span \(E\) over \(\mathbb Q\), by clearing denominators and doubling. Evaluating the second difference of \(f_2\) at \(x,x+u,x+w,x+u+w\) for two such vectors gives \(u^{\mathsf T}Aw=0\) by Lemma~\ref{p:hess}. Hence the real span of \(E\) is totally isotropic for \(A\), meaning that the bilinear form vanishes on every pair of its vectors. If \(E\) has codimension \(j\), a basis starting with \(E\) gives a zero upper left block of size \(r-j\). The first \(r-j\) columns have rank at most \(j\), and the remaining \(j\) columns add at most \(j\). Thus \(\operatorname{rank}_{\mathbb R} A\le2j\). The binary rank already gives \(j\ge h\) by an odd minor. Lemma~\ref{p:real} gives \(j\ge h+1\) when \(r=6h-3\).
+\end{proof}
+
+\subsection{Upper bounds for the two numerators}
+For a list of size \(M\) we may choose \(k\) independent equations in at most \(M^k\) ways. Given a choice, determine \(k\) pivot variables from the other \(r-k\) totals. The number of integral assignments in \([-N,N]^r\) is at most \((2N+1)^{r-k}\). We overcount by ignoring parity restrictions and repetitions of knot types.
+
+For every \(1\le h\le g\) we have
+\[
+ r-k\le 5h-4,\qquad rk\le 6g^2+O(g),\qquad k\le g+1 .
+\]
+Indeed for \(r<6h-3\) the first inequality uses \(r\le6h-4\), and at equality in the chain bound we have the extra equation. In the span count, \((L+h)^k\le (g+1)^{g+1}(1+L)^{g+1}\). Multiplying by the template bound, summing over \(h\), and including the single genus-zero type therefore gives
+\begin{align*}
+ \#\{K\in\mathcal K(N,g):\operatorname{span}V_K\le L\}
+  &\le C_3(g)(1+L)^{g+1}N^{5g-4},\\
+ \#\{K\in\mathcal K(N,g):V_K=P\}
+  &\le C_4(g)N^{5g-4},\\
+ C_b(g)&=\exp\!\big(6g^2\log b+O(g\log(g+1))\big).
+\end{align*}
+The implied constants are independent of \(N,L,P\) and \(g\). In the first line the factor \(3^{rk}\) supplies the quadratic exponential term. In the second line it is \(4^{rk}\).
+
+\section{A lower bound for the number of distinct types}\label{p:population}
+\begin{lemma}\label{p:lower}
+With \(s=6g-3\), for \(N\ge24g\) one has
+\[
+ |\mathcal K(N,g)|\ \ge\ \frac{1}{s!}\left(\frac{N}{4s}\right)^s .
+\]
+\end{lemma}
+\begin{proof}
+We use two results on alternating generators and make their role explicit. By Stoimenow \cite[\S3.1, Definition~5.1 and Theorem~7.1]{p:generators}, at one component and Euler characteristic \(1-2g\) a prime reduced alternating maximal generator exists. It has \(s=6g-3\) classes of crossings with identical interlacement columns, each of size one or two. In the genus-one exception we can take the three-crossing trefoil. The class description for knot diagrams and its relation to reverse clasps is given in \cite[\S2.7]{p:flypes}. We also use the primality criterion and the flyping theorem for reduced alternating diagrams as stated in \cite[Theorems~2.1 and~2.5]{p:flypes}.
+
+Choose one crossing in each class. In class \(i\) insert \(j_i\) antiparallel full twists at this crossing in the alternating sense, independently for
+\[
+ 0\le j_i\le\left\lfloor N/(4s)\right\rfloor .
+\]
+The old crossing becomes an odd strip, so the end pairing and alternation persist. Each insertion repeats a column and its row without producing interlacements among the copies. Thus the binary rank stays \(2g\) and the diagram genus stays \(g\). Distinct old columns remain distinct by restricting to the old representatives. The new class sizes are exactly \(b_i+2j_i\), with \(b_i\) the original sizes. The crossing number of the resulting diagram is at most \(2s+N/2\le N\).
+
+Here is why the reduced prime diagram condition persists. Splitting a traversal at a proper diagrammatic connected sum disconnects the interlacement graph. Conversely, fix a connected component of this graph in a disconnected diagram. A chord outside it has both ends in one cyclic gap of its visits. Otherwise the two intervals between those ends would partition the component into nonempty families with no interlacements between them. A nonempty such gap gives a paired interval. Its arc and the complementary arc have disjoint interiors on the sphere, and thickening the former and filling the regions away from the latter exhibits a diagrammatic summand. The original prime reduced diagram thus has connected interlacement. Repeating nonisolated vertices with the same neighbors preserves connectedness and creates no nugatory crossings. The resulting alternating diagrams are prime and reduced.
+
+Flyping preserves the class size multiset, and reduced alternating diagrams of one prime knot are related by flypes and diagram equivalences. Therefore any one knot type in this construction has just one multiset. Assigning its sizes to the original ordered classes gives at most \(s!\) possibilities, each determining all \(j_i\). The number of vectors divided by \(s!\) gives the claimed lower bound.
+\end{proof}
+
+\begin{proof}[Conclusion of Theorem~\ref{p:bounds}]
+The factor \((4s)^s s!\) is \(\exp(O(g\log(g+1)))\), and the difference between the denominator and numerator powers of \(N\) is
+\[
+ (6g-3)-(5g-4)=g+1.
+\]
+Divide the two numerator estimates by Lemma~\ref{p:lower}. This proves both inequalities with the asserted uniformity.
+\end{proof}
+
+\minor{We now return to individual diagrams. The next tests impose explicit combinatorial hypotheses and use the polynomial of the given knot. The probability estimates above are independent of these tests.}
+
+
+\section{Matched diagrams and a one-sided divisibility test}
+\label{ps:matched}
+
+Two facts about a matched diagram will be useful. Its Jones polynomial
+is a sum over ranks of binary submatrices, and each column describes a
+path in a tree. We derive both facts using the model of
+\cite[\texttt{JVP\_Fourier\_central}, \S\S 2--3, and
+\texttt{JVP\_writhe}, \S\S 5--6]{snapshot}.
+
+\subsection{The model and its state sum}
+
+On a circle in the sphere put two families of chords, indexed by $X$
+and $Y$, with all endpoints distinct. Draw the families in opposite
+disks bounded by the circle, with disjoint interiors within each
+family. In a strip along each chord bring the endpoint arcs together,
+insert an even antiparallel twist box and return to the circle.
+Even length preserves the endpoint connections, so this gives a knot.
+Write $x_i$ and $y_j$ for the respective signed crossing totals.
+The binary matrix $B$ has $B_{ij}=1$ exactly when the endpoints of
+row $i$ and column $j$ alternate. Put
+\[
+ N_j=\{i\in X:B_{ij}=1\},\qquad
+ a_i=\sum_{j:\,i\in N_j}y_j,\qquad
+ u_{ik}=\sum_{j:\,i,k\in N_j}y_j\quad(i\ne k).
+\]
+We assume throughout that the model is \emph{nonempty and reduced}.
+There is at least one interlacing pair, all weights are nonzero even
+integers, the rows are nonzero and distinct, and the columns are
+nonzero and distinct. No connectivity assumption is needed.
+
+Set $d(t)=\delta^{-2}=t/(1+t)^2$. For a list $x$ indexed by $X$ let
+\[
+ w_S(x)=\prod_{i\in S}(1-t^{x_i})\prod_{i\in X\setminus S}t^{x_i}
+ \qquad (S\subseteq X),
+\]
+and use the same notation for any other list. The weights sum to one.
+It is useful to allow an independent variable $d$ in the column sum.
+Write $r(S,T)=\operatorname{rank}_{\mathbb F_2} B_{S,T}$ and put
+\[
+ F_S(t,d)=\sum_{T\subseteq Y}w_T(y)d^{r(S,T)}.
+\]
+
+\begin{lemma}\label{ps:states}
+The Jones polynomial and its normalized difference from one satisfy
+\begin{align}
+ V(t)&=\sum_{S\subseteq X}w_S(x)F_S(t,d(t)),\label{ps:sum}\\
+ G(t):=\frac{V(t)-1}{1-d(t)}
+ &=-\sum_{\ell\ge1} d(t)^{\ell-1}P_\ell(t),\qquad
+ P_\ell(t)=\sum_{r(S,T)\ge\ell}w_S(x)w_T(y).\label{ps:G}
+\end{align}
+For fixed $S$, columns with the same nonzero restriction to $S$ can be
+replaced by one column with their total weight. Zero restrictions and
+types of total weight zero can be discarded. These rules preserve the
+sum for each rank separately.
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{p:boxes} the normalized operator of a box of even
+signed length $b$ is $t^b I+(1-t^b)e/\delta$, with $e$ the turnback.
+Choosing the second term on $S\cup T$ reconnects the corresponding
+visits by oriented smoothing. The binary adjacency matrix of the
+selected chords has off-diagonal blocks $B_{S,T}$ and $B_{S,T}^{\mathsf T}$
+and zero diagonal blocks. Its rank is $2r(S,T)$.
+By Lemma~\ref{p:kernel} the circle count is one plus its nullity.
+The extra circles supply $\delta^{|S|+|T|-2r(S,T)}$. Cancelling the
+turnback denominators leaves $d(t)^{r(S,T)}$, proving \eqref{ps:sum}.
+Subtract the sum of all weights and use
+$(d^r-1)/(1-d)=-\sum_{b=0}^{r-1}d^b$ to get \eqref{ps:G}.
+
+For a group of equal restricted columns of total weight $b$, the
+weight of choosing none is $t^b$ and the sum for all nonempty choices
+is $1-t^b$. Each nonempty choice has the same effect on rank.
+For zero restrictions both choices give the same rank.
+\end{proof}
+
+The same reductions apply to rows by transposition. In particular
+the polynomial is unchanged by merging equal neighborhoods, removing
+zero weights and deleting isolated chords. The sum factors over
+components since ranks add. Each factor is the Jones polynomial of
+the matched knot obtained by keeping that component. If the product
+is one, each factor is a Laurent unit and hence is one by the
+normalizations at $1$ of its value and first derivative. Thus the
+tests may be applied to a single reduced component, with the sides
+interchanged or all signs reversed if convenient. Reversing all
+signs replaces $t$ by $t^{-1}$ in \eqref{ps:sum}.
+
+\begin{lemma}[Path recovery]\label{ps:path}
+If all $a_i$ and $u_{ik}$ vanish, then every $y_j$ vanishes.
+The same implication holds modulo any positive integer.
+\end{lemma}
+
+\begin{proof}
+Realize the row chords as straight segments in a round disk. Each
+successive segment splits one region in two, so the dual graph of
+the regions is a tree with one edge per row. To read a column, draw
+the segment between its endpoints in this same disk. It crosses
+exactly the rows in $N_j$, once each. Hence $N_j$ is the edge set of
+a simple path. Among columns with nonzero weight in the coefficient
+ring choose a longest path. A path containing its first and last
+edges contains the entire path. By maximality and distinctness the
+only nonzero contribution to the corresponding $u_{ik}$ is the
+chosen weight. For a path of length one use $a_i$ instead. This
+argument uses no division.
+\end{proof}
+
+\subsection{Low orders and two selected rows}
+
+All series below are in a variable $h$, with $t=\xi e^h$ for a
+specified phase $\xi$. At $\xi=1$ each selected box costs at least
+one power of $h$. Thus $P_\ell(e^h)=O(h^{2\ell})$, and only interlacing
+singleton pairs contribute to order two in $V-1$. In particular
+\begin{equation}\label{ps:trace}
+ [h^2]V(e^h)=-\frac34\sum_{i\in X}x_i a_i .
+\end{equation}
+For a single row $F_{\{i\}}=d+(1-d)t^{a_i}$. For two rows $i,k$ put
+$u=u_{ik}$. The totals of the three possible nonzero column types are
+\begin{equation}\label{ps:types}
+ b_1=a_i-u,\qquad b_2=a_k-u,\qquad b_3=u .
+\end{equation}
+Write $q_j=t^{b_j}$. The rank-zero weight is $q_1q_2q_3$, and the
+rank-one weight is $\sum_{j<l}q_jq_l-3q_1q_2q_3$, by choosing exactly
+one type. The remaining weight has rank two. Consequently
+\begin{equation}\label{ps:phasepair}
+ \frac{F_{\{i,k\}}-1}{1-d}=(p-1)+d(p-1)^2
+ \quad\text{if }t^{a_i}=t^{a_k}=1,\quad p=t^{-u},
+\end{equation}
+since then $(q_1,q_2,q_3)=(p,p,p^{-1})$.
+
+More generally, for fixed selected rows let $b_\alpha$ be the totals
+of the distinct nonzero restricted types. If $\xi^{b_\alpha}=1$
+for each type, the weight of rank at least $\ell$ in the column sum
+is $O(h^\ell)$. The quadratic coefficient of the weight of rank at
+least two is
+\begin{equation}\label{ps:pairs}
+ \sum_{\alpha<\beta} b_\alpha b_\beta
+ =\frac12\left(\left(\sum_\alpha b_\alpha\right)^2
+                    -\sum_\alpha b_\alpha^2\right).
+\end{equation}
+Indeed two distinct nonzero binary vectors are independent, and each
+selected type contributes $-b_\alpha h+O(h^2)$. For \eqref{ps:types}
+this sum equals $a_i a_k-u^2$.
+
+\begin{theorem}[One-sided divisibility]\label{ps:gcd}
+Suppose all rows have $x_i>0$ and $m=\gcd_{i\in X}x_i>2$. Then
+$V\ne1$. The column weights may have either sign and need not be
+assumed divisible by $m$.
+\end{theorem}
+
+\begin{proof}
+Suppose $V=1$, so $\sum_i x_i a_i=0$ by \eqref{ps:trace}.
+Put $\zeta=\exp(2\pi\mathrm i/m)$ and $t=\zeta e^h$. Since $m$ is
+even and at least four,
+\[
+ D=d(\zeta)=\frac1{4\cos^2(\pi/m)}\in(1/4,1/2].
+\]
+Every selected row contributes $-x_i h+O(h^2)$. The linear coefficient
+of $G$ is therefore $\sum_i x_i(1-\zeta^{a_i})$. Taking real parts
+shows $\zeta^{a_i}=1$ for every row. Singleton rows now contribute
+$-\sum_i x_i a_i=0$ to the quadratic coefficient. The remaining
+quadratic equation from \eqref{ps:phasepair} is
+\[
+ 0=\sum_{i<k}x_i x_k
+ \bigl((1-2D)(p_{ik}-1)+D(p_{ik}^2-1)\bigr),
+ \qquad p_{ik}=\zeta^{-u_{ik}}.
+\]
+For $m\ge6$ both coefficients inside the parentheses are positive.
+All real parts are nonpositive and the first term forces $p_{ik}=1$.
+
+For $m=4$ all weights have real series because the exponents are
+even. Here $d(\mathrm i e^h)=1/2-\mathrm i h/2+O(h^2)$.
+The singleton quotients $(F_{\{i\}}-1)/(1-d)$ are independent of $d$,
+and three or more selected rows have real coefficient at order three.
+Thus the imaginary cubic coefficient of $G$, divided by $-1/2$, is
+exactly $\sum_{i<k}x_i x_k(p_{ik}-1)^2$, by differentiation of
+\eqref{ps:phasepair} in $d$. Since $p_{ik}=\pm1$, this again forces
+$p_{ik}=1$.
+
+Lemma~\ref{ps:path} modulo $m$ now gives $m\mid y_j$ for every $j$.
+The two phases $1,\zeta$ therefore give identical series for every
+$P_\ell$. Subtracting the fourth coefficients of \eqref{ps:G} at
+the two phases gives $(D-1/4)[h^4]P_2(e^h)=0$.
+Only two selected rows and two selected columns can contribute.
+By \eqref{ps:pairs} and the vanishing of $\sum_i x_i a_i$,
+\begin{align*}
+ 0=[h^4]P_2(e^h)
+ &=\sum_{i<k} x_i x_k(a_i a_k-u_{ik}^2)\\
+ &=-\tfrac12\sum_i x_i^2a_i^2-\sum_{i<k}x_i x_k u_{ik}^2 .
+\end{align*}
+Positivity of the rows forces all $a_i,u_{ik}$ to vanish. This
+contradicts Lemma~\ref{ps:path} over the integers.
+\end{proof}
+
+The last comparison uses the two-phase argument of
+\cite[\texttt{JVP\_detection\_bounds}, \S 4]{snapshot}.
+The first steps recover divisibility on the other
+side from the assumed polynomial identity.
+
+\section{Rows of weight two modulo four}
+\label{ps:exceptional}
+
+Write
+\[
+ E=\{R\in X:x_R\equiv2\pmod4\},\qquad O=X\setminus E .
+\]
+We call the rows in $E$ exceptional and those in $O$ ordinary. The
+following criterion allows exceptional rows of either sign.
+
+\begin{theorem}\label{ps:exceptions}
+Assume $|N_j\cap E|\le1$ for every column and $x_i>0$ for $i\in O$.
+Set $A=\sum_{R\in E}a_R$. If
+\[
+ \sum_{i\in I}x_i\ne -A\qquad
+ \text{for every nonempty }I\subseteq O,
+\]
+then $V\ne1$. In particular the subset condition holds if $A\ge0$.
+\end{theorem}
+
+We give two preliminary observations. The first expresses the column
+sum by assigning labels to selected rows. The second will control the
+effect of a selected exceptional row on a pair of ordinary rows.
+
+\begin{lemma}[Binary labels]\label{ps:labels}
+For $L\subseteq X$ assign independent uniform labels $U_i\in\mathbb F_2^b$
+to $i\in L$, with $b\ge1$, and put $U_i=0$ elsewhere. Then
+\[
+ F_L(t,2^{-b})=\mathbb E\prod_{j:\,\sum_{i\in N_j}U_i\ne0}t^{y_j}.
+\]
+In particular $F_L(\mathrm i,1/2)$ equals one if $4\mid a_i$ for
+all $i\in L$, and equals zero otherwise.
+\end{lemma}
+
+\begin{proof}
+For a given $T$ the probability that all column sums on $T$ are zero
+is $2^{-b r(L,T)}$, one independent linear system for each bit.
+Summing $w_T(y)$ over subsets of the columns with zero sum gives the
+product in the formula. With one bit and $t=\mathrm i$ this product
+is $(-1)^{\sum_{i\in L}U_i a_i/2}$. Averaging each bit proves the
+assertion.
+\end{proof}
+
+\begin{lemma}[Three rows on a path]\label{ps:triple}
+Take $i,k\in O$ distinct and put
+\[
+ v_R=\sum_{j:\,R,i,k\in N_j}y_j\qquad (R\in E).
+\]
+Work over the integers or modulo four. Suppose $a_R=u_{Ri}=u_{Rk}=0$
+for every $R\in E$, and $|N_j\cap E|\le1$. Then at most one $v_R$
+is nonzero. If there is such an $R$, every column through $i,k$
+contains $R$, and $v_R=u_{ik}$.
+\end{lemma}
+
+\begin{proof}
+For the restriction to $\{R,i,k\}$, denote a type by the letters of
+its support. The totals on $R,Ri,Rk,Rik$, respectively, are
+\[
+ a_R-u_{Ri}-u_{Rk}+v_R,\quad u_{Ri}-v_R,\quad u_{Rk}-v_R,\quad v_R.
+\]
+They reduce to $(v_R,-v_R,-v_R,v_R)$. If $v_R\ne0$ then each type
+occurs, in particular a path containing all three edges of the dual
+tree of Lemma~\ref{ps:path}. On that path $i$ cannot be between $R$
+and $k$, since a path through $R,k$ avoiding $i$ exists. Likewise
+$k$ cannot be between $R$ and $i$. Hence $R$ lies between $i$ and
+$k$, forcing every path through $i,k$ to contain $R$. This gives
+the equality and excludes a second exceptional row by disjointness.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{ps:exceptions}]
+Suppose $V=1$. Throughout this proof put $t=\mathrm i e^h$ and
+$D=1/2$. We have $d(t)=D-\mathrm i h/2+O(h^2)$. Every weight has a
+real series since all twists are even. Write
+\[
+ \mathcal I_n(f)=\frac{\operatorname{Im}([h^n]f)}{-1/2}.
+\]
+If $f(h,d)$ has real series coefficients near $(0,D)$, then
+$\mathcal I_{n+1}(h^n f(h,d(t)))=\partial_d f(0,D)$.
+We shall use this rule on terms of known order. For a fixed row set
+$L$ let
+\[
+ H_L(t,d)=\frac{F_L(t,d)-1}{1-d}.
+\]
+This is a polynomial in $d$ by the same geometric sum as in
+\eqref{ps:G}. When $F_L(\mathrm i,D)=1$ we have
+\begin{equation}\label{ps:Hder}
+ \partial_d H_L(\mathrm i,D)=2\partial_d F_L(\mathrm i,D).
+\end{equation}
+For $S\subseteq E$ abbreviate $\omega_S=w_S(x_E)$, taking the
+products only over exceptional rows. For fixed ordinary selection
+$I\subseteq O$ the contribution to $G$ is
+\[
+ w_I(x_O)\sum_{S\subseteq E}\omega_S H_{S\cup I}(t,d(t)).
+\]
+The sum over $S$ is a signed average. At $h=0$ the factors for
+including and omitting $R$ are $2$ and $-1$, respectively, so
+$\sum_S\omega_S(0)=1$ and $\sum_{S\ni R}\omega_S(0)=2$.
+Each selected ordinary row supplies $-x_i h+O(h^2)$.
+
+\smallskip
+\noindent\emph{Linear terms.}
+First work with $V$. When $I=\varnothing$, disjointness makes the
+nonzero column types single exceptional rows. Rank adds across them,
+so the averaged column sum is
+\begin{equation}\label{ps:product}
+ \sum_{S\subseteq E}\omega_S F_S(t,d)
+ =\prod_{R\in E}\bigl(1+(1-t^{x_R})(1-d)(t^{a_R}-1)\bigr).
+\end{equation}
+At $(t,d)=(\mathrm i,D)$ its value must be one, as all nonempty
+ordinary selections vanish there. For $a_R\equiv2\pmod4$ the factor
+at $t=\mathrm i$ is $4d-3$, whose derivative divided by its value at
+$D$ is $-4$. For $4\mid a_R$ the factor is identically one there
+as a function of $d$. The omitted ordinary factors are real, and any
+nonempty ordinary selection has real linear coefficient. Thus
+$\mathcal I_1(V)=-4\#\{R:4\nmid a_R\}=0$.
+
+Now every exceptional factor in \eqref{ps:product} starts with
+$1+a_R h$. The weight for omitting all ordinary rows starts with
+$1+h\sum_{i\in O}x_i$. By Lemma~\ref{ps:labels} selecting just one
+ordinary row $i$ contributes $-x_i$ to the linear coefficient if
+$4\mid a_i$, and zero otherwise. It follows that
+\[
+ 0=[h]V=A+\sum_{i\in O:\,4\nmid a_i}x_i .
+\]
+The subset hypothesis makes the last index set empty. We conclude
+that $4\mid a_i$ for every row and $A=0$. We have yet to show that
+the individual exceptional totals vanish.
+
+\smallskip
+\noindent\emph{Quadratic terms.}
+Fix one ordinary row $i$ and $S\subseteq E$. Let
+$l=\#\{R\in S:4\nmid u_{Ri}\}$. We claim
+\begin{equation}\label{ps:one}
+ F_{S\cup\{i\}}(\mathrm i,d)=d+(1-d)(4d-1)^l .
+\end{equation}
+Indeed, for each $R\in S$ the types $R,Ri$ have totals
+$a_R-u_{Ri},u_{Ri}$. The remaining type $i$ has total
+$a_i-\sum_{R\in S}u_{Ri}$. At $t=\mathrm i$ each counted $R$ has
+both phases $-1$, each other $R$ has both phases $1$, and the type
+$i$ has phase $(-1)^l$. Take $d=2^{-b}$ in Lemma~\ref{ps:labels}.
+Conditional on $U_i=0$ the phases cancel in pairs. Conditional on
+$U_i\ne0$, a counted pair contributes $-1$ precisely when $U_R=0$
+or $U_R=U_i$, with total probability $2d$. Its mean is $1-4d$.
+Conditional independence and the phase $(-1)^l$ of type $i$ give
+$(4d-1)^l$. Averaging over $U_i$ proves \eqref{ps:one} for infinitely
+many $d$, hence identically.
+
+At $D$ the derivative of \eqref{ps:one} is $2l$, so the derivative
+of $H_{S\cup\{i\}}$ is $4l$ by \eqref{ps:Hder}. In the
+exceptional-only contribution all restricted totals are multiples
+of four. Its rank at least two weight is $O(h^2)$, so by
+\eqref{ps:G} its first possible imaginary term is cubic. Two or more
+ordinary rows also give no imaginary quadratic term. Averaging $l$
+therefore gives
+\[
+ 0=\mathcal I_2(G)
+   =-8\sum_{i\in O}x_i\,\#\{R\in E:4\nmid u_{Ri}\}.
+\]
+This proves $4\mid u_{Ri}$ for every mixed pair.
+
+\smallskip
+\noindent\emph{Cubic terms.}
+For one ordinary row all the totals used in \eqref{ps:one} are now
+divisible by four. Rank at least two requires two selected types as
+well as the ordinary row, so this part of $P_2$ is $O(h^3)$.
+The same bound holds for every higher rank in this part. Hence it
+contributes nothing to $\mathcal I_3(G)$. Three or more ordinary
+rows also contribute nothing at this order.
+
+With no ordinary rows, the rank at least $\ell$ weight is $O(h^\ell)$.
+For a fixed $S$ the quadratic coefficient at rank at least two is
+$\sum_{R<R',\,R,R'\in S}a_Ra_{R'}$ by \eqref{ps:pairs}. Since the
+total weight of choosing both $R,R'$ at zero is $4$, the term
+$-dP_2$ gives $-4\sum_{R<R'}a_Ra_{R'}$ in $\mathcal I_3(G)$.
+
+It remains to compute the contribution with two ordinary rows $i,k$.
+Put $u=u_{ik}$ and apply Lemma~\ref{ps:triple} modulo four.
+For fixed $S$, the types involving each $R\in S$ have totals
+$(v_R,-v_R,-v_R,v_R)$ modulo four. The types $i,k,ik$ have totals
+congruent to
+\[
+ -u+\sum_{R\in S}v_R,\qquad -u+\sum_{R\in S}v_R,\qquad
+ u-\sum_{R\in S}v_R
+ \pmod4 .
+\]
+This follows by subtracting the contributions involving selected
+exceptional rows from \eqref{ps:types}. Types of phase one disappear
+at $h=0$. If $4\mid u$, all types disappear and the $d$ derivative
+of $F$ vanishes. If $4\nmid u$, there are two possibilities.
+\begin{itemize}[leftmargin=*]
+\item When $S$ contains no row with $v_R\ne0$ modulo four, the
+three types $i,k,ik$ all have phase $-1$. By \eqref{ps:phasepair}
+their column sum is $-1+6d-4d^2$, with derivative $2$ at $D$.
+\item When $S$ contains the unique such row, $v_R=u$ modulo four.
+Only $R,Ri,Rk,Rik$ remain, all with phase $-1$. Their four vectors
+sum to zero and any three are independent. For instance, the first
+three span the coordinate vectors, and the fourth is their sum.
+Each selected type has weight $2$ and each omitted type has weight
+$-1$. The ranks for subset sizes $0,1,2,3,4$ are $0,1,2,3,3$.
+The column sum is consequently
+\[
+ 1-8d+24d^2+(-32+16)d^3,
+\]
+with derivative $4$ at $D$.
+\end{itemize}
+Thus the averaged derivative of $F$ for $4\nmid u$ is $2$ if no
+such $R$ exists and $2\cdot4-2=6$ if it does. By \eqref{ps:Hder}
+the corresponding derivative of $H$ is $c_{ik}=4$ or $12$. Combining
+all contributions gives
+\begin{align*}
+ 0=\mathcal I_3(G)
+ &=-4\sum_{R<R'}a_R a_{R'}
+    +\sum_{\substack{i<k\text{ in }O\\4\nmid u_{ik}}}c_{ik}x_i x_k\\
+ &=2\sum_{R\in E}a_R^2
+    +\sum_{\substack{i<k\text{ in }O\\4\nmid u_{ik}}}c_{ik}x_i x_k ,
+\end{align*}
+where $A=0$ gives the second line. Hence every $a_R=0$ integrally
+and every ordinary overlap is divisible by four. Exceptional pairs
+have zero overlap by hypothesis. Lemma~\ref{ps:path} modulo four
+now gives $4\mid y_j$ for every column.
+
+\smallskip
+\noindent\emph{Fourth order.}
+Every selected column now contributes $O(h)$. For an exceptional-only
+selection, every restricted type has total zero, so its contribution
+to each positive rank vanishes identically after summation. Thus
+$P_2=O(h^3)$ and $P_\ell=O(h^{\ell+1})$ for $\ell\ge3$.
+As $P_1$ is real, \eqref{ps:G} gives
+$0=\mathcal I_4(G)=-[h^3]P_2$.
+
+Only one ordinary row $i$ can occur at this order of $P_2$.
+For fixed $S$, the restricted totals are
+$-u_{Ri},u_{Ri}$ for each $R\in S$, together with the single total
+$a_i-\sum_{R\in S}u_{Ri}$ on type $i$. Opposite pairs cancel in
+all cross products with other types. Formula \eqref{ps:pairs}
+therefore gives $-\sum_{R\in S}u_{Ri}^2$. Multiplication by $-x_i$
+and averaging yields
+\[
+ 0=[h^3]P_2=2\sum_{i\in O}\sum_{R\in E}x_i u_{Ri}^2 .
+\]
+All mixed overlaps vanish integrally.
+
+\smallskip
+\noindent\emph{Fifth order.}
+With just one ordinary row the only possibly nonzero restricted
+total is now that of type $i$. Hence at least two ordinary rows are
+required for any rank at least two. We have $P_2=O(h^4)$ and
+$P_\ell=O(h^{\ell+2})$ for $\ell\ge3$. This time
+$0=\mathcal I_5(G)=-[h^4]P_2$.
+
+Fix two ordinary rows $i,k$ and apply Lemma~\ref{ps:triple} over the
+integers. Put $u=u_{ik}$ and $v=\sum_{R\in S}v_R$, which is either
+zero or $u$. The types $i,k,ik$ have totals
+\[
+ a_i-(u-v),\qquad a_k-(u-v),\qquad u-v.
+\]
+The remaining nonzero totals, if present, are $v,-v,-v,v$.
+They have sum zero and sum of squares $4v^2$. Formula
+\eqref{ps:pairs} now gives
+\[
+ a_i a_k-(u-v)^2-2v^2 .
+\]
+If there is an exceptional row with $v_R\ne0$, including it changes
+the value from $a_i a_k-u^2$ to $a_i a_k-2u^2$. Its signed inclusion
+weight is $2$, so the average becomes $a_i a_k-3u^2$. Otherwise the
+average remains $a_i a_k-u^2$. Write $\eta_{ik}=3$ or $1$ accordingly.
+Since $\sum_{i\in O}x_i a_i=0$ by \eqref{ps:trace} and $a_R=0$,
+\begin{align*}
+ 0=[h^4]P_2
+ &=\sum_{i<k\text{ in }O}x_i x_k(a_i a_k-\eta_{ik}u_{ik}^2)\\
+ &=-\tfrac12\sum_{i\in O}x_i^2 a_i^2
+     -\sum_{i<k\text{ in }O}\eta_{ik}x_i x_k u_{ik}^2 .
+\end{align*}
+This forces the remaining totals and overlaps to vanish. All
+$a_i,u_{ik}$ are now zero, including when $O$ has fewer than two
+elements. Lemma~\ref{ps:path} contradicts the nonempty reduced model.
+\end{proof}
+
+\section{Separation of signed subset sums}
+\label{ps:separation}
+
+Here the signs on both sides are unrestricted. Keep the row monomials
+independent for the moment. For $A\subseteq X$ write
+$z_A=\prod_{i\in A}z_i$, $s_A=\sum_{i\in A}x_i$. Define rational
+functions $C_A(t)$ by the multilinear identity
+\begin{equation}\label{ps:independent}
+ \sum_{A\subseteq X} C_A(t)z_A
+ =\sum_{S,T}\left(\prod_{i\in S}(1-z_i)\prod_{i\notin S}z_i\right)
+ w_T(y)\bigl(d(t)^{r(S,T)}-1\bigr).
+\end{equation}
+Thus $V(t)-1=\sum_A C_A(t)t^{s_A}$. Let
+\[
+ R=\operatorname{rank}_{\mathbb F_2}B,\qquad
+ m=\gcd_{j\in Y}|y_j|,\qquad
+ H=\sum_{T\text{ a column basis of }B}\ \prod_{j\in T} y_j .
+\]
+Below $[\mathcal P]$ is one for a true assertion $\mathcal P$ and zero
+otherwise. Put
+\begin{equation}\label{ps:width}
+ W=\sum_{j\in Y}|y_j|+R-1-m-[H=0].
+\end{equation}
+Join two row subsets $A,A'$ when $|s_A-s_{A'}|\le W$ and call the
+connected components of this graph \emph{clusters}. In particular a
+chain of close sums may join two sums farther apart than $W$.
+
+Define two multilinear polynomials by
+\begin{align}
+ M(z)&=\tfrac34\sum_j y_j(1-z_{N_j}),\label{ps:M}\\
+ Q(z)&=\tfrac1{16}\sum_{j,k} y_jy_k
+ \bigl(9-9z_{N_j}-9z_{N_k}
+       +3z_{N_j\triangle N_k}+6z_{N_j\cup N_k}\bigr).\label{ps:Q}
+\end{align}
+The second sum is over ordered pairs, including the diagonal.
+Write $M_A,Q_A$ for the respective coefficients of $z_A$.
+
+\begin{theorem}[Signed separation]\label{ps:signed}
+If $V=1$, every cluster $\mathcal D$ satisfies
+\begin{equation}\label{ps:cluster}
+ \sum_{A\in\mathcal D} C_A(t)t^{s_A}=0 .
+\end{equation}
+In particular, writing $\overline P=X\setminus P$, one must have
+\begin{align}
+ H\sum_{A\in\mathcal D}\sum_{P\subseteq A}(-1)^{|A|-|P|}
+ [\operatorname{rank}_{\mathbb F_2} B_{\overline P,Y}=R]&=0,
+ \label{ps:pole}\\
+ \sum_{A\in\mathcal D}M_A=0,\qquad
+ \sum_{A\in\mathcal D}(Q_A+2s_A M_A)&=0.\label{ps:jets}
+\end{align}
+\end{theorem}
+
+\begin{proof}
+\emph{A common support interval.}
+Multiply \eqref{ps:independent} by
+\[
+ D(t)=\frac{(1+t)^{R+1}}{(1+t+t^2)(1-t^m)} .
+\]
+For $r=r(S,T)>0$, using $d-1=-(1+t+t^2)/(1+t)^2$ gives
+\begin{equation}\label{ps:clear}
+ D(t)w_T(y)(d^r-1)
+ =-\frac{w_T(y)}{1-t^m}
+     \sum_{b=0}^{r-1}t^b(1+t)^{R-1-2b}.
+\end{equation}
+Here $T$ is nonempty. Each selected column supplies a Laurent factor
+$1-t^{y_j}$ divisible by $1-t^m$, also for negative $y_j$.
+After division at least $|T|-1$ factors $1+t$ remain since all $y_j$
+are even. Thus each summand is Laurent, as
+$R+|T|-2-2b\ge0$ for $b\le r-1$.
+
+Set $L_-=\sum_{y_j<0}y_j$ and $L_+=\sum_{y_j>0}y_j$. The exponents
+of $w_T(y)$ lie in $[L_-,L_+]$. Division by $1-t^m$ preserves the
+lowest exponent and reduces the highest by $m$. Multiplication by
+$t^b(1+t)^{R-1-2b}$ then increases the lowest by $b$ and changes
+the highest by $R-1-b$. These endpoint rules also hold for negative
+powers of $1+t$ when the quotient is Laurent, by multiplying back.
+Hence each $D C_A$ has support in $[L_-,L_++R-1-m]$.
+
+\smallskip
+\noindent\emph{The coefficient at the largest possible pole.}
+At $t=-e^h$ we have
+\[
+ w_T(y)=(-h)^{|T|}\prod_{j\in T}y_j+O(h^{|T|+1}),
+ \qquad d(t)=-h^{-2}+O(1).
+\]
+Since $2r-|T|\le r\le R$, a term at $h^{-R}$ requires $|T|=r=R$.
+These $T$ are bases of the full column space whose projections on
+$S$ still have rank $R$. If $B_{S,Y}$ has rank $R$, projection is
+injective on that column space and every basis qualifies. Otherwise
+none does. The two leading signs $(-1)^R$ cancel. For
+$P=X\setminus S$ the row coefficient of $z_A$ is zero unless
+$P\subseteq A$, when it is $(-1)^{|A|-|P|}$. We obtain
+\begin{equation}\label{ps:polecoeff}
+ [h^{-R}]C_A(-e^h)=H\sum_{P\subseteq A}(-1)^{|A|-|P|}
+ [\operatorname{rank}_{\mathbb F_2} B_{\overline P,Y}=R].
+\end{equation}
+At $-1$ the multiplier $D$ has a zero of order $R$ because $m$ is
+even and $1-t^m$ has a simple zero there. When $H=0$, every $D C_A$
+therefore vanishes at $-1$. Dividing all of them by $1+t$ shortens
+the common interval at its upper end by one.
+
+After this possible extra division, the coefficients have a common
+support interval of width $W$. Translating by $s_A$ gives disjoint
+supports for different clusters, since any two sums in different
+clusters differ by more than $W$. If $V=1$, cancellation must occur
+within each cluster. Removing the common multiplier proves
+\eqref{ps:cluster}. Each $s_A$ is even, so $(-e^h)^{s_A}$ has
+constant term one. Taking the coefficient of $h^{-R}$ gives
+\eqref{ps:pole}.
+
+\smallskip
+\noindent\emph{The first two derivatives at one.}
+At $t=e^h$ we may replace $d(t)$ in \eqref{ps:independent} by $1/4$
+through order two. Indeed $d(e^h)=1/4+O(h^2)$ and each term with
+positive rank contains at least one selected column, giving another
+factor $O(h)$. First let $z_i\in[0,1]$. Independently for each row,
+force $U_i=0$ with probability $z_i$ and otherwise draw $U_i$ uniformly
+from $\mathbb F_2^2$, including zero. By Lemma~\ref{ps:labels} the
+right side with $d=1/4$ is $\mathbb E e^{hZ}-1$, where
+\[
+ L_j=\sum_{i\in N_j}U_i,\qquad Z=\sum_j y_j [L_j\ne0].
+\]
+For the three nontrivial characters $\chi$ of $\mathbb F_2^2$,
+\[
+ [L_j\ne0]=\frac{3-\sum_{\chi\ne1}\chi(L_j)}4,\qquad
+ \mathbb E\chi(L_j)=z_{N_j}.
+\]
+The first identity follows by summing all four characters, and the
+second by independence and the zero mean of a nontrivial character
+on a uniform label. In a product $\chi(L_j)\psi(L_k)$ of nontrivial
+characters, equal characters cancel on the intersection of supports,
+so the expectation is $z_{N_j\triangle N_k}$. Distinct ones multiply
+to a nontrivial character there and give $z_{N_j\cup N_k}$. There
+are three equal and six distinct ordered choices. Expanding shows
+$\mathbb E Z=M(z)$ and $\mathbb E Z^2=Q(z)$ as in
+\eqref{ps:M}--\eqref{ps:Q}. These are polynomial identities because
+they hold throughout a real cube. Thus
+\[
+ C_A(e^h)=h M_A+\tfrac12h^2 Q_A+O(h^3).
+\]
+Multiplication by $e^{h s_A}$ and summation in \eqref{ps:cluster}
+give \eqref{ps:jets}.
+\end{proof}
+
+\begin{corollary}\label{ps:extremes}
+Each of the following conditions suffices for $V\ne1$.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=*]
+\item $|s_A|>W$ for every nonempty $A\subseteq X$.
+\item $B$ has full row rank, $H\ne0$ and $\min_i |x_i|>W$.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+In the first case the empty set is alone in its cluster. Distinct
+nonempty column supports give
+\[
+ 16Q_{\varnothing}=9\left(\sum_j y_j\right)^2+3\sum_j y_j^2>0 .
+\]
+Indeed only diagonal pairs have empty symmetric difference and no
+union is empty. This contradicts \eqref{ps:jets} since $s_\varnothing=0$.
+In the second case the unique minimizing subset $A_-=\{i:x_i<0\}$
+is isolated, since changing it raises the sum by at least
+$\min_i|x_i|$. With full row rank only $P=\varnothing$ retains rank
+$R$ in \eqref{ps:pole}. The left side for this cluster is then
+$(-1)^{|A_-|}H\ne0$.
+\end{proof}
+
+When all subsets belong to a single cluster, \eqref{ps:cluster}
+is the original polynomial identity. Separation by supports alone
+then gives no further restriction.
+
+\section{Two families of squares with mixed signs}
+\label{ps:squares}
+
+Take $p\ge1$ squares $(v,r_j,b_j,s_j,v)$ sharing only $v$. Use
+vertices as rows and edges as columns, with $B$ the binary incidence
+matrix. In each square list edges in the cyclic order starting with
+$vr_j$. We consider two choices of weights.
+
+\begin{theorem}\label{ps:bouquet}
+The following lists give connected reduced matched models of binary
+rank $3p$. In both families $V\ne1$, yet
+\[
+ V(-1)=1,\qquad V(e^h)=1+O(h^5).
+\]
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=*]
+\item The vertex weights on $(v,r_j,b_j,s_j)$ are $(4,2,4,-2)$
+and the edge weights are $(2,-2,2,-2)$ on every square.
+\item Let $p$ be even, let $m'$ be an even integer greater than
+$11p$, and take $\epsilon_j\in\{1,-1\}$ with $\sum_j\epsilon_j=0$.
+The vertex weights are $m'(3,1,3,-1)$ and the edge weights on
+square $j$ are $2\epsilon_j(1,-1,1,-1)$.
+\end{enumerate}
+In either list the common vertex $v$ receives its indicated weight
+just once.
+\end{theorem}
+\begin{minipage}{\linewidth}
+\begin{center}
+\begin{tikzpicture}[x=1.18cm,y=1.03cm,vertex/.style={circle,fill=pale,draw=accent,minimum size=8mm,inner sep=1pt,font=\small},edgeval/.style={fill=white,inner sep=2pt,font=\small\sffamily}]
+ \node[vertex] (v) at (0,0) {$v$};
+ \foreach \a/\j in {-1/1,1/2}{
+   \node[vertex] (r\j) at (1.65*\a,1.18) {$r_\j$};
+   \node[vertex] (b\j) at (3.30*\a,0) {$b_\j$};
+   \node[vertex] (s\j) at (1.65*\a,-1.18) {$s_\j$};
+ }
+ \draw[accent,very thick] (v)--node[edgeval] {$+2$} (r1)
+   (b1)--node[edgeval] {$+2$} (s1) (r2)--node[edgeval] {$+2$} (b2)
+   (s2)--node[edgeval] {$+2$} (v);
+ \draw[rust,very thick,dashed] (r1)--node[edgeval] {$-2$} (b1)
+   (s1)--node[edgeval] {$-2$} (v) (v)--node[edgeval] {$-2$} (r2)
+   (b2)--node[edgeval] {$-2$} (s2);
+\end{tikzpicture}
+
+\begin{minipage}{.93\linewidth}
+\small\color{muted}\textbf{A two-square model.}
+Each vertex represents a row, and each edge is a column meeting exactly its endpoints.
+Here $\epsilon_1=1$ and $\epsilon_2=-1$ in the second family. At each vertex the incident column weights sum to zero. The common vertex contributes only once to any row subset.
+\end{minipage}
+\end{center}
+\end{minipage}\par
+
+
+\begin{proof}
+\emph{Realization and rank.}
+Place the vertices on a circle in the order
+$v,r_1,b_1,s_1,\ldots,r_p,b_p,s_p$. The edges can be drawn as chords
+with no crossings in the disk. Split the endpoints at each vertex
+into a small consecutive block, ordered in reverse cyclic order of
+the other ends as seen starting at that vertex. This separates the
+incident chords without crossings. In the opposite disk draw a row
+chord enclosing each block. An edge chord interlaces exactly the
+two row chords of its endpoints. The graph is simple with minimum
+degree two, so column supports and row supports are respectively
+distinct and nonempty. The incidence graph is connected. The sum
+of the rows over $\mathbb F_2$ is zero, and the $3p$ columns of a
+spanning tree are independent by successively inspecting leaves.
+This proves the rank assertion.
+
+\smallskip
+\noindent\emph{Detection in the first family.}
+All $a_i$ vanish since the two incident weights from each square
+at a vertex cancel. The exceptional rows are $r_j,s_j$, no two of
+which lie on a common edge. Ordinary weights are positive and $A=0$.
+Theorem~\ref{ps:exceptions} applies.
+
+\smallskip
+\noindent\emph{Detection in the second family.}
+Here $m=2$ in \eqref{ps:width}, so $W\le8p+3p-3<m'$.
+Each cluster consists of all subsets at a single sum value, since
+the sums are multiples of $m'$. The cluster $\mathcal D_0$ at zero
+has many subsets, including $\varnothing$ and each $\{r_j,s_j\}$.
+For an edge $e$ the sum on $N_e$ is $4m'$ or $2m'$. The union of
+two such supports has positive sum. For distinct edges this follows
+by subtracting at most $3m'$ at a shared endpoint, and identical
+edges give a single support. Since $\sum_e y_e=0$, all $M_A$ at
+zero sum vanish. In $Q$ the constant term arising from the scalar
+$9$ in \eqref{ps:Q} also sums to zero. Thus
+\[
+ \sum_{A\in\mathcal D_0} Q_A
+ =\frac3{16}\sum_{e,f:\,s_{N_e\triangle N_f}=0} y_e y_f .
+\]
+Diagonal pairs give $4p\cdot4=16p$ inside the last sum. Disjoint
+edges have positive union sum. Distinct edges meeting at a vertex
+require opposite weights at the two remaining endpoints. At $b_j$
+the two orders give $-8$, and at $r_j$ or $s_j$ neither order works.
+At $v$ the possibilities pair $vr_j$ with $vs_k$ in either order,
+giving $-8\sum_{j,k}\epsilon_j\epsilon_k=0$. The sum inside the
+display is $16p-8p=8p$. This contradicts the second identity of
+\eqref{ps:jets} despite the zero subset sums.
+
+\smallskip
+\noindent\emph{Value at minus one.}
+Both families have $a_i=0$ at every vertex. Choose any orientation
+of the edges and let $U$ be the oriented vertex-edge incidence
+matrix. Denote the diagonal weight matrices by $X_0,Y_0$. We claim
+\begin{equation}\label{ps:det}
+ V(-1)=\det(I-X_0 UY_0 U^{\mathsf T}).
+\end{equation}
+In \eqref{ps:sum} at $t=-e^h$ a term with sets $S,T$ has order
+$|S|+|T|-2r(S,T)\ge0$. Only square submatrices of full binary rank
+survive. For $|S|=|T|=r$ such a term contributes
+$(-1)^r\prod_{i\in S}x_i\prod_{e\in T}y_e$. Every square minor of
+$U$ is $0$ or $\pm1$. Expand on a column with at most one nonzero
+entry and induct on the size. If none exists then every column has
+two opposite entries and the rows sum to zero. Since $U$ reduces
+to $B$ modulo two, the full-rank indicator is $\det(U_{S,T})^2$.
+Expanding the determinant on the right of \eqref{ps:det} in
+principal minors and applying Cauchy--Binet to each gives exactly
+the surviving terms, including the empty one.
+
+Order the two vertex classes as $(v,b_1,\ldots,b_p)$ and
+$(r_1,s_1,\ldots,r_p,s_p)$. Off-diagonal entries of $UY_0U^{\mathsf T}$
+are minus the edge weights, and its diagonal is $a_i=0$. Thus
+\[
+ UY_0U^{\mathsf T}=\begin{pmatrix}0&C\\ C^{\mathsf T}&0\end{pmatrix},
+ \qquad X_0=\begin{pmatrix}X_1&0\\0&X_2\end{pmatrix}.
+\]
+The columns of $C$ for $r_j,s_j$ are opposites, and the corresponding
+entries of $X_2$ are opposites. Their contributions to
+$CX_2C^{\mathsf T}$ cancel in pairs. The Schur complement of the
+second identity block in \eqref{ps:det} therefore gives
+$\det(I-X_1CX_2C^{\mathsf T})=1$.
+
+\smallskip
+\noindent\emph{Coefficients through degree four at one.}
+Put $t=e^h$, $c(t)=1-d(t)$, and
+$L_S=\sum_{e:\,N_e\cap S\ne\varnothing} y_e$. Subtracting the total
+column weight one in $F_S$ and keeping singleton columns gives
+$F_S=1+chL_S+O(h^2)$. Also
+\[
+ \sum_S w_S(x)L_S=\sum_e y_e(1-t^{s_{N_e}})=0 .
+\]
+Indeed the weight of avoiding $N_e$ is $t^{s_{N_e}}$. Within each
+square the two edges incident to $r_j$ have equal endpoint sums
+and opposite edge weights, as do the two incident to $s_j$, since
+$x_v=x_{b_j}$. We may thus compute $V-1$ using the remainders
+$F_S-1-chL_S$. These vanish identically for the empty set and for
+singletons, by $a_i=0$. For $|S|\ge3$ the remainder times $w_S(x)$
+is $O(h^5)$.
+
+For $S=\{i,k\}$ put $u=u_{ik}$. Here $L_S=-u$ and
+\eqref{ps:phasepair} applies with $p$ in that formula equal to
+$e^{-hu}$. Hence
+\begin{align*}
+ F_S-1-chL_S
+ &=c\bigl(e^{-hu}-1+hu+d(t)(e^{-hu}-1)^2\bigr)\\
+ &=\tfrac9{16}h^2 u^2+O(h^3)
+\end{align*}
+because $c(1)=3/4$ and $d(1)=1/4$.
+The row weight starts with $x_i x_k h^2$. Thus the only possible
+coefficient through order four in $V-1$ is
+\[
+ [h^4]V(e^h)=\tfrac9{16}\sum_{i<k}x_i x_k u_{ik}^2
+ =\tfrac94\sum_{j=1}^p(x_v+x_{b_j})(x_{r_j}+x_{s_j})=0 .
+\]
+For the second equality each edge has $u_{ik}^2=4$ and each nonedge
+has $u_{ik}=0$. This proves the assertion in both families.
+\end{proof}
+
+The two sides in these presentations both have mixed signs. Thus the
+one-sided positivity assumptions in the matched tests of
+\cite[\texttt{JVP\_writhe}, \S 6, \texttt{JVP\_Fourier\_central}, and
+\texttt{JVP\_detection\_bounds}, \S\S 3--4]{snapshot}
+do not hold here. Appendix~\ref{app:code} gives finite checks on
+small members of the two families. The arguments above leave open
+detection for unrestricted matched diagrams and the general question
+whether a nontrivial knot can have Jones polynomial one.
+
+\Needspace{8\baselineskip}
+\begingroup\small
+\begin{thebibliography}{99}
+\bibitem{snapshot} \emph{Jones--Vassiliev Polynomial}. Research repository,
+\href{https://github.com/crypsis3301/Jones-Vassiliev-Polynomial/tree/fd7242369ce6f00d5fd10799dbadeb59cf51d4fd}{revision \texttt{fd7242369ce6}}, 22 December 2026.
+The project drafts cited by short filename refer to this revision.
+
+
+\bibitem{p:generators}
+A.~Stoimenow.
+\href{https://stoimenov.net/stoimeno/homepage/papers/3angwsv6.pdf}{On dual triangulations of surfaces, Lie algebra invariants, and alternating link volumes}.
+See \S3.1, Definition~5.1 and Theorem~7.1 for maximal generators.
+
+\bibitem{p:flypes}
+A.~Stoimenow.
+\href{https://arxiv.org/pdf/1101.3390}{Diagram genus, generators and applications}.
+arXiv:1101.3390, Theorems~2.1 and~2.5 and \S2.7, including the flyping theorem and the equivalence of crossings.
+
+
+
+\end{thebibliography}
+\endgroup
+
+\clearpage\appendix
+\lstset{lineskip=-0.6pt}
+\section{Finite checks of the rank and square examples}\label{app:code}
+This optional Python 3 listing uses the standard library. Run it with assertions enabled. It enumerates one-face rotations on selected trivalent graphs and checks ranks modulo a prime. It then computes full bracket sums for small square examples, clearing the denominator before exact division. The rank and determinant arguments for arbitrary sizes are in the proofs above. The examples use the submitted crossing signs.
+
+\Needspace{8\baselineskip}
+\subsection{Trivalent graphs and square diagrams}
+\begin{lstlisting}[style=check]
+"""python3 -I -B run/05-check.py, standard library. Finite tests only."""
+from collections import Counter
+from itertools import combinations, product
+from math import comb
+
+
+def rank_mod(rows, p):
+    basis = {}
+    for a in rows:
+        a = [v % p for v in a]
+        while any(a):
+            j = next(j for j, x in enumerate(a) if x)
+            if j not in basis:
+                basis[j] = [x*pow(a[j], -1, p) % p for x in a]
+                break
+            a = [(x-a[j]*y) % p for x,y in zip(a,basis[j])]
+    return len(basis)
+
+
+def prism(n):
+    return [(i, i+n) for i in range(n)] + [
+        (b+i, b+(i+1)%n) for b in [0,n] for i in range(n)]
+
+
+def cubic(edges):
+    # All rotation choices, including abstract surfaces. Keep a single face.
+    n = 2*len(edges)//3
+    darts = [[] for _ in range(n)]
+    for j, (a,b) in enumerate(edges):
+        darts[a].append(2*j)
+        darts[b].append(2*j+1)
+    assert all(len(v) == 3 for v in darts)
+    g = (len(edges)-n+1)//2
+    counts = Counter()
+    for signs in product([1,-1], repeat=n):
+        sigma = {d:v[(i+e)%3] for e,v in zip(signs,darts)
+                 for i,d in enumerate(v)}
+        pos = {}
+        d = 0
+        while d not in pos:
+            pos[d] = len(pos)
+            d = sigma[d^1]
+        if len(pos) != len(sigma):
+            continue
+        assert sum(pos[d] >= pos[sigma[d]] for d in pos) == len(edges)+1
+        chord = [sorted((pos[2*i],pos[2*i+1])) for i in range(len(edges))]
+        A = [[int((a<c<b) != (a<d<b)) for c,d in chord] for a,b in chord]
+        assert rank_mod(A,2) == 2*g
+        trials = 0
+        for v in darts:
+            star = [d//2 for d in v]
+            assert all(sum(row[i] for i in star)%2 == 0 for row in A)
+            if sum(pos[d] >= pos[sigma[d]] for d in v) == 2:
+                assert sum(A[i][j] for i in star for j in star) == 6
+                trials += 1
+        assert trials == 2*g
+        r = rank_mod(A, 1000003)
+        assert r > 2*g
+        counts[r] += 1
+    assert counts
+    print("genus",g,"edges",len(edges),"rank frequencies",dict(counts))
+
+
+def weights(x):
+    states = [{0:1}]
+    for a in x:
+        def selected(f):
+            z = Counter(f)
+            z.subtract({i+a:y for i,y in f.items()})
+            return {i:v for i,v in z.items() if v}
+        states = [{i+a:v for i,v in f.items()} for f in states]+[selected(f) for f in states]
+    return states
+
+
+def bouquet(p, m):
+    # Exact Jones numerator over (1+t)^(2R) using rank states.
+    vertices = [4]+[2,4,-2]*p if not m else [3*m]+[m,3*m,-m]*p
+    y = []
+    edges = []
+    for i in range(p):
+        a,b,c = 3*i+1,3*i+2,3*i+3
+        edges += [(0,a),(a,b),(b,c),(c,0)]
+        y += ([-2,2,-2,2] if m and i >= p//2 else [2,-2,2,-2])
+    B = [[int(i in edge) for i in range(len(vertices))] for edge in edges]
+    R = rank_mod(B,2)
+    assert R == 3*p
+    f = Counter()
+    g = Counter()
+    cols = weights(y)
+    for s,row in enumerate(weights(vertices)):
+        res = Counter()
+        for j,col in enumerate(cols):
+            r = rank_mod(([v for i,v in enumerate(line) if s>>i&1]
+                          for k,line in enumerate(B) if j>>k&1),2)
+            h = 2*(R-r)
+            for v,mult in col.items():
+                for q in range(h+1):
+                    res[v+r+q] += mult*comb(h,q)
+        for a,v in row.items():
+            for b,u in res.items():
+                f[a+b] += v*u
+                if a==0:
+                    g[b] += v*u
+    V = {}
+    for i in range(max(f),min(f)+2*R-1,-1):
+        if f[i]:
+            val = V[i-2*R] = f[i]
+            for k in range(2*R+1):
+                f[i-k] -= val*comb(2*R,k)
+    assert not any(f.values()) and len(V)>1
+    assert sum((-1)**(a%2)*b for a,b in V.items()) == 1
+    assert [sum(a**k*b for a,b in V.items()) for k in range(5)] == [1,0,0,0,0]
+    if m:
+        for q in range(2*R+1):
+            g[q] -= comb(2*R,q)
+        assert [sum(a**k*b for a,b in g.items()) for k in range(3)] == [0,0,3*p*2**(2*R-1)]
+    print("squares",p,"scale",m,"Jones range",min(V),max(V))
+
+
+if __name__ == "__main__":
+    cubic([(0,1)]*3)
+    cubic(prism(3))
+    cubic([(a,b) for a in range(3) for b in range(3,6)])
+    cubic(prism(5))
+    cubic(prism(7))
+    bouquet(1,0)
+    bouquet(2,0)
+    bouquet(2,24)
+\end{lstlisting}
+
+\end{document}
