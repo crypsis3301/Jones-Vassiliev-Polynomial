@@ -1,6 +1,6 @@
 # Jones detection · Trials 1–10
 
-Start with the [collected notes](jones-collected.pdf) and the [master TeX file](jones-collected.tex). The volume brings the arguments together by mathematical dependency. It uses the strongest retained versions of repeated estimates and includes the limitations of the tests. The four companion papers below supply earlier proofs. The original [face paper guide](README.md) describes only that paper and its six programs.
+Start with the [collected notes](jones-collected.pdf) and the [master TeX file](jones-collected.tex). The volume brings the arguments together by mathematical dependency. It uses the strongest retained versions of repeated estimates and includes the limitations of the tests. The four companion papers below supply earlier proofs. The [README](README.md) summarizes the main detection results and explains the remaining gaps.
 
 We use the ordinary normalization $V_U=1$. Zero growth means finitely many unoriented knot types with $V_K=1$ for each fixed upper bound on diagram genus. Sections 10 and 11 address arbitrary classical knots. They leave open whether any nontrivial unit must force positive growth. The test diagrams that pass particular checks are unknots.
 
@@ -41,7 +41,7 @@ done
 The numbered sources and [opening page](opening.tex) are inputs to the master. Each companion has its own preamble. The checksum file describes the distributed files before rebuilding. PDF metadata may change on recompilation.
 
 * Trials 1–2 use [norms](check_cyclotomic_norms.py), [matched examples](check_matched_examples.py), [span and squares](check_span_and_squares.py), [six braids](check_six_braid.py), [circuits](check_circuits.py) and [costs](check_count_costs.py).
-* The [face guide](README.md) gives the six checks for Trial 9.
+* The [face tests](README.md#reproducing-the-face-tests) give the six checks for Trial 9.
 * In Trial 10 [height checks](check_heights.py) verify strip isolation and two changes on the same route. [Vacancies](check_vacancies.py) checks both reconnection examples. [Layers](check_layers.py) checks the corrected signs, the simultaneous reduction from 18 to 16 and the six-height counts. [Closures](check_closures.py) checks the reconnection forests through six arcs. These finite checks illustrate steps in the proofs. They do not establish the general implications by enumeration.
 
 Earlier source snapshot [a6bda073](https://github.com/crypsis3301/Jones-Vassiliev-Polynomial/tree/a6bda07394ab30e386011d409861e4bd8871be66) supplies the Detection_2 and Detection_3 manuscripts.
