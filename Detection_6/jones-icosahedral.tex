@@ -1,0 +1,636 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=25mm,top=24mm,bottom=24mm,headheight=15pt,headsep=9mm,footskip=12mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,amssymb,mathpazo,microtype,tikz,fancyhdr,titlesec}
+\usepackage[colorlinks=true]{hyperref}
+\definecolor{ink}{HTML}{142D40}
+\definecolor{sea}{HTML}{056660}
+\definecolor{pale}{HTML}{EAF4F1}
+\definecolor{slate}{HTML}{456074}
+\hypersetup{linkcolor=sea,urlcolor=sea,citecolor=sea,pdftitle={Jones unity and icosahedral representations of branched covers}}
+\newcommand{\labeltext}[1]{\textsf{\bfseries\footnotesize\color{sea}#1}}
+\newcommand{\lead}[1]{\par\medskip\noindent{\color{sea}\bfseries #1}\enspace}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Kh}{\widetilde{\mathrm{Kh}}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\newcommand{\repo}[2]{\href{https://github.com/crypsis3301/Jones-Vassiliev-Polynomial/blob/ab17fb76c90e6d98f90120aca6980a79e43abd7a/#1}{#2}}
+\newtheoremstyle{main}{6pt}{6pt}{\itshape}{}{\color{sea}\bfseries}{.}{.5em}{}
+\theoremstyle{main}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\titleformat{\section}{\large\bfseries\color{ink}}{\color{sea}\thesection}{.7em}{}
+\titlespacing*{\section}{0pt}{10pt}{9pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\labeltext{JONES UNITS}}\fancyhead[R]{\small\sffamily\color{slate}Icosahedral representations}
+\fancyfoot[L]{\footnotesize\sffamily\color{slate}Research draft\quad/\quad Trial 20\quad/\quad 24 December 2026}
+\fancyfoot[R]{\bfseries\color{sea}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parindent}{1.2em}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\linespread{1.155}
+\renewcommand{\arraystretch}{1.08}
+\begin{document}\color{ink}
+
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Alt}{\mathrm{Alt}}
+\newcommand{\Aut}{\mathrm{Aut}}
+\newcommand{\Hom}{\mathrm{Hom}}
+\newcommand{\TL}{\mathrm{TL}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\suppnote}[2]{\href{https://github.com/crypsis3301/Jones-Vassiliev-Polynomial/blob/main/Detection_6/jones-trial-20/#1.md}{#2}}
+\phantomsection\pdfbookmark[1]{Two questions about a single count}{opening}
+\noindent\labeltext{KNOT THEORY\quad / \quad RESEARCH DRAFT}
+\par\vspace{4mm}
+{\noindent\fontsize{24}{28}\selectfont\bfseries Jones unity and icosahedral\\representations of branched covers\par}
+\vspace{4mm}
+\noindent Let $Y_2(K)$ be the double cover of $S^3$ branched over a knot $K$.
+We count all homomorphisms, including the trivial one, by writing
+\[
+                a(K)=|\Hom(\pi_1Y_2(K),A_5)|.
+\]
+A \emph{unit} has ordinary Jones polynomial $V_K(t)=1$ identically, with
+$V_U=1$ for the unknot. If there are only finitely many prime units,
+then only finitely many rational primes divide their counts. Can one
+even exclude a single prime $p>5$ from this support?
+
+The determinant $\det K=|V_K(-1)|$ of a unit is one. This forces
+$a(K)=1+120r$ for some $r\ge0$. For instance, the first positive
+choice $r=1$ gives $121$, divisible by $11$. We study what the full
+polynomial identity adds to the determinant.
+
+\begin{theorem}\label{exact}
+Suppose that two braids on the same number of strands have proportional
+brackets in the full generic Temperley--Lieb algebra but induce different
+permutations on tuples in $A_5$ by the rule
+\[
+                         (x,y)\longmapsto(xy^{-1}x,x).
+\]
+For every integer $j\ge0$ there are then infinitely many hyperbolic
+prime knots of unbounded genus with $V_K=1$ and $a(K)=1+240j$.
+For each $j$ their bridge numbers can be bounded.
+\end{theorem}
+
+Since $240$ is invertible modulo every prime $p>5$, omission of even
+one such prime forces the tuple action to factor through the projective
+generic bracket image in every degree.
+
+\medskip
+\noindent\colorbox{pale}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\smallskip
+\hspace{.02\linewidth}\begin{minipage}{.95\linewidth}
+\raggedright\textbf{\color{sea}The unresolved hypothesis.}
+We have no pair of braids witnessing this discrepancy. An exact unit
+specifies only one normalized matrix coefficient. Theorem~\ref{span}
+below describes an unconditional obstruction to using polynomial
+equalities on the coefficients to resolve the question.
+\end{minipage}\par\smallskip}}
+
+\newpage
+\section{What a signed identity can detect}
+
+Let $R_1=\Z[t^{\pm1}]$. For $d\ge1$ introduce independent variables
+$t_i$ and write $F_d(K)=\prod_{i=1}^dV_K(t_i)$. Each term uses
+one knot in all $d$ positions. The span of a Laurent polynomial is
+the difference between its largest and smallest occupied exponents.
+
+\begin{theorem}\label{span}
+Fix a determinant-one knot $J$, integers $r,g,s_0\ge0$, an integer
+$d\ge1$ and a finite-index ideal $I_0\subseteq R_1$, possibly $R_1$
+itself. There is a finite identity
+\[
+                F_d(J)=\sum_K b_K F_d(K),\qquad
+                b_K\in\Z,\qquad\sum_K b_K=1,
+\]
+in which all $K$ are hyperbolic prime knots satisfying
+\[
+\begin{gathered}
+ \det K=1,\qquad a(K)=1+120r,\qquad V_K\equiv V_J\pmod {I_0},\\
+        g(K)>g,\qquad \mathrm{span}\,V_K>s_0 .
+\end{gathered}
+\]
+Here $g(K)$ is ordinary Seifert genus.
+\end{theorem}
+
+For $J=U$ the left side is exactly one, while every knot on the right
+has positive Jones span. Any polynomial equality of degree at most $d$
+in the Jones coefficients that holds on all the indicated knots holds
+at the reference polynomial. Indeed, putting unused variables equal to
+one recovers all lower degrees. Coefficient extraction gives each
+monomial and the constant term uses $\sum b_K=1$. The same argument
+works with coefficient arrays evaluated on finite supports.
+
+\lead{Example.}
+With $r=1$, polynomial equalities shared by all the knots on the right
+cannot exclude unity for count $121$. Positivity remains a different
+question. The statistic
+\[
+                Q(V)=\sum_j\big([t^j](V-1)\big)^2
+\]
+is strictly positive for each of these knots, yet its signed sum with
+the coefficients for $J=U$, $d=2$, is zero.
+
+\lead{Plan of proof.}
+We first express $a$ as a sum of three intersection counts. This allows
+control over all three when the bracket matrix is prescribed either
+projectively or modulo a finite ring. For Theorem~\ref{span} we pass
+from congruences to an integral span by a finite module argument.
+Finally an alternating identity replaces each composite summand by
+hyperbolic prime knots.
+
+\newpage
+\section{Three actions on involutions}
+
+Write $G=A_5$, $S=S_5$, $W=(G\times G)\rtimes\langle s\rangle$,
+where $s$ interchanges factors. For each target $H$ take the indicated
+conjugacy class $C_H$ of involutions.
+\[
+\begin{array}{c|l|r}
+ H&C_H&|C_H|\\ \hline
+ G&\text{double transpositions}&15\\
+ S&\text{transpositions}&10\\
+ W&L(x)=(x,x^{-1})s,\ x\in G&60
+\end{array}
+\]
+Imposing the meridian-square relation on the knot group gives
+$D=\Gamma\rtimes\langle\mu\rangle$, with $\Gamma=\pi_1Y_2(K)$
+and $\mu$ a meridian of order two. Indeed the index-two subgroup
+defines the unbranched cover of the exterior, and filling kills the
+lift of that square. Write $e_H$ for the number of surjections
+$D\to H$ taking $\mu$ into $C_H$, modulo $\Aut(H,C_H)$.
+
+\begin{lemma}\label{count}
+For $\det K=1$ one has $a(K)=1+120(e_G+e_S+2e_W)$.
+\end{lemma}
+\begin{proof}
+The abelianization of $\Gamma$ has order $\det K$, so $\Gamma$ is
+perfect. Proper subgroups of $G$ are solvable. Nontrivial maps
+from $\Gamma$ to $G$ are therefore onto, with $|\Aut(G)|=120$ quotient
+maps per kernel. Conjugation by $\mu$ permutes these kernels.
+
+A fixed kernel induces an automorphism of $G$ given by conjugation
+by a unique $u\in S$, $u^2=1$. Sending $\mu$ to $u$ extends the map.
+Since $\mu$ normally generates $D$, $u\ne1$. Its parity selects the
+first or second row. Conversely in either row the restriction has
+image $G$ by perfectness and index. All changes of identification of
+the quotient come from conjugation by $S$.
+
+A moved pair gives the two maps $f$ and $f\circ\mathrm{Ad}_\mu$.
+Their joint image is $G^2$, since a proper subdirect product would
+be a graph and give equal kernels. Sending $\mu$ to $s$ extends to
+$W$. Conversely a surjection in this row maps $\Gamma$ onto $G^2$
+by index and abelianization. Its two factors are intrinsic up to
+interchange, being the minimal nontrivial normal subgroups of $G^2$.
+The two projected kernels are exchanged and their intersection is the
+kernel on $D$. Surjections with this kernel differ by an automorphism
+preserving the meridian class. This counts each moved pair once.
+\end{proof}
+
+\newpage
+\section{From one moved tuple to an alternating group}
+
+On $n=2m$ strands use the top pairs $(12)(34)\cdots(n-1,n)$ and
+bottom pairs $(23)(45)\cdots(n,1)$. The identity braid closes to $U$.
+The braid group $B_n$ acts by Hurwitz moves
+$(x,y)\mapsto(xyx^{-1},x)$ on generating product-one tuples in
+$C_H^n$ modulo simultaneous $\Aut(H,C_H)$. In row $W$ this gives
+$L(x)L(y)L(x)^{-1}=L(xy^{-1}x)$.
+
+\begin{lemma}\label{action}
+For all large even $n$ the tuples paired at the top or bottom belong
+to a single orbit $X_H$. Write $T_H,B_H$ for those two subsets and
+$\rho_H$ for the permutation action on $X_H$. Then
+\[
+\begin{aligned}
+ \rho_H(B_n)&\supseteq\Alt(X_H),& |X_H|&=\Theta(|C_H|^n),\\
+ |T_H|&=|B_H|=\Theta(|C_H|^m),& T_H\cap B_H&=\varnothing .
+\end{aligned}
+\]
+For a braid $\gamma$ closing to a knot, $e_H=|\rho_H(\gamma)T_H\cap B_H|$.
+\end{lemma}
+\begin{proof}
+Apply \href{https://msp.org/ant/2015/9-3/ant-v9-n3-p01-s.pdf}{Roberts--Venkatesh},
+Proposition 4.1, Theorem 5.1 and Proposition 5.2, on the automorphism
+quotient. In the reduced Schur cover the chosen class lifts have equal
+central squares. Paired tuples thus have constant lift invariant,
+including the cyclic shift. The orbit assertion follows by the
+Conway--Parker lemma. The mass estimates of Sections 3--4 give the
+stated order since the groups and lift sets are fixed.
+
+For $G$ the hypotheses follow from simplicity. In $S,W$ the derived
+subgroup is respectively $G,G^2$. Its centralizer is trivial and every
+nontrivial normal subgroup contains it, since in $W$ the factors are
+interchanged. The class is one derived-group orbit and generates $H$.
+The quotient splits with order two. For condition E, an element
+centralizing $c\in C_H$ is a power of $c$ times a centralizing element
+in the derived group, so its lift commutator with a lift of $c$ is
+unchanged on removing that power. This gives full monodromy.
+
+Nongenerating pair assignments lie in finitely many proper subgroups,
+each missing a class element. The two matchings together form one cycle,
+so a common assignment is constant. Finally, Wirtinger relations
+propagate each top tuple uniquely. Bottom equalities close the plat
+and simultaneous automorphisms act freely on generators.
+\end{proof}
+
+\newpage
+\section{Prescribing intersections}
+
+The bracket generator in $\TL_n(\mathbb Q(A))$ is $A\,1+A^{-1}e_i$
+with loop value $\delta=-A^2-A^{-2}$. Write $J_n$ for its action on
+the free module of noncrossing pairings and put $t=A^{-4}$.
+Closing a diagram with $\ell$ loops contributes $\delta^{\ell-1}$
+before writhe correction. The pairing rank is $\mathrm{Cat}_m\le2^n$.
+
+\lead{Normal subgroups.}
+If a normal subgroup of $B_n$ moves a point in $X_H$, its image
+contains $\Alt(X_H)$ by simplicity and the triviality of the
+centralizer of the alternating group. Intersecting with the pure
+braid group $P_n$ preserves that property, since otherwise
+$|\Alt(X_H)|\le n!$. Passing to the commutator subgroup gives exactly
+the alternating group in each active row, and the identity in every
+other row. The joint image is the product by Goursat's lemma and
+induction, since these nonabelian simple groups have distinct orders.
+Further commutator subgroups retain this image by perfectness.
+
+In an active row an even permutation can arrange
+$|\rho_H(\gamma)T_H\cap B_H|=j$ for any fixed $j$ and sufficiently
+large $n$. Indeed $|T_H|\ge\max(2,j)$ and $2|T_H|<|X_H|$.
+Parity can be corrected within the destination set. The same holds
+starting from any translate of $T_H$.
+
+\lead{The hypothesis of Theorem~\ref{exact}.}
+Take the quotient of the two braids on $k$ strands. Its full bracket is
+scalar, so adjoining identity strands places it in
+$N=\ker(\mathbb P J_n)$ for all large even $n$. A moved tuple gives a
+moved point of $X_W$. Start with the $k$ entries repeated in adjacent
+pairs followed by a generating tail of pairs. Inverse Hurwitz moves
+bring one copy from each pair to the front unchanged. The fixed
+generating tail prevents identification by a nonidentity automorphism.
+
+For $M=[N\cap P_n,N\cap P_n]$ we may thus arrange intersections
+$(0,0,j)$ by an element $\beta\in M$. Every member of $M$ acts by the
+identity on the generic pairing module. The signed crossing sum for
+each pair of strands vanishes, by additivity on pure braids. This
+also gives zero writhe after orienting the plat. Purity preserves the
+single component. Consequently $V_K=1$ and Lemma~\ref{count} gives
+$a(K)=1+240j$. Section~\ref{distance} supplies the topology. A moved
+tuple in row $G$ or $S$ likewise gives the step $120$.
+
+\newpage
+\section{Prescribing a finite Jones residue}
+
+\begin{lemma}\label{approx}
+Fix a determinant-one knot $J$, $r\ge0$, a finite-index ideal $I$
+of $R_1$ and $h\ge1$. We can realize $a(K)=1+120r$ with
+$V_K-V_J\in I\cap(t^2-1)^hR_1$. The bridge bound may depend on
+$J,r$ and is independent of $I,h$.
+\end{lemma}
+\begin{proof}
+Use a plat for $J$ with the preceding caps, absorbing a change of
+marking into its braid $\gamma$. Splitting bridges permits every
+sufficiently large even strand number. Let $N$ be the normal closure
+of the pure braid $z=(\sigma_1\sigma_2)^6$. It acts nontrivially in
+all three rows. On three entries $z$ conjugates by the square of their
+product, up to inversion. Examples in rows $G,S,W$ respectively are
+\[
+\begin{gathered}
+ ((12)(34),(13)(24),(12)(35)),\qquad ((12),(23),(34)),\\
+ (s,L(x),L(y)),\qquad x=(14)(23),\quad y=(12)(35).
+\end{gathered}
+\]
+In the first two rows the products are a five-cycle and a four-cycle
+whose squares move the first entry by conjugation. In the last the
+square is $((xy)^2,(xy)^2)$, moving $L(x)$ since $xy$ has order
+five. Complete each triple with a generating tail as before.
+
+At $A^8=1$ the bracket of $z$ is scalar. Put $u=A^{-2}$. On the
+left ideal with basis $e_1,e_2e_1$ the two generators $e_i$ act by
+\[
+ \begin{pmatrix}\delta&1\\0&0\end{pmatrix},\qquad
+ \begin{pmatrix}0&0\\1&\delta\end{pmatrix}.
+\]
+Here $M_0=(1+ue_1)(1+ue_2)$ has trace $-u^2$, determinant $u^4$
+and cube $u^6\,1$, so $M_0^6=1$. The sixth power is also the identity on the
+quotient killing the $e_i$. These tests together are faithful since
+the images of $e_1,e_2,e_1e_2,e_2e_1$ are independent for
+$\delta^2\ne1$, here $0$ or $4$.
+
+Thus $N'$ acts identically modulo $A^8-1$, by division by this monic
+polynomial with simple roots. Commutators of matrices congruent to
+identity modulo an ideal are identity modulo its square. For sufficiently
+large $k\ge1$, $N^{(k)}$ acts identically modulo $(A^8-1)^h$ and
+still maps onto all three alternating groups jointly.
+
+\newpage
+\lead{Why the finite reduction preserves these actions.}
+If a subgroup of $\mathrm{GL}_D(F)$ over a finite field maps onto
+$\Alt(q)$, then $q<10D+5$. Indeed choose $\ell=3$ or $5$ away from
+the characteristic. Disjoint $\ell$-cycles generate an elementary
+abelian subgroup of rank $\lfloor q/\ell\rfloor$. A Sylow
+$\ell$-subgroup of its preimage maps onto it.
+
+Over the algebraic closure any such $\ell$-group of matrices is
+conjugate to a monomial group. To see this, split reducible actions by
+semisimplicity and induct on dimension. In the irreducible nonabelian
+case a noncentral element central modulo the center generates with the
+center an abelian normal subgroup acting nonscalarly. Its weight spaces
+are permuted transitively. Induct on the stabilizer action on one
+space, then transport that basis by coset representatives. Abelian
+actions are diagonalizable. The diagonal kernel needs at most $D$
+generators, the permutation image at most $v_\ell(D!)\le D$.
+Hence $\lfloor q/\ell\rfloor\le2D$, proving the bound.
+
+Over any finite commutative ring reduction modulo the nilpotent radical
+has solvable kernel by the filtration by its powers. The reduced ring
+is a product of fields. A nonabelian simple quotient of a subgroup
+of a finite product is a quotient of a subgroup of some factor.
+Indeed the kernel of projection onto the first factor either maps onto
+the simple group or maps trivially, and one proceeds by induction.
+This proves the same bound for finite rings.
+
+Let $M$ be the intersection of $N^{(k)}$ with the kernel of $J_n$
+modulo $I\Z[A^{\pm1}]$. This is a finite reduction because
+$\Z[A^{\pm1}]$ is free over $R_1$ on $1,A,A^2,A^3$.
+Since $|X_H|>10\cdot 2^n+5$ for large $n$, no alternating projection
+can disappear. Otherwise normality would give such a quotient of
+the reduced image. The product still occurs.
+
+Choose $u\in M$ sending the three translates $\rho_H(\gamma)T_H$
+to sets meeting $B_H$ in $r,0,0$ points. Purity and zero pairwise
+crossing sums preserve connectivity and writhe of the plat of
+$u\gamma$. Closing and using freeness to contract both ideals gives
+the asserted congruences, including exact determinant one. Now
+Lemma~\ref{count} gives the count.
+\end{proof}
+
+\newpage
+\section{Large distance at fixed arithmetic data}\label{distance}
+
+Let $M\triangleleft B_n$ be either of the pure subgroups just used,
+and let $H_0=M\cap\bigcap_H\ker\rho_H$. On the bridge sphere let
+$D_1,D_2$ be the disk sets of the two trivial tangles. The distance
+of the plat of $\gamma$ is the curve graph distance from $\gamma D_1$
+to $D_2$.
+
+\begin{lemma}\label{words}
+Given a braid $\gamma$ and any finite number of letters, there are
+braids $u_i(N)\in H_0$ such that for each fixed nonempty word $w$
+in those letters and their inverses with consecutive indices distinct,
+the plat distance of $w\gamma$ tends to infinity as $N\to\infty$.
+\end{lemma}
+\begin{proof}
+The Hurwitz actions descend to the mapping class group of the
+punctured sphere. A product-one tuple describes a representation of
+its fundamental group up to simultaneous automorphisms, so base path
+changes have no effect. A member of $M$ moving a tuple orbit therefore
+acts nontrivially on the sphere. A pure class fixing every curve
+fixes the arcs cutting off twice-punctured disks, hence the edges of an
+ideal triangulation and is trivial for $n\ge6$.
+
+Work in the compact space of projective measured laminations. The disk
+closures have empty interior by
+\href{https://arxiv.org/pdf/1605.07267}{Ichihara--Ma, Theorem 4.3}.
+Given $v\in M$ moving some point and a disk set translate $E$, take
+a pseudo-Anosov $f$ with attractor $a$ outside
+$\overline E\cup\overline{D_2}$ and repeller $b$ moved by $v$.
+This uses endpoint density for the full mapping class group
+(\href{https://arxiv.org/pdf/0809.4881}{Maher, Lemma 3.4}).
+Lift to a braid and take a power killing the finite actions. Then
+$f^Nvf^{-N}v^{-1}\in H_0$. For $E=v^{-1}D_1$ its action on $D_1$
+converges uniformly to $a$, since $f^{-N}$ takes $\overline E$
+uniformly toward $b$, $v$ moves $b$ and $f^N$ attracts compact sets
+away from $b$.
+
+Such convergence forces distance to $D_2$ to diverge. Otherwise take
+bounded length paths and projective subsequential limits at all
+vertices. Consecutive limits have zero intersection. The first is
+filling and uniquely ergodic, so every limit equals $a$, contrary to
+$a\notin\overline{D_2}$. Thus some $h_0\in H_0$ moves a point.
+
+\newpage
+Repeat with $v=h_0$, $E=\gamma D_1$ and finitely many $f_i$ having
+distinct attractors $a_i$. Put $u_i(N)=f_i^Nh_0f_i^{-N}$. Normality
+places these in $H_0$. Either sign takes compact sets missing $a_i$
+uniformly toward $a_i$, since both signs of $h_0$ move the repeller.
+Read the word from right to left. Each step can use a closed
+neighborhood of the preceding limit missing the next attractor.
+This proves convergence to the leftmost attractor and hence divergence
+of distance.
+\end{proof}
+
+By \href{https://arxiv.org/pdf/2105.00631}{Iguchi--Koda, Section 1.3,
+(2) and the remark after Theorem 1.3}, divergence also holds for the
+arc-and-curve distance of Bachman--Schleimer. A
+\suppnote{prime-review}{direct comparison} is included with the
+proof notes. By \href{https://arxiv.org/pdf/math/0308297}{Bachman--Schleimer,
+Corollaries 6.1--6.2} these knots are eventually hyperbolic and have
+genus tending to infinity. Hyperbolicity implies primeness. Applying
+one letter to $\beta$ of Section 4 proves Theorem~\ref{exact}, even
+for $j=0$. The same applies to $u\gamma$ in Lemma~\ref{approx}.
+
+\section{Auxiliary knots of count one}\label{aux}
+For a positive multiple $M$ of $30$ let $T=T(1+M,1+2M)$ be the
+torus knot and $L_M=T\#\overline T$. The two parameters are coprime
+and odd. The double branched cover of $T$ is a homology sphere whose
+group maps onto the triangle group of orders $2,1+M,1+2M$ with
+central kernel (\href{https://webhomes.maths.ed.ac.uk/~v1ranick/papers/milnbries.pdf}{Milnor,
+Sections 1 and 3}). A nontrivial map to $G$ would be onto,
+kill the central kernel and kill both odd-order generators since $G$
+has exponent 30. Hence $a(T)=1$. Double branched covers respect
+connected sum and homomorphism counts multiply by free product.
+Thus $L_M$ has determinant and count one.
+
+Up to inversion of $t$, the
+\href{https://mathworld.wolfram.com/TorusKnot.html}{torus knot formula}
+gives
+\[
+ V_T=t^{M^2}\left(1+t^2(1-t^{2M})\sum_{j=0}^{M/2-1}t^{2j}\right).
+\]
+Consequently $V_{L_M}=1$ wherever $t^M=1$, even in a ring with
+nilpotents. We restrict $M$ to multiples of the order of $t$ modulo
+$I_0$ as well, omitting this condition for the zero ring.
+
+\newpage
+\section{Passing from residues to integral combinations}
+
+Set $R=\Z[t_1^{\pm1},\ldots,t_d^{\pm1}]$. Let $U_r$ be the additive
+span in $R$ of the $F_d(K)$ with the determinant, count, residue and
+span conditions of Theorem~\ref{span}, temporarily dropping the genus
+and hyperbolic prime requirements. Multiplication by $F_d(L_M)$
+preserves $U_r$ by connected sum and additivity of span.
+
+\begin{lemma}
+There is a ring $B$ generated over $\Z$ by finitely many of the
+$F_d(L_M)$ such that $R$ is a finite $B$-module.
+\end{lemma}
+\begin{proof}
+The extreme coefficients of $V_T$ are $1,-1$ and its span is $3M$.
+The reciprocal product $V_{L_M}$ equals $P_M(t+t^{-1})$ for
+$P_M\in\Z[X]$ of degree $s_M=3M$ with leading coefficient $-1$,
+by the recurrence for $t^k+t^{-k}$. For any finite list of $x$ in an
+algebraic closure of a finite field, choose roots of $t^2-xt+1$.
+Their orders are finite. Taking $M$ additionally divisible by all
+these orders gives $P_M(x)=1$ throughout the list.
+
+Introduce homogeneous coordinates $Y_0,\ldots,Y_d$ and set
+\[
+ S_Y(X)=\sum_{i=0}^d Y_iX^{d-i},\qquad
+ H_M(Y)=(-1)^{ds_M}\mathrm{Res}_{s_M,d}(P_M,S_Y).
+\]
+The forms $H_M$ have degree $s_M$. With $Y_0=1$ and the remaining
+$Y_i$ the signed elementary symmetric functions of $x_i=t_i+t_i^{-1}$,
+we have $H_M=F_d(L_M)$.
+
+Their ideal over $\Z$ contains a power of each coordinate. Otherwise
+inverting that coordinate in the quotient gives a nonzero finite type
+$\Z$-algebra, with a maximal ideal of
+\href{https://stacks.math.columbia.edu/tag/00FZ}{finite residue field}.
+At that point $S_Y\ne0$. Choose $P_M$ missing its roots. The resultant
+cannot vanish even if the degree of $S_Y$ drops, since $P_M$ retains
+full degree and unit leading coefficient.
+
+Choose finitely many forms witnessing these containments, and let
+their specializations generate $B$ over $\Z$. All monomials of some
+degree $D$ lie in their ideal. Taking homogeneous parts in degree $D$
+and setting $Y_0=1$ expresses degree-$D$ monomials in the remaining
+coordinates over $B$ in lower degrees. Induction gives module
+finiteness for the specialized coordinate ring. Each $x_i$ satisfies
+the monic $S_Y$, and $t_i^2-x_it_i+1=0$, $t_i^{-1}=x_i-t_i$.
+\end{proof}
+
+\newpage
+\lead{The closure argument.}
+Now $C=R/U_r$ is a finite module over the Noetherian ring $B$.
+For each maximal ideal $\mathfrak m$ of $B$ and $k\ge1$ the ring
+$R/\mathfrak m^kR$ is finite. Indeed $B/\mathfrak m$ is finite and
+the successive ideal quotients are finite modules over it.
+Intersect $I_0$ with the kernel of the simultaneous substitutions
+\[
+ R_1\longrightarrow (R/\mathfrak m^kR)^d,\qquad
+ f\longmapsto (f(t_1),\ldots,f(t_d)).
+\]
+Apply Lemma~\ref{approx} for this finite-index ideal. If necessary
+sum the resulting knot with $L_M$ with $M$ additionally divisible
+by the order of $t$ in this finite test. Such sums preserve the
+congruence and count and add $6M$ to the span. We obtain
+$F_d(K)\in U_r$ with $F_d(J)-F_d(K)\in\mathfrak m^kR$.
+
+Thus the class of $F_d(J)$ belongs to every $\mathfrak m^k C$.
+After localization it is zero by
+\href{https://stacks.math.columbia.edu/tag/00IP}{Krull intersection}.
+This holds at every maximal ideal, so it vanishes in $C$ itself,
+as a nonzero class survives at any maximal ideal containing its
+annihilator. This proves the required integral identity with unrestricted
+topology. Only the additive span has been shown to be closed under
+this passage from finite precision.
+
+\section{Replacing every summand by prime knots}\label{replace}
+
+Fix a summand $F_d(L)$ of this identity. Put $s=\mathrm{span}\,V_L>0$.
+Choose a prime $\ell$ missing both extreme coefficients and $b>2s$.
+Strengthen $I_0$ to $I=I_0\cap(\ell,t^b-1)$. Any polynomial
+congruent to $V_L$ modulo $I$ has nonzero coefficients in two
+residue classes of cyclic separation $s$, hence has span at least $s$.
+
+Represent $L$ by a sufficiently large plat $\gamma$ and use $M,H_0$
+of Lemmas~\ref{approx} and~\ref{words} for $I$. Every plat of
+$u\gamma$ with $u\in H_0$ has the same writhe, determinant and count,
+and retains the finite residue. Indeed $u$ is pure with zero crossing
+sums, it preserves all three permutations, and it acts identically on
+the bracket module modulo $I\Z[A^{\pm1}]$ and modulo $A^8-1$.
+It remains to obtain a linear combination in which every new knot
+has large bridge distance.
+
+\newpage
+\lead{Alternation with fixed intervening matrices.}
+Let $\mathcal R$ be the tensor of the $d$ pairing representations at
+independent variables $A_i$, $t_i=A_i^{-4}$. If its dimension is $D$,
+take an integer $l>D^2$. Choose $2l-1$ letters from Lemma~\ref{words},
+denoted $x_1,\ldots,x_l,y_1,\ldots,y_{l-1}$. For $\pi\in S_l$ put
+\[
+ w_\pi=x_{\pi(1)}y_1 x_{\pi(2)}\cdots y_{l-1}x_{\pi(l)},\qquad
+ z_\pi=w_\pi w_{\mathrm{id}}^{-1}.
+\]
+Before right multiplication by $\mathcal R(w_{\mathrm{id}}^{-1}\gamma)$,
+the alternating sum of $\mathcal R(w_\pi)$ is alternating multilinear
+in $l$ matrices in a $D^2$-dimensional space over $\mathbb Q(A_1,\ldots,A_d)$.
+The $y_i$ matrices are fixed. By linear dependence,
+\[
+              \sum_{\pi\in S_l}\mathrm{sgn}(\pi)\,
+                    \mathcal R(z_\pi\gamma)=0 .
+\]
+For $\pi\ne\mathrm{id}$ cancel the common suffix of $w_\pi$ and
+$w_{\mathrm{id}}$ against its inverse. The new junction uses distinct
+$x$ indices and every other junction uses distinct indices by the
+inserted $y$ letters. Lemma~\ref{words} applies to the resulting finite
+list simultaneously. For one sufficiently large $N$, all nonidentity
+terms therefore give hyperbolic prime knots of genus exceeding $g$.
+
+Contract against the caps with unknot normalization in each position.
+The writhe correction is common. Solving for the identity term yields
+\[
+ F_d(L)=-\sum_{\pi\ne\mathrm{id}}\mathrm{sgn}(\pi)
+                F_d\big(\mathrm{plat}(z_\pi\gamma)\big).
+\]
+This replaces each summand. Evaluation at all $t_i=1$ gives
+$\sum b_K=1$, completing Theorem~\ref{span}. \hfill$\square$
+
+\newpage
+\section{One knot at a prescribed precision}
+For a finite list of integer polynomial statistics $Q_j$ of the
+Jones coefficients and a fixed prime power $p^h$, one actual knot
+under the restrictions of Theorem~\ref{span} satisfies all the
+congruences $Q_j(V_K)\equiv Q_j(V_J)\pmod{p^h}$. Indeed apply the
+theorem in degree at least one and at least the degree of
+\[
+         B(V)=\prod_j\binom{Q_j(V)-Q_j(V_J)-1}{p^h-1}.
+\]
+
+\noindent This rational polynomial is integer valued. Modulo $p$,
+$\binom{x-1}{p^h-1}$ equals one when $p^h\mid x$ and zero otherwise.
+Extract the coefficient of $X^{p^h-1}$ in $(1+X)^{x-1}$ modulo
+$(p,X^{p^h})$. The base is a unit with $p^h$-th power one, so the
+exponent can be replaced by its least nonnegative residue even for
+negative $x$. Hence $1\equiv B(V_J)=\sum b_KB(V_K)\pmod p$ forces one simultaneous
+match modulo $p^h$. The knot can depend on the list and the precision.
+
+\section{The remaining question}
+
+For every knot plat on sufficiently many strands with normalized
+bracket coefficient exactly one,
+\[
+ a(K)=1+120\left(
+ |\rho_G(\gamma)T_G\cap B_G|+
+ |\rho_S(\gamma)T_S\cap B_S|+
+ 2|\rho_W(\gamma)T_W\cap B_W|
+ \right).
+\]
+The three terms inside the parentheses are nonnegative. Their
+simultaneous vanishing on this fiber would give $a(K)=1$.
+A weaker goal asks for a common finite set of prime divisors of the
+displayed integer. Even this is only a necessary test for finiteness
+of prime units.
+
+Theorem~\ref{exact} works under a matrix hypothesis. Theorem~\ref{span}
+explains the limitation of polynomial equalities valid at a prescribed
+count. Neither yields an upper bound on these three intersections
+from the scalar equation on an individual knot. In particular, if
+one can match one more finite test by changing the knot, there is no
+reason for any one of those knots to satisfy all tests.
+
+\lead{Proof notes and related calculations.}
+The accompanying notes give details of the
+\suppnote{rigidity}{three actions},
+\suppnote{quantum}{simultaneous congruences},
+\suppnote{prime}{distance argument},
+\suppnote{integral}{finite module} and
+\suppnote{prime-span}{prime replacement}.
+Two complementary constructions concern a
+\suppnote{color}{common marked shadow} and
+\suppnote{explore}{Alexander-trivial knots}.
+The \suppnote{RESULTS}{trial record} links the independent model
+reviews and finite checks. These are research drafts.
+\end{document}

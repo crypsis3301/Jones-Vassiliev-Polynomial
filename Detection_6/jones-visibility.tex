@@ -1,0 +1,483 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=25mm,top=24mm,bottom=24mm,headheight=15pt,headsep=9mm,footskip=12mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,amssymb,mathpazo,microtype,tikz,fancyhdr,titlesec}
+\usepackage[colorlinks=true]{hyperref}
+\definecolor{ink}{HTML}{142D40}
+\definecolor{sea}{HTML}{056660}
+\definecolor{pale}{HTML}{EAF4F1}
+\definecolor{slate}{HTML}{456074}
+\hypersetup{linkcolor=sea,urlcolor=sea,citecolor=sea,pdftitle={Counting knots by the visibility of Jones coefficients}}
+\newcommand{\labeltext}[1]{\textsf{\bfseries\footnotesize\color{sea}#1}}
+\newcommand{\lead}[1]{\par\medskip\noindent{\color{sea}\bfseries #1}\enspace}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Kh}{\widetilde{\mathrm{Kh}}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\newcommand{\repo}[2]{\href{https://github.com/crypsis3301/Jones-Vassiliev-Polynomial/blob/ab17fb76c90e6d98f90120aca6980a79e43abd7a/#1}{#2}}
+\newtheoremstyle{main}{6pt}{6pt}{\itshape}{}{\color{sea}\bfseries}{.}{.5em}{}
+\theoremstyle{main}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\titleformat{\section}{\large\bfseries\color{ink}}{\color{sea}\thesection}{.7em}{}
+\titlespacing*{\section}{0pt}{0pt}{9pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\labeltext{JONES UNITS}}\fancyhead[R]{\small\sffamily\color{slate}Visibility and the crossing budget}
+\fancyfoot[L]{\footnotesize\sffamily\color{slate}Research draft\quad/\quad Trial 15\quad/\quad 24 December 2026}
+\fancyfoot[R]{\bfseries\color{sea}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parindent}{1.2em}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\linespread{1.025}
+\renewcommand{\arraystretch}{1.08}
+\begin{document}\color{ink}
+
+
+\phantomsection\pdfbookmark[1]{The count and the visibility}{opening}
+\noindent\labeltext{KNOT THEORY\quad / \quad RESEARCH DRAFT}
+\par\vspace{4mm}
+{\noindent\fontsize{24}{28}\selectfont\bfseries Counting knots by the visibility\\of Jones coefficients\par}
+\vspace{4mm}
+\noindent A single nontrivial knot with $V_K(t)=1$ would yield infinitely
+many distinct examples by connected sum. For each such example,
+the probability of seeing a nonzero Jones coefficient in a random
+homology row, sampled by rank in high mirror powers, would tend to zero. How do these two effects
+combine when the crossing budget increases?
+
+Write $K_m$ for the connected sum of $m$ copies of a classical knot
+$K\subset S^3$. In reduced Khovanov homology of $(K\#\overline K)_n$
+over $\F$, where $\overline K$ is the mirror, sample a homogeneous basis element uniformly. Its
+half-quantum degree $j$ is \emph{visible} when the coefficient of $t^j$
+in the Jones polynomial of this same knot is nonzero. Denote the
+probability of visibility by $p_n(K)$. We normalize $V_U=1$ and call $K$ a
+\emph{unit} if $V_K=1$.
+
+\lead{The statistic.}
+For each integer crossing budget $N\ge1$, put
+\[
+      J=2(N+1),\qquad n=256J^6,\qquad y_K=n\,p_n(K)^2,
+      \qquad W_N=\sum_{c(K)\le N} y_K e^{-y_K}.
+\]
+Here $c(K)$ is minimal crossing number. The sum runs over \emph{all}
+unoriented knot types in the budget, counting distinct mirrors separately. There is
+no prior selection by the value of the polynomial.
+
+The two factors in the weight play different roles. For the $m$th
+power of an exceptional prime, $y_K$ is of order $1/m$.
+The exponential factor keeps this harmonic sum intact while suppressing
+the contribution of knots for which visibility stays high. The key is
+to make that suppression uniform over the entire crossing budget.
+
+\begin{theorem}\label{main}
+Let $q$ be the number of oriented nontrivial prime units.
+Then, with positive constants in the indicated cases,
+\[
+\begin{array}{c|l}
+ q &\text{Behavior of }W_N\\ \hline
+ 0 & W_N=O(e^{-c N^2})\\
+ 1 & W_N\sim A_P\log N,\quad P\text{ the prime unit}\\
+ 2\le q<\infty & W_N\sim C_q N^{q-1}\\
+ \infty & W_N/N^a\longrightarrow\infty\quad\text{for every fixed }a>0 .
+\end{array}
+\]
+The constants $A_P,C_q$ are given in Sections~\ref{harmonic} and
+\ref{volume}.
+\end{theorem}
+
+\noindent\colorbox{pale}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\smallskip
+\hspace{.02\linewidth}\begin{minipage}{.95\linewidth}
+\raggedright\textbf{\color{sea}An exact criterion.}
+Jones unknot detection is equivalent to
+\[
+               \liminf_{N\to\infty} W_N/\log N=0 .
+\]
+We do not establish this upper bound. Section~\ref{formal} illustrates
+how both asymptotics can hold in the presence of one formal exception.
+\end{minipage}\par\smallskip}}
+
+\newpage
+\section{Why the square is critical}\label{harmonic}
+
+Let $B_N$ count units through crossing number $N$, including $U$.
+The \repo{Detection_5/jones-dilation.tex}{dilation theorem} gives
+$B_{2N}/B_N\to 2^q$, interpreted as infinity if $q=\infty$.
+To see how much weight each counted type contributes, first sum
+over units alone. For any integer $n\ge1$ put
+\[
+ T_N(n)=n\sum_{\substack{c(K)\le N,\ K\ne U\\V_K=1}}p_n(K)^2 .
+\]
+Let $X$ be the half-quantum row sampled on $K$ itself, with
+probabilities proportional to the row ranks. Write $\sigma_K^2$
+for its variance and $G_K$ for the gcd of differences of its support.
+For nontrivial $K$ the support has at least two points, as recalled
+in Section~\ref{uniform}.
+
+\lead{The return probability.}
+The reduced tensor product and mirror duality identify the sampled
+row on $(K\#\overline K)_n$ with $S_n=\sum_{i=1}^n(X_i-X'_i)$, all
+draws independent. Its Jones polynomial is $Q^n$, where
+$Q(t)=V_K(t)V_K(t^{-1})$. For a unit only row zero is visible.
+With $\phi_K(u)=|\mathbb E e^{iuX}|^2$, Fourier inversion gives
+\[
+   p_n(K)=\Pr(S_n=0)=\frac1{2\pi}\int_0^{2\pi}\phi_K(u)^n\,du .
+\]
+For a nontrivial unit there are $G_K$ points of maximum on the circle.
+At each, in local coordinate $s$, $\phi_K=1-\sigma_K^2s^2+O_K(s^4)$.
+Outside any fixed neighborhoods there is exponential decay in $n$.
+Rescaling by $\sqrt n$ inside them and using a Gaussian majorant gives
+\[
+          n p_n(K)^2\longrightarrow A_K
+                      =\frac{G_K^2}{4\pi\sigma_K^2}.
+\]
+See also \repo{Detection_5/jones-rows.tex}{\emph{Which Khovanov degrees
+survive in the Jones polynomial?}, Section 5}.
+
+\lead{One prime.}
+Suppose $P$ is a nontrivial prime unit. All $mn$ independent mirror
+pairs have the same row law, so $p_n(P_m)=p_{nm}(P)$ exactly. Consequently
+\[
+             n p_n(P_m)^2=\frac{A_P+o(1)}{m}
+                    \quad(m\to\infty)
+\]
+uniformly for all $n\ge1$, since $nm\ge m$. The first
+$\lfloor N/c(P)\rfloor$ powers all occur and are distinct by
+additivity of ordinary Seifert genus $g$. Their contribution to
+$T_N(n)$ is asymptotic to $A_P\log N$. If $q=1$, every nontrivial
+unit is such a power and its exponent is at most $N/(2g(P))$.
+The two cutoffs give the same leading term. In particular,
+\[
+  q\ge1\quad\Longrightarrow\quad
+  \liminf_{N\to\infty}\ \inf_{n\ge1}\frac{T_N(n)}{\log N}\ge A_P>0
+\]
+for each prime unit $P$. Replacing each summand
+$y$ by $ye^{-y}$ costs $O(1)$ in total here since $0\le y-ye^{-y}\le y^2$
+and $y=O_P(1/m)$.
+
+Thus the same powers that force $B_N$ to grow at least linearly
+force $W_N$ to grow at least logarithmically. A fixed-knot visibility
+limit by itself gives no upper bound on the latter sum.
+
+\newpage
+\section{More than one prime}\label{volume}
+
+Spans add under multiplication of nonzero Laurent polynomials,
+and $V_K(1)=1$, $V'_K(1)=0$. Thus a
+knot is a unit precisely when every prime factor is a unit. Suppose $0<q<\infty$. By oriented
+prime decomposition write $K(v)$ for the sum of the oriented primes
+$P_1,\ldots,P_q$ with multiplicities $v_i\ge0$. Using
+$\sigma_i^2=\sigma_{P_i}^2$ and $G_i=G_{P_i}$, put
+\[
+ m=\sum_i v_i>0,\qquad s(v)=\sum_i v_i\sigma_i^2,\qquad
+ D(v)=\gcd\{G_i:v_i>0\}.
+\]
+Reversal is a single simultaneous permutation of the axes. Let $\eta=1$
+if it acts trivially and $\eta=2$ otherwise. The unoriented types are the orbits of this action.
+
+\lead{Uniform weights.}
+For $m\le N$ and $n=256J^6$ the Fourier integrand is
+$\prod_i\phi_i^{n v_i}$. For a given support the common maxima are
+the $D(v)$ points of the corresponding lattice on the circle.
+Away from their fixed neighborhoods at least one active factor is
+bounded below one by a fixed margin. There are finitely many supports,
+so this costs $O(\rho^n)$ for some $\rho<1$. In the neighborhoods
+the log integrand is $-ns(v)u^2+O(nm u^4)$ in local coordinates.
+Since $s(v)$ is comparable to $m$, rescaling by $\sqrt{ns(v)}$
+gives a uniform Gaussian majorant and convergence on compact sets.
+Hence uniformly
+\[
+ y_{K(v)}=(1+o(1))\frac{D(v)^2}{4\pi s(v)} .
+\]
+
+\lead{The constant when $q\ge2$.}
+Let $H$ be the closed convex hull of zero and all $v/c(K(v))$
+for nonzero integral multiplicity vectors. Write $D_*=\gcd_iG_i$. Then
+\[
+ C_q=\frac{D_*^2}{4\pi\eta}\int_H\frac{dx}{\sum_i \sigma_i^2 x_i}.
+\]
+Indeed the lattice approximation of
+\repo{Detection_5/jones-dilation.tex}{\emph{Counting Jones units by
+crossing number}, Section 2} sandwiches the admissible vectors between
+the lattice points of $NH$ and of every fixed inner finite hull scaled
+by $(1-\epsilon)N$. Indeed $m\le g(K(v))\le N/2$ on the budget,
+so $H$ is bounded. The individual primes give a simplex of positive
+volume in $H$. To realize a lattice point of a scaled finite hull,
+round down the nonnegative real multiplicities of its finitely many
+diagram sums. The remaining integral vector is nonnegative and
+bounded, so fixed prime diagrams fill it at cost at most $\epsilon N$
+for $N$ large. Finite hulls exhaust the interior of $H$. On $m\ge\delta N$ the
+weight is $O(1/N)$, so coordinate faces and fixed sets of nonidentity
+reversal contribute $O(N^{q-2})$. Off these sets all coordinates are positive
+and $D(v)=D_*$. Generic orbits have size $\eta$. The factor $e^{-y}$ tends to one uniformly on this
+region. Lattice Riemann sums give the integral after division by
+$N^{q-1}$. The omitted region $m<\delta N$ contributes at most
+$O((\delta N)^{q-1})$ by summing $O(m^{q-1})$ points of weight
+$O(1/m)$ on each shell. Let $\delta$ decrease to zero.
+For $q=\infty$ restrict to arbitrarily large finite sets of primes
+closed under reversal. Each gives the corresponding positive lower bound.
+
+\newpage
+\section{Gaps in arithmetic progressions}\label{gap}
+
+To sum over all knots we need a bound uniform in the knot. The first
+step is to control long gaps in powers of the Jones polynomial
+even when we look only at one residue class.
+
+\begin{lemma}\label{blocks}
+For a real Laurent polynomial $V$ of span $b\ge1$ put
+$Q(z)=V(z)V(z^{-1})$ and let $g$ be the gcd of exponents in its support.
+For an integer $d\ge1$ put $\ell=\gcd(d,g)$ and $r=d/\ell$.
+For any integer $n\ge r^2$, every class $a\bmod d$ with $\ell\mid a$ occurs in $Q^n$.
+Among any $k=2bd/\ell^2$ consecutive terms of that class in
+$[-bn,bn]$ at least one coefficient is nonzero.
+\end{lemma}
+
+\begin{proof}
+Write $Q(z)=R(z^\ell)$, $B=b/\ell$, $D=2B$ and let $\omega$ have
+order $r$. Here $\ell\mid b$ since $b$ is an exponent of $Q$.
+The $P_i(x)=x^B R(\omega^i x)$, $0\le i<r$, have degree
+$D$ and nonzero constant term. They are pairwise nonproportional.
+Their middle coefficients coincide and are positive, and equality
+would require $r\mid(i-j)g/\ell$, hence $r\mid i-j$.
+
+For $\theta=x\,d/dx$ use the Wronskian with rows $\theta^j$,
+$j=0,\ldots,s-1$, on $s$ columns. Independent polynomials have
+nonzero Wronskian by changing basis to distinct lowest exponents
+and taking the leading Vandermonde determinant.
+If the $P_i^n$ were dependent, take a minimal relation of size $s+1$.
+Divide these bases by their common gcd to obtain polynomials $A_i$
+of equal degree $h>0$. Any $s$ of the $A_i^n$ are a basis of their
+span. The Wronskians obtained by omitting one column are therefore
+nonzero scalar multiples of each other. At any root of the product,
+omit a base nonvanishing there. Each application of $\theta$
+removes at most one factor $A_i$ from column $i$. Thus the common
+Wronskian is divisible by $\prod_{i=1}^{s+1}A_i^{n-s+1}$. Its degree
+is at most $snh$, whereas the divisor has degree $(s+1)(n-s+1)h>snh$
+since $n\ge r^2>s^2-1$.
+
+Filtering $Q^n$ to $a\bmod d$ corresponds in $P_0^n$ to the
+projection onto $Bn+a/\ell\bmod r$. Its polynomial
+\[
+ F(x)=\frac1r\sum_{i=0}^{r-1}\omega^{-ia/\ell}P_i(x)^n
+\]
+is nonzero by independence. In the span
+of the $r$ powers every nonzero member has order at zero at most
+$r(r-1)D$. Indeed their Wronskian has degree at most $rnD$ and is
+divisible by $\prod_i P_i^{n-r+1}$, a unit at zero. Replacing a suitable
+column by the member preserves the determinant up to a nonzero scalar,
+and $\theta$ cannot lower order. This also holds for the reciprocal bases.
+
+Append a column $f$ and row $\theta^r$ and divide each old column
+by $P_i^{n-r}$. Each remaining old entry has degree at most $rD$.
+Expanding in the new column gives an operator $\sum_{j=0}^r C_j(x)\theta^j$
+with $\deg C_j\le r^2D$. By the Wronskian criterion its polynomial
+kernel is exactly the span. A block of $k=rD$ missing terms in the projection gives
+$r^2D$ consecutive zeros in $F$ by adjoining $r-1$ indices toward
+a nonzero term. If that term lies below the gap, use $x^{nD}F(1/x)$
+and the reciprocal bases instead.
+The portions below and above are separately in the kernel, since
+the operator shifts exponents only by $0,\ldots,r^2D$ and their images
+have disjoint supports. The upper portion violates the order bound.
+\end{proof}
+
+\newpage
+\section{One power index for all knots of bounded span}\label{uniform}
+
+\begin{theorem}\label{separation}
+Suppose the occupied half-quantum rows of $K$ have span at most
+the integer $J\ge1$. For every integer $n\ge256J^4$,
+\[
+ \begin{array}{rl}
+      K=U&\Rightarrow p_n=1,\\
+      K\ne U,\quad V_K=1&\Rightarrow p_n\le 2/\sqrt n\le1/(8J^2),\\
+      V_K\ne1&\Rightarrow p_n>1/(4J^2).
+ \end{array}
+\]
+\end{theorem}
+\begin{proof}
+For a nontrivial knot the total reduced rank $h$ over $\F$ is at
+least three. It is odd by the Euler characteristic, and rank one
+would imply rational rank one by universal coefficients and hence the
+unknot by \href{https://arxiv.org/abs/1005.4346}{Kronheimer--Mrowka}.
+The reduced Bar--Natan decomposition at $H=0$ gives one
+survivor and pairs of generators in distinct rows
+(\href{https://arxiv.org/pdf/2208.13612#page=18}{Lewark--Zibrowius,
+Theorem 3.16}). Thus every atom of $X$ has mass at most
+$(h+1)/(2h)\le2/3$.
+
+The zero atom of $X-X'$ has mass $a=\sum_j\Pr(X=j)^2\le2/3$. With $w_d$ the conditional
+law of $|X-X'|$ given a positive distance, we have
+$0\le\phi_K(u)=\sum_d w_d(a+(1-a)\cos du)
+\le\sum_d w_d(2+\cos du)/3$. By convexity of the $n$th power on
+$[0,1]$, periodicity and $\sin(u/2)\ge u/\pi$ on $[0,\pi]$,
+\[
+ \Pr(S_n=0)\le\frac1\pi\int_0^\pi
+       (1-\tfrac23\sin^2(u/2))^n\,du\le\sqrt{3\pi/(8n)} .
+\]
+This proves the unit bound for every $n\ge1$.
+
+For a nonunit, $1\le b=\mathrm{span}(V_K)\le J$ since the Euler
+coefficient of row $j$ equals $\sum_i(-1)^i\dim_{\F}\Kh^{i,2j}(K)$. Order the atom masses $p_1^*\ge p_2^*\ge\cdots$.
+Some $j\ge2$ satisfies $p_j^*\ge1/(6(j-1)^2)$ since
+the mass beyond the largest atom is at least $1/3$ and
+$\sum_{i\ge1}i^{-2}<2$. Among the first $j$ atoms two are at distance
+$d\le J/(j-1)$. Each draw of $X_i$ can use a fair choice of this pair
+with probability $\theta=2p_j^*\ge d^2/(3J^2)$, using the residual law
+otherwise. Reveal everything except those fair choices. Then
+$S_n=z+d\,\mathrm{Bin}(M,1/2)$, where before conditioning
+$M\sim\mathrm{Bin}(n,\theta)$.
+
+Apply Lemma~\ref{blocks}, since $r\le d\le J$ and $n\ge r^2$. The event $\ell\mid S_n$ is now
+fixed and has probability at least $1/\ell$ before conditioning by
+Cauchy--Schwarz applied to the two independent sums of rows modulo $\ell$.
+On that event set the binomial weights outside $[-bn,bn]$ to zero. Each positive
+superlevel set is an interval on the progression, so at least
+$\lfloor L/k\rfloor$ of its $L$ terms are visible. Integrating over
+levels gives $k$ times visible mass at least the clipped mass minus
+$k$ times the peak. This peak is at most $1/\sqrt{M+1}$ by the central
+binomial recurrence. By Cauchy--Schwarz its mean is at most $1/\sqrt{n\theta}$ since
+$\mathbb E[1/(M+1)]\le1/((n+1)\theta)$ by binomial expansion.
+\par
+The unconditional probability lost outside $[-bn,bn]$ is at most
+$J^2/n$ by Chebyshev, since $\operatorname{Var}(S_n)\le nJ^2$.
+Averaging and charging the full mean peak even on the complementary
+event gives
+\[
+ k p_n\ge\frac1\ell-\frac{J^2}n-\frac{k}{\sqrt{n\theta}}
+ \ge\frac1\ell-\frac{J^2}n-\frac{2\sqrt3 J^2}{\ell^2\sqrt n}
+ >\frac1{2\ell}.
+\]
+Now $k\le2Jd/\ell^2$ and $d\le J$ give the claim.
+\end{proof}
+
+\newpage
+\section{Summing over knot types}
+
+\lead{Proof of Theorem~\ref{main}.}
+A diagram of at most $N$ crossings gives occupied half-quantum span
+at most $J=2(N+1)$. Indeed a resolution has at most $N+1$ circles,
+since each smoothing increases component count by at most one.
+In usual quantum degree the height shift varies by at most $N$ and
+the sums of label degrees lie in $[-N-1,N+1]$. The reduced convention
+adds only a fixed shift and restricts labels. Divide the span by two.
+
+At $n=256J^6$, Theorem~\ref{separation} gives $y_K\ge16J^2$
+for every nonunit and for $U$. Thus $y_K e^{-y_K}=O(e^{-8J^2})$.
+There are at most $\exp(O(N\log(N+1)))$ knot types in the sum.
+For $c\le N$ crossings one can label the $4c$ half-edges in cyclic
+order at the vertices, pair them, and mark the overpasses. For a
+connected plane map the rotation data determine the sphere embedding.
+This upper count allows invalid pairings and repeat diagrams.
+The total contribution of nonunits and $U$ is therefore $O(e^{-c_0N^2})$
+for a constant $c_0>0$. Sections~\ref{harmonic} and~\ref{volume}
+give the remaining asymptotics. \hfill$\square$
+
+\lead{A second form of the threshold.}
+One can also fix the index at one if one sums over units only.
+For every real $s>0$,
+\[
+       \sum_{\substack{K\ne U\\V_K=1}}p_1(K)^s<\infty
+                     \quad\Longleftrightarrow\quad s>2q .
+\]
+For $q=0$ the sum is empty. Fix a finite nonempty collection of prime
+units closed under reversal, of size $a$. For a sum of $m$ factors
+from this list the sampled row has variance at most
+$m\max_i\sigma_i^2$. An interval containing $O(\sqrt m)$ integers
+therefore carries at least half the mass. By Cauchy--Schwarz its
+collision probability is at least a constant times $m^{-1/2}$.
+For the other direction H\"older's inequality on the normalized circle
+and the return bound from Section~\ref{uniform} give, even without
+a fixed list,
+\[
+ p_n(K)=\int\prod_{j=1}^m \phi_{P_j}^n\,
+        \frac{du}{2\pi}
+ \le\prod_{j=1}^m p_{nm}(P_j)^{1/m}\le\frac2{\sqrt{nm}},
+\]
+where the $P_j$ enumerate factors with repetitions.
+There are $\binom{m+a-1}{a-1}$ vectors and each unoriented type
+accounts for at most two. The resulting series has the same
+convergence behavior as $\sum_{m\ge1}m^{a-1-s/2}$.
+Use the full list if finite, otherwise arbitrarily large lists.
+
+\lead{A test on one interval at a time.}
+Let $Z_N$ be the part of $W_{2N}$ with $N<c(K)\le2N$. Detection
+is equivalent to $\liminf Z_N=0$. Indeed under detection $W_{2N}\to0$.
+Otherwise take a prime unit $P$. By subadditivity and Fekete's lemma,
+$c(P_m)/m\to\alpha=\inf_m c(P_m)/m\ge2g(P)>0$. For $0<\epsilon<\alpha$
+and large $N$, the exponents in this interval satisfy
+\[
+ \left(\frac N\alpha,\frac{2N}{\alpha+\epsilon}\right]\cap\mathbb N
+ \ \subseteq\ \{m:N<c(P_m)\le2N\}\
+ \subseteq\ \left(\frac N{\alpha+\epsilon},\frac{2N}\alpha\right].
+\]
+By Section~\ref{harmonic} the weights are uniformly $(A_P+o(1))/m$.
+Summing and letting $\epsilon\downarrow0$ shows that the powers
+alone contribute a quantity tending to $A_P\log 2>0$.
+
+\newpage
+\section{Why the two asymptotics are compatible}\label{formal}
+
+The following formal data test what the two asymptotics alone imply.
+No realization by a knot or Khovanov chain complex is assumed.
+
+\lead{One exceptional generator.}
+Take a free commutative monoid with one prime unit $P$ fixed by
+reversal and mirror. Give it additive integral genus $h_0\ge1$ and
+additive integral crossing cost $a\ge2h_0+8$. Start with a bigraded vector space having one
+generator in bidegree $(i,j)=(0,0)$ and, for each $j=\pm1,\pm2$,
+two generators in each of degrees $i=j$ and $i=j+1$.
+Its Euler polynomial is one and its row polynomial is
+\[
+ H(t)=1+4(t+t^{-1}+t^2+t^{-2}).
+\]
+Assign to $P$ this space tensored with its graded dual. The resulting
+space has rank $289$, Euler polynomial one and row polynomial
+$H(t)H(t^{-1})$. Use tensor product for addition. The row variance for $P$ is
+$2\cdot40/17$ and the row lattice has step one. Counting the identity in $B_N$ gives
+\[
+ B_N=1+\lfloor N/a\rfloor,\qquad
+ p_n(P_m)=[t^0](H(t)/17)^{4mn}
+       \sim \sqrt{\frac{17}{320\pi mn}} .
+\]
+The limiting doubling ratio is two. The visibility law holds on
+every power, and the weighted sum is asymptotic to
+$(17/(320\pi))\log N$.
+
+\lead{Allowing very small fractions.}
+For each integer $h\ge1$ and positive integral vector $v$ of length
+$6h-3$ add a distinct nonunit prime of genus $h$ and cost
+$4h+\sum v_i$. Fix it under reversal and mirror.
+Give it one generator with $i=j$ in each row
+$-2\le j\le2$. Its Euler coefficients alternate. In a fixed product with $L>0$ such factors, the units contribute
+only the constant one to the Euler polynomial. The remaining terms
+of a given degree have the same sign. Thus the mirror power has a
+nonzero coefficient at every row from $-4Ln$ to $4Ln$. For a product
+containing $m$ copies of $P$, the row variance before taking mirror
+powers is $80m/17+2L$, at most its total cost. Thus at cost at most $N$
+\[
+   1-p_n\le\Pr(|S_n|>4Ln)\le \frac{2nN}{(4Ln)^2}
+                    \le \frac{N}{8n}.
+\]
+This gives the fixed-product limit one. It also preserves the claimed
+asymptotic for $W_N$ at $n=256J^6$, since factor lists require only
+$O(N)$ integers at most $N$ each and every such nonunit has $y_K\ge n/4$.
+
+For integral budgets $g\ge2$, $N\ge2^{15g}$, at most $g+1$ units
+meet both bounds. The genus $g$ primes alone give at least
+$\binom{N-4g}{6g-3}$ types by counting positive vectors. The fraction
+of units is thus at most $2^{O(g\log(g+1))}N^{-6g+3}$.
+Even the \repo{Detection_4/jones-unit-counts.tex}{earlier rarity estimate}
+is compatible with this example. In particular one can take
+$g\to\infty$ with $g=o(\log N)$. Every fixed product eventually
+enters the count while the unit fraction decays faster than every
+fixed inverse power of $N$.
+
+\medskip\noindent\colorbox{pale}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\smallskip
+\hspace{.02\linewidth}\begin{minipage}{.95\linewidth}
+\raggedright\textbf{\color{sea}What would decide the question?}
+It suffices to bound the total $W_N$ by $o(\log N)$ along an
+unbounded sequence. Such a proof needs information beyond the
+counting and visibility asymptotics illustrated here.
+\end{minipage}\par\smallskip}}
+\end{document}

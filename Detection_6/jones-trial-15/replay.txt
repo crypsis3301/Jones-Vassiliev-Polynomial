@@ -1,0 +1,2 @@
+54825 nonvacuous cases, 3914940 blocks, 232322 sampled zeros, longest zero run 10, 3740 binomial shifts passed
+Refined bound passed for 55954 cases, 119366 nonempty classes, 5916092 blocks

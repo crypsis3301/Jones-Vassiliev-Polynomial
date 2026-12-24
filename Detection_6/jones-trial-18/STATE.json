@@ -1,0 +1,71 @@
+{
+  "round": 18,
+  "baseline": "ab17fb76c90e6d98f90120aca6980a79e43abd7a",
+  "local_input": "../jones-trial-17/RESULTS.md",
+  "input_sha256": "a9673ddb8dfdb83685842c0925639da4e0c2c20d6d8f2df5d16ba08c011a3414",
+  "target": "Prove finiteness of all nontrivial prime classical knots with normalized Jones polynomial one by uniformly bounding the rank of finite-group counts on cyclic branched covers.",
+  "status": "open",
+  "summary": "RESULTS.md",
+  "main_obstruction": "growth.md",
+  "checked": {
+    "18.A": [
+      "perfect.md",
+      "perfect-review.md"
+    ],
+    "18.B": [
+      "double.md",
+      "double-review.md"
+    ],
+    "18.C": [
+      "fresh.md",
+      "fresh-review.md"
+    ],
+    "18.D": [
+      "adverse.md",
+      "adverse-review.md"
+    ],
+    "18.E": [
+      "simultaneous.md",
+      "simultaneous-review.md"
+    ],
+    "18.F": [
+      "skein.md",
+      "skein-review.md"
+    ],
+    "18.G": [
+      "strategy.md",
+      "strategy-review.md",
+      "precision.md",
+      "pair-review.md"
+    ],
+    "18.H": [
+      "higher.md",
+      "higher-review.md"
+    ],
+    "18.I": [
+      "high-color.md",
+      "high-color-review.md"
+    ],
+    "18.J": [
+      "symbol.md",
+      "symbol-review.md"
+    ],
+    "18.K": [
+      "growth.md",
+      "growth-review.md"
+    ]
+  },
+  "verification": "Independent fresh model reviews of notes and integrated main theorem using cited inputs, plus finite computations. Not mechanically verified or externally peer reviewed.",
+  "checks": "python3 -IB jones-trial-18/check.py",
+  "publication": "Detection_6",
+  "pending_reviews": [],
+  "assignments": [],
+  "obstructions": [
+    "It suffices to test groups with one prescribed nonabelian simple quotient, but the kernels can encode arbitrary finite targets.",
+    "One nonconstant Jones fiber can pass arbitrary prescribed finite cyclotomic jets, finite ring tests and group tests with unbounded rank as the group varies.",
+    "Even the fixed A5 rank in the double cover can be infinite at coefficientwise precision c^(1/3) log2(c+2)/32 bits with a growing Taylor restriction. The constructed examples have a nonzero coefficient at order 5d-1."
+  ],
+  "next_action": "Test finite prime support for the fixed A5 double-cover counts on exact units. Seek a constraint using the full Laurent identity that fails on the high-precision braid examples. Do not equate this single test with uniform rank over all target groups.",
+  "stop_reason": "The group reductions and constructive countertests are proved for the indicated scope. No argument bounds noncentral lifts or uniform rank under exact Jones unity.",
+  "original_input_sha256": "851ab3eeb985fcefca99e7815b616f999b0150189709a3605ae07f2b4cd1d533"
+}

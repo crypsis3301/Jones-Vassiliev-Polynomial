@@ -1,0 +1,48 @@
+{
+  "round": 17,
+  "baseline": "ab17fb76c90e6d98f90120aca6980a79e43abd7a",
+  "local_input": "../jones-trial-16/FINITENESS-ROUTES.md",
+  "input_sha256": "8a3ff13b36314eeb2f803176429edb94821575a2f04126a08232a4d2f0ce1906",
+  "target": "Prove finiteness of all nontrivial oriented prime classical knots in S^3 with normalized ordinary Jones polynomial one.",
+  "status": "open",
+  "summary": "RESULTS.md",
+  "checked": {
+    "17.A": [
+      "explore.md",
+      "explore-review.md"
+    ],
+    "17.B": [
+      "profiles.md",
+      "profiles-review.md"
+    ],
+    "17.C": [
+      "slices.md",
+      "slices-review.md"
+    ],
+    "17.D": [
+      "genus.md",
+      "genus-review.md"
+    ],
+    "17.E": [
+      "disks.md",
+      "disks-review.md"
+    ],
+    "17.F": [
+      "finite-tests.md",
+      "finite-tests-review.md"
+    ]
+  },
+  "verification": "Fresh model reviews relative to the specified dependencies. Ancillary extensions in review files are recorded with their authors there. No formal verification or external peer review.",
+  "checks": "python3 -IB jones-trial-17/check.py",
+  "publication": "Detection_6",
+  "pending_reviews": [],
+  "assignments": [],
+  "obstructions": [
+    "No uniform dimension bound on the finite group counts from the ordinary Jones identity.",
+    "Fixed finite tests and growing root lists admit arbitrarily large polynomial families of actual prime knots. Jones unity of the constructed knots is undecided.",
+    "The improved general count remains exponential. The disk tests require unproved single-site rigidity and give no coverage theorem."
+  ],
+  "next_action": "Focus on a relation between the full Laurent Jones state sum and the finite group colorings of the triple branched cover, using profiles.md for a target and finite-tests-review.md as an adverse test. A proof must rule out independent prime directions uniformly in the groups. Do not assume a fixed group separates all primes.",
+  "stop_reason": "Trial 17 completed the genus, diagram and independent cover approaches and tested their weaker inputs. The bridge from the full polynomial to a uniform rank bound remains missing.",
+  "original_input_sha256": "9b028b869bb47a907cd7a7138e87cbf4f60f74ecda1787b568281d10e41f4fd3"
+}

@@ -1,0 +1,4 @@
+Taylor identities checked on 594 exact interpolation points.
+Interval constant checked.
+Convergence margin at 1000/10101 is 2.960642129020232e-06
+Convergence margin at 10/101 is 8.953993441164177e-06

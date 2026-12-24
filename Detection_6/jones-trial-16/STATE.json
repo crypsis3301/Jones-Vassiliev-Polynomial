@@ -1,0 +1,46 @@
+{
+  "round": 16,
+  "baseline": "ab17fb76c90e6d98f90120aca6980a79e43abd7a",
+  "local_input": "../jones-visibility.tex",
+  "input_sha256": "475f6143f9f11c9ecacc3c7307164a69b9dc07090e100211beac048d1a9bfb1e",
+  "target": "For all classical knots prove Z_N tends to zero, or bound the number q of oriented nontrivial prime Jones units by one or by any finite constant.",
+  "status": "open",
+  "summary": "RESULTS.md",
+  "checked": [
+    [
+      "dilation.md",
+      "dilation-review.md"
+    ],
+    [
+      "interval.md",
+      "interval-review.md"
+    ],
+    [
+      "cost.md",
+      "cost-review.md"
+    ],
+    [
+      "satellite.md",
+      "satellite-review.md"
+    ],
+    [
+      "prime.md",
+      "prime-review.md",
+      "interval-review.md"
+    ],
+    [
+      "sparse.md",
+      "independent model review recorded in RESULTS.md"
+    ]
+  ],
+  "checks": "python3 -IB jones-trial-16/check.py",
+  "publication": "Detection_6",
+  "obstructions": [
+    "No fixed upper bound along an unbounded sequence for (1+2N Z_{2N})/(1+N Z_N) is known here.",
+    "The available upper bound on Z_N is exponential, even after imposing some determinant restrictions.",
+    "The sparse numerical model is compatible with any prescribed growth exponent tending to infinity.",
+    "Ordinary Jones unity does not by the current arguments force a suitable satellite, twist, or extra colored unity."
+  ],
+  "next_action": "Test a comparison of weighted unit counts at two scales using simultaneous restrictions across several overlapping tangle disks in a minimal diagram. A bound on the ratio along even a single subsequence would suffice for finiteness. Independent choices at slots of arbitrarily large polyhedral templates cannot give an absolute polynomial bound by the present method.",
+  "stop_reason": "The counting and visibility inequalities admit sparse formal exceptions. Neither a bound on the weighted ratio for genuine knots nor the additional satellite condition follows from the tested inputs."
+}

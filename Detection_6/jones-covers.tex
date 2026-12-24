@@ -1,0 +1,707 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=25mm,top=24mm,bottom=24mm,headheight=15pt,headsep=9mm,footskip=12mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,amssymb,mathpazo,microtype,tikz,fancyhdr,titlesec}
+\usepackage[colorlinks=true]{hyperref}
+\definecolor{ink}{HTML}{142D40}
+\definecolor{sea}{HTML}{056660}
+\definecolor{pale}{HTML}{EAF4F1}
+\definecolor{slate}{HTML}{456074}
+\hypersetup{linkcolor=sea,urlcolor=sea,citecolor=sea,pdftitle={Finite group counts and prime knots with Jones polynomial one}}
+\newcommand{\labeltext}[1]{\textsf{\bfseries\footnotesize\color{sea}#1}}
+\newcommand{\lead}[1]{\par\medskip\noindent{\color{sea}\bfseries #1}\enspace}
+\newcommand{\note}[3]{\href{https://github.com/crypsis3301/Jones-Vassiliev-Polynomial/blob/main/Detection_6/jones-trial-#1/#2.md}{#3}}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\GG}{\mathcal G}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\rk}{rank}
+\newtheoremstyle{main}{6pt}{6pt}{\itshape}{}{\color{sea}\bfseries}{.}{.5em}{}
+\theoremstyle{main}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\titleformat{\section}{\large\bfseries\color{ink}}{\color{sea}\thesection}{.7em}{}
+\titlespacing*{\section}{0pt}{0pt}{9pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\labeltext{JONES UNITS}}\fancyhead[R]{\small\sffamily\color{slate}Finite groups and branched covers}
+\fancyfoot[L]{\footnotesize\sffamily\color{slate}Research draft\quad/\quad Trials 17--18\quad/\quad 24 December 2026}
+\fancyfoot[R]{\bfseries\color{sea}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parindent}{1.2em}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\linespread{1.025}
+\renewcommand{\arraystretch}{1.08}
+\begin{document}\color{ink}
+
+\phantomsection\pdfbookmark[1]{A criterion for prime finiteness}{opening}
+\noindent\labeltext{KNOT THEORY\quad / \quad RESEARCH DRAFT}
+\par\vspace{4mm}
+{\noindent\fontsize{24}{28}\selectfont\bfseries Finite group counts and prime knots\\with Jones polynomial one\par}
+\vspace{4mm}
+\noindent Suppose we could count homomorphisms from the fundamental
+group of the double branched cover of every prime knot with Jones
+polynomial one into a finite group $G$. Many knots might give the
+same integer. How much would we learn by keeping just the number
+of different integers?
+
+Let $\PP$ be the set of oriented nontrivial prime knots in $S^3$ with
+ordinary Jones polynomial $V_K(t)=1$, normalized by $V_U=1$ for the
+unknot. We call any knot with $V_K=1$ a \emph{unit}. We use ambient
+isotopy and count distinct mirrors separately. For the cyclic cover
+$Y_\ell(K)$ branched over $K$ put
+\[
+ \Gamma_\ell(K)=\pi_1Y_\ell(K),\qquad
+ A_{\ell,G}(K)=|\Hom(\Gamma_\ell(K),G)|.
+\]
+We count all homomorphisms, including the trivial one, without
+dividing by conjugation. Write $b_\ell$ for the number of isomorphism
+classes of profinite groups $\widehat{\Gamma_\ell(P)}$ with $P\in\PP$.
+Two knots count toward the same class precisely when their cover
+groups have the same finite quotients. We allow $b_\ell=\infty$.
+
+\lead{The targets.}
+Fix a nonabelian finite simple group $S$, for instance $A_5$.
+Let $\GG_S$ consist of the finite perfect centerless groups with
+exactly one maximal proper normal subgroup, with quotient $S$.
+A group is perfect if it equals its commutator subgroup and
+centerless if its center is trivial. For positive integers we take multiplicative rank inside
+$\Q_{>0}^{\times}$, equivalently the dimension over $\Q$ spanned
+by their vectors of prime exponents.
+
+\begin{theorem}\label{main}
+For each prime $\ell$, in particular for $\ell=2$ or $3$ separately,
+\[
+ b_\ell =
+ \sup_{G\in\GG_S}\rk\langle A_{\ell,G}(P):P\in\PP\rangle
+ =\sup_{G\in\GG_S}|\{A_{\ell,G}(P):P\in\PP\}|.
+\]
+The identities persist if we remove from each count all prime powers
+supported on divisors of $|G|$ and on any fixed finite set of primes.
+Moreover $b_\ell<\infty$ if and only if $\PP$ is finite.
+\end{theorem}
+
+\noindent The proof selects a single target for each finite list of
+distinct profinite types. It even permits a regular wreath product
+$K\wr S$ with $K$ perfect and centerless. The group $K$ depends on
+the list. Sections~\ref{limits}--\ref{uniform} explain the difficulty of
+obtaining a bound from partial information about $V_K$.
+
+\medskip\noindent\colorbox{pale}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\smallskip
+\hspace{.02\linewidth}\begin{minipage}{.95\linewidth}
+\raggedright\textbf{\color{sea}The outstanding bound.}
+A single finite bound on the number of values, valid for every
+$G\in\GG_{A_5}$, would prove prime finiteness. We have no such bound.
+Jones unknot detection asks for the stronger conclusion $b_\ell=0$.
+\end{minipage}\par\smallskip}}
+
+\newpage
+\section{What the cover records}\label{cover}
+
+The two suprema have an immediate upper bound. Every homomorphism
+to a finite group extends uniquely to a continuous homomorphism from
+the profinite completion. Hence each of the $b_\ell$ types contributes
+at most one integer. The rank cannot exceed the number of integers.
+Both suprema are zero for the empty family. For the lower bound we will
+choose \emph{one} $G$ for any given list of $d$ distinct types and
+obtain $d$ multiplicatively independent counts. These counts need not
+distinguish knots individually. For example, reversing the orientation
+of a branch knot leaves its covering space unchanged.
+
+\lead{The effect of summing knots.}
+The separating sphere in a connected sum meets the knot twice.
+Meridional monodromy makes its inverse image connected, and the
+cyclic cover of a sphere branched at two points is a sphere. Capping
+the two sides by trivial arc balls downstairs caps them by balls
+upstairs. Thus
+\[
+ Y_\ell(K\#L)=Y_\ell(K)\#Y_\ell(L),\qquad
+ A_{\ell,G}(K\#L)=A_{\ell,G}(K)A_{\ell,G}(L)
+\]
+by van Kampen. Deleting the indicated prime powers also preserves
+multiplication. If the counts on two knots are independent, for
+example, a single count on their sum with multiplicities $m,n$
+recovers both $m$ and $n$.
+
+\lead{Finite abelianization.}
+Let $\mu$ be a meridian in the knot group $\pi$. There is a splitting
+\[
+ \pi/\langle\!\langle\mu^\ell\rangle\!\rangle
+       =\Gamma_\ell(K)\rtimes C_\ell .
+\]
+Indeed the kernel of the meridional quotient before filling is the group
+of the cyclic exterior cover. Filling kills the lifts of $\mu^\ell$,
+and the image of $\mu$ supplies the section. The abelianization of the
+displayed group is $C_\ell$, since $\pi_{\rm ab}=\Z$ generated by the
+meridian. Thus the coinvariants of $H_1(Y_\ell(K);\F_\ell)$ under the
+deck generator $D$ vanish. This says $D-1$ is surjective. Since
+$(D-1)^\ell=D^\ell-1=0$, the vector space is zero. Integral first
+homology is finitely generated, hence finite.
+
+\lead{Reading the count from a diagram.}
+Take $G^\ell\rtimes\langle s\rangle$ with $s$ of order $\ell$ acting
+by $(s\cdot u)_j=u_{j-1}$ on tuples indexed cyclically. Count Wirtinger
+assignments sending one chosen meridian to $s$. Each map factors
+through the displayed splitting and its projection to $C_\ell$ is
+forced by abelianization. For $\rho:\Gamma_\ell(K)\to G$, the only
+equivariant map on the kernel with zeroth coordinate $\rho$ is
+\[
+ \gamma\longmapsto\big(\rho(D^{-j}\gamma)\big)_{j\bmod\ell},
+\]
+where $D$ now denotes conjugation by the chosen meridian. This gives
+exactly $A_{\ell,G}(K)$ assignments.
+
+\newpage
+\section{Separating the profinite types}\label{separate}
+
+In the \note{17}{explore}{cover argument} we first let the target
+range over all finite groups. Put
+$a_H(\Gamma)=|\Hom(\Gamma,H)|$.
+
+\begin{lemma}\label{indep}
+Let $P_1,\ldots,P_d$ be nontrivial prime knots with pairwise
+nonisomorphic completed cover groups in prime degree $\ell$. Write
+$\Gamma_i=\Gamma_\ell(P_i)$. If $z\in\Z^d$ satisfies
+\[
+                 \prod_{i=1}^d a_H(\Gamma_i)^{z_i}=1
+                 \quad\text{for every finite }H,
+\]
+then $z=0$.
+\end{lemma}
+
+\begin{proof}
+The covers are closed orientable irreducible manifolds different
+from $S^3$. For the latter assertion, a smooth finite cyclic action
+on $S^3$ is conjugate to an orthogonal one by
+\href{https://arxiv.org/pdf/0801.0803#page=1}{Dinkelbach--Leeb,
+Theorem E}. With fixed circle this gives an unknotted branch locus.
+
+For irreducibility, a reducing sphere would give nonzero $\pi_2$ by
+the sphere criterion and the three-dimensional Poincar\'e theorem.
+The \href{https://mat.uab.cat/~porti/main.pdf#page=63}{equivariant
+sphere theorem, Boileau--Maillot--Porti, Theorem 3.21}, supplies
+an essential sphere whose translates coincide or are disjoint. In
+prime degree a noninvariant sphere misses the fixed set and projects
+injectively. The ball on the side missing the knot lifts to balls,
+contradicting essentiality.
+An invariant sphere carries a nontrivial periodic action. By the
+\href{https://arxiv.org/pdf/math/0303256}{classification of periodic
+maps of the sphere}, a free action here gives a projective plane in
+$S^3$, impossible, and a reflection gives a disk spanning the branch
+knot. Its fixed circle would be the entire fixed locus. A rotation
+has two fixed points, transverse to the axis by local linearization.
+The quotient sphere meets the knot twice. Primeness makes one side
+a trivial arc ball, again lifting to a ball.
+
+Form two connected sums of these covers with multiplicities $z_i^+$
+and $z_i^-$, taking $S^3$ for an empty sum. By van Kampen their
+groups have equal homomorphism counts into every $H$. Partition
+maps by their actual image and subtract the surjection counts for
+proper subgroups, inductively in $|H|$. Thus the groups have the
+same finite quotients. They are finitely generated, so their profinite
+completions are isomorphic
+(\href{https://arxiv.org/pdf/2410.16002#page=2}{Xu, Fact 1.2}).
+
+By \href{https://arxiv.org/pdf/2410.16002#page=20}{Xu, Theorem 4.1},
+the completion determines the multiset of completions of the
+irreducible prime factors. The boundary hypothesis is automatic for
+our closed sums. There are no $S^2\times S^1$ factors here. Matching these multisets
+gives $z_i^+=z_i^-$ for each $i$, including when one sum is empty.
+\end{proof}
+
+\newpage
+\section{How many knots can give one type?}\label{fibers}
+
+By \href{https://arxiv.org/pdf/2410.16002#page=5}{Xu, Theorem D},
+each profinite type occurs for only finitely many homeomorphism
+types of closed orientable $3$-manifolds. For odd prime $\ell$,
+\href{https://arxiv.org/pdf/math/0702783#page=2}{Theorem 1(ii) of
+Boileau and Paoluzzi} allows at most two inequivalent prime branch
+knots for each fixed manifold. Equivalence there allows arbitrary homeomorphisms
+of $S^3$. Specifying orientations of the ambient sphere and the knot
+adds at most a factor of four.
+
+\lead{The double cover.}
+For a unit, $M=Y_2(K)$ is an integral homology sphere. Indeed the
+Jones skein relation
+\[
+ t^{-1}V_+-tV_-=(t^{1/2}-t^{-1/2})V_0
+\]
+at $t^{1/2}=i$, after multiplying the link values by
+$(-1)^{\#\mathrm{components}-1}$, gives the Conway relation at $2i$
+with the same unlink values. Thus $V_K(-1)=\Delta_K(-1)$ for the
+symmetric Alexander polynomial with $\Delta_K(1)=1$.
+\href{https://msp.org/gt/2002/6-1/gt-v6-n1-p14-p.pdf#page=4}{Fox's
+formula, Livingston, Theorem 3.1}, gives
+$|H_1(M;\Z)|=|\Delta_K(-1)|=1$, and duality gives $H_2(M;\Z)=0$.
+
+It suffices to show that a fixed such $M$ admits only finitely many
+covering involutions up to topological conjugacy. A conjugacy descends
+to an equivalence of quotient pairs. The \note{18}{double}{degree-two
+argument} uses the following \note{18}{double-review}{case analysis}. We work with smooth actions,
+using uniqueness of the smooth structure in dimension three.
+
+If the JSJ decomposition has a torus, $M$ is irreducible and Haken
+with nontrivial characteristic decomposition, so
+\href{https://doi.org/10.1016/0166-8641(86)90053-2}{Flapan's
+finiteness theorem} applies. Otherwise geometrization gives a
+hyperbolic or Seifert manifold. In the hyperbolic case use
+\href{https://arxiv.org/pdf/0801.0803#page=1}{Dinkelbach--Leeb,
+Theorem H}, Mostow rigidity and finiteness of the isometry group.
+If $\pi_1 M$ is finite, the full group of lifts to $S^3$ has order
+$2|\pi_1 M|$, with a marked index-two deck subgroup. Theorem E of
+the same paper makes the lift orthogonal. There are finitely many
+groups and subgroup markings of this order, and each group has
+only finitely many real representations of dimension four up to
+orthogonal equivalence, by complete reducibility. These data
+determine the quotient action.
+
+\lead{The infinite Seifert case.}
+We give details since the invariant fibration may initially depend on
+the involution. The underlying base is $S^2$ because $H_1(M;\Z)$
+surjects onto the homology of that surface. Cone orders are pairwise
+coprime. A common prime would give a cyclic quotient by mapping
+the two cone generators to opposite generators and all others to zero.
+
+\newpage
+\section{Involutions on the Seifert cover}\label{seifert}
+
+There are at least three cone points. Otherwise the orbifold group is
+cyclic, so the total group, a central cyclic extension, is abelian.
+The Euclidean signatures $(2,3,6)$, $(2,4,4)$, $(3,3,3)$ and
+$(2,2,2,2)$ violate coprimality. A spherical base would
+give a central infinite cyclic fiber subgroup of finite index, impossible
+since transfer to it acts on the subgroup by multiplication by the
+index and $H_1(M;\Z)=0$. The base is therefore hyperbolic. Its
+orbifold group has trivial center, so the regular fiber generates
+the center of $\pi_1 M$. This characteristic subgroup allows us to use
+\href{https://mat.uab.cat/~porti/main.pdf#page=66}{Meeks--Scott,
+as in Boileau--Maillot--Porti, Theorem 3.25}, to obtain an invariant
+fibration. By \href{https://pi.math.cornell.edu/~hatcher/3M/3M.pdf#page=29}{Hatcher,
+Theorem 2.3}, all these fibrations are isomorphic. The closed exceptions
+have at most two cones, repeated orders or nonorientable base.
+
+\lead{Fixing the base action.}
+Every induced involution fixes all marked points because their
+orders differ. It is the identity or a reflection in a circle containing
+the marks. Up to orientation-preserving conjugacy fixing the marks,
+there are finitely many possibilities. Match the cyclic orders on the
+circle, extend across one disk, then across the other by reflection.
+Choosing the target disk fixes the orientation. A base conjugacy lifts.
+First realize its germs at the marks by maps supported on disjoint
+disks, extending over annuli to the identity near their boundaries.
+Each such map lifts to the cyclic disk chart, commuting with deck
+rotations by orientation preservation, with lift equal to the identity
+near the boundary. Take its product with the identity on the circle.
+The remaining base map lifts by a product trivialization off smaller
+disks since the punctured surface retracts to a graph.
+
+\lead{Fixing the action on circles.}
+Use circle coordinates with rotation transitions. For an involution
+$\tau$, average uniform probability on each fiber with the image under
+$\tau$ of uniform probability on the paired fiber. These continuous
+families of atomless measures of full support are $\tau$-invariant.
+On $\mathbb R/\Z$ take the increasing map given by cumulative mass
+from zero, subtracting the mean displacement of its lift. It carries the
+measure to uniform measure. The normalization is unique and commutes
+with changes of origin. These maps vary continuously, since convergence
+of the measures to an atomless limit gives uniform convergence of
+their distribution functions.
+
+At a cone of order $a$, use the covering chart $D^2\times S^1$ over a
+small invariant disk. The map on the quotient solid torus lifts since
+the index-$a$ subgroup of $\Z$ is characteristic. The lifts differ by
+deck rotations. Thus the same construction on chart circles descends,
+agrees on ordinary fibers and extends the conjugacy over the cone.
+
+\newpage
+\section{What determinant one already implies}\label{central}
+
+\lead{Completion of the finiteness proof.}
+After conjugation the fiber maps preserve uniform measure, hence are
+circle isometries. If the base action is trivial, orientation forces
+rotations. The angle is constantly zero or constantly a half-turn by
+involutivity and connectedness of the regular part.
+
+Over a reflection $r$, two such lifts $\tau_0,\tau_1$ both reverse
+fiber orientation. Their product $\tau_1\tau_0$ rotates the ordinary
+fibers by a function $h$ to $S^1$. It extends over every mark. Indeed
+lift the product in the cyclic chart and adjust by a deck transformation
+so it induces the identity on the disk. Its rotations then commute
+with the deck action, so the angles descend. Involutivity gives
+$h\circ r=h$. A real argument exists on the simply connected sphere.
+Its difference under $r$ is constant in $2\pi\Z$ and vanishes on the
+fixed circle. Let $U$ rotate by half that argument, a well-defined map
+even at the cones. Then
+\[
+ \tau_0 U\tau_0=U^{-1},\qquad
+ U\tau_0 U^{-1}=U^2\tau_0=\tau_1 .
+\]
+This proves finiteness up to conjugacy in the remaining case.
+Together with Section~\ref{fibers} it proves the finite-fiber assertion
+of Theorem~\ref{main}. The argument applies to any family of nontrivial
+prime knots of determinant one, and for odd $\ell$ to any family of
+nontrivial prime knots.
+
+\lead{Solvable groups and central kernels.}
+For a double cover of determinant one, $\Gamma=\pi_1 M$ is perfect.
+Its image in any finite $H$ lies in every member of the derived
+series of $H$. Thus replacing $H$ by the terminal member preserves
+the count. In particular every solvable target gives one.
+
+Every map $\Gamma\to H$ also lifts uniquely through any finite
+central extension of $H$ with kernel $C$. The pulled-back extension
+has class in $H^2(\Gamma;C)$ with trivial action. Attaching cells in
+dimensions at least three to $M$ to kill higher homotopy gives a
+classifying space for $\Gamma$, so restriction gives an injection
+\[
+               H^2(\Gamma;C)\hookrightarrow H^2(M;C)=0 .
+\]
+The last equality follows from the universal coefficient theorem.
+Thus the extension splits, and two splittings would differ by a map
+$\Gamma\to C$, necessarily trivial. This also covers spherical $M$.
+
+In degree three the abelianization may enter the count. To treat
+both degrees together we next show how finite perfect targets can
+retain information even from sources with finite nonzero abelianization.
+
+\newpage
+\section{Recovering counts from perfect targets}\label{perfect}
+
+Let $\Gamma_1,\ldots,\Gamma_d$ be any finitely generated groups with
+finite abelianizations satisfying the conclusion of Lemma~\ref{indep}.
+For a finite group $H$ and a prime $p$ write
+\[
+             R_p(H)=(v_p a_H(\Gamma_i))_{i=1}^d .
+\]
+Here $v_p$ is the exponent of $p$ in the positive integer. The rows
+over all $p,H$ span $\Q^d$, since an annihilator could be scaled
+to a nonzero integral relation. Following the \note{18}{perfect}{perfect group construction}
+and its \note{18}{perfect-review}{wreath product refinement}, we seek
+$d$ independent rows of a single target, with their primes outside an arbitrary finite set
+and outside the divisors of its order.
+
+\lead{Counting lifts.}
+For a finite $L$ acting on an $\F_q$-vector space $V$ of finite
+dimension, each $\phi:\Gamma_i\to L$ has $q^{m e_\phi}$ lifts
+to $V^{\oplus m}\rtimes L$, where $e_\phi$ is the dimension of
+the space of maps
+\[
+ f:\Gamma_i\to V,\qquad f(xy)=f(x)+\phi(x)f(y).
+\]
+Indeed a lift specifies $m$ such maps, each determined on generators.
+Take $q$ prime avoiding the orders of the source abelianizations.
+Then $e_\phi=0$ for trivial action. Otherwise $x\mapsto\phi(x)v-v$
+is nonzero for some $v$, so $e_\phi>0$.
+
+For $q\nmid|F|$ use the augmentation module $I_q(F)$ of the
+regular representation of a finite group $F$, the subspace of
+coordinate sum zero. It is faithful, has zero invariants and is spanned
+by differences $gv-v$. Indeed the complementary constant line is
+trivial, and the average of the translates of each vector in $I_q(F)$
+is zero. In particular adjoining copies of this module to a perfect
+group surjecting onto $F$ preserves perfection.
+
+\lead{Reduction to perfect groups.}
+Suppose $z\in\Z^d$ gives a relation as in Lemma~\ref{indep} for every
+finite perfect target. For arbitrary $H$, set $D=H_{\rm ab}$ and for
+$n\ge5$ form
+\[
+ B_n=\ker\left(H^n\longrightarrow D,\ (h_j)\longmapsto
+                       \sum_j\overline h_j\right),\qquad
+ L_n=B_n\rtimes A_n ,
+\]
+where $A_n$ permutes the coordinates. Then $L_n$ is perfect.
+Indeed commuting $(x,x^{-1},1,\ldots)$ with $(y,1,y^{-1},\ldots)$
+places $[x,y]$ on one coordinate. Modulo $[H,H]^n$ the base
+becomes the sum-zero part of $D^n$. Its generators $e_i(a)-e_j(a)$,
+for fixed $a\in D$ and $i\ne j$, coincide in the coinvariants by
+double transitivity. Adding two consecutive differences gives a third,
+so their common class vanishes. Finally $A_n$ is perfect.
+
+\newpage
+\section{Moving the prime divisors}\label{moving}
+
+Use $V=I_q(A_n)$ via $L_n\to A_n$ with $q$ also avoiding $|A_n|$.
+The lift count from Section~\ref{perfect} gives
+\[
+     a_{V^{\oplus m}\rtimes L_n}(\Gamma_i)
+              \equiv a_{B_n}(\Gamma_i)\pmod{q^m}.
+\]
+Only maps into $B_n$ contribute. Separate positive and negative
+powers in the relation for the perfect extension before reducing
+modulo $q^m$. The two resulting integer products for $B_n$ agree
+modulo every $q^m$, so they are equal.
+
+Choose $\phi\in\Hom(\Gamma_i,H)$ uniformly. Let $\mu_i$ be the
+distribution of its image in the finite abelian group $\Hom(\Gamma_i,D)$.
+A tuple of $n$ maps lands in $B_n$ exactly when the sum of their images
+is zero. Convolution therefore gives
+\[
+        a_{B_n}(\Gamma_i)=a_H(\Gamma_i)^n\mu_i^{*n}(0).
+\]
+On the subgroup generated by the support, every nontrivial character
+has average of modulus less than one, since zero has positive mass.
+Fourier inversion makes the return probability tend to the reciprocal
+of the subgroup order. Taking $n$th roots in the relation for $B_n$
+therefore gives the relation for $H$. Thus $z=0$ and perfect targets
+already give full row span.
+
+\lead{Why a direct product needs care.}
+Suppose two targets gave count pairs $(p,1)$ and $(1,p)$ for a
+single prime $p$. Their valuation rows would be independent, yet any
+product of powers of the targets would give $(p^a,p^b)$ of rank
+at most one. We need different primes for different rows. The next
+lemma lets us exclude any primes used in earlier choices.
+
+\begin{lemma}\label{movingprime}
+Let $L$ act faithfully on $V$, with $q$ as in Section~\ref{perfect}.
+For any finite set $T$ of primes, some $m\ge1$ makes the rows of
+$V^{\oplus m}\rtimes L$ at primes outside $T$ span a space containing
+all rows of $L$.
+\end{lemma}
+\begin{proof}
+Put $P_i(X)=\sum_{\phi:\Gamma_i\to L}X^{e_\phi}$. These polynomials
+have constant term one by faithfulness and the lift calculation.
+Their values at $1$ and $q^m$ are the old and new counts. Factor them
+over $\Z$ as $\prod_j f_j(X)^{e_{ji}}$ with distinct nonconstant
+irreducibles normalized by $f_j(0)=1$. Each $f_j(1)$ is nonzero.
+Enlarge $T$ by $q$ and the prime divisors of the pairwise resultants.
+
+For every $p\in T$ other than $q$, choose $a_p$ larger than all
+$v_p(f_j(1))$. Take $m$ through common multiples of the orders
+of $q$ modulo $p^{a_p}$. These valuations then stay fixed at $q^m$,
+and $q$ divides no factor value. As $m$ grows each $|f_j(q^m)|$
+tends to infinity. Thus each has a prime divisor outside the enlarged
+set, dividing no other factor value by the resultant identity.
+The corresponding row is a positive multiple of $(e_{ji})_i$.
+These rows span all old rows by evaluation at one. The case of no
+factors is immediate.
+\end{proof}
+
+\newpage
+\section{One group with a prescribed simple quotient}\label{wreath}
+
+Choose finitely many perfect $L$ with full collective row span.
+For each choose a prime $q$ avoiding $|L|$ and all source
+abelianization orders, and take $I_q(L)$. Let $T$ contain the
+prescribed excluded primes, the chosen characteristics and the
+prime divisors of all these orders and of $|S|$.
+
+By Lemma~\ref{movingprime} choose successively independent rows
+$R_{p_j}(L'_j)$, $1\le j\le d$, from the resulting extensions, with
+$p_j\notin T$. At each step also exclude every prime dividing any
+earlier selected target's count on our list. This further finite
+exclusion still permits full span. All $L'_j$ are perfect. For
+$H=\prod_k(L'_k)^{n_k}$ the rows satisfy
+\[
+               R_{p_j}(H)=\sum_{k\ge j} n_k R_{p_j}(L'_k).
+\]
+Their determinant has nonzero coefficient at $n_1\cdots n_d$.
+A permutation with $\sigma(j)\ge j$ everywhere must be the identity,
+so only the chosen independent rows contribute. Some positive integer
+tuple therefore makes the determinant nonzero.
+
+\lead{Preserving rows under a wreath product.}
+Write $u=|S|$ and take $M$ larger than every
+$u v_{p_j}a_H(\Gamma_i)$. Form
+\[
+ J=\left(\bigoplus_j I_{p_j}(S)^{\oplus M}\right)\rtimes S,\qquad
+ K_0=H\times J,\qquad W=K_0^u\rtimes S ,
+\]
+with $S$ permuting coordinates regularly. All three groups are perfect.
+The lift calculation gives $a_J(\Gamma_i)\equiv1\bmod p_j^M$ for
+every $j$. On maps to $W$ projecting nontrivially to $S$, conjugation
+by one coordinate copy of $K_0$ acts freely. Some image element moves
+that coordinate, so an element there centralizing the image is trivial.
+Since $p_j^M$ divides $|K_0|$, this gives
+\[
+ a_W(\Gamma_i)\equiv a_{K_0}(\Gamma_i)^u
+                       \equiv a_H(\Gamma_i)^u\pmod{p_j^M}.
+\]
+Our choice of $M$ gives $R_{p_j}(W)=uR_{p_j}(H)$. These rows are
+independent, but their primes now divide $|W|$.
+
+Choose a new prime $q$ avoiding $|W|$ and all source abelianization
+orders. Let $V=\bigoplus_{s\in S} I_q(K_0)$ with each coordinate acting
+on its own summand and $S$ permuting summands. This action is faithful
+because $K_0\ne1$ and the nonzero summands detect permutations.
+Apply Lemma~\ref{movingprime} excluding $T$ and all primes dividing
+$q|W|$. It gives full rank outside these primes for one group
+\[
+       G=V^{\oplus m}\rtimes W\cong K^u\rtimes S,\qquad
+       K=I_q(K_0)^{\oplus m}\rtimes K_0 .
+\]
+
+\newpage
+\section{From independent counts to prime finiteness}\label{conclude}
+
+The group $K$ is perfect and centerless. A central element acts
+trivially on the module, hence projects trivially by faithfulness,
+and the module has zero invariants. The same argument works for
+$G$, since the base already spans $V$ by differences and has zero
+invariants. In any simple quotient of $G$, necessarily nonabelian,
+the image of $K^u$ is trivial or surjective. In the latter case the
+coordinate images are commuting normal subgroups in that quotient,
+conjugate by transitivity. All would be surjective, contradicting
+noncommutativity. Thus every simple quotient kills the base, and
+$K^u$ is the unique maximal proper normal subgroup.
+
+This proves the lower bounds in Theorem~\ref{main}. Lemma~\ref{indep}
+supplies the hypothesis for any $d$ distinct profinite types, and
+Section~\ref{cover} supplies finite abelianizations. The selected
+valuation rows survive every required deletion since the primes of
+$|G|$ divide $q|W|$. Hence the $d$ counts are independent and in
+particular distinct. Taking all possible $d$ proves both equalities,
+even for infinitely many types. The proof works within the smaller
+class of regular wreath products just constructed.
+
+\lead{An exact genus constraint.}
+Assume $\PP\ne\varnothing$ and fix $P\in\PP$ of Seifert genus $h$
+and minimal crossing number $a$. For $G\in\GG_S$ let $N_G(n)$ count
+distinct values, with or without the stated deletions, among units
+with $g(K)=nh$ and $c(K)\le na+\lceil\sqrt n\rceil$.
+
+\begin{corollary}
+Prime finiteness is equivalent to the existence of a finite exponent
+$D$ such that each fixed $G$ satisfies $N_G(n)=O_G(n^D)$ along
+some unbounded sequence, which may depend on $G$.
+\end{corollary}
+
+\begin{proof}
+Each prime factor of a unit is a unit. Multiplicativity forces each
+polynomial to be a monomial, and $V(1)=1$, $V'(1)=0$ for knots
+force it to be one. Differentiating the skein relation at one and using $V_0(1)=-2$
+for the two-component smoothing gives $V'_+(1)=V'_-(1)$, reducing
+the derivative identity to the unknot by crossing changes. Thus for $|\PP|=q<\infty$ prime decomposition and genus
+additivity give at most
+$(nh+1)^{q-1}$ choices since the last multiplicity is determined.
+
+Otherwise choose $Q_1,\ldots,Q_d\in\PP$ giving $d+1$ distinct
+types together with $P$, and choose one group as above. Give $P$
+multiplicity $n-\sum_i g(Q_i)k_i$ and $Q_i$ multiplicity $hk_i$,
+where $0\le k_i\le\sqrt n/C$ are integers and
+$C=1+\sum_i(g(Q_i)+hc(Q_i))$. Genus is exactly $nh$ and crossing
+subadditivity gives the budget. Independence distinguishes every
+tuple, so $N_G(n)\ge C^{-d}n^{d/2}$ for all large $n$. Choose $d>2D$.
+\end{proof}
+
+\newpage
+\section{Why the full Jones identity matters}\label{limits}
+
+Theorem~\ref{main} allows the kernel of $G\to S$ to vary. Taking
+$G=S=A_5$ gives one necessary test. Even this test can fail under
+strong approximations to the polynomial identity.
+
+\lead{Input from the tangle construction.}
+We use the following data from the
+\note{18}{growth}{Trial 18 construction}. For every $d\ge3$ put
+$k=\lfloor2\log_2 d\rfloor$, $m=2^k$. There are $d$ prime knots
+$K_{d,j}$, $1\le j\le d$, with $\Delta_K=1$, $c(K)\le128d^3$ and
+\[
+ V_K-1\in 2^{d(k+1)}(t-1)^{5d-1}\Z[t^{\pm1}],\qquad
+ \left|[(t-1)^{5d-1}](V_K-1)\right|
+     =18d\,2^{2d-3}32^d m^d j .
+\]
+In particular the knots are distinct and \emph{none is a unit}.
+The construction uses $d$ sites on a doubled braid. Straightening
+any one site erases its braid contribution, so the bracket differences
+at the sites multiply. The supplement gives the
+\note{18}{skein}{individual tangle calculation},
+\note{18}{higher}{gluing and primeness argument} and
+\note{18}{symbol}{leading coefficient calculation}.
+
+Fix $d$. Only the last tangle varies, with exponent $mj$ instead of
+$m$. By the \note{18}{strategy}{coloring table} and
+\note{18}{high-color-review}{verification for unequal exponents},
+$a_j=A_{2,A_5}(K_{d,j})$ is a sum $\sum_{\nu=1}^s b_\nu t_\nu^j$
+with $2\le s\le6$, nonzero real coefficients and distinct positive
+bases. Indeed the possible bases are
+\[
+  1,\quad 37^{2m},\quad 55^{2m},\quad 2116^m,\quad
+  \big(1706+410\cos(2\pi l/5)\big)^m\quad(l=1,2).
+\]
+The constant coloring contributes to the positive constant term.
+The \note{18}{high-color}{explicit assignments} give at least
+$c_2(m)^{d-1}c_2(mj)$ extensions, where $c_2(v)$ is the coefficient
+of $z^2$ in $(1706+205(z+z^{-1}))^v$ modulo $z^5-1$. Taking two
+positive steps and all remaining steps zero gives
+$c_2(v)\ge205^2\,1706^{v-2}$ for $v\ge2$. Hence $a_j$ grows as
+$j$ ranges over all positive integers for that fixed exterior. Thus a
+second base survives even after collecting terms.
+
+\lead{A bound uniform in the exterior.}
+Let $r$ be the rank of the $d$ counts after removing a fixed finite
+set $T$ of primes. Restoring those coordinates adds at most $|T|$ to
+the rank. The vectors $(t_\nu^j/a_j)_\nu$ solve
+$\sum_\nu b_\nu X_\nu=1$ in a multiplicative subgroup of
+$(\mathbb C^\times)^s$ of rank at most $r+|T|+1$, generated by
+the diagonal counts and the one vector of bases. Their coordinate
+ratios distinguish all $d$ vectors.
+
+\newpage
+\section{Two different failures of uniformity}\label{uniform}
+
+A sum of $u$ real exponentials with distinct real exponents and
+nonzero coefficients has at most $u-1$ real zeros. Divide by one
+exponential, differentiate and use Rolle's theorem inductively.
+Hence at most $\sum_{u=1}^6\binom6u(u-1)=129$ indices have a
+vanishing nonempty subsum. For the remaining solutions the bound
+of \href{https://arxiv.org/pdf/math/0409604#page=2}{Evertse,
+Schlickewei and Schmidt, Theorem 1.1}, gives
+\[
+                 d\le129+\exp\!\big(36^{18}(r+|T|+2)\big).
+\]
+Here the uniformity in the coefficients and the multiplicative group
+allows the exterior to change with $d$. Thus $r$ tends to infinity,
+even if $T$ contains every prime dividing $60$.
+
+With $c=c(K)$ we have $c^{1/3}\le6d$ and
+$\log_2(c+2)\le 8\log_2 d$ for $d\ge3$. Consequently the rank at
+this fixed group is infinite on the class of prime nonunits with
+$\Delta_K=1$ satisfying both
+\[
+ \begin{aligned}
+ V_K(t)&\equiv1\pmod{2^{\lceil c^{1/3}\log_2(c+2)/32\rceil}}
+                         &&\text{coefficient by coefficient},\\
+ V_K(t)-1&=O\big((t-1)^{1+\lfloor c^{1/3}/2\rfloor}\big)
+                         &&\text{at }t=1 .
+ \end{aligned}
+\]
+The nonzero coefficient in Section~\ref{limits} is exactly where
+Taylor agreement ends.
+
+\lead{Keeping a polynomial fixed.}
+A \note{18}{simultaneous}{separate construction} gives, for any
+prescribed finite lists of cyclotomic factors with multiplicities,
+finite-ring evaluations and finite target groups, a single nonconstant
+Jones polynomial agreeing with one modulo those factors and at
+those evaluations. Infinitely many prime ribbon knots with
+$\Delta=1$ and bridge number at most five realize it. All maps from
+all their cyclic branched cover groups to the prescribed targets are
+trivial. The polynomial may depend on the tests.
+
+On this family each fixed count is bounded. At most five bridge meridians
+generate the knot group by the Wirtinger relations, so the assignment
+in Section~\ref{cover} gives the bound $(\ell |G|^\ell)^5$.
+Nevertheless the proof of Theorem~\ref{main} applies by determinant
+one, giving unbounded ranks as the target varies.
+
+The two constructions distinguish two possible weakenings of the
+criterion. With the crossing-dependent tolerances above, even the
+single group $A_5$ gives unbounded rank. On the fixed nonconstant
+fiber, restricting to the five-bridge family gives a finite bound for
+each target separately, with no bound valid for all targets.
+
+\medskip\noindent\colorbox{pale}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\smallskip
+\hspace{.02\linewidth}\begin{minipage}{.95\linewidth}
+\raggedright\textbf{\color{sea}What remains open.}
+The \note{17}{RESULTS}{Trial 17} and \note{18}{RESULTS}{Trial 18}
+supplements include further tests and their proofs. The missing
+step is a bound independent of $G$ on the exact fiber $V_K=1$.
+Neither family here supplies a nontrivial knot in that fiber.
+\end{minipage}\par\smallskip}}
+\end{document}

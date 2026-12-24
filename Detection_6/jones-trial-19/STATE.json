@@ -1,0 +1,61 @@
+{
+  "round": 19,
+  "baseline": "ab17fb76c90e6d98f90120aca6980a79e43abd7a",
+  "local_input": "../jones-trial-18/RESULTS.md",
+  "input_sha256": "99570e34e0c60f12e783fbc6fc12bea140848abe9ec50abf916f65ace7441731",
+  "target": "Finite rational prime support of the A5 homomorphism counts on double branched covers of all nontrivial prime classical knots with normalized ordinary Jones Laurent polynomial identically one.",
+  "status": "open",
+  "summary": "RESULTS.md",
+  "checked": {
+    "19.A": [
+      "transfer.md",
+      "transfer-review.md"
+    ],
+    "19.B": [
+      "matching.md",
+      "matching-review.md"
+    ],
+    "19.C": [
+      "global.md",
+      "global-review.md"
+    ],
+    "19.D": [
+      "explore.md",
+      "quantum.md",
+      "aux-review.md"
+    ],
+    "19.E": [
+      "exact.md",
+      "exact-review.md"
+    ],
+    "19.F": [
+      "strategy.md",
+      "strategy-review.md"
+    ],
+    "19.G": [
+      "diagonal.md",
+      "diagonal-review.md"
+    ],
+    "19.H": [
+      "twists.md",
+      "twists-review.md"
+    ],
+    "19.I": [
+      "distinct.md",
+      "distinct-review.md"
+    ]
+  },
+  "verification": "Independent fresh model reviews plus finite computations. No external peer review or formal verification.",
+  "checks": "python3 -IB jones-trial-19/check.py",
+  "publication": "Detection_6",
+  "pending_reviews": [],
+  "assignments": [],
+  "obstructions": [
+    "Two exact unit twist indices at a differently colored antiparallel site force infinite support, but no such witness is known.",
+    "The alternative using zero lower logarithmic rank rate and descent does not prove that rate or bound the remaining exact units.",
+    "An exact positive average can equal one among four distinct prime knots of equal count. Only individual equalities can witness the target."
+  ],
+  "next_action": "Study the least crossing diagram of an exact unit carrying a prime divisor. Try to force a cheaper exact unit carrying this divisor via overlapping cuts, especially when through products have overlapping degrees. Retain the exact identity and separate conditional statements from actual witnesses.",
+  "stop_reason": "The methods tested need a second exact twist identity, a matching disk or controlled cancellations for simultaneous insertion. There is no proof of their availability or of a prime bound for an unrestricted isolated unit.",
+  "original_input_sha256": "60da5d7f3b89dc72d64fc38c2fea7b6b6d7c7d6fdf11bce46b1dd386cd63f4f4"
+}

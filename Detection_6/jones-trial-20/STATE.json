@@ -1,0 +1,52 @@
+{
+  "round": 20,
+  "baseline": "ab17fb76c90e6d98f90120aca6980a79e43abd7a",
+  "local_input": "../jones-trial-19/RESULTS.md",
+  "input_sha256": "11d85f0320cb90e705da6edd3b1c89e3e9accfea4b0d1e5c14a1ff395ba27841",
+  "target": "Find a direct constraint from exact ordinary V_K=1 on a(K)=|Hom(pi1Y2(K),A5)| for all classical knots. Prove finite prime support on the prime units, ideally a(K)=1. Avoid local twisting arguments.",
+  "status": "open",
+  "summary": "RESULTS.md",
+  "checked": {
+    "20.A": [
+      "quantum.md",
+      "quantum-review.md"
+    ],
+    "20.B": [
+      "rigidity.md",
+      "rigidity-review.md"
+    ],
+    "20.C": [
+      "prime.md",
+      "prime-review.md"
+    ],
+    "20.D": [
+      "explore.md",
+      "explore-review.md"
+    ],
+    "20.E": [
+      "color.md",
+      "color-review.md"
+    ],
+    "20.F": [
+      "integral.md",
+      "integral-review.md"
+    ],
+    "20.G": [
+      "prime-span.md",
+      "prime-span-review.md"
+    ]
+  },
+  "verification": "Fresh independent model reviews of seven arguments. Finite tests do not certify the existence proofs. No formal verification or external peer review.",
+  "checks": "python3 -IB jones-trial-20/check.py",
+  "publication": "Detection_6",
+  "pending_reviews": [],
+  "assignments": [],
+  "obstructions": [
+    "A discrepancy of generic projective bracket and core coloring actions would give all 1+240j on actual hyperbolic prime units. No such braid is known here.",
+    "A single normalized matrix coefficient is weaker than the full projective braid action. Even factorization through the latter does not decide support.",
+    "At a fixed allowed count every finite-degree polynomial equality in all Jones coefficients valid on all large-span determinant-one hyperbolic primes transfers to the unknot. This uses an integral signed span and gives no individual unit."
+  ],
+  "next_action": "Study the actual intersection counts of the paired subsets at a single normalized matrix coefficient equal to one. Seek an inequality using positivity or an integral restriction of unbounded degree on a single braid. A proposed identity valid for all determinant-one hyperbolic prime knots at fixed count cannot suffice by 20.G.",
+  "stop_reason": "No method in this round turns one exact scalar identity into control of the three matching intersections. The arithmetic and geometric constructions establish obstructions to uniform coefficient equalities and conditional exact amplification only.",
+  "original_input_sha256": "131d18e4ba009f278a65ea9d9acc3e0b32092d7d59e58358ebaa0c162d1dfd87"
+}

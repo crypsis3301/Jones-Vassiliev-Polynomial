@@ -1,0 +1,739 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=25mm,top=24mm,bottom=24mm,headheight=15pt,headsep=9mm,footskip=12mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,amssymb,mathpazo,microtype,tikz,fancyhdr,titlesec}
+\usepackage[colorlinks=true]{hyperref}
+\definecolor{ink}{HTML}{142D40}
+\definecolor{sea}{HTML}{056660}
+\definecolor{pale}{HTML}{EAF4F1}
+\definecolor{slate}{HTML}{456074}
+\hypersetup{linkcolor=sea,urlcolor=sea,citecolor=sea,pdftitle={Jones visibility on intervals of crossing numbers}}
+\newcommand{\labeltext}[1]{\textsf{\bfseries\footnotesize\color{sea}#1}}
+\newcommand{\lead}[1]{\par\medskip\noindent{\color{sea}\bfseries #1}\enspace}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Kh}{\widetilde{\mathrm{Kh}}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\newcommand{\repo}[2]{\href{https://github.com/crypsis3301/Jones-Vassiliev-Polynomial/blob/ab17fb76c90e6d98f90120aca6980a79e43abd7a/#1}{#2}}
+\newcommand{\six}[2]{\href{https://github.com/crypsis3301/Jones-Vassiliev-Polynomial/blob/main/Detection_6/#1}{#2}}
+\newcommand{\vis}[1]{\six{jones-visibility.tex}{#1}}
+\newcommand{\noteurl}[2]{\six{jones-trial-16/#1}{#2}}
+\newcommand{\dt}{\,\frac{du}{2\pi}}
+\newtheoremstyle{main}{6pt}{6pt}{\itshape}{}{\color{sea}\bfseries}{.}{.5em}{}
+\theoremstyle{main}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\titleformat{\section}{\large\bfseries\color{ink}}{\color{sea}\thesection}{.7em}{}
+\titlespacing*{\section}{0pt}{0pt}{9pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\labeltext{JONES UNITS}}\fancyhead[R]{\small\sffamily\color{slate}Visibility on crossing intervals}
+\fancyfoot[L]{\footnotesize\sffamily\color{slate}Research draft\quad/\quad Trial 16\quad/\quad 24 December 2026}
+\fancyfoot[R]{\bfseries\color{sea}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parindent}{1.2em}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\linespread{1.025}
+\renewcommand{\arraystretch}{1.08}
+\begin{document}\color{ink}
+
+
+\phantomsection\pdfbookmark[1]{The weighted dilation law}{opening}
+\noindent\labeltext{KNOT THEORY\quad / \quad RESEARCH DRAFT}
+\par\vspace{4mm}
+{\noindent\fontsize{24}{28}\selectfont\bfseries Jones visibility on intervals\\of crossing numbers\par}
+\vspace{4mm}
+\noindent Suppose one nontrivial prime knot had Jones polynomial one.
+Its connected powers would have the same polynomial. In a sum weighted
+by the visibility of Jones coefficients, the $m$th power would contribute
+about a constant times $1/m$. Doubling the crossing budget would add
+about the same mass each time. How would a second prime change this
+calculation? Can one distinguish a finite list of primes from an
+infinite one, even if successive primes are very far apart?
+
+Call a classical knot $K\subset S^3$ a \emph{unit} if its ordinary
+Jones polynomial satisfies $V_K(t)=1$, with $V_U=1$ for the unknot.
+Let $q$ count \emph{oriented} nontrivial prime units. We write $c(K)$
+for minimal crossing number. Our sums run over \emph{all unoriented}
+knot types in the indicated range, counting distinct mirrors separately.
+
+\lead{The observation.}
+Write $K^{\#n}$ for the connected sum of $n$ copies of $K$ and
+$\overline K$ for its mirror. Set $L=(K\#\overline K)^{\#n}$.
+Sample a homogeneous basis element of reduced Khovanov homology
+$\Kh(L;\F)$ uniformly. Let $p_n(K)$ be the probability that its
+quantum degree $2j$ satisfies $[t^j]V_L(t)\ne0$.
+For positive integers $B,n,N$ put
+\[
+ n_B=256[2(B+1)]^6,\qquad y_n(K)=n p_n(K)^2,\qquad
+ w_n(K)=y_n(K)e^{-y_n(K)},
+\]
+\[
+ Z_N=\sum_{N<c(K)\le2N}w_{n_{2N}}(K),\qquad D_N=1+N Z_N.
+\]
+The factor $N$ restores one power lost to the harmonic weight. The
+added one keeps the denominator away from zero under detection.
+
+\begin{theorem}[Weighted dilation]\label{main}
+For positive integers $M,N$ with $N\to\infty$ and $M/N\to\lambda$
+for a fixed real $\lambda>1$,
+\[
+                 \frac{D_M}{D_N}\longrightarrow \lambda^q ,
+                 \qquad \lambda^\infty=+\infty .
+\]
+\end{theorem}
+
+\noindent\colorbox{pale}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\smallskip
+\hspace{.02\linewidth}\begin{minipage}{.95\linewidth}
+\raggedright\textbf{\color{sea}Three thresholds.}
+Put $R=\liminf_{N\to\infty}D_{2N}/D_N$.
+The inequalities $R<2$, $R<4$ and $R<\infty$ are respectively
+equivalent to Jones unknot detection, the existence of at most one
+oriented prime unit, and finiteness of the set of prime units.
+All three upper bounds remain open.
+\end{minipage}\par\smallskip}}
+
+\medskip\noindent
+The \noteurl{interval.md}{interval estimate} in Section~\ref{budget}
+bounds the prime count using a single $Z_N$. The most delicate case
+of the \noteurl{dilation.md}{dilation law} concerns infinitely many
+primes. To compare two budgets, we vary the multiplicities of a fixed
+list of prime factors. Section~\ref{factor} shows how even one such
+factor can control the weight when all remaining factors vary freely.
+
+\newpage
+\section{Which knots contribute?}\label{setup}
+
+The \repo{Detection_5/jones-dilation.tex}{unweighted dilation theorem}
+counts units directly. Here the sum includes every knot in the interval.
+Following \vis{\emph{Counting knots by the visibility of Jones coefficients}},
+write
+\[
+ W(B;n)=\sum_{c(K)\le B}w_n(K),\qquad W_B=W(B;n_B).
+\]
+Then $Z_N=W(2N;n_{2N})-W(N;n_{2N})$. Both terms use the
+\emph{same} index, so substituting $W_N$ for the second term
+would change the question.
+
+\lead{Orientation.}
+The Jones polynomial is multiplicative under connected sum. Spans add
+in a product of nonzero Laurent polynomials. A monomial knot
+polynomial is one since $V_K(1)=1$ and $V_K'(1)=0$. For the latter identity,
+differentiate the skein relation
+\[
+ t^{-1}V_+(t)-t V_-(t)=(t^{1/2}-t^{-1/2})V_0(t)
+\]
+at one. Evaluation there is invariant under crossing changes, giving
+one for knots and $-2$ for the two-component smoothing by comparison
+with the unlink. Thus $V_+'(1)=V_-'(1)$, and crossing changes reduce
+the assertion to the unknot. Hence a knot
+is a unit exactly when all its prime factors are units.
+By oriented prime decomposition
+(\href{https://arxiv.org/pdf/1411.2527\#page=3}{Mastin, Definition~2
+and Proposition~3}), oriented units correspond bijectively to finite
+multisets of oriented prime units. Forgetting orientation identifies
+a multiset with its \emph{simultaneous} reverse. Each orbit has one
+or two elements, and the weight is constant on it.
+
+\lead{Row ranks.}
+Give $X_K$ mass at $j$ proportional to
+$\sum_i\dim_{\F}\Kh^{i,2j}(K;\F)$. Put $s_K=\operatorname{Var}(X_K)$.
+For $K\ne U$ the largest atom has mass at most $2/3$. Indeed the
+total rank $h$ is odd by the Euler characteristic, and rank one
+would imply rational rank one by universal coefficients, contradicting
+\href{https://arxiv.org/abs/1005.4346}{Kronheimer--Mrowka}.
+At $H=0$ the reduced Bar--Natan decomposition
+(\href{https://arxiv.org/pdf/2208.13612\#page=18}{Lewark--Zibrowius,
+Theorem~3.16}) gives one survivor and $(h-1)/2$ pairs in distinct
+rows. Thus each mass is at most $(h+1)/(2h)\le2/3$.
+
+In a connected $c$-crossing diagram the all-$A$ and all-$B$ circle
+counts satisfy $s_A+s_B\le c+2$. Switch a spanning tree of the
+all-$A$ state graph first, merging its circles, then gain at most
+one circle per remaining switch. At cube height $i$ there are at most
+$\min(s_A+i,s_B+c-i)$ circles. Including the shift $i$ and omitting
+the marked circle puts reduced quantum degrees, up to translation,
+in $[1-s_A,c+s_B-1]$. Thus the span of $X_K$ is at most $c(K)$.
+The same holds for $V_K$ by the graded Euler characteristic.
+For an independent copy $X'_K$, the probability of unequal draws
+is at least $1/3$. Since the rows are integral,
+\begin{equation}\label{var}
+ \tfrac16\le s_K=\tfrac12\mathbb E(X_K-X'_K)^2\le c(K)^2/4
+ \qquad(K\ne U).
+\end{equation}
+The upper bound follows by measuring squared distance from the midpoint
+of the range.
+
+\newpage
+\section{A uniform lower bound for the weight}\label{mass}
+
+The reduced tensor product over $\F$ adds independent rows under
+connected sum, so variances add. Mirror duality negates the row.
+The sampled row of $(K\#\overline K)^{\#n}$ is therefore a sum of $n$
+independent copies of $X_K-X'_K$. For a unit only zero is visible.
+Writing $\phi_K(u)=|\mathbb E e^{iuX_K}|^2$, Fourier inversion gives
+\begin{equation}\label{collision}
+ p_n(K)=\int_{-\pi}^{\pi}\phi_K(u)^n\dt\qquad(V_K=1).
+\end{equation}
+
+\lead{Separation at one index.}
+We use the uniform visibility theorem in
+\vis{Trial~15, \S4}. For occupied row span at most $J\ge1$ and
+$n\ge256J^4$, a nontrivial unit satisfies $p_n(K)\le2/\sqrt n$,
+whereas a nonunit satisfies $p_n(K)>1/(4J^2)$. Also $p_n(U)=1$.
+Take $J=2(B+1)$ and $n\ge n_B$. For $c(K)\le B$ the span condition
+holds by Section~\ref{setup}. Thus $y_n\le4$ on nontrivial units,
+while $y_n\ge16J^2$ on nonunits and $U$.
+The latter contribute altogether
+\begin{equation}\label{small}
+ O(e^{-b B^2})\quad\text{to }W(B;n),\qquad n\ge n_B,
+\end{equation}
+for an absolute $b>0$. Indeed $ye^{-y}=O(e^{-y/2})$ and there are
+at most $\exp(O(B\log(B+1)))$ types. To overcount diagrams, pair
+the half-edges at labelled vertices with specified cyclic orders
+and choose the overpasses. The rotation data of a connected plane map
+determine its embedding in the sphere.
+
+\lead{The central arc.}
+For a nontrivial unit let $s=s_K$. Centering the row leaves the modulus
+unchanged. By $\cos t\ge1-t^2/2$ we have
+$|\mathbb E e^{iu(X_K-\mathbb E X_K)}|\ge1-su^2/2$.
+In \eqref{collision} integrate just over $|v|=|u|\sqrt{ns}\le2$,
+permitted by \eqref{var} when $n\ge32$. Then
+\[
+ p_n(K)\sqrt{ns}\ge\frac1\pi\int_0^2(1-v^2/(2n))^{2n}\,dv
+ \ge\frac1\pi\int_0^2(1-v^2/64)^{64}\,dv>0.274 .
+\]
+Here $(1-a/t)^t$ increases for $t>a\ge0$ by logarithmic differentiation.
+For a short check of the \noteurl{check.py}{full rational sum}, expand
+the last integral before division by $\pi$ and retain terms through $j=9$.
+Their sum is
+\[
+ 2\sum_{j=0}^9\frac{(-1)^j\binom{64}{j}}{16^j(2j+1)}
+ =\frac{5660965036273}{6525665935360}>0.867>0.274\cdot\frac{22}{7}.
+\]
+The remaining terms alternate with decreasing magnitudes, starting
+positive, and $\pi<22/7$.
+With $a=0.274^2$ and $c_0=ae^{-4}$ we obtain for every nontrivial unit
+\begin{equation}\label{lower}
+ a/s_K\le y_n(K)\le4,\qquad c_0/s_K\le w_n(K)\le1
+ \qquad(c(K)\le B,\ n\ge n_B).
+\end{equation}
+
+\newpage
+\section{How many primes can fit below a given budget?}\label{budget}
+
+Let $A(x)$ count oriented nontrivial prime units of crossing number at
+most $x$. A single value of $Z_N$ constrains all the counts $A(x)$
+for $x\le N$. The argument needs a way of placing many sums in
+$(N,2N]$ even if adding one more summand can decrease crossing number.
+
+\begin{theorem}\label{finite}
+For integers $1\le x\le N$ put $r=A(x)$ and $k=\lfloor N/x\rfloor$.
+If $r\ge1$, then
+\begin{equation}\label{binom}
+                 \binom{k+r-1}{r-1}\le4096\,x^2 Z_N .
+\end{equation}
+In particular $Z_N<(k+1)/(4096\,x^2)$ implies $A(x)\le1$.
+\end{theorem}
+
+\begin{proof}
+Choose one of the $r$ primes, say $P$. From the others take a multiset
+of at most $k$ factors. There are $\binom{k+r-1}{r-1}$ choices by
+including one slack variable. Their sums $H$, including $U$ for the
+empty choice, satisfy $c(H)\le kx\le N$ by subadditivity.
+
+For each $H$ take the \emph{last} integer $m_0\ge0$ for which
+$c(H\#P^{\#m_0})\le N$. Such an integer exists since ordinary
+Seifert genus $g$ is additive, $g(P)>0$ and $2g(K)\le c(K)$
+by Seifert's algorithm. For $1\le j\le k$ we now have
+\[
+           N<c(H\#P^{\#(m_0+j)})\le N+jx\le2N .
+\]
+The lower inequality uses maximality and the upper one uses a diagram
+at $m_0$. Oriented prime decomposition distinguishes all the resulting
+knots, including those from different $H$. At least half as many
+unoriented types remain.
+
+For each resulting $K$ write $R_i$ for its prime factors, with
+repetitions. Each has crossing number at most $x$. By \eqref{var} and
+\href{https://arxiv.org/pdf/0805.4706\#page=1}{Lackenby's Theorem~1.1},
+\[
+ s_K=\sum_i s_{R_i}\le\frac{x}{4}\sum_i c(R_i)
+       \le38x\,c(K)\le76Nx .
+\]
+Thus $z=a/(76Nx)\le y_{n_{2N}}(K)\le4$ by \eqref{lower}.
+The minimum of $ye^{-y}$ on $[z,4]$ occurs at $z$, since the function
+increases up to one and $4e^{-4}>a/76$. Each type contributes at least
+$z(1-a/76)$. Multiplication by $\frac{k}{2}\binom{k+r-1}{r-1}$ proves
+\eqref{binom}, using $k\ge N/(2x)$ and
+$4\cdot76/[a(1-a/76)]<4096$.
+\end{proof}
+
+For $q=\infty$ choose $x$ with $A(x)>b+1$ for any prescribed $b>0$.
+Keeping $x$ fixed gives $Z_N/N^b\to\infty$. This alone says little
+about $Z_{2N}/Z_N$. A sequence growing faster than every power can
+still be constant on arbitrarily long intervals.
+
+\newpage
+\section{A finite list of prime factors}\label{list}
+
+We first calculate the leading terms when $0<q<\infty$, following
+\vis{Trial~15, \S\S1--2}. We keep the power index free throughout
+$n\ge n_B$ so that both terms defining $Z_N$ can be evaluated.
+For a nontrivial knot $P$ let $G_P$ be the positive gcd of the
+differences of the occupied rows. List the oriented prime units as
+$P_1,\ldots,P_q$. Write $s_i=s_{P_i}$ and $G_i=G_{P_i}$.
+For the knot $K(v)$ with multiplicities $v\in\mathbb Z_{\ge0}^q$ set
+\[
+ m=\sum_i v_i,\qquad s(v)=\sum_i v_i s_i,\qquad
+ G(v)=\gcd\{G_i:v_i>0\}\quad(m>0).
+\]
+
+\lead{Uniform Fourier estimate.}
+For $1\le m\le B$ and $n\ge n_B$, uniformly as $B\to\infty$,
+\begin{equation}\label{fourier}
+ y_n(K(v))=(1+o(1))\frac{G(v)^2}{4\pi s(v)} .
+\end{equation}
+Indeed $\phi_{P_i}(u)=1$ precisely when all occupied rows give the
+same phase, at multiples of $2\pi/G_i$. Their common maxima for
+the active factors are the $G(v)$ multiples of $2\pi/G(v)$ on the
+circle. In local coordinates $u$ about any such point,
+\[
+ \log\prod_i\phi_{P_i}(u)^{nv_i}=-ns(v)u^2+O(nm u^4)
+\]
+by Taylor expansion of the symmetric difference laws. Since $s(v)$
+is comparable to $m$, on sufficiently small fixed arcs the integrand
+is bounded by $e^{-ns(v)u^2/2}$. With $t=u\sqrt{ns(v)}$ the error
+in the exponent is $O(t^4/(nm))$, uniformly small on compact sets.
+Outside these arcs some active factor is separated from one by a
+fixed amount at each point, by compactness and finiteness of the
+possible supports. This costs $O(\rho^n)$ for some $\rho<1$, uniformly
+$o((nm)^{-1/2})$. Each maximum therefore contributes
+$(1+o(1))/(2\sqrt{\pi ns(v)})$ to \eqref{collision}, proving
+\eqref{fourier}.
+
+\lead{One prime.}
+If $q=1$, write $P=P_1$ and $A_P=G_P^2/(4\pi s_P)$.
+Subadditivity and Fekete's lemma give
+$c(P^{\#m})/m\to\alpha=\inf_{m\ge1}c(P^{\#m})/m\ge2g(P)>0$.
+Thus $\alpha m\le c(P^{\#m})\le(\alpha+\epsilon)m$ for all large $m$.
+For $0<\epsilon<\alpha$ and large $N$, the interval exponents include
+all integers in $(N/\alpha,2N/(\alpha+\epsilon)]$ and lie in
+$(N/(\alpha+\epsilon),2N/\alpha]$. On both ranges $m$ is of order
+$N$ and $e^{-y_n}=1+o(1)$ uniformly by \eqref{fourier}. Summing
+the weights $(A_P+o(1))/m$ gives
+\[
+ A_P\log\frac{2\alpha}{\alpha+\epsilon}\le\liminf Z_N
+ \le\limsup Z_N\le A_P\log\frac{2(\alpha+\epsilon)}{\alpha}.
+\]
+Letting $\epsilon\downarrow0$ gives $Z_N\to A_P\log2$.
+Up to $B$ all powers
+through $\lfloor B/c(P)\rfloor$ occur, none above $B/(2g(P))$.
+Since $0\le y-ye^{-y}\le y^2$, the exponential changes the sum by
+$O(1)$. Thus $W_B\sim A_P\log B$, using \eqref{small} in both sums.
+
+\newpage
+\section{The leading constant for several primes}\label{constant}
+
+Suppose $2\le q<\infty$. The admissible multiplicities need not fill
+a simplex determined by the individual crossing numbers. Following
+\repo{Detection_5/jones-dilation.tex}{\emph{Counting Jones units by
+crossing number}, \S2}, use the compact convex set
+\[
+ \mathcal H=\overline{\operatorname{conv}}\bigl(
+ \{0\}\cup\{v/c(K(v)):v\in\mathbb Z_{\ge0}^q,\ v\ne0\}\bigr).
+\]
+It contains the simplex from the $q$ individual primes. It is bounded
+since $2m\le2g(K(v))\le c(K(v))$. Extend $s(x)=\sum_i s_i x_i$ to
+the nonnegative orthant. Put $G_*=\gcd_i G_i$, and let $\eta=1$ if
+reversal fixes every oriented prime and $\eta=2$ otherwise. Then
+\begin{equation}\label{volume}
+ W(B;n)\sim C_q B^{q-1},\qquad
+ C_q=\frac{G_*^2}{4\pi\eta}\int_{\mathcal H}\frac{dx}{s(x)}
+ \qquad(n\ge n_B).
+\end{equation}
+The integral is positive and finite since $s(x)$ is comparable to
+$\sum_i x_i$ and $q\ge2$.
+
+\lead{Approximating the admissible set.}
+Every admissible $v$ lies in $B\mathcal H$. Conversely, fix a finite
+hull $F$ generated by zero and finitely many of the displayed points
+$u_j/c(K(u_j))$. For $0<\epsilon<1$ every lattice point of
+$(1-\epsilon)BF$ is admissible for $B$ large. Indeed write
+$v=\sum_j t_j u_j$ with $t_j\ge0$ and
+$\sum_j t_j c(K(u_j))\le(1-\epsilon)B$. Use $\lfloor t_j\rfloor$
+copies of each diagram. The remaining integral vector is nonnegative
+and bounded coordinatewise by $\sum_j u_j$, so fixed prime diagrams
+realize it within the spare $\epsilon B$ crossings.
+An increasing exhaustion by finite hulls contains every interior point
+eventually, by approximating the vertices of a small surrounding
+simplex from the convex hull.
+
+\lead{Summing the weights.}
+Restrict first to $m\ge\delta B$ for fixed $\delta>0$.
+Coordinate faces and the fixed set of a nonidentity reversal contribute
+$O_\delta(B^{q-2})$ in total, since each contains $O(B^{q-1})$ lattice
+points of weight $O_\delta(1/B)$. Elsewhere the orbits have size
+$\eta$, $G(v)=G_*$ and $e^{-y_n}=1+o(1)$ uniformly. After division by $B^{q-1}$ each
+such vector contributes, with the orbit correction,
+\[
+ \frac{w_n(K(v))}{\eta B^{q-1}}
+   =(1+o(1))\,\frac{G_*^2}{4\pi\eta}\,
+       \frac{1}{B^q s(v/B)}
+\]
+by \eqref{fourier}. The right side gives a lattice Riemann sum.
+Bounding it between sums on the two hulls, exhausting $\mathcal H$
+and letting $\epsilon\downarrow0$ gives \eqref{volume} truncated to
+$\sum_i x_i\ge\delta$. Convex bodies have
+boundary of measure zero. The omitted shells contribute
+$O(\sum_{1\le m<\delta B}m^{q-1}/m)=O((\delta B)^{q-1})$ by
+\eqref{fourier}. Let $\delta\downarrow0$ and use \eqref{small}.
+
+Applying \eqref{volume} at $B=2N$ and $B=N$, both with $n=n_{2N}$,
+now gives
+\[
+               Z_N\sim(2^{q-1}-1)C_q N^{q-1}.
+\]
+
+\newpage
+\section{One fixed prime factor suffices}\label{factor}
+
+When infinitely many primes occur we cannot keep the list of row
+laws fixed. A single known factor still locates all arcs where the
+Fourier integrand might be large. The following estimate uses the
+variance of the \emph{whole} knot to bound the mass on each such arc.
+
+\begin{lemma}\label{tent}
+Fix a nontrivial prime unit $P$. For all sufficiently large $B$
+depending on $P$, every unit $K$ containing $P$ as a factor with
+$c(K)\le B$ satisfies
+\[
+                  w_n(K)\le 4G_P^2/s_K\qquad(n\ge n_B).
+\]
+\end{lemma}
+
+\begin{proof}
+On the circle put $f(u)=\phi_K(u)^n$. Independence gives
+$0\le f\le\phi_P^n$. There are $G_P$ maxima of $\phi_P$, each
+with local expansion $1-s_P u^2+O_P(u^4)$ as in Section~\ref{list}.
+By compactness and this expansion, off their arcs of radius $1/B$
+we have $f\le e^{-b_P n/B^2}$ for some $b_P>0$. This is
+$o((ns_K)^{-1/2})$ uniformly. Indeed with $t=n/B^2\ge n_B/B^2$
+we have
+\[
+ \sqrt{ns_K}\, e^{-b_P n/B^2}\le (B^2/2)\sqrt t\,e^{-b_P t},
+ \qquad t\ge 256\cdot 2^6 B^4 .
+\]
+
+The other factors may affect those arcs very differently. Compare
+each arc with the one about zero using the periodic function
+\[
+                 g(u)=(1-B|u|/2)_+,\qquad -\pi\le u\le\pi .
+\]
+It is a positive multiple of the autocorrelation of the indicator of
+$[-1/B,1/B]$, so its Fourier coefficients are nonnegative.
+Those of $f$ are probabilities of a symmetric integer-valued sum.
+Termwise comparison in the finite Fourier series of $f$, using
+$\cos(ka)\le1$, gives
+\[
+             \int f(u)g(u-a)\dt\le\int f(u)g(u)\dt .
+\]
+Twice the translated function dominates the indicator of the arc
+about $a$. On the centered support $|u(X_K-X'_K)|\le2$, by the span
+bound. Since $1-\cos t\ge2t^2/\pi^2$ for $|t|\le\pi$,
+\[
+ 1-\phi_K(u)=\mathbb E[1-\cos(u(X_K-X'_K))]\ge4s_K u^2/\pi^2 .
+\]
+Thus each arc contributes to \eqref{collision} at most
+\[
+ \frac1\pi\int_{\R}e^{-4ns_K u^2/\pi^2}\,du
+            =\frac{\sqrt\pi}{2\sqrt{ns_K}} .
+\]
+Including the tail gives $p_n(K)\le2G_P/\sqrt{ns_K}$ eventually.
+Now $w_n(K)\le n p_n(K)^2$ gives the assertion.
+\end{proof}
+
+\newpage
+\section{Increasing the budget with infinitely many primes}\label{infinite}
+
+\begin{theorem}\label{joint}
+Suppose $q=\infty$. If $N\to\infty$, $M/N\to\lambda>1$, then
+\[
+       W(M;n')/W(N;n)\longrightarrow\infty
+       \qquad(n\ge n_N,\ n'\ge n_M)
+\]
+for independently chosen integer indices.
+\end{theorem}
+
+\begin{proof}
+Consider only oriented nontrivial units. Call those through $N$
+inputs, weighted at $n$, and those through $M$ outputs, weighted
+at $n'$. Write $R$ for the total output weight. Fix $d\ge3$ distinct oriented
+prime units $P_1,\ldots,P_d$ from one infinite list, always retaining
+the same $P_1$. Set $a_i=c(P_i)$, $s_i=s_{P_i}$, $G_i=G_{P_i}$,
+$S=\sum_i s_i$ and $A=\sum_i a_i$. Uniquely express each unit as
+\[
+          K(H,v)=H\# P_1^{\#v_1}\#\cdots\#P_d^{\#v_d},
+          \qquad v\in\mathbb Z_{\ge0}^d ,
+\]
+where $H$ has no selected factor and may equal $U$. We keep $H$ fixed
+while changing $v$. Split the inputs into three classes of total
+weights $I_1,I_2,I_3$, writing $s=s_{K(H,v)}$.
+
+\lead{First class.}
+Suppose $v_1>0$ and $s\ge S$. Choose $T>1$ with
+$152(T-1)<\lambda-1$, independently of $d$. Dilate the unit cell
+$v+[0,1)^d$ about the origin by $T$. Every point $x$ of the dilated
+cell gives $w=\lfloor x\rfloor\ge v$ coordinatewise. The increment in coordinate
+$i$ is at most $(T-1)v_i+T$. By
+\href{https://arxiv.org/pdf/0805.4706\#page=1}{Lackenby's Theorem~1.1},
+$\sum_i a_i v_i\le152N$. Adding only the extra summands gives
+\[
+ \begin{aligned}
+ c(K(H,w))&\le N+(T-1)152N+TA\le M,\\
+ s_{K(H,w)}&\le Ts+TS\le2Ts
+ \end{aligned}
+\]
+for large $N$ at fixed $d$. The second inequality uses
+$s_{K(H,w)}=s_H+\sum_i w_i s_i$ and $S\le s$.
+By \eqref{lower} and Lemma~\ref{tent}
+the output weight at $x$ is at least
+\[
+ \frac{c_0}{2Ts}\ge\frac{c_0}{8TG_1^2}\,w_n(K(H,v)).
+\]
+Integrate this inequality on the dilated cells for fixed $H$.
+The cells are disjoint, each of volume $T^d$. Several may meet one
+output cell, but the volumes of their intersections with it sum
+to at most one. Thus the integral of the output weight is at most
+the sum of the weights of all outputs with this $H$. Summing over
+$H$ yields
+\begin{equation}\label{gain}
+                    R\ge\frac{c_0 T^{d-1}}{8G_1^2}I_1 .
+\end{equation}
+
+\newpage
+\noindent\textbf{\color{sea}Second class.}
+Suppose $v_1=0$, $v\ne0$ and $s\ge S$. Append $j$ copies of $P_1$
+for $1\le j\le L=\lfloor(M-N)/a_1\rfloor$. Deleting all copies
+of $P_1$ recovers the input. Thus all these outputs are distinct.
+Some other selected factor occurs in the input, so Lemma~\ref{tent}
+bounds its weight by $4\max_i G_i^2/s$. By \eqref{lower} the total
+output weight per unit of input weight is at least
+\[
+ \frac{c_0}{4\max_i G_i^2}\sum_{j=1}^L\frac{s}{s+js_1}
+ \ge \frac{c_0}{4\max_i G_i^2}\sum_{j=1}^L\frac{1}{1+j} .
+\]
+This tends to infinity for fixed $d$, whence $I_2/R\to0$.
+
+\lead{Remaining inputs.}
+Here $v=0$ or $\sum_i v_i s_i\le s<S$. For each $H$ at most
+$1+\prod_i(1+\lfloor S/s_i\rfloor)$ vectors occur, each of weight
+at most one. For each $H$ occurring in this class choose one of
+its inputs. To that input add independently between one and
+$\lfloor(M-N)/A\rfloor$ copies of each selected prime. The new knots
+have crossing number at most $M$ by subadditivity. This construction
+starts from an admissible input even if we have no diagram of $H$
+alone through $N$. For fixed $d$ we get at least a positive constant
+times $N^d$ distinct outputs per such $H$, and different $H$ give
+disjoint sets. By \eqref{var} and \eqref{lower} each output weighs at
+least $4c_0/M^2$. Dividing the bounded input mass for each $H$ by
+its output mass therefore gives
+\[
+                   I_3/R=O_{P_1,\ldots,P_d,\lambda}(N^{2-d}) .
+\]
+As $d\ge3$, this tends to zero.
+
+\lead{Order of limits.}
+Each class was compared separately to the full output mass $R$.
+We may therefore allow overlaps between classes. By \eqref{gain},
+\[
+          \limsup_{N\to\infty}\frac{I_1+I_2+I_3}{R}
+                   \le\frac{8G_1^2}{c_0 T^{d-1}} .
+\]
+Now let $d\to\infty$. The constants on the right other than $T^{d-1}$
+are independent of $d$. Forgetting orientation changes either total
+by at most a factor of two. The weight from $P_1$ alone is bounded
+below by $c_0/s_1$ once its diagram fits. Thus \eqref{small} permits
+us to restore the unknot and all nonunits, proving the theorem.
+\end{proof}
+
+\lead{Passage to the interval.}
+Use Theorem~\ref{joint} first at $N,2N$ with both indices equal to
+$n_{2N}$. It gives $W(N;n_{2N})=o(W_{2N})$, hence
+$Z_N\sim W_{2N}$. Applying the theorem a second time at $2N,2M$
+gives $Z_M/Z_N\to\infty$ whenever $M/N\to\lambda>1$.
+
+\newpage
+\section{Interval limits and detection}\label{limits}
+
+\lead{Proof of Theorem~\ref{main}.}
+Combining \eqref{small} with Sections~\ref{budget}--\ref{constant}
+gives the four alternatives
+\[
+\begin{array}{c|l}
+ q & \text{Interval mass}\\ \hline
+ 0 & Z_N=O(e^{-bN^2})\\
+ 1 & Z_N\longrightarrow A_P\log2\\
+ 2\le q<\infty & Z_N\sim(2^{q-1}-1)C_q N^{q-1}\\
+ \infty & Z_N/N^a\longrightarrow\infty\quad\text{for every fixed } a>0 .
+\end{array}
+\]
+For $q=0$ we have $D_N\to1$. For $q>0$ we have $NZ_N\to\infty$
+and, for $M/N\to\lambda>1$,
+\[
+           \frac{Z_M}{Z_N}\longrightarrow\lambda^{q-1},
+           \qquad \frac{W_M}{W_N}\longrightarrow\lambda^{q-1}.
+\]
+The limits are infinite for $q=\infty$ by Theorem~\ref{joint} and
+the passage to the interval. Thus
+$D_M/D_N\sim(M/N)Z_M/Z_N$, proving the assertion. \hfill$\square$
+
+\lead{Raw ratios under detection.}
+For $q=0$ and $F_N$ equal throughout to $Z_N$ or to $W_N$, we claim
+\[
+           \liminf_{N\to\infty}F_{\lfloor\lambda N\rfloor}/F_N=0 .
+\]
+Both sums are eventually positive. For every knot the sampled
+difference sum has positive probability at zero, and the middle
+coefficient of $V_K(t)^n V_K(t^{-1})^n$ is the sum of the squares
+of the coefficients of $V_K^n$. For $N\ge2$ the interval contains
+the closed two-strand braid with $p=2N-1$ positive crossings. Indeed
+its extreme bracket states have $2$ and $p$ circles, and one switch
+from either state merges two circles. Each further switch adds at
+most one, so no other state attains the corresponding extreme degree.
+The bracket span is $2p+2(2+p-2)=4p$. Writhe normalization and
+$t=A^{-4}$ give Jones span $p$, forcing $c=p$ by Section~\ref{setup}.
+
+If the lower limit were positive, some $\delta>0$ would give
+$F_{\lfloor\lambda N\rfloor}\ge\delta F_N$ eventually. Iterate
+$N_{j+1}=\lfloor\lambda N_j\rfloor$ from a sufficiently large $N_0$.
+Then $N_j\ge N_0((1+\lambda)/2)^j$ and
+$F_{N_j}\ge\delta^j F_{N_0}$, contrary to \eqref{small}.
+This proves only a lower limit for these raw ratios.
+
+\lead{Subsequence tests.}
+Detection is equivalent to $\liminf Z_N=0$. For each integer $h\ge1$
+the table gives
+\[
+ q\le h\ \Longleftrightarrow\
+ \liminf_{N\to\infty} Z_N/N^{h-1}<\infty
+ \ \Longleftrightarrow\ \liminf_{N\to\infty} Z_N/N^h=0 .
+\]
+In particular a bound by some fixed power on one unbounded sequence
+is equivalent to finiteness.
+
+\newpage
+\section{Polynomial prime counts and interval growth}\label{growth}
+
+The single-budget bound \eqref{binom} can also recover the order of
+a polynomial upper bound on the number of prime units. Here the
+estimates must hold at every sufficiently large budget.
+
+\begin{theorem}\label{exponent}
+For every real $d>0$ set $\gamma=d/(1+d)$. Then
+\[
+ A(x)=O(x^d)\quad\Longleftrightarrow\quad
+       \log(1+Z_N)=O(N^\gamma).
+\]
+The same equivalence holds with little $o$ on both sides.
+\end{theorem}
+
+\begin{proof}
+Extend $A$ to a step function on the positive reals. Assuming the
+bound on $A$, sum over oriented prime units and write
+\[
+ F(t)=\sum_P e^{-tc(P)}=\int_0^\infty e^{-u}A(u/t)\,du,\qquad t>0 .
+\]
+As $A$ vanishes near zero, $A(x)\le Cx^d$ for all $x>0$. Thus
+$t^dF(t)$ is bounded for all $t>0$ and in the little $o$ case tends
+to zero as $t\downarrow0$ by dominated convergence with majorant
+$Ce^{-u}u^d$. The generating function of prime multisets satisfies
+\[
+ \log\prod_P(1-e^{-tc(P)})^{-1}
+       =\sum_{j\ge1}F(jt)/j .
+\]
+Multiplying by $t^d$ gives a summable majorant proportional to
+$j^{-1-d}$, so the logarithm is $O(t^{-d})$ or $o(t^{-d})$ respectively.
+
+By Lackenby's inequality the sum of prime crossing numbers for every
+unit through $2N$ is at most $304N$. Thus $e^{304Nt}$ times the product
+bounds the number of such units, since every corresponding multiset
+contributes at least $e^{-304Nt}$. Each weight is at most one and
+\eqref{small} controls the remaining types. Taking
+$t=\epsilon N^{-1/(1+d)}$ for fixed $\epsilon>0$ proves the big $O$
+bound. In the little $o$ case the upper limit of
+$N^{-\gamma}\log(1+Z_N)$ is at most $304\epsilon$ for every such
+$\epsilon$, hence zero.
+
+Conversely, for integral $x$ put $r=A(x)$. When $r>0$ take $N=rx$,
+so $k=r$ in Theorem~\ref{finite}. Choosing zero or one copy of each
+of the other $r-1$ primes gives
+\[
+ 2^{r-1}\le\binom{2r-1}{r-1}\le4096\,x^2 Z_{rx}.
+\]
+Taking logarithms and dividing by $(rx)^\gamma$ gives
+\[
+ \left(\frac{r}{x^d}\right)^{1-\gamma}
+ \le C\,\frac{\log(2x)}{x^\gamma}
+      +C\,\frac{\log(1+Z_{rx})}{(rx)^\gamma}.
+\]
+This proves both converses, the case $r=0$ being automatic.
+\end{proof}
+
+\newpage
+\section{What a bound on one sequence would exclude}\label{genus}
+
+\lead{The upper growth exponent.}
+Theorem~\ref{exponent} determines the upper growth exponent even
+when the prime count has no power asymptotic. Put
+$\delta=\limsup_{x\to\infty}\log(1+A(x))/\log x$. Then
+\[
+ \limsup_{N\to\infty}\frac{\log(1+\log(1+Z_N))}{\log N}
+       =\frac{\delta}{1+\delta},
+\]
+with value one for $\delta=\infty$. Indeed for every $d>\delta$
+the prime bound holds, so the left side is at most $d/(1+d)$.
+For $0<d<\delta$ a smaller left side would imply the prime bound
+and contradict the definition of $\delta$. Nonnegativity gives the
+lower bound at zero. The diagram count in Section~\ref{mass} gives
+the upper bound one at infinity.
+
+\lead{A lower bound at every large budget.}
+Suppose $A(x)\ge b x^d$ eventually for some $b,d>0$.
+Set $x=\lfloor N^{1/(1+d)}\rfloor$ and $k=\lfloor N/x\rfloor$.
+Now $\min(k,A(x)-1)$ is at least a positive constant times
+$N^{d/(1+d)}$. Allowing zero or one copy of that many primes in
+the multiset of Theorem~\ref{finite} yields
+\[
+ \log(1+Z_N)\ge \min(k,A(x)-1)\log2-\log(4096x^2)
+                 \ge b' N^{d/(1+d)}
+\]
+for some $b'>0$ and all sufficiently large $N$.
+
+\lead{Bounded diagram genus.}
+For a fixed genus bound $h$, let $c_h(K)$ be the minimum crossing
+number among diagrams whose Seifert algorithm gives a surface of
+genus at most $h$, and set it to infinity if none exists.
+Use the \repo{Detection_4/04-effective.tex}{affine grid theorem
+for prime units in \emph{Exact counts and a finite crossing test}}.
+If infinitely many prime units have $c_h(K)<\infty$, its decomposition
+has a positive-dimensional grid. A grid of dimension $d$ supplies
+distinct types with costs $a+\sum_{i=1}^d w_i u_i$ for fixed positive
+$w_i$ and independent nonnegative integers $u_i$. Taking
+$u_i\le(x-a)/(d w_i)$ gives at least a positive constant times
+$x^d$ types through $x$. Since $c(K)\le c_h(K)$, this lower bound
+holds for $A(x)$ as well.
+
+\medskip\noindent\colorbox{pale}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\smallskip
+\hspace{.02\linewidth}\begin{minipage}{.95\linewidth}
+\raggedright\textbf{\color{sea}Scope of the conclusion.}
+Even $\log(1+Z_N)=o(\sqrt N)$ along one unbounded sequence would
+force finiteness at each fixed diagram genus. This would still allow
+isolated primes of increasing minimum diagram genus. Global finiteness
+requires further control, such as the bounded ratio in
+Theorem~\ref{main}. The \noteurl{FINITENESS-ROUTES.md}{supplement}
+gives other criteria using ordinary genus and prime multiplicities.
+\end{minipage}\par\smallskip}}
+\end{document}

@@ -1,0 +1,8 @@
+A5 closing maps, centralizers and leading coefficients passed.
+First four exact counts in the convex obstruction [601, 2805601, 5839869001, 9589835779801]
+Four full Laurent polynomials, independent columns, endpoints, and shift counts passed.
+All 45 inputs verified
+Direct doubled trefoil enumeration and both signs of both exterior tests passed.
+Torus-knot relation and difference of counts 120 passed.
+invertibility passed.
+torus_probe passed.

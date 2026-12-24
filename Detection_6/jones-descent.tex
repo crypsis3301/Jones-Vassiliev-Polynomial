@@ -1,0 +1,931 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=25mm,top=24mm,bottom=24mm,headheight=15pt,headsep=9mm,footskip=12mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,amssymb,mathpazo,microtype,tikz,fancyhdr,titlesec}
+\usepackage[colorlinks=true]{hyperref}
+\definecolor{ink}{HTML}{142D40}
+\definecolor{sea}{HTML}{056660}
+\definecolor{pale}{HTML}{EAF4F1}
+\definecolor{slate}{HTML}{456074}
+\hypersetup{linkcolor=sea,urlcolor=sea,citecolor=sea,pdftitle={Prime divisors of icosahedral counts for knots with Jones polynomial one}}
+\newcommand{\labeltext}[1]{\textsf{\bfseries\footnotesize\color{sea}#1}}
+\newcommand{\lead}[1]{\par\medskip\noindent{\color{sea}\bfseries #1}\enspace}
+\newcommand{\repo}[2]{\href{https://github.com/crypsis3301/Jones-Vassiliev-Polynomial/blob/main/#1}{#2}}
+\newcommand{\suppnote}[2]{\repo{Detection_6/jones-trial-19/#1}{#2}}
+\newcommand{\LL}{\mathrm{L}}
+\newcommand{\FF}{\mathrm{F}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\writhe}{\operatorname{wr}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\supp}{\operatorname{supp}}
+\newtheoremstyle{main}{6pt}{6pt}{\itshape}{}{\color{sea}\bfseries}{.}{.5em}{}
+\theoremstyle{main}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\titleformat{\section}{\large\bfseries\color{ink}}{\color{sea}\thesection}{.7em}{}
+\titlespacing*{\section}{0pt}{12pt}{9pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\labeltext{JONES UNITS}}\fancyhead[R]{\small\sffamily\color{slate}Prime divisors and tangle substitutions}
+\fancyfoot[L]{\footnotesize\sffamily\color{slate}Research draft\quad/\quad Trial 19\quad/\quad 24 December 2026}
+\fancyfoot[R]{\bfseries\color{sea}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parindent}{1.2em}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\linespread{1.025}
+\renewcommand{\arraystretch}{1.08}
+\begin{document}\color{ink}
+\phantomsection\pdfbookmark[1]{The prime support question}{opening}
+\noindent\labeltext{KNOT THEORY\quad / \quad RESEARCH DRAFT}
+\par\vspace{4mm}
+{\noindent\fontsize{24}{28}\selectfont\bfseries Prime divisors of icosahedral counts\\for knots with Jones polynomial one\par}
+\vspace{4mm}
+
+\noindent Take a classical knot $K\subset S^3$ with ordinary normalized Jones
+polynomial $V_K(t)=1$. Color its diagram by even permutations of five
+letters, changing an undercolor $x$ to $yx^{-1}y$ at an overcolor $y$.
+Choose two oppositely oriented parallel arcs in a disk. Suppose their
+colors differ. If a nonzero number of full twists there preserves the polynomial,
+then infinitely many nontrivial prime knots have Jones polynomial one.
+
+We prove a stronger arithmetic conclusion. Call a knot with $V_K=1$
+a \emph{unit}, let $Y_2(K)$ be its double branched cover and put
+\[
+ G=A_5,\qquad a(K)=\big|\operatorname{Hom}(\pi_1Y_2(K),G)\big|.
+\]
+The twist test would force infinitely many rational primes to divide
+the counts of prime units, collectively. In fact the two identities
+would let us construct units indexed by $j\ge0$ with counts
+\[
+        A_0+A_1\,169^j+A_2\,121^j,\qquad A_0>0,\quad A_1+A_2>0.
+\]
+The coefficients count colorings of the original knot. Section~\ref{twist}
+explains why these integers cannot have finite prime support.
+
+\lead{Finite support.}
+Let $r(X)$ be the rational dimension of the span of the vectors
+$(v_p(a(P)))_{p\ {\rm prime}}$ for nontrivial prime units $P$ with
+crossing number $c(P)\le X$. Consider
+\[
+ \begin{aligned}
+ \FF&\quad\text{The counts of all prime units have finite prime support.}\\
+ \LL&\quad\liminf_{X\to\infty}r(X)/\log X=0 .
+ \end{aligned}
+\]
+Bounded rank is equivalent to $\FF$, since a finite basis uses only
+finitely many primes. Thus $\FF$ implies $\LL$.
+
+\medskip\noindent\colorbox{pale}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\smallskip
+\hspace{.02\linewidth}\begin{minipage}{.95\linewidth}
+\raggedright\textbf{\color{sea}Reduction by crossing number.}
+Under $\LL$ we factor the counts of units admitting certain tangle
+substitutions into counts of smaller units. Theorem~\ref{main} reduces
+$\FF$ to $\LL$ and finite support on the remaining minimal diagrams.
+Both conditions remain open. We have no example meeting the twist test.
+\end{minipage}\par\smallskip}}
+
+\newpage
+\section{From a sequence of units to prime factors}\label{rank}
+
+The \repo{Detection_6/jones-covers.tex}{companion paper on finite covers}
+studies a uniform rank condition across finite targets. Here we keep the
+single target $G$. Finiteness of prime units would force
+finite support for this group. Our arguments use the exact
+Laurent identity each time we repeat a tangle.
+
+Use the Kauffman bracket \cite{Kauffman} with one circle worth one,
+additional circles worth $\delta=-A^2-A^{-2}$ and normalization
+\[
+                    V_K(A^{-4})=(-A^3)^{-\writhe(D)}[D].
+\]
+For a knot, $V_K(1)=1$ and $V'_K(1)=0$. Indeed the Jones skein
+relation at one permits crossing changes, so a link of $h$ components
+has value $(-2)^{h-1}$. Differentiating
+$t^{-1}V_+-tV_-=(t^{1/2}-t^{-1/2})V_0$ at a knot crossing gives
+$V'_+(1)-V'_-(1)-2=-2$, proving the second assertion by unknotting.
+Thus two knot brackets differing by a signed Laurent monomial yield
+the same Jones polynomial. This applies in particular to replacing a
+planar matching by a tangle with the same connectivity and bracket up
+to such a monomial.
+
+The Jones polynomial multiplies under connected sum. Since Laurent
+spans add, every prime summand of a unit has span zero and is itself
+a unit. The decomposing sphere lifts to a sphere giving the connected
+sum of double covers. Their groups form a free product, so $a$ also
+multiplies. Consequently all units together have the same prime support
+as prime units.
+
+\begin{lemma}\label{growth}
+Suppose units $K_n$ have diagrams with at most $Cn$ crossings for
+$n\ge1$, and
+\[
+                 a(K_n)=\sum_{i=1}^s d_i\beta_i^n
+\]
+with $s\ge2$, $d_i\in\mathbb R\setminus\{0\}$ and distinct $\beta_i>0$.
+Then $\liminf_{X\to\infty}r(X)/\log X\ge (6s)^{-3s}$. On every
+infinite subsequence the counts have infinite multiplicative rank.
+\end{lemma}
+\begin{proof}
+Write $R_N$ for the rank of the first $N$ counts. The tuples
+$(\beta_i^n/a(K_n))_i$ solve $\sum d_i x_i=1$ in a subgroup of
+$(\mathbb C^\times)^s$ of rank at most $R_N+1$, generated by the
+base tuple and the diagonal count group. Two coordinates have a
+ratio distinguishing all indices. Each nonempty subsum is eventually
+nonzero by dominance of its largest base. Hence for a fixed $L_0$,
+Evertse, Schlickewei and Schmidt \cite[Theorem 1.1]{ESS} give
+\[
+                N-L_0\le\exp\big((6s)^{3s}(R_N+2)\big).
+\]
+The same argument works on any infinite subsequence. By Lackenby
+\cite[Theorem 1.1]{Lack} every prime summand used through $N$ costs at
+most $152CN$ crossings. Thus $r(152CN)\ge R_N$. Take
+$N=\lfloor X/(152C)\rfloor$ and use natural logarithms.
+\end{proof}
+
+\section{Two strings and three closing braids}\label{transfer}
+
+In a rectangle let $I$ consist of two horizontal wires and $E$ of the
+two side caps. Write $T$ for a tangle having the connectivity of $I$
+and no circles. Form $C_m(T)$ by appending a vertical braid of $m$
+half twists on the right and connecting the upper and the lower ends
+across the outside. In particular $C_0(T)$ closes the two sides by
+caps. These closures are knots at either parity.
+
+\begin{center}
+\begin{tikzpicture}[x=0.93cm,y=.8cm,line width=.85pt,draw=ink]
+\draw[fill=pale,draw=sea] (0,-.72) rectangle (1.6,.72);
+\node at (.8,0) {$T$};
+\draw[fill=pale,draw=sea] (2.3,-.3) rectangle (3.7,.3);
+\node at (3,0) {$m$};
+\draw[rounded corners=3pt] (1.6,.45)--(2.6,.45)--(2.6,.3)
+ (1.6,-.45)--(2.6,-.45)--(2.6,-.3);
+\draw[rounded corners=6pt] (0,.45)--(-.62,.45)--(-.62,1.12)--(3.4,1.12)--(3.4,.3)
+(0,-.45)--(-.62,-.45)--(-.62,-1.12)--(3.4,-1.12)--(3.4,-.3);
+\node[below] at (1.45,-1.16) {$C_m(T)$};
+\begin{scope}[xshift=5.5cm]
+\draw (0,.45)--(1.6,.45) (0,-.45)--(1.6,-.45);
+\node[below] at (.8,-1.16) {$I$};
+\end{scope}
+\begin{scope}[xshift=8.8cm]
+\draw (0,.45) arc[start angle=90,end angle=-90,radius=.45]
+(1.6,.45) arc[start angle=90,end angle=270,radius=.45];
+\node[below] at (.8,-1.16) {$E$};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+
+\begin{lemma}\label{scalar}
+Two distinct even indices with $V_{C_m(T)}=1$ are equivalent to
+$[T]=\pm A^j I$. In this case every $C_m(T)$ is a unit.
+\end{lemma}
+\begin{proof}
+In the basis $(I,E)$ use the vertical crossing $A I+A^{-1}E$.
+For its vertical $m$th power the coefficients $\alpha_m,\beta_m$
+satisfy $\beta_m=A^{-m}$ and
+$\delta\alpha_m+\beta_m=(-A^3)^m$. The first follows by stacking
+and the second by capping to get curls. Gluing the braid to $I$ and
+$E$ gives $\delta\alpha_m+\beta_m$ and $\alpha_m+\delta\beta_m$,
+respectively. The first is the bracket of the unknot $C_m(I)$,
+so division by it removes the braid writhe. At even indices the
+orientation on $T$ is fixed up to total reversal. With $f,g$ its
+writhe-corrected coefficients this gives
+\[
+ V_{C_m(T)}(A^{-4})
+       =f+\frac{1+(\delta^2-1)(-A^{-4})^m}{\delta}\,g.
+\]
+The two multipliers of $g$ differ in $\Q(A)$, so $g=0$ and $f=1$.
+Conversely the substitution rule of Section~\ref{rank} applies to each
+$C_m(I)$. Reversing the braid convention just negates $m$.
+\end{proof}
+
+\lead{Based colorings.}
+At an undercrossing we use the update $x\mapsto yx^{-1}y$.
+A coloring with a fixed base arc labeled $1$ gives exactly a
+homomorphism counted by $a(K)$. To see this, quotient the knot
+group by meridian squares. The parity kernel is $\pi_1Y_2(K)$,
+since filling the unbranched double cover kills the lifts of meridian
+squares. The chosen meridian $s$ splits the quotient over $C_2$.
+A homomorphism $\rho$ of the kernel to $G$ extends into
+$(G\times G)\rtimes\langle\tau\rangle$, where $\tau$ swaps the
+factors, by
+\[
+           s\longmapsto\tau,\qquad
+           h\longmapsto(\rho(h),\rho(shs)).
+\]
+All meridians map to involutions $x_b=(b,b^{-1})\tau$, with
+$x_yx_bx_y=x_{yb^{-1}y}$. Conversely the Wirtinger relations give
+this map from any based coloring. Projection on the first coordinate
+on the kernel recovers $\rho$, and conjugation by $s$ determines the
+second. Simultaneous right translation of colors preserves the rule,
+so any chosen base color gives the same count.
+
+For units the determinant formula \cite[Corollary 9.2]{Lick}
+gives $|H_1(Y_2(K);\Z)|=|V_K(-1)|=1$. A nontrivial homomorphism
+has perfect image, necessarily $G$ since every proper subgroup of
+$A_5$ is solvable. Conjugation by $G$ is free on these surjections,
+so
+\begin{equation}\label{cong}
+                          a(K)\equiv1\pmod {60}.
+\end{equation}
+
+\lead{The transfer.}
+Sweep a diagram from left to right. The ordered product of the
+involutions on a transverse line is unchanged. A cup or cap adds or
+deletes two equal involutions and at a crossing $(xyx)x=xy$ for
+involutions $x,y$. Normalize the left colors to $(1,l)$ by right
+translation. The right pair $(z,b)$ satisfies $x_1x_l=x_zx_b$,
+hence $b=lz=zl$. Write $Q_l(z)$ for the number of extensions from
+$(1,l)$ to $(z,lz)$, and set
+\[
+ D_l=\sum_z Q_l(z),\quad H_l=\langle\supp Q_l\rangle\le C_G(l).
+\]
+In general $(h,lh)$ goes to $(zh,lzh)$ with the same multiplicity.
+All these tables are equivariant under conjugation by $S_5$.
+
+Number the closing braid so that the update from the top is
+$(u,v)\mapsto(uv^{-1}u,u)$. Its input $(z,1)$ becomes
+$(z^{m+1},z^m)$, so the closure condition is $l=z^m$.
+This choice of sign is immaterial in Lemma~\ref{scalar}. In
+particular $D_1=a(C_0(T))$.
+
+\begin{lemma}\label{cyclic}
+If $[T]=\pm A^j I$, then $Q_l(1)>0$ for every $l$.
+\end{lemma}
+\begin{proof}
+The constant coloring handles $l=1$. Otherwise work in $\langle
+l\rangle\simeq\mathbb F_p$ with $l$ representing the additive
+generator $1$. With $r$ crossings there are $r+2$ arc variables and
+$r$ linear equations. Fixing the first input to zero leaves dimension
+at least one. If the second input vanishes the outputs agree, giving a
+based coloring of $C_0(T)$ in an abelian group, necessarily trivial.
+The second input thus parametrizes the solutions bijectively. For
+input $1$ a nonzero first output $z$ would allow $mz=1$, giving a
+nontrivial abelian coloring of the unit $C_m(T)$. Hence $z=0$.
+\end{proof}
+
+\section{How a boundary discrepancy forces rank growth}\label{witness}
+
+A \emph{witness} consists of a horizontal $T$ as in
+Lemma~\ref{scalar} with two successful even indices, and either
+\begin{enumerate}
+\item a coloring changing at least one of the two colors from left to
+right, or
+\item different extension counts for two input pairs, together with a
+unit having a nonconstant coloring.
+\end{enumerate}
+In the second test the unit can be any knot. These are finite tests on
+given diagrams. They supply no bound on how far to search.
+
+\begin{theorem}\label{quant}
+A witness implies $\liminf_{X\to\infty}r(X)/\log X\ge36^{-18}$.
+In the absence of witnesses, each such $T$ preserves both colors
+individually. If some unit admits a nonconstant coloring, the number
+of extensions of every pair is then $a(C_0(T))$.
+\end{theorem}
+\begin{proof}
+First suppose a color changes. Regard $Q_l$ as an element of the
+real group algebra and write $Q_l^*(z)=Q_l(z^{-1})$. Reflection in
+a vertical line, retaining overpasses, gives $Q_l^*$ by interchanging
+the ends and translating back. Compose $T$ with its reflection in
+that order and repeat the pair $n$ times to give $B_n$. Shifts act
+by left multiplication. Thus with $R_l=Q_l^*Q_l$ we have
+\begin{equation}\label{power}
+               a(C_m(B_n))=\sum_{z\in G}[z]R_{z^m}^{\,n}.
+\end{equation}
+Here $[z]$ extracts a group algebra coefficient. The bracket of the
+reflection inverts $A$, so by Lemma~\ref{scalar} all these knots are
+units and for fixed $m$ the displayed cost is $O(n)$.
+
+On the regular space of $H_l$, convolution by $R_l$ is a transpose
+times its original matrix. It is positive semidefinite. Dividing by
+$D_l^2$ gives a symmetric stochastic matrix whose steps generate $H_l$
+by Lemma~\ref{cyclic}. The maximum principle makes its top eigenvalue
+simple, with constant projection. Consequently, for $z\in H_l$,
+$[z]R_l^n$ is a sum of powers with positive bases for $n\ge1$ and
+leading term
+\[
+                         D_l^{2n}/|H_l|.
+\]
+Zero eigenvalues disappear for $n\ge1$. Outside $H_l$ the coefficient
+vanishes. If the whole count were a single term $c\beta^n$, then
+$c=a(C_m(B_1))^2/a(C_m(B_2))$ would have valuation zero at $2,3,5$
+by \eqref{cong}.
+
+Take $m=30/p$ for $p=2,3,5$. Powering kills all other orders and
+permutes the elements of order $p$. Their numbers are
+$(N_2,N_3,N_5)=(15,20,24)$ and their summands agree by $S_5$
+symmetry. For $l$ of order $p$ a nontrivial $H_l$ contains $l$, hence
+the root $z$ of order $p$ with $z^m=l$. Indeed the centralizer is
+cyclic for $p=3,5$. For $p=2$ it is a four group and the stabilizer
+of $l$ exchanges the other two involutions. Also $H_1$ is trivial
+or all of $G$ by normality.
+
+If $H_1=G$, take $p=2$. The terms with $z^m=1$ contribute leading
+coefficient $45/60=3/4$. The involutions contribute nothing or have
+leading coefficient $15/2$ or $15/4$. The possible leading coefficients
+after comparison of the bases, including ties, are
+\[
+                     3/4,\quad15/2,\quad15/4,\quad33/4,\quad9/2.
+\]
+All have negative valuation at two, excluding one term.
+If $H_1$ is trivial choose an order $p$ with $H_l$ nontrivial,
+which exists because a color changes. The first contribution is exactly
+$D_1^{2n}$. The second has leading coefficient $N_p/|H_l|$ of negative
+$p$-valuation, also after adding one. If its base is smaller, its
+eventually positive contribution survives after subtraction of
+$D_1^{2n}$. Thus in every case at least two bases survive.
+
+\lead{Why six bases suffice.}
+When $H_1$ is trivial the other row contributes at most five
+eigenvalues by its centralizer size. When $H_1=G$ and $p=2$, the
+involution row contributes at most three. Its powers from the
+identity mass stay in the subspace constant on the three stabilizer
+orbits of the four group. For $l=1$ the corresponding invariant
+space has dimension four, one coordinate per order. The function
+$\chi(g)=|\operatorname{Fix}(g)|-1$ is an eigenvector. Indeed for
+permutation matrices $P_g$, the matrix $\sum_g R_1(g)P_g$ commutes
+with all permutations, hence acts by a scalar on the sum-zero space.
+Taking traces there after multiplication by $P_x$ proves the claim
+by inversion symmetry. The sum over noninvolutions annihilates
+$\chi$ since $4+20-24=0$. Self-adjointness therefore leaves at most
+three contributing dimensions. Lemma~\ref{growth} gives the stated
+bound with $2\le s\le6$.
+
+\lead{Access to every input pair.}
+Now suppose colors are preserved and some $D_l\ne D_1$.
+Choose a colored unit as in the second test and normalize two
+distinct colors to $1,b$. Positive products of conjugates of $b$
+exhaust $G$ by finiteness and simplicity. Tie a conjugated copy of
+this unit, cut at color one, into a segment colored $h$ after
+translating its colors on the right by $h$. This exposes color $b'h$
+for any conjugate $b'$ of $b$. Iterating while keeping spare segments
+at one realizes $(1,l)$ on a connected sum of units. Right translation
+then realizes any two desired colors. Draw short fingers over
+intervening strands to place the selected pieces side by side in an
+empty rectangle. They retain their colors at overpasses, and a base
+segment can be kept outside.
+
+Insert $n$ copies of $T$ there. Every coloring restricts to the
+original knot by preservation. Conversely the extensions are
+independent in the same row. The counts of these units are
+$\sum_h u_hD_h^n$, where $u_h$ counts based colorings with lower
+color times inverse upper color $h$. Both $u_l$ and $u_1$ are
+positive, the latter from the constant coloring. By $S_5$ symmetry
+there are at most four bases and by Lemma~\ref{cyclic} all are
+positive. Apply Lemma~\ref{growth} once more. The assertions in the
+absence of witnesses follow from the two tests and $D_1=a(C_0(T))$.
+\end{proof}
+
+\section{Boundary counts for a planar matching}\label{match}
+
+The two-string conclusion extends to any number of arcs. This step
+will let us cut a disk out of a diagram without controlling the
+number of strands crossing its boundary.
+
+\begin{theorem}\label{matching}
+Assume there are no witnesses and some unit has a nonconstant
+coloring. Let $H$ be a planar matching of $2k$ endpoints, $k\ge1$,
+and let $T$ have the same connectivity, no circles and bracket
+$\pm A^jH$. The number of extensions to $T$ is zero unless both
+ends of every pair have the same color. On all tuples satisfying
+those equalities it is a fixed $d>0$. Substitution for $H$ in any knot
+multiplies its count by $d$. In particular $d=a(T\cup X)$ whenever
+$H\cup X$ is an unknot.
+\end{theorem}
+
+\begin{proof}
+We can change the boundary marking on both diagrams. Take an
+innermost cap of $H$ and move its two ends together over neighboring
+endpoints to the start of the boundary list. In the comparison matching
+the crossings cancel by sliding the cap past each strand. Iteration
+gives adjacent caps. Reversing the procedure for a different matching
+also gives a marking by vertical wires. Each boundary crossing acts
+bijectively on color tuples, and invertibly on the bracket by adding
+the inverse crossing. Thus the support comparison and a constant
+ratio of extension counts transport in either direction.
+
+\lead{Joining adjacent pairs.}
+For any $u,v$ use the construction in Theorem~\ref{quant} to mark two
+segments of those colors on a unit. Remove the disk with these two
+parallel pieces, regarding them as the left and right side caps of
+the complementary tangle. This leaves a connector with both left ends
+colored $u$ and both right ends colored $v$. Its arcs run between the
+two sides, possibly interchanged, since closing by those caps makes
+one knot. Capping only the right side leaves a single arc whose
+bracket coefficient is a signed monomial, as is seen by closing
+the remaining side.
+
+Suppose some coloring lies outside the support of $H$. After changing
+to adjacent caps, select an unequal pair and slide it over the others
+to the first position. Its overcolors stay fixed. For $k=1$ the
+boundary product already rules this out. For $k\ge2$ face $T$ with
+its reflection across a horizontal line, keeping overpasses, and join
+corresponding ends by vertical segments numbered $1,\ldots,2k$.
+Reflection extends the coloring. Cut out a small rectangle across
+segments $1,2$. Above this cut, insert connectors between segments
+$2i,2i+1$ for $1\le i<k$, prescribing their existing colors.
+
+In the complementary disk replace the two copies of $T$ by their
+matchings in the skein. The last segment and its two incident caps
+now close the right side of the last connector. This leaves just a
+local arc on segment $2k-2$, removable at signed monomial cost.
+Proceeding from right to left leaves the two caps facing the cut.
+Each removal took place in a disk to the right of the surviving
+segment, clear of the cut. The replacements preserve connectivity,
+so the original complement also has two arcs and no circles.
+It satisfies Lemma~\ref{scalar} after rotation, yet its two ends facing
+the first copy have unequal colors on a matched pair. This contradicts
+Theorem~\ref{quant}.
+
+\lead{Two moments.}
+Use vertical wires and write $D(x_1,\ldots,x_k)$ for the extension
+count. Preservation fixes the outputs. Right translation gives
+$D(x,\ldots,x)=d=D(1,\ldots,1)>0$. This proves the one-wire case,
+and Theorem~\ref{quant} gives the two-wire case. For $k\ge3$, join
+successive neighbors among the first $k-1$ wires at alternating
+top and bottom ends to form a single path, leaving the last wire
+free. The comparison has two planar arcs. Preservation forces all
+colors along the path to agree. Its two-string multiplicity is
+constant, hence
+\[
+                         D(x,\ldots,x,y)=d.
+\]
+
+Cut a unit $U$ just before the first of two marked pieces, on the
+same arc, giving a long knot. Its end colors agree by the boundary
+product. Let $w_x(y)$ count colorings with input $x$ and second
+mark $y$, so $\sum_y w_x(y)=a(U)$. Put the long knot on the last
+of $k-1$ wires. Run its incoming leg beside the other $k-2$ wires
+and bring the second mark up beside it as an overpassing finger,
+returning outside the box. The first marked color remains $x$ under
+this transport of colorings.
+
+Into the resulting box of $k$ pieces insert $n=1$ or $2$ stacked
+copies of $T$. Replacing them by wires leaves the $k-1$ wires with
+a local unit, so the new tangle satisfies the induction hypothesis
+on $k-1$ wires. Its count for inputs $(\mathbf v,x)$ is independent
+of $\mathbf v$. Preservation allows restriction to the long knot
+and makes the choices in the copies independent, even on a leg
+traversed backwards. Evaluating also at $\mathbf v=(x,\ldots,x)$
+gives
+\[
+         \sum_y w_x(y)D(\mathbf v,x,y)^n=a(U)d^n,\qquad n=1,2.
+\]
+Together with the zeroth moment this says that the weighted sum
+of $(D(\mathbf v,x,y)-d)^2$ is zero. For each prescribed $x,y$ we
+can choose $U$ with $w_x(y)>0$, proving the claim. Finally base on an
+exterior arc and sum over boundary tuples to get the multiplication
+rule.
+\end{proof}
+
+\section{Cutting out a single matching}\label{disk}
+
+Let a unit diagram have $c$ crossings. Take a transverse disk enclosing
+$r$ of them, $0<r<c$. Allow a braid $B$ of $b$ adjacent boundary
+crossings in a collar, with
+\[
+                             b<\min(r,c-r).
+\]
+We allow $b=0$. The \emph{disk reduction} applies if placing $B^{-1}$
+on the inside $T$ leaves just one nonzero coefficient in the bracket
+expansion in planar matchings.
+
+\begin{corollary}\label{diskthm}
+In the absence of witnesses a disk reduction gives units $K_1,K_2$
+with diagrams of at most $r+b$ and $c-r+b$ crossings, respectively,
+and $a(K)=a(K_1)a(K_2)$.
+\end{corollary}
+\begin{proof}
+Write $T'=B^{-1}T$ and $[T']=uH$. Gluing back $B$ and the actual
+exterior shows that the integral Laurent coefficient $u$ divides the
+closed bracket of the unit. Thus $u=\pm A^j$. There is no inside
+circle since the knot crosses the disk boundary. Close $T'$ by an
+exterior copy of $H$. At $A=1$ crossing changes leave the bracket
+fixed, and its absolute value for $h$ components is $2^{h-1}$.
+The matching identity gives $2^{k-1}$ for $k$ arcs. Each component
+uses an exterior arc, so $h=k$ forces agreement of the two pairings.
+
+Choose a planar exterior $X$ closing $H$ to one circle. Starting
+with the copy of $H$, whenever there are several circles choose
+consecutive boundary points on distinct circles and reconnect their
+exterior leads by a cup and cap in a collar. This merges the circles
+and keeps the exterior planar. Now take
+\[
+           K_1=T'\cup X,\qquad
+           K_2=(BH)\cup\text{original exterior}.
+\]
+Both are units by the monomial comparison, with the claimed costs.
+If a nonconstant coloring of a unit exists, Theorem~\ref{matching}
+on $T'$ gives the formula after cancellation of the inverse collars.
+Otherwise every unit count is one.
+\end{proof}
+
+\section{Several slots and a parallel of a torus knot}\label{probe}
+
+A different reduction uses cancellation between several two-string
+disks, called slots. In horizontal composition $E^2=\delta E$, so
+\[
+ U=I-E/\delta,\qquad H=E/\delta
+\]
+are complementary orthogonal idempotents over $\Q(A)$. For horizontal
+$T$ as before write
+\[
+               [T]=fI+gE=fU+hH,\qquad h=f+\delta g.
+\]
+Here $h=[C_0(T)]$. Also $f(1)=\pm1$, since crossing changes at
+$A=1$ let us untie and separate the arcs, up to framing curls.
+
+Fix $k\ge1$ slots in an exterior closing the straight wires to a knot
+$K_0$. Let $P(x_1,\ldots,x_k)$ be the bracket with $x_iU+H$ in slot
+$i$, multiplied by the writhe correction of $K_0$. It is multiaffine.
+Its constant coefficient is nonzero since at $A=1$ the all-cap link
+has nonzero bracket and $\delta=-2$. For horizontal tangles with unit
+cap closures set
+\[
+        \lambda_i=f_i/h_i,\quad D_i=a(C_0(T_i)),\quad
+        J_n=\text{the knot with }T_i^n\text{ in each slot }i .
+\]
+In this section $D_i$ denotes a cap count. A product of horizontal
+tangles multiplies their cap brackets. It also multiplies cap counts
+because the separating sphere cuts the capped knot in two points.
+
+\begin{theorem}\label{slot}
+Suppose positive integers $w_1,\ldots,w_k$ satisfy
+\begin{equation}\label{weighted}
+             P(X^{w_1}\lambda_1^n,\ldots,X^{w_k}\lambda_k^n)=1
+             \quad\text{in }\Q(A)[X]\quad(n\ge0).
+\end{equation}
+Then all $J_n$ are units. Under $\LL$ every coloring of $J_n$ has
+equal colors on the two inputs of each slot and equal colors on its
+two outputs. Moreover
+\begin{equation}\label{factor}
+                    a(J_n)=a(K_0)(D_1\cdots D_k)^n\qquad(n\ge0).
+\end{equation}
+The output color may differ from the input color.
+\end{theorem}
+
+For identical $T_i=T$ it suffices to check $P(X,\ldots,X)=1$.
+Indeed replace $X$ by $X\lambda^n$ and use weights one. No equality
+for independently varying variables is needed.
+
+\begin{proof}
+Putting $X=1$ gives the first assertion since all $h_i$ are signed
+monomials and correcting the new writhe costs only another monomial.
+We will use \eqref{weighted} again with a different substitution.
+
+\lead{A tangle that distinguishes unequal inputs.}
+Take the zero-framed pair of parallels $L$ of a long $(2,15)$ torus
+knot. Its side caps close the boundary of an embedded strip along an
+interval, an unknot. For any input $(x,y)$ every extension returns
+$(x,y)$, and the number $e_o$ of extensions depends on
+$o=\ord(yx^{-1})$ as follows.
+\[
+\begin{array}{c|rrrr}
+o&1&2&3&5\\\hline
+e_o&1&169&169&121
+\end{array}
+\]
+Here is a finite verification. Double each crossing of the two-braid.
+A pair $(u,v)$ passing over $(s,t)$ transforms each undercolor $a$
+first at $v$ and then at $u$, giving $uv^{-1}a\,v^{-1}u$. Close the
+second pair strandwise. The original braid interchanges its strands,
+so the first pair now describes the parallel of a long knot. The
+fifteen blackboard turns are canceled by thirty inverse half twists
+on that pair. They do not change colors, since a half twist left
+multiplies both entries by their preserved ratio $uv^{-1}$ and
+$G$ has exponent $30$.
+
+Right translation and $S_5$ conjugation reduce the first input to
+$(h,1)$ for one representative of each order. The following exhaustive
+calculation uses permutations as tuples of images, indexed from zero.
+The last test counts precisely the closures of the second pair.
+{\small
+\begin{verbatim}
+from itertools import permutations, product
+e = tuple(range(5))
+G = [p for p in permutations(e)
+     if sum(x > y for i,x in enumerate(p) for y in p[i+1:])%2 == 0]
+def mul(a,b): return tuple(a[j] for j in b)
+def inv(a): return tuple(a.index(j) for j in e)
+def step(X,Y):
+    u,v = X
+    l,r = mul(u,inv(v)),mul(inv(v),u)
+    return tuple(mul(mul(l,a),r) for a in Y),X
+reps = [e,(1,0,3,2,4),(1,2,0,3,4),(1,2,3,4,0)]
+for h,d in zip(reps,[1,169,169,121]):
+    count = 0
+    for v in product(G,repeat=2):
+        X,Y = (h,e),v
+        for i in range(15): X,Y = step(X,Y)
+        if Y == v:
+            assert X == (h,e)
+            count += 1
+    assert count == d
+\end{verbatim}
+}
+
+For fixed $n$ insert $L^{jw_i}$ before $T_i^n$ in slot $i$.
+Equation~\eqref{weighted} at $X=(f_L/h_L)^j$ gives units of cost
+$O_n(j+1)$. Base at an exterior segment. Each coloring of $J_n$
+has precisely $(\prod_i e_{o_i}^{w_i})^j$ extensions and every
+coloring of the enlarged diagram restricts. The constant coloring
+gives base one. Any unequal pair would give a larger base with
+positive coefficient, contradicting $\LL$ by Lemma~\ref{growth}.
+The boundary product gives equality of the output pair too. This
+works even at $n=0$.
+
+\lead{Why index zero survives.}
+For each $T_i$ we now need only its equal-pair transfer $M_i$,
+convolution by $Q_1$ of Section~\ref{transfer}. This matrix is
+symmetric since every element is conjugate to its inverse under $S_5$.
+Its row sum is $D_i$. We check that it has no zero eigenvalue.
+
+Nonconstant based colorings of the cap knot give surjections onto
+$G$. Thus $S_5$ acts freely on them, since the centralizer of $A_5$
+in $S_5$ is trivial. With output $z$ prescribed, its stabilizer in
+$S_5$ acts freely on the nonconstant extensions. The stabilizer orders
+for $z$ of orders $1,2,3,5$ are $120,8,6,5$. Including the constant
+coloring gives $Q_1\equiv1$ or $1+C$ modulo two, where $C$ is the
+sum of all five-cycles. In the integral square $C^2$ the coefficients
+at the four respective orders are $24,8,12,8$. For completeness,
+using the same tuples these are obtained by
+{\small
+\begin{verbatim}
+cycles = {p for p in G if all(p[i] != i for i in e)}
+assert [sum(mul(inv(p),h) in cycles for p in cycles)
+        for h in reps] == [24,8,12,8]
+\end{verbatim}
+}
+Hence $C^2=0$ modulo two, so either reduction is invertible and
+$M_i$ is invertible over $\Q$.
+
+The support contains the identity and generates a normal subgroup
+of $G$. Thus $M_i/D_i$ is the identity or a connected symmetric
+stochastic matrix with positive diagonal. In the latter case its top
+eigenvalue is simple and all others have modulus less than one by
+the maximum principle and aperiodicity. Write $M=\bigotimes_i M_i$
+and $D=\prod_i D_i$. The projection for eigenvalue $D$ is a product
+of identity and uniform projections. Every other eigenvalue has
+modulus strictly between zero and $D$.
+
+Contract $M^n$ with the fixed table counting based exterior colorings
+for the specified equal inputs and equal outputs. This gives $a(J_n)$
+for all $n\ge0$ by the preceding argument, since equality persists
+through every copy. The coefficient $c$ of $D^n$ is positive by the
+constant exterior coloring and the nonnegative projection with
+positive diagonal. On $n=2j+\epsilon$, $\epsilon=0,1$, the leading
+term is $cD^\epsilon(D^2)^j$. All other bases in $j$ are positive
+and smaller. By Lemma~\ref{growth} and $\LL$, after grouping only
+the leading term survives on each parity. Invertibility ensured that
+no term could be supported just at zero. Taking $n=0$ gives
+$c=a(K_0)$, proving \eqref{factor}.
+\end{proof}
+
+\section{Finite checks for several slots}\label{checks}
+
+\lead{Different inserted tangles.}
+Keep the unit cap hypotheses. Write
+$P(\mathbf x)=\sum_B b_B\prod_{i\in B}x_i$ over subsets of the slots
+and $\lambda_B=\prod_{i\in B}\lambda_i$. Require positive integer
+weights satisfying
+\begin{equation}\label{weights}
+        \lambda_B=\lambda_C\quad\Longrightarrow\quad
+                 \sum_{i\in B}w_i=\sum_{i\in C}w_i .
+\end{equation}
+If each $\lambda_i$ has positive Laurent span, take these spans as
+weights by additivity. In general a nonempty product equal to one
+would already obstruct the condition.
+
+\begin{corollary}\label{different}
+Under \eqref{weights}, the $2^k+1$ identities $V_{J_n}=1$ for
+$0\le n\le 2^k$ imply \eqref{weighted}. A single identity at $m\ge1$
+also suffices under the degree separation below.
+\end{corollary}
+\begin{proof}
+Use the orientations on the inserted copies induced from $K_0$.
+Their writhes $s_i$ may differ from those in the cap closures.
+Since connectivity is horizontal these writhes add on repetition.
+With $u=\prod_i h_i(-A^3)^{-s_i}$, a signed monomial, we obtain
+\begin{equation}\label{interpolate}
+               V_{J_n}(A^{-4})-1=\sum_B b_B(u\lambda_B)^n-1.
+\end{equation}
+Group equal bases, including the subtracted one. There are at most
+$2^k+1$ distinct bases, so the given values force every grouped
+coefficient to vanish by the Vandermonde determinant over $\Q(A)$.
+
+For the single-index version let $W$ be the width (maximum minus
+minimum) of the union of the exponent supports of $\delta^k$ and
+all $\delta^k b_B$. These are Laurent polynomials, as are the bases
+since each $h_i$ is a signed monomial. Require
+\[
+     m|\deg_A\beta-\deg_A\gamma|>W
+     \quad\text{for distinct }\beta,\gamma\in\{1\}\cup\{u\lambda_B\},
+\]
+where degree means highest exponent. After clearing by $\delta^k$,
+the possible highest exponents of nonzero grouped terms at $m$ lie
+in disjoint translates of the same interval. A largest term could
+not cancel, so again all grouped coefficients vanish.
+
+Either argument so far gives unity for every $n$ without the weight
+hypothesis. By \eqref{weights} the empty subset is alone at product
+one and $b_\varnothing\ne0$. Its term must cancel the subtraction,
+so $u=1$ and $b_\varnothing=1$. All remaining groups sum to zero
+and have a common weight within each group. Multiplication by the
+corresponding powers of $X$ preserves the cancellations, giving
+\eqref{weighted}.
+\end{proof}
+
+\lead{A reflected pair from a single index.}
+We can sometimes dispense with the cap hypothesis itself.
+Let $T$ be any horizontal tangle without circles and $R$ the
+concatenation of $T$ with its left-right reflection, retaining
+overpasses. Write $K_n$ for insertion of $R^n$ in every slot and
+\[
+        B(X)=\delta^k P(X,\ldots,X)=\sum_{j=0}^k b_j X^j.
+\]
+Hereafter $W$ denotes the width of the combined exponent supports
+of the $b_j$ and $\delta^k$. Let $s,d$ be the Laurent spans of
+$f,h$ of $T$. Both are defined by the evaluations at one.
+
+\begin{corollary}\label{reflect}
+If $V_{K_m}=1$ for some $m\ge1$ with $m|s-d|>W$, then $C_0(T)$
+is a unit and $P(X,\ldots,X)=1$. All $K_n$ are units and under
+$\LL$,
+\[
+                      a(K_n)=a(K_0)a(C_0(T))^{2nk}.
+\]
+\end{corollary}
+\begin{proof}
+Write $f^*(A)=f(A^{-1})$ and likewise for $h$. Writhe cancels in a
+reflected pair for either relative orientation. The two eigenvalues
+$ff^*,hh^*$ have highest degrees $s,d$, so
+\[
+             \sum_j b_j(ff^*)^{mj}(hh^*)^{m(k-j)}=\delta^k.
+\]
+The possible highest exponents on the left are separated in the
+order of $js+(k-j)d$. If any term used the larger span, the greatest
+would exceed the degree of $\delta^k$ since both spans are nonnegative
+and $m|s-d|>W$. As $b_0\ne0$, this forces $s>d$ and $b_j=0$ for
+$j>0$. Substitution of straight wires gives
+$b_0=\delta^k V_{K_0}(A^{-4})$, hence
+$V_{K_0}(A^{-4})(hh^*)^{mk}=1$. Thus $h$ is a signed monomial,
+$hh^*=1$ and the asserted identities follow. Apply
+Theorem~\ref{slot} to $R$, using cap multiplicativity and invariance
+of counts under reflection.
+\end{proof}
+
+\section{A twist test and an elementary divisor argument}\label{twist}
+
+Start with a unit $K_0$ and insert the same geometric braid of $n$
+full twists in all $k$ slots, $n\in\Z$, obtaining $K(n)$. Let $b$
+slots have codirected strands and the others opposite directions.
+Let $S=\{n:V_{K(n)}=1\}$, including zero. Use $B,W$ as above.
+
+\begin{theorem}\label{twthm}
+For $b>0$ one has $|S|\le k+1$ without further assumptions. For
+$b=0$ assume $\LL$ and that some coloring has an unequal pair in a
+slot. Then $|S|\le k$. In both cases
+\[
+         d_b\sum_{n\in S}|n|\le W,\qquad
+         d_b=\begin{cases}8& b\text{ even},\\4& b\text{ odd}.\end{cases}
+\]
+\end{theorem}
+\begin{proof}
+Use the crossing $AI+A^{-1}E$ positive on codirected strands. Its
+eigenvalues are $A,-A^{-3}$. The added writhe is $2n(2b-k)$,
+so the common cap factor $A^{-6nk}$ and writhe correction give
+\[
+             V_{K(n)}(A^{-4})=\delta^{-k}A^{-12bn}B(A^{8n}).
+\]
+Every successful $n$ therefore supplies a root $A^{d_bn}$ of
+\[
+ Q(Z)=\begin{cases}
+ B(Z)-\delta^k Z^{3b/2}& b\text{ even},\\
+ B(Z^2)-\delta^k Z^{3b}& b\text{ odd}.
+ \end{cases}
+\]
+For $b>0$ the constant coefficient is nonzero. For $b=0$ an identity
+$Q=0$ would give $P(X,\ldots,X)=1$, contradicting the input
+equality of Theorem~\ref{slot} on straight wires.
+
+Specialize $A$ to a real value greater than one avoiding the finitely
+many zeros of nonzero coefficients. Distinct indices give distinct
+positive roots. There are at most $k+2$ monomials for $b>0$ and
+$k+1$ for $b=0$, giving the bounds by Descartes' rule. Before
+specialization, $\prod_{n\in S}(Z-A^{d_bn})$ divides $Q$ over
+$\Z[A^{\pm1}]$ by successive monic divisions, since the remaining
+distinct roots persist in this domain. Width in $A$ adds under
+multiplication over $\Z[Z]$, giving the stated inequality.
+\end{proof}
+
+\lead{Why a violation produces new primes.}
+For $b=0$, exceeding either bound forces $Q=0$ by the same polynomial
+argument alone. If a pair is unequal in some coloring, put $L^j$
+from Section~\ref{probe} into every slot. These are units with counts
+\[
+              a_j=\sum_{i+h\le k}c_{ih}(169^i121^h)^j.
+\]
+Here $c_{ih}$ counts based colorings with $i$ slot differences of order
+two or three and $h$ of order five. The constant coloring gives
+$c_{00}>0$, and an unequal pair gives a positive coefficient away
+from $(0,0)$. Thus $a_j\to\infty$. For $k=1$, zero and one nonzero
+successful index already suffice.
+
+Given any finite set of primes, for each such $p$ sum the coefficients
+on bases coprime to $p$ to get $u_p>0$, and put $e_p=1+v_p(u_p)$.
+Take $j$ through sufficiently large common multiples of the
+$\varphi(p^{e_p})$. Euler's theorem gives $a_j\equiv u_p\bmod
+p^{e_p}$, since bases divisible by $p$ then contribute zero.
+All these valuations are fixed while the counts grow. A new prime
+must occur, and it divides the count of a prime unit by connected
+sum multiplicativity. This proves the opening assertion independently
+of the quantitative rank estimate.
+
+\section{The remaining diagrams}\label{end}
+
+In addition to the disk reduction of Section~\ref{disk}, allow the
+following substitutions as reductions of a given diagram.
+\begin{enumerate}
+\item In the identical case use $k$ copies of $T$ with unit cap closure
+and $P(X,\ldots,X)=1$. The factors are $K_0$ and $k$ cap knots.
+Corollary~\ref{reflect} also permits the displayed reflected repetitions
+with factors $K_0$ and $2mk$ cap knots of $T$.
+\item For distinct $T_i$ use the diagram $J_1$ of
+Corollary~\ref{different}, including its cap, weight and interpolation
+or degree hypotheses. The factors are $K_0$ and the individual cap
+knots.
+\end{enumerate}
+In both cases require every factor diagram to have strictly fewer
+displayed crossings. Call a diagram \emph{reduced for these tests} if none of
+these reductions or the disk reduction applies.
+
+\begin{theorem}\label{main}
+Finite prime support $\FF$ is equivalent to $\LL$ together with finite
+prime support on units having a crossing-minimal diagram reduced
+for these tests. For the disk reduction alone one may instead require absence
+of witnesses and finite support on units admitting a crossing-minimal
+diagram with no disk reduction.
+\end{theorem}
+\begin{proof}
+Finite support implies bounded rank and excludes witnesses by
+Theorem~\ref{quant}. It applies to all units by multiplicativity.
+Conversely $\LL$ excludes witnesses by the same theorem.
+Start with a minimal diagram of any unit. Each available reduction
+factors its count into counts of cheaper units by Corollary~\ref{diskthm},
+Theorem~\ref{slot} or Corollary~\ref{reflect}. Replace each factor
+diagram by a minimal one and induct on the crossing number.
+This expresses the original count as a product of counts in the
+specified class. With only disk reductions, absence of witnesses
+already suffices by Corollary~\ref{diskthm}.
+\end{proof}
+
+In particular under $\LL$ a least-crossing realization of any given
+prime divisor among \emph{all} unit counts passes every reduction
+test. Otherwise one smaller factor would still carry that divisor.
+This minimization allows composite knots. Even with no collar, every
+proper disk containing crossings and leaving crossings outside must
+have at least two nonzero matching coefficients in such a realization.
+
+\lead{What remains open.}
+A single unit identity gives no known way to find a second successful
+twist or force the degree separation of Section~\ref{checks}. Products
+with overlapping leading degrees can cancel. Tying a unit locally into
+one straight wire also illustrates the limit of the matching theorem.
+It preserves every color and contributes its entire count as a scalar.
+The argument gives no bound for those scalars on the remaining
+diagrams, and it gives no proof of $\LL$. Finite support, finiteness
+of prime units and Jones unknot detection all remain unsettled here.
+
+\lead{Related material.}
+The \repo{Detection_4/09-tangles.tex}{earlier matching tests} concern
+the bracket comparison. The Trial 19 supplement gives the
+\suppnote{transfer.md}{two-string calculation},
+\suppnote{matching.md}{matching argument},
+\suppnote{global-review.md}{six-base estimate},
+\suppnote{diagonal.md}{parallel construction},
+\suppnote{distinct.md}{weighted version} and
+\suppnote{twists-review.md}{twist bounds}. The
+\suppnote{check.py}{finite checks} also cover the
+\suppnote{exact.md}{separate examples of averaging Jones polynomials}.
+Those averages impose no individual unit identity.
+
+\begin{thebibliography}{9}
+\bibitem{ESS}
+J.-H. Evertse, H. P. Schlickewei and W. M. Schmidt,
+\href{https://arxiv.org/pdf/math/0409604}{Linear equations in variables
+which lie in a multiplicative group}, \emph{Ann. of Math.} (2)
+\textbf{155} (2002), 807--836.
+\bibitem{Kauffman}
+L. H. Kauffman,
+\href{https://doi.org/10.1016/0040-9383(87)90009-7}{State models and
+the Jones polynomial}, \emph{Topology} \textbf{26} (1987), 395--407.
+\bibitem{Lack}
+M. Lackenby, \href{https://arxiv.org/pdf/0805.4706}{The crossing
+number of composite knots}, \emph{J. Topol.} \textbf{2} (2009), 747--768.
+\bibitem{Lick}
+W. B. R. Lickorish, \emph{An Introduction to Knot Theory},
+Graduate Texts in Mathematics 175, Springer, 1997.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,9 @@
+All 3 Hurwitz actions, their class generators, and all 3600 core updates passed.
+Separated-letter cancellation checked through 8 moving letters.
+Simultaneous test indicator checked on positive, zero and negative differences.
+Auxiliary torus formula checked for M=30,60,...,300.
+Four full Laurent polynomials, independent columns, endpoints, and shift counts passed.
+All 45 inputs verified
+Direct doubled trefoil enumeration and both signs of both exterior tests passed.
+torus_probe passed.
+Projected double and polynomial coprimality checks passed.

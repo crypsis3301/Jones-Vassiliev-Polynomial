@@ -1,0 +1,7 @@
+16 exact Laurent checks of the tangle construction passed
+four-strand commutator and closure checks passed
+LCM bound checked through 1000
+2760
+A5 table, balanced braid d=3..30 and full commutator traces d=3..8 passed
+X [[89757, 188836], [89757, 892733]]
+commutator [[842752, 233995], [842752, 446005]]
