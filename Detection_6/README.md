@@ -30,7 +30,7 @@ Form the connected sum $L$ of $n$ copies of $K$ and $n$ copies of its mirror. Ch
 
 $$
 n=256[2(2N+1)]^6,\qquad y_K=n p_n(K)^2,\qquad
-Z_N=\sum_{N<c(K)\le2N}y_K e^{-y_K}.
+Z_N=\sum_{N+1\le c(K)\le 2N}y_K e^{-y_K}.
 $$
 
 The [uniform estimate](jones-visibility.pdf#page=5) suppresses the entire nonunit contribution exponentially in $N^2$. Powers of one exceptional prime would each contribute on the order of the reciprocal of the power. Over a doubling interval that gives a **positive limiting constant** if $q=1$. For $2\le q<\infty$ the sum grows as a positive constant times $N^{q-1}$. For infinite $q$ it eventually exceeds every fixed power of $N$.
@@ -38,7 +38,7 @@ The [uniform estimate](jones-visibility.pdf#page=5) suppresses the entire nonuni
 There is also a [finite inequality](jones-intervals.pdf#page=4). If $r\ge1$ oriented prime units have crossing number at most $x$, then for integers $1\le x\le N$ and $k=\lfloor N/x\rfloor$,
 
 $$
-\binom{k+r-1}{r-1}\le 4096\,x^2 Z_N.
+\binom{k+r-1}{r-1}\le 4096\cdot x^2 Z_N.
 $$
 
 This proof uses subadditivity of crossing number and a lower bound for crossing number of composite knots. It does not assume exact additivity.
