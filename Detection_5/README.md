@@ -8,12 +8,10 @@ Let $B_N$ count unoriented unit types with minimal crossing number at most $N$, 
 
 $$
 \lim_{N\to\infty}\frac{B_{\lfloor\lambda N\rfloor}}{B_N}
-=\begin{cases}
-1 & q=0,\\
-\lambda^q & 0<q<\infty,\\
-+\infty & q=\infty .
-\end{cases}
+=\lambda^q.
 $$
+
+The limit is one when $q=0$. If there are infinitely many oriented prime units, the ratio tends to $+\infty$.
 
 The same law holds when a crossing bound $N$ and a Seifert algorithm genus bound $g$ are scaled together, with both tending to infinity at arbitrary relative rates. One diagram must meet both bounds. The proof uses no additivity assumption for minimal crossing number.
 
@@ -27,26 +25,28 @@ There is a second sharp threshold. Choose uniformly among these $B_N$ types. The
 
 * **Rarity among knot types.** Under both diagram bounds, for $g\ge2$ and $N\ge2^{15g}$ the unit fraction is at most $2^{(33/16)g^2+O(g\log(g+1))}N^{-2g-1}$. As $g\to\infty$ with $g=o(\log N)$ every fixed knot eventually enters and the fraction decays faster than any fixed inverse power of $N$. Its denominator counts *all* admissible types. Even a linearly growing number of units is consistent with such rarity. [Counting knots with Jones polynomial one, Theorem 1.1](../Detection_4/jones-unit-counts.pdf#page=1).
 * **One budget.** With no genus bound the [matching paper, Theorem 1](jones-matchings.pdf#page=2) gives $\sum_{N\ge1}N B_N r^N<\infty$ for the specified $0<r<1$ obtained from rooted diagram series. This implies $B_N=o(r^{-N}/N)$. The bound still allows all powers of a nontrivial unit.
-* **Fixed diagram genus.** A counterexample admitting a diagram of Seifert algorithm genus at most $g$ exists if and only if one exists within the same genus bound and an explicit crossing bound $W(g)$, with $\log W(g)=\frac52g\log g+O(g)$. The shorter witness can be a different knot. This gives no upper bound on the first failing genus. [Collected notes, Theorem 6.3](../Detection_4/jones-collected.pdf#page=28).
+* **Fixed diagram genus.** A counterexample admitting a diagram of Seifert algorithm genus at most $g$ exists if and only if one exists within the same genus bound and an explicit crossing bound $W(g)$, with $\log W(g)=\frac{5}{2}g\log g+O(g)$. The shorter witness can be a different knot. This gives no upper bound on the first failing genus. [Collected notes, Theorem 6.3](../Detection_4/jones-collected.pdf#page=28).
 * **Single-knot obstruction.** A nontrivial unit must satisfy $\max(\overline{\mathrm{sl}}(K),\overline{\mathrm{sl}}(\overline K))\le g_c(K)-2$, where $\overline{\mathrm{sl}}$ is maximal self-linking number and $g_c$ is canonical genus. [Degree bound for the original knot](../Detection_1/JVP_detection_bounds.pdf#page=2).
 
 ## What should be visible in connected powers?
 
-Over $\mathbb F_2$ let $h$ denote the total reduced Khovanov rank and $R$ the total hat knot Floer rank. A half-quantum row $j$ is visible when $[t^j]V_K\ne0$. Sample the row of a uniformly chosen homogeneous basis element of reduced Khovanov homology of $(K\#\overline K)^{\# n}$. Let $p_n(K)$ be the probability of seeing a visible row.
+Over $\mathbb F_2$ let $h$ denote the total reduced Khovanov rank and $R$ the total hat knot Floer rank. A half-quantum row $j$ is visible when $[t^j]V_K\ne0$.
+
+For any knot $K$, write $K_n$ for the connected sum of $n$ copies of $K$. Let $L$ be the connected sum of $K$ and its mirror. Choose a basis element uniformly from a homogeneous basis of the reduced Khovanov homology of $L_n$. Let $p_n(K)$ be the probability that its row is visible.
 
 | Fixed knot | Asymptotic visibility |
 |---|---|
 | Unknot | $p_n=1$ |
 | $V_K\ne1$ | $p_n\to G/g_V>0$ |
-| Hypothetical nontrivial unit | $p_n\sim G/\sqrt{4\pi n\operatorname{Var} X}$ |
+| Hypothetical nontrivial unit | $p_n\sim G/\sqrt{4\pi n\sigma^2}$ |
 
-Here $X$ is the sampled half-quantum row of $K$ itself, $G$ is the gcd of differences between its occupied rows, and $g_V$ in the nonconstant case is the gcd of the exponents of $V_K(t)V_K(t^{-1})$. [Proof, Sections 1–5](jones-rows.pdf#page=2). This is a fixed-knot alternative. The positive limit for nonunits does not exclude the third line.
+Here $\sigma^2$ is the variance of the half-quantum row sampled in the same way from $K$ itself. Let $G$ be the gcd of differences between its occupied rows. In the nonconstant case, $g_V$ is the gcd of the exponents of $V_K(t)V_K(t^{-1})$. [Proof, Sections 1–5](jones-rows.pdf#page=2). This is a fixed-knot alternative. The positive limit for nonunits does not exclude the third line.
 
-In the third case the rank of the central **bidegree** grows as $h^{2n}/(4\pi n\sqrt{\det\Sigma})$ with covariance measured in the difference lattice. [Proof and normalization](jones-trial-11/powers.md). Similarly $R(K^{\#n})=R(K)^n$ and a nontrivial knot has $R>1$. Consequently any uniform finite bound on $R$ over all units would prove detection. [Connected powers and the rank criterion](../Detection_4/jones-collected.pdf#page=19).
+In the third case the rank of the central **bidegree** grows as $h^{2n}/(4\pi n\sqrt{\det\Sigma})$ with covariance measured in the difference lattice. [Proof and normalization](jones-trial-11/powers.md). Similarly $R(K_n)=R(K)^n$ and a nontrivial knot has $R>1$. Consequently any uniform finite bound on $R$ over all units would prove detection. [Connected powers and the rank criterion](../Detection_4/jones-collected.pdf#page=19).
 
 ## A finite matching criterion
 
-After the two specified curls, let $c$ be the new crossing count. In the $n$th Cartesian power of the reduced differential graph, for $n\ge256c^2$ the fewest vertices left uncovered is $\|V_K\|_1^n$, where $\|V_K\|_1$ is the sum of absolute coefficients. Every edge belongs to a maximum matching.
+Let $A_K$ be the sum of the absolute values of the coefficients of $V_K$. Let $c$ be the crossing count after adding the two specified curls. For $n\ge256c^2$, a maximum matching in the $n$th Cartesian power of the reduced differential graph leaves exactly $A_K^n$ vertices uncovered. Every edge belongs to a maximum matching.
 
 For a unit exactly one vertex can be left uncovered. Group those matchings by their complete directed source and target sets. **Some group has odd cardinality if and only if the knot is the unknot.** The outstanding implication is that every actual unit has such a group. [Theorem 3 and the parity argument](jones-matchings.pdf#page=5).
 
@@ -59,8 +59,8 @@ The next conclusions use additional Floer inputs. Keep the Khovanov rank $h$ sep
 
 | At $J=3$, Alexander parity of the extra dimension | Floer rank | Khovanov rank |
 |---|---|---|
-| Even | $R\equiv1\pmod8$, $R\ge17$ | $h\ge25$ |
-| Odd | $R\equiv7\pmod8$, $R\ge15$ | $h\ge23$ |
+| Even | $R\equiv1\pmod{8}$, $R\ge17$ | $h\ge25$ |
+| Odd | $R\equiv7\pmod{8}$, $R\ge15$ | $h\ge23$ |
 
 See [the diagonal bound](jones-rows.pdf#page=10), [three positive levels](jones-widths.pdf#page=6), [the rank of the difference](jones-widths.pdf#page=9) and [the new rank consequence, Theorem 7](jones-widths.pdf#page=16). The numerical bounds in the table apply only at $J=3$.
 
