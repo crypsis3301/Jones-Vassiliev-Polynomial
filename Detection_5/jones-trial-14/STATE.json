@@ -1,0 +1,74 @@
+{
+  "round": 14,
+  "target": "CONJECTURE.md",
+  "baseline": "dcdfcce1e3889396c889ecd871b7abbe9cff4740",
+  "status": "open",
+  "summary": "RESULTS.md",
+  "scope": "All classical knots, planned research round with independent reviews.",
+  "paper": [
+    "../jones-widths.tex",
+    "../jones-widths.pdf"
+  ],
+  "checked": {
+    "intervals": [
+      "general.md",
+      "general-review.md",
+      "general_check.py"
+    ],
+    "formal_four_rows": [
+      "strip.md",
+      "strip-review.md",
+      "strip_check.py"
+    ],
+    "formal_five_rows": [
+      "models.md",
+      "models-review.md",
+      "models_check.py"
+    ],
+    "powers": [
+      "powers.md",
+      "powers-review.md",
+      "powers_check.py"
+    ],
+    "formal_controls": [
+      "three.md",
+      "three-review.md",
+      "three_check.py"
+    ],
+    "mixed_blocks": [
+      "mixed.md",
+      "mixed-review.md",
+      "rho-review.md",
+      "rho_check.py"
+    ],
+    "bockstein": [
+      "bridge.md",
+      "bridge-review.md",
+      "bridge_check.py"
+    ],
+    "assembly": [
+      "paper-review.md"
+    ]
+  },
+  "conditional": {
+    "marked": "Knot implications assume Section 1 of jones-widths.tex. Three levels of positive linear rank, R >= 15, h >= R+8 and mixed rank >= 3 are necessary at J = 3.",
+    "integral": "The unreduced Bockstein commutation hypothesis is open and its formal version is insufficient."
+  },
+  "planner": [
+    "graph.json",
+    "plan.json",
+    "planner.md"
+  ],
+  "replay": [
+    "check.py",
+    "replay.txt"
+  ],
+  "pending_reviews": [],
+  "obstructions": [
+    "Five rows accommodate every determinant-one Floer input with the signed normalization and any torsion length in the separate tests.",
+    "Tensor powers preserve formal feasibility. Even commuting maps have five-row examples.",
+    "The rank-three lower bound at four rows has a formal equality case. No geometric upper bound is known here."
+  ],
+  "next_action": "Test the five-row commuting example against a common filtered mapping cone with the two resolutions and prescribed geometric saddle maps. Track contraction corrections.",
+  "stop_reason": "The arbitrary-width experiment is complete. The identified formal constraints admit countermodels. Knot realization and detection are unresolved."
+}

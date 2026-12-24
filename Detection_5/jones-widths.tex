@@ -1,0 +1,901 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=25mm,top=24mm,bottom=24mm,headheight=15pt,headsep=9mm,footskip=12mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,amssymb,mathpazo,microtype,tikz,fancyhdr,titlesec}
+\usepackage[colorlinks=true]{hyperref}
+\definecolor{ink}{HTML}{142D40}
+\definecolor{sea}{HTML}{056660}
+\definecolor{pale}{HTML}{EAF4F1}
+\definecolor{slate}{HTML}{456074}
+\hypersetup{linkcolor=sea,urlcolor=sea,citecolor=sea,pdftitle={Jones units, quantum span and the Alexander grading}}
+\newcommand{\labeltext}[1]{\textsf{\bfseries\footnotesize\color{sea}#1}}
+\newcommand{\lead}[1]{\par\medskip\noindent{\color{sea}\bfseries #1}\enspace}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Kh}{\widetilde{\mathrm{Kh}}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\newcommand{\repo}[2]{\href{https://github.com/crypsis3301/Jones-Vassiliev-Polynomial/blob/dcdfcce1e3889396c889ecd871b7abbe9cff4740/#1}{#2}}
+\newtheoremstyle{main}{6pt}{6pt}{\itshape}{}{\color{sea}\bfseries}{.}{.5em}{}
+\theoremstyle{main}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\titleformat{\section}{\large\bfseries\color{ink}}{\color{sea}\thesection}{.7em}{}
+\titlespacing*{\section}{0pt}{0pt}{9pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\labeltext{JONES UNITS}}\fancyhead[R]{\small\sffamily\color{slate}Quantum span and the Alexander grading}
+\fancyfoot[L]{\footnotesize\sffamily\color{slate}Research draft\quad/\quad Trial 14\quad/\quad 24 December 2026}
+\fancyfoot[R]{\bfseries\color{sea}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parindent}{1.2em}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\linespread{1.065}
+\renewcommand{\arraystretch}{1.08}
+\begin{document}\color{ink}
+
+\phantomsection\pdfbookmark[1]{The two width questions}{opening}
+\noindent\labeltext{KNOT THEORY\quad / \quad RESEARCH DRAFT}
+\par\vspace{4mm}
+{\noindent\fontsize{24}{28}\selectfont\bfseries Jones units, quantum span\\and the Alexander grading\par}
+\vspace{4mm}
+\noindent Could a nontrivial classical knot $K\subset S^3$ have ordinary normalized
+Jones polynomial $V_K(t)=1$? One way to look for a contradiction is to ask
+how many quantum degrees must cancel. In reduced Khovanov homology over
+$\F$, use cohomological degree $i$ and half-quantum degree $j$. On the mirror
+write $h_{ij}=\dim\Kh^{i,2j}(\overline K)$, so the required cancellation reads
+\[
+                 \sum_{i,j}(-1)^i h_{ij}t^j=1.
+\]
+Write $J$ for the span of $j$, $w$ for the span of $j-i$ and $h=\sum h_{ij}$.
+A span is maximum minus minimum. Put $R=\dim_{\F}\widehat{HFK}(K)$.
+
+\lead{The first question.}
+What does the Alexander grading force at arbitrary width?
+We compare two specializations of the same Floer differential. Within
+\emph{every} interval of $M-a$ levels, each Maslov sign separately has
+at least as much rank at $(1,1)$ as at $(0,1)$. This gives one system of
+moment constraints valid simultaneously over all intervals. With two
+occupied levels it even forces a particular direction of the linear map
+in the presence of higher torsion.
+
+\lead{The second question.}
+How much of this information can the quantum degrees accommodate?
+Assume the marked comparison specified in Section~\ref{input}.
+A nontrivial unit must have $J\ge3$. At $J=3$ the linear coefficient
+must be nonzero on at least three different levels, $R\ge15$ and $h\ge R+8$ (Section~\ref{rankgap}).
+We give an exact test for fitting the separate differentials into
+four rows with a prescribed diagonal interval. For a nontrivial unit in four rows the two leading maps
+must fail to commute by rank at least three, and we give a
+formal example attaining equality.
+
+\medskip
+\noindent\colorbox{pale}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\smallskip
+\hspace{.02\linewidth}\begin{minipage}{.95\linewidth}
+\textbf{\color{sea}The limitation at five rows.}
+For \emph{every} knot Floer input with $\Delta(-1)=1$, there are
+formal multiplicities in $0\le j\le4$ with Euler polynomial one,
+a Bar--Natan matching and the entire graded equal-variable complex
+up to chain homotopy. The construction works for arbitrarily long
+torsion. The bound is sharp even for inputs with $\Delta(t)=1$.
+\end{minipage}\par\smallskip}}
+
+\medskip
+\noindent The construction does not produce a knot.
+Taking tensor powers gives compatible choices with spans $nJ$ and $nw$. Thus the gap
+persists even when one keeps the whole sequence of products.
+Jones detection remains open.
+
+\newpage
+\section{The two complexes and the comparison}\label{input}
+
+Work over $\F$. Use a reduced free two-variable knot Floer complex
+with no constant entries, Maslov degree $M$, Alexander degree $a$ and
+\[
+ d=M-a,\qquad p=a\bmod2,\qquad \epsilon=(-1)^M=(-1)^{d+p}.
+\]
+Its basis counts are the hat ranks. An entry $U^uV^v$ changes $(a,d)$ by
+$(u-v,u+v-1)$. We use the conventions and Floer inputs of
+\repo{Detection_1/JVP_rank_nine.tex}{Excluding rank seven, Sections 1--3}
+and \href{https://arxiv.org/pdf/2108.10400#page=9}{Hom, Section 3.1}.
+Conjugation negates $a$ at each $(d,p)$. Write $g$ for the Seifert genus,
+so $\abs a\le g$. The vertical specialization $(U,V)=(0,1)$ has one
+homology generator of Maslov degree zero. The equal specialization
+$U=V=W$ over $\F[W]$ has one free generator in homology, and
+$(1,1)$ has one-dimensional homology.
+
+\lead{Alexander input.}
+Use the symmetric normalization $\Delta(t)=\sum\epsilon t^a$,
+$\Delta(1)=1$. For a Jones unit,
+\begin{equation}\label{mom}
+ \sum\epsilon=1,\qquad \sum(-1)^d=1,\qquad \sum\epsilon a^2=0 .
+\end{equation}
+Indeed $\abs{\Delta(-1)}=\abs{V_K(-1)}=1$ and opposite odd powers
+give $\Delta(-1)\equiv1\bmod4$. Symmetry gives $\Delta'(1)=0$.
+The last equality follows from $V_K''(1)=-3\Delta''(1)$.
+Only the first two sums enter the five-row construction.
+
+\lead{Marked hypothesis.}
+For the knot implications we assume the marked transfer described in
+\repo{Detection_4/03b-gradings.tex}{Three matchings}, based on the
+\href{https://arxiv.org/pdf/2505.01914#page=54}{Nahm preprint}.
+On the $h$ generators there is a square-zero differential $N$ over
+$\F[W]$. For $d=j-i$, $p=j\bmod2$, give $W$ degree $(-1,1)$.
+Every nonzero entry $W^e$ satisfies
+\begin{equation}\label{jump}
+ e\ge0,\qquad \Delta i\ge3\text{ odd},\qquad
+ \Delta j=\Delta i-1+e .
+\end{equation}
+We assume a chain homotopy equivalence in $(d,p)$ to the equal-variable
+complex, allowing common shifts. The signed sums fix the parities
+of the shifts by~\eqref{mom}. For the span-three knot bounds it suffices
+to retain the mod-$W$ groups and their connecting map modulo $W^2$,
+with these gradings, and rank one after localization.
+
+\lead{Formal completion.}
+We ask for nonnegative $h_{ij}$ satisfying the Jones identity, such
+an $N$, and a separate partition into pairs of jumps $(1,r)$, $r>0$,
+and one singleton at $i=0$. The last condition follows for knots from
+\href{https://arxiv.org/pdf/2208.13612#page=18}{Lewark--Zibrowius,
+Theorem 3.16}. It is realized formally by Bar--Natan arrows of weight
+$H^r$. We impose no other relation between the maps. An elementary pair of
+length $e$ is a summand $x\mapsto W^e y$, $y\mapsto0$. At length
+zero it is contractible. At positive length its homology is
+$\F[W]/(W^e)$.
+
+\newpage
+\section{An interval inequality at every width}\label{interval}
+
+Let $F$ and $E$ be the differentials at $(0,1)$ and $(1,1)$ respectively.
+Both reverse $\epsilon$ and preserve the filtration by lower bounds on $d$.
+On an interval $[l,u]$ take the subcomplex at levels $\ge l$ modulo
+that at levels $>u$. A split pair is a source sent to its target with no
+other incident entries in the chosen basis.
+
+\begin{theorem}\label{inter}
+There are filtered splittings of $F,E$ such that for every interval $I$
+and each source sign $\sigma$,
+\[
+ \#\{\text{$F$ pairs of sign $\sigma$ inside $I$}\}
+ \le \#\{\text{$E$ pairs of sign $\sigma$ inside $I$}\}.
+\]
+Equality holds for each sign on the whole range. In the $E$ splitting
+a pair $d\to d'$ represents a graded elementary pair of length
+$1+d'-d$ over $\F[W]$.
+\end{theorem}
+
+\begin{proof}
+Pick a nonzero entry with smallest filtration increase, from $x$ to $y$.
+Replace $y$ by $\partial x$. Each new term has level at least that of $y$.
+Clear this coordinate from the images of all other sources by adding $x$
+to them. Minimality makes these changes filtered as well. The signs are
+preserved, and for $F$ so are the Maslov degrees. Now $\partial^2=0$
+isolates the pair. Iteration gives one splitting for all intervals,
+since the rank on an interval subquotient counts exactly its internal
+pairs. All labels refer to the associated graded basis.
+
+Before specialization take any minor with fixed rows and columns.
+Every nonzero determinant product has the same total exponents of $U,V$,
+by summing $2u=\Delta M+1$ and $u-v=\Delta a$. A minor nonzero at
+$(0,1)$ therefore stays nonzero at $(1,1)$. Apply this to the submatrix
+for the interval and sign. The two total ranks agree, so neither sign
+can have a strict inequality on the full range.
+
+For $E$ lift each basis term from level $d$ to level $d''\ge d$
+with the factor $W^{d''-d}$. This respects $(d,p)$ by preservation of
+sign. The inverse lifts by the same rule. Each original differential
+entry has exponent $1+d'-d$, so the lifted splitting has precisely the
+stated lengths.
+\end{proof}
+
+\lead{Which ranks transfer?}
+A single-level interval counts the linear arrows in that direction.
+For the full interval statement on a marked model use the graded
+equivalence after cancelling constant pairs. Between minimal complexes
+a homotopy equivalence is invertible modulo $W$. Its homogeneous matrix
+is block triangular in level with invertible constant diagonal blocks,
+hence polynomially invertible. At $W=1$ it respects the level filtration.
+
+\lead{Why intervals?}
+Suppose one pair goes from level $0$ to level $2$. It contributes
+one to the rank on $[0,2]$ and nothing on $[0,1]$ or $[1,2]$. In
+particular the comparison on a single level sees none of this
+length-three pair. Summing over intervals will let us count how
+much length can move when the specialization changes.
+
+\newpage
+\section{The Alexander moments with arbitrary offsets}\label{offsets}
+
+In this section and the next assume the Jones-unit moments~\eqref{mom}.
+A level and parity give a class $P=(d_P,p_P)$ of size $n_P$ and
+sign $\epsilon_P$. Write $x_{PQ}$ for counts in the \emph{same}
+vertical splitting of Theorem~\ref{inter}. Its survivor $P_*$ has
+$a=-d_*$, where $d_*=d_{P_*}$. On a pair from $P$ to $Q$ the Alexander
+labels are $a,a-v$ with $v=1+d_Q-d_P\in[1,2g]$, since $M$ drops by one.
+
+Choose arbitrary real numbers $C_P$ and a center $H$. The label $a+C_P$
+changes by $b_{PQ}=C_Q-C_P-v$. Write $B=C_{P_*}-d_*$ and
+$A=\sum_P\epsilon_P n_P C_P$. Then
+\begin{align}
+ A&=B-\sum_{P,Q}\epsilon_P b_{PQ}x_{PQ},\label{first}\\
+ \left|\sum_P\epsilon_P n_P(C_P-H)^2-(B-H)^2\right|
+ &\le\sum_{P,Q}x_{PQ}|b_{PQ}|
+ (2g-v+|C_P+C_Q-2H|).\label{second}
+\end{align}
+To see this, sum the signed first and second powers of $a+C_P-H$.
+Conjugation cancels the linear Alexander terms within each class and
+\eqref{mom} kills the signed squares of $a$. On the paired side each
+second-power difference is $-\epsilon_P b_{PQ}(2a-v+C_P+C_Q-2H)$.
+Use $|2a-v|\le2g-v$. Thus arrows preserving the chosen label make no
+contribution to the error.
+
+\lead{A finite simultaneous test.}
+Let $m_{PQ}$ sum the source Alexander degrees in each channel, writing
+$v_{PQ}=v$ there. Along with the interval inequalities, allowed parities,
+the survivor and incidence counts $n_P=\one_{P=P_*}+\sum_Q(x_{PQ}+x_{QP})$,
+one may impose
+\begingroup\small
+\begin{align*}
+ (v-g)x_{PQ}\le m_{PQ}&\le gx_{PQ},&
+ m_{PQ}&\equiv p_P x_{PQ}\pmod2,\\
+ \sum_Q(m_{PQ}+m_{QP}-v_{QP}x_{QP})&=d_*\one_{P=P_*},&
+ d_*^2+\sum_{P,Q}\epsilon_P(2v_{PQ}m_{PQ}-v_{PQ}^2x_{PQ})&=0 .
+\end{align*}\endgroup
+Here absent channels contribute zero. These equations are the first
+moments within classes and the signed second moment on all pairs.
+
+\lead{The absolute free level.}
+The next identity holds for all knots, independently of~\eqref{mom}.
+Let $d_E$ denote the level of the free equal-variable generator.
+Conjugation gives $\sum\epsilon d=\sum\epsilon M$. The latter equals
+the sum of vertical source signs, hence of equal-variable source signs
+by Theorem~\ref{inter}. Expanding the former in equal-variable pairs yields
+\begin{equation}\label{abs}
+                     d_E=\sum_{E\text{ pairs}}\epsilon_{\rm source}\,v .
+\end{equation}
+Similarly $\sum\epsilon a=0$ gives $d_*=\sum_F\epsilon_{\rm source}v$.
+Summing the interval bound over intervals of $k-1$ levels counts a pair
+$(k-v)_+$ times. Thus for each sign $\sum_F\min(k,v)\ge\sum_E\min(k,v)$.
+Taking $k$ large gives $T_F\ge T_E+|d_*-d_E|$ for the total lengths.
+
+\newpage
+\section{A forced direction with higher torsion}\label{two}
+
+Suppose exactly two Floer levels occur. Their parities differ by
+\eqref{mom}. Write $e$ for the even one, $o$ for the odd one,
+$D=o-e+\operatorname{sgn}(o-e)$ and $L=|D|$. The two signed sums give
+\[
+ n_{e,1}=n_{o,1}=m,\qquad n_{o,0}=m+u,\qquad n_{e,0}=m+u+1 .
+\]
+Here $m$ is even by conjugation. Let $r_p$ count the linear
+equal-variable pairs with source parity $p$, over both levels.
+
+\begin{theorem}\label{direction}
+At any quantum span, put $r=r_0$ if $D>0$ and $r=r_1$ if $D<0$.
+Then
+\[
+ 0< 2Lm+L^2u(u+1)
+     \le 4r\bigl(g+L\max(|u|,|u+1|)\bigr).
+\]
+If the other rank is zero, necessarily
+\begin{equation}\label{only}
+ 2m=Lu(u+1),\qquad e\in\{Du,Du+2\operatorname{sgn}D\}.
+\end{equation}
+In that case $m$ is a positive multiple of $L$, the two levels have
+the same strict sign and at least $\min(|u|,|u+1|)$ longer pairs occur.
+\end{theorem}
+
+\begin{proof}
+Take $\sigma=\pm1$ and use $C_{e,p}=\sigma p$, $C_{o,p}=D+\sigma p$.
+A vertical pair crossing levels has even $v=L$ and preserves $a+C$.
+Within a level only sources of parity $(1+\sigma)/2$ can violate
+conservation, with $b=-2$. Their number is at most $r_{(1+\sigma)/2}$
+by Theorem~\ref{inter}. Substitution gives
+\[
+ A=-Du,\qquad
+ \sum_P\epsilon_P n_P(C_P-A)^2=2D\sigma m-D^2u(u+1).
+\]
+Set $H=A$ in~\eqref{second}. On an exceptional pair
+$|C_P+C_Q-2A|\le1+2L\max(|u|,|u+1|)$. Taking
+$\sigma=-\operatorname{sgn}D$ and dropping $(B-A)^2$ gives the bound.
+If $m=0$, occupancy gives $u>0$, so the left side is positive.
+
+If the other rank vanishes use $\sigma=\operatorname{sgn}D$ instead.
+There are no exceptions, hence $B=A$ and the centered sum vanishes.
+The survivor has $p=d\bmod2$, giving the two choices in~\eqref{only}.
+They force $m>0$, $u\notin\{0,-1\}$ and both levels strictly on the
+same side of zero. At $o$ each linear pair contributes zero to $u$,
+each longer pair contributes a sign, and a free generator there has
+odd parity and contributes $-1$. This proves the count.
+\end{proof}
+\noindent In particular, with only length-one pairs both directions
+are compulsory. This is the form of the obstruction needed next.
+
+\newpage
+\section{Three levels carrying linear arrows}\label{three}
+
+With $J<3$, all entries of $N$ are constant by~\eqref{jump}. This gives
+$R=1$, so genus detection gives the unknot. At $J=3$ name the rows
+$A,B,C,D$ in increasing order. The subscript below is $d=j-i$.
+The only possible blocks are
+\[
+   A_d\longrightarrow C_{d-1},\qquad
+   B_d\longrightarrow D_{d-1},\qquad
+   A_d\xrightarrow{\ W\ } D_d.
+\]
+Upon splitting the two constant blocks, the linear map restricts to
+the kernel on $A$ and projects to the cokernel on $D$. No correction
+of higher order is possible since no linear map leaves $B$ or enters
+$C$. Write $x_d$ for the remaining rank at each level. There are
+$x_d$ copies in each extreme row, plus one extra dimension overall.
+In particular all lengths are one and the linear arrows have a
+common source parity. This also follows on the Floer side from the
+graded connecting map. The two linear terms from a given Alexander
+degree land in different degrees, so neither can hide the reverse
+direction by cancellation.
+
+\begin{theorem}\label{rank}
+Under the marked hypothesis a nontrivial Jones unit with $J=3$
+has $x_d>0$ on at least three levels. If the extra dimension has
+Alexander parity $p$, then
+\[
+ \begin{array}{c|cc}
+ p & R\bmod 8 & \text{lower bound on }R\\ \hline
+ 0 &1&17\\
+ 1 &7&15
+ \end{array}
+\]
+\end{theorem}
+
+\begin{proof}
+Use Floer levels and let $s$ be the extra level. Its Maslov sign is
+positive. Conjugation pairs odd Alexander degrees. Thus
+\[
+ s\equiv p\pmod2,\qquad
+ \sum_d(-1)^d x_d=p,\qquad x_d\equiv p\,\one_{d=s}\pmod2 .
+\]
+One occupied level forces $R=1$. Two contradict Theorem~\ref{direction}.
+If at most two levels have positive rank, there remain two such levels
+$l<r$ and an isolated dimension at $s$. By symmetry the latter has
+$a=0$. Thus $p=0$, $x_l=x_r=X>0$ and the levels have opposite parity.
+
+Set $D=r-l+1$. Give source and target parities offsets $0,1$ at $l$,
+and $D,D+1$ at $r$. Vertical pairs within these levels preserve $a+C$,
+as do jumps between them since $D$ is even. Choose the isolated offset
+to preserve this label on its single vertical pair, arbitrarily if
+unmatched. In~\eqref{first} the paired levels cancel each other, so $B$
+is the isolated offset. In~\eqref{second} at $H=0$ the remaining signed
+difference is $\pm2DX$, impossible. Finally the even and odd totals of
+$x_d$ are equal and even for $p=0$, hence at least $(4,4)$. For $p=1$
+they differ by one with the even total even, and $(2,1)$ uses at most
+two levels. They are at least $(4,3)$. Use $R=1+2\sum x_d$.
+\end{proof}
+
+\newpage
+\section{An exact four-row completion test}\label{test}
+
+Now prescribe a box of four rows containing zero and levels
+$[L,U]$, $U-L\ge3$. Fix a Bar--Natan singleton $Y$ of $i=0$.
+Assume all equal-variable lengths are one with source parity that of $A$.
+Let the array $H$ consist of $x_d$ copies of $A_d,D_d$ each, plus a free
+vertex $Z$ placed at its specified level and parity. If its row is
+unspecified, test both permitted placements. Require
+$\sum_H(-1)^i=\sum_H(-1)^d=1$. Put $K=H-Y$ as a signed array.
+Write $K_A(z)=\sum_d K_A(d)z^d$, and similarly in the other rows.
+Set
+\[
+ T=\frac{K_A-K_B-zK_C+zK_D}{1+z},\qquad
+ E_r=\one_{j_r=0}-(-1)^{j_Y}\one_{r=\operatorname{row}(Y)} .
+\]
+Here $j_r$ is the quantum row label. The numerator vanishes at $-1$
+by the first signed total. Let $T_p$ sum coefficients of parity $p$
+in $T$, and define
+\[
+                  \eta=E_A-E_B,\qquad S_p=T_p-(-1)^p\eta .
+\]
+The correction records the desired row sums with signs $(-1)^d$
+after $Y$ has been removed.
+
+\begin{theorem}\label{criterion}
+A completion with these placements exists if and only if the four
+corner counts $K_A(L)$, $K_B(L)$, $K_C(U)$ and $K_D(U)$ are nonnegative
+and both parities satisfy
+\[
+  S_p\le\sum_{\substack{L\le d\le U-2\\d\equiv p\ (2)}}\kappa_d,
+ \qquad
+ \kappa_L=K_A(L),\quad \kappa_{U-2}=K_D(U),\quad
+ \kappa_d=+\infty\ \text{otherwise}.
+\]
+\end{theorem}
+
+\lead{Necessity.}
+Index pairs by the source level. Name the constant pairs $P,Q$ in the
+order of Section~\ref{three}. The six Bar--Natan counts are
+\[
+\begin{array}{c|cccccc}
+ &u&v&a&b&c&m\\\hline
+\text{source}&A_d&C_d&A_d&B_d&A_d&B_d\\
+\text{target}&B_d&D_d&C_{d+1}&D_{d+1}&D_{d+2}&C_d
+\end{array}
+\]
+In the equality of populations $K+P+Q=u+v+a+b+c+m$ each pair counts
+both endpoints. Apply the numerator functional defining $T$. The first
+four types $P,Q,u,v$ disappear, giving
+\[
+ T=(1-z)(a-b)+(1-z+z^2)c-m .
+\]
+Subtracting the alternating sums on the first two rows gives
+$(a-b+c-m)(-1)=\eta$. Hence $T(1)=c(1)-m(1)$ and
+$T(-1)=2\eta+c(-1)+m(-1)$. Thus $S_p$ counts $c$ in parity $p$
+minus $m$ in the opposite parity. No constant pair can help in the
+four specified cells. This gives the claimed bounds.
+
+\newpage
+\section{Building the pairs in the box}\label{construction}
+
+\lead{Sufficiency in Theorem~\ref{criterion}.}
+Allocate $\max(0,S_p)$ copies of $c$ within the capacities in each
+parity, and $\max(0,-S_p)$ copies of $m$ strictly inside the interval
+in the opposite parity. Both interior parities occur. Set
+\[
+                    a-b=\frac{T-(1-z+z^2)c+m}{1-z}.
+\]
+Split the quotient into positive and negative parts. It is integral
+by evaluation at one and supported on $[L,U-1]$ since $T$ is
+supported on $[L,U]$. Evaluation at minus one gives
+$(a-b+c-m)(-1)=\eta$.
+
+Subtract these four pair types from $K$ to obtain $R'$. At each index
+$d$ read its entries in the order $A_d,B_d,C_{d-1},D_{d-1}$ as
+$r_1,r_2,r_3,r_4$, using zero outside the box. The defining equation
+gives $r_1-r_2-r_3+r_4=0$. At $d=L$ only the first two entries occur.
+Their common value is $\min(K_A(L)-c_L,K_B(L))\ge0$, since at most one
+of $a_L,b_L$ is positive. Use it for $u_L$. Likewise at $d=U+1$ use
+$v_U=\min(K_C(U),K_D(U)-c_{U-2})$. For $L<d\le U$ choose
+\[
+ (P_d,Q_d,u_d,v_{d-1})=(t,t+r_1-r_2,t+r_1,t+r_3)
+\]
+with $t$ sufficiently large. These four counts solve all the remaining
+cell equations.
+
+The deviations of the row sums of $K+P+Q$ from $E$ have the form
+$(b',b',-b',-b')$. Indeed the first two coincide by the equation
+involving $\eta$, and both their total and the alternating total over
+all four rows vanish by the two signed identities. Increasing $t$ by
+one adds $(-1)^d(1,1,-1,-1)$. Both parities are available, so this
+removes the deviations exactly. Restore $Y$. The constant pairs are
+disjoint contractible summands for $N$, and the other partition gives
+the required separate deformation.\hfill$\square$
+
+\lead{Why the singleton matters.}
+Take $j=0,1,2,3$, $[L,U]=[0,3]$ and $Y=C_2$. If $H=C_2$, then
+$T=0$ but $S_1=1$ exceeds its zero capacity. If $H=A_0$, then
+$T=1-z+z^2$ and $(S_0,S_1)=(1,0)$, which fits. The pairs
+$P_2,Q_2,P_3,Q_3$ on one side and $c_0,u_2,u_3,v_1$ with $Y$ on
+the other give the same nine vertices.
+
+\lead{Removing the diagonal bound.}
+For $U-L\ge5$ both parities have infinite capacity. Enlarge the box
+so all prescribed cells are interior. The four corner tests now hold
+automatically. Thus without a diagonal bound the signed totals,
+lengths and common direction suffice. One may choose $Y$ at the origin
+and the bottom row as $0$ or $-1$ to fit the source parity.
+
+\newpage
+\section{A necessary discrepancy between the maps}\label{mixed}
+
+Keep the four rows. Let $P_d,Q_d$ now denote the constant maps, not
+just their ranks. Let $U_d:A_d\to B_d$ and $V_{d-1}:C_{d-1}\to D_{d-1}$
+be the corresponding first Bar--Natan maps. They have ranks $u_d,v_{d-1}$
+because reduction modulo the deformation parameter squared counts
+exactly the length-one bars. Use \emph{any} identification preserving
+$(i,j)$ between the two spaces. Put $X=\sum x_dz^d$ in the marked grading,
+$M_p=\max_{d\equiv p\ (2)} x_d$ with zero for empty support, and
+\[
+ \rho=\sum_d\operatorname{rank}(Q_dU_d-V_{d-1}P_d).
+\]
+\begin{theorem}\label{rho}
+Every four-row completion satisfies
+$\rho\ge\max(M_0+M_1-1,\,2\max(M_0,M_1)-2)$.
+For a nontrivial unit under the graded comparison, $\rho\ge3$.
+\end{theorem}
+
+\begin{proof}
+Write $\omega=u-zv$ and let $Z_r,Y_r$ count the two singletons by row.
+The kernel of $Q_d$ has dimension $(Z_B)_d$ and the cokernel
+of $P_d$ has dimension $(Z_C)_{d-1}$. Replace $\omega_d$ by its nearest
+integer in $[-(Z_C)_{d-1},(Z_B)_d]$ and call the result $\omega'_d$.
+Each composition loses at most the indicated kernel or cokernel
+dimension. The difference of their ranks in absolute value is bounded
+by the rank of their difference, so $\rho\ge t=\|\omega-\omega'\|_1$.
+
+Subtract $z$ times row $C$ from $A$ and $z^{-1}$ times $B$ from $D$
+in the population identity of Section~\ref{test}. This gives
+\begin{align*}
+ X&=(1-z^2)a+c-zm+I,& I&=\omega+Y_A-Z_A-zY_C+zZ_C,\\
+ X&=(z-z^{-1})b+z^2c-z^{-1}m+J',&
+ J'&=-z^{-1}\omega+Y_D-Z_D-z^{-1}Y_B+z^{-1}Z_B .
+\end{align*}
+Thus $(1-z^2)S=J'-I$ for $S=a+z^{-1}b+c+z^{-1}m$.
+With $\omega'$ in place of $\omega$, the right side contains only
+two signed units before cancellation. Indeed $\omega'$ is $0,Z_B$
+or $-zZ_C$, and either nonzero choice merely moves the $Z$ term
+between the two expressions. Combine that relocated term first. Restoring $\omega$ adds $t$ signed
+units in each parity. Each parity has as many positive as negative
+terms, say $n_p$ of each, so $\sum n_p=1+t$ and $2n_p\le t+2$.
+
+Nonnegativity gives $X\le S+I$ coefficientwise. For $d\equiv p$,
+\[
+ x_d\le S_{d-2}+J'_d=J'_d+
+ \sum_{\substack{k<d\\k\equiv p\ (2)}}(J'_k-I_k)\le n_p .
+\]
+The last expression selects a subset of the signed units. This proves
+the estimate. In Theorem~\ref{rank} both parity maxima are at least
+two by the parity restrictions and totals there.
+\end{proof}
+
+\newpage
+\section{Five rows accommodate every length}\label{five}
+
+\begin{theorem}\label{fiveT}
+Take the equal-variable complex of any knot with $\Delta(-1)=1$.
+It admits a formal completion in $0\le j\le4$, with Bar--Natan
+singleton at the origin and $h\le286T+262$ for total positive
+Smith length $T$. If $R>1$, the minimum possible span is three
+exactly when every length is one and all linear pairs have a common
+source parity. In the other cases with $R>1$ it is four. For $R=1$
+the minimum is zero.
+\end{theorem}
+
+\noindent For $R=1$ the single vertex is at the origin by~\eqref{abs} and the
+positive sign. The necessity and the four-row case follow from
+Sections~\ref{three} and~\ref{construction}. The signed identities
+needed there follow from $\Delta(1)=\Delta(-1)=1$. For five rows
+we construct the transfer first, then correct the signed row sums and
+supply the separate matching.
+
+\lead{One pair of length three.}
+For a source at $(d,p)=(0,0)$ consider the following diagram.
+Each vertex is labelled by its row and level. Constant pivots are
+drawn in grey.
+\begin{center}
+\begin{tikzpicture}[x=3.6cm,y=1.5cm,
+ vertex/.style={draw=sea,rounded corners=2pt,fill=pale,inner sep=5pt,font=\small},
+ edge/.style={->,thick,sea}, pivot/.style={->,thick,slate,dashed}]
+ \foreach \x/\r/\s in {0/0/3,1/1/4,2/0/3}{
+ \node[vertex] (a\x) at (\x,1.45) {$a_{\x}\ (\r,\x)$};
+ \node[vertex] (b\x) at (\x,0) {$b_{\x}\ (\s,\x)$};
+ \draw[edge] (a\x) -- node[left] {$W$} (b\x);}
+ \draw[pivot] (a1) -- node[above left] {$1$} (b0);
+ \draw[pivot] (a2) -- node[above left] {$1$} (b1);
+\end{tikzpicture}
+\end{center}
+Eliminating $a_1,b_0$ leaves $a_0\mapsto W^2 b_1$. Eliminating
+$a_2,b_1$ then gives $a_0\mapsto W^3b_2$. The reduced pair has length three, although each original positive
+entry had length one. The inverse constant pivots allow us to reuse
+quantum rows. This is exactly the move unavailable in four rows.
+
+\lead{Any length.}
+Use the homogeneous splitting of Theorem~\ref{inter}. Replace a
+pair of length $e$ from $(d,p)$ by $e$ arrows $a_k\to W b_k$,
+$0\le k<e$. Both endpoints have level $d+k$ and their rows are
+$p_k,p_k+3$ with $p_k=(p+k)\bmod2$. For $k<e-1$ add a constant
+entry $a_{k+1}\to b_k$. Its jumps are $(3+2p_k,2+2p_k)$.
+The $b_k$ are sinks, so the differential squares to zero. Successive
+pivots leave $a_0\to W^e b_{e-1}$ in the required degrees
+$(d,p)$ and $(d+e-1,p+e\bmod2)$. Only the retained gradings are
+required of this cancellation. Put the free vertex in row $p$ at its
+own level $d_E$, with $p\equiv d_E$ by its positive sign.
+
+\newpage
+\section{Correcting the Euler polynomial and the matching}\label{correct}
+
+Represent a vertex by $x^iy^j$ in $\mathbb Z[x^{\pm1},y]$.
+The polynomials
+\[
+           N_0=1+x^3y^2,\qquad B_r=1+xy^r\quad(r=1,2)
+\]
+record a constant transfer pair and a Bar--Natan pair respectively.
+Let $F$ count the vertices of Section~\ref{five}. The pivots preserve
+both signed totals, so $F(-1,1)=F(-1,-1)=1$. It follows that
+\[
+             Q(y)=\frac{1-F(-1,y)}{1-y^2}
+\]
+is integral of degree at most two. Thus $F+QN_0$ has Euler polynomial
+one. Some coefficients may still be negative.
+
+\lead{A signed partition.}
+Write $G=F+QN_0-1$. Move each positive power of $y$ down to zero
+by $y=x^{-1}(B_1-1)$, one row at a time. The remainder
+$f(x)=G(x,-x^{-1})$ vanishes at $-1$. Use
+$1+x=(1-xy)B_1+xB_2$ to express it in pairs. We now have
+\[
+               F+QN_0=1+P_1B_1+P_2B_2
+\]
+with signed coefficients. The $B_2$ terms start only at row zero.
+
+\lead{From coefficients to copies.}
+Add translates of $(1+x)N_0B_r$ to both sides. Each adds nonnegative
+pair counts on each side, and contributes zero to the Euler polynomial.
+For $r=1$ start the translate in row zero or one. Its $N_0$ pairs
+can then start at any of $0,1,2$ and its $B_1$ pairs at any of
+$0,1,2,3$. For $B_2$ use $r=2$ at row zero. Translation in $i$ is free.
+Thus each negative pair coefficient can be increased without creating
+a new deficit. Identify equal populations by a bijection in each
+bidegree. The transfer gains only contractible summands and the right
+side gives the required matching.
+
+\lead{Cost.}
+Put $n=1+2T$ and use coefficient $\ell^1$ norms. The three coefficients
+of $Q$ are $1-F_0,-F_1,F_4$ with $F_j=[y^j]F(-1,y)$.
+Thus $\|Q\|\le n+1$ and $\|G\|\le3(n+1)$. Row reduction uses at most
+$4\|G\|$ pairs. Each $a_k,b_k$ cancels at $y=-x^{-1}$, giving
+\[
+ \frac{f(x)}{1+x}=Q(-x^{-1})+
+             \frac{(-1)^{d_E}x^{-d_E}-1}{1+x}.
+\]
+The last quotient has norm $|d_E|$ by geometric summation. At most
+$4\|Q\|+4\|G\|+3|d_E|$ corrections suffice, each adding eight vertices.
+Hence $h\le131(n+1)+24|d_E|\le286T+262$ by~\eqref{abs}.
+This proves Theorem~\ref{fiveT}.\hfill$\square$
+
+\newpage
+\section{The minimum mixed rank and its sharpness}\label{sharp}
+
+For one square in Section~\ref{mixed}, abbreviate $u=u_d$, $v=v_{d-1}$,
+$p=\operatorname{rank}P_d$, $q=\operatorname{rank}Q_d$,
+$k=\dim\ker Q_d$ and $\ell=\dim\operatorname{coker}P_d$.
+The minimum contribution to $\rho$ over graded identifications is
+\[
+              \max\{0,u-k-\min(v,p),v-\ell-\min(u,q)\}.
+\]
+Indeed the possible ranks of the first product form the integer interval
+$[\max(0,u-k),\min(u,q)]$ by varying the intersection of the first image
+with $\ker Q_d$ in $B_d$. Independently the other ranks vary in
+$[\max(0,v-\ell),\min(v,p)]$ by varying the identification in $C_{d-1}$.
+Choose nearest ranks $r,s$. The freedom to precompose the first product
+on $A_d$ and postcompose the second on $D_{d-1}$ makes both coordinate
+maps on the first $r,s$ basis vectors respectively. Take the source
+basis adapted to the second kernel and the target basis adapted to the
+first image. The difference now has rank $|r-s|$, the distance between
+the intervals. Distinct squares use disjoint spaces.
+
+\lead{A formal realization of $\rho=3$.}
+Take rows $0,1,2,3$, free vertex $Z=A_0$, singleton $Y=D_3$, and
+the following counts in the notation of Section~\ref{test}.
+\begin{align*}
+ X&=2(z^3+z^4+z^6+z^7),&
+ u&=z^9+z^{10},\qquad v=z,\qquad m=0,\\
+ a&=2z^3+z^6+z^7+z^8,& b&=z^2+z^3,\\
+ c&=1+z^2+2z^4+2z^5+z^6+z^7,&
+ P&=zv+z^2a,\qquad Q=u+b .
+\end{align*}
+For clarity the four population identities to check are
+\begin{align*}
+ P+X+1&=u+a+c,& Q&=u+b,\\
+ z^{-1}P&=v+za,& z^{-1}Q+X&=v+zb+z^2c+z^3 .
+\end{align*}
+Substitution gives row sizes $15,4,6,12$ and
+$P(-1)=Q(-1)=X(-1)=0$. Thus $h=37$, $R=17$ and the row Euler
+polynomial is one. The $Q$ blocks are injective and the $P$ blocks
+surjective onto their indicated targets. Exactly at $d=2,9,10$
+one composition has rank one and the other vanishes.
+Hence every identification gives $\rho=3$.
+
+The two singletons occupy different rows, both with $i=0$.
+The next construction supplies a two-variable Floer model for this
+example. The assertion of sharpness allows the Bar--Natan singleton
+to vary.
+
+\newpage
+\section{Two-variable models at every remaining span}\label{example}
+
+Choose an integer $g\ge3$, and set $\alpha=4-g$ for even $g$ and
+$\alpha=g-1$ for odd $g$. This is even. At a base level $b$ use
+the following complex and its conjugate, which negates $a$, preserves
+$d$ and interchanges $U,V$.
+\[
+\begin{array}{c|rrl}
+ &a&d&\partial\\ \hline
+ x&\alpha& b& Uy+V^4z\\
+ y&\alpha+1& b& V^4q\\
+ z&\alpha-4& b+3& Uq\\
+ q&\alpha-3& b+3&0
+\end{array}
+\]
+Each entry has the required degrees and the two products $UV^4$
+cancel. Inverting either variable makes this rectangle contractible.
+At $U=V=W$ replace $y$ by $y+W^3z$. This homogeneous change splits
+off two linear pairs. With the conjugate there are two such pairs
+at each of $b,b+3$, all from even to odd parity.
+
+Two bases differing by an odd integer give opposite Alexander Euler
+contributions since the Maslov signs reverse. Add one free origin.
+The result has $\Delta=1$, $R=17$ and largest Alexander degree $g$.
+Bases $3,4$ give precisely Section~\ref{sharp}. Bases $0,3$ give
+ranks $2,4,2$ at $0,3,6$, attaining three positive levels.
+
+\lead{A fixed-size model for every $J\ge3$, $w\ge4$.}
+Use bases $0,1$ and a common free origin. At each base take two copies
+of the following table of arrows, translating each subscript by $b$.
+Both sides use exactly the same twelve vertices per copy.
+\[
+\begin{array}{c|llllll}
+ N&A_1C_0&A_2C_1&B_2D_1&B_3D_2&A_0D_0&A_3D_3\\
+ \text{Bar--Natan}&A_0D_2&A_1D_3&A_2B_2&A_3B_3&C_0D_0&C_1D_1
+\end{array}
+\]
+The first four $N$ entries are constant, the last two linear. Each row
+has Euler sum zero in a copy. For bases $0,3$ the same table realizes
+the preceding three-level example. For bases $0,1$ append the two
+squares at $r=w-1,w$ on
+$A_r,B_r,C_{r-1},D_{r-1}$. Use the two constant pairs and the two short
+Bar--Natan pairs there. These squares cancel each other's Euler sums.
+Translate only their eight vertices by $(J-3,J-3)$ in $(i,j)$.
+The spans are now $J,w$, and $h=57$ while $R=17$.
+
+These are free algebraic models. Their parameter $g$ records the
+Alexander support. No knot of that genus with these data has been
+constructed.
+
+\newpage
+\section{Genuine Floer input and all connected powers}\label{tensor}
+
+\lead{Why five rows are needed.}
+For the first positive untwisted Whitehead double of the figure-eight
+knot, \href{https://msp.org/gt/2007/11-4/gt-v11-n4-p08-p.pdf#page=57}
+{Hedden, Proposition 7.1} gives the following hat dimensions.
+\[
+\begin{array}{c|rrr}
+ d\backslash a&1&0&-1\\\hline
+ 0&2&5&2\\
+ -1&2&4&2
+\end{array}
+\]
+They give $\Delta=1$. In the vertical differential at least eight
+of the nine central dimensions must be paired, using every outer
+dimension. Thus the top injects and the bottom is covered by linear
+vertical arrows. The horizontal term vanishes on top and has zero
+projection to the bottom. Hence at each level the equal-variable
+linear coefficient has rank at least two in each direction, and
+exactly two by square zero. Theorem~\ref{fiveT} forces minimum span four.
+
+As in \repo{Detection_4/05-colors.tex}{Detection 4}, take two copies
+at each $d=0,-1$ of rows $-2,-1,1,2$, plus one origin. Match
+$-2\to-1$, $1\to2$ for Bar--Natan, and $-2\to1$, $-1\to2$ for
+the linear transfer. The rows cancel and the maps commute.
+This gives $h=R=17$. The Floer input is genuine. The Khovanov data
+are formal.
+
+\lead{Taking powers.}
+Tensor any one completion with itself $n$ times, adding $(i,j)$.
+Each differential acts on one factor at a time and squares to zero
+in characteristic two. The Euler polynomial remains one. This agrees
+on the Floer side with \href{https://arxiv.org/pdf/math/0209056#page=43}
+{Ozsv\'ath--Szab\'o, Theorem 7.1}. Indeed a filtered term
+$x\mapsto t^u y$ lifts to $U^uV^{a_x-a_y+u}y$ since both filtration
+drops are nonnegative and add under composition. This also lifts the
+inverse and the homotopies before setting $U=V=W$.
+
+For lengths $e\le f$ on $a\to b$ and $c\to d$, replace $bc$ by
+$bc+W^{f-e}ad$ in tensor notation. This splits two pairs of length $e$.
+The identical calculation applies to Bar--Natan bars with their parameter.
+Thus $B_k=1+2\#\{\text{lengths}\ge k\}$ multiplies under tensors. For
+$R>1$ and shortest length $m$, the total positive length satisfies
+\[
+ T_n=\tfrac12\sum_{k\ge1}(B_k^n-1),\qquad
+ T_n/R^n\longrightarrow m/2 ,
+\]
+since just the first $m$ terms have base $R$. Moreover
+$(J_n,w_n,h_n,R_n)=(nJ,nw,h^n,R^n)$. In the example $2T_n=17^n-1$.
+The separate tests therefore admit an entire sequence of formal powers.
+A proof of detection needs additional restrictions on what a common
+knot diagram can realize.
+
+\newpage
+\section{What an integral lift would have to control}\label{bock}
+
+Could commutation with a Bockstein force the two compositions in
+Section~\ref{mixed} to agree? Write $N_0+WL$ for the four-row transfer,
+$T$ for the first reduced Bar--Natan map and $\beta$ for the integral
+Bockstein on reduced mod-two homology.
+
+\lead{The extra term.}
+In the ordinary unreduced complex let $W$ be the marked dot with
+$W^2=0$. Over the integers put $Y=X-W$ on other circles, where
+$X^2=0$. Then $Y^2=-2WY$ and
+$\Delta 1=Y_1+Y_2+2W$, $\Delta Y=Y_1Y_2$. A marked merge sets
+the other $Y$ equal to zero and a marked split gives $Y+2W$.
+This is the reduced deformation at $H=-2W$ in the convention
+$Y^2=HY$. Compare \href{https://arxiv.org/pdf/2110.15107#page=18}
+{Iltgen--Lewark--Marino, Corollary 2.18}. If its differential is
+$d_0+Hd_1+\cdots$, apply it to an integral lift of $x+Wy$ and divide
+by two before reducing modulo two. On mod-two homology this gives
+$\beta[x]+W(\beta[y]+T[x])$, since $d_1$ induces $T$.
+
+\emph{Suppose additionally} that the unreduced Bockstein commutes with
+$N_0+WL$ in this splitting modulo $W^2$. Comparing coefficients gives
+\[
+            [\beta,N_0]=0,\qquad [N_0,T]=[\beta,L].
+\]
+Thus $\rho\le\operatorname{rank}\beta_A+\operatorname{rank}\beta_D$,
+as $L$ goes from $A$ to $D$. The extra hypothesis is open here.
+Even granting it, the right side need not vanish formally.
+
+\lead{A signed example.}
+In one twelve-vertex table of Section~\ref{example}, write $xy$ for the
+map sending $x$ to $y$, zero elsewhere. Use integral coefficients and put
+\begin{align*}
+ \beta&=A_1A_0-D_3D_2,& L&=A_0D_0-A_3D_3,\\
+ T&=A_2B_2+A_3B_3+C_0D_0+C_1D_1,&
+ J'&=A_0D_2+A_1D_3,\\
+ N_0&=A_1C_0+A_2C_1-B_2D_1+B_3D_2 .
+\end{align*}
+Let $E(H)=2\beta+HT+H^3J'$ and $F(W)=N_0+WL$. Both square to zero,
+since the only contribution needing cancellation is
+$\beta J'+J'\beta=0$. The nonzero mixed anticommutators are
+\[
+ N_0T+TN_0=\beta L+L\beta=A_1D_0+A_3D_2 .
+\]
+Hence $E(-2W)F(W)+F(W)E(-2W)=0$ over the integers. The mixed
+rank is nevertheless two per table. Take the four tables at bases
+$0,1$ and the free origin as before. This realizes the stronger
+algebraic compatibility while leaving $\rho=8$. A geometric upper
+bound requires further input.
+\newpage
+\section{A Khovanov rank consequence at span three}\label{rankgap}
+
+\begin{theorem}
+Under the marked hypothesis of Section~\ref{input}, a nontrivial Jones
+unit with $J=3$ satisfies
+\[
+               h\ge R+8\ge23 .
+\]
+If the extra dimension of Theorem~\ref{rank} has even Alexander
+parity, the last bound improves to $25$.
+\end{theorem}
+
+\begin{proof}
+Return to the four rows in Section~\ref{mixed}. Use $P,Q$ for the
+polynomials of the constant block ranks, indexed by source level.
+By subadditivity of rank on the two compositions,
+\[
+       3\le \rho\le P(1)+Q(1)=(h-R)/2 .
+\]
+Suppose $P(1)+Q(1)=3$. Equality requires both products in every
+square to have their largest ranks allowed by the constant factors.
+Thus $u\ge Q$ and $v\ge z^{-1}P$ coefficientwise. The two middle
+population equations become
+\[
+ Z_B=(u-Q)+b+m+Y_B,\qquad
+ Z_C=(v-z^{-1}P)+za+m+Y_C.
+\]
+Every summand is nonnegative. Subtract $z^2$ times row $A$ from $D$
+to eliminate the long Bar--Natan pairs. The result is
+\begin{align*}
+ (1-z^2)X&=(z^{-1}+z^2)(P-Q)+E,\\
+ E&=(v-z^{-1}P)+zb-z^2(u-Q+a)+Y_D-z^2Y_A-Z_D+z^2Z_A .
+\end{align*}
+The middle equations bound $\|E\|_1$ by the total size of the two
+singletons, namely two. Hence $\|(1-z^2)X\|_1\le 2\cdot3+2=8$.
+
+Read $x_d$ separately on each parity. Each sequence starts and ends at
+zero and attains at least two by Theorem~\ref{rank} and its proof.
+Its total variation is at least four. Equality is forced throughout.
+There is no cancellation, and on each parity there are exactly two
+unit rises followed by two unit falls, counting multiplicities.
+
+Each of the three constant pairs contributes one jump of its sign to
+each parity. One sign must occur twice. These two pairs therefore give
+all rises on both parities, or all falls. Their levels $d,d'$ have
+opposite parity. Indeed the middle Euler sums give
+$Q(-1)=\one_{j_B=0}-Z_B(-1)$ and $-P(-1)=\one_{j_C=0}-Z_C(-1)$,
+both of absolute value at most one since $Z$ has even $i$.
+
+Their jump positions are $d-1,d+2$ and $d'-1,d'+2$.
+On one parity the separation is $|d-d'|+3\ge4$. Between the two
+rises, or between the two falls, at least two distinct coefficients of
+$X$ must equal one. Theorem~\ref{rank}'s parity calculation allows at
+most one odd coefficient in total. This contradiction proves the claim.
+\end{proof}
+\end{document}

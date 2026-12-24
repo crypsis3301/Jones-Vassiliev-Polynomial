@@ -1,0 +1,11 @@
+{
+  "goal": "visible",
+  "facts": ["euler", "short", "descent"],
+  "candidates": ["loss", "tilt", "model", "caps"],
+  "rules": [
+    {"if": ["loss", "tilt"], "then": "small"},
+    {"if": ["euler", "small", "short"], "then": "visible"},
+    {"if": ["model", "caps"], "then": "exposed"},
+    {"if": ["euler", "descent", "exposed"], "then": "visible"}
+  ]
+}

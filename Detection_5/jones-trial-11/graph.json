@@ -1,0 +1,11 @@
+{
+  "goal": "detect",
+  "facts": ["two_fillings", "marked_split", "growth_tests"],
+  "candidates": ["binary_disk", "coverage", "tight", "finite", "hit_coverage"],
+  "rules": [
+    {"if": ["two_fillings", "marked_split", "binary_disk"], "then": "cheap_exclusion"},
+    {"if": ["coverage", "cheap_exclusion", "tight"], "then": "detect"},
+    {"if": ["coverage", "cheap_exclusion", "finite", "growth_tests"], "then": "detect"},
+    {"if": ["hit_coverage", "finite", "growth_tests"], "then": "detect"}
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "goal": "visible",
+  "status": "conditional",
+  "routes": [
+    {
+      "missing": [
+        "caps",
+        "model"
+      ],
+      "cost": 2
+    },
+    {
+      "missing": [
+        "loss",
+        "tilt"
+      ],
+      "cost": 2
+    }
+  ],
+  "profile": {
+    "total": 16,
+    "unresolved": 9,
+    "newly_sufficient_if_proved": {
+      "caps": 3,
+      "loss": 3,
+      "model": 3,
+      "tilt": 3
+    }
+  },
+  "common_to_all_routes": []
+}

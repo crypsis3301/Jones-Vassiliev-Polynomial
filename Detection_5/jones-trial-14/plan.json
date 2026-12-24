@@ -1,0 +1,33 @@
+{
+  "goal": "detection",
+  "status": "conditional",
+  "routes": [
+    {
+      "missing": [
+        "caps",
+        "model"
+      ],
+      "cost": 2
+    },
+    {
+      "missing": [
+        "balance",
+        "breadth",
+        "transfer"
+      ],
+      "cost": 3
+    }
+  ],
+  "profile": {
+    "total": 32,
+    "unresolved": 21,
+    "newly_sufficient_if_proved": {
+      "balance": 3,
+      "breadth": 3,
+      "caps": 7,
+      "model": 7,
+      "transfer": 3
+    }
+  },
+  "common_to_all_routes": []
+}

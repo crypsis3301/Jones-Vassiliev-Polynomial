@@ -1,0 +1,20 @@
+Passed 500 graph and profile comparisons, cycle checks and rational entropy checks.
+Planner replay passed.
+Running general_check.py
+409088 signed offset profiles, 86 passing the two scalar equalities
+Running three_check.py
+Three-level controls: 18. Extended controls: 2340. All passed.
+Running strip_check.py
+Small-box literal matching witnesses: 14
+Reconstructed four-row populations: 82505 rejected: 12249
+Running models_check.py
+Five-row synthetic checks 1154 largest h 37001
+Whitehead-double profile h 17
+Running rho_check.py
+Sharp table passed
+Passed 650 dimension/rank tuples
+Running powers_check.py
+60 truncation checks passed
+Running bridge_check.py
+Passed integral identities and cancellations. Four copies give t = rho = 8.
+All Trial 14 finite checks passed.

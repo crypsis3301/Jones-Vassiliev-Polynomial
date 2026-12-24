@@ -1,0 +1,11 @@
+{
+  "goal": "detection",
+  "facts": ["prime", "strip_implication", "descent"],
+  "candidates": ["transfer", "breadth", "balance", "model", "caps"],
+  "rules": [
+    {"if": ["strip_implication", "transfer", "balance"], "then": "wide"},
+    {"if": ["prime", "breadth", "wide"], "then": "detection"},
+    {"if": ["model", "caps"], "then": "exposure"},
+    {"if": ["descent", "exposure"], "then": "detection"}
+  ]
+}

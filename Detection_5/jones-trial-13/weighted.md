@@ -1,0 +1,21 @@
+# Exponential size on a random occupied row
+
+Supplement to [powers](powers.md). Fix a classical knot $K$, take $L=K\#\bar K$ and let $J_n$ be the half-quantum degree of a uniform generator of a homogeneous basis of the reduced mod-two Khovanov homology of $L^{\#n}$. The coefficient at this degree is $C_{n,J_n}$ of $Q^n$, with $Q(t)=V_K(t)V_K(t^{-1})$. Put $A=\max_{|t|=1}|V_K(t)|^2$. If $V_K\ne1$, $A\ge3$ since the constant coefficient of $Q$ is the squared coefficient norm and a nonmonomial knot polynomial has value one at one. Here $g$ denotes the gcd of exponents occurring in $Q$ and $G$ the gcd of differences between occupied half-quantum degrees of $K$. Then $G\mid g$ since exponents in $Q$ are differences of occupied grades. We require no equality between the gcd for $Q$ and the gcd for $V_K$.
+
+For $V_K\ne1$, with probability $1-O_K(n^{-\eta})$ for some $\eta>0$,
+$$
+ \text{either }g\nmid J_n\ \text{and } C_{n,J_n}=0,\qquad
+ \text{or }g\mid J_n\ \text{and }
+ A^n\exp(-O_K(n^{7/12}\log n))\le |C_{n,J_n}|\le A^n.
+$$
+The second alternative has limiting probability $G/g$. In particular the $n$th root of the absolute coefficient converges in law to a mixture at zero and $A$, of masses $1-G/g,G/g$.
+
+Indeed $J_n$ sums $n$ independent copies of $X-X'$ for $X,X'$ independent half-quantum grades of $K$ drawn with rank multiplicities. The one-step characteristic function is nonnegative and equal to one only at multiples of $2\pi/G$ with quadratic decay there. Fourier inversion gives a uniform $O_K(n^{-1/2})$ point bound. The finite Fourier sum modulo $g$ gives probability $G/g$ of divisibility up to an exponentially small error. Use the exponent $\epsilon$ from the coefficient theorem, setting $\epsilon=1/3$ in the one-root case. By the variance bound, $|J_n|>n^{1/2+\epsilon/4}$ costs $O_K(n^{-\epsilon/2})$.
+
+Use the proof of [powers](powers.md) for the integer polynomial $P$ obtained from $Q$ by compressing exponents by $g$ and translating the least to zero. Keep its original scalar. The central index in $P^n$ is $N=nD/2$. Its coefficient is the circle mean of $|V|^{2n}$, between $A^n/(nD+1)$ and $A^n$ by the following observation. Since $Q^n$ is nonnegative on the circle, each Fourier coefficient is bounded in magnitude by the constant term. There are at most $nD+1$ terms, and their sum with phases at a maximizing point is $A^n$.
+
+Let $d$ be the number of distinct roots of $P$. For $d\ge2$ use the proof for offset patterns, now inside the interval of length $B=2\lceil n^{1/2+\epsilon/4}\rceil+1$ about $N$. Set $\delta=2^{2-d}$, $H=\lfloor B^{1/(d+\delta)}\rfloor$. A nonexceptional independent pattern of $d$ offsets has invertible coordinate matrix at its actual start. The inverse entries are bounded by $\exp(O_K(H\log n))$. To see this use integral $R,S$ by clearing fixed denominators in the squarefree part and $S$. The matrix multiplied by the common forward denominator is integral with entries at most $(C_K n)^{O_K(H)}$ by the forward recurrence. Its nonzero determinant has absolute value at least one, and the adjugate gives the stated bound. From $d$ initial coefficients at the pattern start, the recurrence propagates forward or backward to $N$ in at most $B+d$ steps at cost $(C_K n)^{O_K(B)}$ since $r_0 j$ and $r_d(j-d-nD)$ are nonzero in the interior. Thus the maximum on the pattern must be at least $A^n\exp(-C_K' B\log n)$ for some fixed constant. If $d=1$ the one-step recurrence alone suffices.
+
+Apply the exceptional-start deletion and proper-subspace counting argument to coefficients smaller than this threshold in the interval. The bound becomes $O_K(B^{1-\epsilon})$, $\epsilon=\delta/(d+\delta)$. Multiply the count by the point bound to get $O_K(n^{-\epsilon/4})$. Since $1/2+\epsilon/4\le 7/12$, the amplitude estimate implies the one claimed. In the one-root case there are no exceptional points.
+
+For a nontrivial unit the only visible row is zero with coefficient one, and the same point bound makes its mass $O_K(n^{-1/2})$. The unknot has just row zero with mass one. In particular an estimate requiring only $\Pr(C_{n,J_n}\ne0)$ to decay strictly slower than $n^{-1/2}$ on some subsequence for each fixed knot would settle detection. Nothing here provides that missing lower bound for all knots.

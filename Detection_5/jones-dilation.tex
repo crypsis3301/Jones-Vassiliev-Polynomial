@@ -1,0 +1,288 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=25mm,top=24mm,bottom=24mm,headheight=15pt,headsep=9mm,footskip=12mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,amssymb,mathpazo,microtype,tikz,fancyhdr,titlesec}
+\usepackage[colorlinks=true]{hyperref}
+\definecolor{ink}{HTML}{142D40}
+\definecolor{sea}{HTML}{056660}
+\definecolor{pale}{HTML}{EAF4F1}
+\definecolor{slate}{HTML}{456074}
+\hypersetup{linkcolor=sea,urlcolor=sea,citecolor=sea,pdftitle={Counting Jones units by crossing number}}
+\newcommand{\labeltext}[1]{\textsf{\bfseries\footnotesize\color{sea}#1}}
+\newcommand{\lead}[1]{\par\medskip\noindent{\color{sea}\bfseries #1}\enspace}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Kh}{\widetilde{\mathrm{Kh}}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\newcommand{\repo}[2]{\href{https://github.com/crypsis3301/Jones-Vassiliev-Polynomial/blob/dcdfcce1e3889396c889ecd871b7abbe9cff4740/#1}{#2}}
+\newtheoremstyle{main}{6pt}{6pt}{\itshape}{}{\color{sea}\bfseries}{.}{.5em}{}
+\theoremstyle{main}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\titleformat{\section}{\large\bfseries\color{ink}}{\color{sea}\thesection}{.7em}{}
+\titlespacing*{\section}{0pt}{0pt}{9pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\labeltext{JONES UNITS}}\fancyhead[R]{\small\sffamily\color{slate}Counting by crossing number}
+\fancyfoot[L]{\footnotesize\sffamily\color{slate}Research draft\quad/\quad Trial 11\quad/\quad 24 December 2026}
+\fancyfoot[R]{\bfseries\color{sea}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parindent}{1.2em}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\linespread{1.065}
+\renewcommand{\arraystretch}{1.08}
+\begin{document}\color{ink}
+
+
+\phantomsection\pdfbookmark[1]{Counting Jones units}{opening}
+\noindent\labeltext{KNOT THEORY\quad / \quad RESEARCH DRAFT}
+\par\vspace{4mm}
+{\noindent\fontsize{24}{28}\selectfont\bfseries Counting Jones units by\\crossing number\par}
+\vspace{4mm}
+\noindent Call a classical knot $K$ in $S^3$ a \emph{unit} if its normalized
+ordinary Jones polynomial satisfies $V_K(t)=1$. Let $B_N$ count the
+unoriented unit types of crossing number at most $N$. Include the unknot
+$U$ and count a mirror separately when it is a different type.
+
+Suppose a nontrivial unit $P$ has a diagram with $a$ crossings.
+Connected sum gives a diagram of $P^{\#m}$ with $ma$ crossings.
+Its Jones polynomial is still one. Its Seifert genus is $mG(P)$, so
+the powers are distinct and $B_N\ge 1+\lfloor N/a\rfloor$.
+How much of this growth comes from taking powers, and how much from
+having different primes? The count at two scales distinguishes them.
+
+\begin{theorem}\label{dilate}
+Let $q$ count the \emph{oriented} nontrivial prime unit types. For every
+fixed real $\lambda>1$,
+\[
+ \lim_{N\to\infty}\frac{B_{\lambda N}}{B_N}
+ =\lim_{\min(N,g)\to\infty}\frac{B(\lambda N,\lambda g)}{B(N,g)}
+ =\begin{cases}\lambda^q & q<\infty,\\
+                +\infty & q=\infty .
+   \end{cases}
+\]
+Here $B(N,g)$ counts the same types subject to the existence of one
+diagram with at most $N$ crossings and Seifert algorithm genus at most
+$g$. Real bounds are rounded down. The budgets may diverge at any
+relative rates.
+\end{theorem}
+
+\medskip
+\noindent\colorbox{pale}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\smallskip
+\hspace{.02\linewidth}\begin{minipage}{.95\linewidth}
+\textbf{\color{sea}The threshold for detection.}
+The unknot is the only unit if and only if
+\[
+                      \liminf_{N\to\infty} B_{2N}/B_N<2.
+\]
+One oriented prime exception gives limiting ratio exactly two.
+The strict upper bound remains open.
+\end{minipage}\par\smallskip}}
+
+\medskip
+\noindent Section~\ref{finite} proves the threshold directly by addition.
+The full theorem requires control even when $\lambda$ is very close
+to one. We use compact convex sets for finite prime support and a
+projection onto arbitrarily many prime coordinates otherwise.
+A final corollary gives the limiting distribution of the crossing
+number among the units themselves.
+
+\newpage
+\section{The finite doubling inequality}\label{finite}
+
+Write $c(D)$ for crossings, $s(D)$ for Seifert circles and
+$h(D)=(c(D)-s(D)+1)/2$ for the diagram genus.
+For two oriented diagrams one may join arcs on their exterior faces
+without adding crossings. Two Seifert circles become one. Thus both
+$c$ and $h$ add on these particular diagrams. No assumption of
+additivity of the \emph{minimal} crossing number will be needed.
+
+\lead{Coordinates.}
+The Jones polynomial multiplies under connected sum. The span of a
+product of nonzero Laurent polynomials is the sum of their spans.
+Since $V_K(1)=1$ and $V_K'(1)=0$, a monomial knot polynomial is one.
+A knot is therefore a unit precisely when each of its prime factors is
+a unit. By the prime decomposition theorem for oriented knots, the
+oriented units are parametrized by finite-support vectors $v$ of
+nonnegative multiplicities. Simultaneous reversal acts by a permutation
+$\sigma$ of the coordinates. Forgetting orientation takes its orbits.
+See \href{https://arxiv.org/abs/1411.2527}{\emph{An Enhanced Decomposition
+Theorem for Knots with Symmetry Information}} for the role of symmetry.
+For a diagram of the knot $K(v)$, genus additivity gives
+\[
+          \|v\|_1\le G(K(v))\le h(D)\le c(D)/2 .
+\]
+In particular $B_N=B(N,N)$. We use the same conventions as
+\repo{Detection_4/01-counts.tex}{\emph{Counting the possible exceptions}, Section 1}.
+
+\lead{Choosing representatives.}
+Order the prime coordinates once and take the lexicographically larger
+of $v,\sigma v$ from each orbit. The convention survives addition by
+translation invariance of the order. Let $S$ be the representatives
+admissible at $(N,g)$ and $m=|S|$. Each sum of two representatives
+therefore gives a distinct unoriented type for each distinct sum vector.
+Writing the elements in increasing order as $v_1,\ldots,v_m$, we have
+\[
+  2v_1<v_1+v_2<\cdots<v_1+v_m<v_2+v_m<\cdots<2v_m
+\]
+when $m>1$, with the evident single term for $m=1$. Consequently
+\[
+                  B(2N,2g)\ge |S+S|\ge 2B(N,g)-1 .
+\]
+If detection fails then $B_N\to\infty$ by the powers on page one.
+The last inequality forces $\liminf B_{2N}/B_N\ge2$. Conversely, if
+detection holds the ratio is identically one. This proves the threshold
+even before computing the limit.
+
+\newpage
+\section{How the two budgets enter}\label{body}
+
+Let $A(N,g)$ be the set of all admissible oriented vectors.
+Along any sequence of budgets with $L=\min(N,g)\to\infty$, take a
+subsequence on which $N/L\to a$ and $g/L\to b$ in $[1,\infty]$.
+At least one limit is one. For any diagram of a nonzero vector set
+\[
+       p(D)=\max\{c(D)/a,h(D)/b\},\qquad 1/\infty=0 .
+\]
+Then $p(D)\ge\|v\|_1$. Two observations will be used repeatedly.
+
+\lead{Upper estimate.}
+For fixed $\alpha>0$, a diagram allowed at $(\alpha N,\alpha g)$ has
+$p(D)\le(\alpha+o(1))L$ uniformly. Each finite ratio tends to its
+prescribed limit and an infinite ratio contributes zero.
+
+\lead{Realizing sums.}
+Take a fixed finite list of diagrams of nonzero vectors. Sums of copies with total $p$
+at most $(\alpha-\epsilon)L$ for fixed $0<\epsilon<\alpha$ fit those
+budgets eventually, even with bounded additional costs. For example,
+if $a$ is finite the crossings cost at most
+$a(\alpha-\epsilon)L+O(1)\le\alpha N$. If $a$ is infinite the fixed
+list costs $O(L)=o(N)$ crossings. The same reasoning applies to genus.
+
+\lead{Finitely many primes.}
+Suppose $0<q<\infty$. Form the compact convex set
+\[
+ H=\overline{\operatorname{conv}}\bigl(\{0\}\cup
+    \{v/p(D):v\ne0,\ D\text{ a diagram of } K(v)\}\bigr).
+\]
+It lies in the unit simplex and meets every axis away from zero.
+The upper estimate places $A(\alpha N,\alpha g)$ in
+$(\alpha+o(1))LH$. Conversely take a finite full-dimensional hull
+$P$ of zero and points $v_i/p_i$ used above. Every lattice point
+in $(\alpha-\epsilon)LP$ is a sum $\sum r_i v_i$ with $r_i\ge0$ and
+$\sum r_ip_i\le(\alpha-\epsilon)L$. Use $\lfloor r_i\rfloor$ copies
+of the chosen diagrams. The remainder is integral, nonnegative and
+bounded coordinatewise by $\sum v_i$, so fixed prime diagrams pay
+bounded costs. The preceding observation applies.
+
+Lattice Riemann sums now give $|A(\alpha N,\alpha g)|\sim
+\alpha^q L^q\operatorname{vol}H$. Indeed finite hulls exhaust the
+interior by approximating the vertices of a small surrounding simplex,
+the boundary has measure zero, and $\epsilon$ can decrease to zero.
+If $\sigma$ acts nontrivially its fixed vectors lie on a coordinate
+equality hyperplane and number $O(L^{q-1})$. Thus the leading constant
+is halved on taking orbits precisely in this case. Taking the ratio
+for $\alpha=\lambda,1$ cancels it. For $q=0$ the count is one.
+
+\newpage
+\section{Infinitely many primes and a small increase in cost}\label{many}
+
+Fix $q=\infty$. Counting sums of a chosen finite set of primes gives a
+large lower bound for the numerator, but the denominator may itself be
+very large. We must enlarge the set of \emph{all} admissible vectors.
+
+On the same subsequence of budget ratios, project onto $d$ chosen
+prime coordinates by $\pi$. Let $K$ be the closed convex hull of
+zero and all the projected vectors $\pi v/p(D)$. The set is compact
+and has interior. Put
+\[
+          M=\max_{x_1,\ldots,x_d\in K}|\det(x_1,\ldots,x_d)|.
+\]
+By multilinearity the supremum over the generating points is the
+same, since convex combinations cannot increase the maximum and
+the determinant is continuous. Choose diagrams with \emph{full}
+vectors $w_i$ and costs $p_i$ such that
+\[
+ T=(\pi w_1,\ldots,\pi w_d),\qquad
+ D_*=\frac{|\det T|}{\prod_i p_i}\ge M/2>0 .
+\]
+The remaining coordinates of the $w_i$ will be retained in every sum.
+
+\lead{Volume.}
+For $X$ uniform on $K$, put $Q=\mathbb E[XX^{\mathsf T}]$, positive
+definite since $K$ has interior. For independent columns with this law,
+expanding the squared determinant gives $d!\det Q\le M^2$.
+Indeed, for each permutation in the first determinant, summation over
+the permutation in the second gives $\det Q$ by independence.
+As $\mathbb E[X^{\mathsf T}Q^{-1}X]=d$, Jensen's inequality gives
+\[
+ e^{-d/2}\operatorname{vol}K\le
+ \int_K e^{-x^{\mathsf T}Q^{-1}x/2}\,dx
+ \le (2\pi)^{d/2}\sqrt{\det Q}.
+\]
+Thus $\operatorname{vol}K\le 2(2\pi e)^{d/2}D_*/\sqrt{d!}$.
+
+\lead{A uniform bound in each coset.}
+Partition $A(N,g)$ by cosets of the integer subgroup generated by the
+full $w_i$. In each occupied coset choose a base vector $u$. The members
+are uniquely $u+\sum z_iw_i$, $z\in F\subset\mathbb Z^d$, by invertibility
+of $T$. With $C=[0,1)^d$ we have
+$T(F+C)\subset (1+o(1))LK-\pi u+TC$.
+After division by $L$ the bounded thickening shrinks to zero, independently
+of the translation. Since $\operatorname{vol}(F+C)=|F|$, comparison of
+volumes with the preceding bound gives, uniformly in all occupied cosets,
+\begin{equation}\label{size}
+       |F|\prod_i p_i\le(1+o(1)) L^d\,
+                         \frac{2(2\pi e)^{d/2}}{\sqrt{d!}}.
+\end{equation}
+
+\newpage
+\section{Growing every coset and reading the distribution}
+
+Choose $0<\delta<\lambda-1$. In each coset we can extend $F$ by
+adding any of $0,e_i,\ldots,\lfloor\delta L/p_i\rfloor e_i$ for a
+chosen coordinate $i$. The added diagram costs fit the extra budgets
+by Section~\ref{body} with $\alpha=\lambda-1$. On each occupied line in
+direction $i$ extend the largest coordinate. This gives at least
+$\lfloor\delta L/p_i\rfloor\,|\pi_{\widehat i}F|$ new points, where
+$\pi_{\widehat i}$ deletes coordinate $i$.
+
+The projection inequality $\prod_i|\pi_{\widehat i}F|\ge |F|^{d-1}$
+follows by taking a uniform random vector $Z$ on $F$. Expand the
+entropy of each projection in coordinate order. Conditioning on
+\emph{all} preceding coordinates can only decrease the conditional
+entropies. Each coordinate occurs $d-1$ times, so the sum is at least
+$(d-1)H(Z)=(d-1)\log |F|$. Each entropy is at most the logarithm of
+its support size, proving the inequality.
+
+Choose the best coordinate in each coset. The geometric mean of the
+gains, divided by $|F|$, and~\eqref{size} give a relative increase of
+at least
+\[
+ (1-o(1))\frac{\delta L}{(|F|\prod_i p_i)^{1/d}}
+ \ \ge\ (1-o(1))\frac{\delta(d!)^{1/(2d)}}{2^{1/d}\sqrt{2\pi e}} .
+\]
+All new vectors stay in their original cosets. Sum these bounds, then
+lose at most a factor of two for reversal. Take $L\to\infty$ for each
+fixed $d$, then $d\to\infty$. The lower bound diverges. Every sequence
+of budgets has a subsequence with convergent ratios as in
+Section~\ref{body}. Applying this to any subsequence violating the asserted
+limit proves Theorem~\ref{dilate} in all cases.\hfill$\square$
+
+\lead{A second exact threshold.}
+Sample uniformly among the $B_N$ types and write $X_N=c(K)/N$ for
+normalized minimal crossing number. For $0<x<1$, apply the theorem to
+the real budget $xN$ with multiplier $1/x$. This gives
+\[
+ \Pr(X_N\le x)=\frac{B_{xN}}{B_N}\longrightarrow
+ \begin{cases}x^q&q<\infty,\\0&q=\infty.\end{cases}
+ \qquad
+ \mathbb E X_N\longrightarrow
+ \begin{cases}q/(q+1)&q<\infty,\\1&q=\infty.\end{cases}
+\]
+The mean follows by integrating the survival probability and bounded
+convergence. Hence $\liminf\mathbb E X_N<1/2$ is also equivalent to
+detection. An estimate on the fraction of units among \emph{all} knots
+has a different denominator and leaves both strict bounds open.
+\end{document}

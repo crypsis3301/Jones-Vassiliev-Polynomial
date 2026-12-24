@@ -1,0 +1,31 @@
+{
+  "goal": "detect",
+  "status": "conditional",
+  "routes": [
+    {
+      "missing": [
+        "budget",
+        "model"
+      ],
+      "cost": 2
+    },
+    {
+      "missing": [
+        "hall",
+        "parity"
+      ],
+      "cost": 2
+    }
+  ],
+  "profile": {
+    "total": 16,
+    "unresolved": 9,
+    "newly_sufficient_if_proved": {
+      "budget": 3,
+      "hall": 3,
+      "model": 3,
+      "parity": 3
+    }
+  },
+  "common_to_all_routes": []
+}

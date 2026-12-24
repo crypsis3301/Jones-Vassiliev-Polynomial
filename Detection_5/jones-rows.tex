@@ -1,0 +1,667 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=24mm,bottom=24mm,headheight=15pt,headsep=9mm,footskip=12mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,amssymb,mathpazo,microtype,tikz,fancyhdr,titlesec}
+\usepackage[colorlinks=true]{hyperref}
+\definecolor{ink}{HTML}{142D40}
+\definecolor{sea}{HTML}{056660}
+\definecolor{pale}{HTML}{EAF4F1}
+\definecolor{slate}{HTML}{456074}
+\hypersetup{linkcolor=sea,urlcolor=sea,citecolor=sea,pdftitle={Which Khovanov degrees survive in the Jones polynomial?}}
+\newcommand{\labeltext}[1]{\textsf{\bfseries\footnotesize\color{sea}#1}}
+\newcommand{\lead}[1]{\par\medskip\noindent{\color{sea}\bfseries #1}\enspace}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Kh}{\widetilde{\mathrm{Kh}}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\newcommand{\repo}[2]{\href{https://github.com/crypsis3301/Jones-Vassiliev-Polynomial/blob/dcdfcce1e3889396c889ecd871b7abbe9cff4740/#1}{#2}}
+\newtheoremstyle{main}{6pt}{6pt}{\itshape}{}{\color{sea}\bfseries}{.}{.5em}{}
+\theoremstyle{main}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\titleformat{\section}{\large\bfseries\color{ink}}{\color{sea}\thesection}{.7em}{}
+\titlespacing*{\section}{0pt}{0pt}{9pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\labeltext{JONES UNITS}}\fancyhead[R]{\small\sffamily\color{slate}Quantum degrees and connected powers}
+\fancyfoot[L]{\footnotesize\sffamily\color{slate}Research draft\quad/\quad Trial 13\quad/\quad 24 December 2026}
+\fancyfoot[R]{\bfseries\color{sea}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parindent}{1.2em}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\begin{document}\color{ink}
+
+\phantomsection\pdfbookmark[1]{Visible quantum degrees}{opening}
+\noindent\labeltext{KNOT THEORY\quad / \quad RESEARCH DRAFT}
+\par\vspace{4mm}
+{\noindent\fontsize{24}{28}\selectfont\bfseries Which Khovanov degrees survive\\in the Jones polynomial?\par}
+\vspace{4mm}
+\noindent Fix a classical knot $K$ in $S^3$. Write $V_K(t)$ for the ordinary
+Jones polynomial with $V_U=1$. Use half the usual quantum grading for
+reduced Khovanov homology over $\F$. Our convention is
+\[
+ h_{ij}(K)=\dim_{\F}\Kh^{i,2j}(K),\qquad
+ H_j=\sum_i h_{ij},\qquad [t^j]V_K=\sum_i(-1)^i h_{ij}.
+\]
+A row $j$ is \emph{occupied} if $H_j>0$ and \emph{visible} if its
+Jones coefficient is nonzero. For instance, a row with one class in
+each of cohomological degrees zero and one is occupied but invisible.
+Section 7 gives a knot with precisely this behavior at a diagram boundary.
+
+\lead{The question.}
+If some $j\ne0$ is occupied, must some $j'\ne0$ be visible?
+This is equivalent to Jones unknot detection. We do not resolve it.
+We establish a quantitative alternative for every fixed knot.
+
+\medskip\noindent\setlength{\fboxsep}{9pt}%
+\colorbox{pale}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+Let $L=K\#\overline K$ and $L_n=L^{\#n}$. Draw a basis element of
+reduced homology uniformly from a homogeneous basis for $L_n$.
+Let $p_n(K)$ be the probability that its row is visible. Then
+\[
+\begin{array}{ll}
+ K=U &p_n=1,\\
+ V_K\ne1 &p_n\longrightarrow G/g>0,\\
+ K\ne U,\quad V_K=1 &p_n\sim G/\sqrt{4\pi n\,\operatorname{Var} X}.
+\end{array}
+\]
+Here $X$ is the row of a random basis element for $K$, $G$ is the
+gcd of differences between its occupied rows, and $g$ in the second
+line is the gcd of the exponents of $V_K(t)V_K(t^{-1})$.}}
+
+\lead{Where the proof gains information.}
+For a nonunit ($V_K\ne1$) we prove that almost every row on the permitted lattice
+near the center carries an exponentially large coefficient.
+The proof uses a uniform estimate for missing coefficients of powers
+of a fixed polynomial. The estimate allows complex coefficients,
+repeated roots and ratios of roots that are roots of unity.
+
+\lead{Where cancellation persists.}
+The example in Sections 6 and 7 has constant Jones coefficient one
+in every connected power. Its central homology grows exponentially
+and whole intervals of occupied rows at both ends remain invisible.
+Sections 8--10 give stronger restrictions on small spans under
+explicit knot Floer hypotheses. Neither argument excludes cancellation everywhere
+outside zero.
+
+\medskip\noindent\labeltext{AN EXAMPLE OF THE COEFFICIENT ESTIMATE}\par\smallskip
+\noindent The dots mark the possible exponents of $(1+z^2-z^5)^n$.
+A filled dot means a nonzero coefficient. Some gaps persist at the ends.
+\begin{center}
+\begin{tikzpicture}[x=.278cm,y=.47cm]
+\foreach \n/\y/\holes in {1/3/{1,3,4},2/2/{1,3,6,8,9},4/1/{1,3,13,16,18,19},8/0/{1,3,33,36,38,39}}{
+ \node[anchor=east] at (-.8,\y) {\small $n=\n$};
+ \pgfmathtruncatemacro{\nn}{5*\n}
+ \foreach \k in {0,...,\nn}{\fill[sea] (\k,\y) circle(1.65pt);}
+ \foreach \k in \holes{\filldraw[fill=white,draw=slate,line width=.4pt] (\k,\y) circle(1.65pt);}
+}
+\end{tikzpicture}
+\end{center}
+
+\newpage
+\section{From one knot to a polynomial recurrence}
+
+We use two standard features of the reduced cube. Connected sum
+tensors the complexes over $\F$, since gluing the marked circles
+with the reduced label leaves the same local saddle maps. Mirroring
+dualizes and reverses both gradings. Thus ranks convolve without
+signs and Euler coefficients convolve with their signs.
+
+\lead{Why the question is equivalent to detection.}
+If homology occupies only one row, the reduced Bar--Natan deformation
+leaves its dimension unchanged. Indeed the added terms raise quantum
+degree and so no higher differential can act. The deformed dimension
+is one. To see it directly in characteristic two use $X^2=X$ in the
+Frobenius algebra, with idempotents $X,1+X$ splitting diagonally,
+and mark $X$. In the original basis this adds $1\otimes1$ to
+$\Delta(1)$ and changes $X^2=0$ to $X^2=X$. Both changes raise
+quantum degree by two. Decompose by colors on arcs. A monochromatic
+crossing gives a contractible cube direction. At any other compatible
+crossing the colors switch along each passing strand, determining one
+smoothing. The mark fixes a unique such coloring since the knot
+passes through its crossings an even number of times.
+
+Rank one over $\F$ implies rational rank one by universal coefficients
+and Euler characteristic at one. This detects the unknot by
+\href{https://arxiv.org/abs/1005.4346}{Kronheimer and Mrowka}.
+Thus every nontrivial knot occupies at least two rows. Also a monomial
+Jones polynomial equals one by $V_K(1)=1$ and $V_K'(1)=0$.
+
+\begin{theorem}\label{poly}
+Let $P(z)$ be a complex polynomial of degree $D>0$, with nonzero
+constant coefficient and gcd one among its exponents. Suppose $P$
+has $d$ distinct roots. Set
+\[
+ \epsilon=\frac{1}{1+d\,2^{d-2}}\quad(d\ge2),\qquad
+ \epsilon=\tfrac13\quad(d=1).
+\]
+In every interval of $B$ consecutive indices inside $[0,nD]$, at most
+$O_P(B^{1-\epsilon})$ coefficients of $P^n$ vanish, uniformly in $n,B$.
+\end{theorem}
+
+\lead{A recurrence of order $d$.}
+For the distinct roots $a_i$ put
+\[
+ R(z)=\prod_i(z-a_i)=\sum_{\ell=0}^d r_\ell z^\ell,\qquad
+ S(z)=zR(z)P'(z)/P(z)=\sum_{\ell=0}^d s_\ell z^\ell .
+\]
+The logarithmic derivative shows $S$ is polynomial, $s_0=0$ and
+$s_d=D r_d$. With $c_j=[z^j]P^n$ and zero extension, differentiation gives
+\begin{equation}\label{rec}
+ \sum_{\ell=0}^d \bigl(r_\ell(j-\ell)-ns_\ell\bigr)c_{j-\ell}=0 .
+\end{equation}
+This already forbids $d$ consecutive zeros by forward propagation
+to $c_{nD}$. For a related derivative argument see
+\href{https://www.math.utoronto.ca/swastik/sqrt-poly.pdf}{Kedlaya and Kopparty, Section 2.1}.
+We must also control scattered zeros.
+
+\newpage
+\section{Why arbitrary progressions span}
+
+\lead{A fixed block of nonzero coefficients.}
+Temporarily divide $P$ by $P(0)$ and write $P-1=z^m U(z)$ with
+$U(0)\ne0$. In each residue class modulo $m$, some $\ell\ge0$
+in that class has $[z^\ell]U^b\ne0$ for at least one integer $b\ge0$.
+Otherwise the projection of all powers onto this class would vanish.
+The projection is a nontrivial weighted sum of the powers of
+$U(\zeta z)$ over the $m$th roots of unity. These functions are
+distinct by the exponent gcd, contradicting the Vandermonde
+determinant over $\mathbb C(z)$.
+
+After division by $U(0)^b$ this coefficient is a nonzero polynomial
+in $b$. For every sufficiently large $k$ in the chosen class take
+$b=(k-\ell)/m$. Then $[z^k](P-1)^b\ne0$. Hence
+\[
+ [z^k]P^n=\sum_{b\ge0}\binom nb[z^k](P-1)^b
+\]
+is a nonzero polynomial in $n$, by independence of the binomial
+polynomials. Choose $d$ consecutive such $k$. For all sufficiently
+large $n$ they are simultaneously present. Undo the scalar normalization.
+
+\lead{Solutions over a function field.}
+Fix one such $n$. Introduce the following vectors in $\mathbb C(x)^d$
+for all integral offsets $h$.
+\[
+ v_h(i)=\sum_{k=0}^{nD}\frac{c_k\,a_i^{k-h}}{k-h-x}.
+\]
+They satisfy \eqref{rec} with $j=x+h$ and $c_{j-\ell}$ replaced by
+$v_{h-\ell}$. Indeed write $x+h-\ell=k-(k-h-x+\ell)$.
+The terms in which the denominator cancels vanish by $R(a_i)=0$.
+Grouping the remaining fractions by $k+\ell$ gives \eqref{rec}.
+The invertible semilinear map
+$T v(x)=\operatorname{diag}(a_i^{-1})v(x+1)$ sends $v_h$ to $v_{h+1}$.
+
+Every progression $v_{b+pm}$, $m\ge0$, $p>0$, spans this space.
+Otherwise specialize an annihilating functional at a generic
+nonintegral $x=y$ with resulting coefficients $\alpha_i$ not all zero.
+Grouping equal bases gives
+\[
+ 0=\sum_{\lambda}\lambda^m
+ \sum_{i:\,a_i^{-p}=\lambda}\alpha_i
+ \sum_k\frac{c_k\,a_i^{k-b}}{k-b-pm-y}.
+\]
+Each rational multiplier of $\lambda^m$ must vanish identically.
+Clear denominators and apply high powers of the shift minus each
+other base to isolate a given exponential. On its polynomial factor
+each such operator preserves degree and a nonzero leading coefficient.
+Now take residues at the poles indexed by $k$. In each group we get
+$\sum_i\alpha_i a_i^{k-b}=0$ whenever $c_k\ne0$. The consecutive
+block gives a Vandermonde system, forcing every $\alpha_i=0$.
+In particular $v_0,\ldots,v_{d-1}$ form a basis, since the recurrence
+generates all later vectors from them.
+
+\newpage
+\section{Counting the exceptional positions}
+
+Let $W$ be a proper subspace of dimension $s\ge1$ over $\mathbb C(x)$.
+In an interval of $H$ consecutive indices the number of visits $v_h\in W$
+is at most
+\[
+ C_s H^{1-2^{1-s}},
+\]
+with $C_s$ independent of $n$. Indeed, a visited $W$ cannot be invariant
+under $T^p$ for any $p>0$, since it would contain a spanning progression.
+No $v_h$ is zero. A line therefore has at most one visit. In general each
+pair of visits at distance $p$ begins in $W\cap T^{-p}W$, of dimension at
+most $s-1$. For $m$ visits, summing the induction bound gives
+\[
+ \binom m2\le H C_{s-1}H^{1-2^{2-s}} .
+\]
+This proves the asserted estimate.
+
+\lead{Returning to numerical indices.}
+Take $d\le H\le B$. For each pattern $0=h_1<\cdots<h_d<H$
+whose vectors are independent, let $M(x)$ have their coordinates
+as rows in the initial basis. Equation~\eqref{rec} gives these rows
+by forward substitution. Multiplication by
+\[
+ E(x)=\prod_{i=d}^{H-1} r_0(x+i)
+\]
+clears the denominators, with resulting entries of degree at most $H$.
+Indeed at step $i$ one multiplies earlier cleared rows by the
+intervening forward factors and one affine recurrence coefficient.
+Thus $\det(E M)$ is nonzero of degree at most $dH$.
+
+At an integer start $j\ge0$ the denominator never vanishes and
+\[
+ (c_{j+h_1},\ldots,c_{j+h_d})^{\mathsf T}
+    =M(j)(c_j,\ldots,c_{j+d-1})^{\mathsf T}.
+\]
+Unless $j$ is among the at most $dH$ determinant zeros, the left
+side cannot vanish when $j+h_d\le nD$. Otherwise $d$ successive
+coefficients would vanish. Over all patterns at most $O_d(H^d)$
+starting positions are exceptional.
+
+\lead{Finishing Theorem~\ref{poly}.}
+Delete those positions from the set of zeros in the given interval.
+Within each block of length at most $H$ the vectors indexed by the
+remaining zeros lie in a proper subspace. Indeed an independent
+$d$-tuple could be translated by a power of $T$ to start at offset
+zero, forcing its first position to be exceptional. For $d\ge2$ put
+$\delta=2^{2-d}$. Counting blocks now gives
+\[
+ O_d(H^d+B H^{-\delta})=O_d(B^{1-\epsilon})
+ \qquad\text{for }H\asymp B^{1/(d+\delta)}.
+\]
+Bounded $B$ and the finitely many excluded $n$ are absorbed in the
+constant depending on $P$. For $d=1$ the binomial formula has no
+zeros.\hfill$\square$
+
+\newpage
+\section{Large coefficients near the center}
+
+For a nonunit $K$ write $Q(t)=V_K(t)V_K(t^{-1})$,
+$C_{n,j}=[t^j]Q^n$ and $A=\max_{|t|=1}|V_K(t)|^2$.
+The constant term of $Q$ is a sum of integer squares. It is at
+least three, since the coefficients of $V_K$ sum to one and more
+than one is nonzero. In particular $A\ge3$.
+
+Use $g$ as on page one. The exponents of $Q$ are differences of
+occupied rows, so $G\mid g$. Write $Q(t)=t^{-gD/2}P(t^g)$, where
+$P$ is integral, has degree $D$, nonzero constant coefficient and
+exponent gcd one. This uses the spacing of $Q$ itself.
+Let $N=nD/2$. On the circle $Q^n$ is nonnegative. Every Fourier
+coefficient has modulus at most the mean, which occurs at index $N$
+in $P^n$. Evaluating at a maximizing point gives
+\[
+ \frac{A^n}{nD+1}\le C_{n,0}\le A^n .
+\]
+
+\begin{lemma}\label{large}
+Use $\epsilon$ of Theorem~\ref{poly} for $P$. Put
+$B=2\lceil n^{1/2+\epsilon/4}\rceil+1$. Among the $B$ coefficients
+of $P^n$ centered at $N$, all but $O_K(B^{1-\epsilon})$ have
+absolute value at least $A^n\exp(-C_K B)$ for a fixed $C_K$.
+\end{lemma}
+\begin{proof}
+Clear fixed denominators in $R,S$ so their coefficients are integers.
+This is possible since the monic squarefree part of $P$ is rational.
+For $d\ge2$ take $H$ as in Section 3. At a nonexceptional start
+$j$ in this interval, $E(j)M(j)$ is integral and invertible.
+The denominator and cleared entries have absolute values bounded
+by $(C n)^{O_K(H)}$. This follows inductively as in the degree
+estimate, since the affine factors are $O_K(n)$ here and at most
+$d$ earlier rows enter each step. The nonzero integer determinant
+has absolute value at least one. The adjugate formula bounds every
+entry of $M(j)^{-1}$ by $\exp(O_K(H\log n))$.
+
+From the initial $d$ entries propagate to $N$, in either direction.
+The two end coefficients of \eqref{rec} are $r_0 j$ and
+$r_d(j-d-nD)$. Within $B+d$ of $N$ both have magnitude bounded
+below by a fixed positive multiple of $n$ for large $n$. Each step
+costs a bounded factor, so the total cost is $\exp(O_K(B))$,
+absorbing the inverse estimate since $H\log n=o(B)$. For $d=1$
+this propagation alone suffices.
+
+Thus every independent pattern at a nonexceptional start contains
+an entry above the claimed threshold for large enough $C_K$.
+Apply Section 3 with the small entries in place of zeros. The
+same deletion and block count prove the lemma.
+\end{proof}
+
+\newpage
+\section{Sampling a homogeneous basis}
+
+Let $J_n$ be the sampled row of $L_n$ as on page one.
+By tensor product and mirror duality $J_n$ is a sum of $n$ independent
+copies of $X-X'$, with $X,X'$ independent and distributed according
+to the ranks $H_j(K)/\sum_\ell H_\ell(K)$. For a nontrivial knot
+$\sigma^2=\operatorname{Var}X>0$. The characteristic function of
+one difference is
+\[
+ \phi(u)=|\mathbb E\,e^{iuX}|^2 .
+\]
+It is nonnegative and equals one precisely at multiples of $2\pi/G$.
+About each maximum it has the expansion $1-\sigma^2 u^2+O_K(u^4)$
+in the local displacement. By Fourier inversion,
+\[
+ \sup_j\Pr(J_n=j)=\Pr(J_n=0)
+ =\frac1{2\pi}\int_0^{2\pi}\phi(u)^n\,du
+ \sim\frac{G}{\sqrt{4\pi n\sigma^2}} .
+\]
+For the last step, outside fixed neighborhoods the integral is
+exponentially small. Inside, rescale by $\sqrt n$ and dominate
+by a Gaussian. Thus the formula on page one holds for a nontrivial
+unit, whose sole visible row is zero. The unknot is immediate.
+
+\lead{The nonunit case.}
+Finite Fourier inversion modulo $g$ gives
+\[
+ \Pr(g\mid J_n)=\frac1g\sum_{k=0}^{g-1}\phi(2\pi k/g)^n
+   =\frac Gg+O_K(\rho^n),\qquad 0<\rho<1,
+\]
+since exactly $G$ terms are one. Chebyshev's inequality discards
+$|J_n|>n^{1/2+\epsilon/4}$ at cost $O_K(n^{-\epsilon/2})$.
+Among the remaining multiples of $g$, Lemma~\ref{large} discards
+probability at most
+\[
+ O_K(B^{1-\epsilon} n^{-1/2})=O_K(n^{-\epsilon/4}).
+\]
+Therefore $p_n=G/g+O_K(n^{-\epsilon/4})$. In fact, except on
+a set of probability $O_K(n^{-\epsilon/4})$, the sampled coefficient
+is either zero off the lattice or satisfies on the lattice
+\[
+ A^n e^{-C_K n^{7/12}}\le |C_{n,J_n}|\le A^n ,
+\]
+since $\epsilon\le1/3$. Its absolute value to the power $1/n$
+converges in distribution to masses $1-G/g$ at zero and $G/g$ at $A$.
+
+\lead{The remaining lower bound.}
+It would suffice to prove $\limsup_n\sqrt n\,p_n(K)=\infty$ for every
+knot. The estimates show precisely why this would work. They do not
+supply the lower bound in the hypothetical nontrivial unit case.
+The constants depend on the fixed knot throughout. They give no
+uniform bound when the knot varies with $n$.
+
+\newpage
+\section{What a diagram boundary can hide}
+
+For a connected knot diagram with $c=n_++n_-$ crossings, let $a,b$
+count circles in the all-$A$ and all-$B$ states. The reduced cube lies
+between the half-quantum bounds
+\[
+ l=(n_+-2n_--a+1)/2,\qquad u=(2n_+-n_-+b-1)/2 .
+\]
+These bounds need not be occupied. At $l$, take a plane checkerboard
+graph with $v$ vertices. Partition its edges into $P,N$ so that the
+all-$A$ circles bound a neighborhood of the spanning subgraph $P$.
+A flip toggles its edge. A subgraph $S$ has $2k(S)-v+|S|$ boundary
+circles by planarity, with $k$ counting components including isolates.
+
+\lead{The binary matrix.}
+A flip splits a circle precisely when it deletes a bridge of $P$ or
+inserts an edge of $N$ inside a component of $P$. Take the bridges as
+rows and eligible insertions as columns. Enter one when the insertion
+crosses the bridge cut. Contracting nonbridges of $P$ makes each column
+a path in a forest. Duality gives the same property for the transpose.
+The rank $r$ over $\F$ satisfies
+\[
+ r\le v+1-k(P)-k(N)=(c+2-a-b)/2 .
+\]
+Indeed the incidence images of $P,N$ sum to dimension $v-1$ and
+intersect in the displayed dimension. Eligible insertions lie in the
+intersection, and testing bridge cuts is linear there.
+
+To reach $l$ every flip must split and every label must be lowest.
+Deleting the bridges first shows the permitted sets are exactly the
+independent sets of the bipartite graph of the matrix. Each allowed
+addition has coefficient one, including splits at the mark. Thus the
+row is the augmented cochain complex of the independence complex,
+with height $s$ corresponding to simplicial degree $s-1$.
+At $u$ apply this argument to the mirror.
+
+\lead{A computer-assisted bound.}
+If a boundary is occupied but invisible, then $r\ge4$. At $r=4$ the
+row has dimension two. Here is the finite reduction used in
+\texttt{extreme\_check.py}. An isolated vertex gives a cone. Whenever
+$N(x)\subseteq N(y)$ on one side delete $y$, since mapping $y$ to $x$
+retracts the complex by a map contiguous to the identity. This preserves
+homology and the forest condition by edge contraction.
+After these deletions, distinct nonzero row and column vectors in
+$\F^r$ with the dot product suffice by rank factorization. Both
+families span. Enumerate row subsets up to elementary basis changes
+and every dual column subset with incomparable supports on both sides.
+For the homology use the complex generated by complements of column
+supports. Its reduced homology shifts up by one, by covering the
+independence complex with the row simplex and the union of the column
+stars. The latter is contractible since all intersections of those
+stars are contractible and have a common simplex.
+
+\begin{center}
+\begin{tikzpicture}[x=1.7cm,y=1.1cm]
+\foreach \i in {0,...,4}{\coordinate(v\i) at (\i,0);}
+\coordinate(v5) at (1,1.05);
+\coordinate(v6) at (3,1.05);
+\draw[sea,line width=1.25pt] (v0)--(v4) (v1)--(v5) (v3)--(v6);
+\draw[slate,densely dashed,thick] (v0)--(v5)--(v2)--(v6)--(v4)
+(v0) to[bend left=18] (v5) (v2) to[bend left=18] (v6)
+(v0) to[bend right=20] (v4);
+\foreach \i in {0,...,6}{
+ \node[minimum size=5mm,fill=white,draw=ink,circle,inner sep=1pt,font=\small] at (v\i) {\i};}
+\end{tikzpicture}
+\par\small\color{slate}The checkerboard graph of Section 7. Solid edges form $P$,
+dashed edges form $N$.
+\end{center}
+
+\newpage
+\section{Two invisible ends in the same knot}
+
+The enumeration tests each path order for interval intersections and
+identifies consecutive endpoints without making cycles, on both sides.
+Every forest realization passes these tests. The successive counts
+include repetitions under permutations.
+\[
+\begin{array}{c|r|r|r|r|r}
+r&\text{reduced}&\chi=0&\text{also occupied}&\text{intervals}&
+\text{paths}\\\hline
+1&1&0&0&0&0\\2&2&0&0&0&0\\3&40&1&1&0&0\\
+4&105317&2452&1838&40&24
+\end{array}
+\]
+All 24 agree up to transposition and permutations with the column
+supports $15,25,36,46,1234$ on six rows, using digits for sets.
+The first four complementary tetrahedra form two contractible pairs
+meeting in the square $13,14,23,24$. Adding edge $56$ creates one
+more cycle. Thus the two independent-set classes are at heights
+three and four. The empty graph has a single augmented class.
+
+\lead{A diagram realizing this cancellation.}
+Use checkerboard vertices $0,\ldots,6$. Take
+$P=(01,12,23,34,15,36)$ and $N=(05,25,26,46,04,05,26)$.
+Draw $01234$ horizontally with $5,6$ above the path on their
+triangles, $04$ below, and the repeated edges parallel.
+Call the medial knot $E$. The two extra columns duplicate $15,36$.
+The state calculation in \texttt{double\_check.py} traces one
+component, $n_-=3$, and sums the $2^{13}$ states. A state of height
+$s$ with $b'$ circles contributes $-q^4(-q)^s(q+q^{-1})^{b'-1}$
+at $t=q^2$. Hence
+\[
+ V_E=t^3+2t^5-2t^6+2t^7-3t^8+2t^9-2t^{10}+t^{11}.
+\]
+The lower row $2$ has rank two, the upper $11$ rank one.
+Put $Z=E\#\overline E\# T(2,17)$ using the positive two-braid.
+Its last factor has polynomial $t^8(1+\sum_{j=2}^{17}(-1)^j t^j)$
+since a nonempty set of $s$ flips has $s$ circles, and the empty
+state has two. Thus $V_Z$ begins at $1$ and ends at $-t^{33}$.
+The diagram bounds are $-1,34$ and both have rank two.
+
+Absolute coefficients and the extra pair at row $2$ of $E$ give
+\[
+ (H_{-1},H_0,H_1,H_{33},H_{34})(Z)\ge(2,5,8,7,2)
+\]
+by convolution. For instance the central contributions at
+$(3,-11,8)$ and $(2,-10,8)$ give $1+4$.
+Therefore $[t^0]V_{Z^{\# n}}=1$ for every $n$, yet
+\[
+ H_0(Z^{\# n})\ge[x^0](2/x+5+8x)^n
+ =[x^0](4/x+5+4x)^n\ge13^n/(2n+1).
+\]
+The last coefficients are symmetric unimodal by convolution with
+$1+4(x^{-1}+1+x)$. For $1\le k\le n$ the rows $-k$ and $33n+k$
+are invisible, with ranks at least $\binom nk 2^k$ times $5^{n-k}$
+and $7^{n-k}$ respectively, by choosing $k$ boundary factors.
+The polynomial still has positive breadth.
+
+\newpage
+\section{A conditional restriction on the full support}
+
+Sections 8--10 use the marked minus-cube transfer of
+\repo{Detection_4/03b-gradings.tex}{Three matchings}, with its
+\href{https://arxiv.org/abs/2505.01914}{Nahm preprint input}.
+We spell out the hypothesis because the conclusions are conditional.
+Use $(i,j)$ for the reduced homology of the mirror, $h$ for its rank,
+$R$ for the mod-two hat knot Floer rank of the original knot, and
+$\delta=j-i$. Spans are unchanged by mirroring.
+
+\lead{Inputs.}
+Assume the transferred differential on these $h$ generators over
+$\F[W]$ has rank $(h-1)/2$ after localization, rank $(h-R)/2$
+at zero and the torsion of the equal-variable knot Floer minus
+complex. Each entry $W^e$ has $\Delta i\ge3$ odd and
+$\Delta j=\Delta i-1+e$. The reduced Bar--Natan normal form
+(\href{https://arxiv.org/pdf/2208.13612#page=18}{Lewark--Zibrowius,
+Theorem 3.16}) pairs all but one generator with $\Delta i=1$ and
+$\Delta j$ equal to a positive bar length.
+
+\lead{Claim.}
+A nontrivial Jones unit has $j$-span at least three. At span three
+it has $\delta$-span at least three, at least $(R-3)/2$ Bar--Natan
+bars of length three, and only length-one equal-variable torsion.
+
+At span below three all entries are constant, so $R=1$ and genus
+detection gives the unknot. At span three call the four rows
+$A,B,C,D$ in increasing order. All jumps have $\Delta i=3$.
+Constant maps go $A\to C,B\to D$ and the sole linear block goes
+$A\to D$. Split the constant blocks homogeneously. The remaining
+linear map goes from the kernel on $A$ to the cokernel on $D$,
+with no higher corrections since no linear entry leaves $B$ or
+enters $C$. It gives $r=(R-1)/2$ pairs at equal $\delta$, each
+of torsion length one. The constant pairs drop $\delta$ by one.
+One generator remains. Counting outer minus inner populations gives
+$2r\pm1=2p-2q\pm1$ where $p,q$ count Bar--Natan pairs $AD,BC$.
+Hence $p\ge r-1$.
+
+If $\delta$ lies on levels $0,1,2$ after translation, the only
+outer-to-outer Bar--Natan pairing is $A_0D_2$. Thus
+$S=A_1\cup A_2\cup D_0\cup D_1$ needs inner partners apart from at
+most one singleton. In $|S|-|B\cup C|$ each constant pair contributes
+zero, each linear pair at least one, and each level-one linear pair
+two. This forces $r\le2$. At equality both linear pairs have even
+level, giving alternating level sum $4\pm1$, contrary to determinant
+one. Thus $R\le3$. Rank three would have Alexander support
+$0,\pm g_K$ by symmetry and genus detection. For $g_K>1$ there are
+no adjacent Alexander degrees for the required linear term in a
+\repo{Detection_1/JVP_rank_nine.tex}{reduced two-variable complex}.
+For $g_K=1$ normalization gives $\Delta=t-1+t^{-1}$ of determinant
+three. This proves the claim. We next use the direction of the linear arrows to strengthen this bound.
+
+\newpage
+\section{What the Alexander grading adds}
+
+We now assume the marked comparison also identifies the mod-$W$
+homology and the connecting map modulo $W^2$ with their knot Floer
+counterparts, respecting relative $d=M-a$ and Alexander parity
+up to common shifts. Here $a$ denotes Alexander degree and $M$
+Maslov degree. We use the two-variable conventions and inputs of
+\repo{Detection_1/JVP_rank_nine.tex}{Excluding rank seven, Sections 1--3}.
+This stronger hypothesis is essential for the direction of the arrows.
+
+\begin{theorem}\label{width}
+Under these graded inputs, if a nontrivial Jones unit has half-quantum
+span three, then its hat knot Floer homology occupies at least three
+distinct $M-a$ levels and its reduced Khovanov diagonal span is at
+least four. There is no rank ceiling.
+\end{theorem}
+
+\lead{A direction common to all levels.}
+After canceling constant pairs in Section 8, the coefficient of $W$
+is a map from one parity to the other at fixed level. Indeed it is
+the connecting map for reduction modulo $W^2$, identifying
+$WC/W^2C$ with the shifted reduction $C/WC$. The single block
+$A\to D$ fixes the direction at every level. In a reduced
+two-variable knot complex a term $U^uV^v$ changes $(a,d)$ by
+$(u-v,u+v-1)$. The two possible linear terms cannot cancel on
+setting $U=V=W$, since they land at different Alexander degrees.
+Thus the linear maps always go from the same Alexander parity,
+called source, to the other, called target. Their ranks give pairs
+of dimensions, plus one extra dimension called the singleton.
+The vertical differential $(U,V)=(0,1)$ has rank-one homology.
+
+At each level and parity conjugation sends $(a,M)$ to $(-a,M-2a)$.
+Thus the first Alexander moment vanishes separately in each class.
+Also $\Delta(t)=\sum(-1)^M t^a$ over the generators satisfies
+$\Delta(1)=1$, $|\Delta(-1)|=1$ and $\Delta''(1)=-V_K''(1)/3=0$.
+
+\lead{Two levels are impossible.}
+One level would force $R=1$ by the determinant. For two, let $s$
+contain the singleton, and let $t$ be the other level, with respectively
+$x,y$ pairs. They have opposite parity and $|2x+1-2y|=1$.
+Set $D_*=\operatorname{sgn}(t-s)(|t-s|+1)$, an even integer.
+Give source and target offsets $\ell=(0,1)$ at $s$ and
+$(D_*,D_*+1)$ at $t$. Every vertical arrow preserves $a+\ell$.
+A within-level arrow has $v=1$, while a jump has $v=|D_*|$ and
+preserves parity. Thus $P(z)=\sum(-1)^M z^{a+\ell}=z^B$.
+The singleton has sign $+1$. If its offset is $b$, the source signs
+are $\sigma=(-1)^b$ at $s$ and $-\sigma$ at $t$. Consequently
+\[
+ B=P'(1)=b+\sigma(y-x)\in\{0,1\},\qquad
+ 0=P''(1)=\Delta''(1)+2D_*\sigma y ,
+\]
+impossible since $y>0$. The mixed terms vanished by conjugation.
+
+\newpage
+\section{Excluding diagonal span three}
+
+Suppose the Khovanov diagonals occupy levels $0,1,2,3$ after translation,
+allowing empty levels. Use the same relative labels in Floer homology.
+Write $x_d$ for the linear pair counts. Give $A_2,D_1$ weight $+1$,
+$B_0,B_2,C_1,C_3$ weight $-1$, and everything else weight zero.
+Each constant minus pair has weight zero and the linear pairs contribute
+$x_1+x_2$. Each Bar--Natan pair has nonpositive weight. In fact $A_2$
+can go only to $B_2,C_3$ and $D_1$ can come only from $C_1,B_0$.
+Both singletons have even $i$ by Euler characteristic, while positive
+and negative weights have opposite $i$ parity. Hence $x_1+x_2\le1$.
+
+Choose a matching on the actual vertical differential leaving one
+singleton. For any square-zero map, the coordinate vectors indexing
+a maximal independent set of columns span a space disjoint from the
+kernel except at zero. Its image under the differential is thus
+injectively projected off these coordinates, giving a nonsingular
+minor with disjoint row and column indices. A determinant term yields
+the matching. Use signs positive on sources at level zero, a common
+choice up to overall sign. Write $X=x_0$, $Z=x_3$. Use offsets
+$(0,1)$ at level zero and $(4,5)$ at level three.
+
+\lead{No interior linear pair.}
+By Section 9 there must then be an interior singleton and both endpoint
+levels occur. The singleton has $a=0$ by conjugation. The counts $X,Z$
+are even since odd Alexander degrees come in opposite pairs. The
+determinant gives $X=Z$. Give the interior singleton an offset $l$
+preserving $a+\ell$ on its one vertical matched edge, arbitrary if
+unmatched. Thus the signed sum $P$ is $\tau z^B$ with $\tau$ the
+interior singleton sign. Now $\tau B=\tau l$ by the first moment,
+and $\tau B(B-1)=\tau l(l-1)+8Z$ by the second, impossible.
+
+\lead{One interior linear pair.}
+We may take $x_1=1$. Otherwise dualize both complexes, reversing arrows and negating $(i,j)$ and $(M,a)$. Conjugation puts the extra dimension
+at level one in odd Alexander parity. Here $X,Z$ are even and
+$|2X-3-2Z|=1$, so $X=Z+2$. The three interior Alexander degrees
+are $0,\pm1$ by symmetry and the nonzero linear map. Use offsets
+$(2,3)$ there. Only a matched edge from a level-one target to a
+level-three source can break conservation. Let $F$ list the starting Alexander degrees of these exceptional edges, $f=|F|$. Put $s=1$ if the
+extra dimension is source and $s=-1$ otherwise, with offset $l=2,3$
+respectively. Then
+\[
+ P(z)=-s z^B+\sum_{a\in F}(z^{a+3}-z^{a+1}).
+\]
+Taking derivatives and using conjugation as before gives
+\begin{align*}
+ -1-sl&=-s B+2f,\\
+ 8Z+4-sl(l-1)&=-s B(B-1)+\sum_{a\in F}(4a+6).
+\end{align*}
+For $s=1$, $F\subseteq\{0\}$, so the second right side is $-6$ or
+$-14$, impossible. Otherwise $F\subseteq\{-1,1\}$ and it is at
+most $18$. Thus $Z\le1$, forcing $Z=0$ by evenness and contradicting
+Section 9. This proves Theorem~\ref{width}.\hfill$\square$
+\end{document}

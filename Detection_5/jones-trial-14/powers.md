@@ -1,0 +1,15 @@
+# Compatible choices along an entire sequence of connected sums
+
+At dcdfcce1 start with any one formal completion from [the five-row theorem](models.md). Tensor it with itself $n$ times, adding $(i,j)$ and using the tensor differential for each operator separately. In characteristic two these again square to zero. All nonzero entries still have allowed jumps, since each acts on one factor. The Euler polynomial is the $n$th power of one. The free Bar–Natan survivor remains at the origin. For the separate matching one may pair along a factor of shortest positive bar length among the nonsingletons, breaking ties by earliest index and holding other coordinates fixed. The elementary tensor calculation below gives these same lengths in the tensor normal form. The marked complex after dropping contractible summands is the minimal tensor power, since all differential entries of the minimal factors are divisible by $W$. This is consistent with the usual connected-sum tensor formula for knots. In the filtered $CFK^\infty$ formula of [Ozsváth–Szabó, Theorem 7.1](https://arxiv.org/pdf/math/0209056#page=43), recording the two filtration drops as powers of $U,V$ lifts the tensor equivalence and homotopies since the drops are nonnegative and add under composition. Then set $U=V=W$. The argument about formal products also stands independently of this interpretation.
+
+Write $B_k=1+2\#\{e\ge k\}$, counting positive Smith lengths with multiplicity, and $T$ for their sum. Then $B_k$ is multiplicative. Indeed the tensor product of two elementary pairs of lengths $e\le f$ splits into two pairs of length $e$. With sources and targets $a,b$ and $c,d$, replace $bc$ by $bc+W^{f-e}ad$ in tensor notation. This splits the image of $ac$ and leaves $ad\mapsto W^e bd$. This is a homogeneous basis change. Pairing with a free generator preserves length. The identical calculation on the Bar–Natan side with its own variable and bar lengths also preserves the graded normal form, since the changes keep total $i$ and weighted $j$.
+
+Let $J,w$ be the spans of $j,j-i$ and $h$ the formal Khovanov rank. Consequently for $R=B_1>1$ and $m$ the shortest length we have
+$$
+ J_n=nJ,\quad w_n=nw,\quad h_n=h^n,\quad R_n=R^n,\qquad
+ T_n=\frac12\sum_{k\ge1}(B_k^n-1),\quad
+ T_n/R^n\to m/2 .
+$$
+The sum is finite as $B_k=1$ beyond the longest length. Only the first $m$ terms have base $R$. The span formulas follow by taking the extrema in the tensor product. One could realize each new complex afresh in five rows, but only the tensor construction here claims compatibility across powers.
+
+This conclusion applies in particular to genuine Floer inputs with $\Delta=1$, which is then unchanged on every power. It does not realize the formal Khovanov data by a knot. The genuine sharp example in [Detection 4](../../Detection_4/05-colors.tex) even gives $h=R=17$, $J=4$ and $m=1$, so its formal powers have $h_n=R_n=17^n$, $J_n=4n$, and $2T_n=17^n-1$. This retains ordinary multiplication and the separate differential constraints on the whole sequence. It gives no example with actual Jones polynomial one beyond the unknot.

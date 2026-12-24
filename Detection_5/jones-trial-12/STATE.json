@@ -1,0 +1,74 @@
+{
+  "round": 12,
+  "target": "CONJECTURE.md",
+  "baseline": "dcdfcce1e3889396c889ecd871b7abbe9cff4740",
+  "status": "open",
+  "summary": "RESULTS.md",
+  "scope": "All classical knots. Coordinator with fresh agents and a computational planner. No matched comparison in this trial.",
+  "draft": [
+    "../jones-matchings.tex",
+    "../jones-matchings.pdf"
+  ],
+  "checked": {
+    "count": [
+      "fresh.md",
+      "entropy-review.md"
+    ],
+    "row": [
+      "hall.md",
+      "hall-review.md"
+    ],
+    "curl_hall": [
+      "threshold.md",
+      "threshold-review.md"
+    ],
+    "gauge_factorization": [
+      "gauge-review.md",
+      "threshold-review.md"
+    ],
+    "braid_rows": [
+      "strategy.md",
+      "parity-review.md"
+    ],
+    "central_window": [
+      "middle.md",
+      "middle-review.md"
+    ],
+    "separated_scales": [
+      "../jones-matchings.tex",
+      "scales-review.md"
+    ],
+    "rational_descent": [
+      "rational.md",
+      "joint-review.md"
+    ],
+    "protected_patch": [
+      "overlap.md",
+      "overlap-review.md",
+      "joint-review.md"
+    ]
+  },
+  "conditional": [
+    "The strict global doubling inequality would imply detection. It remains unproved.",
+    "An odd near-perfect matching class on every unit after the two curls is equivalent to detection.",
+    "Universal existence of a cheaper rational model and an adequate exterior budget remain open."
+  ],
+  "obstructions": [
+    "Exponential moments allow a single expensive exception and all powers.",
+    "A connected abstract complex has all extension properties but only even classes.",
+    "Arbitrarily long central intervals matching the unknot and finitely many root values admit superpolynomial central rank."
+  ],
+  "planner": [
+    "planner.md",
+    "graph.json",
+    "plan.json",
+    "graph-checked.json",
+    "plan-checked.json"
+  ],
+  "verification": "Independent model proof reviews and finite Python checks. No formal verification. See check.py and replay.txt.",
+  "pending_reviews": [],
+  "assignments": [],
+  "remaining_limits": null,
+  "next_action": "Seek a global constraint on cancellation using that every noncentral Euler coefficient vanishes. Test any candidate on the six-factor example and on the connected abstract control. A route via counts still needs a strict doubling estimate.",
+  "stop_reason": "Trial 12 completed. The type-count estimate permits linear growth and the finite matching theorem leaves the parity implication unproved. The window tests fail even when strengthened by prescribed root values."
+}

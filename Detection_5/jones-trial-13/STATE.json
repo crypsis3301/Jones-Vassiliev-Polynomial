@@ -1,0 +1,73 @@
+{
+  "round": 13,
+  "target": "CONJECTURE.md",
+  "baseline": "dcdfcce1e3889396c889ecd871b7abbe9cff4740",
+  "status": "open",
+  "summary": "RESULTS.md",
+  "scope": "All classical knots. This is a research round with fresh contexts and the planner, not a matched architecture comparison.",
+  "paper": [
+    "../jones-rows.tex",
+    "../jones-rows.pdf"
+  ],
+  "checked": {
+    "coefficient_density": [
+      "powers.md",
+      "powers-review.md"
+    ],
+    "weighted_visibility": [
+      "weighted.md",
+      "powers-review.md"
+    ],
+    "boundary": [
+      "extreme.md",
+      "extreme_check.py",
+      "extreme-review.md"
+    ],
+    "two_ends": [
+      "extreme-review.md",
+      "double_check.py"
+    ],
+    "finite_concentration": [
+      "explore.md",
+      "explore-review.md",
+      "explore_check.py"
+    ]
+  },
+  "conditional": {
+    "width": [
+      "flow.md",
+      "flow-review.md",
+      "flow_check.py"
+    ],
+    "covariance": [
+      "explore.md",
+      "explore-review.md"
+    ],
+    "graded_width": [
+      "lift.md",
+      "lift-review.md",
+      "levels-review.md",
+      "lift-width.md",
+      "width-review.md",
+      "levels_check.py",
+      "../jones-rows.tex"
+    ]
+  },
+  "assumptions": "Width and three-matching estimates use the specific marked Floer transfer from Detection_4/03b-gradings.tex. The coefficient and boundary results do not use this input. The final span-three exclusion assumes compatibility of the marked comparison with relative grading and Alexander parity on the connecting map modulo W squared.",
+  "planner": [
+    "graph.json",
+    "plan.json",
+    "planner.md"
+  ],
+  "obstructions": [
+    "All fixed powers of a nonunit exhibit positive visibility in mirror doubles. Estimating visibility from below on all knots remains open.",
+    "Invisible occupied ranges can persist at both ends with central coefficient one and exponential central homology.",
+    "The formal profile at spans (3,3) passes the two matchings but fails the graded two-variable test and Alexander second derivative. Higher diagonal spans remain open."
+  ],
+  "pending_reviews": [],
+  "assignments": [],
+  "remaining_limits": null,
+  "verification": "Independent model checks and finite computations in check.py and replay.txt. General conjecture unresolved. No formal or peer verification.",
+  "next_action": "Investigate the first remaining case of half-quantum span three, diagonal span four. Derive constraints on the linear pairs and on offsets for vertical arrows across five levels. Test the planner inequalities against real knots with the stated determinant and constant coefficient. Retain the all-knot goal.",
+  "stop_reason": "The Trial 13 implication remains equivalent to detection. Sharp asymptotics separate the hypothetical case but do not exclude it. Explicit knots refute the tested local implications. The width exclusions leave the larger spans open."
+}

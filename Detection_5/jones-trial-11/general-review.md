@@ -1,0 +1,17 @@
+# Independent review of the two global Jones tests
+
+**Verdict.** Both [integral gluing](global.md) and [the switch minors](allrank.md) pass. I checked the arguments against revision `dcdfcce1`, including [paths](../../Detection_4/08-paths.tex), [tangles](../../Detection_4/09-tangles.tex) and Detection/16-planar §2. No growth hypothesis is needed. Neither test presently excludes a nontrivial classical knot with \(V=1\).
+
+## Every disk cut
+
+Track the abstract circles of \(H\cup M\), including when \(H\) crosses. Processing any subset of the tree rectangles in any order, the next edge joins distinct current circles. Both nonidentity pairings splice them into one retaining all their \(H\)-arcs. Thus no free loop appears, and the all-identity coefficient is a Laurent unit. This checks the triangular inversion. Writhe factors can vary between closures because the conclusion is ideal membership. Projection to exponents divisible by four is linear over \(\mathbb Z[A^{\pm4}]\).
+
+For the direct certificate, each smoothing adds at most one circle to the open exterior, initially free of closed components. The exponent bound before projection is \(3m+2(k-1)+3(C+n+k-1)=6C+5(k-1)\), and the norm bound is \(4^m2^{k-1}\). The least-crossing face count follows from absence of loops and cut vertices and \(2f_2+f_3\ge8\). In the bigon example the successive coordinate pairs at \(\delta=0\), up to phase, are \((1,3q),(3q,1),(3q,-5)\). Capping exchanges coordinates, so neither generator is one despite the inverse-twist unknot closure. No inference to a unit generator at a minimum has been proved.
+
+## Switch minors
+
+The checkerboard proof checks. The local separating signs multiply the rows of \(I-2\Sigma[U]H[U]\) by \(E[U]\), producing \(I-2R[U]\). The binary projection onto cuts has off-diagonal \(A\). The truncated subset transformations preserve the exterior-power diagonal blocks. At a primitive cube root \(t\), choosing \(y=t^{-1}\) gives \(y^2=t,\ \delta=1\) and \(-t^s-y^s=1\). A unit center gives exactly the displayed Schur complement and its perfect matching. The count of nonunits also uses the one-sided unit assumptions.
+
+An independent proof gives **exact order \(2m\) at \(t=1\)**. Apply both subset differences. For \(W=S\cup T\) divide its entry by \((t-1)^{|W|}\). The normalized oriented and other smoothing coefficients at a crossing of sign \(s\) are \(-y^s,-t^s\). After switching, subtracting and dividing, these become \(s/y\) and \(s(1+t^{-1})\). At \(y=1\) modulo two only the oriented smoothing survives at each site of \(W\). The remaining diagram is the oriented link \(L_W\) so obtained. Its value at one is \((-2)^{\#L_W-1}\) by crossing changes.
+
+The dimension of binary component labelings of \(L_W\) with one marked arc labeled zero is \(\dim\ker A[W]\). Indeed record the two equal jumps at each smoothed crossing along the original circle. The intervening jumps sum to zero exactly when the opposite visits reconnect by the oriented smoothing. Integrating from the mark gives the converse. Thus the divided matrix at one reduces to \((\det A[S\cup T])_{S,T}\). Grouping pairings by the endpoints paired across the two sides gives the unitriangular factors and \(\bigoplus_{j=0}^k\bigwedge^j A[I,J]\) in the note. Its determinant is one modulo two. Since \(1+t+t^2\) is odd at one, \(P(1)\) and hence \(P(-1)\) are odd. This proves the valuation without checkerboard phases. The full-rank condition holds at every signing and supplies no forced pattern of neighboring units from a single unit.

@@ -1,0 +1,621 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=24mm,bottom=24mm,headheight=15pt,headsep=9mm,footskip=12mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,amssymb,mathpazo,microtype,tikz,fancyhdr,titlesec}
+\usepackage[colorlinks=true]{hyperref}
+\definecolor{ink}{HTML}{142D40}
+\definecolor{sea}{HTML}{056660}
+\definecolor{pale}{HTML}{EAF4F1}
+\definecolor{slate}{HTML}{456074}
+\hypersetup{linkcolor=sea,urlcolor=sea,citecolor=sea,pdftitle={Jones units, knot counts and matchings in the Khovanov cube}}
+\newcommand{\labeltext}[1]{\textsf{\bfseries\footnotesize\color{sea}#1}}
+\newcommand{\lead}[1]{\par\medskip\noindent{\color{sea}\bfseries #1}\enspace}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Kh}{\widetilde{\mathrm{Kh}}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\newcommand{\repo}[2]{\href{https://github.com/crypsis3301/Jones-Vassiliev-Polynomial/blob/dcdfcce1e3889396c889ecd871b7abbe9cff4740/#1}{#2}}
+\newtheoremstyle{main}{6pt}{6pt}{\itshape}{}{\color{sea}\bfseries}{.}{.5em}{}
+\theoremstyle{main}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\titleformat{\section}{\large\bfseries\color{ink}}{\color{sea}\thesection}{.7em}{}
+\titlespacing*{\section}{0pt}{0pt}{9pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\labeltext{JONES UNITS}}\fancyhead[R]{\small\sffamily\color{slate}Knot counts and matchings}
+\fancyfoot[L]{\footnotesize\sffamily\color{slate}Research draft\quad/\quad Trial 12\quad/\quad 24 December 2026}
+\fancyfoot[R]{\bfseries\color{sea}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parindent}{1.2em}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\begin{document}\color{ink}
+\phantomsection\pdfbookmark[1]{Two counts for Jones units}{opening}
+\noindent\labeltext{KNOT THEORY\quad / \quad RESEARCH DRAFT}
+\par\vspace{4mm}
+{\noindent\fontsize{24}{28}\selectfont\bfseries Jones units, knot counts and matchings\\in the Khovanov cube\par}
+\vspace{5mm}
+\noindent A \emph{unit} is a classical knot $K\subset S^3$ with ordinary Jones polynomial
+$V_K(t)=1$, normalized by $V_U=1$ for the unknot. Let $B_N$ count distinct
+unoriented units of crossing number at most $N$, including $U$ and keeping
+different mirrors separate. One nontrivial unit of crossing number $a$
+would force
+\[
+ B_N\ge 1+\lfloor N/a\rfloor .
+\]
+Indeed the Jones polynomial multiplies under connected sum, and the ordinary
+Seifert genera of the powers grow strictly by genus additivity. Whether such
+a knot exists remains unresolved here.
+
+\lead{Two counts.}
+Sections 1 and 2 bound the weighted number of unit types by counting
+diagrams in which each crossing has been replaced by a string of twists.
+The estimate is exponential. Sections 3--5 give a finite matching criterion
+for the ordinary polynomial itself. Its proof pairs generators in Cartesian
+powers of a graph by solving a discrete Poisson equation.
+Sections 6--9 construct knots agreeing with the unknot on a growing
+interval of Jones coefficients and at prescribed roots of unity, with
+large reduced Khovanov homology in every even degree of a growing subinterval.
+
+\medskip\noindent\setlength{\fboxsep}{9pt}%
+\colorbox{pale}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+\textbf{The matching criterion.} Add the two curls specified in Section 3
+to any diagram and let $c$ count the resulting crossings. For
+$n\ge256c^2$, a maximum matching in the differential graph of the
+$n$th tensor power of the reduced cube leaves exactly
+$\bigl(\sum_i |[t^i]V_K|\bigr)^n$ vertices uncovered. For a unit, one vertex
+remains, and every edge occurs in some maximum matching.}}
+
+\lead{Why one vertex matters.}
+Over $\F$ a determinant records the parity of the number of matchings
+with prescribed source and target sets. Consider the following two
+differentials from three generators to two, all in one quantum degree.
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \u in {0,6.35}{
+\begin{scope}[shift={(\u,0)}]
+\foreach \j in {0,1,2}{\coordinate (s\j) at (0,1-.74*\j);}
+\foreach \j in {0,1}{\coordinate(t\j) at (1.8,.7-.85*\j);}
+\foreach \j in {0,1}{\draw[sea,very thick] (s\j)--(t\j);}
+\draw[slate] (s2)--(t1) (s1)--(t0);
+\ifdim\u pt>1pt \draw[slate] (s0)--(t1) (s2)--(t0);\fi
+\foreach \j in {0,1,2}{\fill[ink] (s\j) circle(2pt);}
+\foreach \j in {0,1}{\fill[ink] (t\j) circle(2pt);}
+\end{scope}}
+\node at (3.3,.26){$\begin{pmatrix}1&1&0\\0&1&1\end{pmatrix}$};
+\node at (9.65,.26){$\begin{pmatrix}1&1&1\\1&1&1\end{pmatrix}$};
+\end{tikzpicture}
+\end{center}
+\noindent Both graphs leave one vertex uncovered. The first two columns on
+the left admit one matching. Each pair on the right admits two. The
+homology dimensions are therefore $1$ and $3$. These are abstract complexes.
+The open question in Section 5 asks which cancellations the actual saddle maps permit.
+
+\newpage
+\section{From diagrams to the cost of a knot type}
+
+Use spherical diagrams rooted at a directed edge, up to orientation-preserving
+homeomorphisms of the sphere. The root specifies a
+traversal and a starting gap. Record the crossing labels in order of first
+appearance, the overpasses and the oriented signs. These data fix the
+rotation at every crossing and hence the rooted embedding. The empty word
+is counted once. Let $A(z),B(z)$ count rooted unknot diagrams and rooted
+unit diagrams by crossings. Denote their exponential growth constants by
+$\alpha,\beta$. We use their existence and finiteness from
+\repo{Detection/05-jones-growth/JVP_growth.tex}{Jones growth, Section 2}.
+Here $B(z)$ counts presentations and $B_N$ counts knot types.
+
+Let $\mathcal H$ consist of the oriented nontrivial units having a
+minimum-crossing diagram with connected interlacement graph. Its vertices
+are crossing labels and its edges join labels with alternating visits.
+Write $c(H)$ for minimal crossing number. Set
+\[
+ x=\beta^{-1}B(\beta^{-1})^2,\qquad
+ R(t)=\frac{1-\sqrt{1-4t^2}}{2t},\qquad
+ r=R(x),\qquad d=\sqrt{x}(\sqrt\beta-\sqrt\alpha).
+\]
+
+\begin{theorem}\label{count}
+We have $0<x<r<1$ and
+\[
+ \sum_{H\in\mathcal H} r^{c(H)}\le d,\qquad
+ \sum_{H\in\mathcal H}\left(\frac{2c(H)}{\sqrt{1-4x^2}}-1\right)r^{c(H)}
+ \le 1-4x .
+\]
+Consequently $\sum_{N\ge1}N B_N r^N<\infty$ and
+$B_N=o(r^{-N}/N)$.
+\end{theorem}
+
+\lead{Cutting at gaps.}
+For $D=A,B$ let $C_D$ count its nonempty diagrams with connected
+interlacement. Every label outside the component of the first letter
+lies wholly within one gap of that component. Otherwise the chord would
+divide the connected component into two nonempty sets without an edge
+between them. A closed gap word splits off by a two-point cut. To see
+this, take a thin neighborhood of the corresponding subarc shortened at
+its ends, fill the complementary regions away from the remaining arc,
+and adjust the two ends. This displays a connected sum.
+
+Unknot diagrams split into unknot summands by genus additivity. Units
+split into units since Laurent span adds under multiplication and every
+monomial knot polynomial equals one by its value and derivative at one.
+Conversely the gaps can be filled independently. A first component with
+$m$ crossings has $2m$ slots, including the last gap, so
+\[
+ D(z)=1+C_D(zD(z)^2).
+\]
+For $0<z<1/\beta$ put $u=zB(z)^2$. Differentiating yields
+$2u C'_B(u)/B(z)=2zB'(z)/(B(z)+2zB'(z))<1$. Thus
+$\sum_{m\ge1}(2m-1)[t^m]C_B(t)\,u^m<1$.
+The four rooted curls give $4u\le1$. Passing to the limit proves
+finiteness of $B(1/\beta)$, $x\le1/4$ and the weak inequality at $x$.
+
+\newpage
+\section{Recovering the inserted twists}
+
+Write $L=1+C_A(x)$, finite since $C_A$ is bounded coefficientwise by
+$C_B$. Starting at $1$, iterate $Y\mapsto1+C_A(zY^2)$ at $z=x/L^2$.
+Each iterate is at most $L$ and coefficients stabilize in every degree.
+Thus $A(x/L^2)$ converges and $L\ge\sqrt{\alpha x}$. Subtraction from
+$1+C_B(x)=\sqrt{\beta x}$ gives
+\[
+ E(x)\le d,\qquad E=C_B-C_A .
+\]
+
+\lead{A code at a crossing.}
+For every $H\in\mathcal H$ choose a rooted minimum diagram with connected
+interlacement. At an old crossing of sign $s$ insert an odd two-strand
+twist whose successive oriented signs along the first visiting strand
+first reach sum $s$ at the last step. For $s=1$ the word $-++$ works,
+while $++-$ would signal the end after one letter. The total signed
+exponent restores the old crossing by type II cancellations. Opposite
+strand orientations change the convention by the same sign on every
+letter. Fix one twist axis at each site.
+
+For length $2k+1$ the number of choices is the Catalan number
+$\binom{2k}k/(k+1)$. Removing the last step leaves a balanced walk
+staying on the side away from the target. This gives exactly $R(t)$
+above and $R=t(1+R^2)$, so $x<r<1$. Every old interlacement edge
+becomes a complete bipartite graph between the two clusters. Each old
+vertex has a neighbor, so the expanded graph remains connected.
+
+The resulting oriented type determines $H$ and thus the original
+rooted diagram chosen for it. Read the expanded word by following
+the original visits. At a first visit stop at the first prescribed
+sum and remember the length. At a second visit skip that length.
+This recovers all choices even if two strings have become adjacent.
+Thus, writing $\preceq$ for coefficientwise inequality,
+\[
+ \sum_{H\in\mathcal H} R(t)^{c(H)}\preceq E(t).
+\]
+Evaluate at $x$, then also apply $2t\,d/dt-1$ before evaluation.
+The latter preserves the inequality on positive degrees. Use
+$tR'/R=(1-4t^2)^{-1/2}$ and reserve the four curls in $C_B$.
+This proves both estimates of Theorem~\ref{count}.
+
+\lead{Passing to all types.}
+Each component in a minimum diagram is minimum for its oriented
+summand, by replacement. No nonempty component can be an unknot.
+Selecting one such decomposition per oriented type gives
+$\sum_{V_K=1}t^{c(K)}\preceq\prod_{H\in\mathcal H}(1-t^{c(H)})^{-1}$,
+since a multiset determines its oriented sum and its selected costs
+add. No general crossing-number additivity is used. At $r$ the product
+is at most $\exp(d/(1-r))$. Its logarithmic derivative times $r$
+is at most $\sum_H c(H)r^{c(H)}/(1-r)<\infty$, first on finite products
+and then by monotone convergence. Forget orientation and multiply by
+$(1-t)^{-1}$ to get the asserted cumulative first moment.\hfill$\square$
+
+\newpage
+\section{A graph whose components are quantum degrees}
+
+When $d$ and $1-4x$ are positive, a single possible generator of
+large cost $a$ would consume only $r^a$ and
+$(2a/\sqrt{1-4x^2}-1)r^a$ in the two estimates. Its formal series
+$(1-t^a)^{-1}$ still has a linear cumulative count. We turn to a
+test on an individual diagram that keeps the whole Jones polynomial.
+
+\lead{The graph.}
+Start with an oriented diagram and add two disjoint type I curls.
+Choose one whose change from resolution $0$ to $1$ splits off a
+circle, and the other whose change merges a small circle. Put the
+mark on the arc of that small circle in the second curl. Let $c$ be
+the resulting number of crossings. Take the reduced Khovanov complex
+over $\F$ in its enhanced-state basis, fixing the marked label to $X$.
+Let $G$ have these basis elements as vertices, joined when the
+differential has a nonzero entry between them. We use the cube
+conventions of \href{https://arxiv.org/abs/math/0201043}{Bar-Natan}
+and the usual grading shift giving the reduced unknot degree zero.
+
+\begin{lemma}\label{row}
+Each nonempty quantum degree is a connected component of $G$, with
+at least two vertices. Its signed imbalance under homological parity
+is the corresponding coefficient of the graded Euler polynomial.
+\end{lemma}
+
+\begin{proof}
+First take the unreduced cube before adding the marked curl.
+At a resolution $S$ with $k$ circles the quantum grading, up to a
+common shift, is $|S|+\#1-\#X$. This gives every other integer from
+$|S|-k$ to $|S|+k$. As one bit increases, one endpoint stays fixed and
+the other increases by two.
+
+At a fixed resolution contract each circle to a vertex and retain the
+crossing traces. This graph is connected because the original projection
+is connected. On adjacent distinct circles the labels $1,X$ can be
+exchanged along two differential edges. Both orders merge to $X$, and
+both occur in $\Delta(1)=1\otimes X+X\otimes1$. Adjacent exchanges
+therefore connect any two labelings of the same degree.
+
+To reach another resolution allowing this degree, move toward its bit
+string. If both additions and deletions remain, an addition works unless
+at the lower endpoint, and a deletion works unless at the upper one.
+The endpoints differ since $k\ge1$. If only one direction remains,
+monotonicity suffices. Consecutive feasible resolutions share a
+differential edge at this degree. Every split has an output, and for a
+merge the common interval excludes the all-$X$ input, allowing $1$
+on a merging circle.
+
+The isolated half of the marked curl gives this unreduced graph with a
+shift. Every state in the joined half meets it by $X\cdot1=X$. In the
+isolated half, mixed labels have an exchange, all $1$ labels on the old
+circles allow the marked merge, and all $X$ labels admit an incoming edge
+at any one-bit by multiplication or $\Delta(X)=X\otimes X$. At all zero
+bits the other curl allows a split. Hence no singleton occurs. The
+imbalance assertion is the Euler characteristic in that degree.
+\end{proof}
+
+\newpage
+\section{Matching the smaller side by heat flow}
+
+Write $G^{\square n}$ for the graph on words of $n$ vertices, with an
+edge changing one letter along an edge of $G$. This is the support
+graph of the tensor differential. Put $J=\sum_i |[t^i]V_K(t)|$.
+The reduced Euler polynomial is $V_K(q^2)$ up to reversing $q$
+under the opposite convention. This substitution preserves $J$.
+Moreover $J=1$ is equivalent to $V_K=1$ by the monomial argument
+of Section 1.
+
+\begin{theorem}\label{match}
+For $n\ge256c^2$ the minimum number of uncovered vertices of a matching
+in $G^{\square n}$ equals $J^n$. Every edge belongs to a maximum
+matching. If $J=1$, any majority vertex of the unique unbalanced
+component can be the sole uncovered vertex.
+\end{theorem}
+
+\lead{A flow to look for.}
+Components of the power are products of components of $G$.
+Their signed imbalances multiply. Lemma~\ref{row} therefore gives
+$J^n$ as a lower bound. On each product we seek positive edge weights
+with total incident weight one on the smaller side and a common weight
+at most one on the larger side. This will give the reverse bound.
+
+For one factor let $L$ be its graph Laplacian, $P(t)=\exp(-tL)$,
+$\chi$ its coloring by $\pm1$ and $\eta$ its mean. The factor has at
+most $V=4^c$ vertices, since there are at most $c+1$ circles per
+resolution and one marked label. Degrees are at most $2c$ by the local
+saddle maps. Set $\epsilon=1/(8c)$ and $u=1-1/(8c)$. The stochastic
+operator $P(t)$ contracts the supremum norm, so
+\[
+ \chi(w)(P(t)\chi)(w)\ge1-4ct\qquad (0\le t\le\epsilon)
+\]
+by integrating the derivative and using $\|L\chi\|_\infty\le4c$.
+For later times we need a bound strictly below one in modulus. In
+\[
+ P(\epsilon)=e^{-1/4}\sum_{j\ge0}
+ \frac{(1/4)^j}{j!}\left(I-\frac L{2c}\right)^j
+\]
+the matrix in parentheses is stochastic. The zeroth term gives
+same-color mass at least $e^{-1/4}$ and the first gives opposite-color
+mass at least $e^{-1/4}/(8c)$ because every vertex has a neighbor.
+Hence both $\|P(t)\chi\|_\infty$ and $|\eta|$ are at most $u$ for
+$t\ge\epsilon$.
+
+The smallest positive eigenvalue is at least $1/V^2$. Indeed, for
+a mean-zero function the squared norm is at most $V$ times the
+squared range. Along a path from a minimum to a maximum,
+Cauchy--Schwarz bounds the squared range by $V$ times the graph
+energy. The spectral theorem now gives
+\[
+ \|P(t)\chi-\eta\one\|_\infty\le \sqrt V\,e^{-t/V^2}.
+\]
+The estimates are uniform even when the factors come from different
+quantum degrees.
+
+\newpage
+\section{The remaining parity question}
+
+\lead{Completing the proof of Theorem~\ref{match}.}
+On a component with factors indexed by $i$, put
+$\chi=\prod_i\chi_i$, $\eta=\prod_i\eta_i$, reversing one coloring if
+necessary so $\eta\ge0$. Write $L$ for the product Laplacian. Its
+coordinate summands commute, so its heat operator factors. The function
+\[
+ f(v)=\int_0^\infty
+ \left(\prod_{i=1}^n(P_i(t)\chi_i)(v_i)-\eta\right)\,dt
+\]
+solves $Lf=\chi-\eta\one$ by differentiation. We show that $f$ has the sign
+of $\chi$ at each vertex. On $[0,\epsilon]$ integrate $(1-4ct)^n$
+and subtract the mean correction. On the tail telescope the product,
+replacing one factor at a time by its mean. The bounds of Section 4 give
+\[
+ \chi(v) f(v)\ge
+ \frac{1}{8c(n+1)}-\epsilon u^n-nu^{n-1}V^{5/2}>0.
+\]
+For the last inequality it suffices that
+$16cn(n+1)e^{-(n-1)/(8c)}4^{5c/2}<1$.
+The expression decreases for $n\ge256c^2$. At the left endpoint
+its logarithm is at most $14+5\log c+1/8+(5\log 2-32)c<0$.
+
+Give each edge weight $(f(v_+)-f(v_-))/(1+\eta)>0$.
+The equation for $Lf$ gives incident sums $1$ on the smaller side
+and $(1-\eta)/(1+\eta)$ on the larger. Add as many dummy vertices
+as the size difference to the smaller side, each distributing unit
+weight uniformly over the larger side. The resulting matrix is doubly
+stochastic. It is a convex combination of permutation matrices.
+Indeed Hall's theorem gives a matching of positive entries, and
+subtraction of the smallest weight on it preserves equal row and
+column sums. Iteration exhausts the support. Each positive edge
+therefore occurs in some perfect matching. Removing the dummies gives
+the theorem, including the choice of partner of a single dummy.\hfill$\square$
+
+\lead{Counting with parity.}
+For a unit $J=1$. Orient each near-perfect matching by the differential
+$D$ and group the matchings by their sets of sources and targets. A
+group has odd size exactly when the corresponding minor over $\F$ is
+invertible. If the matrix has size $M$ and the original reduced
+homology has dimension $h$, then $\operatorname{rank}D=(M-h^n)/2$ by
+the field tensor formula. A maximal minor can use disjoint row and
+column labels. Choose a maximal independent set of columns. The
+coordinate vectors indexing them span a space meeting $\ker D$ only
+at zero, hence meeting $\operatorname{im}D$ only at zero since $D^2=0$.
+Projecting the image off those coordinates is injective. Selecting
+independent rows in this projection gives the required minor.
+
+Thus an odd group exists exactly when $h=1$, which detects the unknot
+by \href{https://arxiv.org/abs/1005.4346}{Kronheimer--Mrowka} and
+universal coefficients. The example on page one shows how even groups
+can occur in an abstract complex. Proving that some group is odd for
+every actual unit is the missing implication.
+
+\lead{What a counterexample would force.}
+For a unit let $\mu_n$ be the maximum matching size. Theorem~\ref{match}
+and the rank formula give
+\[
+ \mu_n-\operatorname{rank}D=\frac{h^n-1}{2}
+ \qquad (n\ge256c^2).
+\]
+The Euler characteristic forces $h$ to be odd. A nontrivial unit would
+therefore force a loss of at least $(3^n-1)/2$ despite every edge
+occurring in some maximum matching. This alternative concerns the
+entire complex, with no restriction on the unknotting number.
+
+\newpage
+\section{Agreement with the unknot on a growing interval}
+
+Write $F_K(q)=V_K(q^2)$ in our convention and
+$H_J(K)=\sum_i\dim_{\F}\Kh^{i,J}(K;\F)$. Two knots can have identical
+Jones coefficients in a long central interval and very different homology
+in each even degree of that interval. This remains possible when the coefficients
+in the interval agree with those of the unknot, including its coefficient
+at zero.
+
+\begin{theorem}\label{window}
+For every integer $k\ge1$ a classical knot $K_k$ has a diagram with
+$576k$ crossings and satisfies
+\begin{align*}
+ F_{K_k} &\equiv 1\pmod{q^{48k}-1},\\
+ [q^J]F_{K_k}&=\mathbf 1_{J=0} && (|J|<48k-12),\\
+ H_J(K_k)&\ge 64k^5+\mathbf 1_{J=0} && (J\text{ even},\ |J|\le k).
+\end{align*}
+The full polynomial has $66$ terms and coefficient norm $377$.
+\end{theorem}
+
+Let $D_m$ be the closure of $(\sigma_1\sigma_2)^m$ for $m>0$,
+and $D_{-m}$ its reverse mirror. Put $L=24k$ and take the connected
+sum of the six $D_m$ with signed parameters
+\[
+ 3L+1,\quad 3L-1,\quad -2L-1,\quad -2L+1,\quad -L-1,\quad -L+1 .
+\]
+They are knots since $3\nmid m$. The sum of the crossing counts
+$2|m|$ is $24L$. With $t=q^2$ and $A=t+t^{-1}$, the calculation
+in Section 7 gives $F_{D_m}=At^m-t^{2m}$ for these signed parameters.
+At $t^L=1$ each factor is one as $m\equiv\pm1\bmod L$.
+
+\lead{Cancellation at the center.}
+Extract $-t^{2m}$ from each factor. Their product is one since
+$\sum m=0$. Temporarily treat $z=t^L$ as independent. Grouping the
+parameters in pairs $bL\pm1$ gives
+\[
+ F_{K_k}=P(z^{-3})P(z^2)P(z),\qquad P(w)=1-A^2w+A^2w^2.
+\]
+For $i,j,h\in\{0,1,2\}$ the solutions of $-3i+2j+h=0$ are exactly
+the three diagonal triples. Thus $[z^0]F_{K_k}=1-A^6+A^6=1$.
+All coefficients in $z$ have $t$-degrees between $-6$ and $6$.
+Substituting $z=t^L$ separates the blocks, leaving the stated interval
+unchanged. The coefficient of $z^{-6}$ is $A^2$, so $F_{K_k}\ne1$.
+
+For completeness, sum $(-1)^{i+j+h} A^{2b}$ at each slope
+$s=-3i+2j+h$, with $b$ the number of nonzero indices. Expanding the
+binomials gives the following counts and sums of absolute coefficients.
+\[
+\begin{array}{c|rrrrrrrrrrrrr}
+s&-6&-5&-4&-3&-2&-1&0&1&2&3&4&5&6\\ \hline
+\#&3&5&0&7&7&7&1&7&7&7&5&5&5\\
+\|\cdot\|_1&4&16&0&60&32&64&1&44&64&48&12&16&16
+\end{array}
+\]
+
+\newpage
+\section{Two persistent rows in the reduced cube}
+
+For $D_m$, $m\ge0$, take the unshifted reduced degrees
+$i=|S|$ and $j=|S|+\#1-\#X+1$, counting the marked $X$.
+Normalization adds $2m$ to $j$. For every $a\ge1$ we will use
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item dimension at least two in row $6a+2$ for all $m\ge3a+2$,
+\item some $r_a\in\{-2,0\}$ giving dimension at least two in row
+$6a+r_a$ for all $m\ge3a+1$.
+\end{itemize}
+
+\lead{Filtering by two crossings.}
+Write $s=\sigma_1$, $t=\sigma_2$ here, and $e_i$ for the smoothing
+with a turnback in positions $i,i+1$. Keep the mark on a closure arc.
+The states beginning with $1$ form a subcomplex. In the quotient,
+states beginning with $01$ form a subcomplex, leaving the states with
+$00$. The corresponding diagrams are
+\[
+ E_1=\operatorname{cl}(e_1 t(st)^{m-1}),\quad
+ E_2=\operatorname{cl}(e_2(st)^{m-1}),\quad D_{m-1}.
+\]
+Both $E$ pieces have the extra shift $(1,1)$. For $m=3a+r$,
+$1\le r\le3$, their homology before connecting maps is given below.
+Add $(4a,6a)$ to each displayed pair $(i,j)$.
+\[
+\begin{array}{c|c|c|c|c}
+r&E_1&E_2&\text{negative counts at }a=0&
+ \text{unlink components}\\ \hline
+1&(1,0)&(1,0),(1,2)&(0,0)&(1,2)\\
+2&(3,4)&(2,2)&(2,1)&(1,1)\\
+3&(4,4),(4,6)&(4,6)&(3,3)&(2,1)
+\end{array}
+\]
+
+A full twist commutes past braid letters. At a cup, a half twist
+starting on the cup pair removes by a kink and a cancelling pair on
+the third strand, moving the cup to the other pair. Two such operations
+return it. Each full twist has four negative crossings because the
+cup strands are oppositely oriented and every pair crosses twice.
+
+For $r=1$ the remainders are $e_1t,e_2$. For $r=2$ reduce
+$e_1tst=e_1sts$ and $e_2st$ to $e_1t,e_2s$ by removing adjacent
+kinks, cyclically when needed. For $r=3$ complete $e_1tstst$ to a
+full twist with one removable kink. Reduce $e_2stst$ to $e_2sts=e_2tst$
+and then $e_2s$. The downward and upward signs just below the
+turnbacks can be taken as $(+--,+-+)$, $(+-+,++-)$ and $(+-+,+-+)$
+in the three cases. Swapping signs at every crossing gives the indicated
+negative counts. For $N$ crossings of which $b$ are negative the
+shift from normalized unlink homology is $(b+1,3b-N+1)$ including
+the resolved bit. An extra unlink component supplies shifts $\pm1$
+in $j$. This verifies the table.
+
+Starting at $(q+q^{-1})^2$ for $m=0$, addition of the signed terms
+in the table gives the unshifted Euler polynomial
+\[
+ q^{-2}+q^2+
+ \begin{cases}2q^{2m}&3\mid m,\\-q^{2m}&3\nmid m.\end{cases}
+\]
+This proves the factor formula in Section 6 by shifting and mirror duality.
+
+\newpage
+\section{Survival of the classes and the rank estimate}
+
+\lead{Why a predecessor survives.}
+For the positive braid knots in the two initial cases use the reduced
+Bar--Natan deformation in characteristic two. Set $X^2=X$ and add
+$1\otimes1$ to $\Delta(1)$, keeping $\Delta(X)=X\otimes X$.
+The orthogonal idempotents $X,1+X$ each split into two copies of
+their own color. The mark stays $X$. In the original basis the added
+terms raise quantum degree by two. The finite filtration thus has
+ordinary reduced homology on its first homology page, with later
+differentials increasing cohomological degree by one.
+
+Fix idempotent colors on the diagram arcs. Each crossing with both
+smoothings allowed is monochromatic. Its cube is contractible since
+changing that smoothing acts by the identity. In any surviving coloring
+the colors must switch on both passing strands at every crossing. The
+mark determines at most one coloring on a knot. Alternating colors
+across the three vertical positions realizes it with oriented smoothings,
+in degree zero. Hence a class at the highest positive cohomological
+degree must have an incoming differential on some page, requiring a
+predecessor in ordinary homology.
+
+At $m=3a+2$ the table gives an isolated top class at $(4a+3,6a+4)$.
+It survives in ordinary homology since no other piece reaches that row.
+The only possible predecessor is at $(4a+2,6a+2)$. The row $6a+2$
+has Euler coefficient zero, so its dimension is at least two. For
+$m=3a+1$ use the isolated class at $(4a+1,6a+2)$ instead. The
+predecessor has $i=4a$ and $j\in\{6a-2,6a\}$. Both rows have zero
+Euler coefficient, so choose $r_a$ at a surviving one. In each argument
+the later $E$ pieces start above the row in question. The long exact
+sequences give persistence in all subsequent diagrams.
+
+\lead{Counting independent summands.}
+Use unshifted rows $x_1,x_2,y_1,\ldots,y_4$ in the order of Section 6,
+before mirroring. Under reduced connected sum the marked circles glue
+to one marked circle, giving a tensor product over $\F$. Mirroring
+reverses normalized gradings by duality, pairing opposite labels on
+unmarked circles and the two marked $X$ labels with one another.
+The shifts cancel, so the degree is $x_1+x_2-\sum_i y_i$.
+
+Fix even $J$ with $|J|\le k$. Choose integers $6k\le u<7k$, $2k\le v_i<3k$
+for $i=2,3,4$ and $7k\le a<8k$. Set $x_2=6u+2$, $y_i=6v_i+2$ for
+$i=2,3,4$. These satisfy the bounds of Section 7. To obtain
+$x_1-y_1=D=J-6(u-v_2-v_3-v_4)+4$, take $r=2$ if $6\mid D$ and
+$r=r_a$ otherwise. Use the first applicable line.
+\[
+\begin{array}{c|c|c}
+ \text{condition}&a'&(x_1,y_1)\\ \hline
+ D\equiv r-2\bmod 6 & a+(r-2-D)/6 &(6a+r,6a'+2)\\
+ D\equiv 2-r\bmod 6 & a+(D-2+r)/6 &(6a'+2,6a+r)
+\end{array}
+\]
+These cover every even $D$. Since $|D|\le19k+4$, we have
+$|a'-a|\le(19k+8)/6<5k$. Both indices are below $13k$ and positive,
+so even the shorter remaining braid, of parameter $48k+1$, suffices.
+
+\newpage
+\section{How much information can the outer terms carry?}
+
+The ordered tuple recovers $u,v_2,v_3,v_4$ and hence $D$. When
+$6\mid D$ we read $a$ from $x_1$. Otherwise the unique entry of
+$(x_1,y_1)$ incongruent to two modulo six is $6a+r_a$, determining
+$a$. Thus the $k^5$ tuples give distinct direct summands of dimension
+at least $2^6$ each. The central rank is odd by its Euler coefficient.
+This completes the proof of Theorem~\ref{window}.\hfill$\square$
+
+\lead{Combining different scales.}
+The window and root tests can hold with central homology growing
+faster than every polynomial in the crossing count, even when the
+coefficient norm grows more slowly than every positive power of the
+diagram size. For large $k$ take $d=\lfloor\sqrt{\log k}\rfloor$ and
+\[
+ T_k=K_k\mathbin{\#}K_{10k}\mathbin{\#}\cdots
+       \mathbin{\#}K_{10^{d-1}k}.
+\]
+Let $N$ be the crossing count of this connected sum diagram. Then
+\[
+ N=64k(10^d-1)=k^{1+o(1)},\qquad
+ \|F_{T_k}\|_1\le377^d=k^{o(1)}.
+\]
+The second estimate is the triangle inequality for coefficient
+convolution. Each factor is one modulo $q^{48k}-1$, so the product is
+also one there. For arbitrary finitely many roots of unity choose
+$k$ in the multiples of their orders. For roots in the ordinary variable
+$t$, take square roots first.
+
+Every nonconstant term in $F_{K_p}$ has absolute degree between
+$48p-12$ and $288p+12$. In a product term using any such terms,
+let $h$ be the largest index with nonzero chosen degree. Its absolute
+total degree is at least
+\begin{align*}
+ &48k\,10^h-12-\sum_{i<h}(288k\,10^i+12)\\
+ &\hspace{1cm}=48k-12+144k\sum_{i<h}10^i-12h\ \ge\ 48k-12 .
+\end{align*}
+Thus the product still agrees with the unknot throughout the central
+interval. Yet for every even $J$ with $|J|\le k$, take degree $J$ in the first
+factor and zero in all remaining factors. The tensor formula gives
+\[
+ H_J(T_k)\ \ge\ \prod_{i=0}^{d-1}64(10^i k)^5
+ \ \ge\ \exp\bigl((5-o(1))(\log k)^{3/2}\bigr).
+\]
+
+\lead{Scope of the obstruction.}
+All these polynomials have positive breadth, since breadth adds under
+multiplication. Consequently the examples leave open an implication
+using the vanishing of \emph{all} outer coefficients. They do rule out
+a polynomial bound on central rank from the interval, the prescribed
+root values and the above size bounds alone. For the matching question
+of Section 5, any argument using those tests must still account for the
+outer coefficients.
+\end{document}

@@ -1,0 +1,41 @@
+{
+  "goal": "detect",
+  "status": "conditional",
+  "routes": [
+    {
+      "missing": [
+        "finite",
+        "hit_coverage"
+      ],
+      "cost": 2
+    },
+    {
+      "missing": [
+        "binary_disk",
+        "coverage",
+        "finite"
+      ],
+      "cost": 3
+    },
+    {
+      "missing": [
+        "binary_disk",
+        "coverage",
+        "tight"
+      ],
+      "cost": 3
+    }
+  ],
+  "profile": {
+    "total": 32,
+    "unresolved": 20,
+    "newly_sufficient_if_proved": {
+      "binary_disk": 4,
+      "coverage": 4,
+      "finite": 8,
+      "hit_coverage": 6,
+      "tight": 2
+    }
+  },
+  "common_to_all_routes": []
+}

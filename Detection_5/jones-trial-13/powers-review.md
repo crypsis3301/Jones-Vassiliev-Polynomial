@@ -1,0 +1,46 @@
+# Independent verification of connected powers
+
+I checked [powers.md](powers.md) against the [Trial 12 conventions](../jones-matchings.tex) at the local checkpoint following dcdfcce1. The polynomial theorem and the unweighted consequence pass. The original goal is to force a nonconstant Jones term from any noncentral reduced mod-two Khovanov homology of a classical knot. The asymptotic criterion still requires that implication.
+
+## Coefficient theorem
+
+Use the normalization of the note. In fact for **every** interval of $L$ integers inside $[0,nD]$ the number of zeros is $O_P(L^{1-\epsilon})$, with the same $\epsilon$ as in the note and uniform in $n$ and the interval. Here is my reconstruction.
+
+* If $P-1=z^m U$, the $m$ rotations $U(\zeta z)$ are distinct. A collision would force a nonidentity rotation fixing both $z^m$ and $U$, hence $P$. For each residue the projection onto it cannot kill all $U^b$, even restricting to $0\le b<m$, since the corresponding Vandermonde is invertible. Fix one witnessing exponent $\ell$ per residue. The normalized coefficient $U(0)^{-b}[z^\ell]U^b$ is a nonzero polynomial in $b$ by the binomial expansion. For every sufficiently large $k$ in that residue, $b=(k-\ell)/m$ thus witnesses a nonzero coefficient of $\binom nb$ in the finite expansion of $[z^k]P^n$. This argument first fixes $d$ consecutive large $k$ and only then takes $n$ large, so there is a common threshold.
+* Write $A_l(j)=r_l(j-l)-ns_l$. The identity $zR(P^n)'=nSP^n$ gives $\sum_l A_l(j)c_{j-l}=0$ for every integer $j$. For coordinate $i$ of $\sum_l A_l(x+h)v_{h-l}$ substitute $t=k+l$. Since $A_l(x+h)=A_l(t)-r_l(t-h-x)$, the answer is
+  $$
+  \sum_t\frac{a_i^{t-h}}{t-h-x}\sum_l A_l(t)c_{t-l}
+  -a_i^{-h}R(a_i)P(a_i)^n=0 .
+  $$
+  The forward multiplier $r_0(x+h)$ is nonzero in $\mathbb C(x)$ and at all the needed specializations $x=j\ge0$, $h\ge d$.
+* The inverse of the displayed shift in the note sends $f_i(x)$ to $a_i f_i(x-1)$. Both maps carry subspaces to subspaces of the same dimension, since the field automorphism is bijective. Substituting $x+1$ shifts the denominator correctly and multiplying by $a_i^{-1}$ shifts the numerator. For a putative annihilator of the progression, pick a nonintegral specialization avoiding its poles and keeping a nonzero coordinate. This simultaneously works for every term. After clearing denominators, each summand has form $\lambda^m Q_\lambda(m)$. On the polynomial factor the operator $E-\mu$ for forward shift $E$ acts as $\lambda Q(m+1)-\mu Q(m)$. This lowers degree for $\lambda=\mu$ and preserves the degree of every nonzero polynomial otherwise. Isolating any one base thus forces its polynomial to vanish. Before clearing denominators the residues at $(k-b-y)/p$ now give a Vandermonde system separately in each collision group of roots, since the support contains a block at least as long as that group. Thus no such annihilator exists. In particular all vectors are nonzero and the first $d$ span by the recurrence.
+* For a visited proper subspace $W$, equality of $W$ and $T^{-p}W$ would trap a whole forward progression. For a line this rules out two visits. In dimension $s>1$, counting pairs by their positive distances gives at most $O_s(H^{2-2^{2-s}})$ pairs in $H$ indices by induction on the intersections. This gives $O_s(H^{1-2^{1-s}})$ visits, including when the intersection has dimension zero.
+* For each offset $h$ the coordinate vector relative to the first $d$ basis vectors has common denominator $\prod_{i=d}^h r_0(x+i)$, with the empty product allowed. Numerator degrees are at most $\max(0,h-d+1)$ by induction, since every recurrence multiplier is affine. Clearing all rows through $H-1$ gives determinant degree at most $dH$. At a nonexceptional start the same recurrence matrix acts on the ordinary initial coefficient column, so simultaneous vanishing would force the entire remaining tail through $nD$ to vanish. For an independent tuple translated from a block of zeros, its first index is the start and its last is at most $nD$, even in a partial end block.
+* Removing $O_d(H^d)$ exceptional starts in total, each block of length at most $H$ has at most $O_d(H^{1-\delta})$ remaining zeros, $\delta=2^{2-d}$. Partition just the chosen interval and take $H$ of order $L^{1/(d+\delta)}$. This gives the asserted local bound with $\epsilon=\delta/(d+\delta)$. Bounded lengths and the finitely many smaller $n$ are absorbed into the constant. With one distinct root the normalized polynomial is a power of a linear binomial.
+
+## Knot interpretation
+
+For a knot the reduced deformation over $\mathbb F_2$ has rank one. In the idempotent coloring argument the marked color uniquely propagates by switching on each passage. There are $2c$ passages around a knot with $c$ crossings, so this rule closes. Opposite colors on opposite ends of both strands give exactly one permitted smoothing at each crossing. A monochromatic crossing instead gives a contractible cube direction. Thus concentration of ordinary homology in one quantum degree forces rank one by filtration, hence the unknot by rank-one detection and universal coefficients. A Jones monomial is one by the values $V(1)=1$, $V'(1)=0$ for knots.
+
+Reduced connected sum gives an ordinary tensor product over the field. Its support is the exact sumset since graded dimensions are nonnegative. For the normalized one-factor support with endpoints $0,M$, every residue modulo $M$ has a representative $u$ formed from $r$ summands, since the residue semigroup is a subgroup generating the whole cyclic group. All $u+tM$ for $0\le t\le n-r$ occur by padding. This proves the count $(W/G)n+O_K(1)$. Multiplicativity and the coefficient theorem give $(b/g)n+O_K(n^{1-\epsilon})$ visible rows for $b>0$. For a nontrivial unit precisely one of the linearly many rows is visible. The constants depend on the fixed knot.
+
+## Weighted theorem
+
+The [weighted argument](weighted.md) passes with the central coefficient justification below. The gcd $g$ now means the gcd of the support of $Q$, which contains zero. I initially saw an argument using Cauchy–Schwarz on $V^n$. Counting terms of $V^n$ this way would require relating its lattice spacing to that of $Q$. The following direct proof avoids that issue.
+
+On the circle $Q^n=|V|^{2n}\ge0$, so each Fourier coefficient has modulus bounded by the mean $C_{n,0}$. The coefficient at $N=nD/2$ in the compressed translated polynomial power is exactly that mean, since the original support is symmetric. Evaluation at a maximizing point now gives
+$$
+A^n\le\sum_j |C_{n,j}|\le(nD+1) C_{n,0}\le(nD+1)A^n.
+$$
+The inequality $A\ge3$ for a nonunit follows because integer coefficients of sum one with sum of squares below three must form a single monomial.
+
+The squarefree part of the integer polynomial $P$ is rational up to scale by the polynomial gcd algorithm. Taking a common fixed multiplier makes $R,S$ integral. Scaling $P$ to constant term one in the proof of the consecutive block leaves its support and logarithmic derivative unchanged. For pattern length at most $H$, the recurrence gives a coordinate matrix $M$ with $E M$ integral for the common forward denominator $E$. Both $E$ and entries of $EM$ are at most $(C_K n)^{O_K(H)}$ in absolute value. Indeed each new numerator uses at most $d$ earlier ones, each multiplied by an affine coefficient and the intervening forward factors. The resulting bound follows by induction on the offset with a fixed base $C_K n$. At a nonexceptional start, $|\det(EM)|\ge1$, and $M^{-1}=E\,\operatorname{adj}(EM)/\det(EM)$ gives the claimed cost for recovering the initial coefficients.
+
+Since $s_d=D r_d$, the two coefficients for forward and reverse propagation are $r_0j$ and $r_d(j-d-nD)$. Within $B+d=o(n)$ of $N$, their absolute values are even bounded below by a positive constant times $n$. All recurrence coefficients are $O_K(n)$ there. Propagating to $N$ thus costs at most $\exp(O_K(B))$, which also absorbs $\exp(O_K(H\log n))$ since $H$ grows as a fixed sublinear power of $B$. Hence every nonexceptional independent pattern contains an entry of magnitude at least $A^n\exp(-C_K B)$ for large enough $C_K$. The same propagation works directly in order one. The local counting argument now bounds the smaller entries by $O_K(B^{1-\epsilon})$.
+
+Mirror duality and tensor product give the random sum in the note. In the nonconstant case its one-step characteristic function is $|\mathbb E e^{itX}|^2$, attaining one exactly when every occupied grade difference gives phase one. Its expansion there is $1-\operatorname{Var}(X)t^2+O_K(t^4)$ in the displacement $t$. The variance is positive, so integration of its $n$th power near the finitely many maxima gives the uniform $O_K(n^{-1/2})$ point bound, with exponentially small remainder. Exactly $G$ of the $g$ discrete frequencies are maxima by $G\mid g$. This proves the residue law. In the variance window the bad probability is at most
+$$
+O_K(B^{1-\epsilon} n^{-1/2})
+=O_K(n^{-\epsilon/4-\epsilon^2/4}).
+$$
+Adding the variance tail gives $\eta=\epsilon/4$, and $\epsilon\le1/3$ gives $B=O(n^{7/12})$. For a nontrivial unit the variance is still positive and only zero can be visible. The distinction from the unknot is therefore valid. No estimate here provides the needed universal lower bound on visibility.

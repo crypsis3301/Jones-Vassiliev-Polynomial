@@ -1,0 +1,48 @@
+{
+  "goal": "detect",
+  "facts": [
+    "cube",
+    "fillings",
+    "parents",
+    "curl_hall"
+  ],
+  "candidates": [
+    "hall",
+    "parity",
+    "model",
+    "budget"
+  ],
+  "rules": [
+    {
+      "if": [
+        "cube",
+        "hall",
+        "parity"
+      ],
+      "then": "detect"
+    },
+    {
+      "if": [
+        "model",
+        "budget"
+      ],
+      "then": "exposed"
+    },
+    {
+      "if": [
+        "fillings",
+        "parents",
+        "exposed"
+      ],
+      "then": "detect"
+    },
+    {
+      "if": [
+        "cube",
+        "curl_hall",
+        "parity"
+      ],
+      "then": "detect"
+    }
+  ]
+}
