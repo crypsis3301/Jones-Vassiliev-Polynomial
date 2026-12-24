@@ -1,0 +1,500 @@
+\section{Consequences of a single oriented prime exception}\label{sec:primes}
+
+Suppose $q=1$ in the notation of Section~\ref{sec:counts}. Every
+nontrivial unit is a connected power of the unique oriented prime unit.
+Indeed Jones spans add, and a monomial knot polynomial is one by its
+value and derivative at one. Reversal and reflection preserve the
+singleton, so every power is invertible and amphichiral with both signs.
+In particular its signature vanishes. A violation of any necessary
+condition below by a nontrivial unit, even a composite one, would force
+$q\ge2$.
+
+Write $G$ for ordinary Seifert genus and normalize
+\[
+ \Delta(t)=\sum_j d_jt^j=D(v),\qquad v=t+t^{-1}-2,\qquad D(0)=1.
+\]
+Symmetry gives this integral expression by the recurrence for
+$T_j=t^j+t^{-j}$. The breadth is $2\deg D\le2G$ by the Seifert matrix
+formula. Let $R$ and $h$ denote the total dimensions of hat knot Floer
+and reduced Khovanov homology over $\F_2$.
+
+\subsection{Combining the two amphichirality conditions}
+
+\begin{theorem}\label{thm:prime-breadth}
+Under $q=1$ a unit has $\Delta=1$ or breadth at least twelve. At twelve,
+$D=(1+cv^2(v+4))^2$ for some nonzero $c\in\Z$. A nonsquare in $\Z[v]$
+has breadth at least $22$, increasing to $30$ if $D$ is irreducible or
+the knot is hyperbolic.
+\end{theorem}
+
+\begin{proof}
+The determinant gives $|D(-4)|=1$. Since $D(-4)\equiv1\bmod4$,
+we have $D(-4)=1$. Also $D'(0)=0$. Indeed in
+$t=e^x$ the Jones skein relation gives constant term $(-2)^{k-1}$
+on $k$ components, and linear term $-3\lk$ on two components by
+switching mixed crossings to split them. Thus a negative-to-positive
+switch on a knot changes the quadratic term by $-3$ times the linking
+number of its smoothing. This is $-3$ times the change of the quadratic
+Conway coefficient. Unknotting gives $[x^2]V_K(e^x)=-3D'(0)$.
+
+By \href{https://arxiv.org/pdf/1608.04453#page=4}{Hartley's theorem,
+as stated by Conant and Manathunga, Theorem 2.4}, negative
+amphichirality gives
+\[
+ D(z^2)=f(z)f(-z),\qquad f(z)=\sum f_jz^j\in\Z[z],\quad f_0=1.
+\]
+The Gaussian unit $f(2i)$ has real part one modulo four, hence is one.
+Thus $4\mid f_1$ and $f_2\equiv4f_4\bmod16$. Since $2f_2=f_1^2$,
+$f_4$ is even. Modulo two $D(v)=f(v)$, so the coefficients in degrees
+$1,2,4$ vanish.
+
+Every divisor $E$ normalized at zero also satisfies $E(-4)=1$.
+Consequently $4\mid E'(0)$ and no divisor has degree one. If $E$ is
+irreducible of odd multiplicity, $E(z^2)$ must split, since an
+irreducible even factor occurs evenly in the norm. A proper normalized
+irreducible factor $u$ cannot be even, since the quotient would then
+also be even. Its distinct reflection divides too, and their even
+product exhausts $E(z^2)$ by irreducibility in $v$. Again $u(2i)=1$,
+so $4\mid u_2$ and $[v^2]E$ is even.
+
+For positive amphichirality use
+\href{https://ir.library.osaka-u.ac.jp/repo/ouka/all/58866/ojm53_02_439.pdf#page=15}{Kadokami and Kobatake, (5.1) and Lemma 5.1(2)}.
+Each symmetric constituent can be centered and normalized in $\Z[v]$
+since value $\pm1$ at one excludes antisymmetry and odd span. Grouping
+the pure squares into $H^2$, the remaining factors have form
+\[
+ F_0^2F_1\cdots F_n,\qquad
+ F_i\equiv F_0^{2^i}P_j(w)^{2^{i-1}}\pmod2\quad(1\le i\le n),
+\]
+where $n,j\ge1$, $\alpha$ is positive odd,
+$w=t^\alpha+t^{-\alpha}$ and $P_j(w)=\sum_{k=-j}^jt^{k\alpha}$.
+Each factor has degree at least $(2^n-1)j\alpha$ and reduces to
+$F_0^{2^{n+1}}P_j^{2^n-1}$. In characteristic two $w=v+O(v^2)$
+since its integral linear coefficient is $\alpha^2$.
+
+Start with $P_{-1}=P_0=1$ over $\F_2$ and iterate
+$P_{j+1}=wP_j+P_{j-1}$. The transition matrix $A$ satisfies
+$A^2=I+wA$, so for dyadic $s\ge2$,
+$A^{2s}=I+w^s A^s\equiv(1+w^s)I\bmod w^{s+1}$.
+The linear term of $F_1$ vanishes, so $j\equiv0,-1\bmod4$ since
+$P_1,P_2$ have linear terms. The shifts by four and eight now show
+that the quadratic term of $P_j$ vanishes precisely for
+$j\equiv0,-1\bmod8$, and within those classes $P_j\equiv1\bmod w^4$
+with quartic term zero precisely for $j\equiv0,-1\bmod16$.
+
+If $D$ is nonsquare, at least one factor remains. With just one,
+$H^2$ has zero quadratic term modulo two, forcing $j\ge7$.
+A nonconstant $H$ adds at least four degrees. Otherwise the quartic
+test gives $j\ge15$ since even $F_0^4$ has zero quartic term.
+This last case applies to irreducible $D$ and is available for
+hyperbolic knots by the single factor assertion of Lemma 5.1.
+
+Suppose several factors fit in degree ten. Three can only have indices
+three or four, contradicting quadratic parity. For two, both have
+$n=\alpha=1$ since $9+3>10$. An index at least seven could only pair
+with three, again failing quadratic parity. For mixed indices $3,4$,
+the degree budget forces constant bases $F_0$. Modulo two
+$P_3=1+v^2+v^3$ is irreducible and coprime to $P_4=P_3+v^4$.
+Thus an integral irreducible reducing to $P_3$ occurs oddly, violating
+the divisor test. Equal indices contribute $P_j^2$ with nonzero
+quartic term, forcing nonconstant $H$. Only two cubics reducing to
+$P_3$ and a squared quadratic fit. Both cubics are irreducible by
+minimum divisor degree and must coincide by the same odd multiplicity
+test. This gives a square.
+
+Finally if $D=L^2$ with $L(0)=1$, then $L(-4)=1$ and $L'(0)=0$.
+Thus $v^2(v+4)\mid L-1$, proving the claim.
+\end{proof}
+
+\subsection{Rank bounds and their hypotheses}
+
+\begin{theorem}\label{thm:prime-rank}
+For a nontrivial unit isotopic to its reversed mirror,
+$h\equiv R\equiv1\bmod4$ and
+\[
+ h\ge R\ge
+ \begin{cases}
+ 13&\Delta=1,\ G=1,\\
+ 21&\Delta=1,\ G\ge2,\\
+ 41&\Delta\ne1.
+ \end{cases}
+\]
+In the last case $d_0\ge7$ and $\|\Delta\|_1\ge25$.
+Under $q=1$ and breadth twelve the minimum bound increases to
+$97$ for $G=6$ and $113$ for $G\ge7$. For $q=1$, $G\le7$ and
+$\Delta\ne1$, breadth twelve is automatic.
+\end{theorem}
+
+\begin{proof}
+We take two preprint results as inputs. The spectral sequence of
+\href{https://arxiv.org/pdf/2505.01914#page=52}{Nahm, Theorem 1.1
+and Corollary 11.17}, starts from reduced Khovanov homology of the
+mirror, giving $h\ge R$ by mirror duality. The graded inequalities of
+\href{https://arxiv.org/pdf/2612.31249#page=23}{Wang, Theorem 1.1,
+(3.5) and (6.3)} will be used at the outer two Alexander levels.
+
+Write $R_j(z)$ for the dimension polynomial at Alexander degree $j$,
+with exponent $M-j$ for Maslov degree $M$. Put $r_j=R_j(1)$,
+$e_j=(-1)^jd_j$ and $P^*(z)=P(z^{-1})$. Conjugation preserves $M-j$
+and reverses $j$, while mirror duality negates both gradings
+(\href{https://arxiv.org/pdf/math/0209056}{Ozsv\'ath and Szab\'o,
+(1)--(4), \S3.5}). Therefore
+\[
+ R_j=R_{-j}=R_j^*,\qquad R_j(-1)=e_j,\qquad
+ r_j\ge|e_j|,\qquad r_j\equiv e_j\pmod4.
+\]
+Indeed odd exponents pair. Summation gives $R\equiv\Delta(-1)=1$
+modulo four. Odd homological degrees likewise pair under Khovanov
+duality and its Euler characteristic is one, giving the claim for $h$.
+
+Let $b=G-1$ and $P$ record the ranks by $M-j$ of the vertical first
+differential $G\to b$. Then coefficientwise
+\[
+ 0\ne R_G\le P+P^*\le R_b .
+\]
+Nonvanishing uses \href{https://arxiv.org/pdf/math/0601618#page=8}{Ozsv\'ath and Szab\'o, (4) and Theorem 2.2} over $\F_2$.
+Wang bounds the sum of horizontal ranks $-G\to-b$ and vertical ranks
+$-b\to-G$. Interchanging filtrations identifies the former with
+$P$, preserving $M-j$. Filtered duality gives $P^*$ for the latter
+by transposing the vertical maps
+(\href{https://arxiv.org/pdf/1512.00383#page=8}{Hom, pp.~7--8}).
+
+When $\Delta=1$, every off-center rank is divisible by four. In genus
+one $r_0\ge r_1\ge4$ implies $r_0\ge5$. Above genus one the two outer
+pairs and center cost at least $17$. At equality $r_0=1$,
+$R_G=R_b=P+P^*$ and there are no further levels.
+The sole central class survives since the terminal generator has
+filtration $\tau=0$ by \href{https://arxiv.org/pdf/math/0301149#page=13}{Ozsv\'ath and Szab\'o, Lemma 3.3}.
+After first cancellations both positive levels have polynomial $U=P^*$
+with one exponent of each parity since $R_G(-1)=0$. Later arrows drop
+Alexander degree by at least two and Maslov degree by one. They must
+pair all positive levels with negative ones. Their Maslov polynomials
+of sources and targets are $S=z^b(1+z)U$ and $S^*$, so $S=zS^*$.
+Thus $U=z^{-2b}U^*$, impossible since reflection about $-b$ preserves
+parity and fixes only one integer. This gives $21$.
+
+\keyline{Nonconstant Alexander polynomial.}
+Use only the negative amphichirality part of the previous proof.
+Put $A(x)=f(x-x^{-1})=\sum b_jx^j$. Then
+$A(1)=A(i)=1$, $b_{-j}=(-1)^jb_j$ and
+$\Delta(x^2)=A(x)A(x^{-1})$. In particular $b_0$ is odd. Comparing
+constant coefficients, then quadratic terms at $x=e^y$, gives
+\[
+ C=d_0=b_0^2+2\sum_{j>0}b_j^2,\qquad
+ \sum_{\substack{j>0\\j\ {\rm even}}}j^2 b_j
+ =2\left(\sum_{\substack{j>0\\j\ {\rm odd}}}jb_j\right)^2 .
+\]
+Indeed the left sum is $[y^2]A(e^y)$ and the inner right sum is half
+the linear coefficient. The norm has zero quadratic term.
+
+Call $j>0$ active if $b_j\ne0$. For magnitudes at most two there
+must be at least three active indices. Odd indices cancel at $i$,
+and two such indices of equal magnitude have nonzero signed moment.
+One even index alone is impossible and two require equal indices or
+irrational ratio. Hence $C\ge7$. At seven there are three unit
+magnitudes. Two odd indices would force a square twice a nonzero
+square. With all indices even, $A(1)=1$ and the moment give
+\[
+ \Delta=(-1+T_a+T_b-T_c)^2,\qquad
+ 0<a<b<c,\qquad a^2+b^2=c^2 .
+\]
+In particular $d_c,d_{a+b}\ge2$ by expansion.
+
+Put $p=\sum_{j>0}\max(d_j,0)=\sum_{j>0}\max(e_j,0)$, using
+$\Delta(\pm1)=1$. Then $\|\Delta\|_1=2C-1+4p$, and $p\ge1$
+since $\sum_{j>0}j^2d_j=0$. Only $C=9,p=1$ could still give less
+than $25$. The unique positive term above zero must lead by that
+moment equation. Its index $m$ is even since $d_m=(-1)^mb_m^2$
+at $m=\deg A$. Thus all odd-index coefficients vanish by evaluation
+at $\pm1$. Modulo two $d_j\equiv b_j$ by the norm, so all odd-index
+$b_j$ are even. The budget $C=9$ leaves four even indices of unit
+magnitude with balanced signs by $A(1)=1$. Make $A(\sqrt t)$ monic
+by choice of sign. If $l$ is its leading index and $j$ the next
+largest positive index with positive coefficient, the square has
+coefficient at least two at $l+j$ since all intermediate products
+are nonnegative. This contradicts $p=1$.
+
+Let $s$ count positive indices with $b_j$ odd, equivalently $e_j$ odd.
+Each negative odd $e_j$ costs two generators beyond $|e_j|$ at each
+of $\pm j$ by congruence. Separating the odd remainders in $p$ gives
+\[
+ R\ge L=2C-1+4s+
+ 8\sum_{j>0}\left\lfloor\frac{\max(e_j,0)}2\right\rfloor .
+\]
+If $R<41$, then $C+2s\equiv1\bmod4$ forces $C+2s\le17$.
+Magnitudes one and two cost four and eight respectively, and larger
+ones exceed the budget. Thus $|b_0|=1$ and only three or four unit
+magnitudes, or two units and a double, remain.
+
+For three units the triple above has odd coefficients at $2a,2b,2c$,
+all distinct from $c,a+b$ since $c=2a$ would imply $b^2=3a^2$.
+Each contributes to $p$ or to the negative odd count for $e$. Hence
+$L\ge13+4(4+3)=41$. Otherwise $C+2s=17$, forcing $e_j\le1$ for
+$j>0$. Write $A(ix)=E(x)+iJ(x)$ with real symmetric parts, so
+$\Delta(-x^2)=E^2+J^2$. If all active indices have one parity,
+the positive-index coefficients of the varying part sum to zero by
+$A(i)=1$ and evenness of their sum. Its leading magnitude is one
+by the square coefficient. Making it monic leaves another positive
+coefficient, whether the signs split two against two or a double
+opposes two units. The preceding square argument contradicts $e_j\le1$.
+
+In mixed parity the odd entries must cancel at $i$. With a double
+this would leave a solitary even double, impossible at one.
+Thus there are two odd unit indices $a<b$ and two even ones $2u,2v$
+of signs $+,-$, with $b_0=1$ and $u,v$ of equal parity. Let $w,z$
+be the even and odd numbers among $(b\pm a)/2$. The odd signs oppose
+exactly when $a\equiv b\bmod4$, so the odd moment has magnitude $2w$.
+Consequently $u^2-v^2=2w^2$ and squaring the two parts gives
+\[
+\begin{aligned}
+\Delta(-t)={}&9+2(-1)^u(T_u-T_v)+T_{2u}+T_{2v}\\
+ &-2T_{u+v}-2T_{u-v}+T_a+T_b-2T_w-2T_z .
+\end{aligned}
+\]
+Even $u$ gives $e_u\ge2$ since $w<u$. For odd $u$, only $-2T_z$
+can offset the positive contribution at $v$, forcing $z=v$.
+Now $b=w+v\le2u-3$, so the degree is $2u$ with $d_{2u-1}=0$.
+If $G>2u$, genus detection forces positive rank at a zero coefficient.
+If $G=2u$, Wang does so at $G-1$. Such a pair costs eight beyond
+$L=33$, a contradiction.
+
+\keyline{Breadth twelve.}
+For $q=1$, Theorem~\ref{thm:prime-breadth} forces a nonconstant $D$
+of degree at most seven to be a square of degree six. At breadth twelve
+in any genus,
+$\Delta(-t)=(1+c(4+T_1-2T_2-T_3))^2$, giving
+\[
+\begin{aligned}
+(e_0,e_1,e_2,e_3)&=(1+8c+28c^2,\,2c+8c^2,\,-4c-17c^2,\,-2c-12c^2),\\
+(e_4,e_5,e_6)&=(2c^2,4c^2,c^2).
+\end{aligned}
+\]
+Only $e_2,e_3$ are negative here. Thus the norm is $1-4(e_2+e_3)$,
+and only $e_2$ can be negative odd. Congruence gives
+\[
+ R\ge 1+24c+116c^2+4\mathbf1_{c\ {\rm odd}},
+\]
+minimized at $c=-1$ with value $97$, otherwise at least $145$.
+For $G=7$, $r_7\ge4$ adds eight across the two signs, and for
+$|c|=1$ also $r_6\ge r_7$ and $r_6\equiv1\bmod4$ add eight beyond
+the two rank-one contributions. For $G\ge8$ the two outer pairs
+both have zero coefficient, adding sixteen. These are arithmetic
+minima, with no assertion of realization.
+\end{proof}
+
+\subsection{What an upper bound would prove}
+
+Detection is equivalent to a uniform finite cap on $R$ for units,
+and also to uniform $\log R=o(G)$ on units. The result of
+\href{https://arxiv.org/pdf/math/0209056#page=43}{Ozsv\'ath and
+Szab\'o, Theorem 7.1 and Corollary 7.2} gives the filtered tensor
+formula. Reducing modulo two and taking associated graded hat
+complexes gives by field K\"unneth
+\[
+ V_{K^{\# n}}=1,\qquad G(K^{\# n})=nG(K),\qquad
+ R(K^{\# n})=R(K)^n
+\]
+for any unit, using genus additivity. Detection gives cap one and
+any cap implies the uniform estimate. A nontrivial unit has $G>0$
+and $R>1$ by the two extreme levels. Its powers contradict the
+estimate at $\epsilon=\log R(K)/(2G(K))$. Even a strict improvement
+$\log R(K^{\# n})<n\log R(K)$ for one $n\ge1$ per nontrivial unit
+would suffice, but needs independent justification. A bound with
+unrestricted dependence on fixed genus leaves this issue open.
+
+\subsection{One rational replacement from the unknot}
+
+\begin{proposition}
+If a nontrivial unit $K$ arises by a rational tangle replacement from
+$U$ at distance $d$, then $\sigma(K)=0$ or $\gcd(d,6)>1$ suffices
+to produce infinitely many prime units of bounded diagram genus.
+Consequently under $q=1$ no such nontrivial $K$ exists at any distance.
+\end{proposition}
+
+\begin{proof}
+Distance is the intersection number of filling slopes in the branched
+double cover. The unknot filling gives $S^3$, so the lifted exterior
+is a knot exterior. A slope $p/q$ kills $p$ times its homology
+generator. Thus determinant one gives $K=K_m=T(1/m)$, $|m|=d$,
+with $K_0=U$ and longitude filling $L=T(0)$ of determinant zero.
+Take vertical infinity and horizontal zero. The exterior has no
+closed strand and $L$ cannot be a knot, so its two arcs connect each
+row separately. The $K_n$ insert $n$ antiparallel half twists since
+one half twist lifts to a longitude twist.
+
+Use \href{https://arxiv.org/pdf/2109.14049#page=11}{Kotelskiy et al.,
+Lemma 2.10 and \S4}. Rank one at infinity leaves a single rational
+curve of length one and even integral slope $s$, plus vertical special
+curves of total even length $E$. Pairing by distance, with contribution
+two for coincident rational slopes, gives
+\[
+ h(K_n)=|n|E+|1-ns|,\qquad h(L)=E+|s|+2\mathbf1_{s=0}.
+\]
+Thus $R(K)\le h(K)\le1+d\,h(L)$ and the smaller neighbor rank at
+$n=\pm1$ is $h(L)-1$. A rational exterior would give only two-bridge
+knots of determinant one, hence unknots. Otherwise Theorem 1.2 of
+the same paper precludes another unknot filling.
+
+Orient $L$ from $K_0$ and put $\ell=\lk(L)$. For $t=A^{-4}$,
+$\delta=-A^2-A^{-2}$ and turnback $e$ with $e^2=\delta e$, choose
+the increment inverse to $(-A^3)(AI+A^{-1}e)$. Its eigenvalues on
+$e/\delta,I-e/\delta$ are $1,-t$. Closing the first gives $V_L/\delta$.
+Odd $n$ reverses one exterior arc and changes writhe by $-4\ell$.
+Using the old writhe therefore gives
+\[
+ t^{3\ell(n\bmod2)}V_{K_n}=1+B((-t)^n-1),\qquad B=1-V_L/\delta .
+\]
+Even $m$ forces $B=0$ and differentiation at one for $K_1$ gives
+$\ell=0$. Conversely $\ell=0$ forces $B=0$ at $m$.
+
+Smoothing one twist gives $L$ up to curls, inserting a cancelling pair
+first at zero. Use connected smoothed diagrams by adding Reidemeister II
+pairs if needed. Restoring a band borders the singular symmetrized
+Seifert form to a nonsingular one. Its radical therefore has dimension
+one and pairs with the added direction in a hyperbolic plane.
+Signatures agree, so $\sigma(L)=0$ and at odd indices
+$|\sigma(K_n)|=2|\ell|$ by
+\href{https://web.math.princeton.edu/~petero/GridHomologyBook.pdf#page=45}{Ozsv\'ath, Stipsicz and Szab\'o, Corollary 2.7.10}.
+
+If $\ell\ne0$, then $m$ is odd and $4\mid\ell$ by
+\href{https://webhomes.maths.ed.ac.uk/~v1ranick/papers/vdb.pdf}{van der Blij's lemma}
+on the even unimodular knot form. Now $B=(1-t^{3\ell})/(1+t^m)$.
+Regularity at primitive order $2d$ gives $2d\mid3\ell$ for $d>1$.
+If $3\mid d$, the removable value at $\zeta=e^{i\pi/3}$ is $3\ell/m$,
+making $V_{K_2}(\zeta)=1+(\zeta^2-1)3\ell/m$ nonreal, contrary to
+\href{https://web.math.ucsb.edu/~millett/Papers/1986Millett6LickorishCommMathHelv.pdf#page=10}{Lickorish and Millett, Theorem 3}
+for determinant one. Thus $\gcd(d,6)=1$ and $4d\mid\ell$, giving
+$|\sigma(K)|\ge8d$ in this remaining case.
+
+Under either sufficient hypothesis $B=0$, so every $K_n$ is a unit.
+Along one ray the ranks are $1+j(E+|s|)$ for $j>0$, with positive
+step since $K_m$ is nontrivial and $h(K_m)\ge R(K_m)>1$.
+Dirichlet's theorem gives infinitely many prime values. Such knots
+are prime since the marked reduced complexes tensor under connected
+sum and every nontrivial factor is a unit of rank greater than one.
+Within each parity another full twist adds two crossings and two
+Seifert circles, keeping diagram genus bounded.
+\end{proof}
+
+\subsection{A long twist at a crossing minimum}
+
+\begin{proposition}
+Close a two-string diagram $T$ of $n$ crossings without closed
+components by braid closure after $m$ signed twists. If the result
+$K_m$ is a unit and $|m|\ge\max(n,2)$, it is unknotted when both
+arcs run through. Otherwise it is unknotted or one of $K_0$ and
+$K_{\operatorname{sgn}m}$ is a nontrivial unit of at most $n+1$
+crossings. This excludes such a minimal diagram for a least-crossing
+nontrivial unit.
+\end{proposition}
+
+\begin{proof}
+Mirror to make $m>0$. Cap top and bottom separately to get $X$.
+Writing $T=aI+be$ in the bracket algebra, $x=a+\delta b=\langle X\rangle$,
+the two eigenvalues of the braid generator give
+\[
+ (t^{-1}+1+t)a+(-t)^j x=\delta A^{-j}\langle K_j\rangle.
+\]
+If $a=0$, $\langle K_j\rangle=(-A^{-3})^jb$, a signed monomial by
+unity at $m$. Evaluation and differentiation at one give knot units
+throughout, impossible for through arcs by permutation parity. If
+$K_0,K_1$ are unknots, two distinct $S^3$ fillings force rationality
+by \href{https://arxiv.org/pdf/2005.08162#page=9}{Sikora, proof of
+Lemma 14}. The resulting rational knot of determinant one is trivial.
+
+For $a\ne0$ the projection of $X$ is connected. Write $s_A,s_B$ for
+its extreme state circle counts and $g=(n+2-s_A-s_B)/2$ for its
+Turaev genus. Both $a,x$ have support in $t$ exponents in
+\[
+ [L,U]=[-(n+2s_A-2)/4,(n+2s_B-2)/4],\qquad U-L=n-g,
+\]
+since $a$ selects the through states and each switch changes the count
+by one. At $m$ the right side has breadth one, so the left summands
+must overlap and $m\le n-g+1$. The twist adds $m-1$ B circles and
+changes the A count by one. Thus $K_m$ has diagram Turaev genus at
+most $g+1$. By \href{https://arxiv.org/pdf/1707.05443#page=2}{Lowrance
+and Spyropoulos, Theorem 1.1} and alternating detection, only
+$g=1,m=n$ remains.
+
+Here overlap requires $a$ to attain $U$ and $x$ to be monomial at
+$L$, since the first summand starts at or below $U-1$ and ends at
+$U+1=L+m$. Two components would have absolute Jones values two at
+one and one at a primitive cube root, the latter by setting
+$A=e^{-\pi i/6}$ so $\delta=-1$ and summing the states.
+Thus $X$ is a knot unit, hence unknotted, with through arcs.
+For $r$ negative crossings normalization gives
+$3(n-2r)=n+2s_A-2$. The
+\href{https://arxiv.org/pdf/1604.03501#page=7}{Dasbach--Lowrance
+signature inequality, Proposition 3.1} gives $1\le s_B=3r-1\le1+r$,
+so $r=1$.
+
+\keyline{The boundary case.}
+Use the signed interlacement graph facts of the earlier project notes
+\emph{Low Jones coefficients beyond total writhe}, \S2, and
+\emph{Single-layer unknot detection}, \S9. Over $\F_2$ let $C$ record
+alternation of pairs of visits on $X$, $M=C+\operatorname{diag}(\text{negative})$
+and $N=M+I$. State circle counts equal one plus nullity for $M,N$
+respectively. Indeed changes of binary circle labels along the traversal
+give the corresponding kernel vectors, fixing one initial label.
+The two checkerboard states have nullities summing to $n$ and disjoint
+kernels, so $C+\operatorname{diag}b$ is idempotent for some $b$.
+
+The unique negative smoothing change from Seifert to A merges two
+circles, so $1+\dim\ker C=n-1$. The rank-two symplectic quotient
+therefore gives two or three complete multipartite classes off isolates.
+Even degrees force two even sizes or three of like parity. Three even
+sizes give $C^2=0$, requiring opposite checkerboard bits along every
+edge of a triangle. For part writhe sums $x,y,z$ the cited determinant
+formulas give $|1-xy|=1$ or $|xy+yz+zx|=1$. Thus one even sum is
+zero, or an odd sum is $-1$ and another is one since
+$(y-1)(z-1)\in\{0,2\}$. Denote the negative vertex by $P$, the
+positive partner by $Q$, and the remaining nonisolates by $D$.
+Using sets as indicators, direct multiplication gives
+\[
+\begin{array}{c|ccc}
+ \text{parts}&\ker N=\langle h_0\rangle&u&Nu=e_j,\ u_j=1\\ \hline
+ P\cup Q,D&P+D&P+Q&j=Q\\
+ P,Q,D&Q+D&P+D&j=P
+\end{array}
+\]
+Mark crossings between arcs by $v$ and put $w=(v,\mathbf1_m)$.
+Reversing one arc toggles signs of marked crossings and interlacements
+between marked pairs. All twists meet one another and the marked
+vertices. Thus the two matrices for $K_m$ are
+\[
+ \operatorname{diag}(M,I_m)+ww^t,\qquad
+ \operatorname{diag}(N,0_m)+ww^t .
+\]
+To attain $U$, each switch from all-B must split in any order.
+Only isolates and $j$ can switch, since nonzero coordinates of $h_0$
+separate circles. Their switches independently add the isolate basis
+vectors and $u$ to the kernel. Through status means both caps lie on
+one circle, equivalently $v$ annihilates the kernel by summing label
+changes along one arc. Thus $v^th_0=0$ and $v^tu=1$, since otherwise
+toggling $j$ cancels opposite leading terms in $a$. Likewise every
+isolate is marked. The table implies $v_P+v_Q=1$. An unmarked $D$
+vertex would share just one neighbor with a nonadjacent twist,
+contradicting checkerboard idempotence.
+
+Smooth each isolate together with a twist by oriented smoothing.
+They are adjacent twins of opposite signs. Visits $iA jB iC jD$
+become cyclic blocks $ADCB$. Every remaining chord lies within one
+block or joins opposite blocks by twin equality, so alternations and
+signs persist. Replacing a surviving twist by three of signs $+,-,+$
+restores the signed graph for one deletion. This transfers unity and
+unknot status by the cited signed graph theorem, which recovers the
+bracket and reduced mod-two Khovanov rank from the graph.
+
+Reuse $m=n$ after deletion. Now $v=(0,1,\mathbf1_D)$ by the table.
+For $Mz=v$ choose $(z_P,z_Q,\sum_D z_i)$ equal to $(1,0,1)$ or
+$(0,1,1)$ respectively. Then $v^tz+m=1$ modulo two. The first
+update adds $(z,\mathbf1)$ to the old kernel of dimension $n-3$.
+The second cuts the old kernel of dimension $1+m$ by $w^\perp$
+since $w$ meets a twist coordinate. Counts $n-1,m+1$ give Turaev
+genus one. Detection now applies and transfers back through the
+deletions.
+\end{proof}
+
+No argument here forces a least counterexample to admit this diagram
+or a single rational replacement. Neither the existence of a unit
+other than $U$ nor the possibility $q=1$ has been decided.

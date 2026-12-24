@@ -1,0 +1,75 @@
+% Typeset three times with pdfLaTeX from this directory.
+\RequirePackage{fix-cm}
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[english]{babel}
+\usepackage[left=25mm,right=25mm,top=25mm,bottom=24mm,headheight=23pt,headsep=12pt,footskip=27pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,mathpazo,tgpagella}
+\usepackage[scaled=.91]{helvet}
+\renewcommand{\ttdefault}{lmtt}
+\usepackage{microtype,xcolor,graphicx,booktabs,tabularx,array}
+\usepackage{enumitem,needspace,titlesec,fancyhdr,lastpage,tikz,xurl}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\usepackage[pdfencoding=auto,psdextra]{hyperref}
+\definecolor{body}{HTML}{192C39}
+\definecolor{ink}{HTML}{172F43}
+\definecolor{muted}{HTML}{486172}
+\definecolor{line}{HTML}{AEC8C7}
+\definecolor{accent}{HTML}{006468}
+\definecolor{pale}{HTML}{EAF4F2}
+\hypersetup{pdftitle={Jones detection. Collected research notes, Trials 1 to 10},colorlinks=true,linkcolor=accent,urlcolor=accent,citecolor=accent,bookmarksnumbered=true}
+\urlstyle{same}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\F}{\mathbb F}
+\newcommand{\lk}{\operatorname{lk}}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\keyline}[1]{\par\addvspace{5pt}\noindent{\sffamily\bfseries\color{accent}#1}\enspace}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{definition}[theorem]{Definition}
+\titleformat{\section}{\LARGE\sffamily\bfseries\color{ink}\raggedright}{\color{accent}\thesection}{.6em}{}
+\titleformat{\subsection}{\large\sffamily\bfseries\color{ink}\raggedright}{\thesubsection}{.6em}{}
+\titleformat{\subsubsection}{\normalsize\sffamily\bfseries\color{ink}\raggedright}{\thesubsubsection}{.55em}{}
+\titlespacing*{\section}{0pt}{0pt}{8pt}
+\titlespacing*{\subsection}{0pt}{11pt}{4pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{muted}JONES DETECTION\quad / \quad COLLECTED NOTES}
+\fancyhead[R]{\small\sffamily\color{muted}December 2026}
+\fancyfoot[L]{\small\sffamily\color{muted}Research draft\quad\textbullet\quad Trials 1--10}
+\fancyfoot[R]{\small\sffamily\color{muted}\thepage\enspace/\enspace\pageref*{LastPage}}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{line}\leaders\hrule height .55pt\hfill}}
+\setlength{\parindent}{1.1em}
+\setlength{\parskip}{2pt plus 0.45pt}
+\setlength{\emergencystretch}{2.5em}
+\setlist{leftmargin=1.65em,itemsep=2pt,topsep=4pt,parsep=0pt}
+\setcounter{tocdepth}{1}
+\linespread{1.035}
+\raggedbottom
+\widowpenalty=8500\clubpenalty=8500\displaywidowpenalty=5500
+\newcommand{\partnote}[1]{\clearpage\begingroup\input{#1}\par\endgroup}
+\begin{document}
+\color{body}
+\input{opening}
+\partnote{01-counts}
+\partnote{02-filling}
+\partnote{02a-directions}
+\partnote{02b-primefamilies}
+\partnote{03-primes}
+\partnote{03b-gradings}
+\partnote{04-effective}
+\partnote{05-colors}
+\partnote{06-isolation}
+\partnote{07-transfers}
+\partnote{08-paths}
+\input{08a-reconnections}
+\input{08b-layers}
+\partnote{09-tangles}
+\end{document}

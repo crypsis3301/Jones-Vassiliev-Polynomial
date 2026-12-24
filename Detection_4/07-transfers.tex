@@ -1,0 +1,99 @@
+\section{Moving twists between marked places}\label{sec:transfer}
+We use the companion paper \emph{Simultaneous face tests for Jones detection}, abbreviated \emph{Faces}. Its Sections 2--3 give the marked construction and its Sections 4--9 give the two signed quadratic forms, the span and forest restrictions, and the two 71-crossing controls. Here we prove the additional joint restrictions from Trials 8 and 9.
+
+\subsection{The adjusted cut and switch tests}
+Write $y=t^{1/2}$, $\delta=-y-y^{-1}$ and $H=\delta^2-1$. A state with $k$ circles and nonoriented smoothings at the crossings in $T$ has normalized weight
+\[
+ W=(-1)^c y^{w+\sum_{i\in T}s_i}\delta^{k-1}
+\]
+for crossing signs $s_i$ and writhe $w$. For each face pair choose marks on two distinct open projection edges of a common face. For repeated pairs use distinct attachment points. Let $R_b$ sum the weights with the two marks of $b$ on one state circle. Let $M_b$ sum crossing signs between the traversal intervals. A horizontal reconnection with $q\equiv M_b\bmod 2$ signed half twists gives a coherent two-component surgery $L_q$. For original value $P$ the identities are
+\[
+ \delta V_{L_q}=P+H(-t)^qR_b,\qquad 2\lk(L_q)=M_b+q.
+\]
+Indeed the formal reconnection has value $\delta R_b+(P-R_b)/\delta$ by splitting and merging circles. A turnback restores the original. The antiparallel operator with $f^2=\delta f$ is
+$uI+(1-u)f/\delta$, $u=(-t)^q$, by taking powers of $-tI-yf$. These facts give the formulas. A horizontal box on the two right leads of a vertical twist slot curls away at vertical identity and gives $L_q$ at vertical turnback. Both slots are antiparallel in their respective frames.
+
+For a unit a monomial $R_b$ must equal $(-t)^{M_b}$ by the value and derivative at one (\emph{Faces}, Lemma 2). Call this a \emph{hit}. Put $q=-M_b$. Then $V_{L_q}=\delta$ and every vertical full twist gives unity. At either global minimum a split exterior would make both capped intervals unit summands, with at least one nontrivial. Each has fewer crossings and no larger genus, by principal deletion. Otherwise
+\href{https://arxiv.org/pdf/2109.14049#page=15}{Kotelskiy et al., Figure 9 and Theorem 5.3}
+distinguish all sufficiently large positive fillings. In the same drawings the cost is at most $c+|q|+2|n|$ at genus at most $h+1$ by the internal smoothing circles of the two boxes. Thus a hit forces linear growth. For a general embedded coherent band, the same argument applies if both capped costs improve in the chosen order. The fixed drawing exposing that band supplies a fixed genus bound of its own.
+
+At a crossing of sign $s$ let $K_n$ add $n$ antiparallel full twists. At either minimum, the condition
+\[
+ V_{K_n}=1+(1-t^{2n})(t^{2j}-1)H/\delta^2,\qquad
+ n\ne0,\quad j\in\Z
+\]
+forces the same linear growth at genus at most $h+1$. Indeed $V_{K_n}=t^{2n}+(1-t^{2n})V_L/\delta$ for the oriented smoothing $L$. Hence $\delta V_L=1+Ht^{2j}$, a hit at the smoothing sector with adjustment $-2j$. In particular the switch $n=-s$ cannot under zero growth yield any of
+\[
+ 1,\qquad t^2-t+1-t^{-1}+t^{-2},\qquad
+ t^{-s}+t^{-3s}-t^{-4s}.
+\]
+These follow by substituting $j=0,s,-s$. For the first the original strip gives genus at most $h$.
+
+\subsection{An occupied crossing and a vacant rectangle}
+Assume zero growth at a crossing minimum $C$. Let $d$ mark the two edges in an oriented smoothing corner of a crossing $i$ of sign $s$. Take a disjoint vacant face rectangle $b$. Put $S_i=\sum_{i\notin T}W$, with $S_{i,b}$ the part additionally joining the marks at $b$ on a state circle. Define $q=M_d-M_b$, $z=(-t)^q$. As $M_d$ is even, $q$ is coherent at $b$.
+
+\begin{theorem}\label{thm:mixed}
+Suppose
+\[
+ R_d=zR_b,\qquad S_i=zS_{i,b}.
+\]
+Then $|q-s|\ge1+j$, where $j$ counts adjacent twins of $i$ whose visits do not alternate with $b$. Also $|q-s|\ge k$ if $i$ belongs to a parallel braid box of length $k$ disjoint from $b$.
+\end{theorem}
+\begin{proof}
+Put a vertical slot beside $i$ and one in $b$ with horizontal preparation $q$. For full-twist multipliers $u,v$ the two-variable value has form
+$1+A(u-1)+B(v-1)+J(u-1)(v-1)$.
+The operator and cut calculation give
+\[
+ (A,B)=\frac H{\delta^2}(1-R_d,1-zR_b),\qquad
+ B-J=\frac H{\delta^3}\frac{S_i-zS_{i,b}}{-y^s}.
+\]
+For the last formula set $u=0$, which inserts a turnback divided by $\delta$. The crossing curls away. Dividing its oriented contribution by $-y^s$ gives the smoothing and its marked sum. The two identities thus say $A=B=J$, forcing unity along $uv=1$. The visits at the two sites cannot alternate. Otherwise the second surgery would merge the smoothing components and have value one at $t=1$, whereas the second equality gives $\delta$ times the smoothing value, hence four.
+
+Neither site can split by the preceding cost argument. Apply Section~\ref{sec:filling} to the two active coordinates. Finiteness forces the annulus of Section~\ref{sec:isolation}. Insert opposite half twists $-s,s$. The donor cancels and the receiver becomes a horizontal braid of cost $|q-s|$, since exchanging the axes gives
+\[
+ -t^s I-y^s f=y^{3s}(-t^{-s} f-y^{-s}I).
+\]
+The result is a nontrivial unit mutant. At the donor a parallel braid is now capped into curls on both sides, erasing the whole box. This proves the $k$ bound.
+
+Both exchanges join original incoming ends together and outgoing ends together. Choose disjoint traversal intervals between the visits at each site. Reversing the donor interval removes all neighbors of a counted twin by the toggle formula of Section~\ref{sec:isolation}. Reversing the receiver interval adds none. Each new horizontal crossing has a visit on each reconnecting strand and misses the counted twins as well. Remove their nugatory crossings successively. The cost is at most $C-1-j+|q-s|$, proving the claim.
+\end{proof}
+
+\subsection{Jointly varying many sites}
+Prepare several disjoint sites, including actual crossings from distinct strips and face pairs with arbitrary coherent horizontal preparations. For face arcs that cross, lift the ribbons to separate levels, keeping their neighborhoods disjoint. Exposing them in one diagram may increase the fixed cost. Each alone returns to its specified model on forgetting the others. At an attaining diagram no site can split individually. Let $F$ denote the normalized multiaffine polynomial in the vertical full-twist multipliers $u_i$. Write $P_i,P_{ij}$ for the values after one or two turnbacks. At two sites, with all others at identity,
+\[
+ F=uv+(1-u)vP_i/\delta+u(1-v)P_j/\delta+
+ (1-u)(1-v)P_{ij}/\delta^2.
+\]
+Thus a pair permits opposite full twists exactly if $P_i=P_j=P_{ij}/\delta$, by substituting $v=u^{-1}$.
+
+We use the same signed full-twist coordinate at every vertical site. In orientation-preserving disk charts a fixed meridian shear gives the same geometric braid turn. Passing to antiparallel strands reverses one strand at every site and hence reverses all writhe conventions together. An odd horizontal preparation reverses the right lead inside the vertical slot, which is again antiparallel. Thus an annulus merger adds the signed rates, independently of the other counts.
+
+\keyline{A necessary forest.}
+For a unity line under zero growth, record a pair edge each time the topological reduction combines two active counts and discard zero counts. Each edge passes the preceding pair test because the annulus works with every other site at identity. Each merger joins two different trees and sums their rates. No split deletion is possible, even on a sublink, and the final list empties by bounded multiplicity. Every tree thus has rate sum zero. At an isolated choice always keep an occupied representative whenever available. Two occupied representatives cannot merge since they lie on distinct strips. Hence each tree contains at most one occupied vertex. With one vacancy any nonzero line is an opposite transfer between it and one crossing. Theorem~\ref{thm:mixed} forbids the partners with insufficient cost. The forest by itself is only necessary.
+
+\keyline{A polynomial reduction.}
+For a grid write the counts as integral linear forms on integer parameters. Delete identically zero forms by setting $u_i=1$. Allow a merger only when $F$ depends on the pair solely through $u_i u_j$ with \emph{all remaining variables free}. Replace the two forms by their sum at one site, specializing the other multiplier to one. Iterate. Emptying implies unity. Under zero growth any unity grid must empty in every maximal order. Indeed each step preserves the polynomial on the grid. A remaining topological annulus would act at arbitrary integer counts at the other sites and give precisely such an identity by successive interpolation. Thus a nonempty stopped list has no possible first topological deletion. If its forms have rank $e>0$, Corollary~\ref{cor:fill-rank} gives $\Omega(N^e)$ distinct types at fixed diagram genus in that reduced model. A purely algebraic merger need not preserve types in the original model.
+
+At each merger the one-site values agree and the two binary interlacement columns on the active set agree. To check the second statement, set two multipliers to zero, all others to one, and take $t=1$. The oriented second surgery joins or splits according to alternation. After division by $\delta^2$ the values are respectively $1/4$ and $1$. Comparing a merged pair with a single surgery excludes alternation of that pair, and comparing with each third site gives equality of columns. Thus minimizing remaining rank over sequences allowing just these necessary tests gives a lower bound for the original type exponent, since every true reduction is among those sequences.
+
+\subsection{Bounds along a braid and a simple track}
+Here is a supplementary estimate on a geometric two-strand braid of length $n$ at a crossing minimum under zero growth. Denote its common crossing sign by $s$. Put $a=s$ in antiparallel orientation and $a=-s$ otherwise, $x=t^a$, $z=-x$. Let $R_k$ be the flank sum with marks on the same lateral side immediately before and after a consecutive block of $k$ crossings. Write
+\[
+ J=\frac{R_1+x}{1+x},\quad D=1+x-HJ,\quad
+ S=\spn J,\quad d=\spn D.
+\]
+Let $m=C-n$ and $p,q$ count the circles of the all-lower and all-higher local exponent states in the exterior closed by a turnback. Put $\gamma=(m+2-p-q)/2$. Then
+\[
+ (1+x)z^{-k}R_k=D+(x+x^{-1}+z^{-k})z^{-k}J,\qquad
+ 2n-1+\min(d,S+2)\le C-\gamma .
+\]
+
+Indeed write the exterior as $AI+Bf$ and the crossing as $\lambda[zI+(1-z)f/\delta]$, with $\lambda=1$ or $y^{3s}$ respectively. For $L=\lambda^nz^n A/\delta$ and $E=\lambda^n(B+A/\delta)$ pairing the two basis elements gives $1=E+HL$. Only turnback against turnback separates the flank marks. Multiplying the exterior by the remaining $n-k$ crossings gives
+$1-R_k=(1-z^k)(E-z^{-k}L)$.
+Thus $J=(1+x)L$ and the claimed identity follows. The numerator of $J$ vanishes at $x=-1$ by one-circle states. A zero $J$ would make $R_1$ monomial and $H$ cannot divide $1+x$, so both spans exist.
+
+The polynomials $z^{-n}J$ and $D$ equal $-y^a\lambda^n$ times $A$ and $A+\delta B$ respectively. Their supports lie within the formal smoothed degree bounds for the turnback closure. This projection is connected, since otherwise two separated arcs bearing local knots would let the braid curl away to a cheaper sum. Changing one state changes the local $y$ exponent and circle count by one each. Thus the common support width in $x$ is at most $(m+p+q-2)/2=m-\gamma$. The surface of $p$ disks, $m$ bands and $q$ caps gives $\gamma\ge0$. For extremes $l,r$ of $J$, if $r\ne0$ then $D$ reaches at least $r+1$, giving width at least $n+S+1$ against $l-n$. If $r=0$ its bottom is $l-1$, giving width at least $n-1+d$. This proves the inequality. For $2\le k\le n$ the second term in the flank identity has extremes $l-2k,r+1-k$. When $r\ne0$ its bottom can be lost only at $l=2k$, and when $r=0$ its top can cancel the top of $D$ only at $1-k=l-1+d$. Hence with at most one exceptional distance,
+$\spn R_k\ge2k-2+\min(d,S+1)$.
+
+\keyline{Single-track switches.}
+At either minimum under zero growth take a simple traversal interval with self-crossing complement. Take a coherent closing band with a simple projected core entirely above the drawing, adjusting its framing only in a local twist box. It is successful if $\delta V_L=1+Ht^{2\lk(L)}$. Adjust to linking zero and apply the split argument. The simple cap is trivial and the other cap can follow the same track above, so switching the set of its former under-visits gives the original unoriented type. Reflection handles below. All successful switch sets on the shadow, augmented by the empty set and complements, have pairwise Hamming distance at least two after removing duplicates. Indeed all are tied nontrivial units and one switch is excluded. On a simple track with $k$ under-visits, successful nonempty sets from subintervals are contiguous in the under-list. For each start with $j$ entries available one cannot take length one or consecutive lengths. Summing $\lfloor j/2\rfloor$ gives at most $\lfloor k^2/4\rfloor$ distinct sets. Maximizing the traversal word in over and under bits over tied diagrams, roots and directions makes the first encounter with any nonempty successful set an overpass, since otherwise switching it improves the word. Its interval cannot exceed the longest over-run. At $C$ this choice can follow the twin and strip scores, which the switch preserves at a minimum.

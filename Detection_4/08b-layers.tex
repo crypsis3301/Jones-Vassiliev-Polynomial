@@ -1,0 +1,79 @@
+\subsection{Several bands tested on one diagonal}
+\begin{theorem}\label{thm:diagonal}
+At a crossing minimum under zero growth choose $\ell\ge1$ disjoint coherent surgery bands in space with distinct attaching patches. Use the same surgery sign for full twists at all slots. If the $\ell$ simultaneous twist counts
+\[
+ (j,\ldots,j),\qquad 1\le j\le\ell
+\]
+all give Jones polynomial one, no attachment pairs alternate. For every subset of $s$ bands simultaneous turnback surgery gives a split union of $s+1$ knots whose oriented connected sum is the original knot. At least one component costs at least $C$ crossings when drawn separately.
+\end{theorem}
+\begin{proof}
+Include any framing corrections within the bands. The vertical full-twist operator is $uI+(1-u)f/\delta$ with $u=t^{2j}$ in one common sign convention. Thus the diagonal has degree at most $\ell$ over $\Q(t^{1/2})$. The tested arguments and $u=1$ force the constant one. A fixed drawing exposing the slots has bounded genus as $j$ increases. In the reduction of Section~\ref{sec:filling} transfers add positive rates and cannot make a count constant. Any surviving count gives infinitely many types. Hence the reduction empties, and reversing preferred parallel mergers and split deletions restores a jointly split unlink of rims away from the knot. All independent full twists, including those on any subset, preserve the knot.
+
+Fix a nonempty subset. Among disks spanning one of its rims off the knot and the other rims, minimize intersections with all sections, separating the boundary collars by zero framing. An innermost circle on the spanning disk gives a clean patch. The corresponding section patch contains zero or two punctures by sphere parity. An innermost empty subpatch allows surgery. For two punctures extend the clean patch by the section's outer collar pushed off to that side. Thus some rim admits a clean disk disjoint from all section interiors. After thinning the slots we obtain a separating disk for the corresponding two rows missing all other slots.
+
+Each other slot lies wholly on one side of the separating disk, so cannot alternate with this pair. Identity gives a connected sum of the two row closures, turnback their split union. This holds for all remaining independent counts, which preserve connections. Both factors are units for each choice by multiplicativity and span. Repeat the argument on the two resulting knots. It uses only the full unity grid and zero growth for splitting, so the induction needs neither minimality nor another linking adjustment. Orders along each row persist and pairs on opposite sides cannot alternate. This gives the asserted split union. At least one summand of the original knot is nontrivial, hence costs at least $C$.
+\end{proof}
+
+For disjoint traversal intervals $P_i$, let $R$ be their retained complement and $A_i$ the projected band cores in consistent heights. Count internal crossings by $c(X)$ and mutual ones by $c(X,Y)$. The maximum of the following costs must reach $C$.
+\begin{align*}
+ d_i&=c(P_i)+c(A_i)+c(P_i,A_i),\\
+ d_*&=c(R)+\sum_i\big(c(A_i)+c(A_i,R)\big)+\sum_{i<j}c(A_i,A_j).
+\end{align*}
+Indeed a single side of a ribbon follows its core and disappears from the other caps. In particular $c(A_i,P_j)$ for $i\ne j$ is never charged. On the isolated eighteen-crossing unknot take the two consecutive visits at positions $8,9$ above and $18,19$ below, indexed from zero in \texttt{check\_layers.py}. Follow the routes from edge $7$ across $18,0$ to $9$, and from $17$ across $6,8$ to $19$. The arcs and their original passes bound disks on opposite sides of the diagram, so independent twists preserve the unknot. The separate costs are $(0,18)$ each. Each core crosses one discarded pass, leaving joint costs $(0,0,16)$. For this example negative crossing signs are at labels $6,7,8,12,13,14,15,17,18$. Signed visits instead encode over and under.
+
+Individual successes alone do not imply compatibility. In the closure of the two-braid of exponent one, mark two downward intervals above the crossing. Braid the replacement cores between them by two positive crossings. Each separately bounds an empty disk with its old side on forgetting the other. The joint residual knot is the trefoil, which cannot be a summand of the unknot.
+
+\subsection{Scarcity at every switch distance}
+The next estimate does not require zero growth. It bounds assignments on a labelled oriented shadow, without any assumption on the topology of the knot represented by the reference signs.
+
+\begin{theorem}\label{thm:layers}
+Suppose detection fails and let $C$ be the global minimum for nontrivial units. On any shadow with $C$ crossings, around any reference assignment, the fraction at distance $k$ representing nontrivial units is
+\[
+ O\left(\min\left\{1,\frac{\sqrt C}{\min(k,C-k)}\right\}\right)
+\]
+with an absolute constant and trivial endpoint bounds. Overall the fraction is $O(C^{-1/2})$. More generally on $C+d$ crossings with $b$ fixed signs and $n=C+d-b$ free, replace $C$ by $n$ in the layer estimate if $b\le n/64$ and $0\le d\le\min(k,n-k)/8$.
+\end{theorem}
+\begin{proof}
+Use the general notation and take $n\ge384$ and $2\le k\le n/2$ by trivial bounds and negating the free reference signs. Let $A_{ij}$ record interlacement, $\epsilon_i$ the reference signs, $B_{ij}=\epsilon_i\epsilon_j A_{ij}$ and $\xi_i=-1$ on switches, $+1$ elsewhere. By the double-smoothing difference $-3A_{ij}$ in \emph{Counts}, Section 4,
+\[
+ [z^2]V(e^z)=c_0-\tfrac34\sum_{i<j} B_{ij}\xi_i\xi_j .
+\]
+Indeed subtracting the mixed terms gives an affine function, constant by mirror symmetry before freezing. The coefficient must vanish for a unit.
+
+Pack a maximal collection of $q$ disjoint quadruples $(a,b';c,d')$ of free indices with
+$B_{ac}-B_{ad'}-B_{b'c}+B_{b'd'}\ne0$.
+Suppose $q\ge n/256$. Expose the number of switches on each indicated pair and fix the unpaired bits. Each pair with one switch gives an independent fair choice. If $X$ quadruples have both pairs split, their $X$ disjoint nonzero mixed terms survive. Fixing fewer than $X$ choices cannot make the polynomial constant. Thus the conditional probability of any specified value is $O(X^{-1/2})$ for $X>0$ by
+\href{https://arxiv.org/pdf/2312.13826}{Kwan--Sauermann, Theorem 1.1}.
+
+With $(a)_j$ the falling factorial, a given quadruple contributes with probability $p=4(k)_2(n-k)_2/(n)_4$. Two contribute with probability $16(k)_4(n-k)_4/(n)_8\le p^2(1+O(1/n))$ by comparing denominators. Hence
+$\mu=\mathbb E X=qp\gg k^2/n$ and
+$\operatorname{Var}X\le\mu+O(\mu^2/n)$.
+For $\mu\ge1$ use Chebyshev below $\mu/2$ and the conditional estimate above it. For smaller $\mu$ the trivial bound suffices. This argument permits arbitrary frozen signs when the packing is large.
+
+Otherwise discard the quadruples. On the remaining free indices $B_{ij}=a_i+a_j$ off diagonal. Indeed, fixing $o$, the differences $B_{ij}-B_{io}-B_{jo}$ are constant by comparing pairs sharing an index. Absorb half that constant into each $B_{io}$ and assign its negative half to $o$. There are at most four values by fixing one index. A value occurring three times is $0$ or $1/2$, since $-1/2$ would require three pairwise opposite signs. Both cannot coexist by integrality. Discard at most six further labels. Including frozen indices, $t\le3n/64$ labels have been discarded and the remainder is an independent set or clique.
+
+In a clique the cyclic word repeats one permutation twice by pairwise alternation. At most $2t$ neighbor pairs are interrupted by discarded visits. Each intact pair gives an empty bigon. Its two edges form a Jordan curve and the remaining arcs between those vertices lie on one side, since unused half-edges are adjacent at each corner. Greedy selection discards at most three candidates per selected pair and gives at least $n/4$ vertex-disjoint pairs.
+
+In the independent case binary rank is at most $2t$ by restoring rows and columns. Remove nugatory crossings in fixed shadow order. Turning a side over reverses projection orientation and height together, preserving crossing signs and remaining interlacements. If a qualifying assignment exists there are at most $d$ removals. The remaining genus is positive and at most $t$. Hence at most $6t$ antiparallel strips remain by \emph{Counts}, Section 3. Pair adjacent crossings within strips, dropping pairs touching frozen labels. This gives at least $(n-d-6t)/2-b\ge n/4$ free pairs.
+
+In either case every opposite-sign pair permits cancellation and the chosen bigons can be cancelled simultaneously. Thus a qualifying assignment has at most $d/2\le k/16$ violations. Sample independent switches with probability $k/n$. The violation indicators are independent and have probabilities at least $2(k/n)(1-k/n)\ge k/n$, giving mean at least $k/4$. A Chernoff lower tail followed by conditioning on exactly $k$ switches, costing $O(\sqrt k)$ by Stirling's formula, gives $O(\sqrt k\,e^{-\Omega(k)})$. This suffices. Averaging over the binomial layers at $n=C$ proves the overall bound, since the outer quarters carry mass $O(1/C)$ by Chebyshev.
+\end{proof}
+
+\keyline{Interpretation for routes.}
+Under zero growth any successful cap test with all but one cost below $C$ leaves a nontrivial unit on the remaining component. Thus the layer estimate controls the union of all distinct assignments on that labelled shadow, even with different starting diagrams. For example if a simple interval meets the complement $m$ times, a route crossing only the complement $m+d$ times gives $n=m+d$ free heights and $b$ frozen self-crossings of the complement. The two costs are zero and $C+d$. No single-switch exclusion above the minimum was used.
+
+As a check, the descending control on the closure of the three-braid shadow $(\sigma_1\sigma_2)^4$ has six free heights. In order from distance zero to six the hit counts are $1,4,6,5,5,4,1$ in \texttt{check\_layers.py}. This is an unknot and admits adjacent hits. The estimate on nontrivial units supplies no lower bound on how many assignments a hypothetical minimum would generate.
+
+\subsection{Why one closure does not determine the other heights}
+The following observation was made after the comparison. Put a simple interval and its $m\ge1$ transverse barriers in a thin rectangle. Straighten the interval horizontally and the barriers vertically. Over $\Q(A)$ the $2^m$ choices of heights give linearly independent relative brackets.
+
+Indeed every smoothing gives a distinct matching with no circle. The right endpoint is paired to the upper or lower end of the last barrier, recording the last smoothing. Delete that pair and regard the remaining end of that barrier as the new right endpoint. Induction recovers all choices. At each crossing the matrix changing smoothings to the two heights has determinant $\pm(A^2-A^{-2})$. Its tensor power is invertible. The pairing proved nonsingular in Section~\ref{sec:tangles} now permits a formal complementary skein to prescribe all these values independently. Writhe factors only rescale the coordinates. A restriction on actual knot exteriors would be necessary to use one closure to infer the rest.
+
+Even for actual exteriors there need be no second success on a given interval. Close a two-braid with $m$ positive crossings followed by $m+1$ negative crossings. Follow one strand through the positive block. The starting exponent is $-1$, giving the unknot. Switching any $j>0$ visits leaves exponent $-1-2j$ and determinant $1+2j$, by counting trees in the two-vertex checkerboard graph after cancellation. This example admits immediate reductions, so it does not test minimality.
+
+\keyline{Using repeated copies.}
+There is a related restriction for gluing $d\ge1$ copies of a variable skein $x$ of any fixed boundary size into a fixed pattern, using linear maps over $\Q(A)$ in each slot. Let $F(x)$ denote the resulting closed evaluation, a homogeneous form of degree $d$, and let $\lambda$ be the nonzero linear functional of a chosen closure. If $F(x)=1$ for \emph{every formal input} satisfying $\lambda(x)=1$, then
+\[
+ F(x)=\lambda(x)^d .
+\]
+For $\lambda(x)\ne0$ substitute $x/\lambda(x)$ into the hypothesis. The identity extends to $\ker\lambda$ by applying it along any line transverse to that hyperplane, since the field is infinite. Thus any proposed construction using just this formal identity must work on the entire slice. This argument does not apply to a condition imposed only on realizable tangles, or to a slot acting semilinearly by $A\mapsto A^{-1}$.

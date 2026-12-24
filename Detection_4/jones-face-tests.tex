@@ -1,0 +1,372 @@
+% Build three times using pdflatex. Figures and references are embedded.
+\RequirePackage{fix-cm}
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[english]{babel}
+\usepackage[left=26mm,right=26mm,top=25mm,bottom=24mm,
+ headheight=23pt,headsep=12pt,footskip=27pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{mathpazo,tgpagella}
+\usepackage[scaled=.91]{helvet}
+\renewcommand{\ttdefault}{lmtt}
+\usepackage{microtype,xcolor,graphicx,booktabs,tabularx,array}
+\usepackage{enumitem,needspace,titlesec,fancyhdr,lastpage}
+\usepackage{tikz,listings,xurl}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\usepackage[pdfencoding=auto,psdextra]{hyperref}
+\definecolor{ink}{HTML}{172F43}
+\definecolor{body}{HTML}{192C39}
+\definecolor{muted}{HTML}{486172}
+\definecolor{line}{HTML}{AEC8C7}
+\definecolor{accent}{HTML}{006468}
+\definecolor{pale}{HTML}{EAF4F2}
+
+\hypersetup{pdftitle={Simultaneous face tests for Jones detection},colorlinks=true,
+ linkcolor=accent,urlcolor=accent,citecolor=accent}
+\urlstyle{same}
+\newcommand{\R}{R_{ab}}
+\newcommand{\V}{V}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\lk}{\operatorname{lk}}
+\newcommand{\Arf}{\operatorname{Arf}}
+\newcommand{\w}{\omega}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\keyline}[1]{\par\noindent{\sffamily\bfseries\color{accent}#1}\enspace}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\titleformat{\section}{\large\sffamily\bfseries\color{ink}}{\thesection}{.65em}{}
+\titlespacing*{\section}{0pt}{12pt}{5pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{muted}JONES DETECTION\quad / \quad FACE TESTS}
+\fancyhead[R]{\small\sffamily\color{muted}Research note\quad\textbullet\quad December 2026}
+\fancyfoot[L]{\small\sffamily\color{muted}Working draft\quad\textbullet\quad Trials 8 and 9}
+\fancyfoot[R]{\small\sffamily\color{muted}\thepage\enspace/\enspace\pageref*{LastPage}}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{line}\leaders\hrule height .55pt\hfill}}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{2pt}
+\setlist{nosep,leftmargin=1.65em}
+\linespread{1.065}\selectfont
+\raggedbottom
+\begin{document}
+\color{body}
+\noindent{\fontsize{23}{26}\selectfont\sffamily\bfseries\color{ink}Simultaneous face tests\\for Jones detection\par}
+\medskip
+\noindent A knot with Jones polynomial one is called a \emph{unit}. For any diagram of a unit, two marked edges on a common face give a partial sum of the bracket. We prove a growth alternative when even one such sum is a monomial. Two signed graph matrices then impose simultaneous restrictions on all the sums. Throughout, knots are classical and unoriented in $S^3$, mirrors distinguished. The normalization is $V_U=1$.
+
+\section{A test on a single diagram}
+
+Write $y=t^{1/2}$, $\delta=-y-y^{-1}$ and $H=\delta^2-1=t+1+t^{-1}$.
+Let $D$ be a unit diagram with $c$ crossings, signs $s_i$, writhe $w$ and diagram genus $h$ from Seifert's algorithm. In the bracket, a state with $k$ circles that uses the nonoriented smoothing exactly on $T$ has normalized weight
+\[
+ (-1)^c y^{w+\sum_{i\in T}s_i}\delta^{k-1}.
+\]
+Each weight lies in $\Z[t^{\pm1}]$. In the oriented state $k-1\equiv c\bmod 2$ and each smoothing change reverses both parities. For distinct open edges $a,b$ incident to the same face, let $\R$ be the sum of these weights over states in which the marks lie on one circle. Let $M_{ab}$ sum the crossing signs between the two intervals cut from the traversal. Write
+\[
+ P_{ab}=(-t)^{-M_{ab}}\R,\qquad
+ d_{ab}=-R'_{ab}(-1),\qquad D_{ab}=d_{ab}-M_{ab}.
+\]
+The span of a nonzero Laurent polynomial is the difference of its extreme exponents.
+Let $\mathcal F$ be the set of distinct unordered cofacial edge pairs.
+
+\begin{theorem}\label{main}
+Assume that a nontrivial unit exists. Select a diagram globally among all such knots by minimizing crossings, or by minimizing diagram genus and then crossings. If one $\R$ is a monomial, then at least linearly many distinct unit knot types admit diagrams with at most $N$ crossings and genus at most $h+1$, as $N$ tends to infinity.
+
+If there are only finitely many unit types at that genus bound, then
+\[
+ \boxed{\displaystyle\sum_{ab\in\mathcal F}\spn_t \R
+ \ \ge\ 4|\mathcal F|+2\,\#\{ab\in\mathcal F:\ |D_{ab}|\ne8\}.}
+\]
+The integers $D_{ab}$ are multiples of eight. Two signed checkerboard matrices determine the entire array $d_{ab}$.
+\end{theorem}
+
+\keyline{Scope.} Both orders of minimization range over all classical knots. Finiteness at every fixed diagram genus is called zero growth. The conclusion leaves open whether zero growth alone implies detection. A lower bound on spans does not supply an upper bound on the spans of a first failure.
+
+\newpage
+\section{Cutting two edges in a face}
+In a narrow rectangle along a simple face arc, draw the marked edges vertically. Replace the vertical pairing by a horizontal two-strand braid with $q$ signed half twists. Choose the parity giving two components with the exterior orientations unchanged. Use even $q$ for oppositely directed edges, odd $q$ otherwise. Write $L_q$ for this link. Each new crossing is mixed, so $2\lk(L_q)=M+q$. Here and below suppress the subscripts of a single pair.
+
+\begin{lemma}\label{cut}
+The following identities hold on any unit diagram.
+\[
+ \delta V_{L_q}=1+H(-t)^q R,\qquad
+ R(1)=(-1)^M,\qquad R'(1)=M(-1)^M .
+\]
+Consequently $R$ is a monomial exactly when $P=1$, equivalently $V_{L_{-M}}=\delta$.
+\end{lemma}
+\begin{proof}
+First reconnect horizontally without crossings, retaining the \emph{original} writhe normalization even if this pairing is incoherent. Each planar exterior state realizes one of two pairings. Switching the resolution splits a circle for the terms in $R$ and merges two for the others. The formal value is $F=\delta R+(1-R)/\delta$.
+
+Let $I$ and $f$ be the through and turnback pairings along the horizontal braid axis. Thus $f^2=\delta f$. A positive antiparallel crossing acts as $-tI-yf$, while its inverse gives a negative crossing. The power $q$ acts as
+\[
+ f/\delta+(-t)^q(I-f/\delta).
+\]
+Here $I$ evaluates to $F$ and $f$ restores $D$. This proves the first formula even for odd $q$. In the skein convention
+$t^{-1}V_+-t V_-=(y-y^{-1})V_0$,
+crossing changes to unlinks give $V(1)=(-2)^{k-1}$ for $k$ components.
+Differentiation at one gives derivative difference $2V(1)+V_0(1)$. This is zero at a knot self-crossing or a two-component self-crossing and $-3$ at a two-component mixed crossing. Hence $V'_{L_q}(1)=-3\lk(L_q)$. Use $H(1)=3$ and $\delta'(1)=H'(1)=0$ to obtain both moments. They fix the coefficient and exponent of a monomial.
+\end{proof}
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,thick,draw=ink,font=\small]
+\foreach \x/\name in {0/{Original pairing},4.5/{Coherent surgery},9/{Two twist boxes}}{
+ \begin{scope}[shift={(\x,0)}]
+ \draw[rounded corners=3pt,color=line] (-1.85,-.96) rectangle (1.85,.96);
+ \node[text=muted,font=\sffamily\small] at (0,-1.28) {\name};
+ \foreach \u in {-1.4,1.4}{\foreach \v in {-.96,.96}{\fill[ink] (\u,\v) circle (1.55pt);}}
+ \end{scope}}
+\foreach \u in {-1.4,1.4}{\draw (\u,-.96)--(\u,.96);}
+\foreach \v in {-1,1}{
+ \draw (3.1,\v*.96)--(3.1,\v*.47)--(5.9,\v*.47)--(5.9,\v*.96);
+ \draw (7.6,\v*.96)--(7.6,\v*.38) (8.63,\v*.38)--(8.63,\v*.68)--(10.4,\v*.68)--(10.4,\v*.96);}
+\draw[fill=pale,draw=accent] (4.04,-.65) rectangle (4.96,.65);
+\node at (4.5,0) {$q$};
+\draw[fill=pale,draw=accent] (7.38,-.38) rectangle (8.85,.38);
+\node at (8.11,0) {$2m$};
+\draw[fill=pale,draw=accent] (9.03,-.81) rectangle (10.04,.81);
+\node at (9.535,0) {$-M$};
+\end{tikzpicture}
+
+\small\color{muted}Boxes carry signed half twists along the axis of their entering strands.
+\end{center}
+\keyline{Corner redundancy.} Assume the corner marks lie on distinct edges. At a crossing of sign $s$, let $A,B$ group the exterior states by whether their pairing agrees with the oriented or the other smoothing. Include a factor $\delta$ per closed exterior circle and leave the local coefficient out. Opposite corners agree. The other two sums are $A-y^sB$ and $-t^sA+y^{3s}B$. Only the local crossing changes mixed status. Its sign $s$ is added to the second mixed sum, so all four normalized $P$ agree.
+
+\newpage
+\section{What a monomial would force}
+
+\begin{proof}[Proof of the growth assertion in Theorem~\ref{main}]
+Suppose $P=1$. Use the right-hand picture on the preceding page. The left vertical strand goes directly to a box of $2m$ signed half twists. The two right ends of this box are extended to the original right-hand endpoints through a horizontal box of $-M$ signed half twists. Write $J_m$ for the resulting link. With the vertical box empty, its right strand caps off the horizontal braid. All its crossings are curls. Thus $J_0$ is the original knot, and the even vertical exponent preserves the connection pattern, so every $J_m$ is a knot.
+
+The horizontal exponent has the parity giving coherent surgery. In particular, when the original edges point the same way, the odd horizontal permutation reverses the right strand \emph{inside} the vertical box. The vertical strands in the box are always antiparallel. Its turnback gives $L_{-M}$ with $V_{L_{-M}}=\delta$ by Lemma~\ref{cut}. The same operator now gives
+\[
+ V_{J_m}=t^{2m}+(1-t^{2m})V_{L_{-M}}/\delta=1.
+\]
+
+For $mM\ne0$ the smoothed vertical and horizontal braids contribute $2|m|-1$ and $|M|-1$ internal circles. The two remaining turnbacks restore the original outside pairing with no extra circle. Indeed, name the left endpoints $a,b$, right endpoints $c,d$, and the two intermediate ends $e,f$, top first. The two turnbacks trace $a,e,f,b$ and $c,d$. Thus the crossing count increases by $2|m|+|M|$ and the circle count by two fewer, so the genus is $h+1$. If $M=0$ and $m\ne0$, the lone turnback changes the outside circle count by at most one and the $2|m|-1$ internal circles again suffice. At $m=0$ use the original drawing.
+
+The exterior of the vertical box includes the horizontal box. It pairs the endpoints in rows because the turnback has two components. If a disk separates the rows in this marking, each arc lies in a separate ball. Localizing the arcs in their balls leaves two caps and the vertical identity. Thus $J_0$ is a connected sum, up to orientations, of the two components of $L_{-M}$ considered separately. Jones multiplicativity and additivity of Laurent span make their polynomials monomials. The knot value and derivative at one make both equal to one.
+
+One summand must be nontrivial. Each has a drawing retaining just the self-crossings of its traversal interval, since the other component disappears and the face arc is embedded. Both intervals contain at least one visit, hence each costs fewer than $c$ crossings. Neither genus increases. In fact the binary matrix of alternating pairs of visits has rank twice the diagram genus, and each retained matrix is principal. To see the rank formula, assign binary jumps at both visits to each crossing and integrate them around the traversal. Smoothing joins equal labels exactly when the sum of jumps on each set of interlacers is zero. Hence the kernel is the space of labels on Seifert circles modulo constants, of dimension one less than their number. Seifert's formula proves the claim. This contradicts either global minimum.
+
+The remaining exterior is not horizontally split. The $1/(2m)$ fillings, up to reversal of index, are pairwise distinct as unoriented knots for all sufficiently large $|m|$ by \cite[Fig.~9 and Thm.~5.3]{KLMWZ}. Taking the positive tail through $\lfloor(N-c-|M|)/2\rfloor$ proves the assertion.
+\end{proof}
+
+\newpage
+\section{Two signed matrices for all faces}
+
+Checkerboard-color the projection. Form the plane graph with one vertex for each black region and one edge $e$ for each crossing. Put $\sigma_e=1$ or $-1$ so that the ratio of the local weight joining the black regions to the one separating them, before counting circles, is $y^{\sigma_e}$. In particular, joining black by the oriented smoothing gives $\sigma_e=-s_e$. Exchange colors and negate the conductances for the dual graph. For reduced incidence columns $b_e$, with one vertex coordinate deleted, set
+\[
+ L=\sum_e \sigma_e b_e b_e^{\mathsf T}.
+\]
+
+\begin{lemma}\label{lap}
+Each reduced matrix has determinant $\pm1$. For marks on a white face, let $b$ be the reduced difference of the two incident black vertices. Then
+\[
+ d_{ab}=b^{\mathsf T}L^{-1}b .
+\]
+Use the other matrix for marks on a black face.
+\end{lemma}
+\begin{proof}
+The state circles are boundaries of thickened spanning subgraphs. Each component contributes one circle plus its cycle rank by planar Euler characteristic. At $y=i$ only trees survive. All trees have the same number of edges, so their weights are a common phase times the product of the conductances. The signed tree sum is $\det L$ by Cauchy--Binet, since a maximal incidence minor has absolute value one on a tree and vanishes otherwise. Unity now gives the determinant assertion.
+
+Only separating two-circle states contribute to first order in $1-R$ at $t=-1$. A connected unicycle cannot separate the marks, which touch the same connected complementary face. With two tree components the marks separate precisely when their incident black vertices do. Relative to the tree phase, one factor $i$ is missing, cancelled by $\delta/(t+1)=-1/y=i$ at this point. Thus $-R'(-1)$ is the signed separating forest sum divided by $\det L$. Add a formal edge of weight $z$ with column $b$. Its linear contribution to the tree sum is exactly the forest sum. Comparing with
+$\det(L+zbb^{\mathsf T})=\det L\,(1+z b^{\mathsf T}L^{-1}b)$
+proves the formula.
+\end{proof}
+
+\keyline{One simultaneous trace constraint.}
+At one white sector per crossing use the two corresponding edges as marks. Provided each pair consists of distinct edges, the incidence difference is $\pm b_e$. Counting with crossing multiplicity gives
+\[
+ \sum_e \sigma_e D_e
+ = |V_{\rm black}|-1-\sum_e\sigma_e M_e
+\]
+by taking the trace of $L^{-1}L$. A minimum has no removable curl, so the distinctness requirement holds. The trace uses multiplicity even when the sum in Theorem~\ref{main} counts a pair just once.
+
+\keyline{Normalization.}
+At $-1$ each surviving one-circle state contains both marks, so $R(-1)=1$. In particular $P(-1)=1$ and $-P'(-1)=D_{ab}$. At $1$ Lemma~\ref{cut} gives $P(1)=1$ and $P'(1)=0$.
+
+\newpage
+\section{Root evaluations and the span bound}
+
+Write $D_*=d-M$ for the defect of one pair. The following argument uses three coherent choices at that same marked pair. No genus selection is needed for the evaluations.
+
+\begin{lemma}\label{eval}
+For $\w=e^{\pi i/3}$ one has
+\[
+ (t^4-1)(t-1)\mid P-1,\qquad 8\mid D_*,
+ \qquad P(\w)=\w^{D_*},\qquad R(\w)=(-\w)^d.
+\]
+\end{lemma}
+\begin{proof}
+The link $L_{-M}$ has zero linking. The coherent saddle between its leads fuses it to the original knot up to curls. Its Arf invariant therefore equals the Arf invariant of the knot by \cite[pp.~483--484, Lemma~1]{S}. The knot has Arf invariant zero by unity and the fourth-root evaluation \cite[Thm.~1]{LM}. The same evaluation gives $V_{L_{-M}}(i)=-\sqrt2$ with $y=e^{\pi i/4}$. Thus $P(i)=1$ by Lemma~\ref{cut}. Conjugation and the conditions at $\pm1$ give the divisibility. Differentiating at $-1$ gives $8\mid D_*$.
+
+By \cite[Thm.~3]{LM}, $|V_L(\w)|^2=3^{b(L)}$, where $b$ denotes the dimension of the first homology of the double branched cover over $\F_3$. Here $b(K)=0$. The original vertical pair and each horizontal rational tangle have solid-torus branched covers, since a disk branched at two points lifts to an annulus, and twisting changes the marking. They give fillings of one exterior. The first homology of a filling is the exterior homology modulo the meridian slope, so each $b(L_q)$ is at most one. For $q=-M+2j$, Lemma~\ref{cut} gives
+\[
+ |1+2\w^{2j}P(\w)|^2\in\{3,9\},\qquad j=0,1,2.
+\]
+The sum is $3+12|P(\w)|^2\le27$. The norm $u^2+uv+v^2$ in $\Z[\w]$ cannot be two modulo three. Zero is impossible. Of the six units, negatives of cube roots would give squared modulus one for some $j$. Thus $P(\w)$ is a cube root. In $\Z[\w]/(3)$ let $\eps=1+\w$, so $\eps^2=0$. Since $P(-1)=1$, its value here is $1-D_*\eps$. The three cube roots have distinct images and $D_*$ is even. Hence $P(\w)=\w^{D_*}$. Undoing the normalization gives the last assertion.
+\end{proof}
+
+\begin{proof}[Completion of Theorem~\ref{main}]
+In the finite case $P$ cannot be a monomial. Its coefficient sums in exponent classes modulo four are $(1,0,0,0)$ by Lemma~\ref{eval}, so its span is at least four. For span at most five, enclose the support in $[r,r+5]$ and choose $4k$ there. The same residue sums and the two derivatives give
+\[
+ P=t^{4k}+t^r(a+bt)(1-t^4),\qquad k=a+b,\qquad
+ D_*=4\big(k-(-1)^r(a-b)\big).
+\]
+As $|P(\w)|=1$, we have $\sqrt3|a+b\w|\le2$, hence $a^2+ab+b^2\le1$. At least one of $a,b$ is nonzero. Consequently $D_*\in\{0,8,-8\}$. If $D_*=0$, the coefficient at the odd exponent among $r,r+1$ vanishes. Write $P=t^{4e}+e t^m(1-t^4)$ with $e=\pm1$ and $m$ even. Invert $t$ if needed so $e=1$. Then $P(\w)=1$ forces $m\equiv0\bmod6$. For a nonmonomial of span at most five we must have $-1\le m\le5$. Hence $m=0$, giving $P=1$, a contradiction. Summation proves the bound.
+\end{proof}
+
+\newpage
+\section{A joint test from the order of the marks}
+
+Choose any collection of pairs, with distinct attachment points even on repeated edges. Narrow bands can be placed simultaneously, using different heights over the faces and small disjoint end neighborhoods. Use the two-box construction of Section~3 at each pair, fixing the horizontal exponent to any coherent value. At zero vertical exponent the horizontal twists retract inside their own ribbon, so inactive sites can be deleted simultaneously. The argument works at disjoint antiparallel crossing disks on any unit knot.
+
+Let $F(u_1,\ldots,u_r)$ be the Jones expression for the vertical boxes with $u_i=t^{2n_i}$, $n_i$ signed full twists. It is multiaffine by the operator in Lemma~\ref{cut} and regular coefficientwise at $t=1$. A \emph{unity direction} is an integral vector $v\ne0$ with $V=1$ for every count vector $n=mv$, $m\in\Z$. Keep only the active sites, so each $v_i\ne0$. Draw a chord between each pair of marks on the traversal circle. Let $A$ be the binary matrix of alternating endpoints, with zero diagonal. Reconnect all pairs coherently. Make a multigraph $G$ with one vertex per resulting circuit and one edge per site, joining the circuits through the two reconnections there. Loops are allowed in $G$ and excluded in forests. A parallel pair is a cycle of length two.
+
+\begin{theorem}\label{forest}
+If $a=\operatorname{rank}_{\F_2} A>0$ and $v$ is a unity direction, both signs occur. For each of $S=\{i:v_i>0\}$ and $S=\{i:v_i<0\}$,
+\[
+ \boxed{\displaystyle\sum_{\substack{T\subseteq S\\ T\text{ a forest of }G}}(-1)^{|T|}
+ \equiv0\pmod4.}
+\]
+In particular $A$ is singular. If its kernel has dimension one, its nonzero vector has weight $2\bmod 4$.
+\end{theorem}
+\begin{proof}
+The binary jump argument from Section~3 works on an abstract traversal circle too. It gives $\ker A$ as the cut space of $G$. The graph is connected since reversing the reconnections restores one traversal. For a subset $J$, reconnection at just $J$ similarly gives $1+|J|-\operatorname{rank}_2 A[J]$ circuits. Formal zero in a variable inserts a turnback divided by $\delta$. Thus at $t=1$ the polynomial $F_1$ satisfies
+\[
+ F_1(0_J,1_{\bar J})=2^{-\operatorname{rank}_2 A[J]}.
+\]
+Here rank is even. The identity $F(z^{v_1},\ldots,z^{v_r})=1$ follows from all $z=t^{2m}$ by interpolation over $\mathbb Q(y)$. For one sign only, the constant term would specialize to $2^{-a}\ne1$. Otherwise each sign set is the unique maximizer or minimizer of the exponent. Its coefficient vanishes, so inclusion and exclusion give
+\[
+ 0=(-1)^{|S|}2^a [u_S]F_1
+ =\sum_{T\subseteq S}(-1)^{|T|}2^{a-\operatorname{rank}_2 A[\bar T]},
+ \qquad u_S=\prod_{i\in S}u_i .
+\]
+Rank is unchanged precisely when the coordinate subspace on $\bar T$ maps onto the quotient by the radical, equivalently the radical projects onto all coordinates in $T$. Since the radical is the cut space, this says that the incidence columns in $T$ are independent, exactly the forest condition. Every other term vanishes modulo four. If the radical is zero only the empty forest contributes. In dimension one, with kernel vector $b$, the sum is $1-|S\cap\operatorname{supp} b|$. Adding the two congruences proves the weight condition.
+\end{proof}
+
+
+\newpage
+\section{Retaining the twist magnitudes}
+
+The two signs in Theorem~\ref{forest} can be considered simultaneously. Maintain the assumptions and notation of that theorem. Since $F_1$ is multiaffine, interpolation at the binary vertices gives the identity
+\[
+ 2^a=\sum_{T\subseteq E}2^{a-\operatorname{rank}_2 A[\bar T]}
+ \prod_{i\in T}z^{v_i}\prod_{i\notin T}(1-z^{v_i})
+\]
+on the entire active set $E$. Reduce modulo four and divide by the product of all $1-z^{v_i}$ in Laurent series at zero. Each factor has a unit leading coefficient, even over $\Z/4$. We obtain
+\[
+ \sum_{T\text{ forest of }G}\;\prod_{i\in T}w_i=0
+ \quad\text{in }(\Z/4)[[z]],\qquad
+ w_i=
+ \begin{cases}
+ z^j/(1-z^j)&v_i=j>0,\\
+ -1-z^j/(1-z^j)&v_i=-j<0.
+ \end{cases}
+\]
+For a one-dimensional radical, let $H_0$ be the support of its generator.
+Only the empty set and the singletons in $H_0$ occur in this sum. Write
+$n_j^\pm$ for the numbers of sites in $H_0$ of rates $\pm j$. The coefficient at degree $m>0$ gives $\sum_{j\mid m}(n_j^+-n_j^-)\equiv0\bmod 4$.
+Induction gives
+\[
+ n_j^+\equiv n_j^-\pmod4\qquad(j\ge1).
+\]
+As the positive count on $H_0$ is odd, some magnitude occurs with both signs. If $|H_0|=2$, the two rates are opposite.
+
+\keyline{Rank two.} When $a=2$ one can solve the entire identity at $t=1$. The images of the coordinate vectors in the quotient by the radical lie in a symplectic plane over $\F_2$. Discard zero images and sum the rates within each of the three nonzero classes, obtaining $b,c,d$, possibly zero. A principal restriction has rank two precisely if it meets at least two of those classes. Interpolating the rank-zero indicator, which is one if at least two classes have no turnbacks, gives
+\[
+ 4F_1(z^v)=1+3(z^{b+c}+z^{b+d}+z^{c+d}-2z^{b+c+d}).
+\]
+This equals four identically precisely when at least two of $b,c,d$ vanish. Indeed the multiset of exponents on the positive side must be $\{0,b+c+d,b+c+d\}$. These conditions concern the specialization. Satisfying them does not prove the original Laurent identity.
+
+\keyline{A check from endpoint order.} Place two groups of $r$ endpoints in the same order along two marked edges. Every two chords alternate. At even size the binary matrix is nonsingular. At odd size greater than one the kernel generator is all ones. Thus no unity direction uses two or more of these sites, even after restriction to any subset. For a singleton the full-twist polynomial is affine in its multiplier. With the adjusted horizontal framing, a constant value one is excluded at a minimum under zero growth by Theorem~\ref{main}.
+
+\newpage
+\section{All the face exclusions can hold on an unknot}
+\begin{theorem}\label{control}
+There is a 71-crossing diagram of the unknot of diagram genus 24 with 463 distinct cofacial edge pairs and no monomial $\R$. It has no immediately reducing move of type I or II. It does admit a unity direction on two distinct occupied strips.
+\end{theorem}
+\begin{proof}
+The accompanying self-contained Python certificate \texttt{check\_no\_hits.py} specifies every move and all signs. Here are the construction and the verification argument. Start with the four-strand word
+\[
+ (-2,1,-3,-3,-2,-3,-3,-3,-2,-2,-2,3,3,2,2,1,3,-2).
+\]
+Use signed Artin generators. A positive visit in the traversal code denotes an overpass. Number the ends left to right, $0,\ldots,3$ above and $4,\ldots,7$ below. Join $01,24,35,67$ outside. A triangle move, one all-over replacement and the recorded 18 face moves reduce this seed to a circle.
+
+Three times, conjugate a reflected subword (indices $i\mapsto4-i$) by a half twist on four strands, leaving the braid element unchanged. Each listed positive reversal of length six crosses every pair once, hence represents the positive half twist. The negative reversals represent its inverse. Cancel inverses, remove indicated bigons and slide four triangles, giving 34 crossings. Five bridge replacements give 58 crossings. Nine triangle moves and sixteen further bridge replacements give the asserted diagram. A bridge replacement lifts one simple all-over or all-under arc into the empty half-space on its side. The certificate checks a simple route in the dual of the remaining interval and returns the arc on that same side. Thus the replacement preserves the knot. The face walks test the spherical rotation at each step. The final binary rank is 48.
+
+For the final drawing the certificate evaluates every $R$ at $y=7$ modulo 65537. Sweep crossings in the listed greedy order, retaining the pairing of open ends. Each smoothing glues two pairs and contributes its local weight, a factor $y^4$ and one $\delta$ per completed circle. Mark the two paths carrying the edge labels. Once one closes without the other, discard that contribution. Merged marks stay together. The resulting sum is $y^{4c}\delta R$. For every pair it differs from $y^{4c}\delta(-t)^M$ in the residue ring. Unequal evaluations prove unequal Laurent polynomials. The isotopy, independently, proves unity.
+
+For sites $i=3$, $j=59$, write $P_i,P_j,P_{ij}$ for the values after oriented smoothing at the indicated sites. The exact check gives $P_i=P_j$ and $P_{ij}=\delta P_i$. It uses the same recurrence restricted to the required smoothings and removes their local coefficients. To certify equality evaluate at $y=2^{2c+10}$ after clearing negative powers. The coefficient norm of a sum including the extra circle factor is at most $2^{2c+1}$, from $2^c$ states and at most $c+1$ circles. The extra $\delta$ and subtraction stay below the base. Successive reduction modulo the base detects any nonzero coefficient. Insert full twists next to each crossing. A turnback absorbs the crossing as a curl, giving its oriented smoothing. Thus $F(0,1)=F(1,0)=F(0,0)=C$ with $C=P_i/\delta$. Hence $F=C+(1-C)u_i u_j$. Opposite rates preserve unity. Within one nonempty antiparallel twist region (an occupied strip), visits on the two strands occur in reverse order, giving identical interlacement rows. The rows here differ.
+\end{proof}
+
+\newpage
+\section{Controls and the remaining question}
+
+The 18-crossing starting drawing in the proof of Theorem~\ref{control} has 15 monomials. The 71-crossing diagram has none. On the latter, the signed forms leave just one pair with $D_*=0$. Numbering edges by the preceding signed visit, the marks are $(-1,25)$. For this pair $M=0$, and reconnection in \texttt{check\_no\_hits\_alt.py} gives
+\[
+ R=-t^{-8}+2t^{-7}-2t^{-6}+3t^{-4}-4t^{-3}+3t^{-2}-1+2t-t^2 .
+\]
+Thus even this entry, whose derivative matches that of the predicted monomial, has span ten. 
+\begin{corollary}\label{allnonzero}
+Even the integers $D_{ab}$ can be simultaneously nonzero on an unknot diagram.
+\end{corollary}
+\begin{proof}
+Apply one type III move on the face $(54,26,25)$ of the diagram in Theorem~\ref{control}, in the numbering of the certificate. The resulting diagram has genus 25 and 459 cofacial pairs. The exact rational inversions in \texttt{check\_triangle.py} give zero pairs with $D_{ab}=0$, forty with $|D_{ab}|=8$, and extremes $-2808$ and $8$. Thus Lemma~\ref{lap} and the moments rule out every monomial already at first order. The move misses crossings 3 and 59. Their interlacement rows still differ and the move commutes with the two twists, so the transfer persists.
+\end{proof}
+
+
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule
+Diagram & Pairs & $P=1$ & $D_*=0$ & $|D_*|>8$\\
+\midrule
+17 crossings &106&27&27&46\\
+After a triangle move &110&26&26&48\\
+18 crossings, seed &133&15&17&88\\
+18 crossings, second control &136&22&25&88\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The table compares state sums to both graph forms on 485 pairs. The four inputs and checks are in \texttt{check\_roots.py}. The displayed word is the 18-crossing seed of Theorem~\ref{control}. In the displayed example two pairs with zero defect have span nine. Thus zero defect by itself fails to certify a monomial. The 34-crossing intermediate drawing has nine monomials among 270 pairs, none sharing a crossing. All are unknot controls.
+
+\keyline{How to use the controls.}
+These examples separate three questions. Testing only pairs meeting at a crossing misses the surviving monomials of the 34-crossing diagram. On the first 71-crossing diagram even testing every pair in a common face misses the opposite-rate transfer. On its neighbor the graph forms alone certify this failure of the face test. Theorem~\ref{route} shows that an extension across just one intervening edge detects a monomial on each diagram.
+
+\keyline{Reproduction.}
+Run the five scripts named in the text and the additional control check in the accompanying directory, with Python assertions enabled. All calculations use the standard library. No data from a remote service or a knot identification table enter the 71-crossing construction.
+
+\newpage
+\section{Shortest routes between different faces}
+
+Let $D$ attain the absolute crossing minimum $c$ among nontrivial units. Mark any two distinct edges. Write $p,q$ for the self-crossing counts of the two traversal intervals and $m$ for their mutual crossings. Thus $c=p+q+m$. Let $r$ be the minimum dual distance from a face at one mark to a face at the other. A shortest path can be drawn by a simple arc. It never crosses a marked edge, since choosing the other incident face would shorten it.
+
+\begin{theorem}\label{route}
+Suppose $r<m+\min(p,q)$. This is automatic when both intervals have self-crossings, and also when both are simple. Follow any shortest route with a narrow finger from the first edge, independently passing over or under each intervening strand. Mark the tip and the second edge. If the resulting cofacial sum is a monomial, there are $\Omega(N)$ distinct unit types at diagram genus at most $h+r+1$ and crossing cost at most $N$. In particular, zero growth excludes a monomial on every such route and every height choice.
+\end{theorem}
+\begin{proof}
+For $p,q>0$, $r\le m+\min(p,q)-1$. Follow the interval with fewer self-crossings. Erase loops between repeated vertices to get a vertex-simple path with at most $m+\min(p,q)$ internal vertices. It must have at least one turn. Going straight everywhere would retrace the original interval, which repeats a vertex. Push the path to one side, using the inside quadrant at each turn. A straight vertex costs one transverse intersection. Between successive turns a change of side costs at most one further intersection with a path edge. Since the initial and final sides are free, $k>0$ turns save at least $k-(k-1)=1$ intersection. This proves the bound.
+
+If $p=q=0$, then $m=c>0$. Read both intervals from the first mark to the second. At any common vertex, follow the shorter of the two prefixes and the suffix of the other interval. This walk turns at that vertex and has at most $m-1$ straight visits. Pushing it to the inside of the turn gives a dual walk of length at most $m-1$. Repeated faces in that walk cause no problem for a distance bound.
+
+The finger uses $r$ type II moves. At both crossings of each move the finger is above the strand or at both it is below. Each move raises genus by at most one, since oriented smoothing either preserves the outside pairing or adds an internal circle while the outside count changes by at most one. At the new cut each side of the finger belongs to a different interval. Of the two crossings with a barrier exactly one is internal to the interval containing that barrier. The two individual fillings by face arcs therefore cost at most $p+r$ and $q+r$, both strictly below $c$. This rules out the split case of Section~3. Its nonsplit argument gives growth at genus at most $h+r+1$.
+\end{proof}
+
+\keyline{One step suffices on both controls.}
+Use the edges after $+60,+53$. Here $(p,q,m)=(15,14,42)$. Pass under the edge following $-53$ in one type II move. The exact test in \texttt{check\_route.py} gives $M'=-1$ and $R'_{\rm cut}=-t^{-1}$, where the prime labels the new drawing. The individual closures cost 16 and 14 crossings. Both original knots are trivial, so there is no nontrivial summand to descend to. Forcing such a hit or another contradiction at a nontrivial minimum remains open.
+
+\begin{thebibliography}{9}\small
+\bibitem{KLMWZ} A.~Kotelskiy, T.~Lidman, A.~H.~Moore, L.~Watson and C.~Zibrowius.
+\href{https://arxiv.org/abs/2109.14049}{Cosmetic operations and Khovanov multicurves}. Theorem~5.3 and Figure~9.
+\bibitem{LM} W.~B.~R.~Lickorish and K.~C.~Millett.
+\href{https://web.math.ucsb.edu/~millett/Papers/1986Millett6LickorishCommMathHelv.pdf}{Some evaluations of link polynomials}.
+Comment. Math. Helv. \textbf{61} (1986), 349--359.
+\bibitem{S} T.~Shibuya.
+\href{https://doi.org/10.18910/12798}{The Arf invariant of proper links in solid tori}.
+Osaka J. Math. \textbf{26} (1989), 483--490.
+\end{thebibliography}
+\end{document}

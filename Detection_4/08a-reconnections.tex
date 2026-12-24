@@ -1,0 +1,50 @@
+\subsection{Two height changes of opposite signs}
+\begin{theorem}\label{thm:twochanges}
+On a simple projected traversal interval $P$, take a narrow parallel band on either side. Copy the heights of $P$ except at precisely two visits $i,j$ of opposite crossing signs, where both added tracks change height. At any global crossing minimum of nontrivial units under zero growth the coherent untwisted surgery $L$ satisfies $V_L\ne\delta$.
+\end{theorem}
+\begin{proof}
+Write $Q$ for the complementary interval. Across the strip the tracks are $P$, its returning cap $P'$ and the forward replacement for $Q$. The mixed signs cancel at unchanged heights and both equal the original sign at each change. Thus linking is zero. If $V_L=\delta$, the vertical full twists all give unity, at a fixed diagram-genus bound. By the marked filling argument of Section~\ref{sec:transfer} the exterior of the band ball splits in its row marking.
+
+The separated row $P\cup P'$ is an unknot by simple projection. It bounds an embedded disk $D_0$ in the exterior missing $Q$. Push the cap in, remove intersection circles with the boundary of the separated ball by innermost surgery, then restore the boundary collar. A second disk $R_0$ between $P$ and $P'$ interpolates heights in the projected strip. Its interior meets $Q$ just at the two height changes. At either piercing the transverse segment from $P$ to the puncture is the short crossing arc displaced slightly along the barrier strand. Use a thin band ball meeting $R_0$ only along the cap side after truncating the attachments.
+
+\keyline{A clean cap.}
+Order the boundary collars of the two disks to leave just interior intersection circles. Along $P'$ both inward directions belong to one open normal half-plane in the exterior. The close ordered directions there extend around $P$ by moving the collar of $D_0$ since the disk framings have relative winding zero. This modification avoids $Q$. Minimize the remaining circles. An innermost empty patch on $R_0$ would permit surgery on $D_0$ preserving its boundary. Hence an innermost circle on $D_0$ caps a patch containing both punctures. A single puncture is impossible by sphere parity, as $Q$ ends at the ball boundary. If there are no circles take $D_0$ itself and round the doubled rim inward. This supplies a cap disjoint in its interior from the knot and $R_0$ over an interior patch containing both punctures.
+
+\keyline{Preserving the crossing sections.}
+Move the seam to just inside the perimeter of $R_0$ by isotopy fixed near the punctures and boundary, extended in a thin neighborhood away from the knot. Call the cap side positive. Enlarge the patch past the $P$ edge over an interval containing both feet of the short arcs in its interior, tapering back before the ends of $P$. Use collar coordinates $(x,u,z)$ with $x$ along $P$, $R_0$ given by $z=0,u\ge0$ and $P$ by $u=z=0$. Bend the base in the addition to $z=f(x)$ near $u=0$, cutting off before the old seam. Choose $f$ small, positive at both tapers and negative between the feet, with simple zeros only at the feet. Extend the cap over this addition on the positive side above both zero and the graph near $P$. Round onto the base at the new seam. At the tapers the rounding stays above $P$ because $f>0$. The old cap misses the added collar off the join, so the extension fits in an arbitrarily thin neighborhood. The sphere now meets $P$ at the two feet and $Q$ at the two original punctures.
+
+Each short arc stays in the surface because the new graph vanishes at its foot. In a crossing ball slide the piercing slightly along the barrier so the short arc is vertical between strands whose projected tangents are the coordinate axes. With straight parallel tracks and linear height interpolation the transverse direction of a thin surface strip along this arc projects close to the first axis, with small nonzero tilt at the foot. Deform it to that constant tilted direction along the arc. Transversality persists at both ends and there is no winding, since the directions stay in a small interval. Rotating within this quadrant to the diagonal gives an ordinary braid section halfway through the crossing. These strip isotopies extend locally preserving the strands setwise.
+
+Both $P$ and $Q$ enter the sphere once and leave once. The two marked sections are consequently both parallel or both antiparallel. The polar rotation from Section~\ref{sec:isolation} inserts opposite half twists in the outward frames. Conversion to the original signs flips both or neither. Since the original signs were opposite, choose the sense cancelling both. The resulting Conway mutant is a nontrivial unit at cost $C-2$, impossible.
+\end{proof}
+
+The theorem compares a parallel route with the original arc. Two arbitrary successful replacements need not admit a clean disk between them by this argument.
+
+\subsection{Two vacant places and simultaneous changes}
+In two disjoint vacant face rectangles $a,b$ on four distinct edges assume each vertical pair runs parallel. Suppose the pairs do not alternate. Reconnect both horizontally, joining incoming ends together and outgoing ends together. The new diagram $E$ is a knot by reversing disjoint traversal intervals between each pair of marks. Write $I,J$ for the sets of crossings visited once within the respective intervals.
+
+\begin{theorem}
+If
+\[
+ R_b=t^2R_a,\qquad \sum_{i\in I\triangle J}s_i=0,\qquad V_E=1 ,
+\]
+then $E$ is a nontrivial unit in the same mutation class at cost $C$. In particular a crossing reduction on $E$ excludes these three equalities.
+\end{theorem}
+\begin{proof}
+Prepare horizontal exponents $+1,-1$ at $a,b$ as in Section~\ref{sec:transfer}. Put $z=-t$, and denote bare horizontal reconnections by $F_i$, unchanged strands by $1$, and prepared vertical turnbacks by $T_i$. In the original normalization,
+\[
+ T_a=zF_a+(1-z)1/\delta,\qquad
+ T_b=z^{-1}F_b+(1-z^{-1})1/\delta.
+\]
+For exterior evaluation $\langle\cdot\rangle$ the two turnbacks have the same value $P$, since $\delta\langle T_a\rangle=1+HzR_a$ with the analogous formula at $b$. Inverting both formulas and using $2-z-z^{-1}=\delta^2$ gives
+\[
+ \langle F_aF_b\rangle=\langle T_aT_b\rangle-\delta P+1.
+\]
+Only signs on $I\triangle J$ reverse. At each such crossing the two smoothing roles exchange and either old weight divided by the new is $y^{3s_i}$. Thus the left side is one. We obtain $\langle T_aT_b\rangle=\delta P$. This is precisely dependence only on the product of vertical multipliers. Opposite full twists give a unity line. Neither site can split, since the caps would be cheaper unit summands. The marked annulus argument forces a Conway mutation inserting vertical signs $+1,-1$. Exchanging axes changes each inserted exponent to its negative, so both preparations cancel. The resulting diagram is exactly $E$.
+\end{proof}
+
+For several designated pairs on mutually distinct edges and disjoint rectangles require each product dependence with all other variables free. Then every subset of the pairs can be reconnected, still giving nontrivial unit minima. The two columns for a pair agree on all other sites by Section~\ref{sec:transfer}. Thus at each remaining site either both strands reverse or neither does. The reversed blocks permute nonempty visit gaps between marks, so the remaining marks stay on distinct edges. The same inversion with other multipliers free gives $\langle F_aF_b\rangle=\langle T_aT_b\rangle-\delta P+\langle1\rangle=\langle1\rangle$. At all other multipliers one, the knot normalization forces both unity and zero writhe correction, and the latter is unchanged by twists at remaining sites. Thus the remaining polynomial is preserved. Induction works without requiring the mutation spheres to be disjoint.
+
+Choose a minimum also minimizing geometric box count in its mutation class. No move can decrease this count. Every move preserving it retains isolation. Among diagrams with this minimum box count, minimize also the number of interlacement edges. For any move preserving the box count at most half the pairs toggled an odd number of times can have been edges, since the change is the number toggled minus twice the number removed.
+
+In \texttt{check\_vacancies.py} a nine-crossing control has $R_a=t^{-4}-t^{-3}-1$ and $R_b=t^2R_a$. Reconnecting exposes two cancelling bigons. A second calculation on an isolated eighteen-crossing unknot after three triangle moves exposes a curl at crossing 17. These checks show that the algebraic test can apply even with two nonmonomial responses. Neither supplies an example of a nontrivial unit.

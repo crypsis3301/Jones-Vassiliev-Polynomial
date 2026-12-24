@@ -1,0 +1,52 @@
+\section{Counting the possible exceptions}\label{sec:counts}
+Throughout, $K$ is a classical knot in $S^3$ and $V_U=1$. A \emph{unit} has $V_K=1$. The population $\mathcal K(N,g)$ counts unoriented types, keeping distinct mirrors separate. Membership requires one diagram $D$ with
+\[
+ c(D)\le N,\qquad h(D)=\frac{c(D)-s(D)+1}{2}\le g,
+\]
+where $s(D)$ counts circles after oriented smoothing. Write $B(N,g)$ for the number of units including the unknot, $G(K)$ for ordinary Seifert genus, and $a(K)=\min_D h(D)$. Thus $G(K)\le a(K)$. When $N$ is prescribed a diagram attaining $a(K)$ may cost too much.
+
+\subsection{Frequency and absolute count}
+For context, the following estimates are quoted from the three companion manuscripts supplied with these notes. They give the underlying proofs and the independent auxiliary tests. In the uniform measure on $\mathcal K(N,g)$, the first trial gives, for $g\ge1$, $N\ge24g$ and integral $L\ge0$,
+\begin{align*}
+ \Pr(\spn V_K\le L)&\le
+ e^{6g^2\log 3+O(g\log(g+1))}\big((1+L)/N\big)^{g+1},\\
+ \sup_P\Pr(V_K=P)&\le
+ e^{6g^2\log 4+O(g\log(g+1))}N^{-g-1}.
+\end{align*}
+See \emph{Jones span and polynomial frequencies across knot types}, Theorem 1.1. The second trial sharpens the unity estimate. For $g\ge2$, $N\ge 2^{15g}$, put $E_g=2^{(33/16)g^2+O(g\log(g+1))}$. Then
+\[
+ B(N,g)\le E_g N^{4g-4},\qquad
+ \Pr(V_K=1)\le E_g N^{-2g-1}.
+\]
+The absolute estimate holds from $N=1$ with $12$ in place of $33/16$ in the exponent. See \emph{Counting knots with Jones polynomial one}, Sections 1--6, abbreviated \emph{Counts}. Along $g\to\infty$ with $g=o(\log N)$ every fixed knot eventually enters. The exceptional \emph{proportion} tends to zero even if the absolute number tends to infinity.
+
+\keyline{An individual test.}
+The other first-trial manuscript, \emph{Cyclotomic tests and signed Whitehead doubles}, Section 1, treats a fixed knot after $(t-1)^3\mid V_K-1$. Unless $V_K=1$, the absolute cyclotomic norm of $V_K(\zeta_p)$ grows as $\exp((c_K+o(1))(p-1))$ with $c_K>0$ along primes. Its Sections 2--4 treat signed doubles, colored witnesses and the distinct measure on rooted diagrams. The latter gives exponential rarity of equality to one at even one root order outside $1,3,4$. Counting rooted diagrams weights the types by their presentations.
+
+\subsection{What connected sums can and cannot detect}
+\begin{theorem}\label{thm:primegrowth}
+Let $q$ count oriented nontrivial prime units, possibly infinitely many. As $g\to\infty$, $N/g\to\infty$,
+\[
+\begin{array}{lll}
+q=0 & B(N,g)=1,\\
+0<q<\infty & B(N,g)\sim c_* g^q & (c_*>0),\\
+q=\infty & B(N,g)/g^d\to\infty &\text{for every fixed } d\ge0.
+\end{array}
+\]
+In particular $B=o(g)$ along one such exhaustion is equivalent to detection.
+\end{theorem}
+\begin{proof}
+As in \emph{Counts}, Section 2, span adds under multiplication, and the value and derivative of a knot polynomial at one are $1,0$. Thus every prime factor of a unit is a unit. Also $V_{K^{\#m}}=V_{K^{\#n}}$ for different nonnegative powers precisely for a unit. Connected sums add diagram costs in the chosen drawings. Oriented prime decomposition identifies oriented units with finite multiplicity vectors. Forgetting orientation quotients by simultaneous reversal. For $r$ chosen prime types with fixed diagrams of genera at most $b$ and costs at most $p$, all vectors with entries at most $\lfloor g/(rb)\rfloor$ are admissible eventually, since $pg/b\le N$. Each orbit has size at most two. This settles the infinite case by taking $r>d$ and the empty case is immediate.
+
+Suppose $0<q<\infty$. Abbreviate $a(K(v))$ by $a(v)$ for a vector $v$ and define
+\[
+ H=\overline{\operatorname{conv}}\big(\{0\}\cup
+  \{v/a(v):0\ne v\in\Z_{\ge0}^q\}\big).
+\]
+Ordinary genus additivity implies $a(v)\ge\sum_i v_i$. Thus $H$ lies in the unit simplex and has positive volume since it meets each positive axis away from zero. Every admissible vector lies in $gH$, giving the oriented upper coefficient $\operatorname{vol}(H)$ by lattice Riemann sums.
+
+For the reverse bound take any full-dimensional hull of zero and finitely many $w_i/a(w_i)$. An integral point in its $t$-dilate equals $\sum_i r_iw_i$ with $r_i\ge0$, $\sum_i r_i a(w_i)\le t$. Sum $\lfloor r_i\rfloor$ copies of a fixed minimizing diagram per vector. The remaining integral vector is nonnegative and bounded by $\sum_i w_i$ coordinatewise. Use fixed prime diagrams for it. The resulting costs are at most $t+O(1)$ in genus and $O(t+1)$ in crossings, with constants depending only on the hull and chosen diagrams. Take $t=g-O(1)$ with sufficient slack. Increasing the hulls exhausts the interior by approximating the vertices of any small simplex surrounding an interior point. Their volumes converge to $\operatorname{vol}(H)$. Finally a nonidentity reversal permutation fixes only $O(g^{q-1})$ vectors, so $c_*=\operatorname{vol}(H)/2$ in that case and $\operatorname{vol}(H)$ otherwise.
+\end{proof}
+
+\keyline{Other fibers.}
+Under detection a fixed realized polynomial $P$ allows at most $\spn P$ nontrivial prime summands by the span argument. Under failure append copies of a fixed nontrivial unit to a fixed realization of $P$. The maximum number of summands then grows as $\Theta(g)$ in the same regime, with upper bound $g$ by ordinary genus. These powers consume genus. To obtain infinitely many examples at a \emph{fixed} diagram genus requires a different argument.

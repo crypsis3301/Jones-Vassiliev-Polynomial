@@ -1,0 +1,31 @@
+\subsection{How few strips can support infinitely many types?}
+In a fixed template giving infinitely many unit types take a unity line $x+2nv$ attaining infinitely many types with minimal support size $r$. Such a line exists by the finite affine decomposition and the rank theorem. Its rate $v$ can be taken primitive since dividing out the gcd preserves equality classes of slopes. Freeze inactive variables. Group terms of the cleared Jones difference by identical affine exponents along the line, counting the constant offsets. Distinct functions agree only at finitely many indices, so each group sums to zero. Stack all within-group differences of binary masks on these $r$ coordinates as rows of $M$.
+
+\begin{proposition}
+$\ker_\Q M=\Q v$. For $r\ge2$ the primitive vector satisfies
+$\|v\|_\infty\le(r-1)^{(r-1)/2}$.
+At $r=2$ its absolute rates are $(1,1)$ and at $r=3$ they are $(1,1,1)$ or $(1,1,2)$ up to order.
+\end{proposition}
+\begin{proof}
+The entire integral kernel gives units by preserving each group. For an independent $w$ there choose $D=v_iw_j-v_jw_i\ne0$. Both $u=v_iw-w_iv$ and $a=v_jw-w_jv$ have smaller support. From any point of the given line move first by $2v_j u$ and then by $-2v_i a$. Each move follows a smaller unity line, hence has constant knot type by minimality and the rank formula. Since $v_j u-v_i a=Dv$, the original line has period $|D|$ in type, impossible. Signed maximal minors of $r-1$ independent rows give an integral multiple of the primitive vector. Hadamard's inequality gives the bound. At three the remaining primitive possibility $(1,2,2)$ after sign changes forces the first entry of every annihilating row to be even, hence zero. The last two entries must be opposite, contradicting rank two.
+\end{proof}
+
+For a fixed direction, $1+\sum |v_i|$ distinct indices suffice to test unity since the cleared expression in the multiplier $t^{2n}$ has span at most $\sum |v_i|$. This tests the polynomial and leaves the type variation to the filling argument.
+
+\keyline{Signs and linking.}
+Write $A_{ij}$ for alternation of visits. For independent full twists the mixed difference of $[z^2]V(e^z)$ equals $-3A_{ij}$ by \emph{Counts}, Section 4. Pure second differences vanish by using successive twists at one strip with nonalternating visits. Consequently
+$\sum_{i<j} A_{ij}v_i v_j=0$
+on every unity line. Same-sign rates exclude all alternations, as do any two nonzero rates alone.
+
+For two equal absolute rates put $u=t^{2m},v=t^{2n}$ locally. Comparing coefficients on the diagonal or antidiagonal gives respectively
+$1+B(t)(u-v)$ or $1+B(t)(uv-1)$.
+The two turnbacks yield three components, two ends and a center, by nonalternation. Let $p,q$ link the respective ends to the center and $r'$ link the ends to each other. Inserting half-twist counts $i,j$ reverses the corresponding ends for odd parities and preserves connectivity. If $\ell$ is the sum of linkings across the partition into reversed and unreversed components, exterior writhe changes by $-4\ell$. The formal substitution $u=(-t)^i,v=(-t)^j$ thus equals $t^{3\ell}$ times the normalized polynomial. Along the selected line the substitution gives one, hence $\ell=0$ by differentiating at one. All half-step knots are units and $p+q=0$. Taking $(1,0)$ at $t=1$ gives $B(1)=0$. Derivatives there and at $(0,1)$ give $3(p+r'),3(q+r')$. These are opposite for the first polynomial and equal for the second. Hence $r'=0$ in the first case and $p=q=0$ in the second.
+
+\keyline{The Seifert form.}
+In a fixed nonempty strip presentation, retaining an inverse pair at zero, let $p_i$ be the band coedges, the functionals measuring oriented passage counts. If $S$ is a Seifert matrix then full turns change it by $\epsilon\sum n_i p_ip_i^\top$, with a common orientation sign $\epsilon$, since each pair of passages gains one linking per turn. Write $Q=S+S^\top$. Its determinant has modulus one on a unity line. Reverse the parameter of a same-sign line to make all rates positive and let $P$ have columns $\sqrt{v_i}p_i$ on its support. The determinant lemma gives
+\[
+ \det(I+2n\epsilon P^\top Q^{-1}P)=1
+\]
+since a polynomial of constant absolute value at all integers is constant. All eigenvalues of this real symmetric compression vanish. Thus $Q^{-1}$ vanishes on the coedge span. By the same determinant identity the entire independent grid has determinant one in absolute value and constant signature, by continuity through nonsingular real forms. For two opposite unit rates the two coefficients of the determinant instead give equal diagonal entries and rank at most one.
+
+If the same-sign coedges span dimension $h$ on a genus-$h$ presentation, their common kernel $W$ is the span of their images under $Q^{-1}$. It is isotropic for $Q$. The transverse band arcs close disjointly in a capping disk by nonalternation, so their intersection duals also span this kernel and it is isotropic for $S-S^\top$. Therefore $S$ vanishes on $W$. Its integral kernel of coedge evaluations is primitive and common to the grid. In a basis ending with that kernel the bottom right block is zero, only the upper left block varies, and block expansion gives constant Alexander polynomial. When $h=2$ and the coedges span dimension two, the Conway polynomial $1+a_2 z^2+a_4 z^4$ has $a_2=0$ from $[z^2]V(e^z)=-3a_2$ and $|1+16a_4|=1$ by the determinant. Hence every member then has Alexander polynomial one.

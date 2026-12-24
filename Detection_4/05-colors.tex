@@ -1,0 +1,781 @@
+\section{Extra colors, reflections and marked tangles}\label{sec:colors}
+
+A single additional Jones value can force positive growth. Throughout,
+$J_n$ denotes the reduced zero-framed color of dimension $n$, so
+$J_1=1$, $J_2=V$ and $J_n(U)=1$. Write $f^*(t)=f(t^{-1})$ and use
+coefficient norms. We use Section~\ref{sec:filling} in the form that
+$\rho=0$ means finiteness at every fixed diagram genus bound.
+
+\subsection{Two cable windings}
+
+Let $C_j(K)$ be the curve $j\lambda+\mu$ in the preferred framing,
+including $C_0=U$ and $C_1=K$.
+
+\begin{theorem}\label{thm:colorpair}
+For $K\ne U$ and $m\ge2$, if $C_m(K)$ and $C_{m-2}(K)$ are units,
+then $\rho>0$. The same holds with both meridional signs reversed.
+In particular one nontrivial unit with $J_4=1$ suffices.
+At zero growth no nontrivial knot has
+$J_a=J_{a+2}=J_{a+4}=1$ for any $a\ge1$.
+\end{theorem}
+
+\begin{proof}
+In a torus collar draw $u=\lambda$ outside and
+$v=(m-1)\lambda+\mu$ inside. Straight representatives project with
+one intersection. The exterior Seifert surface for $u$ misses $v$, so
+the lifted pair $L$ has linking zero. In a disk about the intersection
+times the collar interval the arcs are diameters on opposite faces.
+Join the two pairs by through strands rotating through a positive or
+negative quarter turn. These project to the two smoothings, of slopes
+$v+u,v-u$ up to orientation. Rotating each level to straighten the
+first pair makes the other differ by one half twist. Carry the boundary
+coordinates to the exterior. Recapping still gives $L$.
+
+All braid insertions are now knots with antiparallel twisting strands.
+Switching parity reverses one exterior arc, preserving writhe since
+the mixed writhe is zero. Put $t=A^{-4}$, $\delta=-A^2-A^{-2}$ and
+let $E^2=\delta E$ be the turnback. The normalized crossing
+$(-A^3)(AI+A^{-1}E)$ acts on $E/\delta,I-E/\delta$ by $1,-t^{-1}$.
+Counting the inverse positively gives Jones values $X+Y(-t)^n$.
+The two consecutive unit values force $Y=0$.
+
+A slightly larger companion torus is incompressible in the complement
+of $L$. An exterior compression would bound a longitude and unknot
+$K$, and an interior one would bound a meridian meeting both winding
+classes algebraically. A splitting sphere minimizing intersections
+with the torus is disjoint from it. Indeed an innermost circle on the
+sphere bounds a torus disk. Surger on an innermost such torus disk
+with empty interior. At least one new sphere still separates by
+intersection parity with a joining arc. Outside the torus separation
+is impossible, and inside it a sphere cuts off a ball containing a
+component of nonzero winding, also impossible.
+
+A horizontal splitting disk for the marked exterior would close between
+the caps to split $L$. Thus
+\href{https://arxiv.org/pdf/2109.14049#page=14}{Kotelskiy et al.,
+Figure 9 and Theorem 5.3} gives pairwise distinct unoriented knots for
+all sufficiently large positive full twists. Each extra turn in a
+nonempty strip adds two crossings and two Seifert circles. At this
+fixed diagram genus $b$ we get $B(N,b)\ge N/2-O(1)$ and $\rho\ge1/b$.
+Mirror for the other sign.
+
+In \href{https://arxiv.org/pdf/1501.01574#page=11}{Kalfagianni--Tran,
+(3)} take $(p,q,n)=(1,j,2)$. The two weights after odd extension
+are $t^{(j-1)/2}[j+1]/[2]$ and $-t^{(j+1)/2}[j-1]/[2]$, using
+$[k]=(t^{k/2}-t^{-k/2})/(t^{1/2}-t^{-1/2})$. Hence for $j\ge2$
+\begin{equation}\label{eq:colorcable}
+ (1-t^2)V_{C_j}=(1-t^{j+1})J_{j+1}-t^2(1-t^{j-1})J_{j-1}.
+\end{equation}
+Use $m=3$ for the fourth color and $m=a+3$ for the triple.
+At $m=2$ even $J_3=1$ alone suffices, as in \emph{Counts}, Section 7.
+\end{proof}
+
+More generally, let a knot pattern $P$ meet a meridian disk in three
+coherently oriented points. In the
+\href{https://users.math.msu.edu/users/kalfagia/paper2-2.pdf#page=5}{solid
+torus skein of Detcherry--Kalfagianni--Yang, Section 2}, resolve a diagram
+cut at the disk. States have one or three essential circles by parity
+and intersection count. Hence only $e_1=x,e_3=x^3-2x$ occur for core
+$x$. At $A=-1$ crossing switches and curls have no effect. Free homotopy
+by isotopies and switches takes the pattern to the winding-three cable.
+Only the through state in its two-crossing braid has three essential
+circles, so the coefficient $b(A)$ of $e_3$ satisfies $b(-1)=1$.
+A framing zero on $P(U)$ stays zero since the change in linking pairs
+factors through both winding numbers and vanishes on preferred parallels.
+Evaluating $e_j$ multiplies its unknot value by $J_{j+1}$. Thus for
+ordinary units $K,K'$,
+\[
+ V_{P(K)}-V_{P(K')}=b(A)(\delta^2-2)(J_4(K)-J_4(K')).
+\]
+The multiplier specializes to two, preserving vanishing order at one
+and doubling the first nonzero coefficient. At zero growth every such
+pattern distinguishes every nontrivial unit from $U$.
+
+\subsection{Rational fillings with two unit endpoints}
+
+\begin{proposition}
+Assume $\rho=0$. In any rational presentation of a unit the exterior
+splits at the homological longitude or there is at most one further
+unit slope. In the latter case a pair has distance $d$ coprime to six
+and absolute signature difference $8du$, $u\in\Z_{\ge1}$. For $d>1$,
+writing $a\le c$ for the two reduced mod-two Khovanov ranks, we have
+\[
+ (d-2)a+c\ge(d-1)(24u-1),\qquad a+c\ge48u-2 .
+\]
+\end{proposition}
+
+\begin{proof}
+The initial double branched cover is an integral homology sphere.
+Mayer--Vietoris identifies the boundary first homology with the direct
+sum for the lifted exterior and solid torus. Thus the meridian $\mu$
+generates exterior homology, a complementary longitude $\lambda$ dies
+and determinant-one fillings have slope $\mu+n\lambda$. The basis
+change descends under negation. The longitude link $L$ has two
+components since its cover has first homology $\Z$, by
+\href{https://web.math.ucsb.edu/~millett/Papers/1986Millett6LickorishCommMathHelv.pdf}{Lickorish--Millett,
+pp.~349--350}. This gives the row pairing of Section~\ref{sec:primes},
+with $K_0$ now any unit. The same two projectors and writhe change
+$-4\ell$ at odd indices, $\ell=\lk(L)$, give
+\[
+ t^{3\ell(n\bmod2)}V_{K_n}=1-B+(-t)^n B,\qquad B=1-V_L/\delta.
+\]
+If $B=0$, differentiation at one gives $\ell=0$. The bounded-genus
+even indices then force horizontal splitting by the same Theorem 5.3.
+Conversely a splitting disk isolates two local knots whose sum gives
+$K_0$. Other indices only change a local orientation, so all are units.
+
+Otherwise subtraction permits only one further index $m$, necessarily
+odd with $\ell\ne0$. Here $B=(1-t^{3\ell})/(1+t^m)$.
+The signature argument of Section~\ref{sec:primes} uses only singularity
+of the longitude form and nonsingularity at both endpoints. Hence the
+jump has magnitude $2|\ell|$. Both endpoint forms are even unimodular,
+giving $4\mid\ell$. As there, regularity at primitive order $2d$ for
+$d=|m|>1$ gives $2d\mid3\ell$, and $3\mid d$ would make
+$V_{K_2}(e^{i\pi/3})$ nonreal despite determinant one. Put
+$v=\ell/(4m)\in\Z\setminus\{0\}$ and $u=|v|$.
+
+For the components $C,D$ of $L$, writing $a_i$ for Conway coefficients,
+one also gets
+\[
+ a_2(C)+a_2(D)=\ell(m-\ell)/4=d^2v(1-4v)\le-3d^2 .
+\]
+Indeed at $t=e^z$ the skein rule
+$V_+=t^2 V_-+(t^{3/2}-t^{1/2})V_0$ gives linear change $-3$ for
+a mixed switch, hence linear term $-3l$ at linking $l$, and quadratic
+change $-6l-3$. A knot switch gives quadratic change $-3l$ at smoothing
+linking $l$, so the knot coefficient is $-3a_2$ by the Conway rule.
+Comparison to the split union gives quadratic term
+$-1/4+6(a_2(C)+a_2(D))-3\ell^2$. Expanding $\delta(1-B)$ gives
+$-1/4+(3m\ell-9\ell^2)/2$, as required.
+
+Let $d>1$, hence $d\ge5$. The alternating sum $B$ in $t^m$ has $12u$
+terms with constant one for $v>0$ and zero otherwise. At every strictly
+interior index the translate of $B$ is in a different residue modulo
+$d$. The coefficient norm and hence reduced rank is at least
+$R_*=24u-\operatorname{sgn}(v)$.
+
+Count from the smaller endpoint. By
+\href{https://arxiv.org/pdf/2109.14049#page=6}{Kotelskiy et al.,
+Theorems 2.3, 2.5 and Lemma 2.10}, each compact curve of length $b$
+and slope $p/q$ contributes $f_j=b|q-jp|$ except at coincidence.
+Changing orientations only shifts gradings. At coincidence $f_j\le2b$.
+Indeed send the slope to zero fixing the special puncture $(0,0)$.
+Join the other two edges of the triangle
+$(0,1),(1,0),(1,1)$ near their common cusp $(1,0)$ on the triangle
+side to obtain the horizontal arc. Each meets the curve minimally $b$
+times. Simultaneous geodesic representatives attain these minima since
+alternating lift ends force intersections and lifts cross at most once.
+The triangle interior projects injectively, and truncation near the
+cusp misses the compact curve.
+
+Ordinary endpoint interpolation therefore bounds $f_1,f_2$ from above
+except possibly at coincidence at one. Indeed at two the chord then
+has height $4b(d-2)/d\ge2b$ if coincidence occurs there. In the
+exceptional case $f_0=f_2=b$, $f_d=(d-1)b$, $f_1\le2b$.
+In both cases
+$(d-2)f_1+f_2\le(d-2)f_0+f_d$.
+Summation gives the first bound with $R_*$, and $a\le c$ gives the
+second. A nonsplit pair requires a prime unit with nonzero signature
+and its distinct mirror by additivity.
+\end{proof}
+
+\subsection{Two coefficient tests on mirror doubles}
+
+For the rest of this subsection let $K\ne U$ be a unit and $\rho=0$.
+Write $D=K\#(-K)$ with $-K$ the reverse mirror. For either $J=J_3(K)$
+or $J_4(K)$ set
+\[
+ X=JJ^*,\quad N=\|J\|_2^2,\quad M=\max_{|t|=1} X(t),\quad
+ d=\spn J .
+\]
+Both colors differ from one by Theorem~\ref{thm:colorpair}. The
+estimates below for each color only require this nonidentity.
+
+\keyline{Taylor coefficients and spans.}
+Put $x_i=t^i+t^{-i}$, $\Delta=1+a_2(x_1-2)+a_4(x_1-2)^2+\cdots$.
+By \href{https://arxiv.org/pdf/math/0508100#page=9}{Garoufalidis--L\^e,
+(11)--(12) and Theorem 1.2}, the integral cyclotomic expansion in
+$\prod_{i=1}^k(x_n-x_i)$ has constant coefficient one and first
+coefficient zero by dimensions one and two. At $t=e^z$ each order
+$j$ is even in $n$ of degree at most $j$, with degree-$j$ coefficient
+$[z^j]\Delta(e^z)^{-1}$. The zeros at one and two force $a_2=0$
+and fourth coefficient $-a_4(n^2-1)(n^2-4)$. Since
+$\Delta(-1)=\pm1$ is one modulo four, substituting $x_1-2=-4$
+gives $4\mid a_4$. In particular
+\[
+ J_4=1-PQ,\quad P=(1-t^2)(1-t^3)(1-t^5)(1-t^6),\quad Q(1)=a_4,
+\]
+since $(x_4-x_1)(x_4-x_2)=t^{-8}P$. If its exponent interval contains
+zero then $\spn J_4\ge16$. Otherwise mirror to minimum exponent $s>0$.
+Then $Q$ is polynomial and matches $1/P$ through degree $s-1$. This
+series is positive except at degree one by parts two and three. Even
+for $s=2$, $Q=1$ is excluded by $4\mid Q(1)$. Thus $\deg Q\ge s-1$
+and $\spn J_4\ge15$.
+
+For the third color use the congruence and span theorem of
+\href{https://github.com/crypsis3301/Jones-Vassiliev-Polynomial/blob/a6bda07394ab30e386011d409861e4bd8871be66/Detection_1/JVP_ribbon.tex#L168}{\emph{Ribbon
+doubles and the third Jones color}, Sections 1--3}. They give
+\[
+ \begin{gathered}
+ J_3-1=-BH,\quad B=(1-t)(1-t^2)(1-t^4)(1-t^{10})(1+t^3),\\
+ t^2H\in\Z[t^{\pm4},t^3-t],\qquad \spn J_3\ge20 .
+ \end{gathered}
+\]
+Thus $H(1)=H(-1)$. Since $B(\pm e^z)$ starts with $160z^4,480z^4$
+respectively, $J_3-1$ has fourth coefficients $-40a_4,-120a_4$.
+
+\keyline{A common estimate.}
+Write $X=N+\sum_{j=1}^d c_j(t^j+t^{-j})$. Then $c_d\ne0$ and
+$\sum j^2c_j=0$ by the fourth-order vanishing. The mean over
+$t^d=\operatorname{sgn}(c_d)$ is $N+2|c_d|$. Equality to $M$ would
+make every grid point a double zero of $t^d(M-X)$ by nonnegativity.
+Degree forces a multiple of $(t^d-\operatorname{sgn}(c_d))^2$,
+contradicting the second moment. Thus $M>N+2$.
+
+For an integral nonzero Laurent polynomial vanishing to order at least
+$r$ at one, list positive and negative exponents by coefficient sign,
+repeated by absolute multiplicity. Substitution $t=e^z$ gives equal
+power sums through order $r-1$. The disjoint lists have equal size
+at least $r$ by Newton's identities. Hence the absolute coefficient
+sum is at least $2r$, and integrality bounds it above by the squared
+norm.
+
+\keyline{Third color.}
+Set $J=J_3$, $R_n=V_{C_2(D^{\# n})}$, $R=R_1$,
+$P_0=J-1$, $Q_0=(1-t^3)P_0$. Multiplicativity, mirror inversion and
+\eqref{eq:colorcable} yield
+\[
+ G=R-1=\frac{1-t^3}{1-t^2}(X-1),\quad
+ A_0=[t^0]R-[t^{-2}]R=N-[t^3]X=\tfrac12\|(1-t^3)J\|_2^2 .
+\]
+Here are simultaneous lower bounds, including the reciprocal refinement.
+\[
+\begin{array}{lrrrr}
+\toprule
+ &N&A_0&\|G\|_2^2&\|R\|_2^2\\
+\midrule
+a_4\ne0&15&7&52&59\\
+a_4=0,\ Q_0\text{ has both parities}&9&9&64&73\\
+a_4=0,\ Q_0\text{ has one parity}&19&6&52&57\\
+a_4=0,\ J=J^*&11&9&68&77\\
+\bottomrule
+\end{array}
+\]
+Indeed take half-sums and half-differences at $\pm e^z$. In row one
+both parts of both polynomials have order four since at the negative
+point multiplication doubles the leading coefficient and at the
+positive point raises the order. Otherwise nonzero parts have order
+at least five. A sole part of $Q_0$ has order at least six and forces
+both parts of $P_0$. Restoring $1$ and $1-t^3$ loses at most one
+and two in absolute sum, respectively, with no net loss for a sole
+part of $Q_0$ since the opposite parity gains one. This proves the
+first two columns by the list bound. Reciprocity gives
+$Q_0^*=-t^{-3}Q_0$, forcing both parts, and makes each part of $P_0$
+even in $z$, raising order five to six.
+
+Write $g_i=[t^i]G=g_{1-i}$, $x=g_0$, $y=g_{-2}$ and $u(s)=s^2-|s|$.
+Clearing the denominator gives $x-y=A_0-1$. Inverting at zero gives
+$N-1=\sum_{j\ge0}(g_{-3j}-g_{-3j-2})$. The indices are disjoint and
+nonpositive, so reflection gives
+\[
+ \|G\|_2^2\ge2(N-1+u(x)+u(y)),\qquad
+ \|R\|_2^2=1+2x+\|G\|_2^2 .
+\]
+For $x-y\ge k$ with $k=6,8,5,8$ respectively, moving both entries
+toward $x=0$ if $x<0$, or $y=0$ if $y>0$, decreases both objectives.
+Indeed in the first case each step saves at least $2k$ in $u(y)$.
+Reduce magnitudes to $0\le x\le k,\ y=x-k$. Rounding the quadratic
+vertices $k/2$ and $k/2-1/4$ gives the final columns.
+
+With $S=1+t+t^{-1}$ the cable identity gives
+\[
+ 3+2([t^2]R_n+2[t]R_n)=[t^0]S^2X^n
+\]
+by multiplying $(1+t)R_n=tSX^n-t^2$ by $S/t$ and using
+$[t^j](R_n-1)=[t^{1-j}](R_n-1)$. The $n$th-root limit is $M$
+since $S^2$ times normalized circle measure gives positive mass to
+every neighborhood of a maximizer. Thus the limit exceeds $11$,
+or $13$ for reciprocal $J$, or $17$ when $a_4\ne0$.
+
+\keyline{Roots of the third color.}
+View $F=JJ^*$ as a polynomial in $y=t+t^{-1}$, using $F=J$ instead
+for reciprocal $J$. In the first case each root $\alpha$ of $J$ gives
+one root $\alpha+\alpha^{-1}$ by pairing linear factors. In the
+second each $y$-root gives two $t$-roots. Ignore Laurent monomials.
+The degree is at least ten. At $s=\pm2$, $F(s)=1,F'(s)=0$ by the
+expansions above. Thus $\sum_z(s-z)^{-1}=0$ over roots with
+multiplicity. Real parts force some $\Re z>2$ and some $\Re z<-2$,
+since equality throughout at one endpoint violates the other equation.
+
+If $a_4\le0$ then $F''(s)\ge0$ and $\sum_z(s-z)^{-2}\le0$.
+With at most three roots outside $[-2,2]$ there must be one nonreal
+pair $u\pm iw$, contributing negatively at both ends. Hence
+$|w|>\max_s|s-u|\ge2$. At the endpoint opposite any remaining
+exterior real root the real terms in the first sum have like signs,
+including at least seven of magnitude at least $1/4$. The pair
+contributes at most $2/|w|<1$, impossible. Thus at least four
+$t$-roots are off the unit circle, eight for reciprocal $J$.
+
+\keyline{Fourth color.}
+Now put $J=J_4$, $S=t+t^{-1}$, $a_n=[t^0]V_{C_3(D^{\#n})}$.
+The polynomial is $(1+t^2)X^n-t^2$ by \eqref{eq:colorcable}. Hence
+\[
+ a_n=\tfrac12[t^0]S^2 X^n=\tfrac12\|SJ^n\|_2^2,\qquad
+ a_n\ge a_1^n,\quad a_1\ge4,\qquad \lim a_n^{1/n}=M>10 .
+\]
+Indeed $S^2/2$ is a probability density of full support on the circle,
+giving Jensen's bound and the limit. Also $a_n\ge M^n/(2(nd+1)^3)$.
+Shift $J^n$ to degree $nd$ and recover its coefficients by division
+by $1+t^2$. Each uses at most $nd+1$ terms, so Cauchy--Schwarz and
+summation bound the maximum modulus by $(nd+1)^{3/2}\sqrt{2a_n}$.
+
+For $J-1$ and $S(J-1)$ the lists above have size at least four.
+The factor $(1-t^3)^2$ gives equal sizes and first moments in each
+residue modulo three by reducing the polynomial and its Euler
+derivative. At size four all entries lie in one residue. Otherwise
+each occupied residue needs two entries per side, giving two pairs
+per side. For common pair sum $s$ the square-sum difference $E$ is
+nonzero by disjointness and the cube-sum difference is $3sE/2$.
+Cancellation of both forces equal pair sums across residues, impossible
+modulo three. Now $\|SJ\|_2^2\le6$ would give size at most four after
+subtracting $S$. Equality forces both $1,-1$ into the negative list,
+a contradiction. This proves $a_1\ge4$. Likewise $N\ge7$ is odd
+by evaluation at one. Equality forces support in $3\Z$ since the
+negative list contains zero. Then $a_1=N=7$, so $a_1\le6$ implies
+$N\ge9$ and $M>11$.
+
+Suppose $M\le10$. Then $N=7$. For each $k>d/2$ with $c_k\ne0$,
+averaging $X$ on $t^k=\operatorname{sgn}(c_k)$ gives $7+2|c_k|$.
+Thus $|c_k|=1$ and $H=10-X$ is nonnegative of mean one there.
+Averages of $t^jH$ are integers by summing monomials. Nonzero averages
+are signs and occur exactly when $t^j$ is constant on the support of
+$H$. These indices form a subgroup modulo $k$.
+
+If $c_k>0$ the signs are positive since $H(1)=9$. Summing the
+averages for $0\le j<k$ gives nine by orthogonality. The subgroup
+has order nine so the support lies in $t^{k/9}=1$. For $\zeta$ of
+order $3^e$ the full three-part of $k$, this gives
+$J(\zeta)J(\zeta^{-1})=10$. Modulo two, inversion is a Frobenius
+power since $2^{3^{e-1}}\equiv-1\bmod 3^e$ by repeated cubing.
+The ring $\Z[\zeta]/2$ is reduced since the cyclotomic polynomial
+divides the separable $t^{3^e}-1$ modulo two. Both factors therefore
+vanish modulo two, impossible since $10\notin4\Z[\zeta]$.
+
+Hence $c_d=-1$. On $t^d=-1$ let the subgroup have order $q$,
+generated by $r=d/q$. On the support $t^r$ is a sign with $q$th
+power $-1$, so $q$ is odd and the sign negative. For $0<j<d$ the
+average is $c_{d-j}-c_j$, equal to $(-1)^i$ at $j=ir$, zero elsewhere.
+If $d$ is even, averaging $X$ on $t^{d/2}=1$ gives
+$7-2+2c_{d/2}\le10$, so $c_{d/2}\le2$. Pair $j,d-j$ below the
+midpoint and discard nonpositive upper coefficients. This gives
+\[
+ 0=\sum j^2c_j\le-d^2+d^2/2+
+ r^2\sum_{i=1}^{(q-1)/2}(-1)^{i+1}i^2<0 ,
+\]
+since the alternating sum through $m=(q-1)/2$ has magnitude
+$m(m+1)/2<q^2/8$. This proves the strict limit bound.
+
+\keyline{Formal tests.}
+For $J=1-t^{-10}B$ direct multiplication gives
+\[
+(N,A_0,\|G\|_2^2,\|R\|_2^2)=(51,9,1248,1243).
+\]
+For a test across dimensions put $D_n=\prod_{i\in I}(x_n-x_i)$,
+$D'=D_3$ and
+\[
+ \mathcal J_n=1-t^{-10}B\,\frac{D'(t^4)}{D'(t)}D_n,\qquad
+ I=\{1,2,4\}\ \text{or}\ \{1,2\}.
+\]
+The quotient is integral by divided differences of $x^4-4x^2+2$.
+These reciprocal polynomials have integral cyclotomic expansion by
+monic division in $x_n$ and zero positive-order diagonal since the
+prefactor vanishes at one. The third-color quotient
+$H=t^{-10}D'(t^4)$ passes the ring test. The first choice gives
+$\mathcal J_2=\mathcal J_4=1$. For the second all dimensions above
+two remain nonconstant under positive powers. Even one unit cable
+of winding $j\ge2$ is then impossible by \eqref{eq:colorcable}.
+Subtract the unknot identity and invert $t$. Reciprocity removes
+the relative $t^2$ factor, forcing both adjacent colors trivial.
+Neither test asserts realization. The coefficient growth above uses
+companions of increasing genus and supplies no growth in type counts.
+
+\subsection{Reflected stacks and descent}
+
+For a two-string diagram $T$ of through arcs without circles, direct
+both downward. Let $r,s$ be the mixed and self writhes, $C$ the top
+and bottom cap closure and $B(k)$ the ordinary braid closure after
+$\sigma^k$. Write the bracket as $aI+bE$ and put
+\[
+ H=\delta^2-1=t+1+t^{-1},\qquad
+ \alpha=\frac{a}{(-A^3)^s A^r},\qquad
+ \gamma=\frac{a+\delta b}{(-A^3)^{s-r}}=V_C .
+\]
+The last equality reverses one strand. The numerators multiply on
+stacking and $\sigma$ has coordinates $A,-A^{-3}$. The parity of $r$
+is the permutation parity by planar intersections. For $\epsilon=\pm1$
+the knot $B(\epsilon-r)$ has writhe $s+\epsilon$. The reduced closure
+trace multiplied by $\delta$ has weights $H,1$ on the two coordinates,
+so
+\[
+ (1+t)V_{B(\epsilon-r)}
+ =t^{(\epsilon+1)/2}(H\alpha-t^\epsilon\gamma).
+\]
+Grouping powers of $A$ modulo four shows $\alpha\in\Z[t^{\pm1}]$.
+The knot identities at one give value one and derivative zero for
+both coordinates.
+
+\begin{proposition}
+Stack any finite list $T_i$ and one crossing-switched mirror of each,
+in any order, then take braid closure after odd exponent $m$.
+The result is a unit exactly when $|m|=1$ and all
+$C_i,B_i(\epsilon_i-r_i)$ are units, where $\epsilon_i$ is the
+sign of $r_i$, chosen positive at zero. If the result is nontrivial
+under unity, some test is a nontrivial unit of strictly lower
+diagram cost.
+\end{proposition}
+\begin{proof}
+Put $P=\prod_i\alpha_i\alpha_i^*$ and $Q=\prod_i\gamma_i\gamma_i^*$.
+Paired writhes cancel, giving
+$(1+t)V=t^{(m+1)/2}(HP-t^mQ)$. Under unity eliminate $HP$ using
+the inverted equation and cancel $1-t^m$ to obtain
+$(1+t^m)Q=t^{(m-1)/2}(1+t)$. Span forces $|m|=1$ and then $P=Q=1$.
+Every factor is a signed monomial, hence one by value and derivative.
+The single-block trace gives both directions of the test.
+
+If both tests are unknotted, the block cover has two distinct $S^3$
+fillings. By \href{https://arxiv.org/pdf/2005.08162#page=9}{Sikora,
+proof of Lemma 14} it is a solid torus and the tangle is rational.
+The cap and untwisted slopes form a basis, with braid fillings
+$(1,k)$ since a half twist lifts to a Dehn twist about the cap.
+The meridian has distance one from the cap by homology, so
+\href{https://arxiv.org/pdf/math/0311499}{rational tangle classification}
+makes the block a braid power, of exponent $r_i$ by mixed writhe.
+If all blocks qualify they cancel with their mirrors. Otherwise some
+block of $n_i>0$ crossings gives a nontrivial test costing at most
+$n_i+||r_i|-1|<2n_i+1$. This proves descent.
+\end{proof}
+
+In particular $n_i\le12$ throughout suffices for detection by
+\href{https://arxiv.org/pdf/2003.06724}{Tuzun--Sikora, Theorem 1}.
+Tests of Turaev genus at most one suffice by
+\href{https://arxiv.org/pdf/1707.05443#page=2}{Lowrance--Spyropoulos,
+Theorem 1.1}. A local knot tied into one strand yields that knot
+and its mirror in the full sum, explaining the scope of descent.
+
+Even without unity, for $m=1$ solving the two traces gives
+\[
+ P=\frac{t^2V^*-t^{-1}V}{t^2-t^{-1}},\qquad
+ Q=\frac{tV^*-V}{t-1}.
+\]
+If $L$ is the largest absolute exponent of $V$, top degrees bound
+each sum of coordinate spans by $L$. Also $\alpha_i(-1)=\gamma_i(-1)$
+since $\delta=0$ there and the normalization ratio is $(-t)^{r_i}$.
+If just one coordinate varies it cannot have span one, since equal
+values at $\pm1$ kill the odd term. Thus each varying block costs at
+least two combined span units, giving at most $L$ such blocks.
+Mirror for $m=-1$.
+
+\subsection{What a cancellation space forces at the marked disks}
+
+\begin{proposition}
+Assume $\rho=0$. Relative to an integral origin, each maximal rational
+cancellation space meeting the prescribed parity lattice is given in
+coherent full-twist surgery coordinates by equations
+$\sum_{i\in B}n_i=0$ on disjoint blocks. Every point of its lattice
+represents the same knot.
+\end{proposition}
+\begin{proof}
+Apply the reduction of Section~\ref{sec:filling}. All counts must
+disappear by Theorem~\ref{thm:fill-mult}, since an integral direction
+avoiding every remaining count kernel would give infinitely many
+types. The genus bound also holds for disjoint antiparallel disks
+given directly. Expose them in one diagram and use a cancelling pair
+at zero. Every nonempty strip gains two Seifert circles per extra full
+twist in magnitude. Transfers add counts, so record a block equation
+at each constant deletion, necessarily zero at the origin. Split
+deletions need none. Every integral solution of just these equations
+follows the same deletions to the original knot. The lattice is
+Zariski dense in this enlarged space. Choose a point avoiding all
+nonidentical exponent coincidences in the cleared expansion of
+\emph{Counts}, Section 3. Coefficients grouped there sum to zero
+throughout the space. Maximality now gives equality.
+\end{proof}
+
+\keyline{Positive rates and arbitrary substitutions.}
+Let $J$ be a knot with marked balls containing antiparallel vertical
+identity strands. Suppose full twists at all slots with rates
+$v_i>0$ give units for every integral parameter. At zero growth,
+replacing the slots independently by any vertical-connectivity
+two-string tangles $T_i$ without circles gives, with induced orientations,
+\[
+ J\ \#\ \widehat T_1\ \#\cdots\#\ \widehat T_m ,
+\]
+where hats close with top and bottom caps.
+
+Indeed no sum of rates can become constant. Reversing split deletions
+and transfers restores a jointly split unlink away from $J$. Each
+transfer restores a preferred parallel by sliding along the annulus,
+with framing fixed by linking zero. To keep the boundary marking,
+let $D_i$ be the crossing disks. Among disks spanning any one of the
+circles and missing the knot and all other circles, choose $E'$ with
+fewest interior intersections with the disks. Separate common boundary
+collars by their zero framing. Intersections are loops. An innermost
+patch on $E'$ cuts off a subdisk of some $D_j$ with zero or two
+punctures by sphere parity. In the first case surgery on an innermost
+empty subdisk decreases intersections. In the second, extend the patch
+by the unpunctured outer annulus of $D_j$ and push to the patch side,
+giving a spanning disk for circle $j$ with clear interior. Thus the
+minimum is zero.
+
+Straighten its collar radially outward and thin the marked product
+neighborhoods along the identity strands. The disk compresses the
+complementary ball along the actual equator of that slot. It cuts
+the ball into two balls each carrying one arc. Vertical substitutions
+elsewhere preserve these connections. The balls give two fixed local
+summands, and straightening them leaves precisely $\widehat T_j$, an
+unknot at the identity. Restore the identity and forget slot $j$.
+Induction proves the formula.
+
+\keyline{Reflected cuts.}
+Take a unit with two exposed caps and use the through tangle $T$
+above. The normalized skein of $T'=\sigma^{-r}T$ after removing self
+writhe is $E/\delta+\alpha(I-E/\delta)$. The squared norm of $\alpha$
+is odd by evaluation at one. Norm squared one forces $\alpha=1$,
+so twisting the two horizontal caps against one another gives only
+curls in the skein. At zero growth the single marked disk argument
+just proved, rotated a quarter turn, forces $T'$ to split vertically.
+Conversely vertical splitting gives local knots, both units by
+multiplicativity and span, hence $\alpha=1$. Every nonsplit $T'$ then
+has $\|\alpha\|_2^2\ge3$.
+
+More generally remove a distinguished cap of a unit and double the
+remaining arc by reflection. Other disjoint caps face their reflections
+across disjoint empty rectangles. Use coherent signs so the full-twist
+eigenvalues are $1,u_i=t^{2n_i}$. The multiaffine Jones expression
+$F$ has $F(\mathbf1)=1$. Cutting just cap $i$ in addition to the
+distinguished one gives a through tangle with coordinate $\alpha_i$.
+At $u_i=0$ the turnback pairs matching ends across the sphere, giving
+the trace against the reflected adjoint. Writhe factors cancel and
+the turnback contributes $1/\delta$, so
+\[
+ F(\mathbf1\text{ with }u_i=0)=
+ \frac{1+H p_i}{\delta^2},\qquad p_i=\alpha_i\alpha_i^*.
+\]
+A unity line $n_i=mv_i$ gives $F((z^{v_i})_i)=1$ by interpolation.
+Differentiating at one and taking constant terms after cancelling
+$H/\delta^2$ yields $\sum_i v_i(\|\alpha_i\|_2^2-1)=0$.
+Thus even without zero growth, one-sign rates force individual unity
+lines at every active site. For two opposite rates with a three-component
+unlink at the double cut, $F(0,0)=1$ as well. The singleton exponents
+are the unique extremes, so both singleton coefficients vanish.
+Evaluation at $\mathbf1$ gives $F=1$.
+
+Under zero growth omit inactive slots and enlarge the line by the
+block argument. Free coordinates have $p_i=1$. On a block $B$ freeze
+all other variables at one. Two subset characters on the sum-zero
+lattice coincide only if their indicators differ by a constant.
+Interpolation along a generic integral direction therefore gives
+$F_B=1+c_B(\prod_{i\in B}u_i-1)$. All single cuts in the block have
+equal $p_i$. Thus for each $p\ne1$ the total signed rate over $p_i=p$
+is zero. Site counts need not balance. For example horizontally sum
+the vertical braids $\sigma^2,\sigma^{-3}$. Capping gives the unknot
+by rotating the second column to close exponent $-1$. With
+$a_k=A^k$, $b_k=((-A^{-3})^k-A^k)/\delta$, the through coefficient is
+$a_2b_{-3}+b_2a_{-3}+\delta a_2a_{-3}=A^9-A^5-A^{-7}$.
+Here $r=-2,s=-3$, so $\alpha=-t^{-5}+t^{-4}+t^{-1}$ has squared
+norm three. Three successive subarcs of the remaining straight cap
+each give this cut, yet rates $(1,1,-2)$ cancel by braid concatenation.
+
+\subsection{Rank tests for the resolutions}
+
+Here $R,h$ again denote mod-two hat knot Floer and reduced Khovanov
+ranks, as in Section~\ref{sec:gradings}. We use
+\href{https://github.com/crypsis3301/Jones-Vassiliev-Polynomial/blob/a6bda07394ab30e386011d409861e4bd8871be66/Detection_1/JVP_rank_nine.tex#L157}{\emph{Excluding
+rank seven}, Sections 2, 6--7}, including the preprint inputs
+\href{https://arxiv.org/pdf/2505.01914#page=52}{Nahm, Corollary 11.17}
+and \href{https://arxiv.org/pdf/2612.31249#page=23}{Wang, Theorem 1.1
+and (6.3)}. In particular a nontrivial unit has $h\ge9$, and the
+Floer width in $M-A$ is bounded by the reduced width in $j-i$.
+
+\keyline{Width at rank nine.}
+In fact $h=9$ for a nontrivial unit requires reduced width at least
+three. Write $g$ for ordinary genus and $b=g-1$. By the cited support
+classification the positive Alexander degrees have rank one each.
+They are either $g,b,n$ with $2g-1=n^2$, $n\ge3$ odd, and central
+rank one or three, or $g,b,n,k$ with $2g-1=(n-k)(n+k)$, $n-k\ge3$.
+In each case $b,n$ have equal Maslov parity by the signed square
+relation. The first vertical ranks $g\to b,-b\to-g$ sum to one by
+Wang and basepoint interchange. Mirror to take the former.
+
+If width is at most two, every vertical differential drops Alexander
+grading by at most three since drop $r$ raises $M-A$ by $r-1$.
+For seven generators the relative grading computation in the cited
+Section 2 already gives width at least $g+n-1$. With three central
+generators $-b$ survives by $b\ge4$ and parity at $-n$. Only
+$\pm n$ can pair with central generators, leaving a second survivor.
+In the four-degree case $2g-1\ge3(2n-3)$ gives $g-n\ge4$, so both
+$-g,-b$ survive by distance and the same parity obstruction. Each
+contradicts rank-one convergence.
+
+\keyline{Signed resolution bound.}
+For disjoint twist sites of signed lengths $n_i$ with exterior mark,
+let $L_S$ use turnbacks on $S$, identities elsewhere. Put
+$w_S=\prod_{i\in S}|n_i|$, $d_S=|\det L_S|$,
+$e_S=(h(L_S)-d_S)/2$. These are nonnegative integers by Euler
+characteristic at $-1$. Take $A=e^{\pi i/4}$. For $N$ exterior
+crossings and $l$ circles in the all-$A$ exterior with identity slots,
+set
+\[
+ c_S=A^{-N+2(l-1)-2|S|}\langle L_S\rangle\prod_{i\in S}n_i .
+\]
+A contributing state has one circle, so its exterior switch count
+plus $|S|$ equals $l-1$ modulo two. Thus $c_S$ is integral with
+magnitude $w_S d_S$. Since $E^2=0$ here, each twist is
+$A^{n_i}(I+n_iA^{-2}E)$ even for negative lengths, giving
+$|\sum c_S|=1$ under unity. Successive reduced cube exact sequences
+on the identity branch remove the remaining turns by curls on each
+turnback branch. Consequently
+\[
+ R\le h\le\sum_S w_Sh(L_S)=1+2\left(\sum_S w_Se_S+
+ \min\left\{\sum_{c_S>0}c_S,\sum_{c_S<0}|c_S|\right\}\right).
+\]
+The union of supports with inherited cube and curl shifts bounds width
+by the same sequences. A parenthesis at most three gives detection,
+as does four with width at most two.
+
+\keyline{The longitude threshold.}
+In the one-replacement setting of Section~\ref{sec:primes}, assume the
+output is a nontrivial unit. If $\ell=0$ both neighbors are nontrivial
+units, giving $h(L)\ge10$ by their minimum $h(L)-1$. If $\ell\ne0$
+and $d>1$, the disjoint translate calculation above also holds at
+both indices $\pm1$, giving $h(L)\ge24$. For all $\ell\ne0$ we have
+$h(L)\ge14$. Indeed
+\href{https://arxiv.org/pdf/1303.6240#page=3}{Batson--Seed,
+Corollary 1.6} gives $h(L)\ge2h(C)h(D)$ for its components. Unreduced
+ranks double reduced ones since the sum of circle-variable derivatives
+$\nu$ commutes with merges and splits in characteristic two and
+$x\nu+\nu x=1$ for marked multiplication $x$, splitting its kernel
+and isomorphic quotient up to shift.
+
+Below fourteen, oddness forces one component of rank one, hence
+unknotted by $R\le h$ and genus detection. The other has $R\le5$
+and $a_2\le-3$ by the component formula. Genus at most one gives
+$|a_2|\le2$ by Alexander symmetry and odd central rank. At genus
+$g\ge2$, Wang and symmetry force one generator each at
+$\pm g,\pm b,0$ with $b=g-1$ and $M_b=M_g-1$. Thus
+$a_2=(-1)^{M_g}(2g-1)$ and only $\pm g$ have odd Maslov degree.
+As above take $g\to b$ present and $-b\to-g$ absent vertically.
+In the minimized two-variable complex the odd extremal cycles $-g$
+vertically and $g$ horizontally must be hit. Only degree zero can
+supply them since $M_b-M_{-g}=2g-1>1$ and the reflected exclusion
+holds horizontally in $M-2A$. Thus $0\to g\to b$ contributes
+$U^gV$ to $\partial^2$. The only other odd intermediate $-g$ needs
+at least $V^g$ on entry, impossible.
+
+For instance $P(-2,3,r)$ has Goeritz diagonal $r-2,r+3$ and
+off-diagonal $-r$, hence determinant $|r-6|$. The turnback is
+$T(2,1)=U$. By \href{https://nyjm.albany.edu/j/2018/24-52v.pdf#page=3}{Manion,
+Theorem 1.1}, at $r=3,5,7$ the ranks are $5,7,9$ on adjacent levels.
+Four twists from three to seven attain the rank bound nine with signed
+contributions $-3,4$ up to sign. The neighbors five and seven imply
+$h(L)=8$ at six and nonzero rational slope in the rank formula.
+This excludes nontrivial units throughout the determinant-one family
+despite unbounded ranks $8|n|\pm1$.
+
+\subsection{What rank and finite sampling can miss}
+
+\keyline{Genuine Floer groups with formal cancellation.}
+For $m\ge1$ take positive Whitehead doubles $T_m=D_+(U,m)$ and
+$K_m=D_+(T_m,0)$ in
+\href{https://msp.org/gt/2007/11-4/gt-v11-n4-p08-p.pdf#page=4}{Hedden,
+Theorems 1.2 and 1.5}. The first has ranks $(m,2m+1,m)$ at
+Alexander gradings $1,0,-1$, all at $M=A$, with $\tau=0$. The first
+vertical arrows inject at top and surject at bottom since only the
+center can survive and larger drops are excluded by grading. Sublevel
+homologies at $-1,0,1$ therefore have ranks $m,m+1,1$ in Maslov
+degrees $-1,0,0$. Hedden's zero-twist formula multiplies their sum
+by $(2,4,2)$ and subtracts $(4,7,4)$ in level $M-A=0$, giving
+\[
+ \begin{array}{c|ccc}
+ M-A &1&0&-1\\ \hline
+ 0&2m&4m+1&2m\\
+ -1&2m&4m&2m
+ \end{array}
+\]
+where columns are Alexander degrees. This gives genus one by the
+standard surface and genus detection, and $\Delta=1$. All outer
+generators are needed to kill central ones. At $U=V=W$ write the
+minimized differential as $WB'$. Modulo $W$, $B'$ sums first vertical
+and horizontal maps. In each level both parity directions have rank
+at least $2m$ by top restriction and bottom projection, hence exactly
+$2m$ by square zero. Lift pair sources homogeneously and use their
+$B'$-images as targets. This basis change is triangular in levels
+with invertible constant diagonal blocks since $\deg W=-1$. The
+remaining survivor lifts at the highest level and thus has zero
+image. All pairs for the differential have weight $W$.
+
+Use $2m$ formal reduced blocks at
+$(j-i,j)\in\{-1,0\}\times\{-2,-1,1,2\}$ and one isolated origin.
+Each column cancels in Euler characteristic. In each row take
+Bar--Natan arrows $-2\to-1,1\to2$ and weight-$W$ arrows
+$-2\to1,-1\to2$. They commute over $\F_2$, raise $i$ by one and
+three respectively and match the specialized Floer pairs identifying
+$j\bmod2=A\bmod2$. Thus the selected tests allow $h=R=16m+1$ in
+fixed support. Tensoring preserves those arrow conditions. The
+Khovanov data are formal. Indeed clasp switching unknots $K_m$, so
+unity would force its zero-linked parallel smoothing to have the
+unlink polynomial. The mixed skein computation above gives quadratic
+difference $-12m$ since $\Delta_{T_m}=1-m(t+t^{-1}-2)$.
+
+\enlargethispage{1.1\baselineskip}\keyline{Odd pretzels.}
+For a nontrivial odd three-strand pretzel with $\Delta=1$ put
+$H=\max_i|[t^i]V|$. Then
+\[
+ \tfrac32H(H+2)+1\le R\le2H(H+2)+1,\qquad H\ge2 .
+\]
+By \href{https://arxiv.org/pdf/math/0303225#page=4}{Ozsv\'ath--Szab\'o,
+Theorem 1.3 and the next paragraph}, after mirroring and permuting
+take $(p,q,r)=(2a+1,-2b-1,2c+1)$ with
+$u=a-b\le v=c-b$ and $uv=b(b+1)=B$, since $pq+qr+rp=-1$.
+At $b=0$ opposite singletons cancel. Otherwise both factors are
+positive since two negatives give at most $b^2$, and $u\le b$.
+The top Alexander group has $B$ generators each in Maslov degrees
+one and two, the bottom in minus one and zero. The standard surface
+gives genus one. In the vertical spectral sequence top degree two
+must die into the center and bottom degree minus one must be hit from
+the center. These use disjoint middle degrees. The odd middle rank
+is at least $2B+1$ and at most $4B+1$ since each cancellation uses
+an outer generator.
+
+Write $x=t+t^{-1}$, $S=p+q+r$, $L=2u$, $D=2v$, $C=p+r$.
+Up to inversion the normalized polynomial is
+\[
+ F=\frac{1+(x+1)(t^{-L}+t^{-D}+t^{-C}-xt^{-S})}{x+2}.
+\]
+Indeed after extracting $A^i$ the twist boxes are
+$I+(({-t})^i-1)E/\delta$. Choosing zero through three turnbacks
+gives $3,2,1,2$ loops respectively. Expansion yields this quotient
+up to signed monomial, fixed by $F(1)=1,F'(1)=0$ since $L+D+C=2S$.
+For $f(k)=\max(k,0)+\mathbf1_{k=0}$ the coefficient of $w^j$ in
+$F(-w^{-1})$ for $j\ge0$ is
+\[
+ -j+f(j-L)+f(j-D)+f(j-C)-f(j-S+1)-f(j-S-1).
+\]
+This follows by expanding $(1-w+w^2)/(1-w)^2$. Without indicators
+the values at $0,L,D,S-1,S+1,C$ are $0,-L,-L,2b,2b,0$ with linear
+interpolation and zero thereafter. The corrections at the last five
+indices are $1,1,-1,-1,1$. Thus $H=2b$ at $S$, proving the claim.
+
+The numerator also gives $\|(1+t)^2V\|_1\le16$. Take $u=b,v=b+1$,
+giving $P(4b+1,-2b-1,4b+3)$, with $b$ any positive multiple of four
+times the least common multiple of a finite list of root orders.
+At these roots the powers in $F$ reduce to the $b=0$ values, except
+at $-1$ where determinant one and $V(-1)\equiv1\bmod4$ suffice.
+These knots have Montesinos length three since shorter presentations
+give two-bridge knots, trivial at determinant one. The
+\href{https://intlpress.com/site/pub/files/_fulltext/journals/cag/2010/0018/0003/CAG-2010-0018-0003-a006.pdf#page=3}{classification
+recalled by Ichihara--Jong, pp.~580--581} gives hyperbolicity since
+nontrivial torus knots have nontrivial Alexander polynomial. Summing
+the four reversal and mirror variants preserves the evaluations, giving
+both symmetries at genus four and rank $R^4$. The full polynomial
+distinguishes each knot from the unknot.

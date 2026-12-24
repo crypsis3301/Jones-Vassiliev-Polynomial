@@ -1,0 +1,70 @@
+\section{Gradings and cyclic covers of every unit}\label{sec:gradings}
+Drop the uniqueness assumption. Write $R=\dim_{\F_2}\widehat{HFK}(K)$.
+
+\subsection{Three matchings}
+In this subsection $h=2m+1$ counts the reduced Khovanov generators of the mirror over $\F_2$, with multiplicities $\beta_{ij}$ at cohomological and half-quantum degrees $(i,j)$. Let $T$ be the sum of the torsion lengths of the equal-variable unoriented knot Floer minus homology over $P=\F_2[W]$.
+\begin{proposition}
+Using the minus-cube input described below, every Jones unit satisfies
+\[
+ \sum_{i,j}|j|\beta_{ij}\ge 2m+2\lceil T/2\rceil,\qquad
+ T\ge (R-1)/2,\qquad
+ \sum_{i,j}\beta_{ij}^2\le (h^2+5)/6 .
+\]
+For $h=9$ the last bound improves to $11$.
+\end{proposition}
+\begin{proof}
+We use the marked minus construction in
+\href{https://arxiv.org/pdf/2505.01914#page=51}{Nahm, Sections 11.4--11.5, Lemma 11.21 and Remark 2.27}, as a preprint input. Order the marked arc first. The quasi-isomorphism over $P$ and free stabilization, evaluating the extra variables at $W^2$, identify the cube with the equal-variable knot complex. Its localized homology has dimension one, and setting $W=0$ gives rank $R$ by
+\href{https://arxiv.org/pdf/1508.03243#page=12}{Ozsv\'ath, Stipsicz and Szab\'o, Propositions 2.4 and 3.5}.
+For the planar split use the displayed linear map in Nahm's Section 4 and the
+\href{https://arxiv.org/pdf/2501.01047#page=50}{earlier proof of Proposition 5.4}. The formulas used here are $X^2=W^2$, split images $X_1+X_2,W^2+X_1X_2$ for $1,X$, and merge by identification. This specifies the convention where the preprint descriptions differ. With $Y=X+W$ these become the ordinary reduced cube tensored with $P$, marked $Y=0$.
+
+Split vertex differentials homogeneously over $P$. The homology is free by the planar algebra, and boundary bases lift from reduction modulo $W$ since successive division by $W$ raises a bounded-above degree and there is no torsion. For projection $p$, inclusion $\iota$, homotopy $H_0$ and perturbation $a$, the transferred differential is $pa(1+H_0a)^{-1}\iota$. This finite perturbation formula follows by substitution using $\partial H_0+H_0\partial=1-\iota p$ and the split contraction. First $a$ raises cube degree and $H_0$ preserves it. Contract next the degree-one reduced cube over the field and extend over $P$. Now $a$ raises degree by at least two and $H_0$ lowers it by one, so the series again terminates. The resulting square-zero matrix $D$ on the $h$ generators raises $i$ by at least two. Degree $(-1,0)$ in $(j-i,j\bmod2)$ with $W$ of degree $(-1,1)$ forces each nonzero entry to be $W^e$ with
+\[
+ e=1+\Delta j-\Delta i\ge0,\quad e\equiv\Delta j\bmod2,\quad
+ \Delta i\ge3\text{ odd},\quad \Delta j\ge2+e.
+\]
+There are $m$ nonzero Smith factors by localization and $(h-R)/2$ unit factors by reduction. Minors are homogeneous, so the remaining $(R-1)/2$ factors are positive powers whose exponents sum to $T$, since the cokernel modulo homology is free image.
+
+The coordinate span of $m$ independent columns in the domain misses $\ker D$, hence also $\operatorname{im}D$. Projecting the image off those coordinates remains injective. A maximal nonzero minor therefore has disjoint row and column sets. One determinant term gives a matching, with sum of exponents at least $T$ by divisibility. This proves the first bound since Euler cancellation makes each nonzero $j$ column even. Moreover if $m+1+s$ generators lie in an interval of width $w\ge2$ in $j$, deleting the outside indices costs at most $m-s$ rows and columns combined. A remaining nonzero $s$-minor shows the smallest $s$ exponents sum to at most $s(w-2)$.
+
+Jones cancellation pairs opposite parities of $i$ in the same column. Reduced Bar--Natan normal form
+(\href{https://arxiv.org/pdf/2208.13612#page=18}{Theorem 3.16}) pairs $\Delta i=1,\Delta j>0$. Each of the three matchings leaves one even singleton. For copies in any one bidegree the partners across all matchings are distinct by the three incompatible differences. Thus $3\beta_x\le m+1$ for odd $i$ and $3\beta_x\le m+s_x$ for even $i$, where $s_x$ counts the singletons there and sums to three. For $m=3k+r$ the following lists maximize or bound the squares by moving mass to larger entries. For $r<2$ at most one even entry exceeds $k$. The odd bound excludes $m=1$.
+\[
+\begin{array}{c|cc}
+r&\text{even}&\text{odd}\\\hline
+0&(k+1,k,k)&(k,k,k)\\
+1&(k+1,k,k,1)&(k,k,k,1)\\
+2&(k+1,k+1,k+1)&(k+1,k+1,k)
+\end{array}
+\]
+Squaring and adding proves the assertion, including $m=4$.
+\end{proof}
+
+\subsection{A character test in cyclic branched covers}
+Let $Y_n$ be the cyclic branched cover of a unit or any knot factor. When it is a rational homology sphere, let $D$ act by a deck generator on its rational reduced monopole Floer group in the invariant spin$^c$ structure. Write $x_e$ for the even minus odd multiplicity of $\Q(\zeta_e)$, set to zero for $e\nmid n$. For $n=2m$,
+\[
+ \sum_{\substack{r\mid m\\r\ \mathrm{odd}}}\mu(r)(x_{2r}-x_{4r})=0 ,
+\]
+where $\mu$ is the M\"obius function. If $m>1$ is odd with least prime divisor $p$, the parity modules on $H^-=\ker(D^m+1)$ are isomorphic or
+$\dim H^-\ge p\max(1,|x_2|)$. For integral homology spheres an imbalance costs at least $m$ dimensions as well.
+
+\begin{proof}
+The determinant makes $Y_2$ integral. The Seifert presentation over $\Z[t]/(t^n-1)$ descends to divisor covers by quotient. Prime-power covers over the double cover are rational since a primitive prime-power Alexander root contradicts evaluation at one. Thus all $m$ that are prime powers are allowed. Mapping cylinders have canonical homology orientation here and act genuinely, preserving parity and the reduced image
+(\href{https://webhomes.maths.ed.ac.uk/~v1ranick/papers/kronmrowka.pdf#page=74}{Kronheimer--Mrowka, Sections 3.4 and 22}). Hence $D^n=1$, and $L(j)=\operatorname{str}D^j$ depends only on $\gcd(j,n)$ by rational cyclotomic decomposition.
+
+Write $S_d$ for the sum of knot signatures at $d$th roots and put $F_d=(\lambda(Y_d)-S_d/8)/d$ for integral $Y_d$, with $\lambda$ the Casson invariant. For such $d\mid n$ use
+\href{https://arxiv.org/pdf/2004.05497#page=2}{Lin--Ruberman--Saveliev, Theorem A, (4), Lemma 4.2 and Remark 6.3} to obtain
+\[
+ L(d)=n F_d+S_n/8-h_F(Y_n,\mathfrak s).
+\]
+Indeed the lifted branch knot has signature sum $S_n-(n/d)S_d$ by subtracting the eta identities on the unbranched tower of zero surgeries. Lifted Seifert surfaces preserve longitudes and meridians project with covering degree. The invariant structure upstairs is also the unique one fixed by $D^d$. For $d=n$ use (4). In the same conventions their proof of Theorem 7.4 gives $F_2=-V'(-1)/24=0=F_1$. Summing primitive roots in $L(2)-L(1)$ gives $2\mu(r)$ on order $2r$, $-2\mu(r)$ on $4r$ for odd $r$ and zero otherwise.
+
+For odd $m$, $H^-$ comprises orders $2r$ with $r\mid m$. Each $r>1$ costs at least $(p-1)|x_{2r}|$ dimensions and the total absolute multiplicity there is at least $|x_2|$. If $x_2=0$, a nonzero difference needs at least two contributions or one index divisible by a prime square, costing at least $2(p-1)$ or $p(p-1)$ respectively.
+
+If $Y_n$ is integral so are the divisor covers. Averaging $L(j)-L(1)$ in degree $d$ projects onto invariants and gives the integer $\sum_{e\mid d}\varphi(d/e)F_e$, proving integrality of $F_d$ by induction. For odd $j,m$ put $d=\gcd(j,m)$. Then
+$\operatorname{str}(D^j|H^-)=(L(j)-L(j+m))/2=m(F_d-F_{2d})$.
+Odd powers suffice since $D^m=-1$ there, giving the last bound.
+\end{proof}
+
+If $\Delta=1$ all covers are integral and signatures vanish by nonsingularity and paired signs near one. The two-loop averaging formula of \href{https://arxiv.org/pdf/math/0107220#page=20}{Garoufalidis--Kricker, Corollary 1.2 and Sections 5.2--5.3} makes $F_d$ a fixed nonzero multiple of the grid average of $\Theta_K(u,v)$ for $u^d=v^d=1$. Indeed the Alexander denominators disappear, wheel terms separate in the logarithm and every theta symmetry preserves that average. The two exponents have absolute value at most $2G$ by \href{https://msp.org/gt/2007/11-3/gt-v11-n3-p04-p.pdf#page=62}{Ohtsuki, Theorem 4.7}. Larger grids therefore give the constant coefficient. Only divisors $3\le d\le2G$ can contribute a discrepancy for odd $m$. These are necessary conditions on every unit. They do not imply the existence of an imbalance.

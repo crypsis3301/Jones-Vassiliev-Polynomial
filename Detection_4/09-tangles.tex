@@ -1,0 +1,115 @@
+\section{Testing a tangle with knot closures}\label{sec:tangles}
+
+A knot closure measures one linear functional of a bracket. We first give a finite list of knot closures measuring all of it, then use the filling theorem to recover the geometry of a matching under zero growth.
+
+Work in the relative bracket over $\Q(A)$, $\delta=-A^2-A^{-2}$, with a disjoint circle worth $\delta$ and a nonempty closed diagram evaluated with the unknot worth one. Planar matchings form a basis. Indeed smoothings span, and the pairing with reflected matchings is nonsingular. The Gram diagonal is $\delta^{k-1}$ for $k$ arcs and the other entries have lower degree in $\delta$, so the leading term of the determinant is unique. Write $[T]$ for the relative bracket before writhe normalization. A \emph{local unit} on a strand is a knot tied into its interior inside a small ball meeting no other strand, with closure polynomial one. Statements about tangles ignore framing and keep boundary points fixed.
+
+\subsection{A basis using only ordinary knot values}
+
+\begin{theorem}\label{thm:probes}
+Fix a planar matching $H$ of $2k$ points, $k\ge1$. There are
+\[
+ b_k=\frac{1}{k+1}\binom{2k}{k}
+\]
+exterior diagrams $X$, depending only on $H$, each with at most $2(k-1)$ crossings, such that every $H\cup X$ is an unknot. For any tangle $T$ of $k$ arcs with the pairing of $H$ and no closed components, all $T\cup X$ are knots, and
+\[
+ \big(\forall X,\ V_{T\cup X}=1\big)
+ \quad\Longleftrightarrow\quad
+ [T]=\pm A^m[H]\quad\text{for some }m\in\Z .
+\]
+\end{theorem}
+\begin{proof}
+Orient the endpoints alternately in and out around the boundary. Any planar matching respects this convention, by parity on each side of a chord. Take one exterior planar matching $M$ at a time. Suppose $H\cup M$ consists of $c$ circles. Make these the vertices of a graph, joining different circles at each gap between consecutive boundary points belonging to those circles. The cyclic list visits all vertices, so choose a spanning tree. In a thin exterior collar put a rectangle at each of its $c-1$ gaps, with the two radial strands as vertical sides. Adjacent gaps can use separate short segments of their common strand approached from opposite sides. All rectangles have disjoint interiors and their two strands are antiparallel.
+
+Replace the vertical sides in each selected rectangle by a horizontal two-strand braid of two half twists. This reconnects top to top and bottom to bottom, respecting orientation. Each replacement merges two different circles, since the selected edges form a tree. The resulting $H\cup X_M$ is an unknot. In fact a leaf circle joins the two leads on one side of its only rectangle. The remainder of the tree, including all its rectangles, is connected on the other side of the leaf. The empty side on the sphere lets the arc pull in as a cap, releasing both twists as curls. Remove leaves successively.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,line width=.85pt,draw=ink,font=\small\sffamily]
+\foreach \x in {0,4.5,9}{
+ \draw[line,rounded corners=2pt] (\x-.7,0) rectangle (\x+.7,1.35);
+}
+\draw[accent] (-.48,-.22)--(-.48,1.57) (.48,-.22)--(.48,1.57);
+\draw[accent] (4.02,1.57) .. controls (4.02,.65) and (4.98,.65) .. (4.98,1.57);
+\draw[accent] (4.02,-.22) .. controls (4.02,.7) and (4.98,.7) .. (4.98,-.22);
+\draw[accent] (8.52,1.57) .. controls (8.52,1.08) and (8.78,.3) .. (9,.3)
+ .. controls (9.22,.3) and (9.48,1.08) .. (9.48,1.57);
+\draw[accent,preaction={draw=white,line width=3pt}] (8.52,-.22)
+ .. controls (8.52,.27) and (8.78,1.05) .. (9,1.05);
+\draw[accent] (9,1.05) .. controls (9.22,1.05) and (9.48,.27) .. (9.48,-.22);
+\draw[accent,preaction={draw=white,line width=3pt}] (9,.3) .. controls (9.22,.3) and (9.48,1.08) .. (9.48,1.57);
+\node[below] at (0,-.29){Original arcs $e$};
+\node[below] at (4.5,-.29){Reconnection $I$};
+\node[below] at (9,-.29){Probe with two twists};
+\end{tikzpicture}
+\end{center}
+
+In the horizontal convention $I$ is the crossing-free reconnection and $e$ the original pairing. Choose the hand giving
+\[
+  (A I+A^{-1}e)^2=A^2I+(1-A^{-4})e
+\]
+by $e^2=\delta e$. Expanding all rectangles, the term retaining $M$ has nonzero coefficient $(1-A^{-4})^{c-1}$. Every other term uses a nonempty subforest of reconnections. Each edge of that subforest merges circles, so the corresponding planar matching has strictly fewer circles against $H$. No closed interior component is created, since each merged circle still includes arcs of $H$. Ordering by $c$ gives a triangular change of basis. Thus the $X_M$ constitute a basis with the stated size, the number of planar matchings.
+
+Use the same alternating orientations for $T$ in all tests. The exterior writhe is the same on both sides of each comparison. If all knot polynomials are one, the difference
+$[T]-(-A^3)^{w(T)-w(H)}[H]$
+therefore pairs to zero against this basis. Conversely a monomial ratio gives a monomial knot polynomial and its value and derivative at one force unity.
+\end{proof}
+
+\subsection{From a bracket identity to local knots}
+
+\begin{theorem}\label{thm:rigid}
+Let $T$ be a system of $k$ arcs in a ball and $H$ a trivial system pushed into the ball from disjoint boundary disks. Suppose $[T]=\pm A^m[H]$. Either $T$ is obtained from $H$ by tying local units into its arcs, or there exists a two-arc tangle with the same kind of bracket identity that gives $\Omega(N)$ distinct unit types by full twists at a single site, with crossing cost at most $N$ and one fixed diagram-genus bound. In the latter alternative one may choose the two-arc tangle to be nonlocal.
+\end{theorem}
+
+\begin{proof}
+Closing against the reflected $H$ and taking absolute values at $A=1$ detects the pairing. Crossing changes preserve absolute value there, giving $2^{a-1}$ on $a$ components. Exactly $k$ components occur only when each pair agrees. Every filling making $H$ an unknot therefore makes $T$ a unit by the monomial test. This proves the assertion on one arc.
+
+Suppose a nonlocal example exists and choose one with least $k$. Arrange the disks in cyclic order on the sphere $S$, with pairs $12,34,\ldots,(2k-1)(2k)$. On the opposite side take the shifted planar caps $23,45,\ldots,(2k)1$ along the cycle, denoting their union by $X$. The comparison closure is unknotted. At each marked pair put a full-twist slot in a collar on the $X$ side. Its two strands are oppositely oriented. For arbitrary independent counts the comparison twists curl off against $H$. Thus every filling on $J=T\cup X$ has polynomial one. Exposing all disks simultaneously costs a fixed amount, and increasing a nonempty strip by one full twist adds two crossings and two Seifert circles. There is a common diagram-genus bound.
+
+\keyline{If a count survives.}
+Use the reductions in Section~\ref{sec:filling} on this full grid of surgery counts through zero. Every surviving count is a sum on a disjoint nonempty block. If there is one, choose an original variable in its block. Fix the other counts so that every other surviving block is long. Let the chosen variable tend to positive infinity. Theorem~\ref{thm:fill-mult} gives bounded multiplicity on the tail. The crossing cost is at most a constant plus twice the variable, giving the asserted linear count.
+
+Remove a small ball displaying just this variable slot, on the $X$ side, leaving the whole $T$ intact. In the complementary ball we still have a signed monomial times the comparison tangle, by linearity of gluing. In the comparison one arc is the adjacent $H$ cap, isolated on the facing disk. The other runs along the rest of the cycle, with all remaining twists removable against their respective caps. It is boundary parallel on the opposite side. This gives precisely the two-arc identity with the specified marking. Tying local knots into those two caps would make every filling the same connected sum, which contradicts bounded multiplicity.
+
+\keyline{If no count survives.}
+There are no constant fillings except the meridional deletions used to merge counts. Reverse the reductions. A split deletion restores an unlink split from the remainder. Undoing a merger restores a parallel along an annulus missing the rest, with zero framing by linking. These operations preserve the property that all rims form a jointly split unlink away from $J$. Equivalently, take a spanning disk of the old split component, and after parallel placement use two nearby copies. Consequently one rim bounds a disk $E$ missing $J$ and all other rims. Identify the rims with their circles on $S$ by a short collar isotopy.
+
+As both framings are zero the collar of $E$ can leave $S$ to one side. Minimize the number of interior intersection loops with $S$. No loop cuts off an unpunctured disk on $S$. Such a disk contains no rim, since each rim has punctures on both sides, and surgery on an innermost such disk retaining the boundary of $E$ reduces intersections. An innermost loop on $E$, or its rim when no loops remain, gives a proper disk in one of the two balls which divides the punctures into nonempty sets. Its boundary misses the marked rims or is one of them. A loop inside a patch cannot cut off just one endpoint, by parity for a separating disk disjoint from all arcs. If it encloses both, push the curve just outside that patch. Thus it divides whole pairs. The disk cannot lie in the $X$ ball because the shifted arcs link the pairs in a connected cycle.
+
+We have split $T$ into smaller tangles along a disk respecting the markings of $H$. Straighten the dividing disk by a ball homeomorphism and keep each patch on its assigned side. Changes of marking give invertible skein maps and at most framing monomials on the chosen diagrams. Juxtaposition injects the tensor product of the two smaller skein spaces, since products of their planar matching bases are distinct matching diagrams. The equality of pure tensors forces each factor to be proportional to its own caps. Both scalars are integral Laurent polynomials by smoothing, and their product is a Laurent unit. They are therefore signed monomials. Minimality of $k$ gives the required local description of both factors, contrary to the choice of $T$.
+\end{proof}
+
+\begin{corollary}\label{cor:local}
+Under zero growth take any diagram of least crossing count $C$ among all nontrivial units. Every planar disk containing strictly between zero and $C$ crossings, with boundary transverse to the diagram away from vertices, has at least two nonzero relative matching coefficients. If its endpoint pairing is planar, at least one of the $b_k$ closures in Theorem~\ref{thm:probes} has nonunit polynomial.
+\end{corollary}
+\begin{proof}
+A single coefficient must be an integral Laurent unit, since gluing the actual exterior gives a unit after writhe normalization. Theorem~\ref{thm:rigid} therefore gives local units on a matching. Delete the other arcs and close each arc individually by its matching cap. Each such closure is a connected sum of its local units, itself a unit drawn with fewer than $C$ crossings. It is therefore trivial, and so are all its summands. Replacing the whole disk by the matching preserves the knot and lowers the cost, a contradiction. The closure assertion follows from Theorem~\ref{thm:probes}.
+\end{proof}
+
+\clearpage
+\subsection{A consequence for the full generic braid map}
+Under zero growth the braid map to the full generic Temperley--Lieb algebra is projectively faithful in every degree. Indeed if a braid maps to a scalar times the identity, the scalar and its inverse are integral Laurent polynomials by expanding the braid and its inverse. It is a signed monomial. Apply Theorem~\ref{thm:rigid} to straight strands. Each strand of a braid is unknotted after deleting the others, so any local knot is trivial. An isotopy relative to the boundary to straight strings identifies the top and bottom punctured-disk fundamental group maps into the complement, with the same boundary base path. By the \href{https://www.mun.ca/aac/media/production/memorial/academic/faculty-of-science/mathematics-and-statistics/atlantic-algebra-centre/media-library/aacminicourses/paolobell/aac1.pdf#page=39}{faithful Artin action} the braid is trivial.
+
+Equivalently a nonidentity scalar braid gives a linear lower bound at a fixed diagram genus, possibly via a smaller tangle. By \href{https://arxiv.org/pdf/math/0012086#page=2}{Bigelow, Proposition 1.5}, nonfaithfulness of the generic Burau representation on four strands suffices as well. Multiplying the braid generators by scalar normalization factors does not affect the projective implication. Compare \href{https://arxiv.org/pdf/1402.2028#page=2}{Ito, Theorem 1 and Corollary 3}, where the constructed examples have arbitrarily large genus.
+
+\subsection{Exact checks of the knot closures}
+For two arcs there are two exterior matchings. One already gives a single circle against $H$. For the other, the two circles require one reconnection, whose expansion has diagonal coefficient $1-A^{-4}$. Thus two ordinary knot values with at most two added crossings suffice as identities in the indeterminate $A$.
+
+The accompanying program \texttt{check\_closures.py} enumerates each ordered pair of planar matchings $(H,M)$. Using consecutive gaps along the linear list of endpoints, it selects an edge whenever that edge joins different components of the growing forest. This still produces a spanning tree. For every subforest it checks that no internal circle is created, that the parity of the boundary orientation is respected and that the number of circles drops by exactly the number of selected edges.
+
+\begin{center}
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+Arcs & Matchings & Ordered pairs & Subforests checked\\
+\midrule
+1 & 1 & 1 & 1\\
+2 & 2 & 4 & 6\\
+3 & 5 & 25 & 52\\
+4 & 14 & 196 & 546\\
+5 & 42 & 1,764 & 6,454\\
+6 & 132 & 17,424 & 82,692\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\keyline{Remaining obstruction.}
+An ordinary unit supplies only a single closure identity. For example, put a full twist at a pair of endpoints of the shifted two caps, adjacent to a cap of the unshifted system. Closure against the latter is still unknotted. Closure against the shifted system gives a Hopf link in place of the unlink, distinguished at $\delta=0$ by absolute brackets two and zero. In particular the bracket identity on a disk cannot be inferred from one successful closure alone.

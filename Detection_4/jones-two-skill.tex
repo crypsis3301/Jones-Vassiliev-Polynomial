@@ -1,0 +1,2828 @@
+% This file contains its references, figures and any computational appendices.
+% Build with pdfLaTeX three times for the page references and bookmarks.
+\RequirePackage{fix-cm}
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[english]{babel}
+\usepackage[left=26mm,right=26mm,top=25mm,bottom=24mm,
+ headheight=17pt,headsep=12pt,footskip=27pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{mathpazo,tgpagella}
+\usepackage[scaled=.91]{helvet}
+\renewcommand{\ttdefault}{lmtt}
+\usepackage{microtype,xcolor,graphicx,booktabs,tabularx,array}
+\usepackage{enumitem,needspace,titlesec,fancyhdr,lastpage}
+\usepackage{tikz,listings,xurl}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\usepackage[pdfencoding=auto,psdextra]{hyperref}
+\definecolor{ink}{HTML}{172F43}
+\definecolor{body}{HTML}{192C39}
+\definecolor{muted}{HTML}{486172}
+\definecolor{line}{HTML}{B7C8CD}
+\definecolor{accent}{HTML}{006C62}
+\definecolor{pale}{HTML}{E8F4F0}
+\definecolor{rust}{HTML}{8C4B23}
+\hypersetup{pdftitle={Cyclotomic tests and signed Whitehead doubles},pdfauthor={Frontier mathematics study},
+ pdfsubject={Jones unknot detection, paired research study, December 2026},
+ colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent,
+ bookmarksnumbered=true,bookmarksopen=false}
+\urlstyle{same}
+\linespread{1.05}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 0.7pt minus 0.4pt}
+\setlength{\emergencystretch}{1.8em}
+\setlength{\abovedisplayskip}{6pt plus 1pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 1pt minus 2pt}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\renewcommand{\arraystretch}{1.2}
+\setlength{\tabcolsep}{5pt}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcommand{\smallcaptext}[1]{{\sffamily\bfseries\fontsize{8.3}{10}\selectfont\textls[90]{#1}}}
+\newcommand{\eyebrow}[1]{\textcolor{accent}{\smallcaptext{#1}}}
+\newcommand{\minor}[1]{\par\addvspace{4pt}\noindent{\small\color{muted}#1\par}}
+\newcommand{\keyline}{\par\noindent{\color{line}\rule{\linewidth}{0.5pt}}\par}
+\newcommand{\openingtitle}[2]{%
+ \thispagestyle{first}\pdfbookmark[0]{Cyclotomic tests and signed Whitehead doubles}{intro}%
+ {\color{accent}\rule{12mm}{2.2pt}}\hspace{3mm}\eyebrow{TWO-SKILL DRAFT}\hfill
+ {\color{muted}\smallcaptext{23 DECEMBER 2026}}\par
+ \vspace{7pt}
+ {\fontsize{26}{29.6}\selectfont\bfseries\color{ink}\raggedright #1\par}
+ \vspace{4pt}
+ {\sffamily\large\color{muted}#2\par}\vspace{2pt}\keyline}
+\newcommand{\introtext}[1]{{\large\color{ink}#1\par}\vspace{3pt}}
+\newcommand{\panel}[2]{\par\addvspace{6pt}\noindent
+ \begingroup\setlength{\fboxsep}{9pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}
+ {\eyebrow{#1}\par\vspace{3pt}\color{ink}#2}}\endgroup\par\addvspace{4pt}}
+\titleformat{\section}{\color{ink}\Large\bfseries}
+ {\sffamily\bfseries\color{accent}\thesection}{.65em}{}
+\titleformat{\subsection}{\color{ink}\large\bfseries}
+ {\sffamily\bfseries\color{accent}\thesubsection}{.6em}{}
+\titleformat{\subsubsection}{\sffamily\bfseries\color{accent}}{\thesubsubsection}{.6em}{}
+\titlespacing*{\section}{0pt}{13pt plus 2pt}{4pt}
+\titlespacing*{\subsection}{0pt}{9pt plus 1pt}{2pt}
+\titlespacing*{\subsubsection}{0pt}{7pt}{1pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{muted}Cyclotomic tests and Whitehead doubles}
+\fancyhead[R]{\eyebrow{TWO-SKILL DRAFT}}
+\let\plainheadrule\headrule
+\renewcommand{\headrule}{{\color{line}\plainheadrule}}
+\newcommand{\footline}{\small\sffamily\color{muted}\thepage\enspace/\enspace\pageref*{LastPage}}
+\fancyfoot[L]{\color{muted}\smallcaptext{JONES DETECTION \enspace / \enspace PAIRED STUDY 01}}
+\fancyfoot[R]{\footline}
+\fancypagestyle{first}{\fancyhf{}\renewcommand{\headrule}{}%
+ \fancyfoot[L]{\color{muted}\smallcaptext{JONES DETECTION \enspace / \enspace PAIRED STUDY 01}}%
+ \fancyfoot[R]{\footline}}
+\newtheoremstyle{results}{7pt}{5pt}{\itshape}{}{\color{ink}\bfseries}{.}{.55em}
+ {\thmname{#1}\thmnumber{ #2}\thmnote{ \normalfont\color{accent}(#3)}}
+\theoremstyle{results}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\renewcommand{\proofname}{\color{ink}\bfseries Proof}
+\renewcommand{\qedsymbol}{\textcolor{accent}{\ensuremath{\blacksquare}}}
+\lstdefinestyle{check}{language=Python,columns=fullflexible,keepspaces=true,
+ basicstyle=\ttfamily\fontsize{8.1}{9.7}\selectfont\color{body},
+ keywordstyle=\bfseries\color{accent},commentstyle=\itshape\color{muted},
+ stringstyle=\color{rust},showstringspaces=false,breaklines=true,
+ breakatwhitespace=false,breakindent=10pt,numbers=left,numbersep=7pt,
+ numberstyle=\sffamily\fontsize{6.4}{8}\selectfont\color{muted},xleftmargin=17pt,
+ firstnumber=1,aboveskip=6pt,belowskip=8pt,tabsize=4}
+\setcounter{tocdepth}{1}
+\raggedbottom
+\widowpenalty=6500\clubpenalty=6000\displaywidowpenalty=5000
+\begin{document}\color{body}
+
+\openingtitle{Cyclotomic tests and signed\\Whitehead doubles}{Ordinary Jones evaluations, rooted diagrams and braid obstructions}
+\introtext{For a fixed pair of knots, one sufficiently large prime order tests equality of ordinary Jones polynomials simultaneously on the entire tree of iterated untwisted Whitehead doubles. The prime threshold may depend on the pair.}
+\eyebrow{ABSTRACT}\quad
+We first give an individual test for polynomial unity after the quadratic coefficient vanishes. We then count exceptions to separation of signed doubles at a fixed prime and prove a simultaneous specialization theorem. For uniform rooted diagrams we obtain exponential control of failure at all root orders except \(1,3,4\) at once. Two independent arguments treat matched presentations and six-braid closures. The results retain a distinction between testing the original knot and evaluating its satellites. Ordinary Jones unknot detection remains open.
+
+\minor{Research draft from the two-skill coordinator. This text expands the reviewed submission at the common starting revision \cite{snapshot}. The signed double and six-strand conventions are specified where used. Exact computational certificates are included in Appendix~\ref{app:code}.}
+
+\subsection*{Guide to the results}
+\begin{tabularx}{\linewidth}{@{}r Y r@{}}
+\toprule
+\textbf{Section}&\textbf{Question and principal statement}&\textbf{Page}\\
+\midrule
+\ref{qm:individual}& Does the ordinary polynomial equal one after a quadratic pass? Prime norm growth in Theorem~\ref{qm:individual-thm}. &\pageref{qm:individual}\\
+\ref{qm:double}& When does a single evaluation preserve polynomial equality across all signed double iterates? Theorem~\ref{qm:double-thm}. &\pageref{qm:double}\\
+\ref{qm:random}& Which orders separate a typical rooted diagram from the unknot simultaneously? Theorem~\ref{qm:population}.&\pageref{qm:random}\\
+\ref{qm:units}& What survives after conditioning on ordinary unity, if a colored witness exists? Theorem~\ref{qm:units-thm}.&\pageref{qm:units}\\
+\ref{qs:matched}& How do divisibility and signs on a matched presentation rule out unity? Theorem~\ref{qs:div} and Corollary~\ref{qs:gcd}.&\pageref{qs:matched}\\
+\ref{qs:braids}& What does unity force on the writhe of a six-braid? Theorem~\ref{qs:six} and Corollary~\ref{qs:sl}.&\pageref{qs:braids}\\
+\ref{app:code}& Exact Python listings for the norm, matched and six-strand computations.&\pageref{app:code}\\
+\bottomrule
+\end{tabularx}
+
+\panel{SCOPE}{The original measurement is \(V_K\). The signed doubles require evaluating other knots. In the probability estimates, diagrams carry equal mass, so more frequently represented types carry more mass. A rare exception could still be a counterexample to detection.}
+\clearpage
+
+
+\section{Prime norms of the ordinary polynomial}\label{qm:individual}
+
+For a classical knot \(K\subset S^3\), write \(J_n(K;q)\) for its reduced,
+zero-framed colored Jones polynomial, indexed by dimension. Thus
+\(J_1(K)=1\), \(J_2(K)=V_K\), and \(J_n(U)=1\) for the unknot \(U\).
+The \emph{tower} is the sequence of these Laurent polynomials over all
+\(n\ge1\). A \emph{Jones unit} is a knot with \(V_K=1\).
+Through Section~\ref{qm:units}, \(t\) and \(q\) denote the same polynomial variable. In Section~\ref{qs:braids} the convention changes to \(q=t^{1/2}\).
+In the repository \cite{snapshot}, the source drafts
+\emph{JVP\_escape}, \emph{JVP\_Whitehead} and
+\emph{JVP\_Seifert\_genus} are in \texttt{Detection\_1}.
+The draft \emph{JVP\_quantitative} is in
+\texttt{Novel/03-quantitative-realization}.
+
+For \(m\ge1\), let \(\zeta_m=e^{2\pi i/m}\), let \(\varphi\) be Euler's
+totient, and put
+\[
+ N_m(Q)=\left|\operatorname{Norm}_{\mathbb Q(\zeta_m)/\mathbb Q}
+                  Q(\zeta_m)\right|,\qquad
+ G_m(Q)=N_m(Q)^{1/\varphi(m)}.
+\]
+For \(Q=\sum_j a_j t^j\in\mathbb Z[t^{\pm1}]\), the evaluation is an
+algebraic integer. Thus \(N_m(Q)\) is a nonnegative integer, zero exactly
+when \(Q(\zeta_m)=0\). The conjugates give
+\begin{equation}\label{qm:mean}
+ G_m(Q)=\left(\prod_{(a,m)=1}|Q(\zeta_m^a)|\right)^{1/\varphi(m)}
+ \le \max_{(a,m)=1}|Q(\zeta_m^a)|\le \sum_j|a_j|=\|Q\|_1 ,
+\end{equation}
+with \(a\) ranging over residue classes. Both \(N_m\) and \(G_m\)
+are multiplicative. If \(Q(1)=1\), then \(Q(\zeta_{p^b})\ne0\) for
+every prime \(p\) and \(b\ge1\). Indeed, after clearing a monomial,
+vanishing would imply divisibility by the monic cyclotomic polynomial
+\(\Phi_{p^b}\), whose value at one is \(p\).
+
+\begin{theorem}[Individual test]\label{qm:individual-thm}
+For a fixed knot, failure of \((t-1)^3\mid V_K-1\) certifies
+nontriviality. On passing this test, either \(V_K=1\) or, as \(p\)
+tends to infinity through primes,
+\[
+ N_p(V_K)=\exp\bigl((c_K+o(1))(p-1)\bigr),\qquad c_K>0 .
+\]
+The growth rate may depend on the knot.
+\end{theorem}
+
+We prove the assertion for general integral Laurent polynomials. This
+combines the Mahler measure argument of \emph{JVP\_escape}, \S11
+\cite{snapshot}, with a prime specialization estimate.
+
+\begin{lemma}\label{qm:mahler}
+Suppose \(Q\in\mathbb Z[t^{\pm1}]\) and \(Q(1)=1\). Write
+\(Q(t)=t^b a\prod_{j=1}^D(t-r_j)\), with \(b\in\mathbb Z\), \(a\ne0\)
+and \(r_j\ne0\), counting multiplicities. Then
+\[
+ \lim_{\substack{p\to\infty\\p\ {\rm prime}}}\log G_p(Q)
+ =\log |a|+\sum_{j=1}^D\log\max(1,|r_j|).
+\]
+If \((t-1)^3\mid Q-1\), the limit is zero exactly when \(Q=1\).
+\end{lemma}
+
+\begin{proof}
+No root is one. The identity
+\(\Phi_p(t)=(t^p-1)/(t-1)\) gives
+\[
+ \log G_p(Q)=\log|a|+
+ \frac{1}{p-1}\sum_{j=1}^D
+       \log\left|\frac{r_j^p-1}{r_j-1}\right| .
+\]
+For \(|r|<1\) the corresponding summand divided by \(p-1\) tends to
+zero. For \(|r|>1\) factor out \(r^p\) to get the limit \(\log|r|\).
+If \(r\) has finite order \(h>1\), then for \(p>h\) the numerator
+takes values in a finite set avoiding zero.
+
+For the remaining roots write \(r=e^{i\theta}\), \(|\theta|\le\pi\),
+and choose \(a_p\) nearest to \(p\theta/(2\pi)\). Since \(r\) is
+algebraic and has infinite order, A.~Baker's lower bound
+\cite[Proposition~1.2]{qm:bir} gives
+\[
+ |\theta-2\pi a_p/p|\ge p^{-C_r}
+\]
+for large \(p\). Indeed the numerator and denominator after reduction
+are \(O(p)\). Now \(|p\theta-2\pi a_p|\le\pi\), and
+\(|e^{iu}-1|\ge 2|u|/\pi\) for \(|u|\le\pi\). It follows that
+\(\log|r^p-1|=O_r(\log p)\), as needed.
+
+All terms in the limit are nonnegative. Equality forces
+\(|a|=1\) and every \(|r_j|\le1\). The lowest nonzero Laurent
+coefficient has absolute value \(|a|\prod_j|r_j|\), a positive integer,
+so all the roots have modulus one. For such a root,
+\[
+ \log|e^h-r|=\frac h2+
+       \frac12\log(2\cosh h-2\operatorname{Re}r),
+ \qquad
+ \left.\frac{d^2}{dh^2}\log|e^h-r|\right|_{h=0}
+       =\frac{1}{2-2\operatorname{Re}r}>0 .
+\]
+The monomial contributes zero second derivative. The divisibility
+condition makes \(\log|Q(e^h)|=O(h^3)\), hence \(D=0\).
+Finally \(Q(1)=1\) and \(Q'(1)=0\) force \(a=1\) and \(b=0\).
+Conversely \(G_p(1)=1\) for every prime.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{qm:individual-thm}]
+The unknot passes the test since \(V_U=1\). On a pass, apply
+Lemma~\ref{qm:mahler} to \(Q=V_K\) and multiply the logarithmic
+asymptotic by \(p-1\).
+\end{proof}
+
+\section{Ordinary evaluations of signed Whitehead doubles}\label{qm:double}
+
+Let \(K_w\) denote the successive untwisted Whitehead doubles of \(K\)
+in the reading order of a finite word \(w\) on \(\{+,-\}\), with
+\(K_\varnothing=K\). The two signs specify the two reflected clasp
+patterns. We name them by \eqref{qm:transfer}, as in
+\emph{JVP\_escape}, \S2 of \cite{snapshot}. The plus sign here is the
+opposite clasp to that called positive in \emph{JVP\_Seifert\_genus},
+equation~(5) of the same snapshot. Each pattern sends the unknot to
+the unknot, since deleting the axis of either Whitehead link leaves
+an unknotted component. For a second knot \(L\) set
+\[
+ F_w=V_{K_w}-V_{L_w}.
+\]
+
+\begin{theorem}[Simultaneous comparison]\label{qm:double-thm}
+Fix \(K,L\). For every prime \(p\ge5\), put \(d=(p-3)/2\).
+If \(J_n(K;\zeta_p)=J_n(L;\zeta_p)\) for \(2\le n\le d+1\), then
+\(F_w(\zeta_p)=0\) for every word. Otherwise
+\[
+ \#\{w:\ |w|\ge1,\ F_w(\zeta_p)=0\}
+       \le 2\max(2d-3,0).
+\]
+The count is over all positive lengths together. For every word,
+including the empty one, \(F_w(\zeta_p)\ne0\) implies
+\[
+ G_p(F_w)\ge p^{(|w|+2)/(p-1)}.
+\]
+Consequently one may test agreement of the indicated colors by
+checking vanishing on any collection of distinct nonempty words
+larger than the displayed exception bound.
+
+There is a cutoff depending only on \(K,L\) such that for every prime
+above it the equivalence
+\[
+ F_w(\zeta_p)=0\quad\Longleftrightarrow\quad F_w=0
+\]
+holds simultaneously for every word. If the towers differ, then for
+some fixed prime \(p\)
+\[
+ \liminf_{k\to\infty}\min_{|w|=k}\|F_w\|_1^{1/k}
+       \ge p^{1/(p-1)}>1 .
+\]
+\end{theorem}
+
+For \(L=U\), a nonzero comparison certifies that \(K\) is nontrivial.
+At positive depth the ordinary polynomial belongs to an auxiliary
+knot. The estimate controls the coefficient sum and allows the
+largest conjugate in \eqref{qm:mean} to vary with the word. It gives
+no corresponding lower bound for a prescribed conjugate or for the
+largest individual coefficient. The last depth at which an exception
+occurs can depend on the pair.
+
+\subsection{Coordinates at a prime and at the formal point}
+
+We work in two discrete valuation rings \(R\), always writing \(v(x)=1\),
+\(v(0)=+\infty\), and a bar for reduction modulo \(x\).
+\begin{itemize}
+\item In the formal calculation \(q=1+x\), \(R=\mathbb Q[[x]]\),
+the residue field is \(\mathbb Q\), and \(d=\infty\).
+\item For a prime \(p\ge5\) take \(q=\zeta_p\), \(x=q-1\) and
+\(R=\mathbb Z[q]_{(x)}\). Here \(d=(p-3)/2\) and the residue field
+is \(\mathbb F_p\), since \(\Phi_p(1)=p\).
+\end{itemize}
+For clarity, \(\mathbb Z[q]/(x)=\mathbb F_p\) in the second case,
+and \(|\operatorname{Norm} x|=p\). Every nonzero element of
+\(\mathbb Z[q]\) can be divided by \(x\) in that ring only finitely
+many times, by its absolute norm. What remains is a unit in the
+localization. This proves the valuation description and, for nonzero
+\(\alpha\in\mathbb Z[q]\), gives
+\begin{equation}\label{qm:div}
+ p^{v(\alpha)}\mid |\operatorname{Norm}\alpha| .
+\end{equation}
+
+Introduce the polynomials and functions
+\[
+ y_n=q^n+q^{-n},\qquad H_i(Y)=\prod_{a=1}^i(Y-y_a),\qquad
+ X_i(n)=x^{-2i}H_i(y_n),
+\]
+where \(H_0=1\). The expansion \(y_n=2+n^2x^2+O(x^3)\) holds in
+both rings by the binomial formula modulo \(x^3\). Thus \(X_i(n)\in R\)
+and its reduction is
+\[
+ X_i^0(n)=\prod_{a=1}^i(n^2-a^2).
+\]
+Habiro's expansion \cite[(11)--(12)]{qm:gl} gives coefficients
+\(h_i(K)\in\mathbb Z[q^{\pm1}]\), independent of \(n\), with
+\begin{equation}\label{qm:hab}
+ J_n(K;q)=1+\sum_{i=1}^{n-1}h_i(K)H_i(y_n).
+\end{equation}
+In particular all reduced colors belong to \(\mathbb Z[q^{\pm1}]\),
+take value one at one and have zero derivative there.
+For \(f(n)=J_n(K;q)-J_n(L;q)\) we obtain
+\begin{equation}\label{qm:coords}
+ f(n)=\sum_{i=1}^d c_iX_i(n),\qquad
+ c_i=x^{2i}\bigl(h_i(K)-h_i(L)\bigr),\qquad v(c_i)\ge 2i .
+\end{equation}
+The formal sum is finite at each node since \(X_i(n)=0\) for \(i\ge n\).
+At prime level we restrict to \(1\le n<p\). Since \(y_n=y_{p-n}\),
+only \(i<\min(n,p-n)\) can contribute, and \(f(n)=f(p-n)\).
+Thus \(1,\ldots,d+1\) suffice. The triangular matrix at nodes
+\(n=i+1\) has diagonal entries reducing to
+\(\prod_{a=1}^i(i+1-a)(i+1+a)\ne0\), since \(2i+1\le p-2\) at a
+prime. This proves uniqueness of the coordinates and identifies the
+zero vector with agreement of the tested colors. Formally, expansion
+at \(q=1\) is injective on Laurent polynomials, so the zero vector
+means equality of the full towers.
+
+\subsection{The satellite transformation}
+
+For generic \(q\), write
+\([a]=(q^{a/2}-q^{-a/2})/(q^{1/2}-q^{-1/2})\).
+Expand in odd-color characters by
+\[
+ H_i(y_\mu)=\sum_{\ell=0}^i a_{i\ell}
+                \frac{[(2\ell+1)\mu]}{[\mu]},
+ \qquad
+ \frac{[(2\ell+1)\mu]}{[\mu]}=\sum_{b=-\ell}^{\ell}q^{b\mu}.
+\]
+Each character is monic of degree \(\ell\) in \(y_\mu\), by the
+recursion for \(z^b+z^{-b}\) in \(z+z^{-1}\). Hence \(a_{ii}=1\),
+and the \(a_{i\ell}\) are integral Laurent polynomials fixed by
+\(q\mapsto q^{-1}\). Put
+\[
+ L_i f=\sum_{\ell=0}^i a_{i\ell}[2\ell+1]f(2\ell+1),\qquad
+ B_i(t)=\frac{(-1)^i t^{i(i+1)/2}(1-t)}
+                   {\prod_{a=i+1}^{2i+1}(1-t^a)} .
+\]
+
+\begin{lemma}[One Whitehead step]\label{qm:step}
+The new coordinates for a clasp \(\epsilon\in\{+1,-1\}\) are
+\begin{equation}\label{qm:transfer}
+ c'_i=x^i u_i^\epsilon L_i f,\qquad
+ u_i^\epsilon=x^i B_i(q^\epsilon),\qquad
+ \overline{u_i^\epsilon}=\epsilon^i\,\frac{i!}{(2i+1)!}.
+\end{equation}
+In particular the \(u_i^\epsilon\) are units, and zero input remains
+zero.
+\end{lemma}
+
+\begin{proof}
+We detail the satellite calculation of \emph{JVP\_Whitehead}, \S2
+of \cite{snapshot}. First work at generic \(q\). Habiro's Whitehead
+link formula, as recorded in \cite[\S1.4]{qm:bbl}, reduced at both
+colors \(n,\mu\), is
+\[
+ \sum_{i=0}^{n-1} B_i(q) H_i(y_n)H_i(y_\mu).
+\]
+Indeed the two shifted products for a color \(n\) combine by
+\[
+ \prod_{a=1}^i (1-q^{a+n})(1-q^{a-n})
+       =(-1)^i q^{i(i+1)/2}H_i(y_n).
+\]
+Multiplying the two color contributions by the prefactor
+\((-1)^i q^{-i(i+1)/2}(1-q)/\prod_{a=i+1}^{2i+1}(1-q^a)\)
+gives \(B_i(q)\). Reflection changes \(q\) to \(q^{-1}\).
+
+Cut out the axis of color \(\mu\) to view the pattern, divided by
+\([n]\), in the solid torus. At generic parameter the colored cores
+span its skein space. Indeed resolving crossings gives parallel cores
+after removing contractible circles, and the irreducible colors are
+monic polynomials of successive degrees in the fundamental core by
+the \(\mathfrak{sl}_2\) tensor product rule. Pairing a core of color
+\(a\) with the axis and dividing by \([\mu]\) gives
+\([a\mu]/[\mu]\) by the Hopf pairing \cite[\S6.3.2]{qm:habiro}.
+These characters distinguish finite combinations of cores. As
+Laurent polynomials in \(q^{\mu/2}\) they have distinct highest
+powers, and the infinitely many generic nodes are distinct.
+Consequently the character expansion identifies the core coefficients.
+
+Embedding the solid torus along the zero framing of \(K\) replaces
+each character of color \(a\) by \([a]J_a(K;q)\). Subtract the
+corresponding evaluation for \(L\). The row \(i=0\) cancels because
+\(f(1)=0\), and row \(i\) contributes
+\(B_i(q^\epsilon)H_i(y_n)L_i f\). This gives \eqref{qm:transfer}
+on replacing \(H_i(y_n)\) by \(x^{2i}X_i(n)\).
+
+At a prime, specialize this finite identity only for output nodes
+\(n\le d+1\). Then \(i\le d\), every denominator index is at most
+\(2i+1\le p-2\), and every input color needed is at most \(p-2\).
+Thus no singular denominator occurs. The other nodes follow from
+\eqref{qm:hab}. Finally \((1-q^{\epsilon a})/x\) reduces to
+\(-\epsilon a\). Cancelling the powers of \(x\) gives the claimed
+unit residue in both rings.
+\end{proof}
+
+For later use, \(H_1(y_2)=(q-1)(q^3-1)/q^2\) and \(L_1 f=[3]f(3)\).
+The first row at the plus clasp therefore gives
+\begin{equation}\label{qm:third}
+ V_{K_+}-1=\frac{(q-1)[3]}{q(1+q)}\bigl(J_3(K;q)-1\bigr).
+\end{equation}
+The minus clasp inverts \(q\) in the prefactor.
+
+\subsection{Leading terms and the first surviving odd color}
+
+Assume the input vector is nonzero and put
+\[
+ r=\min_i v(c_i),\qquad s=\max\{i:v(c_i)=r\},\qquad
+ P(n)=\sum_{i=1}^s \overline{x^{-r}c_i}\,X_i^0(n).
+\]
+These indices exist even for \(d=\infty\), by \eqref{qm:coords}.
+The polynomial \(P\) has degree \(s\) in \(n^2\), satisfies \(P(1)=0\),
+and gives \(\overline{x^{-r}f(n)}\) at every allowed node. We use
+degree in \(n^2\) throughout the following argument.
+
+\begin{lemma}\label{qm:drop}
+Let \(m\ge1\) be least with \(P(2m+1)\ne0\). It exists and \(m\le s\).
+After one step the vector is nonzero and the new indices \(r',s'\)
+are independent of the sign. They satisfy
+\[
+ 1\le s'\le r'-r\le m\le s .
+\]
+If \(s'=s\), there is a nonzero \(A\) in the residue field such that
+\[
+ P(n)=A\prod_{a=1}^s\bigl(n^2-(2a-1)^2\bigr),\qquad P(2)\ne0 .
+\]
+In that case the top coefficient of the new leading polynomial is
+\(\epsilon^s4^s s!A\).
+\end{lemma}
+
+\begin{proof}
+The first \(s+1\) positive odd numbers give distinct squares. At a
+prime these numbers are at most \(2s+1\le p-2\), and the sum of two
+distinct ones is even and less than \(2p\), hence cannot equal \(p\).
+The root at one and the degree bound prove existence of \(m\).
+Every \(L_i f\) has valuation at least \(r\). In row \(m\), after
+division by \(x^r\) all terms except the last reduce to zero. The
+last reduces to \((2m+1)P(2m+1)\ne0\). By \eqref{qm:transfer}
+\[
+ v(c'_i)\ge r+i,\qquad v(c'_m)=r+m .
+\]
+The valuations do not depend on \(\epsilon\), proving all the
+inequalities by taking the minimum and the largest minimizing index.
+
+If \(s'=s\), then \(m=s\) and \(r'=r+s\). The \(s\) odd roots already
+account for the full degree. None has the same square as \(2\),
+since \(2+(2s-1)<p\) at a prime. Only row \(s\) contributes to the
+top coefficient after reduction, giving
+\(\epsilon^s s!P(2s+1)/(2s)!\). Now
+\[
+ \prod_{a=1}^s\bigl((2s+1)^2-(2a-1)^2\bigr)
+ =4^s\prod_{a=1}^s(s+1-a)(s+a)=4^s(2s)! .
+\]
+This proves the multiplier.
+\end{proof}
+
+The initial \(r\) is at least two. After \(|w|\) steps the ordinary
+difference, as the node \(2\), has valuation at least \(2+|w|\).
+At a prime, \eqref{qm:div} proves the required lower bound for
+\(G_p(F_w)\) whenever the difference is nonzero.
+
+\subsection{Counting exceptional words over the entire tree}
+
+Write \(P_v,r_v,s_v\) for the data at a word \(v\), including the
+empty word. Label \(v\) by \(b_v=s_{v+}=s_{v-}\), the common degree
+\emph{after} the next step. This distinction will also matter in
+the proof of the cutoff. The two leading polynomials of its children
+are
+\begin{equation}\label{qm:siblings}
+ P_{v\pm}(n)=\sum_{i=1}^{S}(\pm1)^i C_i X_i^0(n),\qquad
+ S=b_v,\qquad C_S\ne0 .
+\end{equation}
+Indeed \eqref{qm:transfer} gives the same minimizing rows for both
+signs, with unit residues differing by the indicated signs.
+
+\begin{lemma}\label{qm:weights}
+For each vertex \(v\),
+\[
+ (b_{v+}-1)+(b_{v-}-1)\le b_v-1 .
+\]
+With \(W(s)=\max(2s-3,0)\) we have
+\[
+ W(b_{v+})+W(b_{v-})\le W(b_v).
+\]
+The second inequality is strict if \(b_v>1\) and both child labels
+are smaller than \(b_v\). This strict case includes every vertex at
+which either \(P_{v+}(2)\) or \(P_{v-}(2)\) vanishes.
+\end{lemma}
+
+\begin{proof}
+Following the two-sign argument in \emph{JVP\_escape}, \S3 of
+\cite{snapshot}, denote the two indices \(m\) of Lemma~\ref{qm:drop}
+by \(a+1,b+1\) in decreasing order. Thus \(a\ge b\ge0\), and the
+two polynomials both vanish at \(3,5,\ldots,2b+1\).
+At the common node \(2\ell+1\), terms of index \(i\ge2\ell+1\)
+vanish. Inductively the terms below \(2\ell-1\) have already been
+eliminated. The remaining two terms, if present, have opposite parity.
+Adding and subtracting the two equations isolates them, since \(2\)
+is a unit. The relevant \(X_i^0(2\ell+1)\) are nonzero. Indeed,
+stop when \(2\ell\ge S\) if that stage is reached, so for the indices
+present \(i\le \min(2\ell,S)\) and \(2\ell+1+i\le2S+2<p\) at a
+prime. This also deals with a final unpaired index. Reaching \(S\)
+would contradict \(C_S\ne0\). Hence \(2b<S\) and
+\(C_1,\ldots,C_{2b}\) all vanish.
+
+Suppose \(a+b\ge S\). The polynomial with first surviving index
+\(a+1\) now vanishes at
+\[
+ 1,2,\ldots,2b+1,\qquad 2b+3,2b+5,\ldots,2(S-b)+1 .
+\]
+The first list follows from the eliminated rows and the second from
+\(a\ge S-b\). These \(S+1\) squares are distinct even at a prime.
+All nodes lie in \([1,p-1]\), two nodes of the same parity cannot
+sum to \(p\), and a mixed pair sums to at most
+\(2b+2(S-b)+1=2S+1<p\). This contradicts degree \(S\), so
+\(a+b\le S-1\). Lemma~\ref{qm:drop} bounds the two child labels by
+the two first surviving indices, proving the first inequality.
+
+Write \(u=b_{v+}\) and \(z=b_{v-}\). Each is at most \(S\).
+If both exceed one, then
+\[
+ W(u)+W(z)=2(u+z)-6\le 2S-4<W(S).
+\]
+If at most one exceeds one, the result follows from \(W(1)=0\)
+and strict increase on the positive integers. Finally
+\(P_{v\pm}(2)=\pm3 C_1\). A zero forces \(C_1=0\), so \(S>1\) and
+both polynomials vanish there. The equality case of
+Lemma~\ref{qm:drop} precludes either child label remaining \(S\).
+\end{proof}
+
+Let \(M_k=\sum_{|v|=k}W(b_v)\). The sum over all vertices of levels
+\(0,\ldots,k-1\) of the weight lost from parent to children is
+\(M_0-M_k\le W(b_\varnothing)\). Each vertex with a leading ordinary
+zero on either child consumes at least one unit of this sum. The
+bound is independent of \(k\). Actual vanishing of the ordinary
+difference implies vanishing of that leading term, and each such
+vertex contributes at most two words. Thus the count is at most
+\(2W(b_\varnothing)\le 2W(d)\) at a prime. For zero input the
+transfer preserves zero, proving the entire fixed-prime assertion
+of Theorem~\ref{qm:double-thm}.
+
+\subsection{A common prime cutoff for all words}
+
+Work formally in this subsection. For \(F_w\ne0\) let \(A_w\) be
+the first nonzero Taylor coefficient of \(F_w(1+x)\). In particular
+\(A_w=P_w(2)\) when \(P_w(2)\ne0\). These coefficients are integers,
+since the binomial series for any integer exponent is integral.
+
+\begin{lemma}\label{qm:support}
+For a fixed pair with different towers, only finitely many primes
+divide any of the nonzero integers \(A_w\), as \(w\) ranges over
+all words for which \(F_w\ne0\).
+\end{lemma}
+
+\begin{proof}
+The nonincreasing sequence \(M_k\) of nonnegative integers is constant
+from some level \(k_0\) onwards. All weight losses at individual
+vertices of these levels are therefore zero. A vertex labeled one
+has two children labeled one. A vertex labeled \(s>1\) has exactly
+one child labeled \(s\) and the other labeled one, by
+Lemma~\ref{qm:weights}. Thus there are finitely many infinite paths
+of labels above one starting at level \(k_0\), each with a constant
+label. Every word at depth greater than \(k_0\) has a nonzero leading
+ordinary term.
+
+We track the coefficients on and off these paths. If a vertex has
+leading polynomial \(A(n^2-1)\), all its descendants have degree
+one, with the coefficient multiplied by \(\pm4\) per step by
+Lemma~\ref{qm:drop}. This accounts for the subtrees below the
+children of vertices labeled one at level \(k_0\).
+
+Fix a path with label \(s>1\). At each vertex on it let \(P\) be
+the leading polynomial of the child continuing on the path, and
+\(Q\) that of the other child. Both have degree \(s\). The first
+child also has label \(s\), so it retains its degree in the next
+step. Thus \(P=A\prod_{a=1}^s(n^2-(2a-1)^2)\), and from one
+continuing child to the next the top coefficient is multiplied by
+\(\epsilon^s4^s s!\). Evaluation at two multiplies that coefficient
+by a fixed nonzero integer depending only on \(s\).
+
+By \eqref{qm:siblings}, \(Q(2)=-P(2)\). At three, only the first
+two rows survive, the first changing sign and the second staying
+unchanged. Since \(P(3)=0\) and \(X_1^0(3)/X_1^0(2)=8/3\),
+\[
+ Q(3)=-\frac{16}{3}P(2)\ne0.
+\]
+For the children of this sibling the first row is therefore the
+unique row of least valuation. Equation~\eqref{qm:transfer} gives
+their leading polynomials as
+\[
+ \frac{\epsilon}{2}\,Q(3)(n^2-1).
+\]
+All later multipliers are \(\pm4\). In particular, leaving a path
+at an arbitrarily late depth introduces only fixed rational factors.
+
+There are finitely many initial values through level \(k_0+1\),
+including the actual \(A_w\) for any early word with \(P_w(2)=0\)
+but \(F_w\ne0\). The values at greater depth are obtained from
+finitely many nonzero initial data by products of a finite list of
+nonzero rational factors. The primes in their numerators and
+denominators form a finite set, which proves the assertion.
+\end{proof}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{qm:double-thm}]
+If the towers agree as polynomials, the formal transfer gives
+\(F_w=0\) for every word. Otherwise, for each \(F_w\ne0\) write
+\[
+ F_w(q)=(q-1)^{e_w}D_w(q),\qquad
+ D_w\in\mathbb Z[q^{\pm1}],\quad D_w(1)=A_w\ne0 .
+\]
+Clearing a monomial and dividing by the monic factor \(q-1\)
+justifies integrality. Outside the finite set in
+Lemma~\ref{qm:support}, every \(D_w(\zeta_p)\) reduces to
+\(A_w\ne0\bmod p\) modulo \(\zeta_p-1\). Consequently every such
+\(F_w(\zeta_p)\) is nonzero at once. The reverse implication for
+identically zero polynomials is immediate.
+
+Choose a color \(n\) at which the towers differ. Its nonzero
+Laurent difference stays nonzero at \(\zeta_p\) for all large \(p\),
+since after clearing a monomial its degree is eventually less than
+\(\deg\Phi_p=p-1\). Fix such a prime beyond the cutoff with
+\(n\le(p-1)/2\). There are only finitely many exceptional nonempty
+words at this prime. Beyond their greatest length, or at every
+positive length if there are none, \eqref{qm:mean} gives
+\[
+ \min_{|w|=k}\|F_w\|_1^{1/k}
+ \ge p^{(k+2)/(k(p-1))}.
+\]
+Taking the lower limit proves the result.
+\end{proof}
+
+\section{Simultaneous evaluations on uniform rooted diagrams}\label{qm:random}
+
+A rooted diagram is a generic immersion of one circle in the oriented
+sphere, with overcrossing data and a directed edge as root. We count
+up to orientation-preserving homeomorphism respecting these data.
+Curls and connected sums are allowed. At size \(n\) each rooted
+\(n\)-crossing diagram has the same probability. Thus knot types
+are weighted by diagram counts. The notation \(e^{-\Omega(n)}\)
+for a failure probability means an upper bound \(e^{-c' n}\) with
+\(c'>0\) for all sufficiently large \(n\).
+
+\begin{theorem}[All orders in one event]\label{qm:population}
+There is an absolute \(c>0\) such that, with probability at least
+\(1-e^{-\Omega(n)}\), simultaneously for all positive integers
+\(m\notin\{1,3,4\}\),
+\[
+ V_K(\zeta_m)\ne1,\qquad
+ G_m(V_K)=0\quad\text{or}\quad G_m(V_K)\ge e^{cn}.
+\]
+At prime powers zero is impossible. The conclusion persists under
+conditioning on any event of probability \(e^{-o(n)}\). In particular
+one may condition on
+\[
+ Z_d=\{(t-1)^{d+1}\mid V_K(t)-1\},\qquad
+ 2\le d=d(n),\quad d\log(d+1)\le\kappa\log n
+\]
+for a sufficiently small absolute \(\kappa>0\).
+\end{theorem}
+
+\subsection{Paired intervals and their frequency}
+
+We use the same counting argument for all diagrams and for diagrams
+of Jones units. Reduced colors multiply under connected sum. Indeed,
+cutting a colored knot gives an endomorphism of the simple module
+of that color at generic \(q\). It is scalar, and the reduced
+invariant is that scalar because closing takes its quantum trace
+and reduction divides by the quantum dimension. Composition of the
+cut strands gives the product. In particular a connected sum is
+a Jones unit exactly when each factor is. For the forward direction,
+a product of integral Laurent polynomials equal to one has signed
+monomial factors. By \eqref{qm:hab} each has value one and derivative
+zero at one, forcing the constant one.
+
+Read the Gauss word starting in the directed root edge, labeling
+crossings by order of first visit. For each crossing record which
+visit passes over and the local orientation of the ordered pair
+of passages. This annotated word determines the rooted diagram.
+It specifies the cyclic orders of the half-edges, hence an oriented
+regular neighborhood, whose boundary circles are filled by disks
+to recover the sphere. When comparing subwords, renumber their
+labels by first visit.
+
+Two labels \emph{interlace} if their visits alternate in cyclic order.
+The interlacement graph has one vertex per label and edges between
+interlacing labels. A nonempty interval of the linear word is
+\emph{paired} if it contains both visits to each label it meets.
+A \emph{block} is a paired interval with connected interlacement.
+An occurrence of a specified rooted diagram with connected
+interlacement is a block whose annotated word is its word.
+Intervals do not wrap across the root.
+
+\begin{lemma}\label{qm:split}
+Distinct blocks are disjoint. Each paired interval splits off a
+connected summand with the indicated annotated word. A disconnected
+interlacement graph gives a splitting into two diagrams of strictly
+smaller positive sizes.
+\end{lemma}
+
+\begin{proof}
+No chord of a paired interval interlaces an outside chord. A block
+therefore contains an entire connected component and no other labels.
+Blocks sharing even one position have the same component, hence
+exactly the same positions. For a paired interval, cut the traversal
+in the gaps at its ends. Its arc has no crossings with the remaining
+arc. Take a small regular neighborhood in the sphere of the first
+arc, with the two ends extending to transverse intersections with
+its boundary. The connected remainder lies in one complementary
+region. Filling all other regions gives a disk with a two-point
+boundary cut. Closing on the boundary gives the indicated summand,
+with its closing gap as root. Several disjoint blocks may be removed
+successively.
+
+Finally fix a component of a disconnected interlacement graph.
+Each outside chord has both endpoints in one cyclic gap between
+successive endpoints of the component. Otherwise both sides of that
+chord contain component endpoints. No chord of the component crosses
+it, so those two sides would partition the component into nonempty
+parts with no edge between them. Thus a nonempty gap is paired and
+proper. Cut there, moving the root if necessary for this existence
+argument.
+\end{proof}
+
+\begin{lemma}[A fixed block occurs linearly often]\label{qm:marking}
+Choose either the class of all rooted diagrams or the class of
+rooted diagrams of Jones units. For a fixed member \(A\) of that
+class with \(j\ge1\) crossings and connected interlacement, let
+\(X\) count its occurrences in a uniform size-\(n\) member.
+There are \(\lambda,\gamma>0\) depending only on the class and \(A\)
+such that
+\(\Pr(X<\lambda n)\le e^{-\gamma n}\) for all large \(n\).
+\end{lemma}
+
+\begin{proof}
+This is the marking method of \emph{JVP\_escape}, \S10, and
+\emph{JVP\_quantitative}, \S4 of \cite{snapshot}. Let \(T_n\) be
+the chosen class counts, with \(T_0=1\) for the empty word.
+They are positive by curls. Concatenating two rooted words realizes
+a connected sum in the class. At fixed input lengths the two words
+can be recovered by cutting the output at the known position, so
+\(T_{n+k}\ge T_nT_k\).
+
+Here is an exponential upper bound. Color regions alternately,
+placing black on the left of the directed root. Such a coloring
+exists by intersection parity with a closed immersed curve in the
+sphere. Put a vertex in each black face and an edge through each
+crossing between its two black sectors. This connected plane map
+has \(n\) edges and a marked corner from the root. Consecutive
+crossings along the original curve give incident map edges.
+The shadow is recovered by placing crossings on the map edges and
+joining consecutive ends around each vertex. The marked corner
+and the black side fix the directed root.
+
+For a spanning tree with \(i\) edges, traverse the boundary of its
+disk neighborhood starting at the marked corner. Among \(2n\)
+entries choose \(2i\) for traversals of tree edges. Their opening
+and closing steps encode the tree, creating a child at each opening
+and returning at each closing. The other entries mark edge ends at
+the current vertex in contour order. They are paired without crossings
+in the complementary disk, so their first and second appearances
+form a second parenthesis word which determines the pairing. This
+encodes every such map, including loops and multiple edges. Allowing
+all binary words for both parenthesis lists and all crossing choices
+bounds the number by
+\[
+ T_n\le 2^n\sum_{i=0}^n \binom{2n}{2i}2^{2i}2^{2n-2i}\le32^n.
+\]
+Writing \(n=kL+r\), \(0\le r<L\), gives \(T_n\ge T_L^k\).
+It follows that \(T_n^{1/n}\) converges to \(\sup_{L\ge1}T_L^{1/L}\).
+Denote this finite positive limit by \(1/\rho\). Then
+\(T(z)=\sum_{n\ge0}T_n z^n\) has radius \(\rho\).
+
+For \(0<u<1\) put \(L(z)=1-(u-1)z^j\). As formal series,
+\begin{equation}\label{qm:mark}
+ \sum_{n\ge0} T_n\,\mathbb E_n[u^X]z^n
+   =\frac{1}{L(z)}\,T\!\left(\frac{z}{L(z)^2}\right).
+\end{equation}
+Indeed expand \(u^X=(1+(u-1))^X\) by choosing a subset of occurrences
+and marking each with weight \(u-1\). The marked blocks are disjoint
+by Lemma~\ref{qm:split}. Erasing them leaves a member of the same
+class, by the factor property for Jones units when it is needed.
+The inverse inserts an ordered list of marked copies into each gap
+of the remaining word. With \(\ell\) crossings there are \(2\ell+1\)
+gaps, counting the two ends separately and one gap for the empty
+word. These end positions distinguish which side of the root receives
+an insertion. New occurrences visible after erasure or insertion
+carry no mark unless specified by the lists. The contribution of
+size \(\ell\) remainders is \(T_\ell z^\ell L(z)^{-2\ell-1}\),
+as asserted.
+
+For \(0\le z\le\rho\) we have \(L(z)\ge1\) and
+\(z/L(z)^2<\rho\), with strict inequality even at \(z=\rho\).
+Thus the right side is analytic along this whole segment.
+By continuity the segment extends a little past \(\rho\).
+The coefficients on the left are nonnegative, so Pringsheim's
+theorem gives a radius strictly larger than \(\rho\). To see the
+relevant principle, if a nonnegative series had a finite radius
+\(R\) and extended analytically near \(R\), its derivatives as the
+real argument increased to \(R\) would equal the limits of their
+termwise sums by monotonicity. Summing the Taylor series at \(R\)
+at a small positive increment and interchanging the nonnegative
+sums would give convergence beyond \(R\), a contradiction.
+
+Take \(R_1>\rho\) strictly inside the new radius. The left side at
+\(R_1\) bounds \(T_n\mathbb E_n[u^X]R_1^n\) by a fixed constant.
+As \(T_n^{1/n}\to1/\rho\),
+\[
+ \limsup_{n\to\infty}\Pr(X<\lambda n)^{1/n}
+ \le u^{-\lambda}\limsup_n\mathbb E_n[u^X]^{1/n}
+ \le u^{-\lambda}\rho/R_1 .
+\]
+For small positive \(\lambda\) this is less than one.
+\end{proof}
+
+\subsection{Two summands and a uniform lower bound}
+
+Take a trefoil \(T\) and figure-eight knot \(E\) from the braid
+closures \(\sigma_1^3\) on two strands and
+\((\sigma_1\sigma_2^{-1})^2\) on three strands. Starting on the
+first strand, their words with crossings numbered by braid height
+are \(123123\) and \(12413423\). Their interlacement graphs are a
+triangle and a four-cycle. Fix these rooted diagrams with their
+crossing data.
+
+We record the normalizations behind their evaluations. In Kauffman's
+bracket \cite{qs:kauffman} put \(\delta=-A^2-A^{-2}\), \(t=A^{-4}\).
+A state with \(k\) circles contributes the loop factor
+\(\delta^{k-1}\), and the writhe correction is \((-A^3)^{-\mathrm{wr}}\).
+Use \(I\) for vertical strands and \(e_i\) for the horizontal pairing
+at positions \(i,i+1\). A positive braid crossing is \(AI+A^{-1}e_i\)
+and its inverse interchanges \(A,A^{-1}\). Write \(\operatorname{tr}\)
+for bracket closure. Since \(e_i^2=\delta e_i\), on two strands
+\[
+ \operatorname{tr}\bigl((AI+A^{-1}e_1)^3\bigr)
+   =A^3\delta+3A+3A^{-1}\delta+A^{-3}\delta^2 .
+\]
+On three strands set \(B=I+A^{-2}e_1+A^2e_2+e_1e_2\). The closure
+values of \(I,e_i,e_1e_2,e_2e_1\) are \(\delta^2,\delta,1,1\),
+respectively. Using \(e_i e_j e_i=e_i\) for adjacent indices gives
+\[
+ \operatorname{tr}(B^2)
+ =\delta^2+4(A^2+A^{-2})\delta+(A^4+A^{-4})\delta^2+5
+ =\delta^4-5\delta^2+5 .
+\]
+The writhe corrections are \((-A^3)^{-3}\) and one. Consequently
+\begin{equation}\label{qm:small}
+ V_T(t)=t+t^3-t^4=-t f(t),\quad f(t)=t^3-t^2-1,\qquad
+ V_E(t)=t^{-2}\Phi_{10}(t).
+\end{equation}
+In particular \(V_E(\zeta_{10})=0\).
+
+\begin{lemma}\label{qm:trefoil}
+For all \(m\ge1\) outside \(\{1,3,4,10\}\),
+\(G_m(f)\ge e^{0.001}\).
+\end{lemma}
+
+\begin{proof}
+The two critical values of \(f\) at \(0,2/3\) are negative. Its
+unique real root \(\alpha\) exceeds \(1.46\) by substitution.
+The other roots are conjugate, each of modulus \(\alpha^{-1/2}\)
+since the product of all three is one. In particular \(f\) has
+no unit-circle root.
+
+For \(j\ge1\) let \(c_m(j)=\sum_{(a,m)=1}\zeta_m^{aj}\).
+The bound \(|c_m(j)|\le (m,j)\le j\) follows prime by prime.
+For \(m=\ell^h\) subtract the sum over multiples of \(\ell\) from
+the full sum to get
+\[
+ c_{\ell^h}(j)=\ell^h\mathbf 1_{\ell^h\mid j}
+      -\ell^{h-1}\mathbf 1_{\ell^{h-1}\mid j}.
+\]
+The Chinese remainder theorem gives multiplicativity in \(m\)
+because the primitive roots for coprime orders multiply bijectively
+to primitive roots of the product.
+
+For a primitive root \(z\), factor \(|z-\alpha|=\alpha|1-z/\alpha|\)
+and write \(|z-r|=|1-r/z|\) for either small root \(r\).
+Apply \(\log|1-u|=-\operatorname{Re}\sum_{j\ge1}u^j/j\) for
+\(|u|<1\). Absolute convergence allows summation over primitive
+roots first. Hence
+\begin{align*}
+ \left|\varphi(m)\bigl(\log G_m(f)-\log\alpha\bigr)\right|
+ &\le\sum_{j\ge1}\frac{|c_m(j)|}{j}
+      \bigl(\alpha^{-j}+2\alpha^{-j/2}\bigr)\\
+ &\le \frac1{\alpha-1}+\frac2{\sqrt{\alpha}-1}<11.8 .
+\end{align*}
+Here \(\sqrt{1.46}>1.208\). For \(\varphi(m)\ge32\) use
+\(\log\alpha\ge 2(\alpha-1)/(\alpha+1)>46/123\) to obtain
+\(\log G_m(f)>0.001\).
+
+For the remaining orders \(m\le2\varphi(m)^2<2048\). Indeed the
+factor of \(m/\varphi(m)^2\) at \(\ell^h\Vert m\) is
+\(\ell^{2-h}/(\ell-1)^2\), at most one except possibly for
+\(\ell=2\), where it is at most two. We give the integer recurrence
+for this finite calculation, with the full verification in
+Appendix~\ref{app:code}. Define \(A_j=\sum_r r^j\) and
+\(B_j=\sum_r r^{-j}\), summing over the three roots of \(f\).
+The root equations \(r^3=r^2+1\) and \(r^{-3}=1-r^{-1}\) give
+\[
+ \begin{array}{ll}
+ (A_0,A_1,A_2)=(3,1,1),& A_j=A_{j-1}+A_{j-3},\\
+ (B_0,B_1,B_2)=(3,0,-2),& B_j=B_{j-3}-B_{j-2}
+ \end{array}
+ \qquad(j\ge3).
+\]
+Expanding the product and using \(\prod_r r=1\) gives
+\[
+ 0<\prod_r(r^m-1)=A_m-B_m=\prod_{d\mid m}N_d(f).
+\]
+The first inequality holds by the real root and conjugate pair.
+The final equality follows in absolute value by factoring \(t^m-1\)
+over all roots of unity and grouping by exact order. Thus dividing
+\(A_m-B_m\) by the already computed \(N_d(f)\) for proper divisors
+\(d\mid m\) gives \(N_m(f)\) exactly. For \(1\le m\le2048\) the
+recurrence returns \(N_m(f)=1\) precisely at \(1,3,4,10\).
+Every other small order under consideration has
+\(\log G_m(f)\ge(\log 2)/31>0.001\).
+\end{proof}
+
+\subsection{Proof of the population bound and its conditioning range}
+
+\begin{proof}[Proof of Theorem~\ref{qm:population}]
+Apply Lemma~\ref{qm:marking} to the two specified rooted diagrams.
+With failure probability \(e^{-\Omega(n)}\), there are at least
+\(\lambda n\) copies of each for a common \(\lambda>0\). All are
+disjoint connected summands. Thus for order ten the ordinary
+evaluation vanishes. For every other order covered by the theorem,
+each trefoil contributes at least \(e^{0.001}\) to \(G_m\) by
+\eqref{qm:small} and Lemma~\ref{qm:trefoil}. Each remaining factor
+has either zero norm or norm at least one by integrality. Consequently
+\(c=0.001\lambda\) works for all orders at once. A value of one would
+have norm one and is excluded in both cases. The prime-power assertion
+follows from \(V_K(1)=1\). If an event has probability \(e^{-o(n)}\),
+dividing the unconditional failure bound by this probability still
+gives \(e^{-\Omega(n)}\).
+
+We detail why \(Z_d\) has this probability in the stated range.
+We use the prior crossing-cost theorem in \emph{JVP\_quantitative},
+Theorem~3.1 of \cite{snapshot}, and give the counting argument of its
+Theorem~5.1. Write
+\[
+ C_a(K)=a![h^a]\log V_K(e^h),\qquad
+ C^{(d)}=(C_2,\ldots,C_d),\qquad
+ \rho_d(v)=\max_{2\le a\le d}(|v_a|/a!)^{1/a}.
+\]
+These coordinates add under connected sum, and their joint
+vanishing is \(Z_d\), since \(V_K(1)=1\), \(V_K'(1)=0\) and
+\(e^h-1=h+O(h^2)\). The prior theorem bounds
+\(\rho_d(C^{(d)}(K))\le C\,c(K)\) for crossing number \(c(K)\).
+For \(R\ge1\) it realizes every vector of \(\rho_d\)-size at most
+\(R\) in the additive group generated by the \(C^{(d)}(K)\) by a
+diagram with at most \(e^{Cd}R+e^{Cd\log(d+1)}\) crossings.
+Here \(C\) is absolute.
+
+Fix an integer \(L\ge1\) and concatenate any \(k\) rooted diagrams
+of size \(L\), yielding a knot \(Y\). The correction
+\(-C^{(d)}(Y)\) belongs to that group, and its \(\rho_d\)-size is
+at most \(CL\max_{2\le a\le d} k^{1/a}=CL\sqrt{k}\) by adding
+each coordinate separately. After enlarging \(C\), the correction
+therefore costs at most
+\[
+ e^{Cd}L\sqrt{k}+e^{Cd\log(d+1)} .
+\]
+Set \(k=\lfloor(n-n^{3/4})/L\rfloor\) and choose
+\(C\kappa<1/2\). The hypothesis on \(d\) gives \(d=o(\log n)\)
+whether \(d\) stays bounded or grows, since \(d/\log n\le
+\kappa/\log(d+1)\) for large \(d\). The first term is at most
+\(n^{1/2+o(1)}\) for fixed \(L\), and the second at most
+\(n^{C\kappa}\). Together they fit in the reserved \(n^{3/4}\)
+crossings for all sufficiently large \(n\).
+
+Append one such correction and enough curls to reach size \(n\).
+The initial \(2kL\) letters still determine the ordered tuple.
+Writing \(T_n\) for all rooted diagrams and \(a_{n,d}\) for the
+number satisfying \(Z_d\), this proves
+\[
+ T_L^k\le a_{n,d(n)}\le T_n,\qquad
+ \liminf_n a_{n,d(n)}^{1/n}\ge T_L^{1/L}.
+\]
+Taking the supremum in \(L\) gives the same exponential growth
+constant as \(T_n\), by the proof of Lemma~\ref{qm:marking}.
+Thus \(a_{n,d(n)}/T_n=e^{-o(n)}\), as required.
+\end{proof}
+
+\subsection{What happens at the excluded orders}
+
+\begin{proposition}\label{qm:excluded}
+For every knot,
+\[
+ V_K(1)=V_K(\zeta_3)=1,\qquad V_K(i)\in\{1,-1\}.
+\]
+On \(Z_2\) the fourth-root value is one. Under the unconditioned
+uniform rooted law, each fourth-root sign has probability
+\(1/2+O(e^{-\gamma n})\) for some absolute \(\gamma>0\).
+\end{proposition}
+
+\begin{proof}
+Equation~\eqref{qm:hab} gives the first two evaluations, using
+\(y_2=y_1\) at a cube root. We include the fourth-root calculation
+from \emph{JVP\_quantitative}, \S10 of \cite{snapshot}. Take
+\(A=e^{-\pi i/8}\) in the bracket, so \(t=i\) and \(\delta=-\sqrt2\).
+Let the checkerboard map have \(b\) black vertices. For each crossing
+edge \(e\) write \(A^{\sigma_e}\), \(\sigma_e=\pm1\), for the
+coefficient of the smoothing that joins the black regions. For
+the set \(D\) of edges so smoothed, let \(c(D)\) count the components
+of its spanning subgraph, including isolated vertices. Its regular
+neighborhood has Euler characteristic \(b-|D|\), hence
+\(|D|-b+2c(D)\) boundary circles, precisely the state circles.
+Factoring out the writhe phase and the coefficients of the other
+smoothing at every crossing, the bracket is, up to phase,
+\[
+ \delta^{-b-1}\sum_D 2^{c(D)}
+                 \prod_{e\in D}\bigl(\delta A^{2\sigma_e}\bigr).
+\]
+The multiplicity \(2^{c(D)}\) counts binary vertex labels \(y\)
+constant on the edges in \(D\). For fixed \(y\) the sum over \(D\)
+contributes a factor \(1+\delta A^{2\sigma_e}=i^{\sigma_e}\)
+for each edge with equal endpoint labels. Extracting the phase
+\(\prod_e i^{\sigma_e}\) gives
+\[
+ |V_K(i)|=2^{-(b+1)/2}|S|,\qquad
+ S=\sum_{y\in\mathbb F_2^b} i^{-Q(y)},\qquad
+ Q(y)=\sum_{e=uv}\sigma_e(y_u+y_v\bmod 2).
+\]
+Here each bit in \(Q\) is interpreted as an integer. Let \(M\)
+be the binary vertex-edge incidence matrix, with zero columns
+for loops. The identity \(a+b\bmod 2=a+b-2ab\) on bits gives
+\[
+ Q(y+z)-Q(y)-Q(z)\equiv 2y^{\mathsf T}MM^{\mathsf T}z\pmod4.
+\]
+Taking differences \(z\) in the double sum for \(|S|^2\) and
+summing the binary characters in \(y\) yields
+\[
+ |S|^2=2^b\sum_{MM^{\mathsf T}z=0}i^{-Q(z)}.
+\]
+
+For a vector in this kernel the edge set \(M^{\mathsf T}z\)
+has even incidence at every vertex. It is a sum modulo two of
+cycles, each bounding a union of faces on the sphere. Thus we
+can label white regions by bits whose differences across crossing
+edges equal the black differences. Label every diagram arc by the
+sum of its incident black and white labels modulo two. At a crossing
+the equality of the two region differences makes opposite arc labels
+equal. Since the diagram has one component all arc labels coincide.
+Comparing the two adjacent arcs of any white sector now shows that
+the opposite black labels agree. The black map is connected, so
+\(z\) is constant. Both constant vectors give \(Q(z)=0\). Thus
+\(|S|^2=2^{b+1}\) and \(|V_K(i)|=1\).
+
+The Gaussian integer \(V_K(i)\) is congruent to one modulo
+\((i-1)^2\) by \eqref{qm:hab}. Among Gaussian units only
+\(1,-1\) satisfy this. On \(Z_2\) the modulus improves to
+\((i-1)^3\), excluding \(-1\).
+
+Finally use two assignments on the fixed trefoil shadow. One is
+the chosen trefoil, with \(V_T(i)=-1\) by \eqref{qm:small}. The
+other passes over on every first visit and gives the unknot. Indeed
+the cut arc can be placed at strictly decreasing height and closed
+by an exterior vertical return, with horizontal segments to the
+return giving a spanning disk. On a diagram containing either
+assignment as a block, toggle the first such interval in traversal
+order. The interval remains eligible, and all other eligible blocks
+are disjoint because the shadow and its interlacement graph are
+unchanged. This is an involution reversing the fourth-root value
+by multiplicativity. Diagrams with neither assignment occur with
+exponentially small probability by Lemma~\ref{qm:marking}, which
+proves the balance assertion.
+\end{proof}
+
+\section{Conditioning on the full ordinary polynomial}\label{qm:units}
+
+The preceding subexponential conditioning argument is unnecessary
+for the class of Jones units. We count directly in that class,
+using a witness as in \emph{JVP\_escape}, \S11 of \cite{snapshot}.
+
+\begin{theorem}[Third color on Jones units]\label{qm:units-thm}
+Suppose there exists a Jones unit whose tower differs from that of
+\(U\). Then there are constants \(p_0\ge7\) and \(\eta>0\) such
+that for uniform rooted \(n\)-crossing diagrams conditioned on
+\(V_K=1\), with probability at least \(1-e^{-\Omega(n)}\),
+\[
+ G_p(J_3(K))\ge e^{\eta n}
+ \qquad\text{simultaneously for every prime }p\ge p_0 .
+\]
+The constants may depend on a witness. On the same event, at each
+such prime Theorem~\ref{qm:double-thm} applies against \(U\) in its
+case of differing colors, with the stated bound on exceptional
+nonempty words for that prime.
+\end{theorem}
+
+\begin{proof}
+Choose a Jones unit whose tower differs from that of \(U\).
+Theorem~\ref{qm:double-thm} supplies a detecting nonempty word,
+since some color difference survives at all sufficiently large
+primes and only finitely many words can then be exceptional.
+Choose a shortest detecting word, meaning that the resulting
+ordinary polynomial differs from one. Its immediate predecessor
+is a Jones unit with third color different from one, by
+\eqref{qm:third} and its reflected version.
+
+Among all diagrams of Jones units with third color different from
+one choose a smallest, and fix a root on it. Denote the diagram and
+its knot by \(A\). Its size is positive. If its interlacement graph
+were disconnected, Lemma~\ref{qm:split} would give a sum of smaller
+diagrams. Both factors are Jones units by the Laurent monomial
+argument, and at least one has third color different from one by
+multiplicativity. This contradicts minimality. Lemma~\ref{qm:marking}
+in the class of Jones units now yields \(\lambda>0\) such that
+except with probability \(e^{-\Omega(n)}\) we may write
+\(K=A^{\# X}\# B\) with \(X\ge\lambda n\).
+
+Apply \eqref{qm:hab} to \(A\) at \(n=2\) before specialization.
+Since \(V_A=1\) and \(H_1(y_2)\) is a nonzero Laurent polynomial,
+\(h_1(A)=0\). Thus at \(n=3\) the only possible nonconstant row
+is \(h_2(A)H_2(y_3)\), divisible by \((q-1)^4\) because both
+factors \(y_3-y_a\) vanish to order at least two. By
+Lemma~\ref{qm:mahler} the nonconstant \(J_3(A)\) satisfies
+\(\log G_p(J_3(A))\ge\delta\) for some \(\delta>0\) and every prime
+above a fixed threshold. Choose \(p_0\ge7\) so this holds for
+\(p\ge p_0\).
+
+Every remaining color polynomial \(J_3(B)\) is integral and equals
+one at \(q=1\), so has nonzero integral absolute norm at every
+prime order, regardless of \(B\). On the event \(X\ge\lambda n\),
+for every prime \(p\ge p_0\),
+\[
+ G_p(J_3(K))
+   =G_p(J_3(A))^X G_p(J_3(B))
+   \ge \exp(\delta\lambda n).
+\]
+Take \(\eta=\delta\lambda\). Since \(3\le(p-1)/2\), the difference
+in the third color is within the tested range at every such prime.
+\end{proof}
+
+The prefactor in \eqref{qm:third} is nonzero at all these primes.
+Thus an additional ordinary evaluation on \(K_+\) determines
+\(J_3(K;\zeta_p)\) and hence its norm via all conjugates. The
+exception count is separate for each prime. If no Jones unit with
+a differing color exists, all doubles of all Jones units have
+ordinary polynomial one by the formal transfer. These results
+leave open whether ordinary unity forces tower equality with
+\(U\) and whether such equality forces unknotting.
+
+
+\section{Divisibility in matched diagrams}\label{qs:matched}
+
+A matched diagram starts with an oriented circle on the sphere.
+Draw row chords in one complementary disk and column chords in the
+other, using distinct endpoints and disjoint interiors within each
+family. In a narrow strip along each chord bring the two short
+endpoint arcs together, twist the resulting antiparallel strands, and
+return the arcs to the circle \cite{qs:duzhin}. The signed number
+$z_v$ of crossings at chord $v$ is even, so the two arcs keep their
+original endpoint connections. In particular the diagram represents
+a knot. Let $B$ be the binary matrix with $B_{ij}=1$ exactly when the
+endpoints of row $i$ and column $j$ alternate. Use the bipartite graph
+of this matrix, with edge set $E$ and neighborhoods $N(v)$.
+Write $x_i$ for row weights and $y_j$ for column weights.
+
+Throughout this section the model is nonempty and reduced. All
+weights are nonzero, and within each family the neighborhoods are
+distinct and nonempty. These are the conventions of
+\cite[\texttt{JVP\_detection\_bounds}, \S3]{snapshot}. Write
+$f_j=[h^j]V(e^h)$ for the Jones coefficients of the represented knot.
+Agreement with one through order $\ell$ at $\xi$ means
+$V(\xi e^h)=1+O(h^{\ell+1})$.
+
+\begin{theorem}[Divisibility and signs]\label{qs:div}
+Let $m\ge4$ be even, put $\xi=e^{2\pi i/m}$, and set
+\[
+ A=\{v:m\nmid z_v\},\qquad W=V_{\rm graph}\setminus A,
+\]
+where $V_{\rm graph}$ is the vertex set. Assume $A$ is nonempty and
+independent. For $i,k\in W$ put
+\[
+ a_i=\sum_{v\in A\cap N(i)}z_v,\qquad
+ u_{ik}=\sum_{v\in A\cap N(i)\cap N(k)}z_v.
+\]
+Assume the following two sign conditions, allowing an empty set in
+either condition.
+\begin{enumerate}
+\item The weights $z_i$ for $i\in W$ with $m\nmid a_i$ have one sign.
+\item The products $z_i z_k$ for distinct $i,k\in W$ on the same
+side with $m\nmid u_{ik}$ have one sign, common to all such pairs
+on both sides.
+\end{enumerate}
+The two signs may be chosen independently. Then $f_2=0$ is
+incompatible with agreement with one at $\xi$ through order two
+if $m>4$, or through order three if $m=4$. In particular $V\ne1$.
+It suffices that all neighbors of $A$ have one sign.
+\end{theorem}
+
+\begin{corollary}\label{qs:gcd}
+If the weights on one side have one sign and their absolute values
+have greatest common divisor greater than two, then $V\ne1$.
+There is no rank restriction.
+\end{corollary}
+
+\subsection{The rank formula and the tree of chords}
+
+For a set of vertices $J$ and $S\subseteq J$, define
+\[
+ w_J(S;t)=\prod_{v\in S}(1-t^{z_v})
+          \prod_{v\in J\setminus S}t^{z_v},\qquad
+ d(t)=\frac{t}{(1+t)^2}.
+\]
+Write $w(S;t)$ when $J$ is the whole vertex set. Let $\rho(S)$
+be the rank over $\mathbb F_2$ of the submatrix of $B$ on the rows
+and columns in $S$.
+
+\begin{lemma}\label{qs:rank}
+The matched diagram has
+\begin{equation}\label{qs:ranksum}
+ V(t)=\sum_S w(S;t)d(t)^{\rho(S)},\qquad
+ f_2=-\frac34\sum_{\{i,j\}\in E}z_i z_j .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Use the Kauffman bracket \cite{qs:kauffman} with $t=v^{-4}$,
+loop value $\delta=-v^2-v^{-2}$ and writhe correction $(-v^3)^{-w}$
+for writhe $w$. The two-strand turnback $e$ satisfies $e^2=\delta e$.
+On antiparallel arcs a positive crossing, including its correction,
+acts by $-tI-v^{-2}e$. Multiplying by the complementary idempotents
+$I-e/\delta$ and $e/\delta$ gives eigenvalues $-t$ and $1$,
+respectively. A negative crossing acts by the inverse. Consequently
+a box of signed even length $z$ acts by
+\[
+ t^z I+(1-t^z)e/\delta .
+\]
+
+Choose the turnback at the vertices of $S$. Its reconnection pairs
+the incoming end at each visit with the outgoing end at the other
+visit. To count the resulting circles, give each circle a bit,
+requiring the bit on a fixed marked arc to be zero. Along the
+original circle the two changes of bit at a chosen chord $v$ are
+equal, say $c_v$, since the two labels are interchanged. The changes
+strictly between these visits must sum to zero, because the outgoing
+label at the first visit equals the incoming one at the second.
+Chords with both visits between them contribute twice, and the
+remaining contributions come precisely from interlacing chords.
+Thus the vector $c$ is in the kernel of the induced adjacency matrix.
+Conversely, integrate such changes around the original circle from
+the marked arc. Every change occurs twice, so the labels close up.
+The kernel equations give the required agreement across every
+reconnection, recovering a unique labeling of the smoothed circles.
+
+If $B_S$ is the selected submatrix, the adjacency matrix has
+off-diagonal blocks $B_S,B_S^{\mathsf T}$ and zero diagonal blocks.
+Its rank is $2\rho(S)$. Hence the number of circles minus one is
+$|S|-2\rho(S)$, the dimension of the labeling space. After the
+$|S|$ turnback denominators, the loop contribution is
+$\delta^{-2\rho(S)}=d(t)^{\rho(S)}$. This proves the first identity,
+as in \cite[\texttt{JVP\_writhe}, \S\S2, 6]{snapshot}.
+Since $\sum_S w(S;t)=1$, subtract one by replacing $d^\rho$ with
+$d^\rho-1$. At $t=e^h$, a selected vertex contributes
+$-z_vh+O(h^2)$. The only nonzero terms of degree two come from the
+two ends of an edge and have factor $d(1)-1=-3/4$.
+\end{proof}
+
+\begin{lemma}\label{qs:paths}
+There is a tree with one edge per row such that each column is the
+indicator of the edge set of a simple path. Among any nonempty
+collection of columns, a longest path is the only member containing
+both its first and last edges, with one edge sufficing for a path of
+length one. The same statements hold with the sides exchanged.
+
+Orient the tree edges and each column path independently, and let
+$U$ record traversals as $0,1,-1$. Every square minor of $U$ is
+$0$ or $\pm1$. Its square is the indicator of full binary rank of the
+corresponding submatrix of $B$.
+\end{lemma}
+\begin{proof}
+Draw the row chords straight in a disk. Each successive cut splits a
+region, so the dual graph of the regions is a tree. Draw each column
+temporarily as a straight chord in this disk. It crosses exactly its
+interlacing rows, each once, and therefore follows a simple path in
+the dual tree. A path containing the two end edges of a given path
+contains the entire intervening segment. Maximality of the length
+and distinctness of neighborhoods now give uniqueness.
+
+Let $R$ be the oriented vertex-edge incidence matrix of the tree with
+one vertex row deleted. Leaf elimination gives $\det R=\pm1$.
+The columns of $RU$ are reduced incidence vectors of the directed
+paths' endpoints, by telescoping. Replace any $k$ columns of $R$
+by any $k$ such endpoint columns. Multiplying on the left by $R^{-1}$
+and expanding along the unchanged identity columns shows that the
+new determinant is, up to sign, $\det R$ times the corresponding
+$k$-row minor of $U$. The new matrix is a reduced incidence matrix
+of a graph with one fewer edge than vertices. Cycles give a column
+dependence, and in their absence the graph is a tree. Its determinant
+is therefore $0$ or $\pm1$. Reduction modulo two gives the assertion
+about $B$.
+\end{proof}
+
+\subsection{The expansion at a root of unity}
+
+\begin{proof}[Proof of Theorem~\ref{qs:div}]
+Set
+\[
+ H=\frac{V-1}{1-d},\qquad
+ P_j(d)=\frac{d^j-1}{1-d},\qquad
+ D_0=d(\xi)=\frac1{4\cos^2(\pi/m)} .
+\]
+Thus $P_0=0$ and $P_j=-(1+d+\cdots+d^{j-1})$ for $j>0$.
+Since $D_0\le1/2$, the assumed agreement implies vanishing of the
+same coefficients of $H$. At $t=\xi e^h$ group
+\eqref{qs:ranksum} by the selected vertices outside $A$,
+\[
+ \begin{aligned}
+ H(t)&=\sum_{S\subseteq W}w_W(S;t)G_S(h,d(t)),\\
+ G_S(h,d)&=\sum_{T\subseteq A}w_A(T;t)P_{\rho(S\cup T)}(d),\\
+ w_W(S;t)&=(-h)^{|S|}\prod_{i\in S}z_i+O(h^{|S|+1}).
+ \end{aligned}
+\]
+The last line uses $m\mid z_i$ on $W$. We keep $d$ formal in $G_S$
+until the final substitution. Independence gives
+$G_\varnothing=0$. With $S=\{i\}$ the rank is one precisely when
+some neighbor in $A$ is selected. The total weight of selecting
+none of them is $t^{a_i}$, so $G_{\{i\}}=t^{a_i}-1$. Hence
+\[
+ 0=\operatorname{Re}[h]H(\xi e^h)
+   =\sum_{i\in W}z_i(1-\operatorname{Re}\xi^{a_i}).
+\]
+The first sign condition forces $\xi^{a_i}=1$ for every $i\in W$.
+Thus the singleton contribution in degree two is
+$-\sum_{i\in W}z_i a_i$.
+
+Next let $S=\{i,k\}$ with $i$ a row and $k$ a column. The two groups
+of neighbors in $A$ are disjoint. All selected columns adjacent to
+$i$ have identical restrictions, and likewise for rows adjacent to
+$k$, since there are no edges inside $A$. Thus the rank depends
+only on whether each group contributes a vertex and on $B_{ik}$.
+At $h=0$ each group's empty choice has weight one by the preceding
+phase equations. Its nonempty choices have total weight zero.
+It follows that $G_{\{i,k\}}(0,d)=-B_{ik}$ identically in $d$.
+Together these pairs and the singletons account once for each
+edge of the graph, giving the degree-two contribution
+$-\sum_{\{i,j\}\in E}z_i z_j=0$ by $f_2=0$.
+
+For a pair on the same side, put $r=\xi^{-u_{ik}}$. Record the
+nonzero neighbor types relative to $i,k$ as $10,01,11$.
+The weights for choosing none of each type at $h=0$ are, in order,
+\[
+ \xi^{a_i-u_{ik}}=r,\qquad
+ \xi^{a_k-u_{ik}}=r,\qquad \xi^{u_{ik}}=r^{-1}.
+\]
+The rank is the number of types present capped at two, since any
+two distinct nonzero binary vectors of length two are independent.
+The rank-zero weight is $r$. Choosing exactly one type gives
+rank-one weight $2(1-r)+r^2(1-r^{-1})=r^2+2-3r$. The remaining
+weight is $-(r-1)^2$. Consequently
+\begin{equation}\label{qs:overlap}
+ G_{\{i,k\}}(0,d)=r-1+d(r-1)^2
+                =d(r^2-1)+(1-2d)(r-1).
+\end{equation}
+For $m>4$ we have $0<D_0<1/2$. The real part at $d=D_0$ is
+strictly negative for every $r\ne1$, since $\operatorname{Re}r<1$
+and $\operatorname{Re}r^2\le1$. In degree two these terms are
+multiplied by $z_i z_k$. The second sign condition forces $r=1$
+for all same-side pairs.
+
+If $m=4$, every $\xi^{z_v}$ is real because the weights are even.
+In particular $r=\pm1$. Now
+$d(ie^h)=1/2-ih/2+O(h^2)$. All box weights have real series,
+and all coefficients of $G_S$ before substituting $d$ are real.
+The singletons are independent of $d$. For pairs, only the
+$d$-derivative of $G_S(0,d)$ can contribute an imaginary part in
+degree three. This derivative is zero for opposite-side pairs.
+Triples use only the real value $D_0$, and larger subsets have order
+at least four. Equation~\eqref{qs:overlap} therefore yields
+\[
+ 0=\operatorname{Im}[h^3]H(ie^h)
+   =-\frac12\sum_{\substack{i<k\ \text{in }W\\
+                           i,k\ \text{on the same side}}}
+       z_i z_k(\xi^{-u_{ik}}-1)^2 .
+\]
+Again the second sign condition forces every phase to be one.
+
+Choose the names of the sides so that $A$ contains a column.
+Each column in $A$ uses only rows in $W$. By Lemma~\ref{qs:paths},
+a longest path among these columns is the only one containing its
+two end edges $i,k$. Its weight equals $u_{ik}$, or $a_i$ if its
+length is one. Both possibilities contradict the divisibility just
+proved. Finally, every index in the first sign condition and both
+indices of each tested pair are neighbors of $A$. A common sign
+there implies both conditions.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{qs:gcd}]
+Make the specified side the rows, and mirror if necessary so that
+$x_i>0$. Mirroring replaces $V(t)$ by $V(t^{-1})$, preserving
+unity. Let $m$ be the row gcd. Then $A$ consists only of columns
+and all its neighbors are positive. Theorem~\ref{qs:div} applies
+unless $A=\varnothing$.
+
+In this last case assume $V=1$. Every vertex weight is divisible by
+$m$, so $F_j(h)=\sum_{\rho(S)=j}w(S;e^h)$ is unchanged on replacing
+$e^h$ by $\xi e^h$. Rank $j$ requires at least $j$ rows and $j$
+columns, whence $F_j=O(h^{2j})$. At either center,
+\[
+ 0=-H=F_1+(1+d)F_2+O(h^6).
+\]
+Subtract the two series. Since $d(\xi)>d(1)=1/4$, their degree-four
+difference forces $[h^4]F_2=0$. This recovers the all-divisible
+argument of \cite[\texttt{JVP\_detection\_bounds}, \S4]{snapshot}.
+
+Let $X=\operatorname{diag}(x_i)$, $Y=\operatorname{diag}(y_j)$
+and $M=\sqrt X UYU^{\mathsf T}\sqrt X$, with $U$ from
+Lemma~\ref{qs:paths}. It is real symmetric and
+$\operatorname{tr}M=\sum_{\{i,j\}\in E}z_i z_j=0$.
+Only selections of two rows and two columns of full rank can
+contribute to $[h^4]F_2$. Thus Cauchy--Binet gives
+\[
+ \begin{aligned}
+ {}[h^4]F_2
+ &=\sum_{|I|=|J|=2}\left(\prod_{i\in I}x_i\right)
+                    \left(\prod_{j\in J}y_j\right)
+                    \det(U_{I,J})^2\\
+ &=\sum_{|I|=2}\det M_{I,I}
+   =\tfrac12\big((\operatorname{tr}M)^2-\operatorname{tr}(M^2)\big).
+ \end{aligned}
+\]
+It follows that the sum of squares of all entries of $M$ is zero,
+so $UYU^{\mathsf T}=0$. At the two end edges of a longest column
+path this matrix has entry $\pm y_j$ for that column alone,
+using the diagonal if necessary. Lemma~\ref{qs:paths} and $y_j\ne0$
+give the contradiction.
+\end{proof}
+
+\begin{remark}
+The nonempty hypothesis in Theorem~\ref{qs:div} matters even for
+the short Taylor test. For $m=6$, take rows $(6,6)$ and columns
+$(1,0)^{\mathsf T},(1,1)^{\mathsf T}$ of weights $12,-6$.
+These are paths on a two-edge star. Every weight is divisible by
+six, and $6\cdot12-12\cdot6=0$ is the weighted edge sum. At both
+centers the rank formula thus gives agreement with one through
+degree two. Corollary~\ref{qs:gcd} still excludes full unity.
+When $A$ contains an edge, $G_\varnothing$ need not vanish. At
+$m=2$ the pole of $d$ changes the order count in every rank.
+\end{remark}
+
+\subsection{Examples and comparison with the first two Laurent coefficients}
+
+Use a star with row edges numbered $0,\ldots,n-1$. The singleton
+column on edge $i$ has weight $s_i$, and the path on edges $0,i$
+has weight $b_i$ for $i>0$. Omit zero weights. These incidence
+data are realizable. Join leaf $0$ to the other leaves by exterior
+edges, and add a parallel copy of a tree edge for each singleton.
+The underlying graph consists of the hub-to-$0$ edge and a family
+of internally disjoint two-edge paths between its endpoints, with
+some parallel edges. It embeds in the sphere by arranging the paths
+in order and drawing parallel copies close to their edges. A thin
+closed neighborhood of the tree is a disk. A transverse cut across
+each tree edge gives a row chord in this disk. The portions of the
+other edges outside the neighborhood give disjoint column chords
+in the complementary disk, after separating their endpoints at
+vertices. A cut separates a column's endpoints exactly when the
+tree path between them uses that edge. This proves the claimed
+interlacements. In particular $x=(4,-2)$, $(s_0,s_1)=(-2,0)$,
+$b_1=4$ already realizes mixed signs and gcd two on both sides.
+For $m=4$ the two vertices of weight $-2$ are independent and
+their neighbors are positive.
+
+We give the computations used to compare two larger examples with
+earlier criteria. First, at $t=-e^h$, evenness gives the same weights
+as at $e^h$, while $d=-h^{-2}+O(1)$. A term of rank $j$ survives
+in degree zero only on a full-rank square of size $j$, where its
+limit is $(-1)^j$ times the product of the selected weights.
+Lemma~\ref{qs:paths} and the principal-minor expansion with
+Cauchy--Binet give
+\[
+ V(-1)=\det(I-XUYU^{\mathsf T}).
+\]
+Orient the star edges outward. A column on $0,i$ has opposite
+entries at $0$ and $i$. The lower right block after deleting row
+and column zero of $I-XUYU^{\mathsf T}$ is diagonal with entries
+$c_i=1-x_i(s_i+b_i)$, which are odd and nonzero. Taking its Schur
+complement gives
+\begin{equation}\label{qs:star}
+ V(-1)=\left(\prod_{i>0}c_i\right)
+ \left(1-x_0\left(s_0+\sum_{i>0} b_i\right)
+          -x_0\sum_{i>0}\frac{x_i b_i^2}{c_i}\right).
+\end{equation}
+
+For the Taylor coefficients, put $p_v=1-e^{z_vh}$. Expanding each
+unselected factor as $1-p_v$ in \eqref{qs:ranksum} gives
+\begin{equation}\label{qs:jets}
+ V(e^h)=\sum_R\left(\prod_{v\in R}p_v\right)
+   \sum_{T\subseteq R}(-1)^{|R|-|T|}d(e^h)^{\rho(T)}.
+\end{equation}
+Only $|R|\le5$ is needed through degree five. The empty set
+contributes one. A nonempty set on just one side gives zero by
+the alternating sum. The calculation in Appendix~\ref{app:code}
+uses $d(e^h)=1/4-h^2/16+h^4/96+O(h^6)$ and the exponential
+series with rational coefficients, computing each rank by binary
+elimination.
+
+For clarity, we derive the Laurent test of
+\cite[\texttt{JVP\_Fourier\_central}, \S4]{snapshot} used below.
+Suppose $x_i>0$. Write $B_j$ for a column. A flat $F$ consists of
+all indices $j$ whose $B_j$ lie in the span $L_F$ of the columns
+indexed by $F$. All these spaces are binary. Put
+\[
+ \begin{aligned}
+ r(F)&=\dim L_F,\qquad E(F)=r(F)+\sum_{j\notin F}y_j,\\
+ s(F)&=\#\{B_j+L_F:j\notin F\},\\
+ a(F)&=\#\{i:x_i=2,\ \mathbf e_i\in L_F\},\\
+ L&=\min_F E(F),\qquad \mathcal F_j=\{F:E(F)=L+j\}.
+ \end{aligned}
+\]
+Here $\mathbf e_i$ is a coordinate vector. The two coefficients are
+\begin{equation}\label{qs:flat}
+ \begin{aligned}
+ {}[t^L]V&=|\mathcal F_0|,\\
+ {}[t^{L+1}]V&=|\mathcal F_1|+
+       \sum_{F\in\mathcal F_0}\big(a(F)-2r(F)-s(F)\big),
+ \end{aligned}
+\end{equation}
+and $L$ is the lowest Laurent degree.
+
+Indeed, choose $t\in(0,1)$ with $d(t)^{-1}=Q=2^k>4$.
+Independently for each $i$, send $\mathbf e_i$ to zero with
+probability $t^{x_i}$ and otherwise to a uniform vector of
+$\mathbb F_2^k$, allowing zero. This defines a random linear map.
+Let $Z$ be the flat of columns sent to zero. Conditional on the
+set $I$ of rows using uniform draws, the probability that
+$J\subseteq Z$ is $Q^{-\operatorname{rank}B_{I,J}}$, by the $k$
+independent systems of linear equations. Summing the column weights
+over $J\subseteq Z$ in \eqref{qs:ranksum} gives
+$V(t)=\mathbb E\, t^{\sum_{j\notin Z}y_j}$.
+
+Under uniform draws on all rows, the probability of killing $L_F$
+is $Q^{-r(F)}$. Conditional on this, each of the $s(F)$ nonzero
+quotient vectors is killed with probability $1/Q$ and any two
+distinct ones with probability $1/Q^2$. Inclusion-exclusion through
+pairs bounds the probability of $Z=F$ by the expansion
+$Q^{-r(F)}(1-s(F)/Q+O(Q^{-2}))$. For the specified mixture the
+density relative to uniform draws $U_i$ is
+\[
+ \prod_i(1+t^{x_i}(Q\mathbf 1_{\{U_i=0\}}-1))
+   =1+t\sum_{i:x_i=2}\mathbf 1_{\{U_i=0\}}+O(t^2)
+\]
+uniformly, since $Q=t^{-1}+2+t$ and each $x_i$ is positive even.
+Given $Z=F$ in the uniform law, $U_i=0$ is certain for
+$\mathbf e_i\in L_F$, and has probability $O(1/Q)$ otherwise by
+first conditioning on killing $L_F$. Using $1/Q=t-2t^2+O(t^3)$,
+the probability of $Z=F$ in the mixture becomes
+\[
+ t^{r(F)}\big(1+(a(F)-2r(F)-s(F))t+O(t^2)\big).
+\]
+Sum over the finitely many flats, multiplying by
+$t^{\sum_{j\notin F}y_j}$. As $k$ tends to infinity, $t$ tends to
+zero, so the expansion determines the two coefficients of the
+fixed Laurent polynomial. The leading contributions are positive.
+This proves \eqref{qs:flat}. Unity requires $L=0$, a unique
+minimizer $F$, and $|\mathcal F_1|=2r(F)+s(F)-a(F)$.
+
+\begin{example}\label{qs:star1}
+Take
+\[
+ \begin{aligned}
+ x&=(4,4,4,4,20,84,144,8,56,700),\\
+ s&=(160,22,22,10,200,2,2,-2,-2,-2),\\
+ b&=(-20,-16,-2,-190,-2,-2,2,2,2).
+ \end{aligned}
+\]
+The row gcd is four and the column gcd is two, so
+Corollary~\ref{qs:gcd} applies. Both the binary rank and the rank
+using just the positive columns are ten. Indeed the positive
+singletons supply coordinates $0$ through $6$, and positive pairs
+supply the remaining coordinates modulo $\mathbf e_0$.
+Equations~\eqref{qs:star} and \eqref{qs:jets} give
+\[
+ V(-1)=1,\qquad f_2=f_3=f_4=0,\qquad f_5=-132344760.
+\]
+The flat spanned by all singleton coordinates except $0$ has
+energy $9+s_0+\sum_{i>0}b_i=9-66=-57$, so the Laurent test
+also excludes unity.
+\end{example}
+
+\begin{example}\label{qs:star2}
+Take
+\[
+ \begin{aligned}
+ x&=(4,4,4,4,4,36,36,2,24,32,32),\\
+ s&=(-6,2,2,2,2,0,0,0,0,0,0),\\
+ b&=(2,2,2,2,2,2,4,-4,-2,-2).
+ \end{aligned}
+\]
+Both gcds are two. At $m=4$ the only row in $A$ is row $7$,
+whose sole neighbor has weight $4$. Every column in $A$ meets
+only positive rows outside $A$. Thus Theorem~\ref{qs:div} applies.
+The full rank is eleven, since coordinate $0$ and all pair
+columns span. The positive columns span coordinates $0$ through
+$7$, giving rank eight. The same calculations yield
+\[
+ f_2=f_3=0,\qquad V(-1)=-9509297472309375 .
+\]
+The unique minimizing flat is the set of columns supported on
+coordinates $0$ through $7$. It has $E=8-4-2-2=0$ and
+$(r,s,a)=(8,3,1)$. There are $18=2\cdot8+3-1$ flats of energy
+one. For a finite check of uniqueness and the count,
+\texttt{flat\_check} in Appendix~\ref{app:code} starts with the
+zero span, adjoins in turn each column outside the current span,
+and identifies equal flats by the tuple of outside indices.
+Every flat is reached by adjoining a basis, and the indices of
+a flat determine its span, so discarding repetitions loses none.
+Binary elimination gives the distinct quotient images and tests
+coordinate membership. Both Laurent equalities hold here, whereas
+$|V(-1)|$ already excludes unity.
+\end{example}
+
+In both larger examples every pair column is present, so all rows
+are connected to row zero and each noncentral row has its own pair
+column. The neighborhoods on both sides are distinct and nonempty.
+The examples separate the divisibility hypotheses from individual
+earlier tests. Each also admits a different obstruction in the
+source collection.
+
+\section{Six-strand writhe at the endpoint of the definite interval}
+\label{qs:braids}
+
+Here $\zeta=e^{\pi i/3}$, $u=\zeta^{-1}=1-\zeta$,
+$v=2\zeta-1=i\sqrt3$, and $D=t\,d/dt$. Write $\Delta_K$ for
+the symmetric Alexander polynomial with $\Delta_K(1)=1$.
+For a Seifert matrix $M$ use the Levine--Tristram signature
+\[
+ \sigma_\omega(K)=\operatorname{sign}
+     \big((1-\omega)M+(1-\bar\omega)M^{\mathsf T}\big).
+\]
+Only its absolute value will enter the bound. The writhe of a
+braid is its exponent sum.
+
+\begin{theorem}[Six-strand bound]\label{qs:six}
+Let $\beta$ be a six-braid of writhe $w$ with knot closure $K$.
+If
+\begin{equation}\label{qs:local}
+ \Delta_K(\zeta)\ne0,\qquad V_K(\zeta)=1,\qquad DV_K(\zeta)=0,
+\end{equation}
+then
+\[
+ \boxed{\ |w|\le 3|\sigma_\zeta(K)|+9\ } .
+\]
+In particular this holds whenever $V_K=1$.
+\end{theorem}
+
+\begin{corollary}\label{qs:sl}
+Let $\overline{\mathrm{sl}}(K)$ be the maximum of writhe minus
+strand count over all braid representatives and set
+$s(K)=\max\{\overline{\mathrm{sl}}(K),
+\overline{\mathrm{sl}}(\overline K)\}$ for the two mirrors.
+If the braid index is at most six and \eqref{qs:local} holds, then
+$s(K)\le3|\sigma_\zeta(K)|+3$.
+\end{corollary}
+
+\begin{proof}[Deduction of Corollary~\ref{qs:sl}]
+For a minimal braid of writhe $w_0$ on $n_0$ strands, any other
+representative of writhe $w'$ on $n'$ strands satisfies
+$|w'-w_0|\le n'-n_0$ by the generalized Jones theorem
+\cite[Theorem 1.2]{qs:lafountain}. Thus $w_0-n_0$ realizes the
+maximum. Positive stabilization adds one to both numbers and keeps
+the closure unchanged. Stabilize up to six strands and subtract six
+from the upper bound in Theorem~\ref{qs:six}. The mirror has the
+same symmetric Alexander polynomial, opposite signature, and Jones
+polynomial $V_K(t^{-1})$. Complex conjugation at $\zeta$ preserves
+the value one and inversion negates the conjugate logarithmic
+derivative, which is zero. Repeating the argument for the mirror
+proves the corollary.
+\end{proof}
+
+We use the conventions of
+\cite[\texttt{JVP\_Seifert\_genus}, \S\S2--4]{snapshot}.
+At six strands the invariant Hermitian form becomes singular at
+$\zeta$. The proof takes the signature limit from the definite side,
+then computes the quotient by the radical at the endpoint. A finite
+group calculation isolates one possible class for a violation. The
+derivative in \eqref{qs:local} excludes it.
+
+\subsection{Alexander and Jones normalizations}
+
+\begin{lemma}\label{qs:alex}
+Suppose $V_K=1$. Writing $\Delta_K(t)=P(t+t^{-1}-2)$, we have
+\[
+ P(z)=1+z^2(z+4)R(z),\qquad R\in\mathbb Z[z].
+\]
+In particular $\Delta_K(\zeta)=P(-1)\equiv1\pmod3$.
+\end{lemma}
+\begin{proof}
+Symmetry and integrality give $P\in\mathbb Z[z]$, since the
+$t^j+t^{-j}$ satisfy the two-term recurrence in $t+t^{-1}$.
+We recall the coefficient calculation to fix signs. For oriented
+links use the skein relations
+\[
+ t^{-1}V_+-tV_-=(t^{1/2}-t^{-1/2})V_0,\qquad
+ \nabla_+-\nabla_- = z'\nabla_0
+\]
+with both unknot values one. Here $\nabla$ is the Conway polynomial
+and $\Delta_K(t)=\nabla_K(t^{1/2}-t^{-1/2})$
+\cite{qs:lickorish}. At $t=1$, crossing changes preserve the Jones
+value, which on $\ell$ components is $(-2)^{\ell-1}$ by the unlink.
+At $t=e^h$ the linear coefficient changes from the negative crossing
+to the positive by $V_+(1)+V_-(1)+V_0(1)$. This is zero for knots.
+For two components it is zero at a self-crossing and $-3$ at
+a mixed crossing. Since unlinks have zero linear coefficient,
+knots have zero linear coefficient and for a two-component link it
+is $-3$ times the linking number.
+
+For a knot crossing the degree-two difference is therefore $-3$
+times the linking number of the smoothing. The coefficient of $z'$
+in the Conway polynomial of a two-component link is its linking
+number, by the same crossing-change calculation using constant
+term one on knots and zero on links of more than one component.
+Thus the change in $[z'^2]\nabla_K=P'(0)$ is the linking number of
+the smoothing. Comparing with the unknot gives
+$[h^2]V_K(e^h)=-3P'(0)$.
+At $t=-1$, choosing $t^{1/2}=i$ turns the Jones skein relation
+into the Conway relation at $z'=-2i$. The unlink values agree
+there, so by skein reduction $V_K(-1)=\nabla_K(-2i)=P(-4)$.
+In particular full unity gives $P'(0)=0$ and $P(-4)=P(0)=1$.
+Factoring $P-1$ over $\mathbb Z$ proves the claim.
+\end{proof}
+
+Put $q=t^{1/2}$, using $q(\zeta)=e^{i\pi/6}$, and write
+$[j]=(q^j-q^{-j})/(q-q^{-1})$. The reduced Burau generator $A_i$
+is the identity except for row $i$, whose entries at $i-1,i,i+1$
+are $1,-t,t$, omitting nonexistent positions. Let $A=A(\beta;t)$
+be the product. For the Temperley--Lieb algebra with loop value
+$\delta=-q-q^{-1}$ use generators $I+q e_i$ for positive braid
+letters, where $e_i$ joins adjacent points $i,i+1$ at both ends.
+Let $B,C$ denote the resulting matrices of $\beta$ on the standard
+modules with two and zero through strands respectively. These
+letters are local to the present section. Set
+$a=\operatorname{tr}A$, $b=\operatorname{tr}B$, $c=\operatorname{tr}C$.
+
+\begin{lemma}\label{qs:closure}
+For the six-braid of Theorem~\ref{qs:six} one has
+\begin{align}
+ \det(I-A)&=q^w[6]\Delta_K(t),\label{qs:burau}\\
+ {}[2]q^{-w}V_K(t)&=[7]+[5]a+[3]b+c .\label{qs:trace}
+\end{align}
+Moreover $\det A=(-t)^w$, $\det C=t^{2w}$, and
+\begin{equation}\label{qs:inverse}
+ \operatorname{tr}(B(t)^{-1})=b(t^{-1}).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The permutation is a six-cycle, so $w$ is odd. The Burau
+determinant formula \cite[\S1]{qs:morton} gives
+$\det(I-A)=(1+t+\cdots+t^5)\Delta_K(t)$ up to a unit $\pm t^j$.
+The generator convention with row $t,-t,1$ becomes ours on
+conjugating by a diagonal change of basis with successive ratio
+$t$. At one the reduced permutation action is the permutation
+representation modulo constants, equivalently its action on the
+sum-zero space in the basis of adjacent differences. Hence a
+six-cycle gives determinant $\det(I-A(1))=6$, fixing the sign.
+Each generator has determinant $-t$.
+
+For $t=e^{i\theta}$ let $H_\theta$ be the Hermitian tridiagonal
+matrix with diagonal $2+t+t^{-1}$ and upper diagonal $-(1+t)$.
+The $i$th row of $I-A_i$ is the $i$th row of $H_\theta$ divided
+by $1+t^{-1}$. Thus $A_i$ fixes the orthogonal hyperplane of
+$\mathbf e_i$ pointwise and scales $\mathbf e_i$ by $-t$, so
+preserves the form for $t$ near one. The eigenvalues of the form are
+\begin{equation}\label{qs:form}
+ 4\cos(\theta/2)\big(\cos(\theta/2)-\cos(j\pi/6)\big),
+ \qquad 1\le j\le5,\quad 0\le\theta\le\pi/3 .
+\end{equation}
+Indeed a diagonal unitary change removes the phase of $1+t$,
+and the vectors with entries $\sin(ij\pi/6)$ diagonalize the
+remaining real tridiagonal matrix. In particular the form is
+definite near one and
+\[
+ \overline{\det(I-A)}=\det(I-A^{-1})
+ =-\det(A)^{-1}\det(I-A)=t^{-w}\det(I-A).
+\]
+This determines the remaining unit by reciprocity, since
+$1+t+\cdots+t^5=q^5[6]$ and $\Delta_K$ is symmetric.
+It gives \eqref{qs:burau}.
+
+For \eqref{qs:trace}, a basis state on $n$ points with $j$ through
+strands is a noncrossing partial matching, with the $j$ unmatched
+points extending to the opposite side without crossing a cup.
+Denote this space by $W_{n,j}$. A diagram acts by stacking,
+evaluating each closed circle by $\delta$ and giving zero if the
+number of through strands drops. Encoding a left cup endpoint or
+through strand by an up-step and a right endpoint by a down-step
+gives the nonnegative walks of length $n$ ending at $j$, with
+cups recovered by a stack. For $n=6$ and $j=6,4,2,0$ the respective
+dimensions are $1,5,9,5$. On $W_{6,4}$ the single cup occupies
+positions $i,i+1$ for some $i$. Generator $i$ acts by $-t$ on that
+cup, and adds $q$ times that state to each adjacent cup state.
+In the basis rescaled by $q^i$ this gives row $1,-t,t$.
+
+Here is a direct proof of the closure weights. Write
+$F_0=1$, $F_1=\delta$, $F_{j+1}=\delta F_j-F_{j-1}$. The sum
+$\sum_j F_j\operatorname{tr}_{W_{n,j}}(T)$ equals the closure of
+a diagram $T$ evaluated with one factor $\delta$ per circle.
+For the identity, the walk count and
+$F_{j-1}+F_{j+1}=\delta F_j$ with $F_{-1}=0$ give $\delta^n$
+by induction. Any other loop-free basis diagram has an adjacent
+cup at one end and factors through $n-2$ points by removing that
+cup. Write $T=XY$ with $Y$ going from $n$ to $n-2$ and $X$ back.
+For each $j$ these maps act between the corresponding $W_{n,j}$
+and $W_{n-2,j}$ by the same stacking rule, with an impossible
+space taken as zero. Lost through strands cannot be restored.
+Cyclicity of rectangular matrix trace gives the same weighted sum
+for $YX$ at $n-2$, and closing $YX$ gives the same circles,
+including any removed loops. This proves the assertion by induction.
+The recurrence gives $F_j=(-1)^j[j+1]$. A positive parallel
+crossing with writhe correction is $-q(I+q e_i)$ and the negative
+one is its inverse. The Jones normalization therefore multiplies
+the closure sum by $(-q)^w/\delta=q^w/[2]$. The all-through
+action is trivial. These facts give \eqref{qs:trace}.
+
+On $W_{6,0}$ the image of $e_i$ is spanned by the two states
+having the specified adjacent cup, since deleting the cup leaves
+a matching on four points. On this image $e_i$ acts by $\delta$.
+Generically $I+q e_i$ has two eigenvalues $-t$ counted with
+multiplicity and the other three are one. Thus $\det C=t^{2w}$.
+
+Finally the diagram pairing on $W_{6,2}$ reflects one state and
+glues it to the other, giving zero on loss of through strands
+and otherwise $\delta$ per circle. Its Gram matrix is invertible
+over $\mathbb Q(q)$ because the diagonal has leading term
+$\delta^2$ and off-diagonal entries have strictly smaller degree
+in $\delta$. Reflection makes each $e_i$ self-adjoint for this
+bilinear pairing. Since $(I+q e_i)^{-1}=I+q^{-1}e_i$, the adjoint
+of $B(t)^{-1}$ has the word in its original order with $q$ inverted.
+The loop value is unchanged. Taking traces gives
+\eqref{qs:inverse} generically, hence as a Laurent identity also
+at the endpoint, without requiring invertibility of the specialized
+pairing.
+\end{proof}
+
+\subsection{Limiting eigenangles and the radical}
+
+Write $p=\Delta_K(\zeta)\ne0$. For $\theta<\pi/3$ sufficiently
+close to $\pi/3$, \eqref{qs:form} is positive definite and
+\eqref{qs:burau} is nonzero. Thus all five eigenvalues of
+$A(e^{i\theta})$ lie on the unit circle away from $1$. Measure
+their arguments in turns in $(0,1)$ and denote the sum by
+$S(\theta)$.
+
+\begin{lemma}\label{qs:angles}
+The limit $S=\lim_{\theta\uparrow\pi/3}S(\theta)$ exists, and
+\begin{equation}\label{qs:k}
+ k=\frac52+\frac w6-S\in\mathbb Z,\qquad
+ 2|k|=|\sigma_\zeta(K)|.
+\end{equation}
+At the endpoint $A$ fixes the radical line pointwise. Let $Q$ be
+its induced action on the four-dimensional quotient.
+If $1$ is an eigenvalue of $Q$, then $S<4$. Otherwise
+$S=\ell+\sum_{j=1}^4\alpha_j$ where $\ell\in\{0,1\}$ and
+$\alpha_j\in(0,1)$ are the eigenangles of $Q$ in turns.
+\end{lemma}
+
+\begin{proof}
+The sum $S(\theta)$ is continuous since a branch of argument is
+available off $1$. The determinant gives
+\[
+ \exp(2\pi i S(\theta))=(-e^{i\theta})^w.
+\]
+Since $w$ is odd, $5/2+w\theta/(2\pi)-S(\theta)$ is a continuous
+integer, hence constant on the interval. This proves existence
+and integrality.
+
+For the signature, apply the signature defect formula of
+Gambaudo--Ghys \cite[Theorem A, Theorem 4.3 and its following
+remark]{qs:gg} along roots of unity in this interval. We spell out
+the normalization. For a unitary matrix let the centered sum be
+the sum of $\alpha-1/2$ for its eigenangles $0<\alpha<1$,
+assigning zero to an integral angle. On the definite range
+$\operatorname{Re}t>\cos(2\pi/6)$ the Meyer cocycle is the
+coboundary of twice this sum, up to an overall sign convention.
+The signature defect formula implies that signature and the
+appropriately signed twice-centered sum differ by a homomorphism
+of the braid group. Its value is fixed by a single generator,
+since the generators are conjugate and the abelianization is
+writhe. A generator closes to an unlink, of signature zero.
+Its only nonintegral eigenangle is $1/2+\theta/(2\pi)$.
+Consequently the absolute signature is
+$2|S(\theta)-5/2-w\theta/(2\pi)|$. Replacing the parameter by its
+conjugate negates the centered sum and the generator correction
+together. The Seifert form defining signature is nonsingular near
+$\zeta$ since for $t\ne1$ its determinant on the circle vanishes
+precisely at zeros of $\Delta_K$ \cite{qs:lickorish}. Thus the
+signature is locally constant and passage to the limit proves
+\eqref{qs:k}.
+
+By \eqref{qs:form} the radical at the endpoint is a line.
+The row formula for $I-A_i$ shows that every generator fixes it
+pointwise. The quotient form is positive definite, hence $Q$ is
+unitary for this form and semisimple. In \eqref{qs:burau} the zero
+at $\zeta$ is simple, because $[6]$ has a simple zero and $p\ne0$.
+A nullity of two or more for $I-A(\zeta)$ would make all its
+cofactors vanish and hence also its determinant derivative.
+Therefore $\dim\ker(I-A(\zeta))=1$.
+Each fixed vector in the quotient lifts to a vector whose image
+under $I-A(\zeta)$ is in the radical. This gives an injection of
+the quotient fixed space into that line, since the only vectors
+killed upstairs are in the radical. Thus the multiplicity of $1$
+in $Q$ is at most one.
+
+If it is zero, the single eigenvalue tending to $1$ contributes a
+limiting angle zero or one. Indeed the other four angles have
+limits as a multiset and $S(\theta)$ converges. In the remaining
+case two eigenvalues $\lambda_1,\lambda_2$ tend to $1$. Put
+$\epsilon=\pi/3-\theta$. Their sum is $2+O(\epsilon)$, since
+the sum over the isolated pair is analytic even if they coalesce.
+For example, it is the contour integral of
+$z\operatorname{tr}((zI-A)^{-1})/(2\pi i)$ around a small fixed
+circle enclosing that pair alone. The product
+$|1-\lambda_1|\,|1-\lambda_2|$ is asymptotic to a positive
+constant times $\epsilon$, by the simple determinant zero and
+the three remaining eigenvalues. On the unit circle near $1$,
+$|\operatorname{Im}\lambda_j|\sim|1-\lambda_j|$. If the imaginary
+parts had the same sign, the absolute imaginary part of their sum
+would be at least a positive constant times $\sqrt\epsilon$ by
+the arithmetic-geometric mean inequality. This contradicts the
+$O(\epsilon)$ estimate for all sufficiently small $\epsilon$.
+They approach on opposite sides and their angles sum to one in
+the limit. The remaining three angles are strictly less than one,
+so $S<4$.
+\end{proof}
+
+\subsection{The finite group calculation}\label{qs:finite}
+
+The next lemma is computer-assisted. The six-strand program in
+Appendix~\ref{app:code} supplies the complete finite checks. All
+matrices in the calculation are evaluated at $\zeta$.
+
+\begin{lemma}\label{qs:boundary}
+Assume $1$ is absent from the spectrum of $Q$, and set
+$H_*=6\sum_{j=1}^4\alpha_j-9$. If $H_*\ge9$, the possibilities
+are exactly the following in the five-strand cubic quotient used
+below.
+\[
+ \begin{array}{cc}
+ \toprule
+ H_* & (12\alpha_1,12\alpha_2,12\alpha_3,12\alpha_4)
+          \text{ in increasing order}\\
+ \midrule
+ 9 &(6,10,10,10)\\
+ 11&(10,10,10,10)\\
+ \bottomrule
+ \end{array}
+\]
+In the second case every six-strand lift has
+$Q=uI_4$, $C=-uI_5$, and $B^2$ scalar.
+\end{lemma}
+
+\begin{proof}
+At $\zeta$ every generator in the three representations has cube
+one, since its quadratic relation has distinct roots $1,-\zeta$
+and $(-\zeta)^3=1$. For the subgroup on the first five strands
+all three representations therefore factor through
+\[
+ \Gamma_5=B_5/\langle\!\langle\sigma_1^3,\ldots,\sigma_4^3
+                         \rangle\!\rangle .
+\]
+Its order is $155520$ by Coxeter's theorem as stated in
+\cite[Theorem 2.1]{qs:cabanes}. We explain the reduction from six
+strands, the class enumeration and the additional check for $B$.
+
+\paragraph{Exact matrices.}
+Represent $X+\zeta Y$ by two integer matrices $(X,Y)$. Since
+$\zeta^2=\zeta-1$, multiplication and scaling by $\zeta$ are
+\[
+ (X,Y)(U,V)=(XU-YV,XV+YU+YV),\qquad
+ \zeta(X,Y)=(-Y,X+Y).
+\]
+The standard module states for $B,C$ are generated by all
+nonnegative walks described in the proof of Lemma~\ref{qs:closure}.
+If $i,i+1$ are paired the braid generator acts by $-t$.
+If both are through strands its turnback term vanishes. Otherwise
+it keeps the state and adds $q$ times the state obtained by
+pairing $i,i+1$ and joining their former partners, moving a through
+strand to the free partner when necessary. Rescale each state
+$P$ by $q^{c(P)}$, where $c(P)$ is the parity of the sum of its
+left cup endpoints, numbered from zero. The program checks that
+every reconnection $P\to P'$ changes this parity. Its new
+coefficient is $q^{1+c(P)-c(P')}=t^{c(P)}$, so all specialized
+entries use the indicated integer pairs. The program checks the
+cube, braid and distant commutation relations on both modules.
+
+\paragraph{Replacement of the fifth generator.}
+Let $l$ span the radical and normalize $l_5=1$. The generator
+equations are $l_{j-1}-(1+\zeta)l_j+\zeta l_{j+1}=0$ with
+$l_0=l_6=0$. Solving gives
+\[
+ l=(\zeta-1,\,2\zeta-1,\,2\zeta,\,1+\zeta,\,1)^{\mathsf T}.
+\]
+The first four coordinate vectors project to a basis of the
+quotient. In that basis the first four generators are the usual
+four-dimensional reduced Burau matrices $R_i$ on five strands.
+The fifth fixes the first three coordinates and sends the fourth
+basis vector to itself minus $(l_1,l_2,l_3,l_4)^{\mathsf T}$,
+because upstairs it adds $\mathbf e_5$ to $\mathbf e_4$.
+Write a string of indices for a product of positive generators,
+and put
+\[
+ g=43342332,\qquad \tau=g\sigma_1g^{-1},\qquad
+ T_5=(\sigma_1\sigma_2\sigma_3\sigma_4)^5 .
+\]
+The checks in \texttt{qall} multiply the $R_i$ for $\tau$
+and verify exactly the four columns of the fifth action just
+described. In \texttt{check(0)} the matrices on $C$ satisfy
+$C(\sigma_5)C(\tau)^{-1}=I$. Both checks use a squared generator
+for its inverse. They also give
+\[
+ Q(T_5)=uI_4,\qquad C(T_5)=\zeta^2 I_5=-uI_5 .
+\]
+Thus replacing every $\sigma_5^{\pm1}$ in a given word by
+$\tau^{\pm1}$ produces a word in the first four generators having
+the same $Q,C$. It suffices to use this replacement on words.
+No homomorphism from the six-strand group into $\Gamma_5$ is
+needed.
+
+\paragraph{Faithful enumeration.}
+Reduce the $R_i$ modulo $1+\zeta$, which sets $\zeta=-1$ over
+$\mathbb F_3$, and pair the resulting matrix with exponent sum
+modulo three. The resulting homomorphism of $\Gamma_5$ has
+generator action on a column $x$ given by
+\[
+ x_i\longmapsto x_i+x_{i-1}-x_{i+1}\pmod3,\qquad
+ x_0=x_5=0 ,
+\]
+fixing the other coordinates. Starting from $(I,0)$, the routine
+\texttt{orbit} with \texttt{step} multiplies every discovered pair
+on the left by each of the four generators and records a word
+when a new pair occurs. Its queue closes with exactly $155520$
+pairs. Positive letters suffice because inverses are squares.
+The order theorem now proves injectivity, so equality tests in
+this enumeration are equality tests in $\Gamma_5$.
+
+For conjugation by generator $i$, first multiply the column array
+on the right by the inverse transvection. This subtracts column
+$i$ from column $i-1$ and adds it to column $i+1$ when present.
+Then apply the generator on the left to every column. The exponent
+coordinate is fixed under conjugation. Starting an orbit at each
+as yet unmarked pair partitions all $155520$ elements into $102$
+classes. This is precisely \texttt{conjugate} and the loop over
+\texttt{group} in \texttt{qall}.
+
+\paragraph{Exact eigenangles.}
+For each stored class representative evaluate its word at the
+$R_i$ over $\mathbb Z[\zeta]$, obtaining $M$. Successive powers
+up to the first return to $I$ determine the order $N$ and the
+traces $a_m+\zeta b_m=\operatorname{tr}(M^m)$ for $0\le m<N$.
+This terminates by finiteness. The multiplicity at angle $j/N$
+is
+\[
+ \frac1N\sum_{m=0}^{N-1}(a_m+\zeta b_m)e^{-2\pi \mathrm{i}mj/N}.
+\]
+Indeed, summing the geometric series for each eigenvalue
+separately gives one at the requested angle and zero elsewhere.
+For an unambiguous polynomial implementation put
+$L'=\operatorname{lcm}(6,N)$. The numerator is evaluated by taking
+the remainder modulo $\Phi_{L'}(X)$ of
+\[
+ \sum_{m=0}^{N-1}
+   \big(a_m X^{(-mjL'/N)\bmod L'}
+        +b_m X^{(L'/6-mjL'/N)\bmod L'}\big),
+\]
+because $\exp(2\pi\mathrm i/L')$ has this minimal polynomial.
+The code checks that every remainder is a constant divisible by
+$N$, that all multiplicities are nonnegative and that they sum to
+four. Removing the lists containing zero and comparing
+$6\sum\alpha_j-9$ with $9$ in rational arithmetic gives the two
+rows displayed in the lemma, one class each. For the row with
+$H_*=11$ the program compares the stored representative directly
+with the one stored for $T_5$ by faithful group equality. Since
+the full twist is central in $B_5$, its class in $\Gamma_5$ is a
+singleton. Thus the replaced word itself represents $T_5$ in that
+case, proving the claims for $Q$ and $C$.
+
+\paragraph{The two-through-strand block.}
+Set $P=B(T_5)$, $d_0=B(\sigma_5)B(\tau)^{-1}$, and work modulo
+the central scalars $\{1,\zeta^2,\zeta^4\}$. The routine
+\texttt{proj} takes the lexicographically least flattened matrix
+pair among those three multiples. This tests equality up to the
+specified scalars, which suffices for all the following implications.
+Write $\equiv$ for this equality. Conjugate $d_0$ successively by
+the first four generators, retaining one representative per new
+class. The queue closes at $80$ classes, and \texttt{check(2)}
+verifies
+\[
+ P^2\equiv I,\qquad
+ PaPa\equiv I,\qquad d_0a\equiv a d_0
+ \quad\text{for every orbit representative }a .
+\]
+In particular $PaP^{-1}\equiv a^{-1}$. Any two orbit elements
+commute modulo scalars, since one can conjugate the first to
+$d_0$ while keeping the second in the orbit. The subgroup they
+generate modulo scalars is therefore abelian, normalized by the
+first four generators and inverted by $P$.
+
+To evaluate the original word, substitute
+$B(\sigma_5)=d_0 B(\tau)$ and
+$B(\sigma_5^{-1})=B(\tau)^{-1}d_0^{-1}$. Move all conjugates of
+$d_0^{\pm1}$ to the left. The remaining product is the matrix of
+the replaced word, hence $P$ when $H_*=11$, because the
+five-strand action factors through $\Gamma_5$. Thus
+$B\equiv aP$ for some $a$ in the abelian subgroup, giving
+$B^2\equiv a(PaP^{-1})P^2\equiv I$. This proves the required
+scalar-square assertion.
+\end{proof}
+
+\subsection{Excluding a violation by differentiation}
+
+\begin{proof}[Proof of Theorem~\ref{qs:six}]
+Lemma~\ref{qs:alex} shows that full unity implies
+\eqref{qs:local}. Suppose the bound fails. The hypotheses are
+preserved by mirroring, as in the proof of Corollary~\ref{qs:sl}.
+Choose the mirror with positive writhe. Lemma~\ref{qs:angles} gives
+\[
+ w>6|k|+9,\qquad h_*=w-6k=6S-15>9 .
+\]
+In particular $S>4$. The quotient has no eigenvalue one and
+$\ell=1$, since the other four limiting angles are all less
+than one. Therefore $h_*=H_*$ in Lemma~\ref{qs:boundary}.
+We obtain
+\begin{equation}\label{qs:exception}
+ h_*=11,\qquad Q=uI_4,\qquad C=-uI_5,\qquad B^2\ \text{scalar}.
+\end{equation}
+In what follows all values and derivatives are at $\zeta$ unless
+otherwise indicated. In particular $w\equiv11$ or $5\pmod{12}$.
+The spectrum of $A$ gives $a=1+4u$. Since
+$[7]=-1$, $[5]=1$, $[3]=2$, $[2]=\sqrt3$ and $c=-5u$,
+equation~\eqref{qs:trace} with $V_K(\zeta)=1$ gives
+\[
+ -u+2b=[2]q^{-w}
+ =\begin{cases}
+    1+\zeta & w\equiv11\pmod{12},\\
+    -1-\zeta & w\equiv5\pmod{12}.
+   \end{cases}
+\]
+Thus $b=1$ and $b=-\zeta$, respectively.
+
+Write $B^2=\mu^2 I$. Each generator has determinant of modulus
+one at $\zeta$, so $|\mu|=1$. All nine eigenvalues of $B$ belong
+to $\{\mu,-\mu\}$. Since $b$ is an integer multiple of $\mu$
+of modulus one, $B^2=b^2I$. Differentiate \eqref{qs:inverse}.
+The left derivative is $-\operatorname{tr}(B^{-2}DB)=-b^{-2}Db$
+by cyclicity. The right derivative is $-\overline{Db}$, since
+the trace in the rescaled basis is a real Laurent polynomial
+in $t$. Consequently
+\begin{equation}\label{qs:direction}
+ Db=b^2\overline{Db},\qquad Db\in b\mathbb R.
+\end{equation}
+
+The eigenvalue one of $A$ is simple. Write $\lambda(t)$ for its
+analytic branch and $r=D\lambda(\zeta)$. The other four eigenvalues
+are $u$ at the endpoint. Differentiating the determinant in
+\eqref{qs:burau} gives
+\[
+ -r(1-u)^4=6i q^w p,\qquad
+ r=\begin{cases}
+ 6p & w\equiv11\pmod{12},\\
+ -6p & w\equiv5\pmod{12}.
+ \end{cases}
+\]
+Here $D[6]=6i$, $(1-u)^4=\zeta^4=-\zeta$ and $p=P(-1)$
+is a nonzero integer, by symmetry of $\Delta_K$.
+In particular $r$ is real and nonzero. The limiting angle of
+$\lambda$ was proved to be one. Thus its imaginary part is negative
+just before the endpoint and
+\[
+ \lambda(\zeta e^{-i\epsilon})=1-ir\epsilon+O(\epsilon^2)
+ \quad(\epsilon\downarrow0)
+ \quad\Longrightarrow\quad r>0 .
+\]
+
+For the trace derivative, the four-dimensional spectral subspace
+away from one has scalar action $uI$ at the endpoint. Indeed its
+projection onto the quotient is an isomorphism intertwining the
+actions. The spectral summands vary analytically by the contour
+projection. The logarithmic determinant derivative of this block
+is $w-r$ by $\det A=(-t)^w$. At a scalar matrix $sI$ the trace
+derivative equals $s$ times the logarithmic determinant derivative,
+by the determinant differentiation formula. Applying this also
+to $C$ gives
+\[
+ Da=r+u(w-r)=wu+r\zeta,\qquad Dc=-2wu.
+\]
+Direct differentiation of the quantum integers gives
+\[
+ D[7]=D[5]=3v,\qquad D[3]=v,\qquad
+ \frac{D[2]}{[2]}=\frac v6 .
+\]
+In particular $[3]=t+1+t^{-1}$ contributes $vb$ from the
+derivative of its coefficient. With $DV_K(\zeta)=0$,
+differentiating \eqref{qs:trace} now yields
+\begin{equation}\label{qs:derivative}
+ v(18-12\zeta+b)-wu+r\zeta+2Db
+   =(-u+2b)\left(\frac v6-\frac w2\right).
+\end{equation}
+Use real coordinates in the basis $1,\zeta$. For $w\equiv11$,
+$b=1$ and $Db$ is real by \eqref{qs:direction}. Since
+$v(19-12\zeta)=5+26\zeta$, the second coordinate gives
+\[
+ 26+w+r=\frac{1-w}{2},\qquad 3w+2r+51=0.
+\]
+For $w\equiv5$, $b=-\zeta$ and $Db$ is a real multiple of
+$\zeta$. Now $v(18-13\zeta)=8+23\zeta$, so the first coordinate
+gives
+\[
+ 8-w=\frac{1+w}{2},\qquad 3w=15 .
+\]
+Both are impossible since $w>9$ and $r>0$. This proves the bound.
+\end{proof}
+
+The argument used the sign of $w$ after assuming a violation of
+the absolute writhe inequality. It gives no independent inequality
+$|w-6k|\le9$. The spectral row $H_*=9$ is left open. The stronger
+estimate for at most five strands in
+\cite[\texttt{JVP\_Seifert\_genus}, \S2]{snapshot} has a remaining
+writhe-eight case which the present calculation does not resolve.
+
+\subsection{A braid of index six for which the derivative matters}
+
+\begin{example}\label{qs:braidexample}
+Write $T_n=(\sigma_1\cdots\sigma_{n-1})^n$ for the full twist on the
+first $n$ strands. In $B_6$ take
+\[
+ \beta=T_5T_6\,\sigma_1^{-3}\sigma_2^{-3}\sigma_3^{-3}
+                 \sigma_4^{-3}\sigma_5^{-3}\sigma_1^{-24}.
+\]
+Its closure $K$ has braid index six and
+\[
+ w=11,\qquad \Delta_K(\zeta)=1,\qquad
+ \sigma_\zeta(K)=0,\qquad V_K(\zeta)=1,\qquad DV_K(\zeta)\ne0 .
+\]
+\end{example}
+
+\begin{proof}
+The twists are pure, and the remaining permutation is the
+product of the five successive adjacent transpositions, a
+six-cycle. The closure is a knot and $w=20+30-15-24=11$.
+For the reduced Burau representation on $n$ strands, the matrix
+of $\sigma_1\cdots\sigma_{n-1}$ sends $\mathbf e_j$ to
+$\mathbf e_{j+1}$ for $j<n-1$ and sends $\mathbf e_{n-1}$ to
+$-\sum_{j=1}^{n-1}t^{n-j}\mathbf e_j$, by multiplication of the
+rows. Its characteristic polynomial is
+$(X^n-t^n)/(X-t)$, so $T_n$ acts by $t^nI$.
+For $T_5$ inside $B_6$ the first four coordinate vectors span
+an invariant space on which it acts by $t^5 I_4$, and its last
+row is the last row of the identity. It therefore has a simple
+eigenvalue identically one near $\zeta$.
+
+At $\zeta$ the negative cubes act trivially and $T_6$ acts by
+one, so $A(\beta;\zeta)=A(T_5;\zeta)$ with $Q=uI_4$ and simple
+fixed eigenvector $l$ as above. To compute its eigenvalue
+derivative, put $G=A_i(t)$. The quadratic relation gives
+\[
+ G^3-I=(1-t+t^2)(G-I).
+\]
+At $\zeta$ the scalar factor vanishes and $(G-I)l=0$, so
+$D(G^3)(\zeta)l=0$. The same follows for inverse cubes by the
+inverse derivative rule and for their product by the product rule.
+The left eigenvector $\mathbf e_5^{\mathsf T}$ of $A(T_5;\zeta)$
+pairs to one with $l$. Differentiating the eigenvalue equation and
+multiplying by this left eigenvector gives
+$r=\mathbf e_5^{\mathsf T}D A(\beta;\zeta)l$. The $T_5$ term
+vanishes because its last row is constant, and the $T_6$ term is
+$D(t^6)|_\zeta=6$. Hence $r=6$. The differentiated determinant
+formula, valid before assuming $p\ne0$, now gives $p=1$.
+
+The sign of $r$ makes the limiting angle one. Thus
+$S=1+4(5/6)$, $k=0$ and the signature is zero by
+Lemma~\ref{qs:angles}. The quotient $Q=uI_4$ has $H_*=11$, so
+Lemma~\ref{qs:boundary} gives $C(\beta)=-uI_5$.
+The program's \texttt{check(2)} evaluates
+$\operatorname{tr}(B(T_5)B(T_6))=1$, which is $b$ since all cubes
+act trivially. With $a=1+4u$ and $c=-5u$, equation~\eqref{qs:trace}
+gives $V_K(\zeta)=1$. If $DV_K(\zeta)$ vanished,
+Theorem~\ref{qs:six} would give $11\le9$. Hence the derivative
+really excludes this closure.
+
+It remains to prove minimality of the braid index. We include the
+Hecke argument for both extreme degrees, in the conventions of
+\cite{qs:kalman}. Let $\mathcal P$ be the HOMFLY polynomial
+normalized by $\mathcal P_{\bigcirc}=1$ and
+\[
+ v_H^{-1}\mathcal P_+-v_H\mathcal P_-=z_H\mathcal P_0.
+\]
+For an $n$-braid $\gamma$ set
+$\mathcal H_n(\gamma)=v_H^{-w(\gamma)}\mathcal P_{\widehat\gamma}$.
+It factors linearly through the Hecke relation
+$g_i-g_i^{-1}=z_H I$, with $g_i$ denoting a positive generator.
+The positive permutation basis consists of the braids $T_\pi$
+obtained by lifting reduced words of permutations $\pi\in S_n$.
+For right multiplication by $g_i$, interchange positions $i,i+1$
+in the one-line notation of $\pi$, obtaining $\pi'$. The result is
+$T_{\pi'}$ for an ascent and $T_{\pi'}+z_H T_\pi$ for a descent.
+Indeed an ascent appends a reduced letter, while in a descent
+$T_\pi=T_{\pi'}g_i$ and $g_i^2=I+z_Hg_i$. For $g_i^{-1}$ subtract
+$z_HT_\pi$ from the positive rule. These rules give the expansion
+for any word starting from the identity.
+
+For completeness the framed $v_H$-degrees lie between $-(n-1)$
+and $n-1$, and only $T_{\mathrm{id}}$ can attain the upper
+endpoint in this basis. Prove this by induction from $n=1$.
+For the identity braid, adjoining a split unknot multiplies by
+$(v_H^{-1}-v_H)/z_H$ by the skein relation on a kink. Thus the
+value is $((v_H^{-1}-v_H)/z_H)^{n-1}$. For a nonidentity $\pi$,
+let $j$ be the largest moved position. Its positive lift has a
+reduced expression on the first $j$ strands with exactly one
+$g_{j-1}$. Indeed remove the entry $j$ from the one-line
+permutation, realize the remaining order on $j-1$ strands, then
+move $j$ left from its last position by successive swaps. Each
+swap increases the inversion number by one. The $n-j$ untouched
+strands close to split unknots. Cycle the two factors around the
+unique $g_{j-1}$ in the closure and positively destabilize. The
+framed value on $j$ strands is then $v_H^{-1}$ times a framed
+value on $j-1$ strands. Its degrees lie between $-(j-1)$ and
+$j-3$ by induction. Restoring the split factors gives bounds
+$-(n-1)$ and $n-3$. The linear expansion proves the claimed bounds
+for all braids, giving the Morton--Franks--Williams span estimate.
+
+At $z_H=1$ the function \texttt{extreme} in Appendix~\ref{app:code}
+implements exactly the preceding swap and addition rules on the
+$6!$ possible permutation indices. For $\beta$ and the word with
+each letter inverted in place, the identity coefficients are,
+respectively,
+\[
+ -412144,\qquad -173873208.
+\]
+Both are nonzero. Each framed polynomial thus has a nonzero
+upper coefficient of $v_H^5$ at $z_H=1$, from the identity factor
+$(v_H^{-1}-v_H)^5$. Mirroring substitutes
+$(v_H^{-1},-z_H)$ for $(v_H,z_H)$ in the framed invariant, so
+the lower coefficient of $v_H^{-5}$ of the original framed
+polynomial is also nonzero as a Laurent polynomial in $z_H$.
+The two evaluations need only certify nonzero coefficient
+polynomials. The unframed shift preserves the span, which is
+therefore ten. An $n$-braid has span at most $2(n-1)$ as proved
+above. Hence the index is at least six, and $\beta$ realizes it.
+\end{proof}
+
+\Needspace{12\baselineskip}
+\begingroup\small
+\begin{thebibliography}{99}
+\bibitem{snapshot} \emph{Jones--Vassiliev Polynomial}. Research repository,
+\href{https://github.com/crypsis3301/Jones-Vassiliev-Polynomial/tree/fd7242369ce6f00d5fd10799dbadeb59cf51d4fd}{revision \texttt{fd7242369ce6}}, 22 December 2026.
+The project drafts cited by short filename refer to this revision.
+
+
+\bibitem{qm:bir}
+M.~Baker, S.-i.~Ih and R.~Rumely,
+\href{https://msp.org/ant/2008/2-2/ant-v2-n2-p06-s.pdf\#page=7}{A finiteness property of torsion points},
+\emph{Algebra \& Number Theory} \textbf{2} (2008), no.~2,
+Proposition~1.2 (A.~Baker).
+
+\bibitem{qm:gl}
+S.~Garoufalidis and T.~T.~Q.~L\^e,
+\href{https://arxiv.org/pdf/math/0508100\#page=9}{Asymptotics of the colored Jones function of a knot},
+arXiv:math/0508100, \S3.2, equations~(11)--(12).
+
+\bibitem{qm:bbl}
+A.~Beliakova, C.~Blanchet and T.~T.~Q.~L\^e,
+\href{https://arxiv.org/pdf/0704.3669\#page=9}{Unified quantum invariants and their refinements for homology 3-spheres with 2-torsion},
+arXiv:0704.3669, \S1.4, Whitehead link example.
+
+\bibitem{qm:habiro}
+K.~Habiro,
+\href{https://arxiv.org/pdf/math/0605314\#page=23}{A unified Witten--Reshetikhin--Turaev invariant for integral homology spheres},
+arXiv:math/0605314, \S6.3.2.
+
+
+\bibitem{qs:duzhin}
+S.~Duzhin and M.~Shkolnikov,
+\href{https://arxiv.org/abs/1105.1264}{Bipartite knots},
+arXiv:1105.1264.
+
+\bibitem{qs:kauffman}
+L.~H.~Kauffman,
+\href{https://doi.org/10.1016/0040-9383(87)90009-7}{State models and the Jones polynomial},
+\emph{Topology} \textbf{26} (1987), 395--407.
+
+\bibitem{qs:lafountain}
+D.~J.~LaFountain and W.~W.~Menasco,
+\href{https://arxiv.org/pdf/1302.1247}{Embedded annuli and Jones' conjecture},
+arXiv:1302.1247, Theorem~1.2.
+
+\bibitem{qs:lickorish}
+W.~B.~R.~Lickorish,
+\href{https://doi.org/10.1007/978-1-4612-0691-0}{An introduction to knot theory},
+Graduate Texts in Mathematics, vol.~175, Springer, 1997.
+
+\bibitem{qs:morton}
+H.~R.~Morton,
+\href{https://arxiv.org/pdf/math/9803138}{The multivariable Alexander polynomial for a closed braid},
+arXiv:math/9803138, \S\S1--2.
+
+\bibitem{qs:gg}
+J.-M.~Gambaudo and \'E.~Ghys,
+\href{https://webhomes.maths.ed.ac.uk/~v1ranick/papers/gambghys.pdf\#page=33}{Braids and signatures},
+\emph{Bulletin de la Soci\'et\'e Math\'ematique de France}
+\textbf{133} (2005), 541--579, Theorem~A and the remark after Theorem~4.3.
+
+\bibitem{qs:cabanes}
+M.~Cabanes and I.~Marin,
+\href{https://arxiv.org/pdf/1010.1465\#page=4}{On ternary quotients of cubic Hecke algebras},
+arXiv:1010.1465, Theorem~2.1.
+
+\bibitem{qs:kalman}
+T.~K\'alm\'an,
+\href{https://arxiv.org/abs/0906.5555}{Inner products on the Hecke algebra of the braid group},
+arXiv:0906.5555.
+
+\end{thebibliography}
+\endgroup
+
+\clearpage\appendix
+\section{Exact computational certificates}\label{app:code}
+Run each listing separately in Python 3 with assertions enabled. The first two use the standard library. The third uses SymPy and was checked with version 1.14.0. Each listing contains its inputs. The TeX source preserves the code verbatim between the listing delimiters. The mathematical arguments specify what the finite calculations certify.
+
+\Needspace{8\baselineskip}
+\subsection{Cyclotomic norms of the trefoil}
+\begin{lstlisting}[style=check]
+"""Trefoil cyclotomic absolute norms by exact integer arithmetic."""
+A = [3, 1, 1]  # roots of x^3 - x^2 - 1
+B = [3, 0, -2]  # inverse roots
+N = [0]
+for m in range(1, 2049):
+    if m >= 3:
+        A.append(A[-1]+A[-3])
+        B.append(B[-3]-B[-2])
+    x = A[m]-B[m]
+    assert x > 0
+    for d in range(1,m):
+        if m % d == 0:
+            x,r = divmod(x,N[d])
+            assert r == 0
+    N.append(x)
+exceptions = [m for m in range(1,len(N)) if N[m]==1]
+assert exceptions == [1, 3, 4, 10]
+print(exceptions)
+\end{lstlisting}
+
+\Needspace{8\baselineskip}
+\subsection{Two matched diagrams}
+\begin{lstlisting}[style=check]
+from collections import Counter
+from fractions import Fraction as Q
+from itertools import combinations
+from math import prod, gcd, factorial
+
+
+def basis(columns):
+    pivots = {}
+    for b in columns:
+        while b:
+            p = b & -b
+            if p not in pivots:
+                pivots[p] = b
+                break
+            b ^= pivots[p]
+    return pivots
+
+
+def remainder(pivots, b):
+    for p in sorted(pivots):
+        if b & p:
+            b ^= pivots[p]
+    return b
+
+
+def flat_check(columns, y, x):
+    # Generate flats by closure, keeping the complement of each discovered flat.
+    seen = set()
+    energies = Counter()
+    todo = [()]
+    while todo:
+        spanning = todo.pop()
+        f = basis(spanning)
+        images = [remainder(f,b) for b in columns]
+        outside = tuple(j for j,img in enumerate(images) if img)
+        if outside in seen:
+            continue
+        seen.add(outside)
+        energy = len(f) + sum(y[j] for j in outside)
+        energies[energy] += 1
+        if energy == 0:
+            # a counts boxes of weight two only.
+            optimum = (len(f), len(set(images)-{0}),
+                       sum(u == 2 and remainder(f,1 << i)==0
+                           for i,u in enumerate(x)))
+        todo.extend(spanning+(columns[j],) for j in outside)
+    return min(energies), energies[0], energies[1], optimum
+
+
+def jets(x, y, columns, order=5):
+    N = len(x)
+    D = [[Q(0)]*(order+1) for _ in range(order+1)]
+    D[0][0] = 1
+    def mul(a,b):
+        return [sum(a[i]*b[k-i] for i in range(k+1)) for k in range(order+1)]
+    d = [Q(1,4),0,Q(-1,16),0,Q(1,96),0]
+    for j in range(1,order+1):
+        D[j] = mul(D[j-1],d)
+    # Work with monomials in (1-exp(w*h)), with empty selected state
+    # as origin. Subsets of size > order have zero contribution.
+    answer = D[0][:]
+    weights = x+y
+    from functools import lru_cache
+    @lru_cache(None)
+    def rank(mask):
+        rows=mask & ((1<<N)-1)
+        cols=mask>>N
+        return len(basis(columns[j]&rows for j in range(len(y)) if cols>>j&1))
+    for n in range(2,order+1):
+        for indices in combinations(range(len(weights)), n):
+            if indices[0]>=N or indices[-1]<N:
+                continue
+            mask=sum(1<<i for i in indices)
+            counts=Counter()
+            subset=mask
+            while True:
+                counts[rank(subset)]+=(-1)**(n-subset.bit_count())
+                if not subset:
+                    break
+                subset=(subset-1)&mask
+            if not any(counts.values()):
+                continue
+            factor=[sum(c*D[j][k] for j,c in counts.items()) for k in range(order+1)]
+            for i in indices:
+                factor=mul(factor,[0]+[Q(-weights[i]**k,factorial(k))
+                                       for k in range(1,order+1)])
+            answer=[u+v for u,v in zip(answer,factor)]
+    return answer
+
+
+def check(x, singles, pairs, first):
+    n=len(x)
+    y=[]; columns=[]
+    for j,w in enumerate(singles+pairs):
+        if w:
+            y.append(w)
+            columns.append(1<<j if j<n else 1+(1<<(j-n+1)))
+    assert len(set(columns)) == len(columns)
+    degrees=Counter()
+    for b,w in zip(columns,y):
+        degrees[sum(u for i,u in enumerate(x) if b>>i&1)]+=w
+    assert any(q<r and degrees[q]>0>degrees[r] for q in degrees for r in degrees)
+    positive=basis(b for b,w in zip(columns,y) if w>0)
+    assert len(basis(columns))==n and len(positive)==(10 if first else 8)
+    assert (gcd(*x),gcd(*y))==((4,2) if first else (2,2))
+    for b,w in zip(columns,y):
+        for i,u in enumerate(x):
+            if (b>>i)&1:
+                assert u%4==0 or (w>0 and w%4==0)
+    # Arrowhead matrix of tree paths in the star.
+    den=[1-u*(a+b) for u,a,b in zip(x[1:],singles[1:],pairs)]
+    det=prod(den)*(1-x[0]*(singles[0]+sum(pairs))-
+                   x[0]*sum(Q(u*b*b,v) for u,b,v in zip(x[1:],pairs,den)))
+    j=jets(x,y,columns)
+    print('rank, positive rank, V(-1), jets:',n,len(positive),det,j)
+    if first:
+        assert det==1 and j==[1,0,0,0,0,-132344760]
+    else:
+        assert j[:4]==[1,0,0,0]
+        flats=flat_check(columns,y,x)
+        print('L, counts, (r,s,a):',flats)
+        assert flats==(0,1,18,(8,3,1))
+
+
+if __name__=='__main__':
+    assert __debug__
+    check([4,4,4,4,20,84,144,8,56,700],
+          [160,22,22,10,200,2,2,-2,-2,-2],
+          [-20,-16,-2,-190,-2,-2,2,2,2],True)
+    check([4]*5+[36,36,2,24,32,32],[-6]+[2]*4+[0]*6,
+          [2]*6+[4,-4,-2,-2],False)
+\end{lstlisting}
+
+\Needspace{8\baselineskip}
+\subsection{The six-strand endpoint and Hecke coefficients}
+\begin{lstlisting}[style=check]
+"""Six-strand endpoint checks. Require SymPy. Run without -O."""
+from itertools import product
+from sympy import eye, zeros, Matrix
+from fractions import Fraction
+from math import lcm
+
+def orbit(start,step):
+    out={start:()}
+    queue=[start]
+    for a in queue:
+        for i in range(4):
+            b=step(a,i)
+            if b not in out:
+                out[b]=(i,)+out[a]
+                queue.append(b)
+    return out
+def action(i,a):
+    b=list(a)
+    b[i]=(b[i]+(b[i-1] if i else 0)-(b[i+1] if i<3 else 0))%3
+    return tuple(b)
+def step(a,i):
+    m,k=a
+    return tuple(action(i,v) for v in m),(k+1)%3
+zero=tuple(tuple(int(i==j) for j in range(4)) for i in range(4))
+group=orbit((zero,0),step)
+assert len(group)==155520
+# The radical mod 3 is e1+e3+e5. Conjugate the first transvection to the fifth.
+word=orbit(zero[0],lambda a,i:action(i,a))[(1,0,1,0)]
+print('Conjugator',tuple(i+1 for i in word))
+
+# TL standard modules. -1 denotes a through strand. Matrix arithmetic over Z[zeta].
+def states(n,r):
+    out=[]
+    for steps in product([1,-1],repeat=n):
+        if sum(steps)!=r: continue
+        stack=[]
+        p=[-1]*n
+        for j,s in enumerate(steps):
+            if s==1: stack.append(j)
+            elif stack:
+                k=stack.pop()
+                p[k]=j
+                p[j]=k
+            else: break
+        else: out.append(tuple(p))
+    return out
+
+def generator(L,i):
+    n=len(L)
+    a,b=eye(n),zeros(n)
+    for j,p in enumerate(L):
+        k,l=p[i:i+2]
+        if k==i+1:
+            a[j,j]=0
+            b[j,j]=-1
+        elif k>=0 or l>=0:
+            q=list(p)
+            q[i],q[i+1]=i+1,i
+            if k>=0: q[k]=l
+            if l>=0: q[l]=k
+            h=L.index(tuple(q))
+            c=lambda p:sum(t for t,v in enumerate(p) if v>t)%2
+            assert c(p)!=c(q)
+            (a,b)[c(p)][h,j]=1
+    return (a,b)
+def mul(a,b):
+    x,y=a
+    u,v=b
+    return x*u-y*v,x*v+y*(u+v)
+def eq(a):
+    return tuple(tuple(v) for v in a)
+def cube(a):
+    return mul(mul(a,a),a)
+def z(a):
+    x,y=a
+    return -y,x+y
+def proj(a):
+    return min(eq(a),eq(z(z(a))),eq(z(z(z(z(a))))))
+def check(r):
+    L=states(6,r)
+    n=len(L)
+    I=(eye(n),zeros(n))
+    gens=[generator(L,i) for i in range(5)]
+    for i,g in enumerate(gens):
+        assert cube(g)==I
+        for j,h in enumerate(gens[:i]):
+            if i-j==1: assert mul(mul(g,h),g)==mul(mul(h,g),h)
+            else: assert mul(g,h)==mul(h,g)
+    def val(w):
+        a=I
+        for j in w: a=mul(a,gens[j])
+        return a
+    p=val((0,1,2,3)*5)
+    lift=val(word+(0,)+tuple(i for i in reversed(word) for _ in range(2)))
+    d=mul(gens[4],mul(lift,lift))
+    if r==0:
+        assert d==I and p==z(z(I))
+        return
+    assert proj(mul(p,p))==proj(I)
+    # Trace b for the example. Inverse cubes act trivially here.
+    b=mul(p,val((0,1,2,3,4)*6))
+    assert tuple(M.trace() for M in b)==(1,0)
+    U={proj(d):d}
+    queue=[d]
+    for a in queue:
+        for g in gens[:4]:
+            b=mul(g,mul(a,mul(g,g)))
+            if proj(b) not in U:
+                U[proj(b)]=b
+                queue.append(b)
+    assert len(queue)==80
+    print('Translation orbit',len(queue))
+    for a in queue:
+        assert proj(mul(p,mul(a,mul(p,a))))==proj(I)
+        assert proj(mul(d,a))==proj(mul(a,d))
+check(0)
+check(2)
+def bur(i):
+    a=eye(4)
+    b=zeros(4)
+    a[i,i]=0
+    b[i,i]=-1
+    if i: a[i,i-1]=1
+    if i<3: b[i,i+1]=1
+    return a,b
+def qall():
+    from sympy import symbols, Poly, cyclotomic_poly
+    x,t=symbols('x t')
+    gens=[bur(i) for i in range(4)]
+    L=states(6,0)
+    cg=[generator(L,i) for i in range(4)]
+    def val(w,M=gens):
+        n=M[0][0].rows
+        a=(eye(n),zeros(n))
+        for j in w: a=mul(a,M[j])
+        return a
+    # primitive radical with last coordinate 1
+    v=[(0,0),(0,1)]
+    for i in range(4):
+        a,b=v[-1]
+        c,d=v[-2]
+        v.append((2*a+b-c-d,b-a+c))
+
+    # normalized to v_5 = 1
+    a,b=v[5]
+    assert a*a+b*b+a*b==1
+    v=[((a+b)*x+b*y,a*y-b*x) for x,y in v]
+    print('radical normalized',v)
+    Q=val(word+(0,)+tuple(i for i in reversed(word) for _ in range(2)))
+    D=Q[0]-eye(4),Q[1]
+
+    assert D[0][:,3]==-Matrix([a for a,b in v[1:5]]) and D[1][:,3]==-Matrix([b for a,b in v[1:5]])
+    assert D[0][:,:3]==D[1][:,:3]==zeros(4,3)
+    centre=val((0,1,2,3)*5)
+    assert centre==(eye(4),-eye(4))
+    def conjugate(m,i):
+        g=list(m)
+        if i:g[i-1]=tuple((a-b)%3 for a,b in zip(g[i-1],m[i]))
+        if i<3:g[i+1]=tuple((a+b)%3 for a,b in zip(g[i+1],m[i]))
+        return tuple(action(i,v) for v in g)
+    seen=set()
+    hits=[]
+    count=0
+    for (m,k),w in group.items():
+        if (m,k) in seen:continue
+        seen.update((a,k) for a in orbit(m,conjugate))
+        A=val(w)
+        count+=1
+        v=(eye(4),zeros(4))
+        traces=[]
+        while True:
+            traces.append([m.trace() for m in v])
+            v=mul(v,A)
+            if v==(eye(4),zeros(4)): break
+            assert len(traces)<155520
+        n=len(traces)
+        L=lcm(n,6)
+        cyc=Poly(cyclotomic_poly(L,x),x)
+        angles=[]
+        for j in range(n):
+            expr=sum(a*x**((-i*j*L//n)%L)+b*x**((L//6-i*j*L//n)%L)
+                     for i,(a,b) in enumerate(traces))
+            rem=Poly(expr,x).rem(cyc)
+            assert rem.degree()<=0 and rem.nth(0)%n==0
+            m=int(rem.nth(0)//n)
+            assert m>=0
+            angles.extend([Fraction(j,n)]*m)
+        assert len(angles)==4
+        if 0 in angles: continue
+        h=6*sum(angles)-9
+        if h>=9:
+            hits.append((h,tuple(angles)))
+            if h==11:
+                C=val(w,cg)
+                assert A==centre and C==(-eye(5),eye(5))
+                # Confirm equality in the cubic group with the five-strand full twist.
+                g=(zero,0)
+                for j in reversed((0,1,2,3)*5): g=step(g,j)
+                assert group[g]==w
+    assert len(seen)==155520 and count==102
+    u=Fraction(5,6)
+    assert sorted(hits)==[(9,(Fraction(1,2),u,u,u)),(11,(u,u,u,u))]
+    print('Boundary cases',hits)
+qall()
+def extreme(w):
+    states={tuple(range(6)):1}
+    for i in w:
+        j=abs(i)-1
+        out={}
+        for p,c in states.items():
+            q=p[:j]+(p[j+1],p[j])+p[j+2:]
+            out[q]=out.get(q,0)+c
+            if (p[j]>p[j+1])==(i>0):
+                out[p]=out.get(p,0)+(c if i>0 else -c)
+        states=out
+    return states.get(tuple(range(6)),0)
+
+word=[1,2,3,4]*5+[1,2,3,4,5]*6+sum(([-i]*3 for i in [1,2,3,4,5]+[1]*8),[])
+assert extreme(word)==-412144 and extreme([-i for i in word])==-173873208
+print('Hecke extremes verified')
+\end{lstlisting}
+
+\end{document}

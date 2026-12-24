@@ -1,0 +1,502 @@
+\section{Exact counts and a finite crossing test}\label{sec:effective}
+
+Let $c_g(K)$ be the minimum crossing count of a diagram of $K$ of
+Seifert-algorithm genus at most $g$, with value $\infty$ if there is no
+such diagram. Write $B(\infty,g)=\sup_N B(N,g)$. There are three
+questions at this genus. How often does each minimum cost occur?
+Can one tell whether the list ends? How far must one search for a first
+nontrivial unit? The last question admits a uniform numerical bound even
+when the list is infinite.
+
+\subsection{Counting each knot once}
+
+\begin{theorem}\label{thm:effective-series}
+Fix $g\ge0$. Take all unoriented Jones units with $c_g(K)<\infty$,
+including the unknot, or just the nontrivial prime units among them.
+Distinguish mirrors. For either population there is a finite expression
+\[
+ \sum_K z^{c_g(K)}
+   =\sum_{j=1}^{M}\frac{z^{a_j}}{\prod_{i=1}^{r_j}(1-z^{w_{ji}})},
+ \qquad a_j\in\Z_{\ge0},\quad w_{ji}\in 2\Z_{>0}.
+\]
+The summands parametrize pairwise disjoint sets of types by affine grids of
+minimum-cost presentations. The cumulative count $B(N,g)$ or $P(N,g)$
+is eventually quasipolynomial. If $M>0$ and $d=\max_j r_j>0$, it is
+\[
+ N^d\sum_{j:r_j=d}\frac{1}{d!\prod_i w_{ji}}+O_g(N^{d-1}).
+\]
+Degree zero gives stabilization and the empty sum counts zero. The
+series assertion holds also for oriented types and with the Jones
+condition omitted.
+\end{theorem}
+
+\begin{proof}
+Use the templates of \emph{Counts}, \S3, of genera $1$ through $g$,
+and the cost-zero unknot. Each input diagram yields a tuple $x$ of
+signed strip totals with $\|x\|_1$ at most its cost. Conversely, keep a
+cancelling pair at each zero and use $|x_i|$ crossings elsewhere.
+Nonempty strips duplicate mutually noninterlacing rows and columns.
+Erasing the pairs preserves the endpoint connections and takes a
+principal submatrix of the interlacement matrix. Its binary rank, twice
+diagram genus, cannot increase. Thus $\|x\|_1$ is attainable within the
+budget.
+
+Use Presburger arithmetic, allowing integer addition, order and
+congruence. Unity is definable. Partition the cleared terms of $V-1$
+into groups of coefficient sum zero and require equal affine exponents
+within each group. Take the disjunction over all such partitions.
+Additional coincidences merge zero sums. Conversely the actual
+exponent classes at a unit give an admissible partition.
+
+\keyline{Comparing two presentations.}
+We prove definability of equality of types even across different
+templates. Reduce both models as in Section~\ref{sec:filling}. Choose
+large-count thresholds jointly for this pair. If a count on either
+side is short, branch over its finitely many values, fill that circle
+and reduce anew, keeping the original parameters, equations and costs.
+The total number of circles decreases. Constant knots enter with fixed
+JSJ data, treating the unknot separately since long nonconstant models
+have incompressible knot boundary. The same recursion defines the prime
+condition by the root criterion in the proof of
+Theorem~\ref{thm:fill-mult}.
+
+For long counts try every rooted tree isomorphism preserving piece
+types. Require orientation-preserving maps on the pieces. On a pair of
+hyperbolic pieces the parents may differ, even in how many cusps were
+filled. By \href{https://arxiv.org/pdf/1907.13502#page=49}{Futer,
+Purcell and Schleimer, Theorem~7.28 and its proof}, take thresholds
+so each geodesic core link has total length below $0.07$ and below half
+the smaller parent systole, and contains every closed geodesic of length at
+most its total length. This is possible since simultaneous normalized
+length tends to infinity. Under a Mostow isometry the core sets are
+therefore nested. In a strict inclusion drill the smaller set. An extra
+component has new length at most $1.9793$ times its old length by
+\href{https://arxiv.org/pdf/1907.13502#page=46}{Corollary~7.20}
+since both relevant lengths are below $0.0735$. This contradicts the
+recovered parent's systole, immediately if the smaller set was empty.
+Thus the sets agree. Drilling gives a map of parents matching filling
+slopes. Use the finite peripheral actions induced by their isometries,
+one common choice per vertex. Rigidity preserves cusp homology actions
+as in Section~\ref{sec:filling}, and matching slopes suffices for
+extension.
+
+On Seifert pieces use uniqueness of the fibration up to isotopy
+(\href{https://arxiv.org/pdf/math/0506523#page=10}{Budney,
+Proposition~2.4 and Corollary~3.4}). Drill all exceptional fibers,
+including the old ones, and try all bijections of the new holes.
+In oriented product coordinates the possible boundary actions are
+\[
+ f\longmapsto\epsilon f',\qquad
+ s_j\longmapsto\epsilon s'_{\pi(j)}+k_j f',\qquad
+ \epsilon=\pm1,\qquad \sum_j k_j=0,
+\]
+subject to matching the entire filling slopes at those holes. The
+fiber and base signs agree by orientation. The sum follows from the
+section relation over all boundaries. Conversely realize the permutation
+by a planar base map of sign $\epsilon$, use that sign on fibers and
+rotate by a circle-valued function on the base with boundary degrees
+$k_j$. The sole boundary relation assures extension. In
+\eqref{eq:fill-section} subtract $(a+\eta n_i)f$ from one remaining
+section to obtain such product markings, by the same extension test.
+
+Impose commuting gluing squares on homology and match knot meridians
+up to sign. For oriented types take both orientations per model and
+match positive meridians. Torus maps agreeing on homology are isotopic,
+so adjustments on collars suffice to glue. Meridional extension gives an
+orientation-preserving sphere map carrying core to core, isotopic to the
+identity as an ambient map
+(\href{https://arxiv.org/pdf/math/0506523#page=7}{Budney, proof of
+Proposition~2.4}).
+
+\keyline{Encoding the maps.}
+Every matrix above is a fixed word with variable powers in
+$\mathrm{GL}_2(\Z)$, including the twists from collapsed product chains.
+A slope is the first column of such a word by a basis change and shear.
+For slope words $P,Q$ and boundary action $D$, require
+\[
+ Q^{-1}DP=\operatorname{diag}(\pm1,\pm1)
+ \begin{pmatrix}1&1\\0&1\end{pmatrix}^{u},\qquad u\in\Z,
+\]
+fixing the first sign when needed. This is exactly the stabilizer test
+for the first coordinate line. The group is virtually free by
+\href{https://shpilrain.ccny.cuny.edu/2x2matrices.pdf#page=1}{Chorna,
+Geller and Shpilrain, Corollary~1} and determinant index two, hence
+word-hyperbolic. By \href{https://arxiv.org/pdf/1807.06774#page=10}{Lohrey,
+\S5 and Theorem~8.1}, each identity equation has a semilinear set of
+nonnegative exponents. Split signs, give each occurrence a fresh
+exponent and impose shared affine constraints afterwards. Semilinear
+sets are definable by quantifying nonnegative coefficients of their
+finitely many additive generators on each translate. This avoids
+multiplying unknowns in the arithmetic language.
+
+\keyline{Selecting the minimum.}
+Exclude any tuple having an equivalent presentation earlier in cost,
+breaking ties lexicographically by model and tuple. Cost levels are
+finite. In disjoint sign regions use absolute coordinates, assigning
+each zero only once. By \href{https://arxiv.org/pdf/1211.0020#page=5}{Woods,
+Theorem~3.2}, elimination gives a finite disjoint partition by truth
+values of linear inequalities and residues modulo a common even modulus.
+Round strict integer inequalities and homogenize each resulting rational
+polyhedron in the nonnegative orthant at height $t\ge0$.
+
+Triangulate the pointed cone and partition it into relative interiors
+of simplicial faces. Scale integral rays by the modulus. Each positive
+ray coefficient $u$ uniquely leaves a remainder in $(0,1]$ upon
+subtracting $\lceil u\rceil-1$. Integral remainder vectors are finite
+in number and determine residues. At height one only finitely many
+choices of positive-height ray multiples occur. Independent height-zero
+rays vary freely, with positive even coordinate sums giving the weights.
+Restoring signs proves the grid assertion. Divide the series by $1-z$
+and take a common period for the denominators to get eventual
+quasipolynomiality. Counting unit cubes in each weighted simplex changes
+the cutoff by at most the sum of its weights, giving the stated volume
+term and error.
+\end{proof}
+
+\subsection{Deciding finiteness}
+
+\begin{proposition}\label{prop:effective-decision}
+One algorithm on input $g\ge0$ computes $d_g$, taking $d_0=0$.
+It either lists every unit through this genus without repetition with
+a minimum-cost diagram, or supplies an affine line of units realizing
+infinitely many types.
+\end{proposition}
+\begin{proof}
+Enumerate the marked plane models of \emph{Counts}, \S3, with one
+crossing per odd strip and two per even strip. Check the antiparallel
+markings, connected traversal and genus. There are at most $6g-3$
+strips for $g>0$. Add the unknot separately. Solve the finite partition
+systems above with parity by integer linear algebra.
+
+On each lattice perform constant fillings by substitution. Test whether
+a crossing circle can be redrawn as a distant split circle or as a
+preferred parallel of another, fixing component labels. A split-off
+unlink permits individual deletions. A joining longitudinal annulus
+extends to the cores and sliding one end gives the parallel, with zero
+framing by zero linking. Conversely pull the parallel annulus back
+along the isotopy and use its twist to add the counts. Continue on
+the original drawing with one circle deleted, retaining the other disks.
+
+To decide these labeled tests add $i+2$ tiny meridians to component
+$i$, numbering from zero. In the graph of nonzero linking the new
+vertices have degree one and the old ones have distinct degrees
+$i+2$ since all old pairwise linkings vanish. An unlabeled equivalence
+forces all old labels. Conversely a labeled isotopy extends to the
+decorations by shrinking and sliding the meridians in their tubes.
+Make projections connected by type II moves if needed and use the
+finite Reidemeister bound of
+\href{https://arxiv.org/pdf/1104.1882#page=1}{Coward and Lackenby,
+Theorem~1.1}.
+
+Each operation removes a circle. The terminal link admits none of the
+reductions of Section~\ref{sec:filling}, even if earlier transfers used
+other annuli. Compute the rational rank of the remaining counts on a
+lattice basis. Corollary~\ref{cor:fill-rank} makes the maximum rank
+over this finite cover exactly $d_g$. At positive rank choose an
+integral direction outside the finitely many kernels of the surviving
+linear forms. Theorem~\ref{thm:fill-mult} proves infinity along that
+line. Otherwise each lattice gives one type. Deduplicate by knot
+equivalence and search diagrams in increasing cost until all first
+appear.
+\end{proof}
+
+This algorithm needs no onset or period from
+Theorem~\ref{thm:effective-series}. It also finds the least $N$ giving
+any requested number of distinct types, or decides that the number is
+unattainable. By Theorem~\ref{thm:fill-growth},
+$\max_{1\le g\le n}d_g/g$ increases weakly to $\rho$ with no error
+estimate supplied here.
+
+\subsection{A crossing bound uniform in the genus}
+
+\begin{theorem}\label{thm:effective-budget}
+For $g\ge1$ integral put $m=6g-3$ and
+\[
+ W(g)=\left\lfloor 8\cdot3^m\big[(4g+m)m+14m+1\big]\,
+                    m^{(m-g+1)/2}\right\rfloor .
+\]
+Then
+\[
+\begin{aligned}
+ B(\infty,g)>1 &\ \Longleftrightarrow\ B(W(g),g)>1,\\
+ B(\infty,g)<\infty &\ \Longrightarrow\ B(W(g),g)=B(\infty,g).
+\end{aligned}
+\]
+In the first assertion the short witness may be a different knot.
+Both bounds concern a single diagram per witness, and
+$\log W(g)=\tfrac52g\log g+O(g)$.
+\end{theorem}
+
+\keyline{The system through one unit.}
+Fix a template of genus $1\le h\le g$ with $r\le6h-3$ strips and
+$v=r+1-2h$ smoothing vertices. Let $x$ give a unit. Using the strip
+operator in \emph{Counts}, \S3, write
+\[
+ \delta^{2h} V(X)=\sum_{\beta\in\{0,1\}^r}
+ Q_\beta(t)t^{\beta\cdot X},\qquad
+ \delta=-t^{1/2}-t^{-1/2}.
+\]
+Call $\beta$ a mask. In a term with $u$ through pairings and $s$
+closed circles, the power of $\delta$ is $2h+s-1-r+u$.
+Switch a maximal forest of size $p$ among those $u$ edges first
+from turnbacks to through pairings. Each forest edge merges circles,
+and each remaining change alters their count by at most one. Hence
+$v-u\le s\le v+u-2p$. The power lies between zero and
+$2(u-p)\le4h$ by the cycle rank of the graph. All exponent offsets
+therefore have modulus at most $2h$, including after subtracting
+$\delta^{2h}$ at mask zero.
+
+Collect by mask and offset. Impose every exponent coincidence at $x$
+among surviving terms. The equations have rows $\beta-\beta'$ and
+integral right sides of modulus at most $4g$ since $x$ is integral.
+They preserve unity on the parity grid. Join masks sharing an exponent
+at $x$. The zero mask survives since $Q_0=\delta^{2h+v-1-r}=1$ before
+subtraction and $h>0$. Its connected component $E$ satisfies
+\begin{equation}\label{eq:effective-masks}
+ \sum_{\beta\in E}Q_\beta(t)t^{\beta\cdot x}=\delta^{2h},
+ \qquad |E|\ge 2^h .
+\end{equation}
+Indeed all cancellations in this component are internal. At $t=i$ its
+sum before subtraction is $2^h$. For binary $u$ set $F(u)=V(x+2u)(i)$.
+The normalized Walsh coefficient of $F$ at $\beta$ is
+$w_\beta=2^{-h}Q_\beta(i)i^{\beta\cdot x}$. By the quadratic sign law
+of \emph{Counts}, \S4.1, the polar matrix $A_0$ is the representative
+interlacement matrix of rank $2h$, keeping all marked slots at zeros.
+Explicitly, $F$ takes signs and
+$F(u+y)F(u)=F(y)(-1)^{u^{\mathsf T}A_0y}$.
+Squaring the Walsh average and grouping pairs by difference $y$ gives
+\[
+ w_\beta^2
+  =2^{-r}\sum_{A_0y=0}(-1)^{\beta\cdot y}F(y)
+  \le 2^{-2h},
+\]
+since a nontrivial binary character averages to zero. Thus each
+uncorrected contribution has modulus at most one, proving
+\eqref{eq:effective-masks}. Each mask in $E$ is a sum of signed equation
+rows on a simple path from zero, of length less than $|E|$.
+
+\begin{lemma}[An index shared by all maximal minors]\label{lem:effective-index}
+Let $Z$ consist of $n\ge2^b$ distinct binary rows of rational rank
+$d$, where $0\le b\le g$. Fix $j-d$ integral rows completing their
+span to dimension $j\le m$. In a fixed injective projection of this
+space onto $j$ columns, choose $d$ rows of $Z$ maximizing the absolute
+completed determinant. Let $R$ be these rows followed by the completion,
+in the original columns. There is a positive integer $K$ dividing
+every $j$-column determinant of $R$ with
+\[
+                 n\,m^{b/2}/K\le8\cdot3^m .
+\]
+\end{lemma}
+\begin{proof}
+Write $z=c(z)R$ for $z\in Z$. The last $j-d$ entries of $c(z)$ vanish.
+Let $K$ be the order of the group generated by the $c(z)$ modulo
+$\Z^j$. For every nonsingular column section $R_J$ the same group
+embeds in $\Z^j R_J^{-1}/\Z^j$, of order $|\det R_J|$.
+Equivalently, at a prime $p$ put
+$L_p=\Z_p^j+\sum_{z\in Z}\Z_p c(z)$ over the $p$-adic integers.
+Smith normal form gives
+\[
+ p^{v_p(K)}=[L_p:\Z_p^j]\ \mid\
+ [\Z_p^j R_J^{-1}:\Z_p^j]=p^{v_p(\det R_J)} .
+\]
+Indeed extending the integral lattice inclusion to $\Z_p$ retains
+precisely the $p$-parts of its invariant factors. Zero minors impose
+no restriction. The case $d=0$ is immediate.
+
+Every square minor of the first $d$ coefficient columns has modulus
+at most one. Replace the corresponding basis rows in the maximizing
+determinant. Expanding the determinant ratio along the unchanged rows
+in basis coordinates gives the chosen minor up to sign. Multilinearity
+extends the estimate to the convex hull of the coefficient rows.
+
+For any integer $a\ge1$, the sums
+$\sum_{\nu=0}^{a-1}2^\nu c(z_\nu)$ give $n^a$ distinct points.
+Multiplying by $R$ recovers the binary digits in every original
+coordinate. In a largest residue class modulo integers, keep the first
+$d$ coordinates and center unit cubes at the resulting $N\ge n^a/K$
+points. Their interiors are disjoint. For a uniform random center $Y$
+put $T=\mathbb E[Y^{\mathsf T}Y]$, $L=2^a-1$. Then $Y/L$ belongs
+to the convex hull just considered. On any $\ell$ positions $I$,
+take $\ell$ independent copies restricted to $I$ as rows. Expanding
+the squared determinant and using independence gives
+$\ell!\det T_{I,I}\le L^{2\ell}$, since for each first permutation
+the signed sum over the second yields $\det T_{I,I}$.
+
+A uniform point $U$ of the union adds independent uniform cube noise
+to $Y$, so its second moment is $S=T+I_d/12$. The mean of
+$US^{-1}U^{\mathsf T}$ is $d$. Integrating the corresponding Gaussian
+over the union and applying Jensen gives
+$Ne^{-d/2}\le(2\pi)^{d/2}\sqrt{\det S}$. Expansion by principal minors
+now yields
+\[
+ N\le (2\pi e/12)^{d/2}
+ \left(\sum_{\ell=0}^d\binom d\ell
+             \frac{(12L^2)^\ell}{\ell!}\right)^{1/2}
+ \le (2\pi e/12)^{d/2}\exp(\sqrt{12d}\,L).
+\]
+For the last step use $\binom d\ell\le d^\ell/\ell!$ and bound a
+sum of squares by the square of the sum.
+
+For $m<64$, use $n\le 2^d$ by injective coordinate projection and
+$m^{b/2}\le64^{(m+3)/12}$. For $64\le m<256$ take $a=1$, so
+$n/K\le N$ and $m^{b/2}\le4\cdot2^{2m/3}$. Here
+$\sqrt{2\pi e/12}\exp(\sqrt{12}/8)2^{2/3}<3$.
+For $m\ge256$ take
+$a=\max(1,\lceil\log_2(\sqrt m/32)\rceil)$.
+Then $L\le\sqrt m/16$ and $N\le(3/2)^m$. Consequently
+\[
+ n\,m^{b/2}/K\le N n^{1-a}m^{b/2}
+       \le N64^b\le 8\cdot3^m ,
+\]
+using $b\le g=(m+3)/6$.
+\end{proof}
+
+\subsection{Keeping a witness nontrivial}
+
+\begin{lemma}\label{lem:effective-exclusions}
+On the coincidence space through a nontrivial unit, either the type is
+constant on the parity lattice or one can ensure nontriviality there
+by avoiding at most $13r$ proper affine hyperplanes.
+\end{lemma}
+\begin{proof}
+Reduce as in Section~\ref{sec:filling}. If no circle survives, the
+type is constant. Otherwise every remaining count varies. We need only
+injectivity of the knot peripheral group. Each piece retains a boundary
+at or toward the knot.
+
+For a Seifert fiber $p\mu+q\lambda$ with $p\ne0$, exclude the at most
+three integers with $|q-pn|<2$. Filling replaces a boundary by a cone
+of order at least two. A longitudinal crossing key instead caps one
+hole in a product, leaving at least two boundaries, as proved in
+Section~\ref{sec:filling}. In either case the fiber has infinite order.
+Map it to $1$ in additive $\Q$, solve the cone relations and use a
+remaining section variable for the boundary relation. Modulo the fiber
+the group is a free product of cone groups and a free group on all
+but one boundary. Each boundary has infinite order there. The omitted
+one is the inverse product, with a free generator occurring once or,
+in the disk case, at least two distinct cone factors in a cyclically
+reduced word. Thus every remaining boundary group injects, even for
+a disk with two cones of order two.
+
+On a hyperbolic piece choose simultaneous disjoint horocusps of
+systole $0.99$. To see this, normalize two distinct lifted centers to
+$\infty,0$ with shortest translations $T(z)=z+1$ and $z/(cz+1)$.
+If $0<|c|<1$, iterating $G\mapsto GTG^{-1}$ from the second parabolic
+takes a first column $(a,c)^{\mathsf T}$ to
+$(1-ac,-c^2)^{\mathsf T}$. The lower entry tends to zero by squaring,
+the upper stays bounded and tends to one. The other column becomes
+$(a^2,1+ac)^{\mathsf T}$. Distinct elements would converge to $T$,
+violating discreteness. Thus $|c|\ge1$. The systole-one horoballs
+have height one and diameter $1/|c|$ respectively, the latter by
+inversion at zero. Their interiors are disjoint, also for lifts of a
+single cusp. Shrinking removes tangencies.
+
+Exclude counts for which the slope has length at most $2\pi$.
+Two such counts satisfy
+$0.99|n-n'|\le |n-n'|\|\lambda\|\le4\pi$, giving at most thirteen
+integers. By \href{https://arxiv.org/pdf/math/0612138#page=2}{Futer,
+Kalfagianni and Purcell, Theorem~1.1 and the following paragraph},
+simultaneous filling on the specified cusps leaves a hyperbolic piece
+since a cusp remains open. Amalgamating the piece
+groups along the tree preserves the knot peripheral injection, even
+if some tori become redundant. This excludes a solid torus. Each
+forbidden value cuts out a proper hyperplane as claimed.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:effective-budget}]
+Start with any nontrivial unit at the budget. In its full system let
+$j$ be the rational row rank. Take $Z=E$, $n=|E|$, $b=h$ in
+Lemma~\ref{lem:effective-index}. An injective coordinate projection
+shows $j\ge d\ge h$. Complete the mask span by original equation rows
+and choose $j$ independent pivot columns. Use simple paths for the
+selected masks. The resulting equations
+\[
+ R X=A y+C z=u,\qquad D=|\det A|,\qquad
+ \|u\|_\infty\le4gn
+\]
+define the same affine space by rank and agreement at $x$. Here $y$
+denotes pivot variables and $z$ free variables.
+
+The common index $K$ divides $D$ and every entry of
+$\operatorname{adj}(A)C$ by column replacement. Therefore a step
+$2D/K$ in any free variable lifts to an even integral change of all
+pivots. Divisibility of the pivot determinant alone would give no such
+conclusion. The grid through $x$ spans the affine space. Assign each
+exclusion of Lemma~\ref{lem:effective-exclusions} to its last active
+free variable. With $\ell$ assignments at a variable, after earlier
+choices at most $\ell$ values are forbidden. Its prescribed residue has
+at least $\ell+1$ representatives of modulus at most $(\ell+1)D/K$.
+Thus we retain nontriviality with
+$\|z\|_1\le(r-j+13r)D/K\le14mD/K$, including the case of no free
+variables.
+
+Let $\sigma$ be the sign row of $y$ and write $C_i$ for column $i$ of $C$.
+For $E_A(v,t)=\det\left(\begin{smallmatrix}A&v\\ \sigma&t\end{smallmatrix}\right)$
+elimination gives
+\[
+ E_A(u,0)-\sum_i z_i E_A(C_i,\operatorname{sgn}z_i)
+       =-\det(A)\|X\|_1 .
+\]
+The first determinant has $j$ cofactors of order $j$ in its last-column
+expansion besides the zero term. Each costs at most $m^{j/2}$ by
+Hadamard. The other determinants have order $j+1\le r$ when present
+and entries of modulus at most one. Hence
+\[
+ \|X\|_1\le 4gj(n/K)m^{j/2}+(14m/K)m^{(j+1)/2}.
+\]
+Apply Lemma~\ref{lem:effective-index} to $n/K$ and use $1/K\le n/K$.
+Since $j-h\le5h-3\le m-g$, the last bound is at most
+$8\cdot3^m(4gm+14m)m^{(m-g+1)/2}$.
+The integral cost is at most $W(g)$, realized by erasing zero strips.
+Monotonicity proves the converse.
+
+\keyline{A minimum for each type.}
+If the population is finite, Corollary~\ref{cor:fill-rank} already
+forces constant type throughout each coincidence lattice, so the same
+construction works without exclusions. We give the stronger rank
+restriction at a selected minimum. Fix a nontrivial knot $K_0$, choose a
+template realizing $c_g(K_0)$ and within it maximize $\|x\|_2^2$ among
+minimum-cost tuples of that type. The columns with $|x_i|\ge2$ must
+be independent in the coincidence equations. Otherwise an integral
+kernel vector $w\ne0$ supported there gives the unit line $x+2nw$.
+Augment only its support at $x$, so initially every count varies.
+Finiteness forces complete reduction. Its first operation must be a
+split deletion or an annulus transfer. Thus opposite elementary twists
+give $x\pm2v$ of the same type with one or two entries of $v$ equal
+to $\pm1$ and the others zero, supported on those columns. Their
+costs average the minimum even at magnitude two, hence both attain it.
+Their squared norms average $\|x\|_2^2+4\|v\|_2^2$, a contradiction.
+
+For the resulting determinant estimate let $j$ now count these long
+columns and absorb the remaining coordinates at their fixed values.
+They cost at most $m$ and the right sides are bounded by $4g+m$.
+If $j=0$ we are done. Project $E$ to these columns, identifying equal
+vertices. The $n$ distinct projections satisfy $n\ge2^b$ for
+$b=\max(0,h-r+j)$ since at most $r-j$ bits were lost. Paths still
+telescope because all adjusted equations agree at the projected tuple.
+Complete by projected edge rows to rank $j$. The same sign border
+with no free columns gives
+\[
+ \|x\|_1\le m+j(4g+m)(n/K)m^{j/2}.
+\]
+The index lemma and $j-b\le r-h\le m-g$ give $W(g)$ again. The
+unknot costs zero. Finally $(m-g+1)/2=(5g-2)/2$ gives the logarithmic
+estimate.
+\end{proof}
+
+\keyline{Search size.}
+For the existence test one can enumerate $2^{O(g^2)}$ candidate
+diagrams. In each template try all systems of at most $m$ independent
+ternary rows with integral right sides of modulus at most $4g2^m$,
+all pivot choices and all divisors $K$ of $D\le m^{m/2}$. Take one
+parity solution when possible. Each free residue modulo $2D/K$ has
+$O(m)$ choices within radius $14mD/K$. Any such starting solution
+for the correct system and divisor yields a spanning grid. Retain
+integral tuples of the required parity and test cost, unity and nontriviality.
+This counts diagrams and gives no runtime estimate for recognition.
+
+If detection fails, let $g_*$ be the least diagram genus of a failure
+and $C_*$ the least crossing number of any failure. Then
+$C_*\le\min_{K\ne U,\,V_K=1} c_{g_*}(K)\le W(g_*)$. The two minima
+can involve different types. The argument gives no upper bound on
+$g_*$ and leaves a single isolated prime unit possible.

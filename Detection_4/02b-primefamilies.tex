@@ -1,0 +1,393 @@
+\section{Prime families and equality in the plane bound}\label{sec:primefamilies}
+
+A single strip can supply many independent parameters if two of its
+fillings are Jones units. We first give the conditional construction.
+We then examine when the determinant allows a plane template to have
+the largest possible dimension of cancellation.
+
+\subsection{Removing the fixed summands}
+
+Mark an antiparallel strip on a Jones unit $K_0$. Write $K_n$ for the
+result of adding $n$ full turns. By \emph{Counts}, \S3, choosing the
+sign of the index gives
+\[
+ V(K_n)=1+B(t)(t^{2n}-1).
+\]
+If $B\ne0$ all polynomials are distinct. A second unit forces $B=0$.
+A crossing circle bounding a disk in the knot complement is
+\emph{nugatory}. Its surgery takes place in a ball missing the knot,
+preserving even the oriented type.
+
+\begin{proposition}
+Given two unit indices at a nonnugatory strip, write $K_n=J\# Q_n$
+with a fixed oriented summand $J$ and residual Jones units $Q_n$.
+One can choose this decomposition so that the $Q_n$ for sufficiently
+large $|n|$ are pairwise distinct unoriented nontrivial primes.
+\end{proposition}
+\begin{proof}
+By \href{https://arxiv.org/pdf/2109.14049#page=3}{Kotelskiy, Lidman,
+Moore, Watson and Zibrowius, Theorem~1.4}, the $K_n$ on both tails
+together are pairwise distinct. Insert an inverse crossing pair if
+needed to mark a crossing. In the ball complementary to the variable
+braid remove local knots, replacing each isolated knotted subarc by
+a trivial arc. Each removal extracts the same oriented factor for all
+indices since the endpoint permutation is fixed. Ordinary genus at
+zero decreases, so the process terminates. The extracted sum $J$
+and residual knots $Q_n$ are units by span additivity and normalization
+at one. The residual circle is still nonnugatory, since oriented
+constancy would persist on adding back $J$. The same theorem gives
+eventual distinctness for $Q_n$.
+
+Draw the remaining tangle $T$ in a rectangle. Let $H$ pair the ends
+within rows and $D$ within columns. Move the braid along the closing
+arcs so $Q_n$ is the denominator closure (by $D$) of $T(n)$, where
+parentheses denote full twists of the top ends. The closing arcs run
+in opposite directions, excluding diagonal connectivity, and interior
+$D$ would give two components. Thus $T$ has connectivity $H$.
+
+A separating disk for the strings would leave trivial arcs in the two
+balls by local unknottedness, making $T$ rational. All double branched
+covers of $Q_n$ would then be gluings of solid tori. Their first
+homology has order $|V(Q_n)(-1)|=1$ by
+\href{https://friedl.app.uni-regensburg.de/papers/determinant-of-amphichiral-knots-june-30-2017.pdf#page=1}{Friedl, Miller and Powell, \S1(1)--(2)}.
+Such gluings give $S^3$, forcing all unknots by the
+\href{https://arxiv.org/pdf/2002.00564#page=29}{branched covering
+form of the Smith theorem, Sakuma, Theorem~4.8}.
+Consequently $T$ is prime and $M=\Sigma_2(B^3,T)$ is irreducible with
+incompressible torus boundary by
+\href{https://msp.org/pjm/1982/100-2/pjm-v100-n2-p02-s.pdf#page=3}{Bleiler, Lemma~1.2}.
+
+The standard small circles about the left column and top row lift to
+slopes $\alpha,\lambda$ of distance one in the pillowcase model.
+A full twist lifts to two parallel twists of the same sign. Hence
+the filling slopes are $\alpha+2n\lambda$ in consistent markings.
+Two distinct ones have distance at least two. Composite branch knots
+give reducible covers by connected sum and the Smith theorem. Thus
+\href{https://doi.org/10.1016/0040-9383(95)00016-X}{Gordon and Luecke,
+\emph{Reducible manifolds and Dehn surgery}} allow at most one
+composite $Q_n$. Eventual distinctness also excludes the unknot on
+sufficiently distant tails.
+\end{proof}
+
+\subsection{Nested horizontal sums}
+
+Fix a diagram of this $T$ with $C$ crossings and let $b$ be the diagram
+genus of the denominator closure of $T(1)$. Each nonempty top twist
+forces smoothed connectivity $H$. Increasing its absolute length by
+two crossings adds two smoothing circles, independently of sign.
+Thus $b$ works for all nonzero indices and is positive by eventual
+nontriviality. No comparison with the diagram genus before extraction
+is required.
+
+\begin{theorem}\label{thm:nested-primes}
+Under the preceding two-index and nonnugatoriness hypotheses there
+is an integer $n_0\ge1$ such that for $k\ge2$, $R\ge n_0$ and
+$L=R-n_0+1$,
+\[
+ P\big(kC+2(2k-1)R,kb\big)
+ \ \ge\ R^{k-1}L^{k-2}\binom{L+1}{2}.
+\]
+In particular $\rho\ge 2/b$.
+\end{theorem}
+\begin{proof}
+Write the bracket of $T$ as $xH+yD$, absorbing the fixed writhe
+correction. Closing by $D$ gives $x+\delta y=1$. The constant
+coefficient in the strip expansion comes from the turnback projector,
+so $(\delta x+y)/\delta=1$. Since $\delta^2\ne1$ in the function field,
+$x=1$ and $y=0$. Undoing normalization and twisting gives a signed
+monomial times $H$, since twists on $H$ are curls.
+
+Write $+$ for joining neighboring columns by straight horizontal arcs.
+Form
+\[
+ X_k=T(n_k),\qquad
+ X_i=\big(T(n_i)+X_{i+1}\big)(p_i)
+ \quad(k-1\ge i\ge2).
+\]
+Close the row $T(n_1),X_2,D(m)$ cyclically, joining corresponding
+ends without crossings. Here $D(m)$ is a vertical braid of $m$ full
+turns. Take $n_i\in[n_0,R]$ and $p_i,m\in[1,R]$ independently.
+Inductively every $X_i$ has connectivity $H$ and skein a monomial
+times $H$. The closure is a knot, and skein substitution leaves a
+capped braid representing the unknot. The resulting Jones monomial
+is one by the value and derivative at one.
+
+Orient each upper string forward and lower string backward. All
+insertions are antiparallel. With internal and final twists omitted,
+the diagram is a connected sum of the leaf denominator closures.
+Each internal twist adds $2p_i-1$ bigon circles and closes the old
+smoothed upper arc into one further circle, retaining pairing $H$.
+The last braid adds $2m-1$ bigon circles and changes one outer circle
+to two. Hence genus stays $kb$, with crossing cost
+$kC+2(\sum n_i+\sum p_i+m)$.
+
+\keyline{The covering pieces.}
+Each sum has a three-slot connecting region, using the exterior ball
+as the third slot. Its double branched cover is the product of a
+circle and a pair of pants. Indeed run the three boxes around an
+untwisted solid torus. Its exterior lifts to two solid tori by even
+linking. Each gap lifts to an annulus times an interval, joining
+the two exterior lifts along longitudinal annuli. Orient the circle
+fibers oppositely on the sheets to extend across these annuli.
+The base consists of two disks joined by three bands with one boundary
+per box, hence is a pair of pants, over which the bundle is trivial.
+A transverse gap circle slides along a straight corridor onto the
+small left-column circle, also at the combined rectangle. This fixes
+the fiber marking $\alpha$ before collar twists. Adjacent product
+fibers therefore have distance $2p_i$ after twisting.
+
+At the root filling $D(m)$ gives an annulus base with one cone of
+order $2m$, by distance from the fiber. The products and this root
+are irreducible by
+\href{https://pi.math.cornell.edu/~hatcher/3M/3M.pdf#page=19}{Hatcher,
+Proposition~1.12}, with incompressible boundary since none is a solid
+torus. At each leaf glue $M$ with parent fiber $\alpha+2n_i\lambda$
+in identical upright charts. Gluing preserves irreducibility and
+incompressibility. The resulting cover contains incompressible tori,
+excluding the unknot, and irreducibility excludes composite knots.
+
+At the exposed boundary of $M$ avoid the incident Seifert fiber slope
+if present by choosing $n_0$ large. Uniqueness follows from
+\href{https://pi.math.cornell.edu/~hatcher/3M/3M.pdf#page=21}{Hatcher,
+Lemma~1.15}. Incompressibility and JSJ minimality exclude solid tori
+and product collars. The twisted interval bundle over the Klein bottle
+cannot embed in the integral homology sphere covering $Q_0$, since
+a closed one-sided surface meets some loop oddly. Thus all added tori
+together with the internal JSJ tori of the leaves give the JSJ
+decomposition by
+\href{https://arxiv.org/pdf/1205.0202#page=10}{Aschenbrenner, Friedl
+and Wilton, Theorem~1.7 and Proposition~1.9}.
+
+\keyline{Recovering the indices.}
+If $M$ has $v$ vertices, the bridges cutting off exactly $v$ vertices
+identify the copies of $M$. Internal leaf cuts detach fewer, while
+each side of an internal path cut contains a leaf and an extra vertex.
+The total $kv+k-1$ exceeds $2v$. Collapse the copies to leaves.
+The unique degree-two vertex roots the internal path, so only the
+terminal two leaves can interchange. The root group modulo its center
+is $\Z*(\Z/2m\Z)$ by the Seifert presentation, since this free product
+is centerless. Maximum torsion order recovers $2m$. Fiber distances
+recover the $p_i$.
+
+An unoriented knot isotopy induces an orientation-preserving map of
+covers. On identified leaf copies it preserves the rational homology
+kernel line of the boundary, which exists by Mayer--Vietoris for the
+homology sphere filling. The boundary matrix therefore equals a twist
+power up to sign. Squaring would extend a nontrivial boundary twist
+if the power were nonzero, impossible by
+\href{https://arxiv.org/pdf/math/0604358#page=2}{McCullough,
+Corollary~0.3}. Thus the action is $\pm I$ and the parent slopes
+recover the $n_i$. Sorting the final two indices gives the count,
+including $k=2$.
+
+Take $k=\lfloor g/b\rfloor$ and $R=\lfloor(N-kC)/(4k-2)\rfloor$.
+When $g\to\infty$ and $g=o(\log N)$, both $\log R$ and $\log L$
+are asymptotic to $\log N$. The bound is at least $R^{k-1}L^k/2$,
+giving $\log P(N,g)\ge(2/b-o(1))g\log N$. Apply
+Theorem~\ref{thm:fill-growth}.
+\end{proof}
+
+\keyline{Signed parameters.}
+The following proposed refinement is separate from the positive count.
+Allow absolute values from $1$ to $R$, keeping $L'=2R-1$ leaf
+choices after avoiding at most one slope. The same budget gives
+$(2R)^{k-1}(L')^{k-2}\binom{L'+1}{2}$ choices. Indeed the leaf
+argument recovers signs too. Proceed up the path after sorting the
+terminal pair. Each determined child branch before its outer collar
+is now identical in marked charts. It has one incompressible boundary
+torus and embeds in the assembled homology sphere. The same boundary
+argument forces $\pm I$, recovering signed $p_i$ from the parent
+fiber in this chart.
+
+At the root the torsion order gives only $2|m|$. Write $f$ for the
+fiber and $d_0,d_1,d_2$ for oriented section boundaries summing to
+zero, with slot zero filled. Choose marked transverse child slopes,
+oriented as $e_i=d_i+q_i f$ for $i=1,2$. These can be taken from
+the row markings, at distance one from the fiber even after the
+collar twist. The $q_i$ are fixed once the child data agree.
+The filling kills $f+2m(af+\eta d_0)$ with fixed $a$ and $\eta=\pm1$.
+In rational homology $f$ survives and
+\[
+ e_1+e_2=\left(q_1+q_2+\frac a\eta+\frac1{2m\eta}\right)f .
+\]
+A comparison sending $f$ to $\epsilon f$ sends each $e_i$ to
+$\epsilon e_{\sigma(i)}$ by child rigidity and oriented intersection,
+even for a swap at $k=2$. Thus the coefficient recovers signed $m$.
+
+The satellite of \emph{Counts}, \S7 supplies such a strip if a
+nontrivial knot has reduced zero-framed third color one. An isolated
+ordinary unit alone supplies no such implication.
+
+\subsection{Exact equations at the plane determinant bound}
+
+In a plane template the smoothing circles cap off on their unused
+sides by disjoint disks. Let $G$ be its bridgeless graph, $h$ its
+genus and $n=2h$. Take any rational cancellation space $T$ through
+a prescribed-parity solution $x$ as in \emph{Counts}, \S3.
+
+\begin{proposition}\label{prop:plane-exact}
+The codimension $j$ of $T$ is at least $n$. At equality its equations
+are precisely
+\[
+ \sum_{e\in C_i}X_e=y_i\qquad(1\le i\le n)
+\]
+for disjoint nonempty classes, with $h$ values $+1$ and $h$ values
+$-1$. Remaining edges are free. Every transversal of the classes
+is a dual spanning tree.
+\end{proposition}
+\begin{proof}
+For an integral fundamental cycle matrix $Z$ of $G$ put
+$M(X)=Z\operatorname{diag}(X)Z^\top$. By \emph{Counts}, \S5,
+$\det M$ is the tree polynomial of the plane dual, since complementary
+primal trees correspond to dual trees. The state calculation uses
+only the plane disks, allowing cuts. Interpolation from the prescribed
+grid gives $\det M=(-1)^h$ throughout $T$. Setting the nonpivots of
+any equation basis to zero leaves at most $j$ entries supporting a
+dual tree. Hence $j\ge n$, and at equality the support is a tree $B$.
+
+At rational $Y\in T$ set $t=-s$, $t^{1/2}=\mathrm i s^{1/2}$ and
+$Q=\delta^2=2-s-s^{-1}$. Close the operators
+$s^{Y_e}I+(1-s^{Y_e})f/\delta$ of \emph{Counts}, \S3.
+The result is one over a field of fractional powers. Indeed each
+cleared term of slope $b$ at $x$ acquires the factor
+$s^{b\cdot(Y-x)}$, common to its cancellation group. This formal
+evaluation needs no diagram at fractional totals.
+
+At the tree point $y$, through bands outside $B$ form a primal tree.
+Choosing another $a$ through bands gives $a+1$ boundary circles,
+hence net loop factor $\delta^{2a-n}$ including turnback denominators.
+Summing yields
+\[
+ \prod_{i\in B}\big[1+(1-s-s^{-1})s^{y_i}\big]=Q^h .
+\]
+Put $s=z^m$ to clear denominators. At a primitive $m$th root the
+right side vanishes to order $n$. Each vanishing factor has derivative
+$-my_i/z\ne0$ there. All factors must vanish, forcing integral $y_i$.
+Their spans in $s$ sum to $n$ and each is at least one, with equality
+only for $\pm1$. The factors are then $s^{\pm1}(1-s^{\pm1})$.
+Comparing lowest powers gives $h$ of each sign.
+
+Vary just one nonpivot $e$ by $u$, writing the tree entries
+$y_i+c_i u$. For $c_i\ne0$, setting $u=-y_i/c_i$ exchanges $i$ for
+$e$ in a tree support. The same calculation gives $u,c_i=\pm1$.
+A second changing entry would become zero or $\pm2$, impossible.
+On the dual tree path $P$ between the ends of $e$, the exchanged
+$i$ occurs. Dropping each possible edge of the fundamental cycle
+gives the determinant up to a fixed nonzero factor as
+\[
+ y_i+c_i u+u+u(y_i+c_i u)\sum_{k\in P\setminus\{i\}}1/y_k .
+\]
+The quadratic term forces the sum to vanish, then $c_i=-1$.
+If no entry changes, the same expansion gives $\sum_{k\in P}1/y_k=0$.
+This proves the class equations. Each transversal is itself a pivot
+set, so all path tests apply in every such basis.
+\end{proof}
+
+\subsection{When equality lowers the diagram genus}
+
+\begin{proposition}
+Suppose $h\ge2$ and $j=2h$. Every prescribed-parity point admits
+a diagram of genus at most $h-1$ without extra crossings if $G$ is
+cubic with at most one independent two-edge transfer, or has one
+degree-four vertex and all others cubic with no two-edge cut.
+\end{proposition}
+\begin{proof}
+Write $\Lambda=\operatorname{dir}(T)\cap\Z^r$, $L=\Lambda\bmod2$.
+The equations parametrize the integral lattice freely off a transversal.
+Thus $\bar x+L$ specifies odd sums on the classes. Choose representative
+columns of $\bar Z$ equal to the unit vectors by using the complementary
+tree. Then $S=\bar ZL$ is isotropic for the binary dot product.
+Indeed at a transversal point $y$ we have $M(y)\equiv I\bmod2$.
+For $u,w\in\Lambda$ the mixed derivative of $\log|\det M|$ gives
+\[
+ 0=\operatorname{tr}(M(y)^{-1}M(u)M(y)^{-1}M(w))
+ \equiv (\bar Z\bar u)^\top(\bar Z\bar w)\pmod2 ,
+\]
+since the inverse is integral and binary scalars equal their squares.
+
+Free columns belong to $S$. A class $i$ column is $e_i+s$ with
+$s\in S$ by exchange, and $s_i=0$ by transversal independence.
+Every $s$ has even weight, so the sum of the rows indicates precisely
+the class edges. Decompose this cycle into edge-disjoint simple circuits.
+Every circuit has a representative since representatives determine
+cycles. Between two representatives choose the arc avoiding any
+degree-four turn. At each cubic turn the incident circuit columns
+sum to a free column by conservation. Hence $e_i+e_j\in S$ for any
+two representatives on the circuit, excluding triples by isotropy.
+
+The circuit is the sum of its representatives' rows. It contains
+their whole classes, since $s_i=0$ and for paired representatives
+$s_i=s_j$ by orthogonality. Thus each circuit has two classes by
+cut parity of $\bar x$ (\emph{Counts}, \S3). Draw an arrow between
+pairs when some column of the first has correction $s$ nonzero on
+the second. A shortest directed cycle has no chords. Exchanging the
+witnessing representatives simultaneously and expanding on unchanged
+columns leaves identity plus a cyclic permutation, singular over
+$\F_2$. Hence there is a sink pair.
+
+Its classes have identical columns within each class. Repeated columns
+give two-edge cuts by cycle--cut duality. The hypotheses allow at
+most one repetition. This would give a triangle whose two repeated
+columns at their shared cubic vertex force the third column zero,
+contradicting bridgelessness. Thus the circuit is a digon. At a cubic
+endpoint the free third column $e_i+e_j$ records a dual path of just
+these two edges. The free path test forces opposite singleton totals.
+
+One side of the digon is empty, since each occupied side needs two
+extra incidences by bridgelessness and there are at most three.
+After reducing strips the two singleton crossings bound an empty
+bigon. The parallel directed smoothing arcs at each trace make this
+bigon coherently oriented. Opposite signs put one strand over twice,
+so Reidemeister II removes both crossings with unchanged smoothing
+circle count. Earlier strip cancellations cannot increase genus since
+each loses at most two circles. This proves the reduction.
+\end{proof}
+
+\keyline{Counting scope.}
+For minimum-codimension spaces let $D=6h-3-r$ and excess
+$e=j-2h+D$ as in \emph{Counts}, \S4. In plane templates $e=0$
+forces $D=0$, and $e=1,D=1$ gives the single exceptional vertex.
+In these two strata either genus drops as above or there are respectively
+two independent transfers or one. Each transfer is tangent by the
+interpolation and minimality argument of \emph{Counts}, \S5. Independent
+pairs form a forest on strip indices. Transfer from leaves to parents,
+fixing the removed totals to their parities in $\{0,1\}$. Remaining
+magnitudes are at most $3N+2$. Projection then costs at most
+$(6N+5)^{4h-5}$ per space. Using the space estimate of \emph{Counts},
+\S4, and counting genus reductions once through $B(N,g-1)$ by \S6
+(with the linear genus-one bound), these strata through $g\ge2$
+contribute at most
+\[
+ 2^{(33/16)g^2+O(g\log(g+1))}N^{4g-5}\qquad(N\ge2^{15g}).
+\]
+
+\keyline{The next cubic case.}
+Suppose $h\ge2$, $G$ cubic without a two-edge cut and $j=n+1$.
+A minimum support in $\bar x+L$ has size $n$ or $n+1$ by determinant
+rank and binary pivots. In the former case it is a dual tree.
+In the latter the pivot right side is all ones and no column can
+replace two pivot ones. Thus there are $n+1$ odd classes and free
+edges. Every transversal $B$ contains an odd number of dual trees
+by determinant parity, hence is connected and unicyclic with odd
+cycle $C$. We claim some cycle edge has nonsingleton class.
+
+Write $Z_B$ for the binary representative columns, $M_B=Z_B Z_B^\top$.
+The mixed trace argument at a lattice lift now gives isotropy of $S$
+for $M_B^{-1}$. The representative Gram matrix is
+$Z_B^\top M_B^{-1}Z_B=I+dd^\top$ with $d=1_C$, since it projects
+along $d$ onto $d^\perp$. Free columns have self-pairing zero and
+exchange preserves self-pairing in this fixed form.
+
+Suppose all cycle classes are singleton. The dual is a simple plane
+triangulation. In a face meeting $C$ in just one edge the other two
+columns have equal self-pairing by conservation. Both are free or
+both are in one off-cycle class, since distinct classes would allow
+a transversal with two cycles. Hence the cycle column belongs to $S$,
+possible for at most one cycle edge by the Gram matrix. A triangular
+cycle has a populated side since $n+1>3$, giving three such edges.
+On a longer odd cycle each side must pair adjacent edges in facial
+triangles except for the same single exceptional edge. The remaining
+even path has a unique pairing, forcing the same triangle on both
+sides, impossible. This proves the claim. Exchanging a cycle edge
+can change $M_B$, so this restriction gives no global improvement
+of the exponent $4g-4$.

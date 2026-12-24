@@ -1,0 +1,364 @@
+\section{Twist rank and growth at fixed genus}\label{sec:filling}
+
+The dimension of a cancellation space can overcount the independent ways
+to vary a knot. We first compute the exponent for an arbitrary affine
+family of twists. We then apply the result to Jones units and show how
+to draw the prime factors of all the knots under consideration with a
+common bound on diagram genus.
+
+\subsection{Reduction in full twists}
+
+Fix a template with signed strip totals $x=(x_1,\ldots,x_r)$. Let $F$ be
+the intersection of a rational affine space with the prescribed parity
+lattice, with $x^0\in F$. Count unoriented types, distinguishing mirrors,
+and write $A_F(N)$ for their number on $\|x\|_1\le N$. At the diagram
+for $x^0$ mark disjoint disks across the antiparallel strands. Each
+disk meets the knot $K$ twice with opposite signs. Its boundary $C_i$
+is a crossing circle. The $C_i$ form an unlink, and all pairwise linking
+numbers in the augmented link vanish. In preferred meridian--longitude
+bases the filling slopes are
+\[
+ \mu_i+u_i\lambda_i,\qquad u_i=\epsilon_i(x_i-x_i^0)/2,\qquad
+ \epsilon_i\in\{1,-1\}.
+\]
+Indeed twisting the exterior of the unknot $C_i$ along its disk adds
+one longitude to the meridian per full turn, with sign determined by
+handedness. See \href{https://arxiv.org/pdf/0709.2919#page=10}{Purcell,
+p.~10}. The argument applies equally to a knot with such disks given
+directly and affine integral surgery counts.
+
+Recompute the exterior after each of the following operations.
+\begin{enumerate}
+\item Perform any constant filling. Its disk twist is supported in a
+ball disjoint from the other disks. Discard any split part away from
+$K$, since the surgeries there on a split unlink return $S^3$.
+\item In the nonsplit exterior consider two crossing tori on one
+Seifert piece of the JSJ decomposition with both fiber slopes
+longitudinal. Lift a simple base arc joining them and avoiding the cone
+points. A twist about the resulting annulus induces opposite unit
+shears at its ends and fixes the other boundaries. Indeed the boundary
+twists are inverse in the induced boundary orientations, and reversing
+either oriented component changes both basis vectors together.
+In surgery coordinates the change is $(u_i,u_j)\mapsto(u_i+1,u_j-1)$
+up to reversing the twist. Set one count to zero this way and delete
+its circle by meridional filling. Use the original link with that
+circle deleted and the updated count at the other circle. This retains
+the original remaining disks.
+\end{enumerate}
+These moves preserve the filled knot since they respect ambient
+orientation and the knot meridian. Each removes a circle. Every final
+count $n_j$ is a sum of surgery counts on a block $B_j$, with the
+blocks disjoint. In particular
+\begin{equation}\label{eq:fill-blocks}
+ 2\big(n_j(x)-n_j(y)\big)=
+ \sum_{i\in B_j}\epsilon_i(x_i-y_i).
+\end{equation}
+This difference formula persists under further reductions on affine
+slices. Define $d(F)$ as the dimension of the affine hull of $n(F)$
+over $\Q$. Rank zero leaves no circle and gives just one type.
+
+\begin{theorem}[Multiplicity for a fixed reduced link]\label{thm:fill-mult}
+If circles remain, there are constants $T,M$ depending on the reduced
+link with its markings such that among all tuples with $|n_j|\ge T$
+for every $j$, at most $M$ tuples give any one knot type. These
+\emph{long} fillings are nontrivial and either all prime or all composite.
+The assertion includes tuples outside the affine image.
+\end{theorem}
+
+\subsection{The pieces after filling}
+
+\begin{proof}[Proof of Theorem~\ref{thm:fill-mult}]
+The nonsplit exterior is irreducible with incompressible boundary.
+Linking excludes a Hopf exterior. The JSJ graph is a tree since each
+torus separates in $S^3$. Root it at the knot boundary. The pieces have
+finite-volume hyperbolic interiors or unique Seifert fibrations with
+planar base and at least three boundary circles and cone points counted
+together. Solid tori and torus products are excluded by incompressibility
+and minimality. Adjacent Seifert fibers are transverse.
+
+For the peripheral assertions use
+\href{https://arxiv.org/pdf/math/0506523#page=6}{Budney, Proposition~2.4},
+\href{https://arxiv.org/pdf/math/0506523#page=10}{Proposition~3.3,
+Corollary~3.4} and
+\href{https://arxiv.org/pdf/math/0506523#page=12}{Propositions~3.7--3.8}.
+Untwisted re-embedding as a link exterior preserves external slopes,
+in particular the meridian at an actual link boundary. To recover the
+longitude there, reattach all other complementary regions. Each is a
+solid torus or knot exterior with first homology generated from its
+boundary and kernel the external slope. Thus reattachment quotients
+the piece homology by the other external slopes. The kernel from the
+chosen boundary into this quotient is precisely its preferred longitude.
+
+The non-keychain Seifert links have fiber slopes with both coordinates
+nonzero. In a keychain the keys are parallel product cores in the solid
+torus exterior of the central component. The fiber is the central
+meridian and a preferred longitude on each key. A crossing key therefore
+has only internal tori for its other boundaries. Indeed its fiber
+vanishes in the homology of the whole exterior by zero linking, excluding
+an actual central meridian. A second crossing key permits reduction.
+A knot key would cobound a vertical annulus, extended to the two cores,
+with the crossing circle away from all other components. Sliding along
+it would give a zero-framed parallel of one component of an unlink,
+again an unlink, contrary to nonsplitting.
+
+On each hyperbolic piece the simultaneous normalized length $L$ satisfies
+$L^{-2}=\sum_i L_i^{-2}\to0$ over filled cusps, since each normalized
+slope length $L_i$ diverges. The piece has positive systole. By
+\href{https://arxiv.org/pdf/1907.13502#page=49}{Futer, Purcell and
+Schleimer, Theorem~7.28 and the proof of Theorem~7.29}, for sufficiently
+long fillings the piece stays hyperbolic and the filling cores are
+isotopic as a link to the set of the shortest $k$ geodesics, where $k$
+cusps were filled.
+
+At a Seifert boundary with fiber $p\mu_i+q\lambda_i$, $p\ne0$, extension
+over the filling solid torus gives a cone of order $|q-pn_i|$, the
+intersection number with its meridian in absolute value. All new orders
+eventually exceed two. A boundary remains toward the knot, and replacing
+boundary circles by cones preserves their combined count. The orbifold
+Euler characteristic stays negative, including for a disk with two
+cones. Hence the piece has incompressible boundary and unique fibration.
+
+At a crossing key, filling caps a boundary of a planar product by an
+ordinary fibered solid torus. Write $f$ for the fiber and $s_0,\dots,s_b$
+for oriented boundaries of one section before filling, with $s_0$ at
+the key. The filling kills $s_0+(a+\eta n_i)f$ for fixed $a\in\Z$,
+$\eta=\pm1$. Since the section boundaries sum to zero, afterwards
+\begin{equation}\label{eq:fill-section}
+ \sum_{j=1}^b s_j=(a+\eta n_i)f.
+\end{equation}
+Here $b\ge2$. For $b\ge3$ the piece survives. For $b=2$ it becomes
+$T^2\times I$, transporting $f$ to $f$ and $s_1$ to
+$-s_2+(a+\eta n_i)f$. Thus its contribution to the gluing is a fixed
+transport and a power of a primitive fiber twist.
+
+\keyline{Recovering a chain of products.}
+Every disappearing piece has two internal neighbors. Contract each
+maximal chain of such pieces and identify its slope spaces using the
+fixed parts of all transports, including the original gluings. In the
+resulting common coordinates the variable map from right to left is
+\[
+ W=T_{f_1}^{m_1}\cdots T_{f_\ell}^{m_\ell},
+ \qquad m_j=\pm n_{i_j}.
+\]
+Here $T_f$ denotes a primitive twist about the rational line $f$.
+Conjugating through a fixed transport moves its line and possibly
+reverses its sign. Consecutive fiber lines are distinct by original
+JSJ minimality, since each product identifies its own two fibers.
+Include the left and right endpoint fibers $f_0,f_{\ell+1}$ when
+Seifert, choosing any rational line transverse to its neighbor at a
+hyperbolic endpoint.
+
+In $\mathbb{RP}^1$ take small closed interval neighborhoods $I_j$ of
+$f_j$ with consecutive ones disjoint. For $0\le j\le\ell$ use an
+integral basis sending $f_j$ to infinity, so $T_{f_j}$ translates by
+a unit. Shrink $I_{j+1}$ to width less than one in this chart. Its
+distinct integral translates are disjoint. For $1\le j\le\ell$ all
+sufficiently large absolute powers send $I_{j+1}$ into $I_j$, uniformly
+in both signs. Consequently $Wf_{\ell+1}\in I_1$ for a nonempty chain.
+Its orbit under $T_{f_0}^{\Z}$ meets $I_1$ just once. The unique
+translate of $I_2$ containing that point determines $m_1$. Invert this
+twist and repeat to recover every exponent. Only consecutive lines
+need differ.
+
+In particular the new Seifert adjacencies have transverse fibers,
+and direct edges retain transversality. The remaining irreducible
+nonproduct pieces with incompressible boundaries therefore give the
+filled JSJ decomposition by the criterion in
+\href{https://arxiv.org/pdf/1707.00457#page=11}{Lackenby, proof of
+Theorem~6.1}. The root survives, so the knot has incompressible
+boundary and is nontrivial. By
+\href{https://arxiv.org/pdf/math/0506523#page=20}{Budney, Theorem~4.18
+and Corollary~4.19}, it is composite exactly for a Seifert root with
+meridional fiber. Root geometry and any root fiber slope at the knot
+boundary are unchanged in this test.
+
+\keyline{Comparing fillings.}
+For each long tuple giving one type choose an orientation-preserving
+map to a reference exterior. Partition by the induced tree
+identifications, of which there are boundedly many. Within each class
+compare to one of its members, so every surviving vertex and incident
+boundary is labeled identically on both sides.
+
+On a hyperbolic vertex Mostow--Prasad rigidity gives an isometry with
+the same peripheral actions. Indeed homotopy gives conjugacy on cusp
+groups, which are abelian and self-normalizing as full stabilizers of
+their parabolic points. The isometry respects the shortest core set
+of the prescribed size. Drilling recovers a self-homeomorphism of the
+original piece carrying the filling slopes to the reference slopes.
+Its peripheral actions, including cusp permutations, lie in a fixed
+finite set by rigidity on that piece. Partition by these actions, also
+on untouched hyperbolic vertices. Within a subclass the hyperbolic
+counts agree and pairwise comparisons act trivially on remaining
+hyperbolic boundary homologies. On Seifert pieces the cone orders are
+intrinsic as a multiset. Partition further by their assignments to
+filled cusps and the at most two counts per assigned nonconstant
+absolute linear order.
+
+At a labeled Seifert endpoint the comparison has determinant one on
+boundary homology and preserves the primitive fiber line, so projectively
+it is a fiber twist power. At a hyperbolic endpoint the action is
+trivial. Thus compatibility of the two gluing maps identifies
+$Wf_{\ell+1}$ modulo the left twist, since the right action fixes
+$f_{\ell+1}$. The chain argument recovers all absorbed counts.
+
+All gluings now agree on homology. A comparison along a Seifert--Seifert
+edge preserves two transverse primitive lines, hence acts by $\pm I$
+by integrality and determinant one. A hyperbolic neighbor fixes the
+action outright. Every surviving product that carried a crossing key
+has only internal boundaries. Their signs agree because the common
+fiber has infinite order in this product. Comparing
+\eqref{eq:fill-section} recovers its count. Each subclass thus contains
+at most one tuple, and the total number of subclasses is bounded in
+terms of the initial reduced link.
+\end{proof}
+
+\subsection{Counting families and exhausting the genus}
+
+\begin{corollary}\label{cor:fill-rank}
+We have $A_F(N)=\Theta_F(N^{d(F)})$. In particular the rank is
+independent of reduction order. The prime outputs are finite or have
+count $\Theta_F(N^p)$ for a positive integer $p\le d(F)$.
+\end{corollary}
+\begin{proof}
+Project the affine image injectively onto $d=d(F)$ independent
+coordinates. Each ranges over at most $N+1$ integers by
+\eqref{eq:fill-blocks}. For $d>0$ take $d$ lattice directions with
+independent images. A box of side $c_FN$ in their coefficients about
+$x^0$ fits the cutoff for small $c_F>0$ and large $N$. Every remaining
+coordinate is nonconstant on their affine span, so fixing it to any
+of finitely many short values costs at most $O_F(N^{d-1})$ points.
+Apply Theorem~\ref{thm:fill-mult} to the rest.
+
+Record rank $d$ if long outputs are prime. On each nonempty short slice
+$n_i=c$ reduce again, starting from the current link. The next image
+factors through the previous one with a nonconstant coordinate fixed,
+so rank drops. This finite recursion gives the largest recorded positive
+rank as $p$. If none occurs, only constant leaves can contribute primes.
+\end{proof}
+
+Write $B(N,h)$ for the Jones units admitting a single diagram with at
+most $N$ crossings and diagram genus at most $h$, counted by type and
+including the unknot. Let $P(N,h)$ count its nontrivial prime types.
+
+\begin{theorem}\label{thm:fill-growth}
+For each integer $h\ge1$ there is an integer $d_h\ge0$ with
+\[
+ B(N,h)=\Theta_h(N^{d_h}),\qquad
+ B(N,h)\le 2^{O(h^2)}(N+1)^{d_h}.
+\]
+The second estimate is uniform. Moreover
+\[
+ \lim_{\substack{g\to\infty\\g=o(\log N)}}\frac{\log B(N,g)}{g\log N}
+ =\lim_{h\to\infty}\frac{d_h}{h}
+ =\sup_{h\ge1}\frac{d_h}{h}=:\rho\le4 .
+\]
+\end{theorem}
+\begin{proof}
+Use \href{https://github.com/crypsis3301/Jones-Vassiliev-Polynomial/blob/a6bda07394ab30e386011d409861e4bd8871be66/Detection_3/jones-unit-counts.tex#L273-L346}{\emph{Counting knots with Jones polynomial one}, \S3}.
+There are $2^{O(h\log(h+1))}$ templates through genus $h$, each
+with $r\le6h-3$ strips and $O(h2^r)$ monomials in the cleared
+difference from unity. Group by identical affine exponents on the
+current space. If a group has nonzero sum, every solution merges it
+with another group. Branch over those equalities, dropping dimension
+each time. After at most $r$ steps this covers all solutions by
+$2^{O(h^2)}$ cancellation spaces meeting the grid. Every grid point
+there gives unity. Keeping a cancelling pair at zero costs at most
+$2r$ extra crossings and preserves genus by duplication of interlacement
+rows and columns. Conversely each original witness has $\|x\|_1\le N$.
+Take $d_h$ maximal among the resulting ranks, including the constant
+unknot. Projection proves the uniform bound, and a maximizing family
+with cutoff $N-2r$ proves the fixed-genus lower bound. The
+\href{https://github.com/crypsis3301/Jones-Vassiliev-Polynomial/blob/a6bda07394ab30e386011d409861e4bd8871be66/Detection_3/jones-unit-counts.tex#L976-L1029}{estimate of \S6}
+gives $d_h\le4h-4$ for $h\ge2$.
+
+Choose an orientation per input type and form ordered connected sums.
+Diagram costs add and unity persists. By
+\href{https://github.com/crypsis3301/Jones-Vassiliev-Polynomial/blob/a6bda07394ab30e386011d409861e4bd8871be66/Detection_3/jones-unit-counts.tex#L183-L190}{oriented prime decomposition and ordinary genus additivity, \S2},
+each output has at most two orientations and at most $hk$ prime factors
+with multiplicity. Assigning temporarily labeled factors to $k$ boxes
+determines the inputs, allowing empty boxes. Thus
+\[
+ B(kn,kh)\ge B(n,h)^k/(2k^{hk}).
+\]
+Two boxes of genera $h,h'$ likewise give
+$B(2n,h+h')\ge B(n,h)B(n,h')/2^{1+h+h'}$. Hence $d_h$ is
+superadditive and Fekete's lemma gives the asserted supremum.
+For fixed $h$ put $k=\lfloor g/h\rfloor$, $n=\lfloor N/k\rfloor$.
+Then $\log n\sim\log N$ and the loss $hk\log k+O_h(k)$ is
+$o(g\log N)$. The lower limit is at least $d_h/h$ for each $h$.
+The uniform bound gives the matching upper limit since
+$g^2=o(g\log N)$.
+\end{proof}
+
+\subsection{Simultaneous diagrams for prime factors}
+
+\begin{theorem}\label{thm:fill-budget}
+For every $h$ there are $H(h),C_h$ such that any knot with a diagram
+within the two cutoffs $N,h$ has diagrams for all its prime factors,
+with multiplicity, of individual diagram genera at most $H(h)$ and
+total crossing count at most $N+C_h$.
+\end{theorem}
+\begin{proof}
+Apply the short-slice recursion to the full template grids through
+genus $h$, without a polynomial condition. Constant leaves require
+only finitely many fixed diagrams. Long prime outputs use the initial
+witness. At a long composite node the unfilled root is already a
+keychain with $K$ central. It has no crossing boundary by the homology
+argument above.
+
+In its planar base cut off an annulus around each inner hole by disjoint
+outer-to-outer arcs, using disjoint outer boundary intervals. The
+vertical annuli cap by disjoint meridian disks in $N(K)$ to splitting
+spheres. The intervals give disjoint branch balls, each containing one
+knot arc. Close each arc trivially. Its exterior consists of the branch
+with a torus collar from the cut-off annulus times the fiber. Indeed
+the exterior of the trivial closing arc adds just an annulus collar
+along the twice-punctured sphere. Thus the branch meridian is the
+transported root fiber. The central remainder closes to the unknot
+since the residual base disk gives a solid torus. After long fillings
+each branch has incompressible boundary, and its first surviving piece
+is hyperbolic or has fiber transverse to the transported meridian,
+including across any absorbed chain. The root criterion therefore
+makes each closed branch nontrivial and prime.
+
+To realize these fillings locally, put the original remaining crossing
+disks transverse to the spheres with intersections away from all knot
+punctures. Their boundaries miss the spheres. On a sphere with intersection
+loops choose a cap innermost among all disks with at most one puncture.
+Such a cap exists because there are at least two innermost caps with
+disjoint interiors, taking both sides for a single loop. Its interior
+misses every disk. The cap and the subdisk bounded by its rim form a
+sphere, so their puncture counts agree modulo two. Replace the subdisk
+by the cap pushed toward the retained collar and smooth. Disjointness
+persists, punctures cannot increase and the total intersection count
+decreases. At termination an unpunctured disk would split off its circle.
+Thus each disk lies in its branch with two opposite punctures and still
+specifies the preferred longitude.
+
+Take thin product balls about these disks with straight puncturing
+strands. Shrink the balls to marked vertices for a generic projection,
+then expand in disjoint projection disks with endpoint routing fixed
+in the collars. Inserting the twists now costs $2|n_i|$ crossings per
+site plus at most two for a zero. With every strip nonempty, changes
+of length duplicate mutually noninterlacing rows and columns, so the
+diagram genus stays fixed. Each disk occurs once. Disjointness in
+\eqref{eq:fill-blocks} gives $2\sum_i|n_i|\le\|x\|_1+O(1)$ at this
+node. Taking maxima of the fixed costs and genera over the finite
+trees proves the claim.
+\end{proof}
+
+Span adds under products, and $V(1)=1$, $V'(1)=0$ force each
+span-zero factor to be one. Encoding at most $h$ oriented primes with
+empty slots therefore gives
+\[
+ B(N,h)\le\big(1+2P(N+C_h,H(h))\big)^h .
+\]
+Consequently $\rho>0$ is equivalent to infinitely many units at some
+bounded diagram genus, equivalently infinitely many prime units at some
+bounded diagram genus. It is also equivalent to a nonconstant line of
+unit types. Indeed in a positive-rank family choose an integral lattice
+direction avoiding the finitely many kernels of the surviving counts.
+The resulting line has infinitely many types, and conversely every
+line with two types has positive rank. The prime recursion even gives
+a line of prime units outside finitely many indices when $\rho>0$.
+The case $\rho=0$ still allows isolated nontrivial units.

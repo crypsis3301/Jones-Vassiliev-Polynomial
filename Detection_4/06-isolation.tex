@@ -1,0 +1,78 @@
+\section{Isolation at a global crossing minimum}\label{sec:isolation}
+
+Call a diagram \emph{isolated} when the signed totals $x$ of all maximal antiparallel strips, including singletons, have no nonzero integral direction $v$ with $V(x+2nv)=1$ for every integer $n$. Write $C$ for the least crossing count over all diagrams of all nontrivial units, assuming there is one. Separately, let $(g,c)$ be the least pair of diagram genus and crossing count, in that order. A diagram attaining $C$ need not attain $(g,c)$.
+
+\subsection{Preserving the dimension in a twist family}
+\begin{theorem}\label{thm:isolated}
+In any nontrivial Conway mutation class minimize crossing count, then the number of disjoint geometric two-strand braid boxes covering all crossings. Allow either orientation in a box and allow single crossings. For any attaining diagram $D$ with $r$ strips and $h=h(D)$, and any rational $d$-dimensional linear subspace $L\subseteq\Q^r$, the tuples
+\[
+ x+2v,\quad v\in L\cap\Z^r,\quad \|x+2v\|_1\le N
+\]
+represent $\Theta_{D,L}(N^d)$ distinct unoriented knot types. Each has a drawing of genus at most $h$ within the same crossing budget.
+
+Consequently, if the grid consists of units then $d_h\ge d$. Under zero growth every nontrivial unit class has an isolated representative, in particular one at $C$ for every class attaining $C$.
+\end{theorem}
+\begin{proof}
+A minimizing diagram has no nugatory crossings or adjacent inverse generators in a box. As in \emph{Counts}, Section 3, a bivalent Seifert circle gives an empty antiparallel bigon. A unique attachment on one side would be a bridge and connectedness leaves the unused side empty. Thus the actual cost is $\|x\|_1$. In the binary interlacement matrix two crossings are adjacent when their visits alternate. Its rank is $2h$, since binary changes of a circle label at the two visits to a crossing give consistent Seifert-circle labels exactly for kernel vectors, with one free initial label. Replacing a nonempty strip by one of the same parity just duplicates noninterlacing rows and columns. Represent a zero by an inverse pair first, then erase it by principal deletion. This proves the simultaneous cost assertion.
+
+Choose an antiparallel section immediately beside an actual crossing of every active strip in its covering box, using the antiparallel axis even when the covering axis is parallel. These marked disks can be arbitrarily small. Inserting full twists realizes the strip variation. We show there is no first reduction as in Section~\ref{sec:filling}.
+
+\keyline{A split circle.}
+A split sublink would give one marked circle bounding a disk off the knot after forgetting the other circles. Indeed a component unknotted in $S^3$ and contained in a split ball bounds a disk there by innermost surgery. Compare such a disk to its twice-punctured section. Separate collars by zero framing and minimize interior intersection loops. An innermost empty patch on the section permits surgery. Otherwise an innermost loop on the spanning disk cuts off a clean cap over a patch containing both punctures, by sphere parity. Extend along the unpunctured outer collar of the section, pushed toward the cap. This gives a disk off the section except along its prescribed rim.
+
+Thicken the section slightly. In its exterior ball the disk separates the two rows, so the knot is the connected sum of their individual cap closures. The caps beside the chosen crossing remove it as a curl and give the two components of its oriented smoothing. Draw each by erasing the other. Their total cost is at most $c(D)-1$ and they can be joined on exterior edges with the induced orientations. This gives a cheaper drawing of the knot itself.
+
+\keyline{An annulus.}
+Forget all other markings. Extend a longitudinal annulus to its rim circles. Linking zero gives the correct zero framing at both. Separate collars and minimize its intersections with the sections. A loop in the annulus links the knot zero, hence encloses zero or two punctures in its section. An innermost empty patch either removes an inessential loop by surgery or caps an end subannulus, freeing one site. With only twice-punctured patches left, an innermost inessential loop on the annulus would free a site using the outer section collar. Among the remaining essential loops, counting the rims, take consecutive ones on different sections. The clean intervening annulus extends to the rims by pushing the unpunctured collars slightly toward it. Cap by the sections to obtain a sphere with four marked punctures.
+
+Place the two pairs symmetrically at opposite poles. In a thin collar interpolate a rotation through $q\pi$ around the polar axis. The two outward disk orientations give opposite senses of turning. The antiparallel convention reverses one strand at both ends, hence changes both signs together. The new diagram inserts half-twist counts $q,-q$ in the original frames. The end permutation preserves every pairing. For even $q$ this is isotopy and for odd $q$ Conway mutation. Mutation preserves Jones unity and nontriviality by
+\href{https://www.liverpool.ac.uk/~su14/papers/mutantchapter.pdf#page=7}{Morton, Theorem 4 and Section 4} and involutivity. The argument on cost only needs membership in the same nontrivial class.
+
+Opposite signs permit cancelling both crossings. In the equal-sign case the two chords cannot alternate. The first exchange reverses the intervening traversal, so alternation would make the second prescribed smoothing split the circuit. This excludes both sites belonging to the same parallel braid box of length at least two. If one lies in such a box, cancel there on its transverse antiparallel axis. The resulting turnback curls off at least one neighbor, even in length two, while the other insertion adds only one crossing. Otherwise the sites belong to different antiparallel boxes, treating singletons as such. Transfer a whole box to the other by taking $|q|$ equal to its length. This keeps crossing cost and empties one covering disk. All other disks still contain geometric braids. Each case contradicts selection.
+
+\keyline{Counting.}
+The active projection is injective on $L$. No constant filling occurs there. Hence Corollary~\ref{cor:fill-rank} applies without a reduction, preserving dimension $d$. For $d=0$ the count is one for large $N$. The growth assertion follows from the fixed-genus law.
+\end{proof}
+
+\subsection{A finite algebraic certificate}
+For a fixed unit expand the cleared expression for $V-1$ as
+\[
+ P(u)=\sum_{b\in\{0,1\}^r} a_b(y)u^b,\qquad P(\mathbf 1)=0,
+ \qquad y=t^{1/2}.
+\]
+The full-twist multipliers are $u_i=t^{2v_i}$, with the original totals incorporated into the coefficients. Grouping by integer slope $b\cdot v$ gives zero sums exactly on a unity line, by interpolation on $t^{2n}$.
+
+\begin{proposition}
+For a prime $p$ and $z\in\F_p^r$ test the exact Laurent identities
+\[
+ \sum_{b\cdot z=j\bmod p} a_b(y)=0 \quad(j\in\F_p).
+\]
+If only zero passes then the diagram is isolated. For $p>r^{r/2}$ the converse holds. More precisely a passing vector supported on $s>0$ coordinates lifts to an integral direction with that support whenever $p>s^{s/2}$.
+\end{proposition}
+\begin{proof}
+Divide an integral direction by its gcd before reduction. Equal slopes stay equal and the reduction is nonzero. Conversely take within-class differences of the masks from one representative per nonempty class, restricted to the support. Their matrix kills $z$ there. Every nonzero minor of order $j$ has modulus at most $j^{j/2}$ by Hadamard, so rational and modular ranks agree. Select a maximal nonsingular minor of determinant $\Delta$, using $1$ at rank zero. Choose each free coordinate divisible by $\Delta$ with prescribed residue, possible since $p\nmid\Delta$. Cramer's rule gives integral pivot values with prescribed residues. Extend by zero. All equalities within classes persist and further coincidences only merge vanishing sums.
+\end{proof}
+
+At two this is the Walsh test. A small prime need not lift for a formal polynomial. For example $(uv-1)+2(u-v)$ passes at $(1,1)$ modulo two, but exact grouping forces both the sum and difference of the two rates to vanish. Under finiteness at the marked genus a line forces either a free single site or an opposite-rate pair on its support by the first deletion in Section~\ref{sec:filling}. Thus a lifted line lacking both already certifies positive growth.
+
+\subsection{Two choices of a tied diagram}
+Assume zero growth. Call two individual crossings twins if their neighbors outside the pair agree, allowing either mutual adjacency. At $C$ one can alternatively maximize the number of twin pairs and then $S=\sum_i x_i^2$ in a mutation class. This also ensures isolation. Here are the details, including what survives if genus is minimized first.
+
+At either minimum a free site is impossible by the smoothing argument above. When genus matters, each individual smoothing component has a principal interlacement matrix, hence no greater genus. Both summands are units by multiplicativity and one is nontrivial. A line consequently forces an annulus between different strips. Full twists slide to the end crossing of either strip, where the same pair line holds. Reducing just this pair gives an annulus at the new marks too. Denote their columns outside the two sites by $v,w$ and the remaining principal submatrix by $B$. Opposite half twists exchange the connections at both ends. Reversing the two disjoint intervening intervals toggles alternation between two chords precisely once per interval straddled by both. The new outsider matrix over $\F_2$ is therefore
+\[
+ B'=B+vv^\top+ww^\top+\operatorname{diag}(v+w).
+\]
+The signs change at exactly the crossings in $S_0=\operatorname{supp}(v+w)$. The Laurent identity for opposite full twists holds in the formal multiplier $z$ by interpolation. Substituting $z=-t$ or its inverse gives opposite half twists in the old normalization. Reorientation changes the writhe by $-2\sum_{i\in S_0}s_i$, hence multiplies the result by a monomial. Since the new knot has value one and derivative zero at one the monomial is one, giving $\sum_{i\in S_0}s_i=0$.
+
+At $C$ the signs at the sites agree, since otherwise both cancel. Either site can donate one crossing to the other, leaving nonadjacent receiver copies with outsider column $w$ when the first donates. An adjacent twin of the donor would now have zero row by the formula for $B'$, giving a nugatory crossing. Thus neither site has such a twin. Every outsider twin pair survives because the two entries in each of $v,w$ agree on that pair. If $v\ne w$, donate from the smaller equal-column class of size $a$ to the larger of size $b$. The receiver twins are unchanged toward outsiders and the new copy gains $b$ pairs while at most $a-1$ disappear. If $v=w$ the graph is unchanged up to relabeling and no outsider has just one strand reversed. Donating from a strip of length $a$ to one of length $b\ge a$ raises $S$ by at least $2(b-a+1)$. These strict improvements prove the alternative assertion.
+
+At $(g,c)$ maximize $S$. Every transfer uses two odd lengths, since an even length can be moved entirely by full twists, lowering cost or raising $S$ at no higher genus. Moreover $|S_0|\ge4$. Indeed put $W=\ker v^\top\cap\ker w^\top$ of codimension $d$. Pivoting the end rows against a complement gives $2g=2d+\rank(B|_W)$. If $|S_0|\le2$, sign balance gives zero or two. On $W$ the two affected coordinates then agree, so $B'|_W=B|_W$. Removing opposite signs leaves $B'$. For equal signs donate from the shorter strip, leaving one extra row and column $w$ up to duplication. The restriction to $\F_2\oplus W$ has the same rank as $B|_W$. In either case extending by $d$ dimensions increases rank by at most $2d$. This contradicts minimality or the strict score increase. The argument leaves open a genus increase when four or more signs change.
+
+\subsection{Redrawing arcs}
+Delete disjoint parameter intervals, smooth the $n$ crossings of the retained exterior and count its $p$ closed circles. Compose its smoothed endpoint matching with that of the removed intervals to get $q$ further circuits. A replacement with the same connections and $\ell$ new crossings has
+\[
+ 2h'\le n+\ell+1-p-q .
+\]
+Indeed partial smoothing yields a link with $p+q$ components. Its final Seifert-circle count is unchanged by doing that smoothing first and is at least the number of components by \href{https://cir.nii.ac.jp/crid/1361137046496481536}{Yamada's braid index theorem}. At $(g,c)$ any cheaper redrawing known to remain a nontrivial unit thus satisfies $n+\ell+1-p-q\ge2g+2$.
+
+For a single simple overpass or underpass of length $m$, take $q=1$ and $2h_0=n-p$. If $\ell<m$ then $\ell\ge2(g-h_0+1)$. Smoothing also the intersections of the replacement with the remaining open smoothing arc gives $b$ circles from this closed curve alone, improving the lower bound by $b-1$. A simple replacement on the original side of the entire diagram preserves type by lifting the arc clear. At $C$ such a run is shortest. Several replacements require actual compatible isotopies, for instance successive single moves above or below the entire current diagram. Agreement of the initial and final height orders alone does not justify an isotopy.

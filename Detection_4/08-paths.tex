@@ -1,0 +1,47 @@
+\section{Paths and height choices at the first failure}\label{sec:paths}
+
+Let $C$ be the global crossing minimum of nontrivial units. Unless stated otherwise assume zero growth. In particular the following tests hold at the isolated choice of Section~\ref{sec:isolation}. We do not assume that an arbitrary redrawing is isolated.
+
+\subsection{Extending a face test}
+At two marked edges the traversal splits into intervals $P,Q$ with $p,q$ self-crossings and $m$ mutual crossings, $C=p+q+m$. Follow a simple transverse route between the marks, avoiding their edges in its interior. At each of its $r=r_P+r_Q$ passages across the two intervals independently choose to pass over or under. A narrow finger from the first mark realizes the route by $r$ type II moves, using the same height for both sides at each passage.
+
+At the tip and target the test of Section~\ref{sec:transfer} is available. The two cap costs are at most
+\[
+ p+r_P,\qquad q+r_Q.
+\]
+Indeed each passage introduces one crossing within the interval containing the barrier and one mixed crossing. Discarding the other cap removes the adjustments. Thus a hit is forbidden whenever both costs are below $C$. Without zero growth a hit with these strict costs forces $\Omega(N)$ unit types at genus at most $h(D)+r+1$ by the proof of \emph{Faces}, Theorem 8. Each type II move increases diagram genus by at most one, since it adds two crossings and cannot reduce the number of Seifert circles. Apply the marked growth argument to the resulting drawing using both strict cap costs. In particular $r<m+\min(p,q)$ suffices.
+
+For a shortest route this last inequality holds automatically if $p,q>0$ or both are zero. In the first case erase loops from the interval with fewer self-crossings to get a simple path with at most $m+\min(p,q)$ interior vertices. It must turn somewhere since straight continuation repeats a vertex. Push aside using the inner quadrant at each turn. Straight vertices cost one each and $a$ turns require at most $a-1$ side changes between them. If both arcs are simple, direct both from source to target, turn at one mutual crossing and take the shorter prefix and the other suffix. This walk has at most $m-1$ straight visits. Pushing off at its turn gives the claimed distance bound. With just one simple interval, the strict inequality requires a check.
+
+\subsection{What happens at equality?}
+Suppose $P$ is simple, $q>0$ and the route crosses only $Q$, exactly $m>0$ times. Each hit forces a split by the marked filling theorem. The $P$ cap is trivial. The other cap represents the original knot at cost $C$ on a fixed shadow. Distinct hits therefore differ in at least two heights by the single-switch exclusion. We give a further arithmetic obstruction.
+
+Let two hits differ exactly at $i,j$, with signs $s_i,s_j$ on the first cap assignment. Write $a_i,a_j$ for the values of $V(-1)$ at the two intermediate assignments changing one sign each. Then
+\[
+ a_i a_j-1=4s_i s_j h_{ij}^2\quad\text{for an integer } h_{ij}.
+\]
+In fact this holds for any two unit assignments two switches apart. Use the signed reduced checkerboard matrix $L=\sum_e\sigma_e b_e b_e^\top$ of \emph{Faces}, Section 4. At $y=\sqrt{-1}$ only trees survive, so $L$ is unimodular. A sign switch subtracts $2\sigma_e b_e b_e^\top$ and multiplies the black-separating coefficient by $\epsilon_e=-\sigma_e s_e$. Indeed the oriented coefficient changes sign there while the other coefficient is unchanged. Set $h_{ij}=b_i^\top L^{-1}b_j$. The determinant lemma gives $a_i=\epsilon_i(1-2\sigma_i h_{ii})$ and $V_{ij}(-1)=a_i a_j-4s_i s_j h_{ij}^2$, proving the identity.
+
+Let $\mathcal A$ be the hits. Let $\mathcal B$ consist of height assignments whose cap determinant has a prime factor congruent to three modulo four. If $k(x)$ of the route crossings are positive at $x$, then
+\[
+ |\mathcal A|\le 2^{m-1}-
+ \left\lceil\frac{1}{2m}\sum_{x\in\mathcal B}
+                   \min(k(x),m-k(x))\right\rceil .
+\]
+Indeed any two neighboring hits of $x\in\mathcal B$ must switch the same sign as measured at $x$. Opposite signs would give equal signs at the first hit and a square congruent to $-1$ at the indicated prime. Count the $m|\mathcal A|$ edges out of hits against $m(2^m-|\mathcal A|)$ available incidences, subtracting the lost choices. The argument applies on each positive-dimensional subcube using its free coordinates.
+
+\keyline{A sharp warning about isolation.}
+On the isolated unknot control in \texttt{check\_heights.py} take the seven successive signed visits $(-1,2,-5,-6,7,-8,-12)$ and run parallel to them. The route has length seven at dual distance two. Changing heights relative to those visits gives the following exact values.
+\begin{center}
+\begin{tabular}{@{}lrrc@{}}
+\toprule
+Changes & Linking before adjustment & Cap $V(-1)$ & Hit\\
+\midrule
+None & 0 & 1 & Yes\\
+$1$ & 1 & $-11$ & No\\
+$12$ & $-1$ & 9 & No\\
+$1,12$ & 0 & 1 & Yes\\
+\bottomrule
+\end{tabular}
+\end{center}
+The signed square is $-100=-4\cdot5^2$. The last cap has two cancelling bigons. The program checks all $4095$ nontrivial Walsh sums on twelve strips and evaluates normalized reconnections by integer coefficient encoding. For $u$ crossings the base $2^{2u+6}$ exceeds twice the coefficient bound $2^{2u+2}$ from the state count and loop factors in $\delta V$. Isolation by itself cannot exclude these two successes.
