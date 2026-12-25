@@ -1,0 +1,62 @@
+{
+  "target": "target.md",
+  "round": 7,
+  "baseline": "1684ecf3224a358500fe43f5c55e726e53ecd396",
+  "status": "Jones detection, prime finiteness and unrestricted reciprocal summability open",
+  "manuscript": "detours.tex",
+  "paper": "detours.pdf",
+  "checked": [
+    {
+      "id": "D8-band",
+      "scope": "Conditional on two unit indices at one nonnugatory antiparallel twisting disk",
+      "claim": "A prime horizontal tangle with monomial horizontal skein and split horizontal closure exists.",
+      "proof": "Sections 2–6, especially Lemma 4 and Proposition 5."
+    },
+    {
+      "id": "D8-count",
+      "scope": "Under D8-band, for each knot J and fixed integer k >= 2",
+      "claim": "At least order N^k prime types through crossing N share V_J, a single total reduced mod-two Khovanov rank and graded knot Floer and instanton homology. The ranks grow without bound in k.",
+      "proof": "Theorem 1, Sections 7–13. The stated exponential lower base uses Detection_7, Note 06, Theorem 10."
+    },
+    {
+      "id": "D8-series",
+      "scope": "Under D8-band",
+      "claim": "Divergence at every real exponent and exponential weighted counts in each realized Jones fiber.",
+      "proof": "Corollary 2 and Sections 12–14."
+    },
+    {
+      "id": "D8-insertion",
+      "scope": "Unconditional for any fixed prime complementary tangle marked to give knots. Applying this to unit counts requires a unit gluing.",
+      "claim": "The explicit sequence gives infinitely many primes with fixed bigraded Khovanov homology, Jones polynomial and both graded Floer groups.",
+      "proof": "Theorem 9 and Appendices A–E."
+    }
+  ],
+  "progress": {
+    "objects": "No new unconditional exclusion of individual Jones units.",
+    "attainable_values": "All realized Jones polynomials occur conditionally on primes of unbounded ranks with infinite fibers. The unrestricted unit spectrum is unknown.",
+    "asymptotics": "Conditional improvement from the first reciprocal moment to all real moments and crossing-budget lower bounds at fixed rank. No unconditional estimate of the number of prime units."
+  },
+  "obstructions": [
+    "A single unit does not supply a second unit twist. A local knot on one string preserves its separating disk.",
+    "The prescribed crossing closure in Theorem 9 is a determinant-one nonunit. The known unit filling has rational complement."
+  ],
+  "independent_model_reviews": {
+    "band": [
+      "band-review.md"
+    ],
+    "counts": [
+      "count-review.md"
+    ],
+    "braid": [
+      "force-review.md"
+    ],
+    "main": [
+      "main-review.md"
+    ]
+  },
+  "verification": "verification.txt",
+  "verification_scope": "Finite arithmetic and diagram calculations, two-pass TeX build, render inspection and independent model reviews. No formal or external peer review.",
+  "pending_reviews": [],
+  "next_action": "Determine whether an arbitrary prime unit can be forced into an essential insertion, or find an obstruction to such insertions using its full Jones polynomial. Avoid treating the unknot filling as essential.",
+  "stop_reason": "Integrated fixed-rank construction and independent tangle theorem at the requested publication checkpoint."
+}

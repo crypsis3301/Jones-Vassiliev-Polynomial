@@ -1,0 +1,983 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[top=25mm,bottom=24mm,left=25mm,right=25mm,headheight=15pt,headsep=9mm,footskip=12mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,amssymb,mathpazo,microtype,fancyhdr,titlesec,booktabs,xcolor,tikz}
+\usepackage[colorlinks=true]{hyperref}
+\definecolor{ink}{HTML}{152E41}
+\definecolor{sea}{HTML}{056961}
+\definecolor{mist}{HTML}{EBF4F2}
+\definecolor{slate}{HTML}{486276}
+\definecolor{rust}{HTML}{AA4B2D}
+\hypersetup{linkcolor=sea,urlcolor=sea,citecolor=sea,pdftitle={Fixed ranks in Jones polynomial fibers},pdfsubject={Split bands and prime knot counts}}
+\newcommand{\tagline}[1]{\textsf{\footnotesize\bfseries\color{sea}#1}}
+\newcommand{\lead}[1]{\par\medskip\noindent\textbf{\color{sea}#1}\enspace}
+\newcommand{\panel}[1]{\par\smallskip\noindent\begingroup\setlength{\fboxsep}{9pt}\colorbox{mist}{\parbox{\dimexpr\linewidth-18pt\relax}{#1}}\endgroup\par\smallskip}
+\newcommand{\UU}{\mathcal U}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\repo}[2]{\href{https://github.com/crypsis3301/Jones-Vassiliev-Polynomial/blob/1684ecf3224a358500fe43f5c55e726e53ecd396/#1}{#2}}
+\newtheoremstyle{main}{7pt}{6pt}{\itshape}{}{\color{sea}\bfseries}{.}{.5em}{}
+\theoremstyle{main}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\titleformat{\section}{\Large\bfseries\color{ink}}{\color{sea}\thesection}{.6em}{}
+\titlespacing*{\section}{0pt}{0pt}{10pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\tagline{JONES POLYNOMIALS}}\fancyhead[R]{\small\sffamily\color{slate}Split bands and prime counts}
+\fancyfoot[L]{\footnotesize\sffamily\color{slate}Research draft\quad/\quad 25 December 2026}
+\fancyfoot[R]{\bfseries\color{sea}\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\setlength{\parindent}{1.2em}
+\setlength{\emergencystretch}{1.5em}
+\setlength{\abovedisplayskip}{7pt}
+\setlength{\belowdisplayskip}{7pt}
+\linespread{1.32}
+\setlength{\parskip}{2pt}
+\raggedbottom
+\begin{document}\color{ink}
+\newcommand{\np}{\newpage\section}
+\newcommand{\kh}{\widetilde{\mathrm{Kh}}}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\sig}{\mathcal S}
+\newcommand{\cl}{\operatorname{cl}}
+\newcommand{\sph}{\Sigma_2}
+\newcommand{\hrefp}[2]{\href{https://arxiv.org/pdf/#1}{#2}}
+\noindent\tagline{RESEARCH NOTE \quad 07 \quad / \quad KNOT DETECTION}
+\par\medskip
+{\LARGE\bfseries Fixed ranks in Jones polynomial fibers\par}
+\smallskip
+{\large\color{slate}From two unit fillings to prime knot counts\par}
+\bigskip
+
+\noindent
+How many prime knots could have both the Jones polynomial of the
+unknot and the same reduced Khovanov rank? A divergent sum of
+reciprocal ranks would leave open the possibility of just one prime
+at each represented rank. We give a construction that forces infinitely many
+primes at a single rank under the very same hypothesis used for
+that divergence in \cite[Proposition 13]{previous}.
+
+\panel{\textbf{Hypothesis $\sig$.} A disk meets a knot transversely in
+two points of opposite sign. Its boundary bounds no disk in the
+knot complement. At two distinct integer numbers of full twists
+along this disk the normalized Jones polynomial is identically one.}
+
+The conclusion extends to the Jones polynomial of \emph{every}
+knot $J$. For each $k\ge 2$ a single rank occurs on at least a
+constant times $N^k$ different prime knots with polynomial $V_J$
+and at most $N$ crossings, for all sufficiently large $N$. The
+rank may depend on $J$ and $k$. It is independent of $N$.
+
+The key step changes the geometry. We build a band between
+two split copies of a knot. Its core visits the far copy first and
+the near copy second. This order makes the band nontrivial,
+although both excursions disappear in the bracket calculation.
+The split link left by cutting the band makes the rank insensitive
+to full twists. A decomposition of the branched cover keeps track
+of the twist numbers that the rank forgets.
+
+\lead{Scope.} We know no example satisfying $\sig$. An isolated
+nontrivial knot with $V=1$ would give no immediate second filling.
+Ordinary Jones detection and finiteness of prime exceptions remain
+open.
+
+\lead{A second construction.} The appendix gives an explicit
+sequence of two-string tangles. Every fixed prime tangle on the
+other side making a knot yields infinitely many prime types with
+the same Jones polynomial and bigraded Khovanov homology over $\F$. This
+part does not require $\sig$. To obtain units by it, the first
+gluing must itself have polynomial one. See Theorem~\ref{insert}.
+
+\np{What the count measures}
+Let $K$ range over knots in $S^3$ up to unoriented ambient isotopy,
+with mirror images regarded as different whenever they are distinct
+knot types. Write $c(K)$ for minimum crossing number and
+\[
+ h(K)=\dim_{\F}\kh(K;\F),\qquad
+ F_J(R,N)=\#\{K\text{ prime}\mid V_K=V_J,\ h(K)=R,\ c(K)\le N\}.
+\]
+Here the dimension is total over the gradings, $V_U=1$ for the
+unknot $U$, and a \emph{unit} is a knot whose polynomial is one.
+All lower bounds hold for oriented counts as well.
+
+\begin{theorem}\label{main}
+Assume $\sig$. There are integers $r>1$ and $d>0$ such that for
+every knot $J$ there are positive integers $a_J,b_J$ with the
+following property. For each $k\ge2$ there is an integer $R_{J,k}$
+satisfying
+\[
+ h(J)r^k\le R_{J,k}\le 4^{a_J+dk}.
+\]
+For every integer $N\ge a_J+dk$ set
+$S=\lfloor (N-a_J-dk)/2\rfloor$. Then
+\[
+ \boxed{\displaystyle
+ F_J(R_{J,k},N)\ \ge\ \frac{1}{b_J k}\binom{S+k}{k}.}
+\]
+\end{theorem}
+
+For instance $k=2$ gives quadratic growth at one rank. Letting
+$k$ increase gives unboundedly many such ranks. A separate closing
+operation for $J=U$ reduces the multiplicity bound $b_Jk$ to two.
+We give that version in Section~\ref{unit}.
+
+\begin{corollary}\label{exp}
+Under $\sig$, for every $J$ and every real $s$ there is an $\eta>0$
+such that for all sufficiently large $N$,
+\[
+ \max_{R\ge1} R^{-s} F_J(R,N) \ \ge\ \exp(\eta N).
+\]
+In particular the sum of $h(P)^{-s}$ over prime units $P$ diverges
+for every real $s$.
+\end{corollary}
+
+The maximum permits a different rank at each budget. This
+distinction matters when comparing the exponential conclusion
+with the fixed-rank assertion of Theorem~\ref{main}.
+
+\np{The two coefficients of a tangle}
+In a four-ended ball let $H$ pair ends in the same row and $D$
+pair ends in the same column. Use $T(n)$ for $n$ full twists
+of the upper ends, and $T[D]$, $T[H]$ for the two closures. In
+the bracket put $\delta=-A^2-A^{-2}$ and give a single circle
+value one. The symbol $\doteq$ allows multiplication by a signed
+Laurent monomial in $A$. Use the ambient normalization
+$(-A^3)^{-w}$ with $t=A^{-4}$, where $w$ is writhe.
+
+\begin{lemma}\label{box}
+Under $\sig$ there is a two-string tangle $T$ with matching $H$,
+no local knot, no disk separating its strings, and bracket
+$\langle T\rangle\doteq H$.
+\end{lemma}
+\begin{proof}
+Draw the two-strand braid in the twisting ball vertically and
+move its turns along the closing arcs. The complementary tangle
+has matching $H$ since the strands are antiparallel and the closure
+is a knot. The knots in question are $T(n)[D]$ before removal of
+local knots. We recall the calculation from \cite{nested}.
+
+Absorb the writhe normalization at zero into $xH+yD$. In the
+two-strand algebra the turnback projector is $H/\delta$, with
+complement $D-H/\delta$. A normalized full turn acts on the
+turnback by one (two curls) and on the complement by $t^{\pm2}$
+(the through coefficient $A^{\pm2}$ times the antiparallel writhe
+factor). Thus the value at $n$ is
+\[
+ \frac{\delta x+y}{\delta}
+ +t^{\pm2n}\left(x+\delta y-\frac{\delta x+y}{\delta}\right).
+\]
+Two unit values imply $x+\delta y=(\delta x+y)/\delta=1$.
+Since $\delta^2\ne1$ in the function field, $y=0$ and $x=1$.
+
+Untie local knots one by one. Each removal decreases the genus of
+the zero closure and extracts the same factor at every index.
+All factors are units by additivity of Jones span and the knot
+identities $V(1)=1$, $V'(1)=0$. This preserves the bracket up to
+$\doteq$. A separating disk would now make the tangle rational.
+Its closures would all be two-bridge knots of determinant one,
+hence unknots. Restoring the fixed factors contradicts eventual
+distinctness at a nonnugatory disk \cite[Theorem 1.4]{kl}. Insert
+a cancelling pair of crossings if needed to mark the disk at a
+crossing.
+\end{proof}
+
+\np{A loop that the substitution kills}
+Call a two-string tangle \emph{prime} if it has no local knot and
+no properly embedded disk separating the strings. Its branched
+double cover is irreducible with incompressible torus boundary
+\cite[Lemma 1.2]{bleiler}. We need a loop in the complement which
+survives closing up the tangle, yet becomes trivial on replacing
+the box by $H$. The simplest closure by $D$ could destroy the loop.
+We therefore use a second copy of $T$.
+
+Join three boxes $T,T,D(1)$ in a cyclic row by straight arcs from
+right column to left column, where $D(1)$ is a vertical braid with
+one full turn. The first two matchings are horizontal, so the
+result $K$ is a knot. Substituting $H,H$ leaves a capped braid,
+an unknot. Hence $V_K\doteq 1$, which gives $V_K=1$.
+
+\lead{The connecting region.}
+Before inserting the boxes, the double cover branched over the
+joining arcs is $S^1$ times a pair of pants \cite{nested}. To see
+the markings, run the row around an unknotted solid torus. Its
+exterior lifts to two solid tori by even linking. Each gap between
+boxes lifts to an annulus times an interval, attached along
+longitudinal annuli to the two lifts. The longitudinal circles
+fit together, reversing the fiber orientation on one sheet.
+The base is two disks joined by three strips with a boundary
+component for each box. This circle bundle is trivial. The regular
+fiber on each torus is a lift of a circle around a column, of
+slope $\alpha$. A circle around the upper row has lift slope
+$\lambda$ with $\Delta(\lambda,\alpha)=1$ in the pillowcase cover.
+
+The braid filling has slope $\alpha\pm2\lambda$. Thus the connector
+becomes a Seifert space over an annulus with one cone point of order
+two. It is irreducible with incompressible boundary \cite{hatcher}.
+Attaching the two tangle covers retains both torus injections by
+the normal form for amalgamated products.
+
+Let $\ell$ encircle the top pair on the first box, just outside
+its boundary. Both lifts are essential on that incompressible
+torus. A null-homotopy in the complement would lift and give a
+contradiction in $\sph(K)$. After the substitution, $\ell$ bounds
+a disk inside the box with a short collar added.
+
+\np{A band with two excursions}
+Take two copies $K_1,K_2$ of $K$ in disjoint balls. Choose an
+ordinary connected-sum arc $c$ between exposed closing segments,
+with interior in the complement. Put $x_i$ on $c$ just off $K_i$.
+After all four box substitutions, $c$ joins two standard unknots.
+The capped braids can be undone away from the feet of the band.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=.96cm,thick]
+\foreach \x/\i in {1.55/1,11.95/2}{
+\draw[slate!55,dashed] (\x,0) ellipse (1.48 and 1.63);
+\node[ink] at (\x,0) {$K_{\i}$};}
+\draw[ink] (2.6,0) -- (4.48,0) (4.82,0)--(8.68,0) (9.02,0)--(10.9,0);
+\draw[sea] (4.48,0) .. controls (4.48,1.27) and (8.7,1.27) .. (10.96,1.14)
+ .. controls (11.52,1.7) and (12.65,.57) .. (10.96,.91)
+ .. controls (8.75,1.01) and (4.82,1.01) .. (4.82,0);
+\draw[rust] (8.68,0) .. controls (8.68,-1.01) and (4.75,-1.01) .. (2.54,-.91)
+ .. controls (.85,-.57) and (1.98,-1.7) .. (2.54,-1.14)
+ .. controls (4.8,-1.27) and (9.02,-1.27) .. (9.02,0);
+\draw[sea,->] (6.89,1.13)--(7.54,1.16);
+\draw[rust,<-] (5.9,-.93)--(6.52,-.89);
+\draw[ink,->] (6.4,0)--(7,0);
+\node[sea] at (7.4,1.53) {\small first, $\ell_2$};
+\node[rust] at (6.1,-1.53) {\small second, $\ell_1$};
+\foreach \x/\i in {2.74/1,10.76/2}{
+\fill[ink] (\x,0) circle (1.9pt) node[above] {$x_{\i}$};}
+\end{tikzpicture}
+\par\small\color{slate}The core read from $x_1$ to $x_2$. The loops inside the two balls
+are schematic. Each circles two endpoints of a tangle box.
+\end{center}
+
+Using $c$ for transport, the link group at $x_1$ is $G_1*G_2$,
+where $G_i$ is the knot group based at $x_i$ in its ball.
+Replace two short intervals of $c$ in the middle gap. For the first
+run a narrow strip to a short interval on $\ell_2$ and replace
+the interval of $c$ by the two long sides and the rest of $\ell_2$.
+For the second do the same with $\ell_1$. Each strip stays in the
+gap and its own ball, outside the boxes, meeting the disk collar
+only at the designated end. Choose disjoint core paths by general
+position and then thicken them. The new arc $\gamma$ satisfies
+\[
+ [\gamma c^{-1}]=g_2g_1=:w,\qquad 1\ne g_i\in G_i .
+\]
+Here paths run from left to right. The gap is simply connected,
+so each based excursion belongs to the indicated factor.
+
+Thicken $\gamma$ to a band and add any number $m$ of full twists.
+After substitution each strip and the disk it reaches give a disk
+across which to remove the excursion. The disks are disjoint and
+miss the remaining core. This restores $c$ with some framing.
+The two spanning disks joined by this band form a disk, regardless
+of the framing. By skein linearity the actual band sums $J_m$ are
+all Jones units.
+
+\np{Why no splitting sphere works}
+A band on a split link is trivial if a splitting sphere cuts the
+band in one transverse spanning arc. We exclude even a splitting
+sphere that meets its core just once.
+
+\begin{lemma}\label{word}
+No sphere separating $K_1$ from $K_2$ meets $\gamma$ transversely
+in exactly one point.
+\end{lemma}
+\begin{proof}
+Suppose such a sphere exists. Take $x_i$ close enough to the
+attachments that small meridians $\mu_i$ based there lie in the
+respective sides. Moving the basepoints along the common ends of
+$c$ and $\gamma$ just transports all groups. Let $U_i$ be the image
+of the group of the new side containing $K_i$, based at $x_i$.
+It is normally generated within itself by $\mu_i$. Indeed filling
+the empty boundary sphere by a ball leaves the knot group unchanged.
+
+For any subgroup $U$ of a free product $G*F$, the subgroup
+$U\cap G$ is a free factor of $U$. Join spaces for $G,F$ by an
+interval and take the connected based cover corresponding to $U$,
+starting on the $G$ side. The cover is a graph of connected spaces
+joined by intervals. Van Kampen along a spanning tree exhibits the
+based vertex group $U\cap G$ as a free factor.
+
+Apply this at each $x_i$ in its original coordinates. The factor
+$U_i\cap G_i$ contains $\mu_i$. Killing this factor kills $U_i$ but
+would preserve any complementary factor. Thus $U_i\le G_i$.
+Use $c$ to transport the second side to $x_1$. Transport by
+$\gamma$ instead conjugates by $w$. The new sphere and van Kampen
+therefore force
+\[
+ G_1*G_2=\langle U_1,wU_2w^{-1}\rangle
+       \le\langle G_1,wG_2w^{-1}\rangle.
+\]
+The last group misses every nonidentity element of $G_2$.
+Indeed expand each nontrivial letter from $wG_2w^{-1}$ as
+$g_2g_1 b g_1^{-1}g_2^{-1}$, $1\ne b\in G_2$. In an alternating
+product there is no cancellation with the adjacent nontrivial
+$G_1$ letters. The expanded word cannot be a lone $G_2$ letter.
+\end{proof}
+
+In the opposite order a word $g_1g_2$ gives the entire group in
+the last display. This explains the order of the two excursions.
+
+\np{Extracting a prime tangle with split closure}
+Take a small ball around the band including the two attaching
+arcs. In its exterior $A_0$, horizontal caps recover $K_1\sqcup K_2$
+and column caps after $m$ full turns give $J_m$, up to reversing
+the index. The exterior has matching $H$ because the feet lie on
+different components.
+
+\begin{prop}\label{split}
+Assumption $\sig$ gives a prime tangle $A_*$ with matching $H$,
+$\langle A_*\rangle\doteq H$, and split closure $A_*[H]$.
+Moreover $r=h(A_*[D])>1$.
+\end{prop}
+\begin{proof}
+A horizontal splitting disk is one with boundary the standard
+circle around the upper pair, up to isotopy on the punctured
+sphere. Such a disk in $A_0$ would complete across the band ball
+by its middle section, giving the forbidden sphere of
+Lemma~\ref{word}. Removing local knots preserves the absence of
+such a disk. Otherwise reinsert each local knot on its string
+in a tiny ball off the disk. A local summand can be slid along
+the string to its original site.
+
+The horizontal closure stays split during these removals. Indeed
+a splitting sphere may be made disjoint from a ball meeting just
+one component in a subarc. Each intersection circle on its boundary
+has zero linking with the component, so cannot separate the two
+punctures. Surger the sphere on an innermost puncture-free disk on
+the ball boundary. At least one resulting sphere still separates,
+by mod-two intersection with a path joining the components.
+Repeat until disjoint. A sphere inside the ball cannot separate
+the components.
+
+Call the remaining tangle $A_*$. Its twisted column closures are
+units as in Lemma~\ref{box}, giving the indicated bracket. The
+split closure and absence of a horizontal disk imply that these
+knots are pairwise distinct, even unoriented
+\cite[Theorem 5.7]{kl}. As before this rules out any separating
+disk after local knots have been removed. The ranks are all equal
+by \cite[Theorem 1.8 and Remark 1.9]{wang}, since these are full
+twists on a band joining a split pair. At least one knot is
+nontrivial, so the common rank exceeds one by Khovanov unknot
+detection \cite{km} and universal coefficients.
+\end{proof}
+
+\np{Changing one box inside an arbitrary knot}
+Let $E$ be any exterior such that $H\cup E$ is a knot. Then
+$A_*(n)\cup E$ is a knot for every $n$. Its Jones polynomial equals
+$V_{H\cup E}$, since replacing the box by $H$ turns the twists into
+curls. A signed monomial relating the two normalized polynomials
+must be one by their values and derivatives at one.
+
+\begin{lemma}\label{rank}
+The knots $A_*(n)\cup E$ have a common rank, at least
+$r\,h(H\cup E)$. They also have isomorphic bigraded
+$\widehat{\mathrm{HFK}}$ over $\F$ and isomorphic $\mathrm{KHI}$
+over $\mathbb C$ with the Alexander and canonical mod-two gradings.
+\end{lemma}
+\begin{proof}
+Write $A_*[H]=L_1\sqcup L_2$, with $L_1$ using the upper cap.
+Capping just the upper ends splits off $L_1$ inside the partially
+capped ball. Indeed the argument with a splitting sphere in
+Proposition~\ref{split} moves it off the small ball of the lower
+cap. Thus the resolution across the band in the entire diagram is
+\[
+ L_1\ \sqcup\ \big(L_2\mathbin{\#}(H\cup E)\big).
+\]
+The lower string ties $L_2$ into the lower arc of $H\cup E$.
+Now use \cite[Theorems 1.3, 1.6, 1.8 and Remark 1.9]{wang} on
+this split pair. Trivial bands just give connected sums. This
+proves all constancy statements, without the calculation below.
+
+For the lower bound apply the knot gluing formula of
+\cite[Theorem 10]{previous} at $n=0$. All compact Khovanov curves
+of $A_*$ have slope $\lambda$ by \cite[Theorem 5.6]{kl}. Their
+total length is $r$ by pairing with the transverse denominator
+arc. In common reflected coordinates, let $u_j,v_j$ count special
+curves of slope $\lambda$ and length at least $j$ on the two
+sides. The formula reduces to
+\[
+ h(A_*\cup E)=r\,h(H\cup E)+2\sum_{j\ge1}u_jv_j .
+\]
+Indeed $H$ itself contributes one rational curve of length one at
+$\lambda$, so gluing it to $E$ gives exactly the transverse sum.
+The correction is nonnegative.
+\end{proof}
+
+\np{Choosing a closure for a prescribed knot}
+We need to close up many boxes while ensuring that no composite
+factor of the desired knot $J$ becomes a local summand in the
+new knot. By Kirby and Lickorish, in the form of
+\cite[Lemma 1.1]{bleiler}, there is a prime tangle $X$ with
+$X[D]=J$. This applies even to composite $J$ and to $U$. Put the
+two standard arcs of the complementary ball in position $D$.
+Here is a quantitative version which also gives a diagram for use
+in the crossing budget.
+
+\begin{lemma}\label{meander}
+If $J$ has a meander diagram with $m$ crossings, one may take
+$X$ with at most $m+5$ crossings.
+\end{lemma}
+\begin{proof}
+Such a diagram exists by \cite[Theorem 1]{meander}. It consists
+of two simple arcs with common endpoints on the boundary of the
+convex hull. Remove small disks at the two junctions, joined by a
+strip in the outer face. The complementary disk contains a tangle
+$X_0$ with $X_0[D]=J$. Each string has simple projection on its
+own and is unknotted, excluding local knots. A separating disk would
+therefore make $X_0$ rational. Unless $X_0$ is rational we are done.
+
+Let $Y$ be the quarter-turn of the horizontal sum of two vertical
+braids of $2$ and $-3$ half turns. Its $D$ closure reads as the
+closed two-braid of exponent $2-3=-1$, an unknot. Upstairs one
+glues two solid tori along an annulus with winding numbers two and
+three, the distances from the column slope to the disk slopes.
+The annulus injects on both sides, so the union is irreducible.
+Its group $\langle u,v\mid u^2=v^3\rangle$ surjects onto
+$C_2*C_3$. Thus it is no solid torus and its boundary is
+incompressible. A separating disk would lift to compressing
+disks. The sphere about a local knot would lift to a reducing
+sphere by the Smith theorem \cite{smith}, since the opposite side
+contains the boundary torus. Thus $Y$ is prime.
+
+For $J=U$ use $Y$. Otherwise the rational $X_0$ has column
+winding $|\det J|\ge3$, since a determinant-one rational knot is
+trivial. Take $X=X_0+Y$ by joining adjacent columns. Its $D$
+closure is $J\mathbin{\#}U$. Again the annulus injects on both
+sides. The group contains the nonabelian group of the $Y$ side,
+so the same argument proves primeness.
+\end{proof}
+
+\np{The nested construction}\label{nest}
+Choose a diagram of $A_*$ with $C$ crossings. Denote horizontal
+juxtaposition by $+$, joining adjacent columns without crossings.
+Fix $k\ge2$ and integers $n_1,\ldots,n_k$. Starting at the right,
+form a nested sum
+\[
+ Y_k=A_*(n_k),\qquad
+ Y_i=\big(A_*(n_i)+Y_{i+1}\big)(p_i)
+ \quad (k-1\ge i\ge1),
+\]
+with $p_1=p$ and $p_i=1$ for $i>1$. Glue $Y_1$ into the trivial
+ball of $J$, taking $H$ to $D$ on $X$ by fixed quarter-turn
+coordinates. Thus $H\cup X=J$ in these gluing coordinates.
+Each $Y_i$ has horizontal matching and bracket $\doteq H$.
+Replacing all the leaves by $H$ leaves $J$ up to curls.
+
+\begin{center}
+\begin{tikzpicture}[thick,x=1.13cm,y=1cm,
+ nodebox/.style={draw=sea,fill=mist,rounded corners=2pt,minimum height=.59cm,minimum width=1.15cm}]
+\node[nodebox] (X) at (0,0) {$X$};
+\foreach \i in {1,2,3,4}{
+\fill[ink] (2*\i,0) circle (2.7pt);
+\node[nodebox] (m\i) at (2*\i,-1.26) {$M_{\i}$};
+\draw (2*\i,0)--(m\i) node[midway,right] {\small $n_{\i}$};}
+\node[nodebox] (m5) at (10,0) {$M_5$};
+\draw (X)--(2,0) node[midway,above] {$p$};
+\foreach \i in {1,2,3}{\draw (2*\i,0)--(2*\i+2,0) node[midway,above] {$1$};}
+\draw (8,0)--(m5) node[midway,above] {$n_5$};
+\end{tikzpicture}
+\par\small\color{slate}The cover for $k=5$. Each dot is a pair of pants times a circle.
+The boxes stand for whole tangle covers, including any internal tori.
+\end{center}
+
+Vary one $n_i$ at a time. Lemma~\ref{rank} gives the same total
+reduced Khovanov dimension and graded Floer groups throughout. Then replace one
+leaf at a time by $H$, preserving the single component at every
+step. The common rank $R_{J,k}$ satisfies
+\[
+ R_{J,k}\ge r^k h(J).
+\]
+For primeness, write $M$ for the cover of $A_*$ and $W$ for
+the cover of $X$. Both are irreducible with incompressible torus
+boundary. Each sum uses the three-slot connector of Section~3.
+Gluing along the boundary tori preserves irreducibility and their
+incompressibility. The cover therefore cannot be $S^3$, excluding
+the unknot. A composite knot would give a reducible cover by the
+connected-sum formula and the branched-cover form of the Smith
+theorem \cite{smith}. Every output is prime.
+
+\np{Which tori can an isotopy move?}
+Different words of twist numbers might in principle describe
+the same knot. To bound the ambiguity we use the canonical torus
+decomposition of the closed branched cover. We follow the argument
+of \cite{nested}, keeping track of the extra piece $W$.
+
+\lead{Making the visible cuts canonical.}
+A full turn on a pair of ends lifts to a twist about each of two
+parallel lifts of the enclosing circle. In identical upright
+charts on the leaves, the fiber slope of the adjacent connector
+on $\partial M$ is thus $\alpha+2n_i\lambda$ after fixing the
+sign convention. At the outer boundary of a sum the connector
+fiber is again the column slope before twisting. Indeed a circle
+transverse to a straight gap slides to the column circle on the
+combined rectangle. Adjacent connectors therefore have fiber
+distance two, since the intervening $p_i$ equals one.
+
+If the piece of the JSJ decomposition of $M$ at its boundary is
+Seifert fibered, avoid its fiber slope by taking $n_i\ge n_0\ge1$.
+At most one integer is forbidden. Choose $p\ge1$ for the outer
+attachment in the same way, avoiding any incident fiber of $W$.
+These choices work for every $k$. Only $p$ depends on $J$.
+
+Here the boundary fiber direction, when present, is unique
+\cite[Lemma 1.15]{hatcher}. Solid tori and product collars are
+excluded by incompressibility and minimality. The twisted interval
+bundle over the Klein bottle cannot occur. Its core would give a
+closed one-sided surface in the branched cover of a knot, which is
+a mod-two homology sphere since the knot determinant is odd. Such
+a surface has a loop meeting it oddly. The same argument shows that
+all the tori separate.
+
+It follows from the JSJ criterion \cite[Theorem 1.7 and
+Proposition 1.9]{afw} that the attaching tori together with the
+internal JSJ tori of $M$ and $W$ give precisely the JSJ tori of
+the closed cover. Their dual graph is a tree. If $v,w$ count
+the vertices of the decompositions of $M,W$, respectively, its
+number of edges is
+\[
+ e_k=kv+(k-1)+w-1.
+\]
+
+\np{Recovering the twist numbers}
+Fix an output knot type and its covering tree. For each word
+producing it, carry the torus decomposition to this fixed tree by
+an orientation-preserving homeomorphism, using JSJ uniqueness.
+Mark the directed edge pointing into the copy of $W$. There are
+at most $2e_k$ choices. Compare two words giving the same marking.
+
+Cut off the $W$ side. In the remaining rooted tree, the edges
+whose descendant side contains exactly $v$ vertices identify the
+copies of $M$. An internal edge of a copy cuts off fewer. A child
+connector contains at least two complete copies below it.
+Collapsing the copies leaves a rooted path of connectors, each
+with one leaf except for the last with two. Only the last two
+leaves may interchange. This includes $k=2$.
+
+\lead{The boundary action.}
+An identification of two such leaves induces an orientation-preserving
+self-homeomorphism of $M$ in the original charts. The kernel of
+$H_1(\partial M;\mathbb Q)\to H_1(M;\mathbb Q)$ is a line, by
+Mayer--Vietoris for the rational homology sphere filling
+$\sph(A_*[D])$. The boundary matrix in a basis starting with
+a primitive vector on this line therefore has form
+\[
+ \pm\begin{pmatrix}1&b\\0&1\end{pmatrix},\qquad b\in\mathbb Z.
+\]
+If $b\ne0$, squaring gives an extending nontrivial boundary twist.
+The boundary map can be adjusted in a collar within its isotopy
+class. McCullough's theorem \cite[Corollary 0.3]{mc} would force
+$M$ to be a solid torus, contrary to incompressibility.
+
+Thus the action is $\pm I$. The connector fiber must map to the
+connector fiber. Its unoriented slope $\alpha+2n_i\lambda$
+therefore recovers the index exactly. At most two words occur for
+each marked edge. In total any unoriented knot type arises from
+at most
+\[
+ 4e_k\le b_Jk,\qquad b_J=4(v+w+1)
+\]
+words. We did not need to distinguish $W$ intrinsically from a
+copy of $M$.
+
+\np{Crossing budgets and exponential growth}
+\begin{proof}[Proof of Theorem~\ref{main}]
+Let $C_X$ count crossings in the chosen diagram of $X$ and set
+\[
+ d=C+2n_0+2,\qquad a_J=C_X+2p+1 .
+\]
+The closing arcs are drawn without crossings in the quarter-turn
+coordinates. Write $n_i=n_0+u_i$ with $u_i\ge0$. The resulting
+diagram uses at most
+\[
+ C_X+k(C+2n_0)+2(k-2)+2p+2\sum_i u_i
+ \ \le\ a_J+dk+2\sum_i u_i
+\]
+crossings. Evaluate the common rank at $u_i=0$ for all $i$.
+A knot diagram with $q$ crossings has $2^q$ resolutions and at
+most $q+1$ circles in each. A reduced state has dimension at most
+$2^q$, so $R_{J,k}\le4^{a_J+dk}$. The lower bound was proved in
+Section~\ref{nest}.
+
+All words with $\sum_i u_i\le S$ fit the budget. Counting these
+by adjoining a nonnegative slack variable gives $\binom{S+k}{k}$
+words. Dividing by the multiplicity bound proves the assertion.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{exp}]
+It suffices to consider $s\ge0$ since all ranks are positive
+integers. Put $B=4^d$. Choose an integer $L$ with $L+1>B^s$ and take
+\[
+ k=\left\lfloor\frac{N-a_J}{d+2L}\right\rfloor.
+\]
+For $N$ large we have $k\ge2$. Using only $0\le u_i\le L$ gives
+\[
+ R_{J,k}^{-s} F_J(R_{J,k},N)
+ \ \ge\ \frac{4^{-s a_J}}{b_Jk}
+       \left(\frac{L+1}{B^s}\right)^k.
+\]
+This grows exponentially in $N$. The assertion about the series
+also follows by fixing $J=U$ and $k=2$, since its terms at that
+one rank are equal and positive.
+\end{proof}
+
+\np{The sharper unit count}\label{unit}
+When $J=U$, the fixed tangle $X$ can be replaced by a single
+braid. The resulting graph has a distinguished root. This gives
+a count with only one possible interchange of indices.
+
+\begin{prop}\label{special}
+Under $\sig$, with $r,d$ as above, for each $k\ge2$ there is a
+rank $r_k$ with $r^k\le r_k\le4^{dk}$ such that for $N\ge dk-2$
+\[
+ F_U(r_k,N)\ \ge\
+ \frac12\binom{\lfloor (N+2-dk)/2\rfloor+k}{k}.
+\]
+These families of primes for different $k$ are disjoint.
+\end{prop}
+\begin{proof}
+Use the cyclic row $A_*(n_1),Y_2,D(1)$ with $Y_2$ as in
+Section~\ref{nest}. For $k=2$ this just uses two leaves. With
+every leaf replaced by $H$ the capped braid is an unknot. The
+rank argument applies without change. The $k-2$ internal full
+turns and one braid turn cost $2(k-1)$ crossings, giving a diagram
+with $dk-2+2\sum_i u_i$ crossings. At all $u_i=0$ this gives the
+stated upper bound on $r_k$.
+
+The connector at the braid end now has annulus base with one
+cone point of order two, as in Section~3. Its incident fibers are
+the same as before, so the incompressibility, primeness and JSJ
+arguments still apply. There are $kv+k-1$ vertices, determining
+$k$. The edges that cut off exactly $v$ vertices on one side
+identify the leaves. Indeed an internal leaf cut detaches fewer
+(and the other side has more), while both sides of a cut between
+connectors have a leaf and a connector. Collapse each leaf to a
+vertex. The annular root is the unique degree-two vertex. The
+remaining path is thus ordered, with at most the last two leaves
+exchangeable. Boundary rigidity again recovers all the indices
+up to this exchange. The word count now loses at most a factor
+of two.
+\end{proof}
+
+For example, at the rank $r_2$ and budget $2d-2+2S$ the construction
+gives at least $(S+1)(S+2)/4$ prime units. This is a count of
+prime types before any connected sums are taken.
+
+\np{Consequences for detection}
+\lead{An upper bound at one polynomial.}
+Suppose for even one fixed knot $J$ and one fixed real $s$ that
+the weighted prime count
+\[
+ \sum_{\substack{K\ {\rm prime},\ c(K)\le N\\ V_K=V_J}}
+        h(K)^{-s}
+\]
+is subexponential along an unbounded sequence of budgets. Then
+$\sig$ fails by Corollary~\ref{exp}. The same exclusion follows
+if, at this one polynomial, each fixed rank occurs only finitely
+often among primes. Neither test requires a bound at every Jones
+polynomial. No such estimate is proved here.
+
+\lead{A simultaneous finite cutoff.}
+Fix $a>0$. Under $\sig$ there is $D_a<\infty$ such that for every
+large $X$, more than $X^a$ prime units have a \emph{common} rank in
+\[
+ [r^{-1} X^{\log_B r},X],\qquad B=4^d,
+\]
+and crossing number at most $D_a\log X$. Indeed take
+$k=\lfloor\log_B X\rfloor$ in Proposition~\ref{special} and use
+$0\le u_i\le L$ with $L+1>B^a$. There are at least $(L+1)^k/2$
+types and $D_a=(d+2L)/\log B$ suffices.
+
+\lead{What connected sums add.}
+Choose $m$ of the primes of a single rank $r_k$ through $N$
+crossings and orient each one. Their $j$-fold sums with repetition
+give exactly $\binom{m+j-1}{j}$ oriented types by uniqueness of
+prime decomposition. Each has rank $r_k^j$ and crossing number
+at most $jN$. Only subadditivity is used.
+
+\lead{The missing implication.}
+A lone nontrivial unit can be tied into a string of $H$. This
+preserves the skein up to a monomial, but the disk between the
+strings is still there. The loop in Section~3 would already bound
+a disk. We need a way to obtain a genuinely nonsplit tangle or a
+different source of multiplicity. The following independent test
+uses a specified two-string tangle and makes no assumption about
+two unit twists.
+
+\appendix
+\np{A single tangle insertion}\label{braid}
+A full twist on a band joining split knots can shift part of
+Khovanov homology. We use two bands and arrange that cutting
+either gives the same split link. Opposite twists
+then cancel the shifts, even after replacing part of the diagram
+by an arbitrary tangle.
+
+Read braids downwards with $\sigma_i$ passing the left strand
+over the right. Write $[u,v]=uvu^{-1}v^{-1}$. Start with
+\[
+ R=\big[[\sigma_1^2,\sigma_2^2],
+          [\sigma_4\sigma_3^2\sigma_4^{-1},\sigma_5^2]\big].
+\]
+Replace its six strands by untwisted parallel bundles of widths
+$(2,1,2,2,1,2)$ and add an idle strand at each edge. Call the
+resulting pure braid $C$. Close the following twelve-strand word
+by pairing consecutive strands from $1$ at the top and from $2$
+at the bottom, with the last bottom pair $(12,1)$ enclosing the rest.
+\[
+ \sigma_6\,\sigma_2^{2a}\sigma_{10}^{2b}\,C\,
+ \sigma_1\sigma_3^{-1}\sigma_9\sigma_{11}^{-1}
+ \qquad(a,b\in\ZZ).
+\]
+Excise the initial $\sigma_6$ in a ball to obtain $S(a,b)$.
+Put $S_n=S(n,-n)$ for $n\ge0$. Denote its closures by the
+identity and the excised crossing by $U_n$ and $K_n$, respectively.
+
+\begin{theorem}\label{insert}
+The $S_n$ are prime tangles and the $U_n$ are unknots.
+For any fixed two-string tangle $B$ and
+boundary identification giving a knot $B\cup S_0$, all $B\cup S_n$
+are knots with the same Jones polynomial, bigraded Khovanov
+homology over $\F$ (ordinary and reduced), bigraded reduced
+Khovanov homology over $\mathbb Q$, $\widehat{\mathrm{HFK}}$
+over $\F$ and $\mathrm{KHI}$ over $\mathbb C$, with both Floer
+gradings in each case. If $B$ is prime, all outputs
+are prime and each knot type occurs only finitely often.
+\end{theorem}
+
+\lead{Consequence for units.}
+Suppose a unit contains $S_0$ or its mirror, with the other side
+nonrational after extracting local knots. Each factor is a unit
+by span additivity, $V(1)=1$ and $V'(1)=0$. The remaining side
+is prime since a separating disk would separate trivial strings.
+Mirror everything if necessary. The theorem gives infinitely
+many prime units of equal $h$, forcing divergence of
+$\sum_P h(P)^{-s}$ over prime units for every real $s$.
+The known unknot closure has rational complement.
+
+\np{Cutting either band}
+We use three of the four doubled cores. Cores $1,3,6$ of $R$
+occupy positions $(2,3)$, $(5,6)$ and $(10,11)$ at both ends of $C$.
+Deleting any one kills $R$. Indeed, forgetting a strand of a
+pure braid respects products. Deleting $1$ kills $\sigma_1^2$,
+deleting $3$ kills $\sigma_2^2$, and deleting $6$ kills
+$\sigma_5^2$. Each makes an inner commutator trivial.
+If a doubled core is capped just above $C$, slide the cap down the
+narrow ribbon between its sides. This removes both strands through
+$C$, leaving the cap at the bottom. The remaining untwisted cable
+straightens. Thus we may replace $C$ by the identity wherever
+this slide is possible.
+
+\lead{The two outer blocks.}
+With $C$ straight inspect positions $1$ through $4$.
+The last two crossings there take strands $1,4$ over $2,3$
+and the bottom cap $(2,3)$ joins the overpassing strands.
+Slide this entire overpass up in front of the twists. Together
+with the two top caps it joins the upper ends of the twisted
+pair. The twists now come off as curls, leaving a single arc
+between the two bottom leads. Exactly the same description holds
+with eight added to every index. In $U_n$ the top cap $(5,6)$
+allows the slide through $C$. Collapsing both blocks leaves a
+crossingless circle.
+
+\lead{Leave $B$ in place.}
+In either variable pair, cut across the band just above $C$
+and cap both sides of the cut. The lower cap allows the slide
+through $C$. In the cut block the upper cap closes the overpass
+and top caps into an isolated unknot after removing curls.
+The lower cap connects the same two leads as an intact block.
+Both moves stay outside $B$. Thus each cut of a knot gives
+$U\sqcup L_B$, where $L_B$ is obtained by collapsing both blocks
+with $C$ straight. The two caps lie on different components,
+so reversing the cut joins them by a band. The same $L_B$ works
+at every $a,b$ and for either cut.
+
+\np{Cancellation in both gradings}
+Pulling the bottom caps back past the four final crossings gives
+\[
+ (1,4)(3,5)(6,7)(8,10)(9,12)(11,2).
+\]
+All other braids below the excision are pure. Hence the matching
+of $S(a,b)$ is fixed, with a short string joining positions $6,7$
+below the excision. Starting down at $1$, a knot closure visits
+$1,4,3,5$, then $8,10,9,12,11,2$ on the long string, alternating
+directions. In particular $2,10$ run up and
+$3,11$ down. Reversing the orientation reverses all four.
+An extra positive braid turn gives two negative oriented crossings
+at either site.
+
+Let $P_{a,b}(u,q)$ be the bigraded dimension polynomial of
+$B\cup S(a,b)$ in any of the three Khovanov theories stated in
+Theorem~\ref{insert}. Write $Q$ for that of $L_B$.
+Wang's formula \cite[Theorem 1.8 and Remark 1.9]{wang} shifts the
+summand complementary to the connected sum, here $U\# L_B=L_B$.
+With $M=u^{-2}q^{-4}$ in cohomological and quantum gradings it gives
+\[
+ P_{a,b}-Q=M^a(P_{0,b}-Q)=M^{a+b}(P_{0,0}-Q).
+\]
+A trivial band gives zero difference. At $(n,-n)$ dimensions
+agree in every bidegree, proving isomorphism over the indicated
+fields. Only the agreement of the two shifts matters here. This gives equality of $h$ and, by graded Euler
+characteristic, of Jones polynomials. Each twist
+separately preserves both Floer groups \cite[Theorems 1.3 and
+1.6]{wang}.
+
+\lead{The determinant of $K_n$.}
+It suffices to check $K_0$. Give its top caps Fox colors
+$x_1,\ldots,x_6$ modulo any integer $m>1$. Propagate colors $(s,t)$ as
+$(2s-t,s)$ at a positive generator and $(t,2t-s)$ at its inverse.
+The first inner commutator after cabling adds $-4$ times the color difference
+(left minus right) of pair $(2,3)$ to both colors of $(5,6)$
+and vice versa, fixing all others. The second does the same
+for $(5,6)$ and $(10,11)$. These translations preserve the
+differences, so commute. Thus $C$ acts trivially. The remaining
+five crossings give difference $x_i-x_{i+1}$ at bottom pair
+$(2i,2i+1)$, $1\le i\le5$. Only constants survive for every $m$. By the
+\href{https://msp.org/gtm/2002/04/gtm-2002-04-021s.pdf\#page=9}{Fox coloring description}
+of branched cover homology, $|V_{K_n}(-1)|=1$.
+
+\np{Distinguishing the crossing closures}
+For $K_n$ the initial crossing has sign $-1$, the four final
+crossings cancel in writhe, and $C$ contributes zero by additivity
+of oriented writhe on pure braids with fixed strand orientations.
+Thus $w(K_n)=-1$. Let $B_j(n)$ denote the bracket of the
+blackboard $j$-parallel of this diagram, giving \emph{every}
+circle value $\delta=-A^2-A^{-2}$. The framing relative to the
+preferred longitude is the writhe. Thus each $B_j$ in this family depends only on knot type.
+
+At $A=2$ modulo $1\,000\,003$ the computation gives
+\[
+\begin{array}{c|rr}
+ n&B_1(n)&B_2(n)\\ \hline
+ 0&327349&814530\\
+ 1&327349&268467
+\end{array}
+\]
+To check this, cable every cap by nested caps and replace
+each $\sigma_i^{\pm1}$ in the double by signed indices
+$(2i,2i+1,2i-1,2i)$, all with that sign. Start at the top
+matching, act by $A^{\pm1}I+A^{\mp1}e_i$ at each crossing,
+then close against the bottom matching. Here $e_i$ pairs adjacent
+ends and reconnects their former partners, charging $\delta$
+if already paired. See \texttt{force.py}. A unit would have
+$B_1=-A^{-3}\delta=156251$, so the common polynomial is nonunit.
+
+At $A=1$, $(I+e_i)^2=I$ since $e_i^2=-2e_i$. The action thus
+factors through permutations. Each cabled full turn is pure,
+so at $A=1+z$ its matrix is $I+O(z)$. Modulo $z^{k+1}$ the
+binomial expansion of its $n$th power stops after term $k$.
+Hence every Taylor coefficient of $B_2(n)$ is polynomial in $n$
+over $\mathbb Q$. The unequal residues imply unequal Laurent
+polynomials, so some coefficient is nonconstant. Each knot type
+can therefore occur at only finitely many indices.
+
+The branched double cover $X_n$ of $S_n$ fills along the identity
+slope to $S^3$, so is a knot exterior. If it were a solid torus,
+the crossing filling would be a lens space of order one, hence
+$S^3$. Smith's theorem \cite{smith} would make $K_n$ trivial.
+Thus $X_n$ is irreducible with incompressible boundary.
+The unknot closure excludes local knots, and a separating disk
+would then make $S_n$ rational, with solid cover.
+
+\np{Recovering the tangle covers}
+A fixed exterior determines its knot up to mirror by
+\href{https://doi.org/10.1090/S0894-0347-1989-0965210-7}{Gordon--Luecke}.
+In the identity filling, lift a straight segment joining the two
+strands at midheight. This gives the core, reversed by the involution.
+There are finitely many such strong inversions up to conjugacy
+\cite[p.~9]{watson}. Removing equivariant tubular neighborhoods
+gives finitely many quotient tangles. In meridian-longitude
+coordinates the crossing slope has distance one from the meridian
+(one half twist) and homology order one, hence is $\mu\pm\lambda$. The disk separating
+rational strings lifts to meridian disks, so its pillowcase slope is
+the filling slope. This determines the attachment by
+\href{https://arxiv.org/pdf/math/0212011}{Conway's classification}.
+Thus only finitely many $K_n$, hence finitely many indices, give
+any fixed $X_n$.
+
+For prime $B$, its cover is irreducible with incompressible boundary
+\cite[Lemma 1.2]{bleiler}. Gluing to $X_n$ preserves irreducibility
+and torus injection. The cover thus differs from $S^3$.
+A composite knot would have reducible cover by the connected sum
+formula and Smith's theorem \cite{smith}.
+
+Fix such a cover $Y$. It is a mod-two homology sphere since
+knot determinants are odd. Only finitely many homeomorphism types
+occur as sides of incompressible tori in $Y$. Extend a given torus to an
+atoroidal decomposition, then discard redundant tori to obtain
+the unique minimal splitting into Seifert or atoroidal pieces
+\cite[Corollary 1.8, Theorem 1.9 and Proposition 1.11]{hatcher}.
+Up to isotopy the given torus survives, is boundary parallel
+in a piece, or lies vertically or horizontally in a Seifert piece.
+The base is orientable since a one-sided curve would lift to a
+closed one-sided surface in $Y$. The fibers are therefore
+coherently oriented. A horizontal torus has nonzero signed
+intersection with a regular fiber, impossible since $H_2(Y;\ZZ)=0$.
+For vertical tori cut the base along the projected curve. Genera
+and partitions of boundary circles and exceptional points give
+finitely many types. Remove exceptional
+disks and if needed one ordinary disk off the curve. The bundle
+over this surface with boundary is trivial, so boundary-fixed
+identifications lift and extend by identity. Hence $Y$ allows only
+finitely many $X_n$ and therefore finitely many indices.\hfill$\square$
+
+\newpage
+\renewcommand{\refname}{References}
+\begingroup\small\linespread{1.16}\selectfont
+\begin{thebibliography}{99}
+\setlength{\itemsep}{4pt}
+\bibitem{previous} \repo{Detection_7/jones-moment-06/unrolling.pdf}{Polynomial
+unrolling at a Conway sphere}. Detection 7, research draft, Theorem 10
+and Proposition 13. The lower factor $r$ in Lemma~\ref{rank} uses the
+knot gluing theorem in this draft.
+
+\bibitem{nested} \repo{Detection_4/02b-primefamilies.tex}{Prime
+families and nested horizontal sums}. Detection 4, proof of the
+nested prime count. Both repository links use commit
+\texttt{1684ecf}.
+
+\bibitem{kl} A. Kotelskiy, T. Lidman, A. H. Moore, L. Watson
+and C. Zibrowius. \hrefp{2109.14049}{Cosmetic operations and
+Khovanov multicurves}. We use the numbering of the arXiv preprint,
+in particular Theorems 5.6 and 5.7.
+
+\bibitem{wang} J. Wang. \hrefp{2006.01070}{The cosmetic crossing
+conjecture for split links}. See Theorems 1.3, 1.6, 1.8 and Remark 1.9.
+
+\bibitem{bleiler} S. A. Bleiler.
+\href{https://msp.org/pjm/1982/100-2/pjm-v100-n2-p02-s.pdf}{Realizing
+concordant polynomials with prime knots}. Pacific J. Math. 100
+(1982), Lemmas 1.1 and 1.2.
+
+\bibitem{km} P. Kronheimer and T. Mrowka.
+\hrefp{1005.4346}{Khovanov homology is an unknot-detector}.
+
+\bibitem{meander} Y. Belousov and A. Malyutin.
+\hrefp{1803.10879}{Meander diagrams of knots and spatial graphs},
+Theorem 1.
+
+\bibitem{smith} M. Sakuma. \hrefp{2002.00564}{A survey of the
+impact of Thurston's work on knot theory}, Theorem 4.8.
+
+\bibitem{hatcher} A. Hatcher.
+\href{https://pi.math.cornell.edu/~hatcher/3M/3M.pdf}{Notes on
+basic 3-manifold topology}, Sections 1.2 and 1.3.
+
+\bibitem{afw} M. Aschenbrenner, S. Friedl and H. Wilton.
+\hrefp{1205.0202}{3-Manifold Groups}, Theorem 1.7 and Proposition 1.9.
+
+\bibitem{mc} D. McCullough.
+\hrefp{math/0604358}{Homeomorphisms which are Dehn twists on
+the boundary}, Corollary 0.3.
+
+\bibitem{watson} L. Watson. \hrefp{1311.1085}{Khovanov homology and
+the symmetry group of a knot}, p.~9, following Theorem 7.
+\end{thebibliography}
+\endgroup
+\end{document}

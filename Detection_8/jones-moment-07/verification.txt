@@ -1,0 +1,7 @@
+python3 -IB check_counts.py
+Fox differences at n=0: a-b, b-c, c-d, d-e, e-f
+Word counts and terminal swaps: 43692 tuples in 60 cases
+Two-coefficient test passed at three rational bracket parameters
+python3 -IB force.py
+0 (327349, 814530)
+1 (327349, 268467)
