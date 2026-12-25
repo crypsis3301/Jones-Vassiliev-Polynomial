@@ -1,0 +1,54 @@
+{
+  "trial": 26,
+  "round": 1,
+  "target": "CONJECTURE.md",
+  "baseline": "BASELINE.md",
+  "baseline_sha256": "201c4ed682c55525dd97e66be68230ead1ef5a31fd4a401875920ae14f64258e",
+  "source_revision": "1cef0bf04425265b9c0c4023190469d831350e9f",
+  "coordinator_sha256": "873d08ab65d7620a0d4ad15dfff4f22b031a2222b991a506dbc6f5f24275f0b8",
+  "mode": "forward-only",
+  "status": "open",
+  "comparison": "C2",
+  "diagnostic": "C2 intersect T, where T is exact agreement at primitive twentieth roots",
+  "summary": "RESULTS.md",
+  "progress": {
+    "objects": "The diagnostic excludes both earlier rank-two knots and their powers. No independent global condition promoted. See replay.py and exponential.md.",
+    "attainable_values": "All even ranks still occur in C2. Rank zero is realized in C2 intersect T. Positive ranks there remain undecided.",
+    "asymptotics": "At least exp(c sqrt(N)) rank-zero nonunits in C2 in every large doubling interval pass all root orders and Taylor tests through floor(log2(N)/18). See growing.md. Upper bounds for actual units and Z_N unchanged."
+  },
+  "checked": [
+    {
+      "proof": "asymptotics.md",
+      "review": "asymptotics-review.md"
+    },
+    {
+      "proof": "exponential.md",
+      "review": "exponential-review.md"
+    },
+    {
+      "proof": "depth.md",
+      "review": "depth-review.md"
+    },
+    {
+      "proof": "growing.md",
+      "review": "growing-review.md"
+    }
+  ],
+  "obstructions": [
+    {
+      "proof": "forward.md",
+      "review": "forward-review.md"
+    },
+    {
+      "proof": "adversary.md",
+      "review": "adversary-review.md"
+    }
+  ],
+  "verification": "Independent model reviews and exact finite checks. No formal verification.",
+  "replay": "replay.py",
+  "assignments": [],
+  "pending_reviews": [],
+  "experiment_status": "complete",
+  "stop_reason": "Completed one local follow-up on the twentieth-root diagnostic and its asymptotic consequences. Neither original question is resolved.",
+  "next_action": "Test proposed uniform weighted estimates against the large false-positive population. Positive rank in the full twentieth-root comparison remains undecided."
+}

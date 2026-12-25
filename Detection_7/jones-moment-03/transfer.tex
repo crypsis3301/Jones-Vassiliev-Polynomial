@@ -1,0 +1,753 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[top=25mm,bottom=24mm,left=25mm,right=25mm,headheight=15pt,headsep=9mm,footskip=12mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,amssymb,mathpazo,microtype,fancyhdr,titlesec,booktabs,xcolor,tikz}
+\usepackage[colorlinks=true]{hyperref}
+\definecolor{ink}{HTML}{152E41}
+\definecolor{sea}{HTML}{056961}
+\definecolor{mist}{HTML}{EBF4F2}
+\definecolor{slate}{HTML}{486276}
+\definecolor{rust}{HTML}{AA4B2D}
+\hypersetup{linkcolor=sea,urlcolor=sea,citecolor=sea,pdftitle={Jones coefficients and counts of distinct knots},pdfsubject={Taylor data and short crossing intervals}}
+\newcommand{\tagline}[1]{\textsf{\footnotesize\bfseries\color{sea}#1}}
+\newcommand{\lead}[1]{\par\medskip\noindent\textbf{\color{sea}#1}\enspace}
+\newcommand{\panel}[1]{\par\smallskip\noindent\begingroup\setlength{\fboxsep}{9pt}\colorbox{mist}{\parbox{\dimexpr\linewidth-18pt\relax}{#1}}\endgroup\par\smallskip}
+\newcommand{\UU}{\mathcal U}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\repo}[2]{\href{https://github.com/crypsis3301/Jones-Vassiliev-Polynomial/blob/1cef0bf04425265b9c0c4023190469d831350e9f/#1}{#2}}
+\newtheoremstyle{main}{7pt}{6pt}{\itshape}{}{\color{sea}\bfseries}{.}{.5em}{}
+\theoremstyle{main}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\titleformat{\section}{\Large\bfseries\color{ink}}{\color{sea}\thesection}{.6em}{}
+\titlespacing*{\section}{0pt}{0pt}{10pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\tagline{JONES POLYNOMIALS}}\fancyhead[R]{\small\sffamily\color{slate}Counting knot types}
+\fancyfoot[L]{\footnotesize\sffamily\color{slate}Research draft\quad/\quad 24 December 2026}
+\fancyfoot[R]{\bfseries\color{sea}\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\setlength{\parindent}{1.2em}
+\setlength{\emergencystretch}{1.5em}
+\setlength{\abovedisplayskip}{7pt}
+\setlength{\belowdisplayskip}{7pt}
+\linespread{1.085}
+\raggedbottom
+\begin{document}\color{ink}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\ff}{\mathbf f}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\bbF}{\mathbb F}
+\newcommand{\bits}{\{0,1\}}
+\newcommand{\KK}{\mathcal K}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\cJ}{\mathcal J}
+\newcommand{\cl}{\operatorname{cl}}
+\newcommand{\inter}{\operatorname{int}}
+\pdfbookmark[1]{Jones coefficients and counts of distinct knots}{opening}
+\noindent\tagline{KNOT THEORY\quad / \quad RESEARCH NOTE}
+\par\vspace{4mm}
+{\noindent\fontsize{24}{29}\selectfont\bfseries Jones coefficients and counts\\of distinct knots\par}
+\vspace{4mm}
+\noindent Flipping crossings of one drawing samples some knot types more often than others. A short twist region already presents the same knot in many ways. To give each knot one vote we need to control both the number of possible presentations and the number of different types they can produce.
+
+We study distinct classical knot types in $S^3$. We use oriented knots, counting different mirrors and different reversals separately. We normalize the ordinary Jones polynomial by $V_U(t)=1$ for the unknot $U$. A \emph{unit} has $V_K=1$. Write $c(K)$ for minimum crossing number and $q$ for the number of nontrivial oriented prime units, possibly infinite.
+
+\lead{How often can the first coefficients agree?}
+For positive integers $N,g$, let $\KK(N,g)$ consist of knots admitting a single diagram with at most $N$ crossings and genus at most $g$ by Seifert's algorithm. Use the uniform distribution on these types. Define
+\[
+  \cJ_d(K)=\big([u^j]V_K(e^u)\big)_{j=2}^d,\qquad
+  d_g=\left\lfloor\sqrt{g/\lceil\log_2(4g)\rceil}\right\rfloor .
+\]
+\begin{theorem}\label{jet}
+For $N\ge24g$ and integers $2\le d\le d_g$,
+\[
+            \max_b\Pr_{\KK(N,g)}(\cJ_d=b)\le e^{Cg}N^{1-d}
+\]
+with an absolute constant $C$. At $d=d_g$ this is smaller than every fixed inverse power of $N$ if $g\to\infty$ and $g\log g=o((\log N)^2)$.
+\end{theorem}
+\noindent This applies to the zero vector and to any prescribed Jones polynomial. For example one can take $g=\lfloor(\log N)^{3/2}\rfloor$. The earlier comparison for a full polynomial \cite{span,counts} had an exponential cost in $g^2$ and gave the conclusion for $g=o(\log N)$. It gives a stronger exponent in parts of that smaller range.
+
+\lead{How many units enter in a short interval?}
+Let $B_N$ count all units through $N$ crossings, including $U$, with no genus restriction. For any integers $s=s(N)\to\infty$ with $s=o(N)$ we prove in Section~\ref{window} that
+\[
+           \liminf_{N\to\infty}\frac{N}{s}\frac{B_N-B_{N-s}}{B_N}=q.
+\]
+The normalized fraction also converges to $q$ in natural density. We recover the same number using a sum over all knots in Section~\ref{vis}.
+
+\panel{\textbf{Scope.} The first theorem bounds a frequency along a larger exhaustion. The short-interval statistic measures the number of prime exceptions. In Section~\ref{cost} we also obtain $B_N=o(9.4^N)$ with a further saving. The value of $q$ remains unknown.}
+
+\newpage
+\section{From a drawing to a bounded list of integers}\label{strips}
+\noindent\tagline{PART I\quad / \quad A UNIFORM COUNT FOR TAYLOR DATA}
+\par\medskip
+A crossing occurs twice in the traversal of an oriented diagram. Draw a chord between its two visits. The interlacement matrix has a one precisely between chords with alternating endpoints, and zero diagonal. We recall the strip description of \cite[Section 3]{counts}, keeping track of the cost of recording the plane embedding.
+
+\begin{lemma}\label{templates}
+For each diagram genus $h\ge1$ there are at most $e^{O(h)}$ decorated templates. All knots in this genus with diagram cost at most $N$ can be recorded by a template and integers $X_1,\ldots,X_r$ of specified parities satisfying
+\[
+             r\le6h-3,\qquad \sum_i|X_i|\le N.
+\]
+Each record determines a knot. The interlacement matrix $A$ on one chord per strip has binary rank $2h$. Its binary kernel is the cut space of a connected graph with $r$ edges and minimum degree three.
+\end{lemma}
+
+\begin{proof}
+If $n$ is the crossing count and $b$ the number of Seifert circles, the diagram genus is $(n-b+1)/2$. The Seifert graph has these circles as vertices and the crossing traces as edges. Give each circle a binary label. The jumps when reading labels along the original traversal are the differences across the edges. Conversely, prescribing one jump per chord and an initial label gives consistent labels on the smoothing circles precisely when at each chord the sum of jumps strictly between its visits is zero. This says that the jump vector is in the binary kernel. Thus the kernel is the cut space of dimension $b-1$ and the rank is $2h$.
+
+A bridge gives a zero column, hence a nugatory crossing. Remove it by untwisting. This preserves the remaining interlacements and the genus. Iterate. A bivalent Seifert circle now has both traces on the same side, since a lone trace on one side would be a bridge. Its opposite disk is empty. Such circles give bigons along antiparallel twist strips. Suppress the bivalent vertices. The resulting graph has $v$ vertices, $r$ edges, $r-v+1=2h$ and $3v\le2r$. This gives the claimed size bound.
+
+Each strip duplicates a chord by noninterlacing copies with identical outside neighbors. Summing binary coordinates in each strip sends old cuts to new cuts by telescoping. This summation is onto and the old matrix is $S^{\mathsf T}AS$ for the summation map $S$, proving the kernel and rank assertions. Opposite twists cancel. Record the signed totals, with zero allowed. One or two crossings per strip preserve the connections and serve as a marked model.
+
+There are exponentially many choices at most. A connected plane map with $m=O(h)$ edges can be recorded by an ordered spanning tree, the positions of the remaining half-edges in its contour, and their noncrossing matching in the complementary disk. Tree words, interleavings and balanced parentheses each cost $O(m)$ bits. A root, orientation and local decorations still cost $O(m)$ bits. In particular two-crossing strips are marked by local bigon choices, with no permutation of strip names needed. Read the coordinates in the resulting map order.
+\end{proof}
+
+\newpage
+\section{What the highest-degree terms remember}\label{highest}
+Put $F_j(X)=[u^j]V_K(e^u)$ on one template. We need only its homogeneous terms of degree $j$. For $T\subseteq\{1,\ldots,r\}$ let $\nu(T)$ be the binary nullity of the principal submatrix $A_T$, including $\nu(\varnothing)=0$.
+
+\begin{lemma}\label{symbol}
+The function $F_j$ is polynomial of degree at most $j$. Its degree-$j$ part is $[u^j]G$, where
+\begin{equation}\label{G}
+ G(X,u)=\sum_T(-2)^{\nu(T)}
+      \prod_{i\in T}\frac{e^{uX_i}-1}{2}
+      \prod_{i\notin T} e^{uX_i}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Write $t=a^{-4}$ and $\delta=-a^2-a^{-2}$. The two pairings of an antiparallel strip are the through pairing $I$ and the turnback $f$, with $f^2=\delta f$. A normalized positive crossing acts as $-tI-t^{1/2}f$, with eigenvalues $1,-t$ on $f/\delta,I-f/\delta$. The operator at signed total $X_i$ is therefore
+\[
+                   f/\delta+(-1)^{X_i}e^{uX_i}(I-f/\delta).
+\]
+The sign here is fixed by the template. All factors except $e^{uX_i}$ have coefficients independent of the variables $X$. The degree bound follows, and to get degree $j$ at order $j$ we freeze these other factors at $a=1$.
+
+At that value $\delta=-2$. Set $B_i=I$ for even parity and $B_i=-I-f$ for odd parity. The frozen operator factors as
+\[
+              B_i\left(e^{uX_i}I+\frac{e^{uX_i}-1}{2}f\right),
+              \qquad B_i f=f .
+\]
+The baseline consists of one crossing in each odd strip and a cancelling pair in each even strip. Taking the second term in precisely $T$ reconnects the baseline by an oriented smoothing at one representative visit pair per selected strip. In the even case the other crossing next to the turnback has scalar one at $a=1$.
+
+The binary labelling argument of Lemma~\ref{templates}, now with jumps allowed only at $T$, gives $1+\nu(T)$ components. A normalized link with $b'$ components has value $(-2)^{b'-1}$ at one, by changing crossings to reach the unlink. Orientations after smoothing cause no sign ambiguity since the writhe normalization at one uses only crossing parity. This proves \eqref{G}.
+\end{proof}
+
+\lead{Two variables.}
+A single variable gives $G=1$. For adjacent chords of weights $x,y$ alone the formula gives
+\[
+             G=1-\tfrac34(e^{ux}-1)(e^{uy}-1).
+\]
+For nonadjacent chords it gives $1$. We will use both possibilities. A large collection of nonadjacent chords is informative once a single outside variable is allowed to enter.
+
+\newpage
+\section{Noninterlacing chords give linear equations}\label{independent}
+Choose $2h$ columns of $A$ independent over $\bbF_2$. On the $4h$ visits of these chords bisect the ordered list recursively into near-equal halves. Assign each chord to the first split separating its ends. Some depth receives at least $2h/\lceil\log_2(4h)\rceil$ chords.
+
+Within one node at that depth, order the chords by their left visits. Increasing right visits give a clique, decreasing right visits an independent set. Color by length of the longest increasing subsequence ending at each chord. Each color is independent and the number of colors is at most the largest clique size. Distinct nodes do not interlace and may reuse colors. Hence we have a clique or independent set of size at least
+\[
+                   \sqrt{2h/\lceil\log_2(4h)\rceil}.
+\]
+When $g/2\le h\le g$ this suffices for every $d$ of Theorem~\ref{jet}.
+
+\lead{Choosing the linear forms.}
+In the independent case take $k=d-1$ of these chords with variables $x$. Denote the remaining variables by $y_i$. Put $L_i(x)=\sum_{a\sim i}x_a$, summing over the chosen neighbors. The $L_i$ span the dual of the $x$-space, since the selected columns are independent modulo two and vanish within the independent set. A nonzero minor modulo two is nonzero over the rationals. Reorder the outside sites and take $u_i=L_i(x)$, $1\le i\le k$, as coordinates.
+
+With $y=0$ formula \eqref{G} gives one. Differentiate in $y_i$ at zero and divide by the series variable $u$. Nonneighbors contribute one. The through term gives $1$, and the turnback with no selected neighbor contributes $-e^{uL_i}$. With any nonempty subset of neighbors the induced graph is a star of rank two. The nullity drops by two from the edgeless value, multiplying the contribution by $1/4$. Thus
+\[
+       \frac{1}{u}\left.\partial_{y_i}G\right|_{y=0}
+       = 1-e^{uL_i}-\tfrac14(1-e^{uL_i})=\tfrac34(1-e^{uL_i}).
+\]
+Order terms first by total degree, then total degree in the $u_i$, then lexicographically by the $y_i$ in order and $u_k,\ldots,u_1$. For $1\le j\le k$, the equation at order $j+1$ with its target subtracted, scaled by $-4j!/3$, has highest pair of degrees $(j+1,j)$ with part $\sum_i y_i L_i^j$. Denote this equation by $E_j$.
+
+\lead{Eliminating one site at a time.}
+For $1\le a\le k$ write
+\[
+               D_a(z)=z\prod_{b<a}(z-u_b)=\sum_{j=1}^a d_j z^j .
+\]
+In $\sum_j d_j E_j$ the highest pair of degrees contributes $\sum_i y_i D_a(L_i)$. All terms with $i<a$ vanish. The leading monomial is $y_a u_a^a$. Its two variables are disjoint from those used at every other step. This is the reason for taking several successive orders.
+
+\newpage
+\section{Mutually interlacing chords give power sums}\label{clique}
+In the other case choose $d$ mutually adjacent chords with variables $x_1,\ldots,x_d$. Call all remaining variables $y$. For $p_j=\sum_i x_i^j$, we shall determine the highest parts of $p_2,\ldots,p_d$ successively from $p_1$.
+
+Setting $y=0$ in \eqref{G} leaves nullities zero for even subsets and one for odd subsets of the chosen chords. Indeed the binary adjacency is the identity plus the all-ones matrix. Taking the even and odd parts of the subset expansion gives
+\[
+       G(x,0,u)=\tfrac32\prod_i\frac{1+e^{ux_i}}2
+                  -\tfrac12\prod_i\frac{3e^{ux_i}-1}2 .
+\]
+Use the coefficients of $\log V(e^u)$, which the target determines since $V(1)=1$ and $V'(1)=0$. Taking their parts of degree $j$ in the chosen variables alone amounts to taking $[u^j]\log G(x,0,u)$. This follows by expanding the formal logarithm and using the order-by-order degree bounds.
+
+Put $\kappa_j(b)=j![z^j]\log(1+b(e^z-1))$. Each product above is an exponential with logarithm $\sum_{j\ge1}\kappa_j(b)p_j u^j/j!$, for $b=1/2$ and $3/2$, respectively. Thus at order $j$ we get a homogeneous expression
+\[
+  [u^j]\log G(x,0,u)=
+    \frac{3\kappa_j(1/2)-\kappa_j(3/2)}{2j!}\,p_j
+                  + Q_j(p_1,\ldots,p_{j-1}).
+\]
+The linear term in $p_j$ can only come from the order $j$ term itself in either product, because their combination has constant term one.
+
+\begin{lemma}\label{kappa}
+The coefficient of $p_j$ is nonzero for every $j\ge2$.
+\end{lemma}
+\begin{proof}
+At $j=2$, $\kappa_2(b)=b(1-b)$. For $j\ge3$ use
+\[
+ \log((1+e^z)/2)=z/2+\log\cosh(z/2).
+\]
+Every ordinary Taylor coefficient of $\tanh z$ has magnitude at most one. If $T=\tanh z$, this follows inductively from $T'=1-T^2$ since the coefficient of $z^n$ in $T^2$ is a sum of at most $n+1$ products. Differentiating the display therefore gives $|\kappa_j(1/2)|\le(j-1)!/2^j$.
+
+On the other hand $\kappa_j(3/2)=(-1)^j\kappa_j(-1/2)$ by factoring out $e^z$. The coefficients of all terms in
+\[
+       \log(1-(e^z-1)/2)=-\sum_{a\ge1}\frac{(e^z-1)^a}{a2^a}
+\]
+have the same sign. At order $j$ the terms $a=j,j-1$ alone give, after multiplication by $j!$, magnitude $(1+j)(j-1)!/2^j$. This exceeds $3|\kappa_j(1/2)|$.
+\end{proof}
+
+\newpage
+\section{Counting without enumerating the cancellations}\label{grid}
+Order monomials first by total degree, then degree in the chosen variables, then lexicographically using $x_d,\ldots,x_2,p_1$ before $y$. We have replaced $x_1$ by $p_1$ as a linear coordinate. Lemma~\ref{kappa} gives $d-1$ successive relations whose parts of highest pair of degrees express $p_j$ in terms of earlier power sums. In the ideal generated by these homogeneous parts,
+\[
+           p_j\equiv c_j p_1^j,\qquad e_j(x)\equiv b_j p_1^j
+           \quad (1\le j\le d)
+\]
+for constants $c_j,b_j$, by induction and Newton's identities. Here $e_j$ is the elementary symmetric function of degree $j$.
+
+Apply these congruences to $\prod_{i=1}^d(T-x_i)$ and evaluate at $T=x_i$, for $2\le i\le d$. We obtain a homogeneous consequence
+\[
+          x_i^d-b_1p_1x_i^{d-1}+\cdots+(-1)^d b_d p_1^d
+\]
+in the ideal. Its leading monomial is $x_i^d$. Each such consequence lifts to an equation for the original system with the same leading monomial. Indeed write the consequence as a sum of the homogeneous generators times multipliers in the chosen variables, taking only terms of total degree $d$. Replace each generator by its original equation with target subtracted. Every added term is strictly smaller in the first two comparisons.
+
+\begin{lemma}\label{count}
+For $g/2\le h\le g$, at most
+\[
+                d^d\binom{2N+r-d+1}{r-d+1}
+\]
+integral points of a template of genus $h$ and budget $N$ realize a prescribed $\cJ_d$, for $2\le d\le d_g$.
+\end{lemma}
+\begin{proof}
+All functions on any subset of the integral $\ell^1$ ball of radius $N$ are represented by polynomials of degree at most $2N$. For a point $a$ use
+\[
+       \prod_i\prod_{\substack{-|a_i|\le m\le |a_i|\\m\ne a_i}} (X_i-m).
+\]
+It is nonzero at $a$ and zero at every different point of no larger norm, since some differing coordinate has magnitude at most $|a_i|$. This gives a triangular interpolation matrix. Linear changes of coordinates preserve the degree bound.
+
+On the solution set reduce any monomial divisible by a leading monomial using its equation. Our graded orders decrease strictly without raising total degree. In the clique case $d-1$ exponents are now below $d$. In Section~\ref{independent} each of $d-1$ disjoint pairs avoids $y_a u_a^a$, so either the exponent of $y_a$ is zero or that of $u_a$ is one of $0,\ldots,a-1$. In either case at most $d^d$ choices suffice to fix $d-1$ exponents. The remaining $r-d+1$ exponents have sum at most $2N$. Their count gives the displayed bound on the dimension of all functions, hence on the number of points.
+\end{proof}
+
+\newpage
+\section{A lower count with controlled multiplicities}\label{den}
+Set $m=6g-3$. The earlier lower bound \cite[Section 6]{counts} allowed all $m!$ permutations of the strip lengths when comparing two alternating diagrams. We need a smaller allowance. The interlacements recover the incidences of a cubic graph.
+
+\begin{lemma}\label{lower}
+For $g\ge2$ and $N\ge24g$,
+\[
+                  |\KK(N,g)|\ge e^{-O(g)}(N/g)^{6g-3}.
+\]
+\end{lemma}
+\begin{proof}
+Use a prime reduced alternating maximal generator of genus $g$ with $m$ classes of one or two crossings \cite[Theorem 7.1]{sto}. Here a class consists of equal interlacement columns. The Seifert graph with bivalent vertices suppressed is a three-edge-connected cubic plane graph $D$ \cite[Sections 3 and 5]{sto}. Each strip lies in one class. Since at most $m$ strips are available, there is exactly one per class.
+
+Here $D$ has $4g-2>2$ vertices. A loop or parallel pair would give a cut of size at most two. Also deleting one or two vertices cannot disconnect $D$. Each surviving component would need three edges to the deleted set, forcing two nonadjacent deleted vertices and two components with three outgoing edges each. Adjoin to one component the deleted vertex receiving at least two of its edges. The resulting cut has size at most two.
+
+In each class insert $j_i$ full antiparallel twists preserving alternation, for $0\le j_i\le\lfloor N/(4m)\rfloor$. This duplicates noninterlacing chords with the same outside neighbors, giving class lengths $b_i+2j_i$, $b_i\in\{1,2\}$. The binary rank and the genus stay fixed and the crossing budget is at most $2m+N/2\le N$. The diagrams remain reduced and prime. Indeed the starting interlacement graph is connected. Otherwise an outside chord of one component has both ends in a single gap of that component, since separating some of its chords from others without interlacing any would disconnect it. A nonempty such gap splits off a diagrammatic summand. Conversely a diagrammatic sum disconnects the graph. Duplicating nonisolated vertices keeps it connected.
+
+Two such diagrams giving the same knot are related by flypes \cite{fly}. A flype preserves the labelled interlacements \cite{shadow}. For example it works with any choice of the writhe signs and carries these signs with their crossings. Treat each crossing as a separate odd strip. By \eqref{G} the mixed difference of $[u^2]V(e^u)$ in two signs is $-3$ for adjacent chords and zero otherwise. Thus the class lengths are matched by an automorphism of the quotient interlacement matrix $A$.
+
+By Lemma~\ref{templates} this permutation preserves the binary cut space of $D$, hence also its orthogonal cycle space. Recover vertex stars as the cuts of size three whose deletion leaves all remaining edges joined by chains of cycles. This property is readable from the two spaces since simple cycles are the minimal nonempty supports of cycle vectors. After deleting a star, the graph on the other vertices is two-connected, so any two incident edges are on a common cycle. A nonstar cut has remaining edges on both sides, since each side contains at least two vertices and at most three ends go out.
+
+Consequently each permutation induces a vertex automorphism of $D$, faithfully by simplicity. There are at most $|V(D)|6^{|V(D)|}$ of these, by choosing a root image and local bijections of neighbors. Each class length list determines the $j_i$. Dividing $(N/(4m))^m$ by this exponential allowance proves the claim.
+\end{proof}
+
+\newpage
+\section{The frequency among knot types}\label{frequency}
+\begin{proof}[Proof of Theorem~\ref{jet}]
+The genus zero diagram gives the unknot. For $h<g/2$ count the lattice points of a template by recording signs and nonnegative magnitudes of sum at most $N$. There are at most $2^r\binom{N+r}r$ choices. For $h\ge g/2$ use Lemma~\ref{count}. In this range $r\le 6g-3$. Set $m=6g-3$ and $D=m-d+1$. In the low range $r\le D$, so that in both ranges the count per template is at most
+\[
+             e^{O(g)}\binom{2N+D}D\le e^{O(g)}(N/g)^D .
+\]
+Here $D$ is of order $g$, $d\log d=O(g)$, and $N\ge24g$. Sum over the exponentially many templates and possible genera. Counting a type more than once in this upper estimate does no harm. Divide by Lemma~\ref{lower} to get
+\[
+        \max_b\Pr(\cJ_d=b)\le e^{O(g)}(N/g)^{1-d}
+                                   \le e^{O(g)}N^{1-d},
+\]
+since $d\log g=O(g)$. At $d=d_g$ the hypothesis gives $g=o(d_g\log N)$ and $d_g\to\infty$. The claimed decay follows.
+\end{proof}
+
+\lead{What has been transferred?}
+In a fixed drawing it is possible to bound how many sign choices produce a target polynomial while keeping the crossing number high. That argument alone allows the same knot to occur many times. Here the numerator uses a short description of each knot by signed integers, while the denominator controls the multiplicity of the particular descriptions used for the lower bound. No uniformity in the number of minimum diagrams per knot is required.
+
+\begin{corollary}
+Suppose $g\to\infty$ and $g\log g=o((\log N)^2)$. The number of distinct Jones polynomials on $\KK(N,g)$ exceeds every fixed power of $N$ eventually. The same holds for the number of distinct lists $\cJ_{d_g}$. Even a list of $N^A$ target polynomials, with $A$ fixed and the list allowed to change with $N$, captures a proportion smaller than every inverse power.
+\end{corollary}
+\begin{proof}
+The reciprocal of the largest point mass bounds the number of values from below. Apply a union bound for a list of targets.
+\end{proof}
+
+\panel{\textbf{A limitation.} These populations exhaust all knot types as both budgets increase. They do not sample every knot with $c(K)\le N$ at a given $N$. The proof loses its power saving when the required diagram genus becomes too large. In particular it cannot yet bound the number of prime units independently of $N$.}
+
+\noindent We now drop the genus restriction. We will determine what an interval count measures even when the crossing costs of connected sums are only known to be subadditive.
+
+\newpage
+\section{Counting the arrivals in a short interval}\label{window}
+\noindent\tagline{PART II\quad / \quad CROSSING NUMBER ALONE}
+\par\medskip
+For intuition suppose that two prime units of costs $a,b$ exist, that there are no others, and that their costs add. Then $B_N$ counts lattice points in $ax+by\le N$ in the nonnegative quadrant. Removing the smaller triangle at $N-s$ gives fraction about $2s/N$ for $1\ll s\ll N$. We recover the factor two without assuming that the admissible sets are triangles or that deleting a factor reduces cost.
+
+Let $\PP$ be the set of oriented prime units. Write $q=|\PP|$ and $A(s)=|\{P\in\PP:c(P)\le s\}|$. Put
+\[
+ \Delta_{N,s}=B_N-B_{N-s},\qquad R_{N,s}=\frac{N}{s}\frac{\Delta_{N,s}}{B_N}.
+\]
+Convergence in natural density to $L$ means that for every $\eta>0$ the fraction of indices $N\le X$ with error greater than $\eta$ tends to zero as $X\to\infty$.
+
+\begin{theorem}\label{rate}
+For every integer sequence $1\le s=s(N)\le N$ with $s\to\infty$ and $s/N\to0$,
+\[
+                       \liminf_{N\to\infty} R_{N,s}=q .
+\]
+When $q<\infty$ we have convergence to $q$ in natural density. When $q=\infty$ we have full divergence to infinity.
+\end{theorem}
+
+A unit is exactly a connected sum of prime units, allowing the empty sum. Indeed the Jones polynomial multiplies, and a Laurent unit is a signed monomial, which $V(1)=1$, $V'(1)=0$ force to be one. Oriented prime decomposition gives nonnegative integral multiplicity vectors of finite support. Write $c(x)$ for the cost of the type with vector $x$ and $F_N=\{x:c(x)\le N\}$, so $|F_N|=B_N$. We use
+\[
+         c(x+y)\le c(x)+c(y),\qquad
+         2\|x\|_1\le c(x),\qquad
+         \sum_P c(P)x_P\le152 c(x).
+\]
+These follow from joining diagrams, ordinary genus additivity, and Lackenby's crossing inequality \cite{lack}. The constant $152$ suffices here.
+
+\lead{A finite inequality.}
+For a prime of cost $p\le s$, translate $F_{N-s}$ by $\lfloor s/p\rfloor$ copies of that prime. The result lies in $F_N$. Comparing the sums of $px_P$ on the translated and original sets gives an increase of $p\lfloor s/p\rfloor B_{N-s}$. Only points entering the interval can make a positive contribution to this difference. Summing over primes gives
+\begin{equation}\label{translate}
+       152N\Delta_{N,s}\ge B_{N-s}\sum_{c(P)\le s}c(P)
+       \left\lfloor\frac{s}{c(P)}\right\rfloor
+       \ge\tfrac12 s A(s) B_{N-s}.
+\end{equation}
+Consequently $R_{N,s}\ge(304/A(s)+s/N)^{-1}$ when $A(s)>0$. This proves the infinite case. For $q=0$ the assertion is immediate.
+
+\newpage
+\section{Why the short-interval lower bound is sharp}\label{finite}
+Suppose $0<q<\infty$. The following argument will also apply inside any fixed full-dimensional closed convex polyhedral cone $D$ in the nonnegative orthant. Start with the whole orthant if only the count is of interest.
+
+Use the body from \cite{dilation},
+\[
+ \HH=\overline{\operatorname{conv}}\big(\{0\}\cup
+       \{x/c(x):0\ne x\in\ZZ_{\ge0}^q\}\big),\qquad
+ f(n)=|F_n\cap D|^{1/q},\qquad a=\vol(\HH\cap D)^{1/q}.
+\]
+The body is bounded and contains the simplex from the individual prime costs. We have $F_n\subset n\HH$ and $f(n)/n\to a>0$. Here are details for the lower estimate. For any finite hull generated by $0,w_i/p_i$, with $p_i=c(w_i)$, an integral $x=\sum b_i w_i$ with $b_i\ge0$ has
+\[
+                  c(x)\le\sum_i b_i p_i+O_{(w_i)}(1).
+\]
+Use $\lfloor b_i\rfloor$ copies of each diagram. The residual is a bounded nonnegative integer vector. Consequently every compact subset of the interior of $\HH$, dilated by $n$, contains only admissible lattice points for large $n$. Indeed a finite hull, shrunk slightly towards zero, contains the compact set. This follows by surrounding each point by a small simplex, approximating its vertices from the convex hull and using compactness. Lattice Riemann sums give the limit, since the boundaries have measure zero.
+
+\lead{A lower estimate on every interval.}
+Put $Q=[0,1)^q$. Choose an integral vector $t$ sufficiently far inside $D$ so that $t+[0,1]^q\subset D$. The costs of the finitely many $t+e$, $e\in\{0,1\}^q$, are bounded by some integer $C_D$. Adding thickened sets and allowing for the carry gives
+\[
+      ((F_i\cap D)+Q)+((F_j\cap D)+Q)+t
+       \subseteq (F_{i+j+C_D}\cap D)+Q .
+\]
+By Brunn--Minkowski, $f(i+j+C_D)\ge f(i)+f(j)$. In particular
+\[
+            f(n)-f(n-h)\ge f(h-C_D)=(a+o(1))h
+           \qquad(n\ge h,\ h\to\infty).
+\]
+The lower estimate is uniform in $n$. The volume asymptotic alone would not imply this.
+
+\lead{Excess slopes are rare.}
+Fix $\eta>0$ and $0<\delta<a$. For some $H$ every interval of length $h$ has increment at least $(a-\delta)h-aH$. Among endpoints $n\le X$ with some interval $(n-h,n]$ of length $h\ge M\ge H$ and slope above $a+\eta$, choose the rightmost, keep such an interval and discard all endpoints in it. Repeat. The disjoint intervals cover every candidate endpoint. Their total length $T$ bounds the number of candidates, and there are at most $X/M+1$ gaps. Thus
+\[
+ f(X)-f(0)\ge (a+\eta)T+(a-\delta)(X-T)-aH(X/M+1).
+\]
+For $h=s(n)$ only finitely many indices have $h<M$. Let $X\to\infty$, then $M\to\infty$, then $\delta\downarrow0$. The exceptional density is zero.
+
+\newpage
+\section{Distribution of prime multiplicities}\label{directions}
+For each cone $D$ the slope over $s$ has lower limit $a$ and converges to $a$ in density. Factor the difference of $q$th powers. Since $f(N)/N$ and $f(N-s)/N$ both tend to $a$, we obtain
+\begin{equation}\label{cone}
+ \liminf_{N\to\infty}
+ \frac{|(F_N\setminus F_{N-s})\cap D|}{s N^{q-1}}
+   = q\,\vol(\HH\cap D),
+\end{equation}
+also with convergence in density. For the whole orthant put $v=\vol(\HH)$. Division by $B_N/N^q\to v$ completes the proof of Theorem~\ref{rate}.
+
+\lead{Where do the new vectors lie?}
+For $x\in\HH\setminus\{0\}$ let $\pi(x)$ be the last point of $\HH$ on its ray from zero. Let $\mu$ be the image under $\pi$ of $q$ times Lebesgue measure on $\HH$, ignoring the null point at zero. It has mass $qv$. Define the measure
+\[
+             \mu_N=\frac{1}{s N^{q-1}}
+                \sum_{x\in F_N\setminus F_{N-s}}\delta_{x/N}.
+\]
+\begin{prop}\label{radial}
+For every continuous $\psi\ge0$ on $\HH$,
+\[
+      \liminf_{N\to\infty}\int\psi\,d\mu_N=\int\psi\,d\mu ,
+\]
+and the integrals converge to that value in density.
+\end{prop}
+\begin{proof}
+Write $p_{\max}$ for the largest prime cost. On the interval,
+$\|x\|_1>(N-s)/p_{\max}$ by subadditivity, so the scaled points stay away from zero. On directions in a compact subset of the open positive orthant, the radial endpoint varies continuously. Indeed the gauge $\inf\{b>0:x\in b\HH\}$ is convex and finite there. In these directions the scaled points are uniformly close to their endpoints for large $N$. Otherwise a convergent subsequence would limit to an interior point of $\HH$, impossible by the compact inclusion in Section~\ref{finite} applied with budget $N-s$.
+
+Partition the simplex of directions $\sum_i x_i=1$ into small polyhedral cells. Boundaries lie on finitely many hyperplanes carrying $O(N^{q-1})$ points, negligible after division by $sN^{q-1}$. Discard a narrow neighborhood of the coordinate faces made of cells. Its limiting cone volume is arbitrarily small, so \eqref{cone} makes its mass small in density. For the lower bound at every large $N$ we may simply omit it by nonnegativity.
+
+On each remaining cone use the minimum and maximum of $\psi$ on a small neighborhood of its projected cell. Apply \eqref{cone} to the finitely many cells. Uniform continuity, refinement and then shrinking the discarded neighborhood prove the result. When $q=1$ there is one direction and no discarded cells.
+\end{proof}
+
+\newpage
+\section{Measuring the prime count on all knots}\label{vis}
+We use the earlier visibility statistic \cite{vis,interval}. With the reduced unknot in quantum degree zero and $K^*$ the mirror, sample a homogeneous basis element uniformly from the reduced Khovanov homology over $\bbF_2$ of $(K\#K^*)^{\#n}$. Let $p_n(K)$ be the probability that its quantum degree $2j$ satisfies $[t^j]V_{(K\#K^*)^{\#n}}\ne0$. Put
+\[
+ n_N=256[2(N+1)]^6,\quad y(K)=n_N p_{n_N}(K)^2,\quad
+ Z_\beta(N,s)=\sum_{N-s<c(K)\le N} y(K)^\beta e^{-y(K)} .
+\]
+Here $\beta\ge0$ is fixed. The sum is over \emph{all oriented knot types} in the interval. Use the same index $n_N$ in the numerator and denominator below.
+
+\begin{theorem}\label{all}
+For every sequence $s$ of Theorem~\ref{rate},
+\[
+ \liminf_{N\to\infty}
+   \frac{N}{s}\frac{Z_0(N,s)}{1+\sum_{0<c(K)\le N}e^{-y(K)}}=q .
+\]
+There is convergence in density for finite $q$ and full divergence for infinite $q$.
+\end{theorem}
+\begin{proof}
+We use pointwise estimates from \cite[Sections 1, 2 and 4]{interval}, valid also for our oriented counts. For $c(K)\le N$ nonunits have $y\ge16[2(N+1)]^2$, and nontrivial units satisfy
+\[
+                4(0.274)^2/N^2\le y\le4 .
+\]
+The total contribution of nonunits is $O_\beta(e^{-b N^2})$ for some $b>0$, since labelled diagram encodings give at most $\exp(O(N\log N))$ types. If $q=\infty$ the numerator receives at least $e^{-4}$ per unit in the interval, while the denominator is at most $B_N$ plus the negligible error. Apply Theorem~\ref{rate}. If $q=0$ the nonunit estimate suffices.
+
+Now suppose $0<q<\infty$. For each prime unit $P_i$ give integer $j$ mass proportional to the dimension in quantum degree $2j$ of its reduced homology. Write $\sigma_i^2>0$ for this law's variance and $G_i$ for the gcd of differences of occupied indices. For $x\ne0$ put $S(x)=\sum_i\sigma_i^2 x_i$ and $G(x)=\gcd_{i:x_i>0}G_i$. Uniformly over the nonzero vectors through cost $N$,
+\begin{equation}\label{localfourier}
+             y(K(x))=(1+o(1))G(x)^2/(4\pi S(x)).
+\end{equation}
+This finite-list estimate follows by Fourier inversion as recalled on the next page. In particular $e^{-y}=1+o(1)$ uniformly in the interval, because $\|x\|_1$ is of order $N$. The denominator is asymptotic to $B_N$ by omitting bounded multiplicities first and using $y=O(1/\|x\|_1)$ elsewhere. Theorem~\ref{rate} now applies.
+\end{proof}
+
+\noindent This recovers the prime count without first selecting units in the sum. Computing the sum still requires information on all knot types through the given budget.
+
+\newpage
+\section{The original visibility weight on short intervals}\label{weight}
+For $\beta=1$ the weight is exactly the one in \cite{interval}. Here we give the leading coefficient for general $\beta\ge0$.
+
+\lead{Why \eqref{localfourier} holds.}
+Let $\phi_i(t)$ be the squared modulus of the characteristic function of the row index of $P_i$. Under connected sum the row laws convolve and mirroring negates the row index. For a unit the only visible index is zero. Thus
+\[
+ p_n(K(x))=\frac1{2\pi}\int_{-\pi}^{\pi}
+                           \prod_i\phi_i(t)^{n x_i}\,dt .
+\]
+The factors in use attain their common maximum at $G(x)$ points, equally spaced on the circle. Near each, with local coordinate $t$ and $m=\|x\|_1$, the logarithm of the integrand is $-nS(x)t^2+O(nm t^4)$. There are finitely many supports and $S(x)$ is comparable to $m$. Choose fixed small arcs on which the integrand is bounded by $e^{-nS(x)t^2/2}$. The complement contributes $O(\rho^n)$ for some $\rho<1$, since some active factor is bounded away from one there and occurs at least $n$ times.
+
+After the substitution $z=t\sqrt{nS(x)}$ the error in the exponent on bounded $z$ is $O(z^4/(nm))$. Gaussian integration gives $(1+o(1))/(2\sqrt{\pi n S(x)})$ per maximum, uniformly for $1\le m\le N$ and $n=n_N$. Squaring and multiplying by $n_N$ gives \eqref{localfourier}.
+
+\begin{corollary}\label{weights}
+For $s$ as in Theorem~\ref{rate} and $0<q<\infty$ put $G_*=\gcd_i G_i$. For each fixed $\beta\ge0$,
+\[
+ \liminf_{N\to\infty}\frac{Z_\beta(N,s)}{s N^{q-1-\beta}}
+       =\int_{\HH}\left(\frac{G_*^2}{4\pi S(x)}\right)^\beta d\mu(x)
+       \quad\text{with convergence in density}.
+\]
+The constant is finite and positive. For $q=0$ the sum decays exponentially in $N^2$. For $q=\infty$ it grows faster than every power of $N$.
+\end{corollary}
+\begin{proof}
+For finite positive $q$, coordinate faces have $O(N^{q-1})$ lattice points of weight $O(N^{-\beta})$ in the interval. Off these faces use \eqref{localfourier} and $G(x)=G_*$. The relative error tends uniformly to zero. Apply Proposition~\ref{radial} to the displayed integrand, cutting it off continuously near zero where neither the limiting measure nor the interval measures for large $N$ have mass.
+
+For infinite $q$, any $d$ fixed prime units give $B_{N-s}\gg_d N^d$ by taking all products of bounded total cost, with the constant depending on the chosen primes. Now \eqref{translate} supplies $\gg_d s N^{d-1}$ units in the interval. Each contributes at least a constant times $N^{-2\beta}$ by Section~\ref{vis}. Let $d$ be arbitrarily large. The case $q=0$ was established there.
+\end{proof}
+
+\newpage
+\section{How many assignments can one type have?}\label{amplify}
+\noindent\tagline{PART III\quad / \quad RETURNING TO KNOT SHADOWS}
+\par\medskip
+A shadow is a generic immersion of one circle on the sphere. Crossings are labelled and we count assignments without taking symmetry orbits. It is prime if there is no circle meeting the shadow in two regular points and separating nonempty crossing sets. It is reduced if no crossing is nugatory. A prime shadow can represent a composite knot.
+
+\begin{lemma}\label{two}
+Given oriented shadows with $b>0$ crossings in total, one reduced prime shadow of $b+2$ crossings realizes all connected sums of their resolutions. The two added signs are fixed.
+\end{lemma}
+\begin{proof}
+Omit crossing-free unknot summands and split every disconnected interlacement graph as in Lemma~\ref{lower}. The gap used there is internally paired. A neighborhood of its arc, with complementary regions away from the other arc filled in, exhibits the diagrammatic sum. This decomposition is independent of signs.
+
+On each resulting component mark two distinct edges on one face, for example at a corner. Call the marks entry and exit. Each of the two traversal portions contains a visit. Some chord meets both portions, since otherwise the connected graph would split. Join the exit of each component to the entry of the next by oriented connected sum. Make the selected faces match across the join, turning the incoming diagram over in three-space if necessary. This reflects the projection and exchanges over and under together, preserving writhe signs. The unused first and last marks lie on one common face.
+
+The traversal between these marks contains one of the two portions from every component. Add a Reidemeister II pair along a simple arc of the common face between the marks. Each new chord interlaces a chord of every component, making the whole graph connected. This rules out a diagrammatic sum and an isolated crossing. Choose the cancelling signs. Removing the pair restores the connected sum for every resolution of the old crossings.
+\end{proof}
+
+\lead{One block repeated.}
+Suppose a nontrivial unit of cost $p$ exists and $N\ge s\ge p+2$. Among the units through $t=N-s$ choose $H$ with the largest number of prime factors counted with multiplicity. Then every nonempty unit product appended to $H$ has cost greater than $t$. This uses maximality, even if adding a factor could reduce crossing number in general.
+
+Take $r=\lfloor(s-2)/p\rfloor$ copies of the block and a minimum diagram of $H$. Fill the remaining $N-2-c(H)-rp$ crossings by one-crossing unknot diagrams, and apply Lemma~\ref{two}. In each block choose either its unit assignment or a descending unknot assignment. For $1\le j\le r$, choosing the unit in $j$ blocks gives one type of cost in $(N-s,N-2]$ with at least $\binom rj$ assignments. Different $j$ give different types. Only $rp\le s-2$ sites were allowed to vary.
+
+\noindent The next result shows how much of the interval can be reached by using a finite list of possible blocks.
+
+\newpage
+\section{Realizing most of a short interval}\label{prism}
+\begin{theorem}\label{most}
+Suppose $0<q<\infty$. For every $0<\eps<1$ there is $a>0$ such that, for each sequence $s$ of Theorem~\ref{rate} and every sufficiently large $N$, at least
+\[
+                   (1-\eps)qv\,sN^{q-1}
+\]
+distinct units of cost in $(N-s,N-2]$ can be partitioned into families of size at least $as$. Each family has a common reduced prime shadow of size $N$ with all but at most $s-2$ signs fixed. Each member has at least $2^{as}$ assignments there. The shadow can depend on the family.
+\end{theorem}
+\begin{proof}
+Choose $0<\delta<1/2$ with $(1-2\delta)(1-\delta)^q>1-\eps$. Take a finite inner hull $P$ as in Section~\ref{finite} with volume at least $(1-\delta)v$. For each facet $F$ missing zero choose one vertex $w/p$ of $F$ with $p=c(w)$. Use the unit of vector $w$ as a block. It may itself be composite. The pyramids $Q_F=\operatorname{conv}(0,F)$ have disjoint interiors and cover $P$ up to measure zero.
+
+Set $t=N-s$. We count cosets modulo $\ZZ w$ meeting the prism
+\[
+                  t\big((1-\delta)\operatorname{relint} F+[0,1)w\big).
+\]
+Each represented coset has exactly $t$ integer points there. Its line meets the base plane once and the available interval of coefficients of $w$ has length $t$, half open. This works even for nonprimitive $w$. The volume of the undilated prism is $(1-\delta)^{q-1}pq\,\vol(Q_F)$, since its height is $p$ times the height of the pyramid. Lattice Riemann sums followed by division by $t$ give the number of cosets as
+\[
+             \big((1-\delta)^{q-1}pq\,\vol(Q_F)+o(1)\big)t^{q-1}.
+\]
+For $q=1$ this counts exactly $w$ residue classes on the line.
+
+The first point in a represented coset has form $x=t(1-\delta)y+\theta w$ with $y$ in the relative interior of $F$ and $0\le\theta<1$. Its cost is at most $t(1-\delta)+p+O_P(1)\le t$ for large $t$, by rounding. Move to the last $z=x+\ell w$, $\ell\ge0$ integral, of cost at most $t$. Every later point $z+jw$ has cost greater than $t$. It stays in the open cone over $F$ since $w/p$ is a vertex of $F$. Thus different cosets and different facets give disjoint outputs.
+
+Use the construction of Section~\ref{amplify} starting at $z$. Keep $\delta r\le j\le(1-\delta)r$, where $r=\lfloor(s-2)/p\rfloor$. There are $(1-2\delta)s/p+O(1)$ choices and $\binom rj\ge2^{\delta r}$ by symmetry and $\binom rk\ge(r/k)^k$ for $k\le r/2$. Finitely many blocks allow one $a>0$. Multiplying by the coset counts and summing gives $(1-2\delta)(1-\delta)^{q-1}q\,\vol(P)+o(1)$ times $sN^{q-1}$, which proves the claim.
+\end{proof}
+
+\newpage
+\section{What the estimates leave open}\label{limits}
+By Theorem~\ref{rate}, $\Delta_{N,s}/(sN^{q-1})$ converges to $qv$ in density when $0<q<\infty$. Apply Theorem~\ref{most} with $\eps/2$. For any fixed window sequence and $\eps$, the resulting families therefore include at least a $1-\eps$ fraction of the interval types on a set of budgets of natural density one. The exponent $a$ can depend on $\eps$.
+
+\lead{Why this does not force detection.}
+For $s=\lfloor N^{1/3}\rfloor$, the earlier shadow estimate \cite{local} allows up to $2^N e^{-b(\log N)^{3/2}}$ assignments on a shadow for a prescribed polynomial and crossing cost at least $N-N^{1/3}$. The lower bound $2^{as}$ per type fits easily inside this allowance. Our construction keeps almost all signs fixed. Moreover, every one of these assignments permits the same two-crossing reduction. None realizes its knot with the minimum number of crossings.
+
+\lead{Why the density qualification matters.}
+Even with one formal prime and a crossing cost comparable to multiplicity, subadditivity alone permits large jumps. This example models the counting axioms only. It makes no claim about a realized knot.
+
+Fix an integer $b\ge3$ and large perfect squares $t_j$ with $t_{j+1}\ge16t_j$. Start with $g(k)=\lceil\sqrt k\rceil$ for positive integers. On
+\[
+ I_j=[t_j,t_j+\lfloor\sqrt{t_j}/(2b)\rfloor]\cap\ZZ
+ \quad\text{replace it by}\quad g(k)=\sqrt{t_j}-b(k-t_j).
+\]
+Define $c(0)=0$ and
+\[
+                   c(k)=bk+\min_{k=\sum_i u_i}\sum_i g(u_i),
+\]
+where the parts are positive integers. Concatenation gives subadditivity. Also $bk\le c(k)\le bk+\lceil\sqrt{k}\rceil$. If $k\in I_j$, any partition with a part in $I_j$ pays at least $g(k)$ since the replacement decreases. All smaller parts $u<t_j$ have $g(u)\ge u/\sqrt{t_j}$. For ordinary parts this follows from the square root, and for earlier modified parts it follows from $u\le2t_i$ and $\sqrt{t_j}\ge4\sqrt{t_i}$. Thus a partition using only smaller parts pays at least $\sqrt{t_j}$.
+
+The singleton minimizes throughout $I_j$, so the cost there is the constant $N_j=bt_j+\sqrt{t_j}$. With $s=\lfloor N^{1/3}\rfloor$ we have $R_{N_j,s}\gg N_j^{1/6}$ along this subsequence, despite the density limit one.
+
+\panel{\textbf{Two open bounds.} For $s=\lceil\log N\rceil$, even a bounded subsequence of the ratio in Theorem~\ref{all} would prove prime finiteness. A lower limit below one would prove detection. These conclusions require an upper bound that remains open.}
+
+\newpage
+\section{An upper bound with crossing number alone}\label{cost}
+\noindent\tagline{PART IV\quad / \quad SUMMING OVER PRESENTATIONS}
+\par\medskip
+Return to all oriented types with cost $c(K)$. There is a way to use the coefficient calculation on a counting series for these knots. We need to keep the determinant fixed during a large collection of crossing changes. The series we compare against already imposes determinant one.
+
+\begin{theorem}\label{enumerate}
+For an absolute $b>0$,
+\[
+      \sum_{K:\,V_K=1} (9.4)^{-c(K)}
+               \exp\big(b\log^2(2+c(K))\big)<\infty .
+\]
+In particular $B_N=o(9.4^N\exp(-b\log^2(2+N)))$.
+\end{theorem}
+
+\lead{Two sources of savings.}
+The numerical base improves the earlier $9.456$ by a refinement of a plane-tree count. The logarithmic factor holds at the actual convergence radius of the comparison series. This latter conclusion needs the Jones coefficients. We give the construction because a typical diagram for an unrestricted count need not be typical once determinant one is imposed.
+
+\lead{What is counted.}
+We use the rooted tangle descriptions of \cite[Sections 5--9]{moment}, with the conventions of \cite{costref}. Delete a crossing from a diagrammatically prime piece and keep its sign for reclosure. A description of the remaining tangle is a single crossing, a horizontal or vertical sum, or a substitution in a rooted basic polyhedral template. Slots in such a template have fixed local frames. A sum is an ordered list of perpendicular sums and polyhedral substitutions, followed by an optional free twist. The total number of summands is at least two, counting free crossings individually. All free crossings have the same sign.
+
+A pure twist or a nonempty free twist with a single previously designated rational child is designated rational. In a horizontal sum a vertical rational child has fraction $\pm a/p$, $0<a<p$, in lowest terms. Use its canonical continued fraction expansion ending in a twist of length at least two. A free twist forces its sign on rational children. At most one such child has even denominator and at most one has denominator three. Exchange axes for vertical sums. A sum with other syntax remains undesignated even if another description of the same tangle is rational.
+
+Keep the white triangle tests of \cite{moment}. In the three-connected template map a white degree-three vertex away from the root edge endpoints requires constant checkerboard signs if all three slots are exposed, meaning singles or pure twists presenting their short ends there. For the five-slot template exclude an equator made entirely of designated diagonal pairings, as in \cite[Section 7]{moment}. Count both boundary colors. Require the reclosure to have one component and determinant one.
+
+\newpage
+\section{The comparison series and the numerical base}\label{base}
+Let $D_n$ count those ordered descriptions of cost $n$, including reclosure, with no further minimality test. Write $D(x)=\sum D_n x^n$, with radius $\rho$. We recall two inputs from \cite{moment}, included in the source archive.
+
+First, each unit has a minimum diagram maximizing black regions over the diagram and coloring choices. Split it into diagrammatically prime pieces. Each positive-cost piece is minimum, is itself a unit and has a description counted here. The white test comes from excluding Reidemeister III moves that increase the black count. The rational sign test comes from a one-crossing reduction and the denominator-three exclusion from Fox coloring. The chosen costs add since we split the drawing. No additivity assertion about arbitrary minimum crossing numbers enters.
+
+Second, the nonnegative majorant in \cite[Sections 6--9]{moment} bounds the cost of all such descriptions by counting a larger class. Its tree step uses the contour of a bicolored plane binary tree. A stem is $S$, an edge traversal $E$. Partial closure replaces $SEEE$ by $E$ and deposits a new half-edge at the terminal corner. An inner white node retains degree three if none of its three corners receives such a half-edge.
+
+\lead{One more protected suffix.}
+The earlier test certifies corners immediately after $S,SE,SEE$. Also certify the corner after $SSEEEE$. The first closure touching that suffix must start at its second stem and use the following three traversals. Nothing can pass through that stem earlier. Its terminal corner precedes the corner in question, where the remaining suffix is now $SEE$. Completion adds no half-edge at an inner corner.
+
+Keep states $0,1,2,3$ for capped traversals after a stem and $4,5,6,7$ for $SS,SSE,SSEE,SSEEE$. Reading $S$ sends $0,4$ to $4$ and all others to $0$. Reading $E$ sends the eight states in order to $(1,2,3,3,5,6,7,2)$. The last transition certifies the present corner only. Initialize at state one as before. A node is marked if white and its input and both child results avoid states $3,7$. Use these transitions in the two-child recursion of \cite[Section 8]{moment}, retaining both colors and six possible entry and return states $1,2,3,5,6,7$.
+
+\lead{Exact certificate.}
+The accompanying \texttt{enumerate.py} checks the same operator and sum inequalities with this recursion. At $x=1/9.4$, slot budget $w=0.27395$, triangle factor $z=0.6168$ and cutoff $130$, a 72-entry rational vector rounded upward at denominator $10^{13}$ dominates its recursion. The sum at input one is $1.419470052782$. Integer convolution through tree size $127$ and the tail bound of \cite[Section 9]{moment} give polyhedral budget below $0.001521335$. The final slack $X-D_2-p(Y+D_1)$ in that notation exceeds $9\cdot10^{-7}$. Thus $D(1/9.4)<\infty$ and $\rho\ge1/9.4$. This numerical conclusion uses none of the insertions below.
+
+\newpage
+\section{Changing a tangle while keeping determinant one}\label{fox}
+Work over each prime field with Fox colors. Twice the color on the overpass is the sum of the underpass colors. A knot has determinant one precisely when every such coloring is constant for every prime, by the reduced Fox matrix formula \cite{costref}. Write the four boundary colors in rows $(a,b)$ and $(c,d)$. Then
+\[
+                h=a-c=b-d,\qquad k=b-a=d-c .
+\]
+These equalities follow by summing the alternating boundary relation at all crossings, cancelling twice-used edges with opposite signs. Horizontal concatenation keeps $h$ and adds the $k$'s. Fix the positive integer twist convention $k=h$ at $+1$. A rational tangle of fraction $u/v$ has $(k,h)=(u,v)\tau$ with unique inside coloring given $a,\tau$, by reversible integer twists and quarter-turns. A turn sends the fraction to its negative reciprocal.
+
+\lead{A tangle with two choices.}
+Take the quarter-turn of a horizontal sum $(a/p)+(-b/q')$ with $a q'-bp=1$. Here $a,b$ are now positive numerators. Denote this tangle by $A_{p q'}$. Before turning, $h=p u=q' v$ and $k=a u-bv$, so $u=q' k$, $v=p k$, $h=p q' k$. The turned tangle acts as integer twist $-p q'$ with unique internal colors given its two left colors. The calculation never divides by a denominator in the field.
+\[
+ \begin{array}{ccl}
+ \toprule
+ \text{Tangle}&\text{Cost}&\text{Sum before turning}\\
+ \midrule
+ A_{21}&8&(1/3)+(-2/7)\\
+ A_{63}&11&(4/7)+(-5/9)\\
+ \bottomrule
+ \end{array}
+ \qquad
+ B=A_{21}+A_{21}+A_{21}+\overline{A_{63}} .
+\]
+The bar switches all crossings. Both $B$ and $\bar B$ act as the horizontal identity on colors, with no closed strand and horizontal pairing. Indeed the odd denominators allow through pairings before turning, with exactly one diagonal in each sum. Every $A$ is an undesignated vertical sum. Its rational children satisfy the denominator tests. Each choice costs $35$ crossings.
+
+\lead{What the Jones calculation sees.}
+Orient both through strands left to right. Let $H$ sum the signs of their mutual crossings, choosing $H(+1)=1$. It adds in a horizontal row. For positive proper fractions of odd denominator,
+\[
+ H(p/q')=H(q'/p)\quad(p\text{ odd}),\qquad
+ H(p/q')=1-H((q'-p)/q')\quad(p\text{ even}).
+\]
+For the first identity, a quarter-turn of a diagonal pairing reverses exactly one strand upon restoring the orientation, and the mirror reverses the sign again. The second follows by addition and mirroring. Removing integer parts gives differences $H(1/3)-H(2/7)=5$ and $H(4/7)-H(5/9)=-1$. The turn negates each, giving $H(B)=-16$. Reorienting either strand leaves the magnitude $16$.
+
+\newpage
+\section{Realizing the coefficient calculation inside a slot}\label{gadget}
+Use the smallest basic template with equatorial slots $T,R,F,L$ and central slot $C$. Write $E$ for an exterior lead. The table specifies the slots' ports in local order NW, NE, SE, SW. Each port names its neighbor or the exterior. The four exterior leads are in order $T,R,F,L$.
+
+\begin{center}
+\begin{minipage}{.42\linewidth}
+\centering
+\begin{tikzpicture}[scale=.82]
+\draw[slate,thick] (0,1.5)--(1.5,0)--(0,-1.5)--(-1.5,0)--cycle;
+\draw[slate,thick](-2.5,0)--(2.5,0) (0,-2.5)--(0,2.5);
+\foreach \a/\b/\i in {0/1.5/T,1.5/0/R,0/-1.5/F,-1.5/0/L,0/0/C}{
+\node[draw=sea,circle,fill=mist,minimum size=18pt]at(\a,\b){$\i$};}
+\end{tikzpicture}
+\end{minipage}
+\begin{minipage}{.54\linewidth}
+\centering
+\begin{tabular}{ccl}
+\toprule
+Slot&Ports&Effect\\
+\midrule
+$L$&$E,T,C,F$&Identity\\
+$R$&$C,T,E,F$&Identity\\
+$T$&$E,R,C,L$&$+1$\\
+$C$&$R,F,L,T$&$-2$\\
+$F$&$C,R,E,L$&$+1$\\
+\bottomrule
+\end{tabular}
+\end{minipage}
+\end{center}
+
+Fix $s\ge1$, now the number of even orders to test, and put $t=2s-1$.
+In each side slot $L,R$ stack $t$ quarter-turned copies of $B$ or $\bar B$ vertically. Flatten this row into the rotated $A$ children, ending in a vertical free crossing with effective fraction $+1$. Append a horizontal free crossing $-1$ on the right. This gives the indicated identity. The vertical sum is undesignated, so the two free crossings are allowed. In $T$ use one variable $B$ followed by a free crossing. Use the indicated twists for $C,F$. At $C$ the ports from $T,R$ form the left pair, so its $-2$ twists lie along the row. Write each turned rational child in canonical continued-fraction form in the specified frame.
+
+Replacing the sides by their color actions leaves a two-strand row $T,C,F$, with total twist zero. Thus the whole tangle $G_s$ has identity action and unique interior colors. Its connectivity agrees with this action, also seen by coloring components independently modulo two. Both possible white triangle tests touch an unexposed side. The equator is not all designated diagonal. The cost is $2(35t+2)+36+1+2=140s-27$. Replacing the central twist by $-1$ instead gives a fixed shift $+1$. Mirroring gives $-1$.
+
+\lead{Follow the two passages.}
+The upper pass goes from the left exterior through $L,T,R$ to just before $C$. The lower pass goes from just after $C$ through $L,F,R$ to the right exterior. The right-end half twist of each side makes both passes traverse its vertical row in the same direction, down in $L$ and up in $R$. Thus the $2t$ arm blocks occur in monotone order on the two passages, up to reversal of a passage. One strand of the variable $B$ in $T$ lies between the two groups of arms on the upper pass and the other lies outside both. This supplies the center of a star as in \cite[Section 3]{local}.
+
+Keep this one horizontal pattern, in fixed frames, for each outside color. Section~\ref{insert} gives a way to use it at a vertical sum without rotating the entire description.
+
+\newpage
+\section{The endpoint of the series}\label{endpoint}
+We first show $D(\rho)<\infty$. All constructions must preserve the restriction on the whole closure, even when the sign choices are already conditioned on determinant one.
+
+\lead{Combining two inputs.}
+Separate the descriptions into a fixed finite number of classes by reclosure sign and boundary color. Take two in the same class. Remove each closing crossing. Its color equations impose $k=\epsilon h$ for a fixed $\epsilon=\pm1$. Prepend a fixed polyhedral shift $-\epsilon$ in the horizontal direction to produce a horizontal sum with $k'=k-\epsilon h$. For a horizontal sum prepend to its list, leaving the free twist last. A single input becomes a free crossing at the end. Otherwise concatenate the two children. The shift is undesignated and unexposed. All tests are respected.
+
+Now $k'=0$ permits only constant colorings, by the determinant condition on the input. Prepending instead of appending changes the initial color by a translation for fixed $h$, which has no effect on this condition. The new tangle has a unique coloring for each prescribed top pair $(a,b)$, equivalently $(a,k')$. Indeed the two strands cut at undercrossings give $n+2$ arcs for $n$ crossings, with $n$ Fox equations. Prescribing $a,k'$ makes a square system with trivial kernel over each prime field.
+
+Stack the two new horizontal sums vertically. Each is an undesignated sum, and both have the same required boundary color, set by the outside coloring. Their stack preserves the common top difference $k'$ down to the bottom. It has unique interior given the top colors and is constant at $k'=0$. Prepend a fixed polyhedral horizontal shift $+1$ and reclose imposing $k=h$ on the shifted result. This forces the unshifted $k'$ to vanish. Thus only constant colorings occur, including modulo two, so there is one component and determinant one. The ordered lists recover both inputs upon deleting the shifts. The old free length distinguishes a single from a pure twist.
+
+Writing $D_i$ for each class series, this gives $x^eD_i(x)^2\le C D(x)$ with fixed overhead $e$ and bounded ambiguity $C$, for $0<x<\rho$ with $x\le1$. We have $\rho<1$. Indeed use a horizontal twist of length two with reclosure leaving one twist, and prepend any number of $G_1$ choices. This gives at least $8^j$ descriptions at cost $3+113j$. Cauchy--Schwarz over the finitely many classes now bounds $D(x)$ uniformly as $x\uparrow\rho$. Nonnegativity proves the endpoint claim.
+
+\lead{Why the endpoint matters.}
+At any smaller argument a logarithmic saving follows simply by decreasing the argument. At $\rho$ there is no room for that step. The additional restriction on the Jones polynomial must be used inside the count.
+
+\newpage
+\section{How often the insertions occur}\label{insert}
+Call every sum node and every single polyhedral slot a site. Use a fixed horizontal pattern $G_s$. At a horizontal sum prepend it. At a single slot replace the crossing by the horizontal sum of $G_s$ followed by that free crossing.
+
+At a vertical sum prepend the horizontal sum of $G_s$ and a fixed quarter-turn of $B$. The latter is a vertical identity on colors. In the horizontal concatenation it forces $h=0$, and the first factor contributes zero to $k$. Given the top colors the interior is unique. This realizes a vertical identity with overhead $35$ and keeps the order of all free twists. The turned $B$ is expanded as four horizontal children in a vertical sum with no free crossings. The wrapper is undesignated.
+
+All insertions can be made together, even at nested sites. They preserve the outside coloring and the global determinant. Changing a designated rational ancestor to an undesignated sum or an exposed slot to an unexposed one only relaxes the tests. The free twists stay last. Fix one syntax for each added pattern.
+
+\lead{Few sites.}
+Let $u,v,p$ count sum nodes, singleton slots and polyhedral nodes. All template slots together number at least $5p$ and at most $p+u+v$. Thus the ordered description tree, with free twists compressed, has $O(1+u+v)$ nodes. The rooted basic templates have at most exponentially many choices in their combined slot count \cite{costref}. Ordered tree shapes, signs and labels cost at most an exponential in the number of nodes. Distributing the free lengths through size $n$ costs at most $\binom{n+u}{u}$. For $u+v\le\delta n$ these bounds give $\exp(o_\delta(1)n+o(n))$, where $o_\delta(1)\to0$ with $\delta$. Since $\rho<1$, choose $\delta>0$ so their total weight at $\rho$ decays exponentially in $n$.
+
+\lead{Many sites.}
+For large $n$ set $s=\lfloor10^{-5}\log n\rfloor$, $r=\lfloor\sqrt n\rfloor$. Recognize copies of $G_s$ as rooted subtrees allowing all their variable signs. Such copies are disjoint, because they have no polyhedral descendant. Among inputs of size $n$ with at least $\delta n$ sites but fewer than $r$ copies, insert $r$ copies with fixed signs at chosen sites. There are at least $\binom{\lfloor\delta n\rfloor}r$ choices.
+
+At most $2r$ copies occur in the output. No ancestor of a new copy can become one. Mark the inserted roots and the kind of operation at each. Simultaneous deletion recovers the input, collapsing a lone free crossing back to a single when required. For a constant $C$ the total input weight at $\rho$ is therefore at most
+\[
+       D(\rho)\,\rho^{-r(140s+8)}
+         C^r\binom{2r}r\bigg/\binom{\lfloor\delta n\rfloor}r
+                \le \exp(-\Omega(\sqrt n\log n)).
+\]
+Indeed $\rho^{-1}\le9.4$ and the denominator contributes $(1/2+o(1))r\log n$ on the logarithmic scale. It remains to bound the target mass with at least $r$ copies.
+
+\newpage
+\section{From the coefficient differences to an absolute count}\label{finish}
+Group the remaining descriptions by fixing all but the variable bits of the recognized copies. Their membership and the occurrences themselves are unchanged. A fixed orientation of the common shadow works for the entire group. Write $J\ge r$ for the number of copies.
+
+\lead{Replacing a crossing by a block.}
+Each bit switches the signs of a whole $B$. The Taylor coefficient $[u^d]V(1+u)$ has degree at most $d$ in the crossing bits, by the skein relation. Each difference gains a factor $u$. At $d$ distinct sites the top difference is
+\[
+            \sum_{T\subseteq[d]}2^{d-|T|}(-2)^{\nu(T)}
+\]
+as in \cite[Section 5]{local}, or by \eqref{G} with step two. In a degree-$d$ monomial of $d$ block bits one must choose exactly one crossing per block with the corresponding writhe multiplier. A self-crossing contributes zero because its chord is isolated among the selected crossings. The terms with and without it cancel. Every choice of mutual crossings gives the same chord order. The net factor for each bit is therefore $\pm16$, made positive by relabelling.
+
+\lead{Averaging.}
+We recall the argument of \cite[Sections 6--7]{local}. Pair the $t$ left arms with the $t$ right arms. For each nonzero character of the even coefficients through $2s$ modulo $m=5^{\lfloor(\log_5 n)/10\rfloor}$ let $d$ be its highest order. Retain $d-1$ pairs per copy. Condition on the copies with opposite bits within every retained pair, of independent probability $p=2^{1-d}$. In these copies use one bit per pair and one center bit, freezing the rest.
+
+The two members of each pair have identical adjacencies to all other arms in that copy and to all chords from other copies. Only one member meets the local center. Thus a product using every arm index and a center cancels if it uses several copies. Exchange the arm chosen in a copy without the center. This preserves the induced graph and reverses the sign. In one copy the alternating difference leaves only the full subset in the display. With independent arms, rank is zero if no arm meets the center and two otherwise. With clique arms the nullity is two or zero according to the parity of the number meeting the center. Either gives magnitude $3\cdot2^{d-2}16^d$, invertible modulo $m$.
+
+Apply Cauchy--Schwarz in each of the $d-1$ arm vectors, differencing against independent copies. Terms missing a vector disappear. By degree, each surviving term involving a center is one of the diagonal products just computed. Its coefficient is nonzero modulo $m$ if all arm differences are nonzero, independently with probability $p$. Averaging that center gives modulus at most $\cos(\pi/m)$. For $A$ active copies the character bias raised to $2^{d-1}$ is at most $(1-p(1-\cos(\pi/m)))^A$. Taking the root and averaging the binomial count gives at most $\exp(-p^3J/m^2)$, since $1-e^{-x}\ge x/2$ on $[0,1]$ and $1-\cos(\pi/m)\ge2/m^2$.
+
+\newpage
+\section{Conclusion and checks}\label{checks}
+\begin{proof}[Conclusion of the proof of Theorem~\ref{enumerate}]
+Within the determinant-one class, Fourier inversion bounds the fraction of each group giving any prescribed polynomial by
+\[
+          m^{-s}+\exp(-2^{3-6s}r/m^2)\le e^{-b_0\log^2 n}
+\]
+for some absolute $b_0>0$ and all sufficiently large $n$. Since $D(\rho)<\infty$, this and Section~\ref{insert} show that the description series for the target $1$ is summable at $\rho$ even with the extra factor $\exp(b\log^2(2+n))$ for $0<b<b_0$ small enough.
+
+Use the chosen splitting of each minimum unit diagram from Section~\ref{base}. The series over distinct oriented piece types is bounded by twice the description series. Set $L(n)=\log^2(2+n)$. The ratio $L(n)/n$ decreases for $n\ge1$, since $\log(2+n)\ge2n/(2+n)$, as seen by minimizing the difference at $n=2$. Thus $L$ is subadditive on positive integers. Decrease $b$ so $\rho^n e^{b L(n)}$ is uniformly below one there. The multiset Euler product of these piece weights converges because their sum does. A multiset determines an oriented connected sum. Different unit types cannot choose the same multiset. Subadditivity of $L$ and additivity of the chosen diagram costs imply
+\[
+            \sum_{K:\, V_K=1}\rho^{c(K)} e^{bL(c(K))}<\infty .
+\]
+The unknot is a single extra term. Since $\rho\ge1/9.4$ the stated series converges. For the count, the weights $9.4^{-n}e^{bL(n)}$ eventually decrease to zero. Multiply the cumulative count by the weight at $N$ and apply dominated convergence to this summable series.
+\end{proof}
+
+\lead{Independent finite checks.}
+The included programs check the highest-degree formula by bracket calculations, the leading monomials by polynomial operations, interpolation on integer balls, and the tree and tangle calculations. The programs use the Python standard library. Their precise scopes and output are in the accompanying archive. The proofs of the limiting statements do not rely on finite extrapolation.
+
+\lead{What remains to be shown.}
+The reference radius concerns descriptions with determinant one. These may overcount knot types, and the argument gives no matching lower bound on the number of types. The comparison does yield an upper bound on \emph{distinct} units. Its exponential rate still allows infinitely many prime units. The conditional fraction of units among the minimum assignments of an arbitrary shadow also remains open.
+
+\panel{\textbf{The missing estimate.} Theorem~\ref{all} would turn an upper bound on the short-interval ratio into a bound on $q$. A budget-by-budget exponential upper estimate does not control this ratio. The denominator counts the accumulated contribution at the very same budget.}
+
+\newpage
+\section*{References and dependencies}
+\addcontentsline{toc}{section}{References and dependencies}
+\noindent The project citations link to the source files at revision \texttt{1cef0bf}. The two local companion papers and the numerical verification code are included with the source of this draft.
+
+\begingroup\small
+\begin{thebibliography}{99}
+\setlength{\itemsep}{5pt}
+\bibitem{span} Jones--Vassiliev project, \repo{Detection_4/jones-three-skill.tex}{\emph{Jones span and polynomial frequencies across knot types}}, Theorem 1.1.
+\bibitem{counts} Jones--Vassiliev project, \repo{Detection_4/jones-unit-counts.tex}{\emph{Counting knots with Jones polynomial one}}, Sections 3 and 6.
+\bibitem{sto} A. Stoimenow, \href{https://stoimenov.net/stoimeno/homepage/papers/3angwsv6.pdf}{\emph{On dual triangulations of surfaces, Lie algebra invariants, and alternating link volumes}}, Sections 3, 5 and Theorem 7.1.
+\bibitem{fly} A. Stoimenow, \href{https://arxiv.org/abs/1101.3390}{\emph{Diagram genus, generators and applications}}, Section 2, including the flyping and primality theorems.
+\bibitem{shadow} Jones--Vassiliev project, \repo{02-shadow-bounds/JVP_shadow_bounds.tex}{\emph{Sharp bounds for the Jones polynomial on a shadow cube}}, discussion of labelled flypes.
+\bibitem{lack} M. Lackenby, \href{https://arxiv.org/abs/0805.4706}{\emph{The crossing number of composite knots}}, Theorem 1.1.
+\bibitem{dilation} Jones--Vassiliev project, \repo{Detection_5/jones-dilation.tex}{\emph{Counting Jones units by crossing number}}, admissible multiplicities and finite convex hulls.
+\bibitem{vis} Jones--Vassiliev project, \repo{Detection_6/jones-visibility.tex}{\emph{Counting knots by the visibility of Jones coefficients}}, uniform separation.
+\bibitem{interval} Jones--Vassiliev project, \repo{Detection_6/jones-intervals.tex}{\emph{Jones visibility on intervals of crossing numbers}}, variance, Fourier estimate and weighted dilation.
+\bibitem{local} Jones--Vassiliev project, \emph{Jones polynomials on almost minimal diagrams}, companion research draft, Sections 3 and 5--7.
+\bibitem{moment} Jones--Vassiliev project, \emph{Bounds for the Jones phase moment}, companion research draft, Sections 5--9 and numerical certificate.
+\bibitem{costref} Jones--Vassiliev project, \repo{Detection_6/jones-trial-16/cost.md}{\emph{A crossing bound from prime tangle diagrams}}, rooted descriptions, fractions and Fox coloring.
+\end{thebibliography}
+\endgroup
+\end{document}

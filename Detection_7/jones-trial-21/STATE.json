@@ -1,0 +1,55 @@
+{
+  "round": 21,
+  "baseline": "1cef0bf04425265b9c0c4023190469d831350e9f",
+  "target": "CONJECTURE.md",
+  "summary": "RESULTS.md",
+  "status": "open",
+  "checked": {
+    "21.A": [
+      "growth.md",
+      "growth-review.md",
+      "growth_check.py"
+    ],
+    "21.B": [
+      "positive.md",
+      "positive-review.md",
+      "positive_check.py"
+    ],
+    "21.C": [
+      "precision.md",
+      "precision-review.md",
+      "check.py"
+    ],
+    "21.D": [
+      "explore.md",
+      "explore-review.md",
+      "explore_check.py"
+    ],
+    "21.E": [
+      "strategy.md",
+      "strategy-review.md",
+      "strategy_check.py"
+    ],
+    "21.F": [
+      "grouping.md",
+      "grouping-review.md",
+      "grouping_check.py"
+    ]
+  },
+  "checks": "python3 -IB jones-trial-21/replay.py",
+  "transcript": "replay.txt",
+  "verification": "Independent model reviews relative to the cited earlier results. Finite calculations support specific identities. No external peer review or formal verification.",
+  "publication": "local only",
+  "pending_reviews": [],
+  "assignments": [],
+  "obstructions": [
+    "Each exact unit contributes at least a constant times N^(-2). The remaining issue is bounding distinct types.",
+    "The global diagram estimate is still exponential. It includes many descriptions of unknots.",
+    "Testing modulo 2^floor(N/64) along with Taylor conditions at both signs and Alexander unity leaves exponentially many prime nonunits.",
+    "The algebraic complement constraint loses force at nearly equal spans. Counting signing patterns alone counts many representatives of the same type.",
+    "For a fixed order within each block there are shadows with 15r crossings requiring at least 977^r distinct cancellation pairings, even with zero information on minimal knot types."
+  ],
+  "next_action": "Exploit crossing minimality together with the full Jones identity. Test whether the simultaneous four-end complement restrictions exclude a large number of distinct types after identifying diagrams of the same knot. Treat reductions in description counts separately.",
+  "stop_reason": "The polynomial claim remains open. The methods in this round control individual contributions, particular forms of cancellation and the radius of convergence of a diagram overcount, but supply no polynomial bound on the number of actual unit types even on one unbounded sequence.",
+  "summary_sha256": "61d9da507809f4840cab89b3b1222059f0b743c4afd21092f059eed0647afdea"
+}

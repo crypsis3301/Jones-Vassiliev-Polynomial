@@ -1,0 +1,88 @@
+{
+  "round": 23,
+  "target": "CONJECTURE.md",
+  "status": "open",
+  "baseline": {
+    "repository": "https://github.com/crypsis3301/Jones-Vassiliev-Polynomial",
+    "commit": "1cef0bf04425265b9c0c4023190469d831350e9f",
+    "local": "../jones-trial-22/RESULTS.md",
+    "sha256": "ee118ddc8b808a66c7623974e42a661c40d075bd71f18d2d6201daf1af528c34",
+    "manifest": "../jones-trial-22/SHA256SUMS"
+  },
+  "assignments": [],
+  "checked": [
+    {
+      "id": "S23",
+      "claim": "Bounded subsequence forces all colors one and sphere absolute values. Prime finiteness implies uniform divergence over nontrivial units.",
+      "proof": "spectrum.md",
+      "review": "spectrum-review.md"
+    },
+    {
+      "id": "N23",
+      "claim": "For any cofinal divisibility sequence the level limit exists and equals H_r.",
+      "proof": "nested.md",
+      "review": "spectrum-review.md"
+    },
+    {
+      "id": "R23",
+      "claim": "Recover color norms from all sufficiently late consecutive degrees. Bounded recurrence rank implies finite expansion. Rank at most four along infinitely many primes suffices for universal color unity on a unit.",
+      "proof": "rigidity.md",
+      "review": "rigidity-review.md"
+    },
+    {
+      "id": "F23",
+      "claim": "Formal four-eigenvalue example separates bounded rank from bounded size even with trace congruences and ordinary unity. No knot realization.",
+      "proof": "formal.md",
+      "review": "rigidity-review.md"
+    },
+    {
+      "id": "Q23",
+      "claim": "A polynomial identity on all determinant-one knots at arbitrary fixed finitely many degrees coprime to ten cannot give a nonzero Fibonacci relation by specialization to unity.",
+      "proof": "quantum.md",
+      "review": "quantum-review.md"
+    },
+    {
+      "id": "M23",
+      "claim": "Nontrivial determinant-one knots have a fixed finite cover over the double cover whose pullbacks have infinite pro-p completion for every relevant p. An equal-Jones pair separates the specific deck action property.",
+      "proof": "maps.md",
+      "review": "maps-review.md"
+    },
+    {
+      "id": "L23",
+      "claim": "For Alexander polynomial one, each fixed Taylor coefficient of the logarithm of the squared Habiro invariant is eventually a constant times the cyclic cover degree. The weaker Laurent bound suffices for J23.",
+      "proof": "lift.md",
+      "review": "lift-review.md"
+    },
+    {
+      "id": "J23",
+      "claim": "Jointly bounded recurrence order and subexponential growth in cover degree on the same infinite set of prime levels imply unity in every color and all prime-level cover magnitudes one. Prime finiteness implies the rank or growth alternative for each fixed nontrivial knot.",
+      "proof": "joint.md",
+      "review": "joint-review.md"
+    }
+  ],
+  "obstructions": [
+    "The ordinary identity restricts residues in selected degrees, with no bound on complex sizes in cofinal degrees or rank at most four.",
+    "The formal model rules out just the specified algebraic inferences. It has no established knot realization.",
+    "The group calculation uses determinant one and nontriviality. No theorem links that growth to quantum operator sizes here.",
+    "All colors equal to one would still need a topological detection theorem. A single nontrivial example would yield infinitely many prime units."
+  ],
+  "pending_reviews": [],
+  "next_action": "Look for a relation specific to cut operators of genuine knot exteriors that excludes the formal example and links ordinary Jones unity to the joint criterion. Distinguish the separate step from all colors to the unknot.",
+  "stop_reason": "The tower tests and their obstructions have been checked. The formal example survives the trace and prime-power tests, and there is no established deduction of the spectral bounds from ordinary unity. Detection and prime finiteness remain open.",
+  "summary": "RESULTS.md",
+  "openings": [
+    "maps-opening.md",
+    "quantum-opening.md",
+    "rigidity-opening.md"
+  ],
+  "checks": [
+    "replay.py",
+    "replay.txt",
+    "maps_check.py",
+    "maps_review.py",
+    "tower_check.py"
+  ],
+  "review_scope": "Independent model reconstructions, with finite tests. No external review, formal verification or priority claim.",
+  "publication": "Local research notes. No changes to the Jones Git repository.",
+  "strategy": "strategy.md"
+}

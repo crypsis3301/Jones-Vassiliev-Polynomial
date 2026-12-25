@@ -1,0 +1,5 @@
+Surgery divided differences checked 3708
+Cube divisibility tests 1080
+Formal symmetric third color squared coefficient norm 254859
+Formal powers through 20 verified
+Squared norm of the twentieth power 68553439540783800173396061169431466712122532246664105472579509727757158147218012765824523295689560638700980220342230812996210741553

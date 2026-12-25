@@ -1,0 +1,25 @@
+01/verify.py
+-1 (-4992, -3199, 8191, 5249, -255)
+2 (1, 4, 10, 21, 3)
+12 (11, 21, 16, 6, 4)
+02/adversary.py
+lengths 88 242 Fox rows [[-122879, -5185, 128064], [139839, 111104, -250943]]
+Recurrence and growth verified. Bit lengths of -s, p, H, C(delta), -C(second)
+[875, 1453, 661, 887, 1762]
+03/adversary.py
+t = 1 cap differences [[1, 1, 0], [4, 0, 1]]
+t = 2 cap differences [[1, 3, 3], [0, 0, 0]]
+t = 3 cap differences [[4, 1, 3], [0, 0, 0]]
+t = 4 cap differences [[4, 1, 0], [1, 3, 1]]
+Jones at 1/16 modulo 19 and 59 8 0
+03/verify.py
+Unbased color counts [5, 25, 25, 5]
+Jones in ascending degree from -37 to 11
+[1, -6, 17, -29, 25, 17, -99, 186, -219, 156, -14, -137, 225, -223, 159, -84, 32, -8, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -1, 6, -17, 29, -25, -17, 99, -185, 219, -156, 14, 137, -225, 223, -159, 84, -32, 8, -1]
+03/synthesis.py
+Color kernel [(0, 0), (1, 2), (2, 4), (3, 1), (4, 3)] Jones Taylor through order 4 OK, V(1/16) = 17 mod 101
+F1 upper bound for the iterated cable 263113965992
+F2 original bound 539292666384338590451764061397989667337057571621044224000000000
+F2 improved bound 660966496714692
+Mixed triple bottom differences [[4, 2, 4], [3, 4, 3]]
+All finite calculations passed.

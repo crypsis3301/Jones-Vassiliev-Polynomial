@@ -1,0 +1,39 @@
+$ python3 -IB analytic.py
+cap, #states 1.345490487747186 900
+d,f,five,small,tail,P,X,H-free,X-H-zero 9.19 0.881433639157911 0.0003570301523943518 0.0011402013776735912 7.223904475280286e-05 0.0015694705748207458 0.001168206298125093 1.9253771328205754e-05 1.760151596818209e-05
+$ python3 -IB check_cuts.py
+F_2 curl: H-exponents 0, marked [0]
+F_2 Hopf: H-exponents 0, marked [0]
+F_2 trefoil: H-exponents 1, marked [1]
+F_2 figure-eight: H-exponents 1, marked [1]
+F_2 split curls: H-exponents 0, marked [0]
+F_2: 194 cubes, 178 cuts passed
+F_5 curl: H-exponents 0, marked [0]
+F_5 Hopf: H-exponents 0, marked [0]
+F_5 trefoil: H-exponents 2, marked [1]
+F_5 figure-eight: H-exponents 2, marked [1]
+F_5 split curls: H-exponents 0, marked [0]
+F_5: 194 cubes, 178 cuts passed
+$ python3 -IB count-review-contour.py
+tree shapes, distinct terminal hits counted per tree 23713 77378
+direct coefficients agree for L 4 through 10
+direct coefficients agree for L 6 through 10
+$ python3 -IB count-review.py
+slot, twist, no twist 1.8831710709318499e-06 1.8159774281947735e-05 1.110434767721775e-05
+reachable entries 805
+root bound 1.3454904877468348
+reachable entries 128
+five, tail, budget 0.0003570301523943518 7.223904475249968e-05 0.0015694705748204385
+$ python3 -IB geometry_check.py
+rim
+A0 A4 R3 B3 B2 R1 A1 A0 R4 B4 B3 R2 A2 A1
+B0 B4 R3 A3 A2 R1 B1 B0 R4 A4 A3 R2 B2 B1
+spoke
+R0 B1 B2 R2 A3 A4 R4 B0 B1 R1 A2 A3 R3 B4 B0 R0 A1 A2 R2 B3 B4 R4
+A1 R1 B2 B3 R3 A4
+All traces checked for odd bipyramids from 5 to 101.
+All eight binary patch responses checked.
+Sparse-site and uniform-radius inequalities checked.
+$ python3 -IB quantum_check.py
+106505 polynomial-power-step cases, 12115201 blocks, 1 all-zero blocks, 29180 weighted tests
+First exceptions (polynomial, power, step, distinct roots, count) {'general': ((1, 3, -3), 4, 2, 2, 1)}

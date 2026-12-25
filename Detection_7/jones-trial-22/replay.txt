@@ -1,0 +1,14 @@
+b_check.py
+V {-6: 1, -5: -2, -4: 2, -3: -2, -2: 1, 1: 2, 2: -2, 3: 2, 4: -1}
+Delta {-5: -1, -4: 3, -3: -3, -1: 4, 0: -5, 1: 4, 3: -3, 4: 3, 5: -1}
+V {-6: 1, -5: -2, -4: 2, -3: -2, -2: 1, 1: 2, 2: -2, 3: 2, 4: -1}
+Delta {0: 1}
+Both certificates verified.
+b_review.py
+L cycle [0, 1, 3, 2] writhe 1 trace OK, Alexander minor multiplier 1 * t^ 9
+R cycle [0, 2, 1, 3] writhe -1 trace OK, Alexander minor multiplier 1 * t^ 7
+cover_check.py
+Whitehead example B and norm representatives [-3, 0, -4, 2] [21, 0, 10, -10]
+Torus signed vacuum permutations checked 234
+Balanced example determinant -1, lens numerators 3 and 8
+Two-residue support tests 1156

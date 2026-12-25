@@ -1,0 +1,79 @@
+{
+  "round": 24,
+  "target": "CONJECTURE.md",
+  "status": "open",
+  "baseline": {
+    "repository": "https://github.com/crypsis3301/Jones-Vassiliev-Polynomial",
+    "commit": "1cef0bf04425265b9c0c4023190469d831350e9f",
+    "manifest": "../jones-trial-23/SHA256SUMS",
+    "sha256": "4d239e4633b6593e53c3a18d57ba79c31fe997dfebb284701f788a11b32ea137"
+  },
+  "checked": [
+    {
+      "id": "E24",
+      "claim": "The third-color coefficient energy criterion is equivalent to detection. Under a finite positive prime count the rate converges to the stated supremum.",
+      "proof": "third.md",
+      "review": "mixed-review.md"
+    },
+    {
+      "id": "M24",
+      "claim": "A quantum weighted interval has a gap in its exponential rate and a three-case classification.",
+      "proof": "mixed.md",
+      "review": "mixed-review.md"
+    },
+    {
+      "id": "G24",
+      "claim": "A nontrivial third-color unit gives high multiplicative rank for one finite group on genus-one prime units.",
+      "proof": "growth.md",
+      "review": "growth-review.md"
+    },
+    {
+      "id": "B24",
+      "claim": "For every positive integer b a group can be selected with rank at least a positive constant times X^b under the same seed assumption.",
+      "proof": "growth-review.md",
+      "review": "mixed-review.md"
+    },
+    {
+      "id": "U24",
+      "claim": "Marked surgery vanishing counts admit fixed-knot and uniform finite-list bounds. Trivial colors would require many classically independent invisible core differences.",
+      "proof": "unity.md",
+      "review": "unity-review.md"
+    },
+    {
+      "id": "D24",
+      "claim": "Fibonacci higher-cover polynomial obstruction for admitted degrees and prime examples with unbounded dyadic magnitudes at fixed precision.",
+      "proof": "direct.md",
+      "review": "direct-review.md"
+    },
+    {
+      "id": "T24",
+      "claim": "The scalar growth and multiplicativity data tested separately permit exponential third-color energy in a formal model.",
+      "proof": "stress.md",
+      "review": "mixed-review.md"
+    },
+    {
+      "id": "F24",
+      "claim": "Actual nonunits can pass any fixed finite list of levels at every cyclic degree, all colors at prescribed roots, and every chosen finite-type precision, with arbitrary fixed powers of multiplicative rank growth for appropriate finite groups.",
+      "proof": "strategy.md",
+      "review": "strategy-review.md"
+    }
+  ],
+  "assignments": [],
+  "pending_reviews": [],
+  "summary": "RESULTS.md",
+  "checks": [
+    "checks.py",
+    "replay.txt"
+  ],
+  "opening": "unity-opening.md",
+  "strategy": "strategy.md",
+  "review_scope": "Independent model checks with cited dependencies. No external peer review, proof-assistant verification or claim of literature priority.",
+  "publication": "Local notes only. The Jones repository is unchanged.",
+  "obstructions": [
+    "The earlier weighted count does not bound the third-color energy on units. Scalar estimates permit exponential growth.",
+    "The satellite and finite-group amplification needs J_3=1. Finite tests permitting nonunits cannot give the desired exact-fiber bound.",
+    "At surgery slopes ordinary Jones unity fixes one residue only. No applicable bound on the invisible skein subspace has been proved."
+  ],
+  "next_action": "Seek an upper bound for the third-color energy E_N on the exact ordinary fiber by using a common geometric constraint on the original diagram and its two parallels. Test any proposed inequality against both connected powers and the finite-level nonunits in strategy.md.",
+  "stop_reason": "The proposed combinations have been tested, including the all-colors case. They yield conditional and equivalent criteria, with no sufficient upper estimate. Neither conjecture is settled."
+}

@@ -1,0 +1,5 @@
+# Short C2 check
+
+Use the [same six-plat](synthesis.md) with $X=\sigma_2^{-1}\sigma_1^{10}\sigma_2$, $Y=\sigma_3^{-1}\sigma_2^{-1}\sigma_1^{-2}\sigma_2\sigma_3$, $G=XYX^{-1}Y^{-1}$ and word $G(\sigma_3\sigma_4)^6 G^{-1}$. At tenth roots other than minus one $X$ acts by a scalar. At minus one the middle twist is scalar. Thus the same cap argument gives the exact tenth-root tests. The 84 crossings and three bridges give F2 and F1 by the earlier verdicts.
+
+[The check](synthesis.py) gives the color kernel $(u,2u)$, hence fourth-cover rank two, and $V(1/16)=17\bmod101$. It computes the normalized bracket at $A=1+B$ modulo $B^5$, where $B=2^{1024}$, obtaining one. Indeed its Laurent radius is at most 504 and the sum of absolute coefficients is at most $4^{84}$ by smoothing (at most 84 excess loops). Each Taylor coefficient through order four is therefore bounded by $4^{84}508^4<B/2$. Successive reduction and division by $B$ prove exact Taylor agreement, hence also $a_2=0$ as in the [second round](../02/adversary.md). This is a separate example, with no unrestricted precision claim.

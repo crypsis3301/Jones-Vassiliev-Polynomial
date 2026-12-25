@@ -1,0 +1,3 @@
+# Second round
+
+Use [C1](../01/VERDICT.md) on the [original target](../CONJECTURE.md) and the [frozen inputs and scoring rule](../BASELINE.md). Look beyond satellite presentations. Investigate what the exact identity forces geometrically at an arbitrary cut of a knot diagram containing repeated braid blocks, allowing arbitrary exteriors and orientations. Every assertion must quantify over all knots. A fresh actual C1 witness is needed. A Jones identity about a family without an independent geometric consequence earns no credit. Record any extra assumptions and check earlier results on twists and repeated patterns. No change to the frozen C0 list.

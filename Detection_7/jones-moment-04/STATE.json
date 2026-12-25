@@ -1,0 +1,32 @@
+{
+  "round": "moment-04",
+  "target": "target.md",
+  "baseline": "1cef0bf04425265b9c0c4023190469d831350e9f",
+  "previous": "../jones-moment-03/STATE.json",
+  "status": "Jones detection and prime finiteness open. Global square-root torsion theorem and its visibility application proved in the draft.",
+  "proofs": [
+    "cuts.tex",
+    "analytic.md",
+    "geometry.md"
+  ],
+  "progress": {
+    "objects": "Universal H torsion bound. No individual hypothetical unit excluded.",
+    "attainable_values": "The number q of oriented prime units is unknown.",
+    "asymptotics": "Arbitrary growing sublinear windows for the original weight, cubic sampling, conditional Taylor rarity under twist-invariant tests, absolute all-knot summability at 9.19."
+  },
+  "independent_model_reviews": {
+    "topology": "cut-review.md",
+    "probability_and_limits": "ratio-review.md",
+    "twist_classes": [
+      "conditioning-review.md",
+      "flypes.md"
+    ],
+    "absolute_count": "count-review.md",
+    "geometric_comparison": "geometry-review.md",
+    "final_manuscript": "final-review.md"
+  },
+  "finite_checks": "verification.txt",
+  "obstruction": "No upper bound on the weighted arrival fraction relative to cumulative mass for infinitely many N. An absolute exponential upper bound and conditional two-budget rarity both permit sparse exceptions.",
+  "next_action": "Compare actual types before and after enlarging the cost budget, retaining exact unity. Avoid replacing types by diagrams, even after bounded disk tests.",
+  "publication": "Local only"
+}

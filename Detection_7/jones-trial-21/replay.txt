@@ -1,0 +1,34 @@
+growth_check.py
+Lv [6, -3, 6, -6, -3, 0, 0] cofactor 399
+tree and sum slacks 5.30298802911648e-05 1.7001459850170396e-05 1.447196670653511e-05
+same budgets without Fox filter -5.526388175277056e-06
+penalized sum slack 0.002101214376092943
+positive_check.py
+exact four-atom inequalities 10920
+B=350 H=3.064e+16 R=1 y=3.87133645e-06 relative_error=2.2e-16
+B=350 H=3.064e+18 R=1.34666951 y=7.02074129e-06 relative_error=2.2e-16
+B=350 H=1.226e+20 R=36.326755 y=0.00510874384 relative_error=2.2e-16
+B=350 H=3.064e+19 R=16.3630776 y=0.00103655154 relative_error=2.2e-16
+B=350 H=3.064e+20 R=43.8559885 y=0.00744592617 relative_error=2.2e-16
+B=350 H=1.547e+26 R=49.9999868 y=0.00967833602 relative_error=0
+explore_check.py
+Word encodings through length 13: 16382
+Counts for length 13: [4, 8, 24, 64, 160, 384, 884, 1972, 3940, 6528, 8120, 8192, 8192]
+check.py
+crossings 56
+H min -42 max 22 at +1,-1 (2, 2)
+[-1, 3, -2, 0, 3, -5, 4, -3, 0, 2, -4, 5, -3, 0, 2, -2, 1]
+R min -38 max 18 at +1,-1 (2, 2)
+[1, -4, 5, -1, -7, 13, -10, 0, 10, -12, 6, 1, -4, 3, -1]
+g min -26 max 26 at +1,-1 (4, 1)
+[2, -8, 18, -30, 36, -30, 12, 12, -30, 36, -30, 18, -8, 2]
+Tangle recursions checked through 20 leaves.
+strategy_check.py
+trees 1805 binary covariance rank 12
+witness degrees (negative, positive) [(-19, (8, 8)), (-15, (33, 33)), (-11, (66, 66)), (-7, (115, 115)), (-3, (154, 153)), (1, (159, 159)), (5, (154, 154)), (9, (132, 132)), (13, (68, 68)), (17, (14, 14))]
+witness neighbors (degree, sign) [((-11, -1), 5), ((-11, 1), 5), ((-7, -1), 2), ((-3, -1), 4), ((-3, 1), 5), ((1, -1), 1), ((5, 1), 2), ((9, -1), 1)]
+determinant one 1945 monomial 1455 balanced isolation 755
+different sorted pairings 1205 binary ranks [(13, 500), (14, 955)]
+grouping_check.py
+Unit assignments 1455 pairwise incompatible subset 977
+First ten incompatible masks [234, 362, 436, 468, 486, 490, 492, 494, 500, 502]

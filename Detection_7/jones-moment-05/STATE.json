@@ -1,0 +1,25 @@
+{
+  "round": "moment-05",
+  "target": "target.md",
+  "baseline": "1cef0bf04425265b9c0c4023190469d831350e9f",
+  "previous": "../jones-moment-04/STATE.json",
+  "status": "Exact matching rates and complete bar pairing criterion established in the research draft. Jones unknot detection, subexponential rank on units and prime finiteness open.",
+  "controlling_proof": "pairing.tex",
+  "progress": {
+    "objects": "No individual hypothetical unit excluded. Comparison conditions in target.md unchanged.",
+    "attainable_values": "The number of oriented prime units remains unknown.",
+    "asymptotics": "Sharp finite bound on unmatched bars under unity. Exact exponential rate with a fixed distance cap for all knots. Finite criterion for all bars to pair eventually on mirror-double powers. No sublinear estimate for log h.",
+    "geometry": "Directed cuts control all ordered lengths via one coloring. A family of unknot presentations has provably exponential intermediate multiplicity and a final differential of maximal rank."
+  },
+  "independent_model_reviews": {
+    "main_manuscript": ["final-review.md","appendix-review.md","last-review.md"],
+    "matching": ["pair-review.md","distance-review.md","caps-review.md","bars-review.md","box-review.md"],
+    "geometry": ["geometric-review.md","adversary-review.md"]
+  },
+  "finite_checks": "verification.txt",
+  "pending_reviews": [],
+  "archived_unverified": "trees.md. Superseded numerically by a stronger preprint claim and unused.",
+  "next_action": "Study lower bounds on rank T from the two local chain complexes, retaining exact Jones unity. Test the maps before collapsing to dimensions. Check coverage of all knots. A single cut estimate without control of T permits exponentially large errors.",
+  "stop_reason": "The requested research milestone was reached for torsion cancellation. The total multiplicity remains the open part of detection.",
+  "publication": "Local only"
+}

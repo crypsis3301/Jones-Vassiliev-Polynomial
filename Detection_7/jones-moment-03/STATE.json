@@ -1,0 +1,28 @@
+{
+  "round": "moment-03",
+  "baseline": "1cef0bf04425265b9c0c4023190469d831350e9f",
+  "previous": "../jones-moment-02/STATE.json",
+  "question": "Global ordinary Jones unknot detection and finiteness of distinct prime units",
+  "status": "Both conjectures open. Distinct-type transfer and sharp short-interval laws established in draft.",
+  "draft": "transfer.tex",
+  "review": "README.md",
+  "evidence": "verification.txt",
+  "investigations": [
+    {"track":"A", "scope":"Minimum resolutions on a given shadow", "outcome":"Partial count by twin classes in relative.md. The conditional fraction is open."},
+    {"track":"B", "scope":"Distinct types", "outcome":"Theorem 1 on growing Taylor data and Theorem 14 on absolute summability at 9.4 with a logarithmic correction."},
+    {"track":"C", "scope":"Distribution and amplification", "outcome":"Theorems 8 and 10 measure the prime count on every growing sublinear window sequence. Theorem 13 is conditional on a positive finite prime count."}
+  ],
+  "reviewed": [
+    "Bracket sign conventions, interpolation on integer balls and multiplicity in the lower count",
+    "Short intervals, cone limits, all-knot visibility and the density qualification",
+    "Prime shadow construction, slack of two crossings and lattice prisms",
+    "Rational tree bound, slot frames, identity and shift actions, stacking and preservation of determinant one"
+  ],
+  "limits": [
+    "No exclusion of individual hypothetical units",
+    "No estimate of the normalized interval upper ratio on an infinite subsequence",
+    "Internal proof review and finite tests only"
+  ],
+  "next": "For s=ceil(log N), bound the Theorem 10 interval mass relative to the cumulative mass at the same visibility index on an unbounded sequence. A finite bound for the scaled ratio proves prime finiteness. A bound below one proves detection.",
+  "publication": "Local only"
+}

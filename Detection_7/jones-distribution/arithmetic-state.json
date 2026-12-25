@@ -1,0 +1,36 @@
+{
+  "target": "Distribution of oriented prime Jones units and the global detection and finiteness questions",
+  "round": "arithmetic-01",
+  "baseline": "1cef0bf04425265b9c0c4023190469d831350e9f",
+  "status": "arithmetic development complete, detection and finiteness open",
+  "checked": [
+    "recover",
+    "scale",
+    "weights",
+    "mean",
+    "energy",
+    "smoothed",
+    "angthm",
+    "critical",
+    "average",
+    "strong",
+    "arcgap",
+    "false"
+  ],
+  "review": "arithmetic-review.md",
+  "progress": {
+    "objects": "No new exact unit or exclusion of an exact unit",
+    "asymptotics": "Phase second moment, growth scales, conditional prime gaps and unconditional finite-test obstruction"
+  },
+  "obstructions": [
+    "No independent bound on the exact all-knot moment",
+    "Finite root tests through order sqrt(X) admit exponentially many prime nonunits"
+  ],
+  "next_action": "Seek a direct upper estimate for the signed moment on all knots under the exact visibility test.",
+  "stop_reason": "The requested development, proofs and checks are complete. The analytic estimate is open.",
+  "files": {
+    "jones-arithmetic.pdf": "e73876881fe7a272754f8c84f8a2a9dfdf12f2d0b5e64c772481cb8398183380",
+    "jones-arithmetic.tex": "39ab6a2747f6bd063fd6052fe03c5aa808d702029f36978a1981135dff24808e",
+    "checks.py": "a538c6c4e23d495e69851f20b6b9194ce68a9637066df9ee1470bbc5571d57c3"
+  }
+}

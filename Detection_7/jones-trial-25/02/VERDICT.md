@@ -1,0 +1,9 @@
+# Second decision
+
+**C2 is C1 plus F2.** With the word length $\ell$, width $n$, exterior crossing count $h$ and $B_0$ of [the proof](forward.md), require that for every diagram of a knot with a pure braid power $\beta^s$ and $|s|>B_0$, replacing that block by $\beta^u$ gives a knot with determinant one for **every integer** $u$. This is a condition on the double covers, independent of testing further Jones values. It implies the complementary kernels and odd-width restrictions in that proof. No separate rank assumption about the fourth cover enters C2.
+
+* Exclusion. The [six-plat example](adversary.md) with a five-strand block passes C1 at every positive multiple of ten. At $s=10^{63}$ it exceeds the threshold. Replacement by a single copy gives determinant 12,927,283,201. The block has no positive power which is a multitwist.
+* Hypothesis. The propagation uses a Laurent polynomial identity with bounded support. At the chosen threshold the exact hypothesis is sufficient. A sufficiently small support relative to the length, plus determinant one, also suffices. The result cannot force long repetitions to exist.
+* Independence. The [first-round witness](../01/forward.md) concerns satellite descriptions. The new witness has bridge number at most three. See the [proof review](forward-review.md) and the [witness review](adversary-review.md).
+
+For checking future witnesses, the [review of the constants](forward-review.md) gives a useful consequence. Every determinant-one knot with a diagram through 120 crossings satisfies F2 in all presentations. For $n\ge3$ the trivial Temperley–Lieb quotient removes a factor of $d-1$ from the splitting-degree estimate. This absorbs the allowance $R=720$ in the proof. Width two has two monomial eigenvalues and admits direct degree separation.

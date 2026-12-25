@@ -1,0 +1,7 @@
+84 crossings: mod Phi20 (-8843, 7684, 3072, -4384, -3584, 2060, 8520, -9132) norm 429580484401
+86 crossings: mod Phi20 (-589, 702, -110, -232, 60, -154, 590, -530) norm 39055818038761
+i, j, diagram cost, first Taylor correction (degree, coefficient) 0 1 86 (6, -120)
+i, j, diagram cost, first Taylor correction (degree, coefficient) 0 2 146 (6, -240)
+i, j, diagram cost, first Taylor correction (degree, coefficient) 1 2 194 (8, 2160)
+i, j, diagram cost, first Taylor correction (degree, coefficient) 2 2 290 (10, -19440)
+All exact Python checks passed.

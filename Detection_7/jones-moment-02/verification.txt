@@ -1,0 +1,6 @@
+Smoothing counts agree on 11464 matchings with 1 to 6 chords.
+All 84 diagonal and mixed contrasts agree in degrees 2, 4, 6.
+Degree bounds and top differences agree on 56 three-braid words (3368 resolutions).
+Threshold inequalities pass at w=1000 and n=2^2500.
+Equatorial example passes for 660 (q,t) choices, 1927 disjoint-star instances.
+Pure-block contact bounds pass for 269 (q,L) choices.

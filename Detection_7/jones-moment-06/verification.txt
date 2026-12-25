@@ -1,0 +1,13 @@
+python3 -IB check_unroll.py
+Saddle/slide fields 2,3,5,7, truncated polynomial paths 1008
+Path morphism pairs 324
+Exact Laurent pair widths 65536
+Nonhorizontal twist comparisons 72462
+python3 -IB local_check.py
+Counter({'knots': 123, 'units': 93, 'rank T total': 76, 'bound total': 76, 'nonzero T': 44, 'dot positive': 44, 'mixed positive': 44, 'sharp nonzero': 44, 'mixed strict': 18, 'residual positive': 10, 'rank refinement strict': 0, 'dot strict': 0})
+Extra unit (actual rank, dot bound, mixed bound, closed rank, refined bound) (7, 3, 6, 1, 7)
+Extra unit (actual rank, dot bound, mixed bound, closed rank, refined bound) (11, 4, 9, 1, 9)
+python3 -IB strategy_check.py
+(1, 1, 1) (1,) {'cuts': 246, 'marked': 960, 'length-two deaths': 7, 'connector': 183, 'insertion': 32} nonconnector difference ((1, 7), (11, 5, 3, 3), (15, 3, 3, 3))
+(1, 1, 1) (1, -1, 1) {'cuts': 2509, 'marked': 12288, 'length-two deaths': 422, 'connector': 1662, 'insertion': 62} nonconnector difference ((1, 7), (11, 5, 3, 3), (15, 3, 3, 3))
+(1, 1, 1) (1, 1, 1) {'cuts': 2509, 'marked': 12288, 'length-two deaths': 481, 'connector': 1662, 'insertion': 62} nonconnector difference ((1, 7), (21, 11, 9, 9), (25, 9, 9, 9))

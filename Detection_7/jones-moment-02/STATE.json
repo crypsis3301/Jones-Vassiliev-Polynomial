@@ -1,0 +1,55 @@
+{
+  "round": "moment-02",
+  "baseline": "1cef0bf04425265b9c0c4023190469d831350e9f",
+  "previous": "../jones-moment-01/STATE.json",
+  "target": "Global ordinary Jones unknot detection and finiteness of distinct prime units",
+  "status": "Open. A uniform asymptotic incidence theorem is proved in the draft.",
+  "review": "README.md",
+  "draft": "shadows.tex",
+  "checked": [
+    "Theorem 1, uniform joint probability with up to floor(n^(2/5)) frozen sites",
+    "Theorem 2, common set of coordinates and prescribed Taylor residues",
+    "Corollary 9, first crossing window and exact switch layers in Section 9",
+    "Section 10, perturbations, nearby distinct types, conditional counterexample",
+    "Section 11, equatorial shadows with explicit disjoint stars"
+  ],
+  "progress": {
+    "objects": "No exclusion of an individual hypothetical unit.",
+    "attainable_values": "Every residue vector in Theorem 2 occurs for every exterior when its second assertion applies.",
+    "asymptotics": "The earlier O(C^(-1/2)) fair incidence bound at first cost becomes superpolynomially small. General theorem uniform over all n-crossing shadows and all targets, with c(K) >= n - n^(1/3).",
+    "distinct_types": "No improvement of 9.456 summability or the unweighted lower limit in moment-01."
+  },
+  "supporting_proofs": [
+    "overpass.md",
+    "star.md"
+  ],
+  "pending_reviews": [
+    "Separate proposals in seifert.md, seifert-witness.md, seifert_check.py and tangle.md are outside this proof and await independent review.",
+    "short.md is an unused auxiliary proposal on short chords."
+  ],
+  "obstructions": [
+    "No lower bound on the number of almost minimal assignments on an arbitrary shadow.",
+    "Rare assignments can still represent many distinct knots on different shadows.",
+    "The two-braid example rules out replacing the joint probability by the general conditional one."
+  ],
+  "next_action": "Test whether a hypothetical unit forces many almost minimal unit sign assignments on some common projection, or a controlled exceptional class of supporting projections. A count based only on a crude bound for all shadows loses the gain.",
+  "stop_reason": "The requested research milestone was achieved for the global assignment distribution. The local note and checks have been independently reviewed at the stated level.",
+  "files": {
+    "README.md": "2c6980a0cbd4527520859632b5c194dfa842fe6c485cf58384d507b0796fce17",
+    "check_geometry.py": "c64e6aa5bb01941811403c560d6259348a34779ced09464456f2784002ca4aa7",
+    "check_star.py": "d9647c13ed5eae1993f6f8d5aba04f1b23fbf124093dae2c515a55a276716c77",
+    "overpass.md": "ce90815932b6d01c4c1389d6cfe4e73b98decc5a90dc10fc99f8ff8f8226dd5f",
+    "seifert-witness.md": "406a20e01b3c5f4c21da270f2036ff4d29f90d2140a2c9684f65a93b2986fe8d",
+    "seifert.md": "621e66823913337d1026c60d5f2ab66cf3bcd2165517ca17077b1a825d5196f6",
+    "seifert_check.py": "88e0003c5ad59617abd340e05c49de1bfc9e8710182cd866969a82187941ab50",
+    "shadows.pdf": "f4b8e1c6dd8cfe5b06ed2b15b76fd19820f1f018be6060b6b72cf498c7880baf",
+    "shadows.tex": "775bf0e38c8074dab014ce1366dd416efe0167657f5816f7f2e67a99c4bd8a04",
+    "short.md": "e07175104ce82bfa9ca0bed2fe7f82fdfcf238b5a7b6f8405a741f344eb3e46d",
+    "star.md": "8b77b55670bf259160ff962526e3eabff8636df6bcbe2a0fd36deeb5fd99f30f",
+    "tangle.md": "9d8438c381419f511d0632ee7b69c5fda327aad2dff3d7c771301c480c5c0c6c",
+    "verification.txt": "446d4b2dc761bf83054ab3d16c9f4cb777817dd38c280d05b5089fca2a6dbd56"
+  },
+  "historical_archive": {
+    "shadows-source.zip": "f918d4e1806ecc865ba51c2820a85aa661d173d14fb81e6fc81dea6dd366e6f6"
+  }
+}

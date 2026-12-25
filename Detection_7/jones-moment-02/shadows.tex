@@ -1,0 +1,471 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[top=25mm,bottom=24mm,left=25mm,right=25mm,headheight=15pt,headsep=9mm,footskip=12mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,amssymb,mathpazo,microtype,fancyhdr,titlesec,booktabs,xcolor,tikz}
+\usepackage[colorlinks=true]{hyperref}
+\definecolor{ink}{HTML}{152E41}
+\definecolor{sea}{HTML}{056961}
+\definecolor{mist}{HTML}{EBF4F2}
+\definecolor{slate}{HTML}{486276}
+\definecolor{rust}{HTML}{AA4B2D}
+\hypersetup{linkcolor=sea,urlcolor=sea,citecolor=sea,pdftitle={Jones polynomials on almost minimal diagrams},pdfsubject={Uniform estimates on a fixed knot shadow}}
+\newcommand{\tagline}[1]{\textsf{\footnotesize\bfseries\color{sea}#1}}
+\newcommand{\lead}[1]{\par\medskip\noindent\textbf{\color{sea}#1}\enspace}
+\newcommand{\panel}[1]{\par\smallskip\noindent\begingroup\setlength{\fboxsep}{9pt}\colorbox{mist}{\parbox{\dimexpr\linewidth-18pt\relax}{#1}}\endgroup\par\smallskip}
+\newcommand{\UU}{\mathcal U}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\repo}[2]{\href{https://github.com/crypsis3301/Jones-Vassiliev-Polynomial/blob/1cef0bf04425265b9c0c4023190469d831350e9f/#1}{#2}}
+\newtheoremstyle{main}{7pt}{6pt}{\itshape}{}{\color{sea}\bfseries}{.}{.5em}{}
+\theoremstyle{main}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\titleformat{\section}{\Large\bfseries\color{ink}}{\color{sea}\thesection}{.6em}{}
+\titlespacing*{\section}{0pt}{0pt}{10pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\tagline{JONES POLYNOMIALS}}\fancyhead[R]{\small\sffamily\color{slate}Almost minimal diagrams}
+\fancyfoot[L]{\footnotesize\sffamily\color{slate}Research draft\quad/\quad 24 December 2026}
+\fancyfoot[R]{\bfseries\color{sea}\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\setlength{\parindent}{1.2em}
+\setlength{\emergencystretch}{1.5em}
+\setlength{\abovedisplayskip}{7pt}
+\setlength{\belowdisplayskip}{7pt}
+\linespread{1.085}
+\raggedbottom
+\begin{document}\color{ink}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\ff}{\mathbf f}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\bbF}{\mathbb F}
+\newcommand{\bits}{\{0,1\}}
+\pdfbookmark[1]{Jones polynomials on almost minimal diagrams}{opening}
+\noindent\tagline{KNOT THEORY\quad / \quad RESEARCH NOTE}
+\par\vspace{4mm}
+{\noindent\fontsize{24}{28}\selectfont\bfseries Jones polynomials on\\almost minimal diagrams\par}
+\vspace{4mm}
+\noindent Draw an immersed circle with $n$ crossings. Choose which strand goes over at each crossing by tossing a fair coin. How often can the resulting knot have Jones polynomial one and still need almost all $n$ crossings?
+
+The last requirement matters. In a twist diagram, the two crossings of the clasp cancel for half the choices. The remaining twists unwind, so a single Jones polynomial can account for at least half the assignments however long the twist region becomes \cite{dp,shadow}. We show that a large concentration of this kind requires a substantial loss of crossings.
+
+A \emph{shadow} $S$ is a generic immersion of one oriented circle in the sphere with $n$ transverse double points. Its crossings are labelled. Resolving them by writhe signs $\eps$ gives a knot $K_\eps$ in $S^3$. Write $c(K)$ for its minimum crossing number and $V_K(t)$ for the ordinary Jones polynomial, normalized by $V_{\bigcirc}=1$. A \emph{Jones unit} is a knot with $V_K=1$.
+
+\begin{theorem}\label{main}
+For $a=1/2000$, $n\ge 2^{2500}$, every $n$-crossing shadow and every Laurent polynomial $P\in\ZZ[t^{\pm1}]$,
+\[
+  2^{-n}\#\big\{\eps:c(K_\eps)\ge n-n^{1/3},\quad V_{K_\eps}=P\big\}
+     \ \le\ \exp\big(-a(\log n)^{3/2}\big).
+\]
+The shadow and the target may both vary with $n$. The bound still holds if up to $\lfloor n^{2/5}\rfloor$ arbitrary signs are fixed in advance and the fraction is taken among assignments of the remaining signs.
+\end{theorem}
+
+\panel{\textbf{At $P=1$.} The estimate applies to every minimum diagram of a possible counterexample in the stated range. The fraction of assignments on its shadow that could again give a counterexample needing at least $n-n^{1/3}$ crossings tends to zero faster than every inverse power of $n$. With no signs fixed, we divide by all $2^n$ assignments.}
+
+\lead{How the two conditions interact.}
+Follow the circle in short stretches. If two of them meet twice, a suitable overpass lets us shorten the diagram. If few such shortcuts are available, the order of visits forces many configurations of crossings on which the Jones polynomial can vary. We use the even Taylor coefficients at $t=1$. At each successive order a mixed difference isolates a separate contribution from each configuration.
+
+If detection fails, the first crossing count $C$ of a nontrivial unit is of particular interest. The earlier estimate for the fraction of such assignments on each $C$-crossing shadow was $O(C^{-1/2})$ \cite{layers}. Section~\ref{first} compares the two bounds in their common range. The explicit threshold above is far beyond knot tables.
+
+The proof permits us to pick just $\lfloor n^{2/5}\rfloor$ crossings to randomize, leaving all other choices arbitrary. It also applies to small independent perturbations of a given diagram. Section~\ref{conseq} explains what the result can and cannot say about counting knot types.
+
+\newpage
+\section{A choice of crossings before any signs are known}\label{choice}
+Write $f_j(K)=[u^j]V_K(1+u)$. These are integers even for negative powers of $t$. For $s\ge1$ and $m\ge2$ put
+\[
+       \ff_{s,m}(K)=(f_2(K),f_4(K),\ldots,f_{2s}(K))\pmod m.
+\]
+The choice of even orders ensures that two different arrangements of the crossings give the same nonzero magnitude in the calculation on page~\pageref{diagonal}.
+
+\begin{theorem}\label{local}
+Let $M$ be a positive integer with $M\le n^{2/5}$. Fix $0<\rho\le1/2$ and set
+\[
+  \ell=\log(1/\rho),\qquad s=\left\lfloor\sqrt{\frac{\log M}{1000\ell}}\right\rfloor,
+  \qquad m=5^{\lfloor(\log_5 M)/4\rfloor}.
+\]
+Assume $s\ge1$. Designate up to $M$ crossings as unavailable. There is a set of $M$ available crossings of $S$ for which at least one of the following assertions holds. In each assertion the signs elsewhere may be fixed arbitrarily, and the selected signs are independent with both probabilities at least $\rho$ at each site.
+\begin{enumerate}
+\item The probability of $c(K_\eps)\ge n-M^{9/10}$ is at most $\exp(-M^{9/10})$.
+\item For every $v\in(\ZZ/m)^s$,
+\[
+  \left|\Pr\{\ff_{s,m}(K_\eps)=v\}-m^{-s}\right|\le\exp(-M^{2/5}).
+\]
+\end{enumerate}
+The set and the choice of assertion depend only on the shadow, the unavailable sites and the parameters. Signs at unavailable sites are among the arbitrary outside choices.
+\end{theorem}
+
+\begin{proof}[Deduction of Theorem~\ref{main}]
+In either case, for any target $v$,
+\begin{equation}\label{joint}
+ \Pr\{c(K_\eps)\ge n-M^{9/10},\ \ff_{s,m}(K_\eps)=v\}
+ \le m^{-s}+e^{-M^{2/5}}\le 2M^{-s/5}.
+\end{equation}
+Indeed $w=\log_2 M\ge1000$ since $s\ge1$. Thus $m\ge M^{1/4}/5\ge M^{1/5}$, $s\le w/1000$ and $M^{2/5}\ge w^2\ge(s/5)\log M$.
+
+Take $\rho=1/2$ and $M=\lfloor n^{2/5}\rfloor$. Designate the fixed sites as unavailable. Then $M\ge2^{1000}$, $M^{9/10}\ge n^{1/3}$ and $\log M\ge(\log n)/3$. Since $\lfloor x\rfloor\ge x/2$ for $x\ge1$,
+\[
+  s\ge\tfrac12\sqrt{\log n/(3000\log 2)}\ge\sqrt{\log n}/100 .
+\]
+Each $P$ fixes $v$. Averaging over the other free signs gives $2\exp(-(\log n)^{3/2}/1500)$, at most $\exp(-(\log n)^{3/2}/2000)$ in the stated range.
+\end{proof}
+
+\lead{The proof in reverse.}
+The second assertion needs disjoint groups of $4s-1$ crossings with specific relative positions. We call these groups stars. Their supports will include all intervening visits in two intervals of unrestricted length. This allows us to control interactions between different stars. It also makes finding many disjoint supports the main combinatorial issue. We first identify the shortcuts and then prove a packing lemma that supplies one of the two alternatives.
+
+\newpage
+\section{How to save crossings}\label{reduction}
+Cut the parameter circle at a regular point and list its $2n$ visits to crossings. The two visits with the same label are \emph{mates}. Each interval of visits is represented by a closed subarc with regular endpoints in the adjacent gaps. For disjoint intervals choose disjoint subarcs, even at consecutive gaps.
+
+\begin{lemma}\label{shortcut}
+Consider one interval of at most $L$ visits containing a matched pair, or two disjoint intervals of at most $L$ visits each joined by at least two pairs. Prescribing at most $L$ signs in a single one of the intervals saves at least one crossing in every completion. For several such configurations on disjoint intervals with no label shared between configurations, the savings add.
+\end{lemma}
+
+\begin{proof}
+An arc with simple projection that passes over everything it meets may be replaced by any other simple projected arc with the same endpoints passing over the rest. Take regular endpoints and make all new intersections transverse and away from double points. Indeed, place the complement in the lower ball bounded by the projection sphere, except for the endpoints. Place the overpass just inside the upper ball. Coning its projected arc to the center of the upper ball gives a disk across which it slides, relative to its endpoints, to the two radii. Both choices slide to the same arc.
+
+\lead{One interval.}
+Choose a matched pair $p$ in it with as few intervening visits as possible. They have distinct labels. Cut just before the first and just before the second visit to $p$. The arc between the cuts has simple projection, including one visit to $p$. Prescribe overpasses along it. The cuts lie on adjacent rays of the crossing, so joining them inside their common quadrant removes $p$ and adds no crossings.
+
+\lead{Two intervals.}
+We may suppose that neither contains a matched pair. Pick two mutual crossings $p,q$ consecutive among the mutual crossings on the first arc. The portions between them are simple with disjoint interiors. Name them $A,B$ so that their interior visit counts satisfy $a\ge b$, respectively. Extend $A$ just past $p,q$ and prescribe overpasses at its $a+2$ visits.
+
+Replace this arc by a close parallel of $B$. In small disks about $p,q$, turn from each cut end into the adjacent side of a narrow strip about $B$, avoiding the continuing strand of $B$. In the strip the parallel crosses each of the $b$ transverse passages once. If the ends require different sides of $B$, cross $B$ once on a free part of the strip. The replacement is simple and costs at most $b+1<a+2$ crossings.
+
+\lead{Adding the savings.}
+Disjoint configurations with no shared labels have disjoint compact projected images. Draw the replacements inside disjoint neighborhoods of these images. Perform the moves successively. Each resulting diagram agrees with the preceding diagram outside its neighborhood, so the later moves are still available. The intermediate isotopies need no such restriction.
+\end{proof}
+
+\noindent In a disjoint family, an interval of $L$ visits can share labels with at most $L$ other intervals. We shall use this simple observation to choose independent prescriptions.
+
+\newpage
+\section{Stars in the list of visits}\label{stars}
+Fix a positive integer $t$. Choose disjoint intervals $I,J$ and one visit $z$ outside them. The mate of $z$ lies in $I$. Call this crossing the \emph{center}. Select $t$ visits on each side of the central visit in $I$ whose $2t$ mates occur in $J$ in increasing or decreasing order. These $2t$ crossings are the \emph{arms}. The center and the arms form a \emph{star}. Its support is all of $I\cup J\cup\{z\}$. Unselected visits are allowed in both intervals.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+\fill[mist,rounded corners=2pt](-.35,-.34)rectangle(5.25,.4);
+\fill[mist,rounded corners=2pt](6.05,-.34)rectangle(10.35,.4);
+\draw[slate,->](-.6,0)--(13.15,0);
+\foreach \a/\b/\h/\i in {0/10/2.7/1,1.2/8.95/2.1/2,3.7/7.45/1.4/3,4.9/6.4/.85/4}{
+\draw[sea,thick] (\a,0)..controls (\a,\h) and (\b,\h)..(\b,0);
+\fill[sea] (\a,0) circle(2pt) (\b,0) circle(2pt);
+\node[below=3pt]at(\a,0){$\i$};\node[below=3pt]at(\b,0){$\i$};}
+\draw[rust,very thick] (2.45,0)..controls (2.45,-1.35) and (12,-1.35)..(12,0);
+\foreach \a in {2.45,12}{\fill[rust](\a,0)circle(2.4pt);}
+\node[rust,above=2pt]at(2.45,0){$B$};
+\node[rust,above=2pt]at(12,0){$z$};
+\node[slate]at(-.15,-.74){$I$};\node[slate]at(10.25,-.64){$J$};
+\end{tikzpicture}
+\end{center}
+\noindent\textbf{Reading the picture.} Start in $I$ and pair arm 1 with 3 and arm 2 with 4. The central chord $B$ alternates with precisely one arm in each pair. Reversing the displayed order in $J$ makes all the arms alternate with one another. The central chord still distinguishes the two members of each pair.
+
+In general, two chords are \emph{adjacent} when their ends alternate in cyclic order. Pair the left arms with the right arms in any bijection. In a star the arms are either a clique or an independent set. Any chord with both ends outside $I\cup J$ has the same adjacency to every arm, since neither endpoint separates two visits within either interval. This holds in particular for any chord selected in a star of disjoint support. We need no restriction on other crossings.
+
+\begin{lemma}[Piercing, after Alon \cite{alon}]\label{pierce}
+If at most $k$ star supports are pairwise disjoint, at most $18k$ visits suffice to meet every support.
+\end{lemma}
+\begin{proof}
+The empty family requires no visits. Give the supports $E$ nonnegative weights $w_E$ of total $W$, with load at most one at each visit. The sum of $w_Ew_F$ over ordered intersecting pairs, including the diagonal, is at most $6W$. For an intersection some left endpoint of one of the at most three intervals belongs to the other support. Sum the load there and allow both orders.
+
+This sum is at least $W^2/k$. Indeed, at fixed total weight maximize the complementary sum over disjoint pairs, ignoring load constraints. For any two intersecting positive supports move their combined weight to the one with greater or equal total weight disjoint from it. The disjoint sum cannot decrease. We end with at most $k$ positive supports, whose squared weights sum to at least $W^2/k$.
+
+Thus $W\le6k$. Finite linear programming duality gives masses on visits totalling at most $6k$ with mass at least one on each support. Some constituent interval then has mass at least $1/3$. Pierce all such heavy intervals in order of earliest right endpoint, choosing that endpoint and deleting all intervals hit. The triggering intervals are disjoint, so there are at most $18k$ choices.
+\end{proof}
+
+\newpage
+\section{The packing argument}\label{packing}
+Put $R=(2t)^2+1$ and $L=4R$. Divide the list into consecutive full blocks of $L$ visits and a final remainder of length less than $L$. Call a full block containing a matched pair, or two full blocks joined by at least two pairs, a \emph{configuration} as in Lemma~\ref{shortcut}. A link between disjoint sets of visits means a matched pair with one end in each.
+
+\begin{lemma}\label{pack}
+Let $h$ be the size of any maximal collection of configurations using disjoint blocks. Let $k$ be the maximum number of stars with disjoint supports in the original list. Then
+\[
+                 \sqrt n\le R(2h+36k+1)+3.
+\]
+\end{lemma}
+\begin{proof}
+Take the hitting set from Lemma~\ref{pierce}. Mark its visits \emph{and their mates}. Remove all full blocks with a mark, all blocks in the collection of configurations and the remainder. Put $q=2h+36k+1$. At most $qL$ visits were removed. The surviving blocks form at most $q$ runs of consecutive full blocks in the original list. No surviving block contains a matched pair, and two such blocks have at most one link, by maximality.
+
+If a center visit survives, its mate misses the hitting set, even if the mate was removed. Hence it is impossible to form a star with both intervals entirely in surviving blocks and the remaining central visit outside those intervals. This is why we marked mates.
+
+\lead{From one block to a segment.}
+Suppose a surviving block $B$ has at least $R$ links to a segment $J$ of consecutive surviving blocks excluding $B$. Minimize the number of blocks in $J$ over all such choices. The links meet distinct blocks of $J$. Among them select $2t+1$ in monotone order on both sides, allowing reversal. Indeed, in a sequence of distinct entries the lengths of the longest increasing and decreasing subsequences ending at each entry give distinct pairs. They cannot all lie in $[1,2t]^2$.
+
+Let $D$ be the block of $J$ hit by the middle link. The first and last $t$ links bracket the \emph{whole} block $D$ in $J$. Any visit in $D$ with mate outside $B\cup J$ would give the forbidden star, using $J$ as the center interval and $B$ as the other. Thus all $L$ visits of $D$ have mates in $B\cup J$. At most one goes to $B$ and none to $D$. One of the two sides of $J$ left after deleting $D$ receives at least $R$ links from $D$, contradicting minimality.
+
+\lead{Between runs.}
+A block sends fewer than $2R$ links into its own run, counting the two sides, and fewer than $R$ to any other run. If two runs $U,V$ shared at least $R^2$ links, choose one from each of $R$ distinct blocks of $U$. Again take $2t+1$ monotone links. The middle block in $U$ must send all $L$ visits into $U\cup V$, or we obtain a star with these intervals. But it sends fewer than $3R$ there.
+
+\lead{Count the visits.}
+At least half of all surviving visits have mates outside their own run. At most $q^2R^2$ go to other runs and at most $qL$ to removed visits. Thus $(2n-qL)/2\le q^2R^2+qL$, giving $n\le(Rq)^2+6Rq\le(Rq+3)^2$.
+\end{proof}
+
+\newpage
+\section{The highest degree in the crossing bits}\label{symbol}
+A positive crossing has bit one and a negative crossing bit zero. A function on the bits has a unique multilinear expansion by successive differences at zero. The coefficient of a monomial on a set of $d$ bits is the positive-minus-negative difference in all those bits at zero. We give the calculation for $f_d$ to make the normalization explicit \cite{limits}.
+
+\begin{lemma}\label{top}
+The multilinear polynomial for $f_d$ has integer coefficients and degree at most $d$. For $d$ distinct crossings $D$ the coefficient of their product is
+\begin{equation}\label{weight}
+          W(D)=\sum_{T\subseteq D} 2^{d-|T|}(-2)^{\nu(T)},
+\end{equation}
+where $\nu(T)$ is the nullity over $\bbF_2$ of the zero-diagonal adjacency matrix on $T$. In particular this coefficient is independent of all signs off $D$.
+\end{lemma}
+\begin{proof}
+Integrality follows from the integer values of the knot coefficients. For intermediate oriented links expand at $t=1+u$ over the rationals. The skein relation reads
+\[
+       V_+-V_-=(t^2-1)V_-+t^{1/2}(t-1)V_0,
+\]
+where $0$ denotes oriented smoothing. Each difference gains a factor of $u$, also after earlier smoothings, since the orientations on the remaining arcs are unchanged. More than $d$ differences therefore annihilate $f_d$. After exactly $d$, taking $[u^d]$ leaves a factor 2 at each retained negative crossing and 1 at each smoothing, followed by evaluation at $t=1$. A link with $b$ components has value $(-2)^{b-1}$ there, by crossing changes to the unlink and the unlink normalization.
+
+To count the components after smoothing $T$, label each component by a bit. Read the labels along the edges of the original circle. At the two visits of a smoothed crossing the labels jump by the same amount in $\bbF_2$, since the smoothing interchanges the outgoing arcs.
+
+Conversely choose one jump per crossing in $T$ and one initial label. Reading around the circle gives a consistent return, since each jump occurs twice. At each smoothing the incoming label at one visit must equal the outgoing label at the other. This says that the jumps strictly between the two visits sum to zero. Interior pairs cancel. The remaining jumps are exactly those at adjacent chords. Thus the possible jumps form the kernel of the indicated matrix. There are $1+\nu(T)$ independent bits in the labelling, proving the formula.
+\end{proof}
+
+\lead{The first contrast.}
+For two chords, the empty subset contributes $4$ and the singletons together contribute $-8$. The full pair contributes $4$ for nonadjacent chords and $1$ for adjacent chords. So the two coefficients are $0$ and $-3$. Exchanging the two arms of the smallest star while keeping the center fixed detects a difference of magnitude $3$. We next show that this calculation persists in all even orders.
+
+\newpage
+\section{A difference that separates the stars}\label{diagonal}
+Take stars on disjoint supports with $t=2s-1$ arm pairs per star. Fix even $d$ between $2$ and $2s$. Keep the center and choose $d-1$ arm pairs in each star, numbering the pairs from $1$ to $d-1$. For this calculation impose opposite signs within each chosen pair. In star $b$ write the two bits of pair $i$ as $(\alpha_{bi},1-\alpha_{bi})$ and write $\beta_b$ for its center bit. All unused signs may be fixed.
+
+\begin{lemma}\label{contrast}
+After the substitution, the coefficient in $f_d$ of
+\[
+                 \alpha_{b_1 1}\cdots\alpha_{b_{d-1},d-1}\,\beta_{b_d}
+\]
+vanishes unless $b_1=\cdots=b_d$. When the indices agree its magnitude is $3\cdot 2^{d-2}$.
+\end{lemma}
+
+\begin{proof}
+By the degree bound a contributing monomial before substitution must use exactly one bit for each displayed variable. Any repeated use would require degree greater than $d$. Thus we take the alternating sum of \eqref{weight} over the two choices within each of the $d-1$ pairs.
+
+If the indices differ, choose an arm pair in a star without the selected center. Exchanging its members preserves every adjacency in the selected graph. Its other selected arms are all adjacent to both or to neither. All selected chords in other stars have identical adjacency to the two members. The two contributions cancel.
+
+Suppose now that all indices agree. Each term of \eqref{weight} omitting a selected arm cancels when we vary that arm. The term with every arm but no center cancels because the arm graph is fixed. Only $(-2)^{\nu(D)}$ from the full set remains. Order each pair so the first choice is nonadjacent to the center, changing at most the overall sign. Write $j$ for the number of selected arms adjacent to the center. Their choice carries sign $(-1)^j$.
+
+\lead{Independent arms.}
+At $j=0$ the matrix has rank zero. At $j>0$ it has rank two, since the only edges are incident to the center. The contrast is
+\[
+           (-2)^d-(-2)^{d-2}=3\cdot 2^{d-2}.
+\]
+\lead{Mutually adjacent arms.}
+The clique on the odd number $d-1$ of arms has adjacency kernel spanned by the all-ones vector. If $j$ is odd the border column pairs nontrivially with this vector, so the rank rises by two. For even $j$ the column is in the image. Eliminating it by matching row and column operations leaves a zero diagonal entry because the form is alternating. The rank stays fixed.
+
+The full nullity is therefore zero for odd $j$ and two for even $j$. Each parity occurs $2^{d-2}$ times. Subtracting the values $1$ from the values $4$ gives the same magnitude.
+\end{proof}
+
+\noindent The vanishing across different stars is essential. It will allow us to average a product of independent factors even though terms of lower degree may couple all the stars.
+
+\newpage
+\section{Averaging over the arm pairs}\label{fourier}
+Write $e_m(x)=\exp(2\pi i x/m)$. We first allow any modulus $m\ge2$ coprime to six. This makes all the nonzero contrasts from Lemma~\ref{contrast} invertible.
+
+\begin{lemma}\label{bias}
+Suppose $N$ stars with $2s-1$ arm pairs each have disjoint supports. Resolve their selected crossings independently and fairly. For arbitrary signs on the other crossings and every nonzero $\lambda\in(\ZZ/m)^s$,
+\[
+  \left|\EE e_m(\lambda\cdot\ff_{s,m})\right|
+           \le \exp\big(-2^{3-6s}N/m^2\big).
+\]
+\end{lemma}
+\begin{proof}
+Use integer representatives for the frequencies, with zero represented by zero. Put $F=\sum_{j=1}^s\lambda_j f_{2j}$ and take the largest $d=2j$ with $\lambda_j\ne0$. Keep $d-1$ arm pairs and the center in each star. Call a star active when all its retained pairs have opposite signs. These events are independent with probability $r=2^{1-d}$. Condition on the active set and freeze everything except the retained pairs and centers in active stars. The variables $\alpha_{bi},\beta_b$ from Section~\ref{diagonal} are independent fair bits.
+
+For each $i=1,\ldots,d-1$ difference the whole vector $X=(\alpha_{bi})_b$ against an independent copy $X'$. With $Y$ denoting all other variables, including copies already introduced, Cauchy--Schwarz gives
+\[
+ |\EE_{X,Y}e_m(G)|^2\le\EE_Y|\EE_X e_m(G)|^2
+     =\EE_{X,X',Y}e_m\big(G(X,Y)-G(X',Y)\big).
+\]
+After the $d-1$ steps the left side has power $2^{d-1}$. Each surviving term must have used every arm index $i$. One involving a center must therefore have degree $d$ and use just one variable per index and one center. By Lemma~\ref{contrast} the part depending on centers is
+\[
+  \sum_{b\ \mathrm{active}}\sigma_b\,3\cdot2^{d-2}\lambda_{d/2}
+        \bigg(\prod_{i=1}^{d-1}(\alpha_{bi}-\alpha'_{bi})\bigg)\beta_b,
+        \qquad \sigma_b\in\{1,-1\}.
+\]
+Average first in the center bits and take absolute values. Terms independent of the centers have modulus one in the exponential. The coefficient of each $\beta_b$ is nonzero modulo $m$ with probability $r$, independently across $b$. A nonzero coefficient gives an average of modulus at most $\cos(\pi/m)$, even if $\lambda_{d/2}$ is a nonunit.
+
+With $A$ active stars the conditional bias to power $2^{d-1}$ is at most $(1-r(1-\cos(\pi/m)))^A$. Taking the root gives a bound $e^{-xA}$, where $x=r^2(1-\cos(\pi/m))$. Now $A$ has binomial law with parameters $N,r$. Since $1-e^{-x}\ge x/2$ for $0\le x\le1$ and $1-\cos(\pi/m)\ge 2/m^2$,
+\[
+ \EE e^{-xA}=(1-r(1-e^{-x}))^N\le e^{-r^3 N/m^2}.
+\]
+The claim follows from $d\le2s$.
+\end{proof}
+
+\newpage
+\section{Choosing the parameters}\label{assemble}
+\begin{proof}[Proof of Theorem~\ref{local}]
+Use $s,\ell,m$ from the statement and set $t=2s-1$. Then
+\[
+ R=(2t)^2+1\le17s^2,\qquad L=4R\le68s^2,\qquad
+ \rho^L\ge M^{-68/1000}.
+\]
+Write $w=\log_2 M\ge1000$. Then $s^2\le w/1000$, $R\le0.017w$ and $L\le0.068w$. Lemma~\ref{pack} gives
+\[
+ \max(h,k)\ge \frac{1}{38}\left(\frac{\sqrt n-3}{R}-1\right)\ge 3M,
+\]
+since $\sqrt n\ge M^{5/4}$ and $M^{1/4}>40w$. An unavailable label can affect at most two block configurations or one selected star in a disjoint packing. Discard any affected items. We still have $M$ items of one kind. Only the selected chords of a star need to be available.
+
+\lead{At least $M$ short configurations.}
+Each uses at most $2L$ visits, so shares a label with at most $2L$ others. Greedy selection leaves at least $M/(2L+1)$ with disjoint label sets. Choose exactly $N=\lfloor M/(2L+1)\rfloor$ of these and take every label in their blocks. Fill out to $M$ with other available crossings.
+
+The prescriptions of Lemma~\ref{shortcut} succeed independently with probabilities at least $\rho^L$. If $X$ counts successes, then
+\[
+  c(K_\eps)\le n-X,\qquad \mu=\EE X\ge N\rho^L\ge 8M^{9/10}
+\]
+since $2(2L+1)\le w$, $N\ge M/w$ and $M^{0.032}\ge8w$. The elementary lower tail bound $\Pr(X\le\mu/2)\le e^{-\mu/8}$ follows by applying Markov's inequality to $e^{-X}$ and using $\EE e^{-X}\le\exp(-(1-e^{-1})\mu)$. This proves the first assertion.
+
+\lead{At least $M$ stars.}
+Take $N=\lfloor M/(4s-1)\rfloor$ of them, select their $4s-1$ crossings each, and fill out to $M$ using available sites. Each selected sign has a mixture representation. With probability $2\rho$ use a fair coin, otherwise use the residual distribution giving the required marginal. For $\rho=1/2$ use only the fair coin. Make all choices independently.
+
+A star uses fair coins throughout with probability $\eta=(2\rho)^{4s-1}$. Condition on the mixture choices and freeze all signs outside the fully fair stars. Apply Lemma~\ref{bias} and average over their binomial count. With $y=2^{3-6s}/m^2\le1$, every nonzero frequency has bias at most
+\[
+    (1-\eta(1-e^{-y}))^N\le \exp(-N\eta y/2)\le\exp(-M^{2/5}).
+\]
+Indeed $\eta\ge M^{-4/1000}$, $2^{-6s}\ge M^{-6/1000}$ by $s\ell\le s^2\ell\le(\log M)/1000$, while $m^2\le M^{1/2}$ and $N\ge M/(8s)\ge M/w$. Thus $N\eta y/2\ge 4M^{0.49}/w\ge M^{2/5}$. All comparisons between $M^\alpha=2^{\alpha w}$ and powers of $w$ here and on page~\pageref{choice} follow at $w=1000$ and persist by taking logarithmic derivatives.
+
+Fourier inversion divides the sum of all $m^s$ characters by $m^s$. The zero frequency contributes $m^{-s}$, and the total error is at most the largest nonzero bias. This proves the second assertion.
+\end{proof}
+
+\newpage
+\section{The first possible counterexamples}\label{first}
+Suppose detection fails and let $C$ be the least crossing number of a nontrivial Jones unit. On a shadow of $n$ crossings with $C\le n\le C+C^{1/3}$, every nontrivial unit automatically satisfies
+\[
+                 c(K)\ge C\ge n-n^{1/3}.
+\]
+Thus the crossing condition costs nothing for the question of how often these counterexamples occur.
+
+\begin{corollary}\label{firstc}
+For $n$ in this window with $n\ge2^{2500}$, freeze any $b\le\lfloor n^{2/5}\rfloor$ signs. Among all choices of the other $F=n-b$ signs, the fraction representing any nontrivial unit is at most $\exp(-(\log n)^{3/2}/2000)$.
+\end{corollary}
+\begin{proof}
+Take $P=1$ in Theorem~\ref{main} and use the displayed inequality.
+\end{proof}
+
+At $n=C$, $b=0$, the earlier bound was $O(C^{-1/2})$ \cite[Theorem 10.4]{layers}. The improvement concerns the rate of a uniform estimate. The number $C$, if it exists, is one fixed integer. The earlier theorem also covers some larger ranges of frozen sites and excess crossings.
+
+\lead{Switching an exact number of crossings.}
+Allow $b\le\lfloor n^{2/5}\rfloor$ fixed sites and set $F=n-b$. From any assignment, switch exactly $r$ of the $F$ free sites uniformly. Set $p=r/F$, $\rho=\min(p,1-p)$ and $M=\lfloor n^{2/5}\rfloor$. Whenever $0<p<1$ and $s\ge1$ in Theorem~\ref{local}, the fraction on this layer of nontrivial units in the same window is at most
+\begin{equation}\label{layer}
+             m^{-s}+(F+1)\exp(-M^{2/5}).
+\end{equation}
+In fact this bounds the joint event of Theorem~\ref{main} for any $n$ and target in the parameter range, independently of the existence of $C$.
+
+To see this, first switch independently with probability $p$, and let $H$ be the number switched. The event $H=r$ has probability at least $1/(F+1)$, since $r$ is a binomial mode. For the shortcut alternative divide its probability bound by this lower bound.
+
+In the star alternative, the same bias bound applies to
+$\EE[e_m(\lambda\cdot\ff_{s,m})e^{i\theta H}]$ for every real $\theta$ and nonzero $\lambda$. Indeed $H$ is affine in the bits even after the pair substitution. The first arm difference removes its center dependence, so the estimate after averaging the centers is unchanged. Freeze the outside signs first and then average. Multiply by $e^{-i\theta r}$ and integrate with $d\theta/(2\pi)$ over one period. This inserts the indicator of $H=r$. Divide by its probability and invert the residue characters. Only the nonzero frequencies incur the factor $F+1$, as claimed.
+
+For $\rho$ bounded below, \eqref{layer} is smaller than every inverse power for large $n$. The same holds when $\log(1/\rho)=o(\log n)$.
+
+\lead{What happens beyond the window?}
+Uniform decay of the fraction of \emph{nontrivial} units on arbitrary shadows, with no crossing requirement at all, would be equivalent to detection. Indeed, if one nontrivial unit has a diagram with $C$ crossings, add $n-C$ separate curls. At least $2^{n-C}$ assignments on the enlarged shadow represent that very knot, since both signs of each curl unwind. The resulting lower bound $2^{-C}$ persists at every $n\ge C$. Conversely detection would make this fraction identically zero.
+
+\newpage
+\section{Nearby knots and the choice of denominator}\label{conseq}
+\lead{Perturbing any starting diagram.}
+Switch each crossing independently with probability $p_n\in(0,1/2]$. Put $\ell_n=\log(1/p_n)$. If $\ell_n=o(\log n)$, then for some absolute $b>0$, uniformly in the starting diagram and the target $P$,
+\begin{equation}\label{noise}
+ \Pr\{c(K)\ge n-n^{1/3},\ V_K=P\}\le
+       \exp\left(-b\,\frac{(\log n)^{3/2}}{\sqrt{\ell_n}}\right)
+\end{equation}
+for all sufficiently large $n$ along the sequence. Indeed take $M=\lfloor n^{2/5}\rfloor$, $\rho=p_n$ in \eqref{joint} and average over the other switches. The quantity inside the floor defining $s$ tends to infinity, so $s$ is bounded below by an absolute multiple of $\sqrt{(\log n)/\ell_n}$.
+
+For example, switch exactly $\lfloor n/\log n\rfloor$ uniformly chosen crossings of a minimum diagram of any hypothetical Jones unit. By \eqref{layer} the chance of remaining a unit needing at least $n-n^{1/3}$ crossings is smaller than every inverse power for large $n$.
+
+\lead{A common set of sites for every starting diagram.}
+Take the parameters of Theorem~\ref{local} with $\rho=1/2$ and no unavailable sites. If more than $e^{-M^{9/10}}$ of all assignments retain at least $n-M^{9/10}$ crossings, the first alternative is impossible by averaging. From \emph{every} assignment one can then reach at least $m^s$ distinct knots by varying the same $M$ sites. Indeed, for every fixed exterior, each residue vector has probability at least $m^{-s}-e^{-M^{2/5}}>0$. These knots have crossing number at most $n$ but may have lost many crossings.
+
+\lead{How many different Jones polynomials occur?}
+For $n\ge2^{2500}$, suppose at least $2^n n^{-D}$ sign assignments on a shadow are minimum diagrams, with $D$ fixed. Theorem~\ref{main} shows that among those diagrams there are at least
+\[
+               n^{-D}\exp\big(a(\log n)^{3/2}\big)
+\]
+distinct Jones polynomials, hence at least as many distinct knots. This lower bound comes from dividing the number of minimum assignments by the maximum number per polynomial.
+
+\lead{Why conditioning changes the answer.}
+Close a two-strand braid with odd $n$ crossings. If the minority sign occurs $j$ times, cancellation leaves exponent $\pm(n-2j)$ \cite{dp}. For $n-2j\ge3$ the remaining diagram is reduced alternating, hence minimum \cite{kauf}. Exponent of absolute value one gives the unknot. For large $n$ the almost minimal event is exactly $j\le r=\lfloor n^{1/3}/2\rfloor$. Conditional on this event, the single exponent $n-2r$ has probability
+\[
+       \frac{\binom nr}{2\sum_{j=0}^r\binom nj}=\frac12-o(1),
+\]
+since consecutive terms going backwards have ratio at most $r/(n-r+1)$. A single polynomial therefore carries at least this much conditional mass.
+
+\panel{\textbf{What remains open.} A single mirror pair of exceptional assignments per shadow is compatible with our bound. Different assignments can also represent the same knot. To improve the existing counts of prime units we would need to control the number of contributing shadows or the multiplicities of representations. Neither finiteness nor unknot detection follows.}
+
+\newpage
+\section{A test of the two alternatives}\label{example}
+Does the proof ever need the Jones calculation on an actual plane curve? In the twist example on the first page, repeated short contacts make direct simplification effective. We give a contrasting test in which the short configurations are too few for that argument. The estimate will then hold even with no lower bound on crossing number.
+
+Mark $2d$ points $0,\ldots,2d-1$ in order on the equator, with $d=q^2+1$ for a positive integer $q$. In the upper hemisphere join partners $x\leftrightarrow -1-x$ modulo $2d$. In the lower hemisphere use $x\leftrightarrow 2q-1-x$. Each is a noncrossing matching. The first consists of nested pairs, and the second is its rotation by $q$ positions. Join across the equator transversely.
+
+\begin{center}
+\begin{tikzpicture}[x=1.25cm,y=.88cm,font=\small]
+\draw[slate,thick,->](-.65,0)--(9.7,0);
+\foreach \a/\b/\h in {0/9/2.75,1/8/2.2,2/7/1.65,3/6/1.1,4/5/.55}
+{\draw[sea,very thick](\a,0)..controls(\a,\h)and(\b,\h)..(\b,0);}
+\foreach \a/\b/\h in {0/3/1.1,1/2/.55,4/9/1.65,5/8/1.1,6/7/.55}
+{\draw[rust,very thick](\a,0)..controls(\a,-\h)and(\b,-\h)..(\b,0);}
+\foreach \a in {0,...,9}{\node[fill=white,inner sep=1.4pt]at(\a,0){$\a$};}
+\draw[rust](0,0)circle(7pt);
+\end{tikzpicture}
+\end{center}
+\noindent\textbf{Before smoothing, $q=2$.} Start at 0 and take the upper arc to 9. Following the lower arc to 4 and continuing gives the cycle $0,9,4,5,8,1,2,7,6,3,0$. The equator is cut between 9 and 0 in the drawing.
+
+In general the visits on the second curve alternate between
+\[
+       e_j=2qj,\qquad o_j=-1-2qj\pmod{2d},
+       \qquad 0\le j<d .
+\]
+Since $\gcd(q,d)=1$, this is one circle. Smooth the crossing at 0 to join it to the equator. Choose the smoothing and starting point giving first $1,\ldots,2d-1$ on the equator, then $o_0,e_1,o_1,\ldots,e_{d-1},o_{d-1}$. This is a classical shadow with $n=2d-1$.
+
+Use the fair parameters of Theorem~\ref{main}. For large $q$ we have $q>2L$ since $L=O(\log n)$. At most one full block straddles the join. Away from it a configuration needs two labels in a common block of each list. Two even labels or two odd labels cannot do this. Their indices differ by $1\le |j-j'|\le L$ in the second list, so their equatorial cyclic distance is $2q|j-j'|$ between $2q$ and $d$, too large.
+
+For opposite parity the labels are $e_j,o_{j+k}$ with $|k|\le L$. The residue $4qj+1+2qk$ must lie within $L$ of zero modulo $2d$. Each residue of $4qj$ occurs at most twice for $0\le j<d$, since $d\mid 2(j-j')$ for equal residues. Hence $h\le1+2(2L+1)^2$. This is $o(M)$, so the proof must supply the stars. The second assertion of Theorem~\ref{local} bounds every Jones atom, including all unknot assignments at $P=1$, by $m^{-s}+e^{-M^{2/5}}$.
+
+\lead{Seeing the stars directly.}
+For $1\le j\le\lfloor q/2\rfloor$ we have $e_j<d$ and $o_j\ge d$. Divide these indices into full consecutive batches of $2t$, dropping any remainder. In each batch starting at $a$, use the even labels as arms. Take the two intervals spanned by them on the two lists and choose $e_{a+t-1}+1$ as center on the equator. Its mate is an odd label below $d$, hence outside all second-list intervals. This gives $\lfloor q/(4t)\rfloor$ disjoint stars.
+
+\newpage
+\section{Checking the argument}\label{check}
+The proof uses no computer enumeration. The accompanying Python program \texttt{check\_star.py} provides finite checks of the coefficient computations. It can be run with the Python standard library.
+
+\begin{center}
+\begin{tabular}{@{}lr@{}}
+\toprule
+Test population & Cases\\
+\midrule
+Matchings with one through six chords & $11\,464$\\
+Contrasts on two stars for $d=2,4,6$ & $84$\\
+Signed closures of three-strand braid words & $3\,368$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\lead{What can be tested directly.}
+One can smooth all the selected crossings by reconnecting the arcs and count the cycles without using a matrix. The first test compares that count with $1+\nu$ in Lemma~\ref{top}. The second checks both the zero and the nonzero cases of Lemma~\ref{contrast}. The third computes the Jones polynomial by the Kauffman bracket, varies the crossing signs and compares the resulting multilinear coefficients with \eqref{weight}. A second script, \texttt{check\_geometry.py}, checks the explicit stars in Section~\ref{example} and the numerical inequalities at the threshold.
+
+\lead{What requires the general argument.}
+The separation between the two intervals and the last central visit enters twice. In Lemma~\ref{pack}, marking mates ensures that the last visit avoids the hitting set. In Lemma~\ref{contrast}, disjoint supports ensure that an arm exchange away from the chosen center leaves the graph unchanged. The finite tests cannot certify either assertion over arbitrary shadows, or the probability estimates at growing orders.
+
+\renewcommand{\refname}{References}
+\begin{thebibliography}{9}\small
+\bibitem{alon}
+N. Alon, \href{https://web.math.princeton.edu/~nalon/PDFS/intervals2.pdf}{\emph{Piercing $d$-intervals}}, Discrete Comput. Geom. \textbf{19} (1998), Theorem 1. We included the fractional matching argument for three intervals.
+
+\bibitem{dp}
+A. Ducharme and E. Peters, \href{https://arxiv.org/abs/1912.06286}{\emph{Combinatorial random knots}}, Involve \textbf{13} (2020), 633--654. See Sections 4--5 in the preprint.
+
+\bibitem{kauf}
+L. H. Kauffman, \emph{State models and the Jones polynomial}, Topology \textbf{26} (1987), 395--407.
+
+\bibitem{shadow}
+\repo{02-shadow-bounds/JVP_shadow_bounds.tex}{\emph{Sharp bounds for the Jones polynomial on a shadow cube}}, project manuscript, Section 1. The extremal problem there allows every resolution.
+
+\bibitem{layers}
+\repo{Detection_4/08b-layers.tex}{\emph{Jones detection. Collected research notes, Trials 1 to 10}}, project manuscript, Theorem 10.4 on switching layers.
+\bibitem{limits}
+\repo{Detection/01-limits/JVP_limits.tex}{\emph{Finite-order tests for Jones triviality and unknot detection}}, project manuscript, Section 6. All project references use archive revision \texttt{1cef0bf}.
+\end{thebibliography}
+\end{document}

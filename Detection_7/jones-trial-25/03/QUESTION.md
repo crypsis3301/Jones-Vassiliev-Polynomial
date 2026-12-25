@@ -1,0 +1,3 @@
+# Third round
+
+Read the [target](../CONJECTURE.md), [frozen list and scoring](../BASELINE.md), [C1](../01/VERDICT.md) and [C2](../02/VERDICT.md). Take stock of the actual change in the intrinsic problem. What can the exact Jones identity impose on fourth cyclic cover homology over the field of five elements for all knots without requiring any long repetitions? Seek a proof of an independent global restriction or a sharp obstruction. Check genuine witnesses against C2. This is the final round. The total rank is always even for determinant one. The first round realized every such rank in C0. The next rounds added restrictions on geometry, not on the total rank. A negative finding is useful but earns no forward gain. No weakening of the comparison after seeing examples.

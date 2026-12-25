@@ -1,0 +1,81 @@
+{
+  "trial": 25,
+  "mode": "forward-only",
+  "target": "CONJECTURE.md",
+  "status": "open",
+  "experiment_status": "complete",
+  "round": 3,
+  "round_limit": 3,
+  "remaining_rounds": 0,
+  "baseline": "BASELINE.md",
+  "source_revision": "1cef0bf04425265b9c0c4023190469d831350e9f",
+  "baseline_sha256": "22b0e335529b8d31743c6af3d7a068b5b6a1b77237440ab1ef967ed06b408619",
+  "coordinator_sha256": "6b1e59b71573de8df9c71604bbb3a2802f9b18b4262413c204ab739235722ee6",
+  "comparison": "C2",
+  "summary": "RESULTS.md",
+  "checked": [
+    {
+      "id": "F1",
+      "verdict": "01/VERDICT.md",
+      "proof": "01/forward.md",
+      "witness": "01/forward.md",
+      "review": "01/forward-review.md"
+    },
+    {
+      "id": "F2",
+      "verdict": "02/VERDICT.md",
+      "proof": "02/forward.md",
+      "witness": "02/adversary.md",
+      "reviews": [
+        "02/forward-review.md",
+        "02/adversary-review.md"
+      ]
+    },
+    {
+      "id": "Braid threshold refinement",
+      "proof": "03/threshold.md",
+      "review": "03/powers-review.md",
+      "changes_comparison": false
+    }
+  ],
+  "obstructions": [
+    {
+      "id": "C0 realization with linking form",
+      "proof": "01/adversary.md",
+      "review": "01/adversary-review.md"
+    },
+    {
+      "id": "Every even rank in C2",
+      "verdict": "03/VERDICT.md",
+      "proofs": [
+        "03/adversary.md",
+        "03/powers.md"
+      ],
+      "reviews": [
+        "03/adversary-review.md",
+        "03/powers-review.md"
+      ]
+    },
+    {
+      "id": "Bounded-degree coefficient tests in C0",
+      "proof": "03/forward.md",
+      "review": "03/forward-review.md"
+    },
+    {
+      "id": "Finite precision in C1",
+      "proof": "03/synthesis.md",
+      "review": "03/synthesis-review.md"
+    },
+    {
+      "id": "Second rank-two witness in C2",
+      "proof": "03/optional.md",
+      "review": "03/synthesis-review.md"
+    }
+  ],
+  "verification": "Independent model reviews and exact finite computations. No formal verification.",
+  "replay": "replay.py",
+  "pending_reviews": [],
+  "assignments": [],
+  "stop_reason": "Completed the agreed three rounds. Jones detection and prime finiteness remain open.",
+  "next_action": "For a separately authorized run, test the obstruction at exact primitive twentieth roots. Distinguish changes in the attainable rank set from exclusions in the larger class."
+}

@@ -1,0 +1,406 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[top=25mm,bottom=24mm,left=25mm,right=25mm,headheight=15pt,headsep=9mm,footskip=12mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,amssymb,mathpazo,microtype,fancyhdr,titlesec,booktabs,xcolor,tikz}
+\usepackage[colorlinks=true]{hyperref}
+\definecolor{ink}{HTML}{152E41}
+\definecolor{sea}{HTML}{056961}
+\definecolor{mist}{HTML}{EBF4F2}
+\definecolor{slate}{HTML}{486276}
+\definecolor{rust}{HTML}{AA4B2D}
+\hypersetup{linkcolor=sea,urlcolor=sea,citecolor=sea,pdftitle={Bounds for the Jones phase moment},pdfsubject={Connected sums, counting functions and cancellation}}
+\newcommand{\tagline}[1]{\textsf{\footnotesize\bfseries\color{sea}#1}}
+\newcommand{\lead}[1]{\par\medskip\noindent\textbf{\color{sea}#1}\enspace}
+\newcommand{\panel}[1]{\par\smallskip\noindent\begingroup\setlength{\fboxsep}{9pt}\colorbox{mist}{\parbox{\dimexpr\linewidth-18pt\relax}{#1}}\endgroup\par\smallskip}
+\newcommand{\UU}{\mathcal U}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\repo}[2]{\href{https://github.com/crypsis3301/Jones-Vassiliev-Polynomial/blob/1cef0bf04425265b9c0c4023190469d831350e9f/#1}{#2}}
+\newtheoremstyle{main}{7pt}{6pt}{\itshape}{}{\color{sea}\bfseries}{.}{.5em}{}
+\theoremstyle{main}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\titleformat{\section}{\Large\bfseries\color{ink}}{\color{sea}\thesection}{.6em}{}
+\titlespacing*{\section}{0pt}{0pt}{10pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\tagline{JONES UNITS}}\fancyhead[R]{\small\sffamily\color{slate}Counting and cancellation}
+\fancyfoot[L]{\footnotesize\sffamily\color{slate}Research draft\quad/\quad 24 December 2026}
+\fancyfoot[R]{\bfseries\color{sea}\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\setlength{\parindent}{1.2em}
+\setlength{\emergencystretch}{1.5em}
+\setlength{\abovedisplayskip}{7pt}
+\setlength{\belowdisplayskip}{7pt}
+\linespread{1.085}
+\raggedbottom
+\begin{document}\color{ink}
+\pdfbookmark[1]{Bounds for the Jones phase moment}{opening}
+\noindent\tagline{KNOT THEORY\quad / \quad RESEARCH NOTE}
+\par\vspace{4mm}
+{\noindent\fontsize{25}{29}\selectfont\bfseries Bounds for the Jones phase moment\par}
+\vspace{4mm}
+\noindent A prime knot with Jones polynomial one contributes $-i$ to a certain sum. Three different such primes together contribute $i$. Could enough triples cancel the single primes to give a bounded mean square? We investigate the cancellation at a fixed crossing budget, where a prime may have just appeared and its products may still be out of reach.
+
+Work with oriented classical knots in $S^3$, counting distinct mirrors and reversals separately. Write $c(K)$ for minimum crossing number, $\UU$ for the knots with normalized ordinary Jones polynomial $V_K=1$, and $\PP$ for the nontrivial prime members of $\UU$. Set $q=|\PP|$ and $A(N)=\#\{P\in\PP:c(P)\le N\}$. For a knot with prime factors $P_1,\ldots,P_m$, repeated according to multiplicity, put
+\[
+ w(K)=\sum_{j=1}^m c(P_j),\qquad
+ \xi(K)=
+ \begin{cases}(-i)^m&\text{if all the factors are distinct},\\
+ 0&\text{otherwise}.\end{cases}
+\]
+The unknot has cost zero and weight one. Put $S_j=\sum_{K\in\UU,\,w(K)\le j}\xi(K)$ and $E_N=(N+1)^{-1}\sum_{j=0}^N|S_j|^2$. Our all-knot version $\widetilde E_N$ is recalled in Section~\ref{vis}.
+
+\panel{\textbf{The target.} Both moments tend to $2^q$, allowing infinity. A bounded subsequence would prove finiteness. We obtain a global exponential upper bound and an obstruction to proving boundedness by cancellation alone. Finiteness and detection remain open.}
+
+\begin{theorem}\label{main}
+For every integer $N\ge1$,
+\[
+ E_N^2\ \ge\ 1+\left(\frac{2A(N)}{N+1}\right)^2 .
+\]
+With $d=9.456$, one has
+\[
+ \sum_{K\in\UU}d^{-c(K)}<\infty,\qquad
+ \sum_{N\ge0}d^{-N}\sqrt{(N+1)\widetilde E_N}<\infty .
+\]
+In particular $\widetilde E_N=o(d^{2N}/N)$.
+\end{theorem}
+
+\noindent The first inequality reaches primes all the way to cost $N$. In particular, if $B_N$ counts the units through $N$ actual crossings, then
+\[
+             A(N)+1\le B_N=o(9.456^N).
+\]
+Indeed divide the count by $d^N$ and apply dominated convergence to the summable crossing weights.
+
+\noindent The second result improves the base $9.855$ in the earlier count \cite{old}. It uses a constraint on the checkerboard signs of a minimum diagram, an operator norm estimate, and a count of triangular regions using plane trees. The Jones condition enters through a coloring exclusion. Removing that exclusion gives $9.459$ for the series over all knot types.
+
+\newpage
+\section{A positive coefficient for a single prime}\label{deriv}
+Every connected summand of a member of $\UU$ belongs to $\UU$. Indeed the polynomial multiplies, the units of $\ZZ[t^{\pm1}]$ are signed monomials, and $V_K(1)=1$, $V'_K(1)=0$ fix both sign and exponent. Oriented prime decomposition now gives a free commutative monoid \cite{arith}.
+
+We allow more generally a locally finite list of primes $P$ of positive integer costs $d_P$, with real weights $0\le u_P\le1$. A square-free product has weight $\prod(-iu_P)$. Repeated primes give zero. Keep the notation $S_j,E_N$ for these cumulative sums and their mean square, and put $A_u(N)=\sum_{d_P\le N}u_P$. Write
+\[
+ G(z)=\prod_P(1-iu_P z^{d_P}),\qquad
+ S(z)=\sum_{j\ge0} S_jz^j=\frac{G(z)}{1-z},\qquad
+ S^*(z)=\overline{S(\bar z)}.
+\]
+All operations in this section are formal. Imaginary parts act on coefficients. The product $SS^*=(1-z)^{-2}\prod_P(1+u_P^2 z^{2d_P})$ has nonnegative coefficients. Its coefficient $Q_N$ at $N$ is at least $N+1$, but sees only primes of cost at most $N/2$.
+
+\lead{Mark one factor before multiplying.} Differentiate $S$ and set
+\[
+ P_N=-\Im[z^N]\, zS'(z)S^*(z).
+\]
+Differentiating the geometric factor contributes only real coefficients. In the term for prime $P$ the paired factor becomes $d_P(-iu_P z^{d_P}+u_P^2z^{2d_P})$. Thus
+\[
+ \sum_N P_N z^N =
+ \frac{\sum_P d_Pu_P z^{d_P}\prod_{R\ne P}(1+u_R^2z^{2d_R})}{(1-z)^2}.
+\]
+The other primes may all be omitted, yielding
+\begin{equation}\label{full}
+ P_N\ge\sum_{d_P\le N} d_P (N+1-d_P)u_P\ge N A_u(N).
+\end{equation}
+The last step uses $(d_P-1)(N-d_P)\ge0$.
+
+\lead{Using both coefficients.} For any real $a,b$ with $a^2+b^2=1$ and $N\ge1$,
+\[
+ aQ_N+\frac{2b}N P_N
+ =\Re\sum_{j=0}^N\bigl(a+ib(2j/N-1)\bigr)S_j\overline{S_{N-j}}
+ \le (N+1)E_N.
+\]
+Indeed $Q_N$ is real, the multiplier has modulus at most one, and reversal preserves the sum of squares. Maximize over $a,b$. This gives
+\[
+ (N+1)^2 E_N^2\ge Q_N^2+4P_N^2/N^2.
+\]
+Together with \eqref{full} this proves the first assertion of Theorem~\ref{main}, even with $A_u$ in the weighted model.
+
+\lead{Where a prime appears.} If there is just one prime of cost $N$, then $S_0,\ldots,S_{N-1}$ all equal one and $S_N=1-i$. The unmarked coefficient $Q_N=N+1$ has exactly its value for the empty prime list. The marked coefficient has increased from zero to $N$. More generally, the primes in the middle half of the budget satisfy
+\[
+  E_N\ \ge\ \frac{3N}{8(N+1)}\sum_{N/4\le d_P\le3N/4}u_P ,
+\]
+since $d_P(N+1-d_P)\ge3N^2/16$ there.
+
+\newpage
+\section{The all-knot sum and finite tests}\label{vis}
+For a knot $K$, choose a uniform homogeneous basis vector of reduced Khovanov homology over $\mathbb F_2$ of $(K\#\overline K)^{\# n}$, with $\overline K$ the mirror. Write $p_n(K)$ for the probability that its quantum degree $2j$ corresponds to a nonzero Jones coefficient of $t^j$ for the same knot, with the unknot in degree zero. Set
+\[
+ J=2(N+1),\quad n=256J^6,\quad
+ \chi_N(K)=(1+\exp(np_n(K)^2-8J^2))^{-1},
+\]
+\[
+ \widetilde S_{j,N}=1+\sum_{1\le w(K)\le j}\xi(K)\chi_N(K),\qquad
+ \widetilde E_N=\frac1{N+1}\sum_{j=0}^N|\widetilde S_{j,N}|^2.
+\]
+All oriented types are included. The top index $N$ stays fixed for every $j$.
+
+\lead{Why the same limit?} Since $c(K)\le w(K)$, the visibility separation \cite[Section~2]{vis} gives $np_n^2\le4$ on nontrivial units and $np_n^2\ge16J^2$ on nonunits in this budget. Thus each summand has absolute error at most $e^{4-8J^2}$ relative to exact selection. Even the crude $\exp(O(N\log(N+1)))$ diagram count obtained by pairing the half-edges at labelled crossings gives
+\[
+                   |\widetilde E_N-E_N|=O(e^{-bN^2})
+\]
+for an absolute $b>0$, by bounding both factors in a difference of squares. For finite $q$, $S_j=(1-i)^q$ once $j$ reaches the sum of the prime costs. For infinite $q$, fix $k$ primes of total cost $T$. Their subsets contribute at least $2^k(N+1-T)$ to $Q_N$, by averaging the subset costs. Thus $\liminf E_N\ge 2^k$ for every $k$. This proves the limit in both cases.
+
+\begin{corollary}[A restriction on replacements]\label{test}
+At top budget $N$, suppose we assign a weight in $[0,1]$ to each prime, multiply the weights on square-free products, and use the same phase as before. Suppose the rule gives weight one to every prime through $N$ satisfying the following tests, where $p=\lfloor N/304\rfloor$.
+\begin{itemize}\setlength{\itemsep}{0pt}
+\item The Alexander polynomial is one and $V_K(\zeta)=1$ at every root of unity of order at most $\lfloor\sqrt N\rfloor$.
+\item $V_K-1$ is divisible by $2^p(t-1)^{6p}(t+1)^{3p}$ over the Laurent integers.
+\end{itemize}
+Then the resulting moment is at least $2^{3N/64-O(\sqrt N)}$ for all large $N$.
+\end{corollary}
+\begin{proof}
+Theorem 13 of \cite{arith} supplies this many distinct prime nonunits through $N$, even before choosing orientations. Apply \eqref{full} and absorb the factor $2/(N+1)$ into the error in the exponent.
+\end{proof}
+The corollary concerns multiplicative selection on prime factors. A test applied only to the polynomial of a composite need not have this property. The exact visibility sum suppresses the displayed nonunits.
+
+\newpage
+\section{What exponential weighting can prove}\label{equiv}
+We return to the exact unit list, with $u_P=1$. Write $a_n$ for the number of prime units of cost $n$. The following statement includes the endpoint of convergence. Equality of exponential rates by itself would leave the endpoint undecided.
+
+\begin{prop}\label{weighted}
+At every $0<r<1$ the following three series converge or diverge together.
+\[
+ \sum_{N\ge0}r^N\sqrt{(N+1)\widetilde E_N},\qquad
+ \sum_{n\ge1}a_n r^n,\qquad
+ F(r)=\sum_{K\in\UU}r^{w(K)}.
+\]
+\end{prop}
+\begin{proof}
+We may use $E_N$ in the first series, by Section~\ref{vis} and $|\sqrt x-\sqrt y|\le\sqrt{|x-y|}$. The second and third are equivalent by the Euler product $F(r)=\prod_n(1-r^n)^{-a_n}$ and $t\le-\log(1-t)\le t/(1-r)$ for $0\le t\le r$. If $F(r)<\infty$, bounding each $|S_j|$ by the unsigned cumulative count gives
+\begin{equation}\label{major}
+ \sum_{N\ge0} r^N\sqrt{(N+1)E_N}
+ \le \sum_{N\ge0}r^N\sum_{j=0}^N |S_j|
+ \le \frac{F(r)}{(1-r)^2}.
+\end{equation}
+
+For the converse retain only $d_P=N$ in \eqref{full}, so $Na_N\le P_N$. Centering the derivative again gives
+\begin{equation}\label{conv}
+ 2a_N\le \sum_{j=0}^N |S_j|\,|S_{N-j}|\qquad(N\ge1).
+\end{equation}
+Consequently $2\sum a_n r^n\le(\sum |S_j|r^j)^2$. Since $|S_j|\le\sqrt{(j+1)E_j}$, the first series controls the second.
+\end{proof}
+
+\lead{A stronger version.} All three tests remain equivalent if one inserts the same extra weight $(1+n)^\sigma$ on the summation index in each series, for any fixed $\sigma\ge0$. For $F$ use the index $w(K)$. Indeed $(1+j+k)^\sigma\le (1+j)^\sigma(1+k)^\sigma$, so the convolution bound still applies. Each of the two cumulative sums in \eqref{major} costs at most $\sum_{j\ge0}(1+j)^\sigma r^j<\infty$. Finally the weighted mass of the positive powers of one prime of cost $d$ is
+\[
+ \sum_{k\ge1}(1+kd)^\sigma r^{kd}
+ \le (1+d)^\sigma r^d\sum_{k\ge1} k^\sigma r^{k-1}.
+\]
+Multiply one plus these bounds over all primes and use submultiplicativity again. The reverse implication follows by keeping just the primes in the total count.
+
+\lead{Consequence.} Improving the base by this summability test requires an improvement in the prime count at the same base. Our approach to the upper bound will therefore use the geometry of diagrams. Even a successful improvement to subexponential growth would leave the possibility of infinitely many sparsely spaced primes.
+
+\newpage
+\section{How much cancellation is possible at one budget?}\label{sharp}
+We show that the first inequality of Theorem~\ref{main} has the right exponential scale as a universal lower bound. This is an abstract example. It makes no claim that a knot realizes any of its primes.
+
+\begin{prop}\label{blocks}
+For any $c>0$ there is one locally finite list of formal primes with integral costs and unit weights, and a sequence $N_m\to\infty$, such that
+\[
+ \frac{\log A(N_m)}{N_m}\longrightarrow c,\qquad
+ \frac{\log E_{N_m}}{N_m}\longrightarrow c .
+\]
+The full upper limit of the second ratio is $2c$.
+\end{prop}
+\begin{proof}
+Fix an integer $m\ge2$ and put
+\[
+ H(y)=\prod_{j=0}^{m-1}(1-e^{\pi i(2j+1)/(2m)}y).
+\]
+Then $HH^*=1+y^{2m}$ and $H,H^*$ are coprime. Summing a geometric progression in the logarithm gives, modulo $y^{2m}$,
+\[
+ \log H=-i\sum_{k\ {\rm odd},\,1\le k<2m} t_k^0 y^k,\qquad
+ t_k^0=\frac1{k\sin(\pi k/(2m))}>0 .
+\]
+To produce actual integer multiplicities, first allow real ones. In the same truncated ring let
+\[
+ L(t,u;y)=\exp\left(\sum_{k\ {\rm odd},\,1\le k<2m}
+           t_k u^{-k}\log(1-iu^k y^k)\right).
+\]
+This is real analytic in the parameters at $u=0$ after removing the displayed singularities, and $L(t^0,0;y)=H$. Require degrees $m+1,\ldots,2m-1$ to vanish. Each gives one real equation by parity. The derivative in $t$ has rank $m-1$. Indeed a kernel vector gives a polynomial $D=-iH\sum\delta t_k y^k\bmod y^{2m}$ of degree at most $m$ with $D(0)=0$. Since $LL^*=1\bmod y^{2m}$ at $u=0$ for all $t$, we have $DH^*+D^*H=C y^{2m}$ for a real $C$. When $C=0$, coprimality gives $H\mid D$, forcing $D=0$ and $\delta t=0$. Thus the kernel has dimension at most one. The implicit function theorem gives positive $t_k(u)$ near zero satisfying the equations.
+
+Choose $h$ large, $M=e^{ch}$, $u=1/M$ and $y=M z^h$. Take $\lfloor t_k(u)M^k\rfloor$ primes of cost $kh$. Through $N_m=(2m-1)h$ the unrounded product has coefficient absolute sum $O_m(M^m)$. Rounding multiplies it by factors $(1-iz^{kh})^{-\theta_k}$ with $0\le\theta_k<1$, whose truncated absolute sums are bounded in terms of $m$. Hence $E_{N_m}=O_m(M^{2m})$, while the last cost alone contributes $\gg_m M^{2m-1}$ primes.
+
+Stack these blocks for increasing $m$, each $h$ above the previous budget and large enough that all logarithmic constants and the previous prime count are $o(h)$. Earlier factors cost at most $2^{\#\text{earlier primes}}$ in absolute sum. This proves the two limits by Theorem~\ref{main}. The prime upper rate is $c$ also between endpoints, by the same multiplicity bounds. For the full upper limit apply Proposition~\ref{weighted} to the exact series and use the root test.
+\end{proof}
+
+\newpage
+\section{Counting diagrams with constrained signs}\label{maps}
+We now prove the upper estimate in Theorem~\ref{main}. We use the diagram descriptions of \cite{cost,genus,old}. We recall the inputs to make the counting conventions precise. The improvement concerns the cost of imposing many simultaneous constraints on a polyhedral template.
+
+\lead{Choice of representative.} Among checkerboard-colored minimum diagrams of a given knot choose one with the largest number of black regions. A Reidemeister III move at a white triangular region with distinct corners would change the central triangle to black and preserve the boundary sectors, increasing this number. Of the eight assignments at the corners, six give a total order of strand heights and hence admit the move. Exactly the two cyclic assignments remain. In checkerboard signs the three signs must agree.
+
+Split at diagrammatic connected sums. Each positive-cost piece is minimal and nontrivial. Its induced coloring still maximizes the black count, since gluing merges one pair of regions of each color. A suitable orientation of the gluing arcs is available by moving through a crossing. If the original is a unit, so is every piece.
+
+\lead{Templates and rational pieces.} Remove one crossing from a diagrammatically prime piece. The projection decomposition \cite{st,cost} uses singles, horizontal and vertical sums, and substitutions into basic polyhedral templates. At each sum collect the free single crossings at one end by flyping. They have one sign since an opposite pair cancels. In a horizontal sum a designated vertical rational child has fraction $\pm a/b$, $0<a<b$, in lowest terms. A free twist, if present, forces its sign on these children. A crossing with opposite sign could be moved next to a child, replacing it by the complementary proper fraction at one less total crossing. The rational class consists of pure twists and the recursive extension of a single rational child by a nonempty free twist in the other direction. Axes interchange under rotation.
+
+For crossing weight $x$, the mass per sign of the proper rational list, its even-denominator part and its odd-denominator part are respectively
+\[
+ R=\frac{x^2}{1-2x},\qquad
+ E=\frac{x^2(1-x)}{1-x-2x^2},\qquad O=R-E .
+\]
+Indeed the list starts at $(1,2)$, adding a crossing by $(a,b)\mapsto(a,a+b)$ or $(b,a+b)$. An even entry gives one of each odd-denominator type, while two odd entries give two even-denominator children. Thus half of $O$ has two odd entries. See \cite[Sections 1--2]{cost} for the relative tangle replacements.
+
+\lead{The slots.} A basic template with $k$ slots is encoded by a simple 3-connected plane map with $k+1$ edges, one distinguished root edge deleted in the tangle. Take its vertices to be white regions. A degree-three vertex away from the endpoints of the root edge supplies a triangle whenever each incident slot is a single crossing or a pure twist presenting its short end to that white sector. We call such a slot exposed. The total exposed weight and the total designated weight pairing opposite ends are
+\[
+               p=\frac{2x}{1-x},\qquad D=2x+2O.
+\]
+For exposure, each length at least two has one favorable axis and two signs. For opposite pairing, count singles and the odd-odd rational children on either axis.
+
+\newpage
+\section{One operator per triangular region}\label{tensor}
+The exposure test follows the original diagram. A pure twist in the rational list came from a pure twist, since adding an integer to a nonintegral proper fraction cannot produce an integer. Turning a whole child during a flype preserves feasibility of an interior move. Both white sectors see the same favorable axis and the same checkerboard sign of an exposed twist \cite{old}.
+
+Pad the choices at every slot to a common total weight $w$ by adding inert choices. Normalize by $w$ and use the three states $0,+,-$, of respective probabilities $\pi=(h,s,s)$, where
+\[
+ f=p/w,\qquad h=1-f,\qquad s=f/2.
+\]
+The sign matters only for exposed slots. At each eligible white vertex allow any triple containing a zero and the two constant nonzero triples.
+
+\begin{lemma}\label{operator}
+Let $t$ be the number of eligible white vertices. The total permitted weight is at most $w^k z^t$ if $0<z\le1$ and the following matrix has largest eigenvalue at most $z^2$.
+\[
+ \begin{pmatrix}h&\sqrt{hf}\,B\\ \sqrt{hf}\,B&s(B+C)\end{pmatrix},
+ \qquad B=1-\tfrac34 f^2,\qquad C=1-f^2 .
+\]
+\end{lemma}
+\begin{proof}
+Place a tensor at each vertex. Each leg contributes $\sqrt{\pi_a}$ for its slot state $a$. At a test vertex multiply by the indicator of an allowed triple. Summing the product over common edge states gives the survival probability, since the two square roots recover the probability of each edge.
+
+Order the vertices from one endpoint of the root edge to the other so every intermediate vertex has an earlier and a later neighbor. Begin with a path between the endpoints avoiding the root edge. Any remaining component attaches to at least two different placed vertices by 2-connectivity. Insert a path through it between these two vertices in the order. This preserves the earlier and later neighbors of the placed vertices, and iteration gives the required order.
+
+Process the vertices in order, viewing the partial sum as a vector indexed by states on the edges crossing the current cut. Each step acts on the incoming indices by a matrix producing the outgoing indices, and by the identity on untouched indices. An untested tensor has norm one since it is an outer product of unit vectors. The endpoints need no test. Every tested tensor is the same $3$ by $9$ matrix $T$ or its transpose, up to permutations.
+
+The Gram matrix $TT^\top$ has diagonal $h,sB,sB$ and off-diagonal entries $\sqrt{hs}B,\sqrt{hs}B,sC$. For a fixed sign the other two legs may contain an inert state or both carry that sign, giving $B$. Opposite fixed signs require an inert state, giving $C$. The antisymmetric eigenvalue $s(B-C)$ is at most $s(B+C)$. The remaining block is the displayed matrix. Multiplying the norm bounds proves the lemma.
+\end{proof}
+
+\newpage
+\section{Small templates and planar duality}\label{small}
+There is one five-slot template. In the associated tetrahedron the two eligible vertices share the central edge opposite the root. Each uses a separate pair of the four equatorial edges. In the tangle an all-diagonal equator closes a component, impossible in a knot.
+
+\begin{center}
+\begin{tikzpicture}[scale=.9]
+\coordinate (A) at (0,0);\coordinate(B)at (3.8,0);\coordinate(C)at(1.9,2.5);\coordinate(D)at(1.9,.83);
+\draw[line width=1.2pt,slate] (A)--(C)--(B) (A)--(D)--(B);
+\draw[dashed,line width=1pt,rust] (A)--(B) node[below,midway]{\small root};
+\draw[sea,line width=2.1pt](C)--(D);
+\foreach \v in {A,B}{\fill[ink](\v)circle(2.4pt);}
+\foreach \v in {C,D}{\fill[sea](\v)circle(3.3pt);}
+\node[text width=7.4cm,align=left,anchor=west] at (5,1.1){\small Begin with the dashed root edge. Its two endpoints are exempt. The two green vertices give the tests. Their shared green edge is the central slot. Fixing its sign leaves two independent pairs of slots.};
+\end{tikzpicture}
+\end{center}
+
+With an inert center the four free edges have mass at most $w^4-D^4$. With an exposed center of fixed sign each pair passes with mass $w^2-3p^2/4$. Among the designated diagonal choices at least $D^2/4$ per pair passes, since unexposed positions always pass and exposed diagonal choices have equally weighted signs. Subtracting the forbidden equator gives
+\[
+ P_5=(w-p)(w^4-D^4)+p\left((w^2-3p^2/4)^2-D^4/16\right).
+\]
+
+\lead{Averaging the root.} By \cite[formula (3)]{st}, the counts $Q_k$ of rooted templates are the coefficients of
+\[
+ Q(y)=\frac{(1-4y)^{3/2}+2y^2-10y-1}{2(y+2)^3}
+             -\frac2{1+y}-y+2 .
+\]
+There is no six-slot template. For $7\le k\le18$ write $m=k+1$. Suppose the map has $v$ vertices, of which $a$ have degree three. Let $l$ count edges with both ends of degree three. With $b=1/z-1$, the mean over directed root edges is
+\[
+  \mathbb E z^t=z^a(1+3ab/m+lb^2/m).
+\]
+Indeed each endpoint of degree three contributes a factor $1+b$. Orientation-preserving map automorphisms act freely on directed edges since fixing one fixes all successive rotations. Thus every orbit within a given map has equal size.
+
+By simplicity and the three-edge cut bound,
+\[
+ l\le\min\left\{\binom a2,\left\lfloor(3a-3{\bf1}_{0<a<v})/2\right\rfloor\right\}.
+\]
+Let $U_m(v)$ maximize the mean with this substitution over $\max(0,4v-2m)\le a\le v$, using the degree sum. Pair rooted maps with their planar duals. Both vertex counts are at least $\lceil(m+6)/3\rceil$ by planarity. For either prescribed boundary coloring the resulting mean is bounded by
+\[
+ B_m=\max_{\lceil(m+6)/3\rceil\le v\le\lfloor(m+2)/2\rfloor}
+           (U_m(v)+U_m(m+2-v))/2 .
+\]
+
+\newpage
+\section{Finding triangles in a large template}\label{tree}
+For larger templates use the dissection and tree correspondence \cite{fps,genus}. Opening the angular quadrangulation at the root gives a dissection of a hexagon with $n=k-3$ inner vertices. Each inner white vertex of degree three is eligible. The associated plane binary tree has $n$ trivalent nodes and $n+2$ stems. With a stem chosen as root and the two colors retained, each resulting tree has at most three preimages, corresponding to the possible hexagon roots of the required color.
+
+\lead{A sufficient test.} Read the counterclockwise contour from the chosen stem. Write $S$ for a stem and $E$ for a traversal of a tree edge. Local closure replaces $SEEE$ by $E$, placing a new half-edge at the terminal corner. A corner immediately following $S$, $SE$ or $SEE$ in the original word receives no new half-edge. Indeed the first replacement touching that suffix must start at its stem and extend past the corner. Completion connects remaining stems to the outer hexagon. This is the corner test of \cite[Section~3]{genus}.
+
+We track all three corners by carrying the number of consecutive traversals since the last stem, capped at three. A stem resets it to zero. To avoid a separate case at the root, set its entry to one, an overestimate until the next stem. Mark a white node if its entry and its two states after visiting its children are all at most two. A marked node therefore retains degree three. This test also examines nodes reached through left children.
+
+\lead{Recursion.} Let $T_{c,i,j}(y)$ count nonempty trees with root color $c$, input $i$ and output $j$ in $\{1,2,3\}$, weighting nodes by $y$ and marks by $z$. The output includes the return edge, artificial at the root. With $\sigma(a)=\min(3,a+1)$ put
+\[
+ L_c(a,0)=1,\qquad L_c(a,h)=T_{\bar c,\sigma(a),h}\quad(1\le h\le3).
+\]
+The first case is an empty child, hence a stem. The second traverses the entering edge. Visiting the two children in order gives
+\[
+ T_{c,i,j}
+ = y\sum_{\substack{0\le h,l\le3\\\sigma(l)=j}}
+      L_c(i,h)L_c(h,l)\, z^{{\bf1}_{c={\rm white},\,\max(i,h,l)\le2}},
+ \qquad
+ A_*(y)=\sum_{c,j} T_{c,1,j}(y).
+\]
+Write $A_n^*=[y^n]A_*(y)$. For every choice of the distinguished stem the number of marks is at most $t$. Since $z\le1$, summing over stems and the three possible preimages gives
+\[
+       \sum_{\text{templates of size } k} z^t\le\frac{3 A_{k-3}^*}{k-1}.
+\]
+All eighteen recursions have nonnegative coefficients. A vector dominating its image at $y=w$ bounds the iteration by tree height. Let $U_*$ be the sum of its six entries with input one. Then $A_*(w)\le U_*$. This supplies a bound for the entire tail.
+
+\newpage
+\section{Closing the estimate}\label{cert}
+Use the small templates through size eighteen, then the tree coefficients through size $M$. For $k>M$ replace $k-1$ by $M$ in the denominator. A budget for all polyhedral substitutions is
+\begin{align*}
+ P={}&P_5+\sum_{k=7}^{18}Q_k w^k B_{k+1}
+      +3w^3\sum_{k=19}^{M}\frac{A^*_{k-3} w^{k-3}}{k-1}\\
+     &+\frac{3w^3}{M}\left(U_*-\sum_{n=1}^{M-3}A^*_n w^n\right).
+\end{align*}
+Let $X=(w-2x-4R-P)/2$ be the budget for other sums on one axis, and $Y=X+P$. In a horizontal sum at most one rational child has even denominator, since two would close a component. For a unit at most one has denominator three. Each of $\pm1/3,\pm2/3$ permits arbitrary constant Fox 3-colors on the left and right pairs independently. Three twists act trivially modulo three, and a horizontal twist preserves an equal pair. Two such children would permit a nonconstant coloring by changing the color between them, contradicting determinant $|V_K(-1)|=1$ \cite[Section~3]{cost}.
+
+Write $T=2x^3$ per sign for this last group. With $j$ signs available, $a=Y+j(O-T)$, the sequences of length at least two have mass at most
+\[
+ D_j=\frac{a^2}{1-a}+j(E+T)\big((1-a)^{-2}-1\big)
+                       +\frac{2j^2ET}{(1-a)^3}.
+\]
+These terms allow neither special child, one, or both in either order. Without a free twist both signs are available. With one, a single remaining child must be outside the rational list. Hence it suffices that $X\ge D_2+p(Y+D_1)$.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Input or bound & Jones units & All knots\\
+\midrule
+$d=1/x$ & $9.456$ & $9.459$\\
+$w,\ z,\ M$ & $.27172,\ .61494,\ 290$ & $.27169,\ .61517,\ 225$\\
+Fox mass $T$ & $2x^3$ & $0$\\
+$U_*$ & $1.462798765535$ & $1.455100559739$\\
+$P$ & $.0014386760$ & $.0014406500$\\
+$X$ & $.0010204903$ & $.0010584463$\\
+$X-D_2-p(Y+D_1)$ & $1.0780\cdot10^{-6}$ & $1.9463\cdot10^{-6}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent The checker uses exact fractions, with an upward-rounded tree vector verified by substitution. The table rounds the outputs. At the first parameters omitting the Fox restriction gives slack less than $-2.45\cdot10^{-5}$. Induction on the hierarchy gives total slot mass at most $2x+4R+2X+P=w$. Allowing two colors, two closing crossings and two orientations bounds the series for diagrammatically prime pieces by $8xw$. Their multiset determines the knot and their diagram costs add in the chosen minimum diagram. Each piece has weight at most $x$, so the multiset series is at most $\exp(8xw/(1-x))$. This proves the two crossing estimates. Now $w(K)\ge c(K)$, so \eqref{major} and Section~\ref{vis} finish the proof of Theorem~\ref{main}.\hfill$\square$
+
+\newpage
+\section{What the bound leaves open}
+The change in the numerical estimate is exponential in the crossing budget. For instance the ratio of the two moment comparison scales at $N$ is $(9.456/9.855)^{2N}$. This compares upper estimates. It gives no lower estimate for the actual number of counterexamples.
+
+\lead{The remaining difficulty.} A single infinite list of formal generators already shows the limit of exponentially weighted summability. Give one generator each cost $m,2m,3m,\ldots$ with any fixed $m\ge1$. Its Euler product converges at every real $r$ with $0<r<1$, yet its phase moment tends to infinity. Indeed the first $k$ generators have total cost $mk(k+1)/2$, and Section~\ref{vis} gives
+\[
+  E_N\ \ge\ 2^k\left(1-\frac{m k(k+1)}{2(N+1)}\right).
+\]
+Thus even convergence at every such $r$ would leave the finiteness question open. In the diagram argument, assigning one crossing with a common checkerboard sign to every slot passes the retained triangle and sum tests on every single template of size at least seven. These descriptions already have exponential growth by $Q(y)$. Many of them need not represent units or even knots.
+
+\lead{A requirement on future estimates.} At a fixed budget, the marked coefficient \eqref{full} is nonnegative before any absolute values are taken. It counts one prime to the first power and a disjoint square-free product at twice its cost. A useful next estimate would control this mixed count using constraints from the exact Jones polynomial that couple distant parts of the diagram. The factorwise finite tests in Corollary~\ref{test} cannot supply it. Neither the coefficient inequality nor the diagram bound establishes a bounded subsequence.
+
+\begingroup\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{3pt}
+\bibitem{arith} Jones--Vassiliev project, \emph{An arithmetic of Jones counterexamples}, companion draft, Sections 1, 7--9 and Theorem 13. The source package includes this draft.
+\bibitem{vis} Jones--Vassiliev project, \repo{Detection_6/jones-intervals.tex}{Jones visibility on intervals of crossing numbers}, Section 2.
+\bibitem{cost} Jones--Vassiliev project, \repo{Detection_6/jones-trial-16/cost.md}{A crossing bound from prime tangle diagrams}, Trial 16, Sections 1--5.
+\bibitem{genus} Jones--Vassiliev project, \repo{Detection_6/jones-trial-17/genus.md}{Counting at exact ordinary genus via white triangles}, Trial 17, Sections 1--3 and 5.
+\bibitem{old} Jones--Vassiliev project, \emph{An exponential saving for the unit condition on polyhedral templates}, local Trial 21, \texttt{growth.md}.
+\bibitem{st} C. Sundberg and M. Thistlethwaite, \href{https://msp.org/pjm/1998/182-2/pjm-v182-n2-p06-p.pdf}{The rate of growth of the number of prime alternating links and tangles}, \emph{Pacific J. Math.} 182 (1998), Section 2.
+\bibitem{fps} E. Fusy, D. Poulalhon and G. Schaeffer, \href{https://arxiv.org/abs/0810.2608}{Dissections, orientations, and trees, with applications to optimal mesh encoding and to random sampling}, Sections 4--5.
+\end{thebibliography}
+\endgroup
+\noindent\small\textbf{Reproduction.} Run \texttt{python3 -IB verify.py} beside \texttt{tree.py}. This checks the numerical inequalities and finite instances of the phase identities. The limiting statements and topological arguments rely on the proofs cited and given here.
+\end{document}

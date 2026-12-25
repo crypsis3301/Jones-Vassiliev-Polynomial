@@ -1,0 +1,7 @@
+# Independent opening
+
+I had the assignment and the research skill only. The target is either unknot detection from the normalized ordinary Jones polynomial being identically 1 or finiteness of prime exceptions in all of S^3.
+
+An attempted rigidity mechanism is to propagate the trivial double cover homology up through transfers and the norm of the Alexander module. Write s=t+t^{-1}-2. With the symmetric normalization, the determinant and the degree two Jones coefficient force Δ(-1)=1 and [s]Δ=0 (the sign follows from Δ(-1) ≡ 1 mod 4). Thus Δ=1+s²(s+4)f(s). A possible induction would use simultaneous vanishing of lower cyclic coinvariants and this second order vanishing to force the next coinvariants to vanish.
+
+Critical test. For any even M take Δ=1+(t^M+t^{-M}-2)². It is an integral symmetric Alexander polynomial with normalization 1, hence realized by a knot. At every d dividing M the cyclic resultant is 1, so every such H₁(Y_d) vanishes, compatibly with *all* maps among them. At 2M, exactly M characters give 17, the others give 1. Hence |H₁(Y_{2M})|=17^M. This defeats that induction even using every cover up to an arbitrary fixed height (take M divisible by their degrees). Actual knot realizations give compatible higher covers automatically. No Jones-trivial realization is claimed. The issue to test next is whether the ordinary Jones identity supplies genuinely new data at unbounded degrees or constrains a nonabelian tower invariant.

@@ -1,0 +1,30 @@
+../jones-trial-22/b_check.py
+V {-6: 1, -5: -2, -4: 2, -3: -2, -2: 1, 1: 2, 2: -2, 3: 2, 4: -1}
+Delta {-5: -1, -4: 3, -3: -3, -1: 4, 0: -5, 1: 4, 3: -3, 4: 3, 5: -1}
+V {-6: 1, -5: -2, -4: 2, -3: -2, -2: 1, 1: 2, 2: -2, 3: 2, 4: -1}
+Delta {0: 1}
+Both certificates verified.
+../jones-trial-22/b_review.py
+L cycle [0, 1, 3, 2] writhe 1 trace OK, Alexander minor multiplier 1 * t^ 9
+R cycle [0, 2, 1, 3] writhe -1 trace OK, Alexander minor multiplier 1 * t^ 7
+maps_check.py
+A5 maps from the double covers 241 1
+[0, 0, 16, 5] image order 60 absolute 121-minor 18675232506
+[0, 3, 15, 6] image order 60 absolute 121-minor 2147483648000
+gcd 2
+maps_review.py
+L {-6: 1, -5: -2, -4: 2, -3: -2, -2: 1, 1: 2, 2: -2, 3: 2, 4: -1} A5 maps 241
+(0, 16, 5) branch order 2 H1 cyclic orders [7, 21, 399, 399, 798] cardinality 18675232506
+(3, 15, 6) branch order 1 H1 cyclic orders [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 4, 4, 4, 4, 4, 8, 40, 40, 40] cardinality 2147483648000
+R {-6: 1, -5: -2, -4: 2, -3: -2, -2: 1, 1: 2, 2: -2, 3: 2, 4: -1} A5 maps 1
+tower_check.py
+Labels [1] first nonintegral Taylor term None
+Labels [1, 2] first nonintegral Taylor term (2, '1/2')
+Labels [3, 2] first nonintegral Taylor term (2, '3/2')
+Labels [1, 1, 2, 1] first nonintegral Taylor term (2, '-1/2')
+Formal transfer checks 528
+Cyclic inverse checks 45
+GCD matrix entries checked 169
+Full group ring Frobenius checks 390
+Formal B4 minus 1 modulo 4 and Phi7 [2, 0, 0, 2, 0, 0]
+Higher prime power polynomial congruences 36

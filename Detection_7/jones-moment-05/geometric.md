@@ -1,0 +1,340 @@
+# Torsion counts from disk cuts
+
+Developer report, starting from the sibling checkout at 1cef0bf and
+[cuts, §§1–6](../jones-moment-04/cuts.tex). These are proposed proofs,
+self-reviewed. The target is $\log h(K)=o(c(K))$ uniformly over classical
+oriented knots with ordinary Jones polynomial $V_K=1$, with $h$ the reduced
+mod-two Khovanov rank. Even the weaker asymptotic on powers of a fixed unit
+would force rank one by multiplicativity. I do not obtain the global bound.
+
+I use the open complexes of *cuts* over $R=\mathbb F_2[u]$, $H=u^2$,
+with a dot $X$ of quantum degree $-2$. In this report $q$ denotes **full**
+quantum degree, $i$ cohomological degree, and $j=q/2$ on a closed reduced
+knot. Normalize by the usual knot shifts. A local splitting of those shifts
+between the two disks may be chosen arbitrarily, provided their totals are
+unchanged. The marked reduction uses $X=0$. All the inequalities below
+preceding the last section apply without any Jones hypothesis.
+
+## One coloring controls the long bars
+
+For an open or closed complex $B$ let
+
+$$
+r_t(B)=f(B)+2\#\{\text{torsion bars of }B\text{ of }u\text{-length }>t\},
+\qquad t\in\mathbb Z_{\ge0},
+$$
+
+where $f$ is free rank over $R$. Thus $r_0(B)=\dim H(B/uB)$. The Smith
+splitting in *cuts* also gives $r_t(B\otimes B')=r_t(B)r_t(B')$. Two
+positive-length bars tensored give two bars of the smaller length. With
+one term free the other bar keeps its length. All torsion is $u$-primary
+by the decomposition into scalar cubes after localization.
+
+Cut a knot diagram at the $2k>0$ points where it meets a separating
+circle. Mark endpoint 1, with endpoints numbered cyclically, and use this
+point for reduction. Starting at color zero there, change color on every
+pass through a crossing along the knot. Let $B_1,B_2$ be the two open
+complexes with the resulting endpoint colors, $D_*=B_1\otimes B_2$, and
+$C$ the original reduced complex. Each $B_i$ has free rank one. Indeed
+it has no closed strand component in the unsmoothed tangle. The prescribed
+colors determine every segment color of the sole surviving localized
+state, by the crossing rule. At every crossing with both opposite pairs
+unequal exactly one smoothing is allowed.
+
+**Proposition 1.** For all $t\ge0$ and $b=k-1$,
+
+$$
+\boxed{r_{t+2b}(C)\ \le\ r_t(D_*)=r_t(B_1)r_t(B_2).}                 \tag{1}
+$$
+
+Equivalently, if $a_s$ are the decreasing positive $H$-lengths of the
+knot and $d_s$ the decreasing positive $u$-lengths of $D_*$, padded
+with zeros, then $2a_s\le 2b+d_s$. In the reverse direction
+$d_s\le 2b+2a_s$. The free quantum degrees differ by at most $b$.
+
+**Proof.** With the marked point already open, at most $k-1$ old closed
+circles open in each smoothing. Each uses at least two of the $2k$ points,
+and at least two points are on the marked component. The normalized color
+isomorphism of *cuts*, scaled by $u^b$ in both directions, gives maps
+$f_\alpha:C\to D_\alpha$ and $g_\alpha:D_\alpha\to C$ on each individual
+color sector. Here $D_\alpha$ denotes the product of the two open pieces
+with cut colors $\alpha$ and $\alpha_1=0$. We have
+$f_\alpha g_\alpha=u^{2b}\operatorname{id}$ exactly.
+
+The reverse composite also has a simple description. In any feasible
+color word $\alpha$, the bits
+$\tau_j=\alpha_j\mathbin{\mathrm{xor}}[j\text{ odd}]$ have exactly $k$
+ones, including position 1. Every arc of a planar matching joins opposite
+endpoint parities and its two colors agree. Thus prescribing just the
+$k-1$ remaining positions of the ones uniquely specifies the word among
+feasible colorings. Write $X_j$ for the dot at the marked cut position
+$j$ on the original diagram. Then
+
+$$
+g_\alpha f_\alpha =
+\prod_{j\ne1:\ \tau_j=1}
+\begin{cases}
+X_j & \alpha_j=1,\\
+H+X_j & \alpha_j=0 .
+\end{cases}                                                        \tag{2}
+$$
+
+After inverting $u$, each factor acts by $H$ on the specified color
+and zero on the other, which proves the identity by freeness.
+
+Opposite ports $p,p'$ of a crossing have
+$X_p+X_{p'}\simeq H\operatorname{id}$ by the reverse saddle. To check it,
+in the normalized color basis the anticommutator with the forward saddle
+is $u^2$ on a monochromatic crossing, zero otherwise. The two opposite
+colors agree exactly in the monochromatic case on any allowed smoothing.
+Other crossing terms cancel by commutation in characteristic two. The
+reverse saddle is integral also with a marked component by the open map
+table in *cuts*. Starting from $X_1=0$, the dot at any point is therefore
+homotopic to its alternating color times $H$. By (2),
+$g_*f_*\simeq H^b\operatorname{id}_C$ for the distinguished sector,
+and all other composites on $C$ are null-homotopic. Here the subscript
+$*$ denotes the sector, before taking homology.
+
+Write $T_C,T_D$ for the torsion submodules of homology. The image of
+$u^{t+2b}T_C$ as a submodule of $T_C$ is a quotient of a submodule of
+$u^t T_D$ by this factorization. A submodule of a module generated by
+$s$ elements over this PID is generated by at most $s$ elements, by
+lifting it to a submodule of $R^s$. The minimum number of generators
+of $u^tT_D$ equals the number of bars of length $>t$, by reduction
+modulo $u$. This proves (1) and the same proof in reverse gives the
+other inequality. Both maps have quantum degree $-b$ and their free
+parts compose to $u^{2b}$, which proves the last assertion. $\square$
+
+For a general cut into several groups with the exponent cost $2b$ of
+*cuts*, (1) holds at least for $t\ge2$, with the product over groups
+in the unique alternating coloring. Indeed the original comparison
+through the sum of sectors gives the count bound with that entire sum.
+If a strand has inconsistent prescribed colors, the same reverse saddle
+homotopy, now inside an open piece along the strand, makes multiplication
+by $H$ null-homotopic. Thus every other sector has zero $r_t$ for
+$t\ge2$. For a knot one keeps a mark when doing this, so the alternating
+coloring is unique.
+
+## Four endpoints and total rank
+
+Now let $k=2$. The two planar matchings will be denoted $P,Q$ on both
+sides of the same numbered circle. Use the **all-zero** open complex
+$L_i$ on side $i$, even when the alternating color word above differs.
+Write
+
+$$
+H(L_i/u L_i)=A_i\oplus B'_i,\qquad
+S_i=[\text{coefficient of }u\text{ in the differential of }L_i].
+$$
+
+The two summands correspond to $P,Q$ respectively. A change of
+matching is precisely a reconnection of two open arcs. A disk does not
+allow a one-arc reconnection without a changed circle, since an exterior
+path between opposite ports separates the other two from one another
+and both cannot then reach the outer boundary in the required manner.
+More explicitly, in the annulus between the crossing disk and outer
+disk an arc with both ends on the inner boundary cuts off a disk missing
+the outer boundary. For opposite ports that disk contains one of the
+other ports. The same separation excludes an opposite pairing by two
+paths in the annulus. Thus the constant differential preserves the two
+matchings, and the first coefficient exchanges them. The induced maps
+$S_i$ are differentials on this homology by the coefficients of $u,u^2$
+in the square-zero identity. They have bidegree $(1,1)$ in $(i,q)$.
+
+Set
+
+$$
+M=(A_1\otimes A_2)\oplus(B'_1\otimes B'_2),\quad
+W=(A_1\otimes B'_2)\oplus(B'_1\otimes A_2),\quad
+S=S_1\otimes1+1\otimes S_2 .
+$$
+
+Write $S_M:M\to W$ and $S_W:W\to M$ for its restrictions. A brace
+denotes a quantum shift. Define
+
+$$
+E^+=(\ker S_M)\{1\},\qquad
+E^0=\ker S_W/\operatorname{im}S_M,\qquad
+E^-=(M/\operatorname{im}S_W)\{-1\},\quad
+E=E^+\oplus E^0\oplus E^- .
+$$
+
+**Proposition 2.** The reduced Khovanov homology is the homology of
+$E$ with just one possible differential $T:E^+\to E^-$ of bidegree
+$(1,0)$. In particular
+
+$$
+\boxed{h=\dim M+r_1(L_1)r_1(L_2)-2\operatorname{rank}T.}           \tag{3}
+$$
+
+All entries of $E$ can be computed separately on the two sides followed
+by linear algebra on their homologies. If only the total upper bound
+is desired, the ranks of the two local first maps suffice along with
+the two local matching counts on each side.
+
+**Proof.** Before taking homology form the analogous matching spaces
+$\widehat M,\widehat W$ on the chain groups modulo $u$. A matched pair
+of smoothings gives two circles across the cut. One is marked and the
+other carries $1,X$, giving respectively shifts $+1,-1$. An unmatched
+pair gives only the marked circle. Thus the ordinary reduced cube at
+$H=0$ has three layers
+
+$$
+\widehat M\{1\},\qquad \widehat W,\qquad \widehat M\{-1\}.
+$$
+
+On each layer the diagonal differential is the tensor of the local
+constant differentials, using the differential of a tensor product.
+Indeed, a circle merging into a through arc evaluates at zero on its
+same-label part. Splitting off a circle contributes its $X$ on that
+part. Extra terms from the unmarked through circle only go from label
+$1$ to label $X$, hence from top to bottom. The adjacent-layer maps
+are exactly the local coefficients of $u$ summed over the two sides.
+Changing a matching merges the two boundary circles by evaluation
+at zero or splits the marked circle by creating the other with label
+$X$. These are respectively the top-to-middle and middle-to-bottom
+maps. There are no maps going up the layers.
+
+The spectral sequence of this three-step filtration first takes
+homology on each layer, then uses $S_M,S_W$ between layers. The next
+page is $E$, and only a top-to-bottom differential can remain. Over
+the ground field one may split the final filtration in each bidegree.
+Finally $\dim E=2\dim M+\dim W-2\operatorname{rank}S$ and the homology
+of $S$ has dimension $r_1(L_1)r_1(L_2)$ by Künneth and Smith splitting
+on each side. The first $u$-map precisely cancels length-one $u$-bars.
+This proves (3). $\square$
+
+For example if both open pieces are a single crossing then each has
+one generator of each matching with $S_i$ an isomorphism in one
+direction. Formula (3) gives an upper bound of two instead of six on
+the reduced rank for the closed diagram. Such a two-crossing closure
+has two components. The three-layer argument itself does not require
+a knot.
+
+## What exact Jones unity contributes
+
+Still take a four-end cut. Let $e_{ij}$ count the entries of $E$ at
+$(i,2j)$, with all normalizing shifts applied. Define
+
+$$
+p_j^\epsilon=\sum_{i\equiv\epsilon\ (2)}
+\min(e_{ij},e_{i+1,j+1}),\qquad
+P_E=\sum_j\min(p_j^0,p_j^1).
+$$
+
+Thus $P_E$ only counts potential short arrows with **both** parities
+of starting degree available at the same quantum position. Let $s_*$ be
+the full quantum degree of the free class of $D_*$ from Proposition 1,
+and $d_s$ its positive $u$-lengths. These data only need the two open
+complexes. For the following estimate one may drop all $d_s=1$.
+
+**Corollary.** For a knot with $V_K=1$,
+
+$$
+\boxed{\frac{h-1}{2}\le
+2P_E+\left\lfloor\frac{|s_*|+1}{2}\right\rfloor+
+\sum_{d_s\ge2}\left(2+\lfloor d_s/2\rfloor\right).}               \tag{4}
+$$
+
+For a proof, let $z$ be the half-quantum variable and $j_0$ the closed
+free degree in these units. Let $U(z)$ count actual length-one
+$H$-bars by source row with sign $(-1)^i$. Write the remaining bars
+as $(i,j,a)$ with $a\ge2$. The full Euler identity gives
+
+$$
+U(z)=\frac{1-z^{j_0}}{1-z}-
+\sum_{(i,j,a)}(-1)^i z^j(1+\cdots+z^{a-1}).
+$$
+
+Therefore $\|U\|_1\le |j_0|+\sum_{a\ge2}a$. Each short bar uses
+distinct generators in the bidegrees entering $p_j^\epsilon$, by the
+homogeneous Bar–Natan pair splitting and Proposition 2. At each $j$,
+the number of short bars is the absolute signed count plus twice the
+smaller unsigned parity count. Hence the total number of all bars is
+at most $2P_E+|j_0|+\sum_{a\ge2}(1+a)$. Apply (1) with $b=1$
+and the free degree comparison to get (4). Only the Euler identity
+here uses exact unity. Determinant one alone would only give one
+signed scalar relation.
+
+This uses the signed interval idea in the earlier
+[pairing bound](../../Detection/19-pairings/JVP_pairings.tex).
+The geometric inputs here are the three-layer capacities and
+the count and lengths from one alternating sector of open complexes.
+For instance if the latter has no bars longer than one in $u$ and
+$|s_*|\le1$, then $P_E=0$ gives $h\le3$, and $s_*=0$ gives $h=1$
+under that same parity condition.
+
+The unresolved point is that neither the overlap $P_E$ nor the
+nontrivial local multiplicities are known to be subexponential. For
+a disk cut that merely separates a connected sum, (1) is equality
+with $b=0$ and exactly reproduces rank multiplicativity. The
+square-root estimate on bar lengths alone gives no control of the
+number of terms in (4). Thus neither the sublinear logarithm nor the
+proposed $O(\sqrt N\log(2+N))$ follows here.
+
+## Extension of the capacity bound to arbitrary disk cuts
+
+For $k\ge2$ use all-zero local complexes as in Proposition 2. Split
+their mod-$u$ homology by planar matching, with summands $U_P,V_Q$
+for the two disks. For $P,Q$ let $c(P,Q)$ be the number of cycles
+in their union and set
+
+$$
+Z=\bigoplus_{P,Q} U_P\otimes V_Q\otimes
+(\mathbb F_2[X]/X^2)^{\otimes(c(P,Q)-1)}.
+$$
+
+The last factors have quantum gradings $1,-1$ and label the unmarked
+boundary circles, those meeting the separating circle. Define $d_Z$
+using the individual blocks of the local first maps $S_i$ that change
+matchings. On the boundary factors accompany each such block by the
+ordinary reduced merge or split of the affected boundary circles. This
+operation is determined by the old and new matching and the unchanged
+other matching. The two changed arcs are specified by the four ends
+where the matchings differ.
+
+Then $d_Z^2=0$ and $E=H(Z,d_Z)$ bounds the actual reduced Khovanov
+rank in every bidegree. Indeed filter the reduced $H=0$ complex by
+the sum of quantum gradings on the unmarked boundary factors. An
+internal saddle has filtration change zero. A saddle between an internal
+circle and a boundary arc or the reverse has change zero or $-2$, with
+degree-zero part equal to the open mod-$u$ saddle. A change of matching
+has change $-1$ by the degree of multiplication or comultiplication.
+These exhaust the cases by the same disk separation as in Proposition 2.
+Consequently the first two pages are exactly $Z$ and $H(Z,d_Z)$.
+
+With $e_{ij}$ taken from this $E$ put $b=k-1$ and replace the short
+capacities above by
+
+$$
+p_j^\epsilon=\sum_{i\equiv\epsilon\ (2)}
+\min\left(\sum_{z=j-b+1}^j e_{iz},
+          \sum_{z=j+1}^{j+b}e_{i+1,z}\right).
+$$
+
+With $P_E$ again the sum of the parity minima, every exact unit satisfies
+
+$$
+\frac{h-1}{2}\le 2P_E+
+\left\lfloor\frac{|s_*|+b}{2}\right\rfloor+
+\sum_{d_s\ge2}(1+b+\lfloor d_s/2\rfloor).
+$$
+
+To see this, replace $U$ in the proof of (4) by the signed sum of
+$z^j(1+\cdots+z^{a-1})$ over bars with $a\le b$. Each such interval
+covering position $j$ consumes one generator from each of the two
+specified windows, so the unsigned total **length** of these intervals
+is at most $2P_E+\|U\|_1$. Their count is no larger than their length.
+Apply (1) to the remaining bars exactly as before.
+
+## Finite checks
+
+Running `python3 -IB jones-moment-05/geometric_check.py` from the workspace
+checks 123 four-end knot gluings of small twist diagrams, including 93
+with Jones polynomial one. The program uses the prior open saddle table
+and computes the closed homology and local pages separately. All three
+possible alternating boundary words occur. The $S$ maps reduced the
+capacity in 110 gluings and the final map decreased it further in 44.
+The bound in (4) gave zero in 13 of the 93 unit cases. These tests
+exercise short bars and the free degree comparison. The extension to
+more than four endpoints is a proof argument only.

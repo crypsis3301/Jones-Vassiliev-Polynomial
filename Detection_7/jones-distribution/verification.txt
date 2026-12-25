@@ -1,0 +1,19 @@
+crossings 56
+H min -42 max 22 at +1,-1 (2, 2)
+[-1, 3, -2, 0, 3, -5, 4, -3, 0, 2, -4, 5, -3, 0, 2, -2, 1]
+R min -38 max 18 at +1,-1 (2, 2)
+[1, -4, 5, -1, -7, 13, -10, 0, 10, -12, 6, 1, -4, 3, -1]
+g min -26 max 26 at +1,-1 (4, 1)
+[2, -8, 18, -30, 36, -30, 12, 12, -30, 36, -30, 18, -8, 2]
+Tangle recursions checked through 20 leaves.
+Euler inversion and the three-generator example passed.
+Catalan coefficients and signed totals through index 40 passed.
+Primitive balanced word counts for n = 1,...,7: [1, 1, 3, 8, 25, 75, 245]
+Phase identity and inversion for 128 spectra, N = 0,...,40.
+Root counts, coverage and twist costs through h = 256
+Twist leaves for j = 1,...,20 and mixed trees for h <= 12, p = 1,2,3 passed.
+X = 1000000 h = 1000 p = 3289 m = 19910 bounds = (777500, 999938)
+X = 1000137 h = 1000 p = 3289 m = 19927 bounds = (777602, 1000074)
+X = 10000000 h = 3162 p = 32894 m = 223438 bounds = (7873318, 9999940)
+X = 100000001 h = 10000 p = 328947 m = 2308441 bounds = (79049702, 99999944)
+Both parity models agree with the rational factor through degree 60

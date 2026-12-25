@@ -1,0 +1,1130 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[top=25mm,bottom=24mm,left=25mm,right=25mm,headheight=15pt,headsep=9mm,footskip=12mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,amssymb,mathpazo,microtype,fancyhdr,titlesec,booktabs,xcolor,tikz}
+\usepackage[colorlinks=true]{hyperref}
+\definecolor{ink}{HTML}{152E41}
+\definecolor{sea}{HTML}{056961}
+\definecolor{mist}{HTML}{EBF4F2}
+\definecolor{slate}{HTML}{486276}
+\definecolor{rust}{HTML}{AA4B2D}
+\hypersetup{linkcolor=sea,urlcolor=sea,citecolor=sea,pdftitle={Pairing torsion bars in connected powers},pdfsubject={Exact distances and cancellation rates}}
+\newcommand{\tagline}[1]{\textsf{\footnotesize\bfseries\color{sea}#1}}
+\newcommand{\lead}[1]{\par\medskip\noindent\textbf{\color{sea}#1}\enspace}
+\newcommand{\panel}[1]{\par\smallskip\noindent\begingroup\setlength{\fboxsep}{9pt}\colorbox{mist}{\parbox{\dimexpr\linewidth-18pt\relax}{#1}}\endgroup\par\smallskip}
+\newcommand{\UU}{\mathcal U}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\repo}[2]{\href{https://github.com/crypsis3301/Jones-Vassiliev-Polynomial/blob/1cef0bf04425265b9c0c4023190469d831350e9f/#1}{#2}}
+\newtheoremstyle{main}{7pt}{6pt}{\itshape}{}{\color{sea}\bfseries}{.}{.5em}{}
+\theoremstyle{main}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\titleformat{\section}{\Large\bfseries\color{ink}}{\color{sea}\thesection}{.6em}{}
+\titlespacing*{\section}{0pt}{0pt}{10pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\tagline{JONES POLYNOMIALS}}\fancyhead[R]{\small\sffamily\color{slate}Pairing torsion bars}
+\fancyfoot[L]{\footnotesize\sffamily\color{slate}Research draft\quad/\quad 25 December 2026}
+\fancyfoot[R]{\bfseries\color{sea}\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\setlength{\parindent}{1.2em}
+\setlength{\emergencystretch}{1.5em}
+\setlength{\abovedisplayskip}{7pt}
+\setlength{\belowdisplayskip}{7pt}
+\linespread{1.28}
+\setlength{\parskip}{2pt}
+\raggedbottom
+\begin{document}\color{ink}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\ff}{\mathbf f}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\bbF}{\mathbb F}
+\newcommand{\bits}{\{0,1\}}
+\newcommand{\KK}{\mathcal K}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\cJ}{\mathcal J}
+\newcommand{\cl}{\operatorname{cl}}
+
+\newcommand{\kh}{\widetilde{\mathrm{Kh}}}
+\newcommand{\F}{\mathbb F}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\ov}{\overline}
+\newcommand{\md}{M_n}
+\newcommand{\Ii}{\mathrm i}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\diam}{\operatorname{diam}}
+\pdfbookmark[1]{Pairing torsion bars in connected powers}{opening}
+\noindent\tagline{KNOT THEORY\quad / \quad RESEARCH DRAFT}
+\par\vspace{4mm}
+{\noindent\fontsize{25}{29}\selectfont\bfseries Pairing torsion bars\\in connected powers\par}
+\vspace{4mm}
+\noindent
+Suppose a classical knot $K$ has Jones polynomial one.
+In reduced Khovanov homology over $\F_2$, pair the even and odd
+cohomological degrees in each quantum row. Precisely one class must
+remain. Now insist that a pair respect the two ends of a torsion
+summand of the reduced Bar--Natan complex. A match of starting
+points must carry the terminal points along with it. How much of the
+cancellation survives this requirement?
+
+\lead{A bound at every power.}
+Write $h=\dim_{\F_2}\kh(K)$ and $c=c(K)$ for the minimum crossing number.
+The connected sum of $n$ copies has $(h^n-1)/2$ torsion bars.
+Match two when their lengths and starting quantum degrees agree and
+their starting cohomological degrees differ by an odd number at most
+$c$. Theorem~\ref{sharp} leaves at most
+\[
+                 \left(\frac{h+1}{2}\right)^n-1
+\]
+unmatched. This bound is attained at every power by explicit formal
+complexes. We claim no knot realization for those complexes.
+
+\lead{The distance can be prescribed.}
+For each bound $D$ on the odd distance we compute the exact exponential rate of the larger of one and the minimum remainder. For the sum of a knot
+and its mirror, a finite test decides whether some positive power admits
+a pairing of \emph{every} bar. Success at one positive power implies success at all
+sufficiently large powers. The test also works at distance one.
+
+\panel{\textbf{The remaining obstruction.}
+At cap $c(K)$ with $h>1$ the unpaired fraction tends to zero exponentially,
+yet the number of paired bars is asymptotic to $h^n/2$ if both members are
+counted. The pairings are choices of summands. They supply no
+additional geometric differential. Ordinary Jones detection and
+finiteness of the prime exceptions remain open.}
+
+\newpage
+\section{What is being paired?}
+Use cohomological degree $i$ and half quantum degree $j$, normalized
+so that the reduced unknot lies at $(0,0)$. Thus the Euler polynomial
+with signs $(-1)^i$ is $V_K(z)$, with $V_U=1$. The term
+\emph{unit} will mean $V_K=1$.
+
+Over $R=\F_2[H]$ with $\deg H=(0,-1)$ the reduced complex is
+homotopy equivalent to one free term at $(0,f)$ and bars
+\[
+ I(i,j,b)\colon R_{i,j}\xrightarrow{\,H^b\,} R_{i+1,j+b},
+ \qquad b\ge1.
+\]
+We use \href{https://arxiv.org/pdf/2208.13612}{Lewark--Zibrowius,
+Theorem 3.16}. The subscripts give the generator degrees. A bar
+contributes one torsion summand and two Khovanov indices at $H=0$.
+Repeated copies are distinct. Let $m_b$ count length $b$.
+
+\lead{A succession of finite multisets.}
+For $t=0,1,\ldots$ let $F_t=F_t(K)$ consist of the free index and
+both endpoints of all bars longer than $t$. Write
+\[
+ h_t=|F_t|,\qquad P_t(x,z)=\sum_{(i,j)\in F_t} x^i z^j,\qquad
+ V_t(z)=P_t(-1,z).
+\]
+Here $h_0=h$, $V_0=V_K$, and $V_t(1)=1$ for every $t$.
+Eventually $P_t=z^f$. Only finitely many distinct tests arise.
+A row fixes $j$, and the $i$ coordinate runs along it.
+
+\lead{Two matching problems.}
+With an integer cap $D\ge1$, match indices in the same row at odd
+distance at most $D$. For bars use their starts and require equal
+length. Thus both endpoints match automatically. Write $U_n(D)$ for
+the minimum number of bars left over in $K^{\# n}$ and $U_n(\infty)$
+for the unrestricted odd distances. A single specified odd distance
+will be written $\{d\}$.
+
+The distinction matters. For example, a length-one and a length-three
+bar with starts $(0,0)$ and $(1,0)$ cancel at their starting row.
+Their terminal rows are different. Removing the shorter bar exposes a
+signed term hidden at the first cutoff. This is why every $F_t$ enters
+the answer.
+
+\newpage
+\section{The first shortest bar}
+The two identities we need are
+\[
+ P_t(K\#K')=P_t(K)P_t(K'),\qquad
+ P_t(\ov K)(x,z)=P_t(K)(x^{-1},z^{-1}).
+\]
+We recall the argument of
+\repo{Detection/17-mirror/JVP_mirror.tex}{the mirror-double note, Section 2}.
+The reduced marked quotient sets $X=0$ in the algebra
+$R[X]/(X^2-HX)$. Joining the marked arcs tensors the complexes over
+$R$. Marked merges evaluate at zero and marked splits insert $X+H$.
+They are adjoint because the trace $\epsilon(1)=0$, $\epsilon(X)=1$
+gives $\epsilon((X+H)a)=a(0)$. The other saddles are adjoint by
+the Frobenius pairing. Reversal of the cube dualizes the complex,
+taking $I(i,j,b)$ to $I(-i-1,-j-b,b)$.
+
+For two bars $x\to H^b y$ and $u\to H^a v$, with $a\ge b$,
+replace $yu$ by $w=yu+H^{a-b}xv$ in their tensor product. Then
+\[
+ \partial(xu)=H^b w,\qquad \partial(w)=0,\qquad
+ \partial(xv)=H^b yv.
+\]
+There are two length-$b$ bars. Their starts are the first start
+shifted by the two indices of the second bar. The four indices
+survive a cutoff precisely when both factors survive. A free term
+only shifts the other factor. This proves the identities.
+
+\lead{An exact indexing.}
+Choose one summand in each factor of a power. Unless all choices are
+free, distinguish the \emph{first} shortest bar, say length $b$ in
+position $k+1$. Earlier lengths must exceed $b$, later ones may equal
+it. The computation above shows that each choice of distinguished bar
+gives one bar for each word in
+\begin{equation}\label{words}
+               F_b^{\,k}\ \times\ F_{b-1}^{\,n-1-k}.
+\end{equation}
+The new start is the old start plus the sum of the letters. The
+two successive cutoffs remove any ambiguity at a tie. In particular
+the number of bars is $(h^n-1)/2$ since each bar has two indices and
+there is just one free term.
+
+\newpage
+\section{A sharp bound at finite powers}
+\begin{theorem}\label{sharp}
+Let $V_K=1$. Suppose $D$ is at least the $i$-span of $F_0$.
+In particular one can use $c(K)$ for a nontrivial knot.
+Put $H_0=(h+1)/2$, let $R_0$ be the largest odd integer at most
+$H_0$, and set $\delta=H_0-R_0$. For every $n\ge1$,
+\[
+ U_n(D)\le R_0^n-1+\delta n R_0^{n-1}\le H_0^n-1.
+\]
+\end{theorem}
+\begin{proof}
+Let $e_t$ be the minimum unmatched count in $F_t$. The cube has
+$i$-span at most the number of crossings. Thus in one factor every
+opposite parity in the same row is available. Summing absolute
+coefficients and counting the deleted indices gives
+\[
+ e_t=\|V_t\|_1\le\min(h_t,1+h-h_t).
+\]
+This is the use of the full Jones identity. A single evaluation
+does not supply this coefficient bound. Since $h_t$ is odd, we can
+use $e_t\le E(h_t)$ with $E(x)=\min(x,h+1-x,R_0)$.
+
+In \eqref{words} pair a word by changing its first matched letter
+to its partner. This is an involution on the words with an available
+letter. Hence
+\[
+ U_n(D)\le \sum_b m_b\sum_{k=0}^{n-1}e_b^k e_{b-1}^{n-1-k}.
+\]
+For $u=h_{b-1}$ and $v=h_b$, we have $u-v=2m_b$. The summand for
+this length is at most
+\[
+ \frac{n(u-v)}2\int_0^1[(1-s)E(v)+sE(u)]^{n-1}\,\dd s
+ \ \le\ \frac n2\int_v^u E(x)^{n-1}\,\dd x .
+\]
+The first expression integrates the binomial expansion and the
+second uses concavity. The intervals partition $[1,h]$. Each slope
+contributes $(R_0^n-1)/2$ and the flat part has length $2\delta$.
+The last inequality is the binomial theorem.
+\end{proof}
+
+\newpage
+\section{What remains visible without a cap}
+Let $B_{n,b}(z)$ count length-$b$ starts with weight $(-1)^i z^j$.
+All possible opposite signs can be paired in one row when the
+distance is unrestricted. Taking the difference of consecutive
+cutoffs gives
+\begin{align}
+ U_n(\infty)&=\sum_b\|B_{n,b}\|_1, \nonumber\\
+ (1-z^b)B_{n,b}&=V_{b-1}^n-V_b^n. \label{start}
+\end{align}
+For a unit put $\rho=\max_{t,\,|z|=1}|V_t(z)|$. Telescope
+\eqref{start} from a maximizing cutoff towards each end of the
+list. The first and last polynomials have modulus one. Each side
+requires a sum of norms at least $(\rho^n-1)/2$. Thus
+\[
+                     U_n(\infty)\ge \rho^n-1 .
+\]
+If $\rho=1$, integrality, Parseval and $V_t(1)=1$ force
+$V_t=z^{s_t}$. Then $b$ divides $s_b-s_{b-1}$ by \eqref{start}
+at $n=1$. Summing the geometric progressions gives the exact answer
+\[
+                 U_n(\infty)= n\sum_{b\ge1}|s_b-s_{b-1}|/b .
+\]
+
+\lead{Equality in Theorem~\ref{sharp}.}
+Start with a free origin and $p$ copies of the following block.
+\[
+ I(-1,0,1),\quad I(6,3,1),\quad I(2,0,3),\quad I(3,1,3).
+\]
+The block contributes zero at cutoff zero and $(1-z)(1-z^3)$ at
+cutoffs one and two. Thus $h=1+8p$ and $V_1(-1)=1+4p=H_0$.
+The lower and upper bounds coincide even with a cap equal to the
+original span.
+
+These are formal complexes. In particular one may repeat the block
+without increasing its row span or its greatest bar length. This
+shows why control of the maximum length alone cannot give a total
+multiplicity bound from these algebraic data.
+
+\newpage
+\section{A finite alphabet and its faces}
+To decide what changes at a small distance we must solve a problem
+about sums of letters. Let $A$ be a finite nonempty multiset in
+$\ZZ^2$. Distinguish repeated letters. Write
+\[
+ P(x,z)=\sum_{(i,j)\in A}x^i z^j,\qquad C=\conv(A).
+\]
+For words of length $n$, pair their sums at equal $j$ and odd
+$i$-distance at most $D$. Let $M_n(A,D)$ be the least number of
+words left unpaired, and set $M_0=1$.
+
+For a nonempty face $F$ of $C$, including $C$ itself, let $A_F$
+be its letters. A \emph{substitution} replaces a word on $A_F$ by
+a word of the same length on $A$, changing the sum by $(v,0)$
+with $|v|$ odd and at most $D$. Call $F$ \emph{trapped} if there
+is no such substitution of any length. A trapped face contributes
+at least $|A_F|^n$ unmatched words at every power.
+
+\begin{theorem}\label{rate}
+With an empty maximum of masses interpreted as zero,
+\[
+ \lim_{n\to\infty}M_n(A,D)^{1/n}
+ =R_D(A):=\max\left\{
+ \max_{|z|=1}|P(-1,z)|,\ \max_{F\ {\rm trapped}}|A_F|
+ \right\}.
+\]
+\end{theorem}
+\noindent The other lower bound is immediate. A matched pair
+contributes zero at $x=-1$, so the modulus of $P(-1,z)^n$ on the
+circle cannot exceed the number remaining.
+
+\lead{A boundary obstruction.}
+Take letters $(0,0),(1,1),(4,0),(5,1)$ and $D=1$. Sums with
+equal $j$ have $i$ equal modulo four. The entire polygon is
+trapped. The sign sum $2-2z$ also has maximum four. To see a
+strict difference, use $(0,0),(3,0),(0,1)$. The sign sum is $z$,
+yet at cap one all $3^n$ words are left. At cap three the first
+two letters pair, leaving just the constant word in the third.
+
+\newpage
+\section{The interior of a row}
+Let $\Lambda$ be the lattice generated by differences of letters.
+Unless the whole polytope is trapped, the group
+$\{k:(k,0)\in\Lambda\}$ has a positive generator $d$ which is odd
+and at most $D$. Indeed an integral combination of differences is
+a difference of two equal-length sums. Each row of $P^n$ is
+contained in one residue modulo $d$. The affine span is horizontal
+or two-dimensional.
+
+\begin{lemma}\label{interior}
+Write $a_n(s)$ for the number of words with sum $s$. Fix a
+compact subset of the relative interior of $C$ and a nonzero
+$w\in\Lambda$. For $s$ in the lattice coset of length-$n$ sums
+with $s/n$ in this compact set, $a_n(s)>0$ for large $n$, and
+uniformly
+\[
+ \frac{a_n(s+w)a_n(s-w)}{a_n(s)^2}
+ =1-\frac{w^{\mathsf T}\Sigma^{-1}w}{n}+o(1/n).
+\]
+Here $\Sigma$ is the covariance in lattice coordinates of the
+tilted distribution with mean $s/n$.
+\end{lemma}
+\begin{proof}
+Translate one letter to zero and choose lattice coordinates, so the
+differences generate $\ZZ^r$, $r=1$ or $2$. Use the corresponding
+translation of sums. Write $y=s/n$ and
+$Z(\theta)=\sum_{a\in A}\exp(\theta\cdot a)$. Minimize
+$\log Z(\theta)-\theta\cdot y$. A ball of uniform positive radius
+around $y$ lies in the hull. Taking a supporting letter in direction
+$\theta$ shows that the objective grows at least as a positive
+constant times $|\theta|$. Its Hessian is the positive definite
+covariance. Thus there is a unique, uniformly bounded minimizing
+tilt. Under the weights $\exp(\theta\cdot a)/Z(\theta)$ the mean
+is $y$ and the covariance eigenvalues stay in a compact subset of
+$(0,\infty)$.
+
+Let $\phi(t)$ be the characteristic function of the centered tilted
+letter. Fourier inversion for $a_n(s+v)$ uses the integral of
+$\phi(t)^n\exp(-\Ii t\cdot v)$ over $[-\pi,\pi]^r$, multiplied by
+$Z(\theta)^n\exp(-\theta\cdot(s+v))/(2\pi)^r$. We evaluate it for
+bounded offsets $v$.
+
+
+\newpage
+\noindent\tagline{PROOF OF LEMMA \ref{interior}\quad / \quad CONTINUED}
+\medskip
+
+The modulus of $\phi$ equals one on the torus only at the origin
+because the differences generate the full lattice. Compactness gives
+a uniform gap off any neighborhood of zero. Near zero the modulus
+is bounded by $\exp(-c_0|t|^2)$ for some $c_0>0$. Set $t=u/\sqrt n$.
+Only $|u|\le n^{1/25}$ matters up to errors smaller than every
+fixed inverse power. On this ball the exponent expands as
+\[
+ -\tfrac12 u^{\mathsf T}\Sigma u
+ +n^{-1/2}(L_3(u)-\Ii u\cdot v)
+ +n^{-1}L_4(u)+O(n^{-3/2}|u|^5),
+\]
+where $L_k$ is homogeneous of degree $k$ with uniformly bounded
+coefficients. Exponentiate and integrate against the Gaussian.
+The order $n^{-1/2}$ term is odd. The only term quadratic in $v$
+at order $1/n$ is $-(u\cdot v)^2/2$. All further errors have
+integral $O(n^{-3/2})$ by a uniform bound by $n^{-3/2}$ times a
+fixed polynomial in $1+|u|$ times a decaying Gaussian.
+
+Consequently, for a scalar $C_0$ and vector $B$ depending on the tilt,
+\begin{align*}
+ a_n(s+v)
+ &=\frac{Z(\theta)^n e^{-\theta\cdot(s+v)}}
+ {(2\pi n)^{r/2}\sqrt{\det\Sigma}}\\
+ &\qquad{}\cdot
+ \left[1+\frac{C_0+B\cdot v-v^{\mathsf T}\Sigma^{-1}v/2}{n}
+ +o(n^{-1})\right].
+\end{align*}
+The main term is positive. Substitution at $v=w,-w,0$ proves the
+ratio. The same expansion applies with a nonintegral center $ny$
+and bounded offsets landing in the correct lattice coset, since
+Fourier inversion is at the actual integral target.
+\end{proof}
+
+\lead{Why the second order matters.}
+The ratio is strictly below one for large $n$. Thus in a row,
+away from its ends, consecutive ratios of counts along step $d$
+decrease. An estimate with only relative error $o(1)$ would not
+give this ordering.
+
+\newpage
+\section{Moving in from the boundary}
+Suppose $s_n$ is an occupied site and $s_n/n$ tends to a point in
+the relative interior of a proper face $F$. Exposing $F$ by a
+linear functional shows that all words at $s_n$ have $o(n)$ letters
+off $F$, uniformly over the words. The same is true at any bounded
+shift of $s_n$. Thus
+\begin{equation}\label{facebound}
+                  a_n(s_n)\le |A_F|^n\exp(o(n)).
+\end{equation}
+Indeed the positions and values of $o(n)$ exceptional letters require
+only $\exp(o(n))$ choices, by the binomial estimate.
+
+\begin{lemma}\label{push}
+Suppose some substitution on $F$ has step $v$ and uses at least
+one letter outside $F$ in the new word. Then
+\[
+              a_n(s_n+(v,0))/a_n(s_n)\longrightarrow\infty .
+\]
+\end{lemma}
+\begin{proof}
+Fix the two words of length $k$ in this substitution. Draw a
+uniform word at $s_n$ and choose $k$ ordered distinct slots
+uniformly. With probability tending to one all slots lie on $F$.
+Condition on the positions and values of every off-face letter.
+The remaining $m=n-o(n)$ letters have prescribed average converging
+to the specified relative interior point of $F$.
+
+The conditional probability of seeing exactly the old word in the
+chosen face slots is bounded below. At a vertex this follows from
+uniform choice among duplicates. Otherwise tilt the letters on the
+face to their prescribed average. Conditioning on the total removes
+the tilt. Under this distribution the prescribed word has probability
+bounded away from zero. The ratio of the probabilities for the
+remaining sum in $m-k$ draws and the total in $m$ draws tends to
+one by Lemma~\ref{interior}'s Fourier calculation on the face lattice.
+The required shift from the mean is bounded and in the proper coset.
+
+At the new sum the reverse replacement succeeds with probability
+$o(1)$, since it needs at least one off-face slot. Counting successful
+ordered replacements in the two directions gives the ratio.
+\end{proof}
+
+\newpage
+\section{Proof of the rate formula}
+If the entire hull is trapped, the result follows by counting words.
+Otherwise fix $B>R_D(A)$. Consider any sequence of rows with $j/n$
+converging strictly inside the projected $j$ interval, or the unique
+row in the horizontal case. The two ends of the scaled horizontal
+slice converge to distinct endpoints. At each endpoint take its
+smallest face. It is a vertex or a nonhorizontal edge.
+
+\lead{The two end strips.}
+At a trapped end all coefficients sufficiently near that end in
+scaled coordinates are at most $B^n$, for large $n$, by
+\eqref{facebound}. Discard this strip. At any other end choose one
+substitution. Its step points inward and uses an off-face letter,
+since the slice meets this face at just one point. Throughout a
+sufficiently small fixed strip, its recipient has at least $10^D$
+times the count at every occupied donor. Both assertions follow
+by contradiction. Failed sites arbitrarily near the limit endpoint
+along a subsequence would violate \eqref{facebound} or
+Lemma~\ref{push}. Choose the two strips disjoint.
+
+At an untrapped end process the outer half of the strip from the
+outside inward. At each site pair everything still there with
+the specified recipient. The displacement is fixed, so a recipient
+has only one possible donor in the strip. Its loss is at most the
+fraction $10^{-D}$ of its original count.
+
+\lead{The middle interval.}
+The remaining sites in the occupied residue modulo $d$ are in a
+compact interior interval after scaling. They were positive and
+strictly log-concave along $d$ by Lemma~\ref{interior}. The only
+changed sites here are within one substitution step of a processed
+end. On the overlap with the inner half of its strip the original
+inward ratio along $d$ is at least ten at each such site. Indeed
+the product of the next $|v|/d\le D$ ratios is at least $10^D$,
+and those ratios decrease. Thus the altered part still rises
+inward through its last altered site to the first unaltered one.
+The whole remaining sequence is unimodal.
+
+\newpage
+\noindent\tagline{PROOF OF THEOREM \ref{rate}\quad / \quad CONTINUED}
+\medskip
+
+An integer unimodal sequence on a path can be paired along
+successive edges leaving just the absolute alternating sum.
+Process the two ends greedily toward a mode. On either side the
+next count is large enough. The two final demands at the mode,
+if together too large, leave an excess at its two neighbors, which
+have the same parity. In all cases the remainder has one sign.
+
+As $d$ is odd, this alternating sum uses the original signs.
+The whole row initially had absolute signed sum at most $R_D(A)^n$
+by extracting its coefficient from $P(-1,z)^n$ on the circle.
+Every match preserves the sum. Discarding $O(n)$ sites of count
+at most $B^n$ costs at most $O(n)B^n$ in both the discarded part
+and the remaining imbalance. This proves the desired upper rate on
+such a sequence of rows and completes the one-dimensional case.
+
+\lead{The two extreme levels.}
+In dimension two suppose $j/n$ tends to the highest or lowest
+level. All but $o(n)$ letters lie on its horizontal face $F$,
+possibly a point. If it is trapped, \eqref{facebound} suffices.
+Otherwise fix the positions and values of the off-face letters.
+There are $\exp(o(n))$ choices. The remaining letters form a full
+power on the horizontal face. Any substitution from a subface of
+$F$ must stay in $F$ by extremality of $j$. Its trapped subfaces
+are therefore trapped in the original problem. Its signed mass is
+a coefficient of $P(-1,z)$, so its rate is at most $R_D(A)$ by
+the one-dimensional result.
+
+There are $O(n+1)$ rows. From a sequence of rows maximizing the
+remainder one can pass to a subsequence with converging scaled
+level. The preceding bounds, followed by $B\downarrow R_D(A)$,
+complete the proof of Theorem~\ref{rate}. \hfill$\square$
+
+\lead{When nothing was discarded.}
+If no face is trapped, the proof on interior levels leaves exactly
+the absolute signed row sum. In particular no exponentially small
+error is needed there. This exact conclusion is what we use to
+pass from indices to whole bars.
+
+
+\newpage
+\section{How far must one search?}
+Let $c_A,J_A$ denote the respective $i,j$ spans of the alphabet.
+To check whether a face is trapped, one can use short words
+and integer elimination. For vertices the search only involves
+words of length at most $2J_A+1$. This last assertion uses a cap
+on odd distances.
+
+For a vertex or a nonhorizontal edge, all substitutions point in
+one direction. Indeed, the supporting functional on the edge has
+nonzero $i$ coefficient, and at a vertex one may choose such a
+functional. Align the two words and partition the differences in
+$j$ into minimal nonempty zero-sum blocks. Within a block, start
+anywhere and next choose a term of sign opposite to the running
+sum. Until the final zero the partial sums, including the initial
+zero, are distinct integers in $[-J_A,J_A]$. Thus a block has
+length at most $2J_A+1$. Each block itself gives a replacement
+preserving $j$. For an odd displacement some block is odd and,
+since all nonzero displacements point the same way, its distance
+is no larger.
+
+For the whole polytope or a horizontal edge, replacements are
+differences of sums in the corresponding alphabet. Their possible
+$i$ changes form the horizontal subgroup of the difference lattice.
+This is computed by integer elimination. The block argument in this
+case supplies generators of length at most $2J_A+1$. Taking their
+gcd accounts for cancellation across blocks.
+
+\lead{A cap giving the unrestricted rate.}
+Any odd substitution has an odd block, of distance at most
+$c_A(2J_A+1)$. Thus at cap $\max(1,c_A(2J_A+1))$ a trapped
+face has no odd substitution at all. Its $|A_F|^n$ words survive
+even unrestricted pairing, whose remainder is
+\[
+ \|P(-1,z)^n\|_1\le(nJ_A+1)\max_{|z|=1}|P(-1,z)|^n .
+\]
+Taking roots proves that at this finite cap the rate is already
+the unrestricted one. The order of the bound can be necessary.
+For odd $c,J\ge3$ take $(0,0),(c,1),(0,J)$. The horizontal
+generator is $cJ$, whereas $\max_{|z|=1}|1-z+z^J|<3$ since equality
+would require both $z=-1$ and $z^J=1$.
+
+\newpage
+\section{Rates for the bars of a knot}
+\begin{theorem}\label{barrate}
+For every classical knot and every integer $D\ge1$,
+\[
+ \lim_{n\to\infty}\max(1,U_n(D))^{1/n}
+        =\max_t R_D(F_t).
+\]
+For $J$ the row span of $F_0$, a cap of $\max(1,c(K)(2J+1))$
+suffices for this limit to equal $\rho=\max_{t,|z|=1}|V_t(z)|$.
+The same rate holds without a cap.
+\end{theorem}
+\begin{proof}
+Paired bars give two pairs of indices at every cutoff where they
+survive. The free index costs one. Thus
+\[
+                  M_n(F_t,D)\le 1+2U_n(D).
+\]
+For the other direction, use optimal word matchings in the
+two parts of \eqref{words}. Pair by the left word if matched and
+otherwise by the right. This gives
+\[
+ U_n(D)\le \sum_b m_b\sum_{k=0}^{n-1}
+            M_k(F_b,D)M_{n-1-k}(F_{b-1},D).
+\]
+For any $B$ strictly above the proposed rate, each word count of
+length $k$ is at most $C_B B^k$ by Theorem~\ref{rate} and finiteness
+of the cutoff list. There are only linearly many terms. The cap
+claim follows from the preceding section and the lower bound
+obtained by evaluating any paired cutoff at $x=-1$.
+\end{proof}
+
+\lead{Just one odd distance $d$.}
+The same proof gives the formula with trapping defined using
+only $\pm d$ and spectral term $\max_{w^d=-1,\,|z|=1}|P(w,z)|$.
+Indeed a pair cancels at every such $w$. If the full face is
+accessible, run the proof separately on each occupied residue
+modulo $d$, with step $d$ in Lemma~\ref{interior}. The alternating
+sum on that residue is bounded by the spectral term to power $n$,
+by averaging $w^{-r}P(w,z)^n$ over the $d$ roots for residue $r$
+and extracting the row coefficient. Outer replacements now use
+just one step. The extreme-level proof is unchanged.
+
+\newpage
+\section{The first cap that reaches the half bound}
+For a unit put $H_0=(h+1)/2$ as before. At any cutoff, every
+proper face of a two-dimensional hull has at most $H_0$ letters.
+A horizontal row contains at most one end per original bar and
+possibly the free index. On any nonhorizontal face, each row
+contains a single $i$ value with multiplicity, hence only one
+parity. In $F_0$ the sum over rows of the larger parity counts is
+$(h+\|V_K\|_1)/2=H_0$. Passing to a subset cannot increase it.
+The same bounds apply to the vertices of a segment.
+
+For each $t$ with $h_t>H_0$, there must be opposite parities at
+some common $j$. Write $d_t$ for the positive generator of
+\[
+       \{a\in\ZZ:(a,0)\in\langle F_t-F_t\rangle_{\ZZ}\}.
+\]
+This generator divides the distance of such a pair. It is odd
+and at most $c(K)$. As the cutoffs increase the generators form
+a divisibility chain.
+
+\begin{corollary}\label{half}
+For $V_K=1$ and $h>1$, let $D_*=\max_{h_t>H_0}d_t$.
+The limit in Theorem~\ref{barrate} is at most $H_0$ exactly when
+$D\ge D_*$. For $D<D_*$ it is exactly
+\[
+                  \max\{h_t:h_t>H_0,\ d_t>D\}.
+\]
+\end{corollary}
+\begin{proof}
+All spectral terms are at most $H_0$ by the coefficient estimate of Theorem~\ref{sharp}. The only possible obstruction above $H_0$
+is the full face of a large cutoff. It is trapped precisely when
+its generator exceeds $D$.
+\end{proof}
+
+In particular, at adjacent degrees the obstruction above the
+half bound is entirely integral. It is a missing vector $(1,0)$
+in one of the large cutoffs. The condition uses the lattice of
+differences, which can contain vectors absent from the list of
+single pair differences.
+
+\newpage
+\section{Pairing every bar of a mirror double}
+Put $L=K\#\ov K$ and $A_t=F_t(L)$. This is the multiset of
+differences of two independently indexed letters in $F_t(K)$.
+It is symmetric about zero and contains zero. Its signed polynomial
+is $W_t(z)=V_t(z)V_t(z^{-1})$. Unless $A_t$ is a singleton, it
+has positive row span because a remaining bar has positive length.
+
+\begin{theorem}\label{exact}
+Fix $D\ge1$. The following three conditions are equivalent.
+\begin{enumerate}
+\item For some $n\ge1$ all bars of $L^{\#n}$ can be paired within
+the cap $D$, respecting length and starting row.
+\item This holds for every sufficiently large $n$.
+\item Each $V_t(K)$ is a monomial and no nonsingleton $A_t$ has
+a trapped vertex at cap $D$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}[Necessity]
+At each cutoff a complete bar pairing leaves exactly the free
+index at the origin. Thus $W_t^n=1$, so $V_t$ is a Laurent unit
+with positive sign by $V_t(1)=1$. A trapped vertex forces every
+word supported there to remain unmatched. The opposite vertex is
+distinct and trapped as well. This is incompatible with one
+remaining index.
+\end{proof}
+
+\lead{Computing the condition.}
+If all vertices admit substitutions so does each nonempty face,
+by using any vertex in it. At a vertex the source word consists
+only of copies of the vertex. The block bound of Section 9 gives
+a finite search for its least odd displacement. In fact if all
+$V_t$ are monomials, $D=\max(1,c(K))$ always suffices. Pair
+$F_t(K)$ leaving the one excess, and do the same in its negative.
+The product pairing leaves their sum zero. Each vertex of a
+nonsingleton $A_t$ is nonzero and hence already has a partner.
+
+For ordinary Khovanov indices alone, take just $t=0$ in the
+third condition. Then $V_0$ monomial means $V_K=1$, since
+$V_K(1)=1$ and $V'_K(1)=0$. The next step proves sufficiency
+for indices and provides the extra choices needed for bars.
+
+
+\newpage
+\section{Reserving pairs near the origin}
+Suppose $A=A_t$ is nonsingleton under condition 3 of
+Theorem~\ref{exact}. It has signed polynomial one, no trapped
+face and positive row span. Horizontal accessibility then makes
+its hull two-dimensional. Let $d$ be the least positive horizontal
+step in its difference lattice $\Lambda$.
+
+\begin{lemma}\label{reserve}
+For all sufficiently large $m$, words of length $m$ on $A$
+can be paired at cap $D$ leaving one specified copy of the origin.
+One may prescribe at most $Cm$ pairs, for fixed $C$, on any fixed
+finite set of lattice sites, each pair of step $(d,0)$. Distinct
+copies must be used, disjoint from the specified origin.
+\end{lemma}
+\begin{proof}
+For each of the bounded sites under consideration, symmetry gives
+mean zero without tilt. As zero itself is a letter, the lattice
+coset is $\Lambda$ at every power. Lemma~\ref{interior} gives
+multiplicity asymptotic to a positive constant times $|A|^m/m$.
+Remove the prescribed pairs and the specified origin in advance.
+All row sign sums are now zero. The relative change in affected
+multiplicities is exponentially small, so the strict log-concavity
+margin of order $1/m$ persists there and at their neighbors.
+
+On any sequence of levels scaled to an interior value the end
+strips are untouched. There is no trapped face and no discard.
+The argument of Section 8 therefore gives a perfect matching in
+the remaining row.
+
+On levels scaled to an extremum, the limiting extreme face has
+signed mass zero because its level is nonzero. Its subfaces are
+untrapped even within that face, by extremality. The face cannot
+be a point. The horizontal proof with no discards gives a perfect
+matching in every sufficiently large power on this face. Fix
+the positions and letters outside the face, as in Section 8.
+The remaining power has exponent $m-o(m)$, so it pairs completely.
+These rows also avoid the prescribed sites. A subsequence of
+failed rows would have a converging scaled level, contradicting
+one of the two arguments. Restore the prescribed pairs.
+\end{proof}
+
+\newpage
+\section{From paired indices to paired bars}
+\begin{proof}[Sufficiency in Theorem~\ref{exact}]
+Fix a length $b$ present in $L$. In \eqref{words} each start is
+an original start $a$ translated by words on $A_b$ and $A_{b-1}$.
+First fix the thresholds of Lemma~\ref{reserve} with $C=0$
+and use it on each sufficiently long word, leaving only zero. A power of a singleton already has this property.
+For each shorter word leave all choices unmatched.
+Pair the Cartesian product by its first matched coordinate.
+
+There are $O(n)$ families, each with boundedly many remaining
+starts. All remaining positions lie in a fixed bounded set. Their
+multiplicities are known before choosing any prescribed pairs.
+In every starting row equal numbers of even and odd positions
+remain, since the signed polynomial of all length-$b$ starts
+multiplied by $1-z^b$ equals $W_{b-1}^n-W_b^n=0$. Pair the
+remaining positions provisionally at arbitrary odd distances.
+
+Use $A=A_{b-1}$. Every start lies in its difference lattice, since
+$A$ contains zero, every original start at length $b$ and all of
+$A_b$. Each provisional pair thus spans an odd multiple of its
+least positive horizontal step $d$. For example, a gap $5d$ can
+be filled as follows, with successive points spaced by $d$.
+\begin{center}
+\begin{tikzpicture}[x=1.18cm,y=0.63cm]
+\foreach \i in {0,1,2,3,4,5}{
+\fill[ink] (\i,0) circle (2pt);
+\fill[ink] (\i,-1.15) circle (2pt);}
+\foreach \i in {1,3}{\draw[line width=1.7pt,sea] (\i,0)--(\i+1,0);}
+\foreach \i in {0,2,4}{\draw[line width=1.7pt,sea] (\i,-1.15)--(\i+1,-1.15);}
+\foreach \i in {0,5}{\draw[rust,thick] (\i,0) circle (4pt);}
+\node[right,slate] at (5.4,0) {\small Reserved pairs};
+\node[right,slate] at (5.4,-1.15) {\small Final pairs};
+\end{tikzpicture}
+\end{center}
+In one fixed family with $k=0$ and original start $a$, prescribe
+the internal pairs of every such chain in the $A^{n-1}$ factor
+after subtracting $a$. This takes $O(n)$ disjoint pairs on bounded
+lattice sites. Keep the original thresholds and increase $n$ only
+to allow these reservations in the one factor of length $n-1$. The lemma permits precisely these choices without
+changing any remaining positions. Re-pair each whole chain by
+successive edges. Distinct copies keep the chains disjoint.
+This works simultaneously for the finitely many lengths. The
+implication from condition 2 to condition 1 is immediate.
+\end{proof}
+
+\newpage
+\section{A power can change the answer}
+Take one free origin and six formal bars $I(i,0,1)$ with
+\[
+                      i\in\{0,1,4,7,10,11\}.
+\]
+Even and odd starts balance. Both cutoff polynomials are one.
+The initial support has hull with bottom endpoints $0,11$ and
+top endpoints $1,12$ in the $i$ coordinate. Each endpoint has
+an inward neighbor at distance one. A vertex of the difference
+hull is a vertex of the original hull minus another such vertex,
+by exposing with a generic linear functional. Changing the first
+letter inward gives a substitution at distance one. Theorem~\ref{exact}
+therefore applies to the formal mirror double.
+
+\lead{An exact calculation.}
+Here $h=13$ before doubling. The table uses distance one throughout.
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+Power of double & Total bars & Unpaired bars & Unpaired indices\\
+\midrule
+1 & 84 & 8 & 17\\
+2 & 14\,280 & 0 & 1\\
+3 & 2\,413\,404 & 0 & 1\\
+\bottomrule
+\end{tabular}
+\end{center}
+To reproduce the calculation, denote the starting polynomial of
+the double by $T(x,z)$, with unsigned multiplicities. Write
+$Q=P_0(L)$. Since every bar has length one, $T=(Q-1)/(1+xz)$.
+At power $n$ use $T(1+Q+\cdots+Q^{n-1})$ for the starts and
+$Q^n$ for indices. On each row process $i$ from left to right,
+matching as much as possible to the next site. An exchange using
+the leftmost available edge proves optimality on a path. The
+companion program \texttt{check\_pairing.py} performs the calculation.
+
+Complete bar pairing is preserved when tensoring two completely
+paired forms. Pair by the first nonfree factor, applying the same
+two-bar splitting to matching summands. Hence powers two and three
+give success at every power from two on. This is a calculation in
+the normal form. We make no assertion that a knot realizes these
+data.
+
+
+\newpage
+\section{Cutting a diagram and keeping one coloring}
+We now bound the multiplicities of the bars themselves above a
+length threshold. No Jones assumption is needed in Sections 16--21.
+We use the open complexes of \emph{Planar cuts and Jones visibility},
+Sections 1--4, included in the source archive. We recall the maps
+so the comparison can be checked directly.
+
+Set $H=u^2$ over $\F_2[u]$. Open the mark as an arc of color zero.
+Partition the crossings into groups and cut each remaining edge
+between different groups. Orient the resulting graph of groups
+by following the knot. Let $S$ be any set of edges meeting every
+directed cycle, and put $b=|S|$. In particular, among the backward
+edges for an ordering and its reverse the smaller set has size at
+most half the total. For a disk meeting the knot in $2k$ points,
+one of them marked, this gives $b\le k-1$. Insert bivalent
+identity vertices if cuts subdivide a single edge repeatedly.
+
+Color the knot from the mark by changing the bit at each passage
+through a crossing. Pin the cut endpoints to these colors. Write
+$C$ for the original reduced complex after scalar extension and
+$D_*$ for the tensor product of the open groups with those pins.
+For either complex $B$ put
+\[
+ r_t(B)=\rank_{\rm free} H(B)
+        +2\,\#\{\text{bars with exponent of }u\text{ greater than }t\}.
+\]
+Here $t\ge0$ is integral and $r_0(B)=\dim_{\F_2}H(B/uB)$.
+
+\begin{theorem}\label{cut}
+For every $t\ge0$,
+\[
+ r_{t+2b}(C)\le r_t(D_*),\qquad r_{t+2b}(D_*)\le r_t(C).
+\]
+In particular if $a_s$ are the original $H$-lengths and $d_s$
+the $u$-lengths of $D_*$, both sorted decreasingly and continued
+by zeros, then $|2a_s-d_s|\le 2b$ for every $s$.
+\end{theorem}
+
+The distinction between $u$ and $H$ matters here. At a four-point
+cut the bound compares each original length with the corresponding
+cut length to within one original unit. The last unit can hide
+arbitrarily many bars.
+
+\newpage
+\section{Why the selected cuts suffice}
+A smoothing of an open group uses ordinary circles and arcs whose
+two endpoint colors must agree. Each allowed arc has one scalar
+label. After inverting $u$, use circle labels
+\[
+                 v_0=u+X/u,\qquad v_1=X/u.
+\]
+Multiplication and comultiplication in this basis give
+$v_i v_j=[i=j]u v_i$ and $\Delta(v_i)=u v_i\otimes v_i$.
+For arcs, merging a circle into color $i$ evaluates at $iH$,
+splitting one off creates $X+(1-i)H$, and a reconnection of
+arcs has coefficient $u$ when all involved colors agree, zero
+otherwise. These formulas are integral in the original basis.
+
+In the localized cube only monochromatic crossings have a nonzero
+saddle, of weight $u$. Each coloring of diagram segments with
+compatible smoothings therefore contributes a scalar cube. It is
+contractible if such a crossing occurs. Otherwise opposite ports
+have distinct colors and exactly one smoothing works. Hence the
+distinguished coloring is the only one with a free class, in both
+$C$ and $D_*$. Localization also proves all torsion is $u$-primary.
+
+\lead{A directed-cycle test.}
+Checkerboard shade the diagram and orient each segment with black
+on the left. Around each crossing the arrows alternate, so both
+smoothings preserve flow. Reversing the arrows of the distinguished
+color one gives the knot orientation up to overall reversal, since
+opposite ports have different colors.
+
+In any compatible coloring the cut edges colored one balance at
+each group in the checkerboard orientation, with the fixed pins
+included. Subtract the balance equations for the distinguished
+coloring. The edges on which they disagree form a balanced directed
+subgraph in the knot orientation. A nonempty such graph contains
+a directed cycle. Consequently agreement on $S$ forces agreement
+at every cut.
+
+In a distinguished smoothing every opened unmarked circle yields
+a directed closed walk in the graph of groups. Its cut segments
+all have the same color and hence all reverse together or all keep
+their directions. Distinct opened circles use disjoint edges.
+Each needs an edge of $S$, so at most $b$ circles require a change
+of basis.
+
+\newpage
+\section{Comparing individual multiplicities}
+\begin{proof}[Proof of Theorem~\ref{cut}]
+In the localized colored cube restrict to the specified cut colors
+and identify each state with its separated pieces. Saddles on
+either side have the same scalar. The projection and inclusion
+cost at most one $u^{-1}$ per opened unmarked circle, since
+$1=(v_0+v_1)/u$ and $X=u v_1$. On states incompatible with
+the pins the restriction is zero. The preceding count therefore
+gives integral chain maps after scaling each direction by $u^b$,
+\[
+               C\xrightarrow{\,f\,}D_*\xrightarrow{\,g\,}C,
+                     \qquad fg=H^b\,{\rm id}_{D_*}.
+\]
+Let $X_e$ denote a dot on edge $e$. For distinguished bit
+$\alpha_e$ put $Y_e=X_e+(1-\alpha_e)H$. We have
+\[
+                       gf=\prod_{e\in S}Y_e .
+\]
+Indeed both sides act after localization by $H^b$ on the selected
+colors and zero elsewhere, since agreement on $S$ suffices.
+Freeness of the chain groups gives the integral identity.
+
+At opposite ports $p,p'$ of a crossing the reverse saddle gives
+$X_p+X_{p'}\simeq H$. In the localized basis its anticommutator
+with the forward saddle is $u^2$ at a monochromatic crossing and
+zero otherwise, exactly the action of $H+X_p+X_{p'}$. The other
+cube directions cancel in characteristic two and the reverse
+saddle is integral by the same formulas. Transport from the mark
+therefore gives $X_e\simeq\alpha_e H$. Thus $gf\simeq H^b$.
+
+Let $T_C,T_D$ denote the torsion in homology. Now
+$u^{t+2b}T_C$ is a quotient of a submodule of $u^t T_D$.
+Over a principal ideal domain a submodule of an $s$-generated
+module needs at most $s$ generators, by lifting to a free module
+of rank $s$. Here the minimum is the number of bars longer than
+the indicated power, by reduction modulo $u$. Reverse the roles
+to obtain both inequalities. Both free ranks are one. Comparing
+the ordered lengths gives the last assertion.
+\end{proof}
+
+\newpage
+\section{A four-point cut of the unknot}
+Write $x=\sigma_1$, $y=\sigma_2$ and $B=xy^{-1}$ on three strands.
+Cap $12$ above $B^n B^{-n}$ and $23$ below it. Join the unused
+ends by an exterior wire. Cancelling the braid leaves the unknot.
+Cut across the junction and once on the exterior wire, where we
+place the mark. Read the braid from top to bottom. Write $f_r$ for
+the Fibonacci numbers with $f_0=0$, $f_1=1$.
+
+\begin{prop}\label{unknot}
+For $n\ge3$ divisible by three, $D_*$ has exactly
+\[
+                 \frac{f_{2n-2} f_{2n-1}-1}{2}
+\]
+bars of $u$-length two, and none longer.
+\end{prop}
+
+Both blocks have identity permutation for these $n$. Each strand
+visits an even number of crossings since each visit changes position
+by one. Thus the distinguished pins are all zero. Theorem~\ref{cut}
+with $b=1$ rules out longer bars.
+
+\lead{Computing the two ranks on each side.}
+Modulo $u$, through-arc reconnections vanish, so each open complex
+splits by its two endpoint matchings. Label them by the frontier
+pair $12$ or $23$ that is capped. In this order their ranks above
+and below are
+\[
+              (f_{2n-1},f_{2n}),\qquad(f_{2n},f_{2n+1}).
+\]
+For the lower bounds evaluate the relative bracket at
+$A=\exp(\Ii\pi/4)$. Its two coefficients are graded Euler sums
+up to phase, since a state of height $r$ with $l$ internal
+circles contributes $(-q)^r(q+q^{-1})^l$ up to a common factor
+at $q=-A^{-2}=\Ii$. Their moduli bound the ranks below.
+At loop value zero the turnbacks on the cap spaces act by $\Ii E_{12}$ and
+$-\Ii E_{21}$. Substituting in the bracket crossing formula gives
+$B$ projectively as $G=\left(\begin{smallmatrix}2&1\\1&1\end{smallmatrix}\right)$.
+The upper row $(0,1)G^n$ in the basis $(0,1),(-\Ii,0)$ and lower
+column $G^{-n}(0,1)^{\mathsf T}$ in the basis
+$(\Ii,0)^{\mathsf T},(0,1)^{\mathsf T}$ give the displayed absolute
+coefficients by the Fibonacci recurrence.
+
+\newpage
+\section{The last possible cancellation}
+For the reverse bounds, grow each piece from its cap. Let $R_i$
+be the open rank for matching $i$ and $L_i$ the reduced rank
+after closing at pair $i$, marking the exterior wire. For a new
+crossing at pair $i$, with $j$ the other pair, resolution gives
+\[
+ R'_i\le R_i+L_i,\quad R'_j\le R_j,\quad
+ L'_i=L_i,\quad L'_j\le L_j+L_i .
+\]
+The turnback contributes only the old $i$-closure to matching
+$i$. Closing at $i$ removes a curl. The other closure has the two
+old closures as resolutions. The initial upper curl preserves
+ranks, since evaluation or insertion has rank one between
+dimensions one and two. At the first crossing different from the
+cap, both closures are unknots and each open rank is at most one.
+This occurs after two upper crossings and one lower crossing.
+Starting with both bounds one, upper bounds $(p_i,p_j)$ for open
+ranks and $(p_j,p_i)$ for closure ranks update by $p_i\gets p_i+p_j$.
+Alternation gives the stated Fibonacci upper bounds.
+
+\lead{The first differential in $u$.}
+On each open mod-$u$ homology the coefficient of $u$ induces a
+differential switching the two matchings. Only a reconnection of arcs has order one in $u$.
+An outside path between opposite ports at a crossing would
+separate one of the other two ports from the disk boundary.
+Thus an arc cannot reconnect to itself without a circle. The
+square-zero identity induces the stated differential. Write $(a,b')$
+and $(c',d')$ for the dimensions of its homology by matching.
+Equal losses on both sides give
+$b'-a=f_{2n-2}$ and $d'-c'=f_{2n-1}$.
+
+In the closed reduced cube at $H=0$ filter by the exposed unmarked circle
+degree. Equal matchings have layers $+1,-1$ for labels $1,X$.
+Unequal matchings give the middle layer zero. The diagonal maps
+are the local constant differentials. The adjacent maps merge by
+evaluation at zero or split by inserting $X$, exactly the local
+switches just described. The remaining terms go from top to bottom.
+After these first two steps the middle dimension is $ad'+b'c'$
+by the tensor product rule for homology. No later differential
+touches it. The unknot has rank one, forcing $a=c'=0$ for $n\ge3$.
+
+Thus the first differential on $D_*/uD_*$ leaves dimension
+$f_{2n-2} f_{2n-1}$. It removes precisely the length-one bars by
+the two-term splitting. Subtract the free class and divide by two
+to obtain Proposition~\ref{unknot}. \hfill$\square$
+
+
+\newpage
+\section{The map that removes the last pairs}
+For a four-point gluing one can identify the exact map still
+needed for the rank. In the closed reduced cube at $H=0$, let
+$\partial_0,\partial_1,\partial_2$ be the parts dropping the
+exposed label degree by zero, one and two respectively. On each
+piece first take the all-zero mod-$u$ homology. Let $M$ be the
+sum of tensor products in equal matchings and $W$ the sum in
+unequal matchings. The three-layer argument gives, ignoring
+quantum shifts,
+\[
+             M\xrightarrow{S_M}W\xrightarrow{S_W}M ,
+\]
+where $S_M,S_W$ are the induced $\partial_1$ maps. Write $E$ for
+the homology of this sequence. Its upper and lower groups are
+$\ker S_M$ and $M/\operatorname{im} S_W$.
+
+For an upper class choose a $\partial_0$-cycle $x$ representing
+it and a middle vector $y$ with $\partial_0y=\partial_1 x$.
+The last differential is
+\[
+       T[x]=[\partial_2 x+\partial_1 y]\in M/\operatorname{im} S_W .
+\]
+Indeed this is the bottom component of $\partial(x+y)$.
+Changing $y$ by a cycle adds an image of $S_W$. Replacing $x$ by
+$x+\partial_0 z$ allows $y$ to change by $\partial_1 z$, altering
+the result by $\partial_0\partial_2 z$ since $\partial^2=0$.
+No further differential can cross the filtration. Consequently
+\[
+                         h=\dim E-2\rank T .
+\]
+
+In Proposition~\ref{unknot} the middle homology vanishes. Also
+$\dim M=f_{2n}(f_{2n-1}+f_{2n+1})=f_{4n}$. The homology of the
+two-way differential on $M\oplus W$ is the tensor product of the
+two local first homologies, of rank $f_{2n-2}f_{2n-1}$.
+The three-layer sequence adds one copy of $M$ without changing
+the sum of the two map ranks. Thus
+\[
+       \rank T=\tfrac12(f_{4n}+f_{2n-2}f_{2n-1}-1).
+\]
+The final map has maximal possible rank, since the kernel
+and cokernel together have dimension one.
+
+\newpage
+\section{Which information is still missing?}
+Consider the following small formal complex. It is the block
+$(1+x)N_0B_1$ of
+\repo{Detection_5/jones-widths.tex}{the earlier width study, Section 10}.
+Index eight terms by $(a,b,c)\in\{0,1\}^3$ and put
+\[
+                     (i,j)=(a+b+3c,\ a+2c).
+\]
+Increasing $a$ from zero to one with coefficient $H$ gives four
+length-one bars. Increasing $b$ pairs them at distance one.
+Increasing $c$ gives a separate set of unit arrows with jump
+$(3,2)$, contractible for the equal-variable comparison in that
+study. The three operations commute after a common scalar extension
+in characteristic two, since they act on separate coordinates.
+
+Take a free origin and $p$ copies of the block. All signed cutoffs
+are one. The rank is $1+8p$, yet every bar can be paired at
+distance one at every power. The tensor argument at the end of
+Section 15 proves this directly. These formal examples preserve
+the separate transfer up to contractible summands. One can preserve the rank-17 input of Section 13 of the same
+study by starting with a free origin and two copies of
+$(i,j)=(-2+a+b+3c,-2+a+3c)$. Use the same $a$ and $b$ operations,
+and the linear transfer with coefficient $W$ on $c$ as there.
+Appending $p$ contractible blocks gives $h=17+8p$ with the same
+adjacent pairing in all powers. These are still formal Khovanov
+data. Proposition~\ref{unknot}
+addresses a different issue. It shows on actual diagrams why large
+multiplicities on the pieces need not persist in the knot.
+
+\lead{The detection question.}
+Suppose one could prove $\log h(K)=o(c(K))$ uniformly on units.
+A nontrivial unit would give distinct powers by genus additivity,
+with $h(K^{\#n})=h(K)^n$ and $c(K^{\#n})\le n c(K)$.
+Their crossing numbers tend to infinity by finiteness at bounded
+cost. The estimate forces $h(K)=1$, hence the unknot by
+\href{https://arxiv.org/abs/1005.4346}{Kronheimer--Mrowka}
+and the universal coefficient theorem.
+
+\panel{Theorem~\ref{sharp} locates the issue. Almost all the
+multiplicity of powers of a hypothetical counterexample would lie
+in matched bars. For a four-point cut the next question is how
+the Jones identity constrains the rank of $T$ through the
+two pieces. Counting compatible degrees alone leaves the formal
+blocks above.}
+\end{document}

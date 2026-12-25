@@ -1,0 +1,40 @@
+{
+  "target": "liminf of the visibility-weighted phase moment finite on all oriented knots",
+  "round": "moment-01",
+  "baseline": "1cef0bf04425265b9c0c4023190469d831350e9f",
+  "status": "open",
+  "checked": [
+    "marked single-prime identity",
+    "prime-moment summability equivalence",
+    "abstract sharpness",
+    "9.456 Jones unit summability",
+    "9.459 unrestricted summability"
+  ],
+  "progress": {
+    "objects": "No exclusion of an exact hypothetical unit",
+    "growth": "9.855 to 9.456 in the summability base; no control of unweighted liminf"
+  },
+  "review": "README.md",
+  "pending_reviews": [],
+  "next_action": "Bound mixed marked coefficients from global Jones diagram information. Compare with the full phase moment.",
+  "stop_reason": "The marked terms are positive, finite prime-factor tests admit exponential false positives, and the retained diagram constraints still allow exponentially many descriptions.",
+  "files": {
+    "../jones-distribution/jones-arithmetic.pdf": "e73876881fe7a272754f8c84f8a2a9dfdf12f2d0b5e64c772481cb8398183380",
+    "../jones-distribution/jones-arithmetic.tex": "39ab6a2747f6bd063fd6052fe03c5aa808d702029f36978a1981135dff24808e",
+    "../jones-distribution/checks.py": "a538c6c4e23d495e69851f20b6b9194ce68a9637066df9ee1470bbc5571d57c3",
+    "../jones-trial-21/growth.md": "f0bfc12fec42530d4bda872b83125163fcc94498565415d78cc4cbf0cc7b166e",
+    "../jones-trial-21/growth_check.py": "3d23557dba0fa6b2bd1f6717d5dcdbc39104f3f54ddf01c9ceac6f9f83f41b3e",
+    "../jones-trial-21/precision.md": "1738b4726835d3f1890de8a4668266fa96faa4030e8387b0ac5bb2515a975e1d",
+    "../jones-trial-21/check.py": "957757b37b9a48182963a5bdb6d8f45b1b0e271c0119593cc62114117ebf68e9",
+    "../../Detection_6/jones-trial-16/cost.md": "3fa041482be364bc0c3cac90f2941cf3bc4663a979910690eeac4621ee405fdf",
+    "../../Detection_6/jones-trial-17/genus.md": "3d1c16f155b0d41f03df4d93f1e10dd0d439dfd8c40c3ddb38d688a7d1843816",
+    "../../Detection_6/jones-intervals.tex": "59c018856f2d6d97e4cd3a956b489404dbb910ab64ed998bcda16393e6473090",
+    "README.md": "a293816ba7c6c7963cfd84ac39337c2ee18e047f060300f77f6e6eaeb2c73e47",
+    "moment.tex": "70f30762cd1ea7b6709784c4993e3c13e9feceff8dafccc0237f2955ad13c0ed",
+    "moment.pdf": "4a10515b9ee6f05cfc114435292a0ed117b884c627002570f32fc8c575e3f9d7",
+    "tree.py": "cc48161374bec99ed2d07c8e1814d1b40a08c99433d636b0bee5012448698076",
+    "verify.py": "2c615aa448bd53e016f8ee62490040cff88191626c704523bbc239b41ff140aa",
+    "verification.txt": "d10baf7b34983baf18b8e60708faca96dbbfee82e11ad0854b6ed3ac6aa80e7c",
+    "tree.md": "943c1f2efd6a721e4f894f8cb634ba6913c92f03f9b996778f6abb2bc755eb09"
+  }
+}

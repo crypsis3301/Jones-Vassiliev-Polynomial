@@ -1,0 +1,673 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[top=25mm,bottom=24mm,left=25mm,right=25mm,headheight=15pt,headsep=9mm,footskip=12mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,amssymb,mathpazo,microtype,fancyhdr,titlesec,booktabs,xcolor}
+\usepackage[colorlinks=true]{hyperref}
+\definecolor{ink}{HTML}{152E41}
+\definecolor{sea}{HTML}{056961}
+\definecolor{mist}{HTML}{EBF4F2}
+\definecolor{slate}{HTML}{486276}
+\definecolor{rust}{HTML}{AA4B2D}
+\hypersetup{linkcolor=sea,urlcolor=sea,citecolor=sea,pdftitle={An arithmetic of Jones counterexamples},pdfsubject={Connected sums, counting functions and cancellation}}
+\newcommand{\tagline}[1]{\textsf{\footnotesize\bfseries\color{sea}#1}}
+\newcommand{\lead}[1]{\par\medskip\noindent\textbf{\color{sea}#1}\enspace}
+\newcommand{\panel}[1]{\par\smallskip\noindent\begingroup\setlength{\fboxsep}{9pt}\colorbox{mist}{\parbox{\dimexpr\linewidth-18pt\relax}{#1}}\endgroup\par\smallskip}
+\newcommand{\UU}{\mathcal U}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\repo}[2]{\href{https://github.com/crypsis3301/Jones-Vassiliev-Polynomial/blob/1cef0bf04425265b9c0c4023190469d831350e9f/#1}{#2}}
+\newtheoremstyle{main}{7pt}{6pt}{\itshape}{}{\color{sea}\bfseries}{.}{.5em}{}
+\theoremstyle{main}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\titleformat{\section}{\Large\bfseries\color{ink}}{\color{sea}\thesection}{.6em}{}
+\titlespacing*{\section}{0pt}{0pt}{10pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\tagline{JONES UNITS}}\fancyhead[R]{\small\sffamily\color{slate}Arithmetic and distribution}
+\fancyfoot[L]{\footnotesize\sffamily\color{slate}Research draft\quad/\quad 24 December 2026}
+\fancyfoot[R]{\bfseries\color{sea}\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\setlength{\parindent}{1.2em}
+\setlength{\emergencystretch}{1.5em}
+\setlength{\abovedisplayskip}{7pt}
+\setlength{\belowdisplayskip}{7pt}
+\linespread{1.105}
+\raggedbottom
+\begin{document}\color{ink}
+\pdfbookmark[1]{An arithmetic of Jones counterexamples}{opening}
+\noindent\tagline{KNOT THEORY\quad / \quad ANALYTIC NUMBER THEORY}
+\par\vspace{4mm}
+{\noindent\fontsize{25}{29}\selectfont\bfseries An arithmetic of\\Jones counterexamples\par}
+\vspace{3mm}
+\noindent Suppose two different oriented prime knots $P,Q$ have Jones polynomial one. Then $P\#P$ and $P\#Q$ both have Jones polynomial one. Only the first is a square. To distinguish the two, we can give $P,Q$ the labels $2,3$. Their products now have labels $4,6$. But if we exchange the labels, the first product becomes $9$ without changing a single crossing.
+
+We want to keep divisibility and put geometric information into the size of a product. To do this, assign a prime knot its minimum crossing number and add the costs of its prime factors with multiplicity. This gives a size $w$ even if crossing number is not additive. Its value on every prime is exact.
+
+\panel{\textbf{The question.} How much of the distribution of the prime counterexamples can be recovered by counting all counterexamples? Exact counts by $w$ determine every prime count. Even an exponentially accurate asymptotic for those totals can leave two different prime distributions. The size of a signed count relative to the total distinguishes them.}
+
+\lead{The setting.} Work with oriented classical knots in $S^3$. Write $\UU$ for the types with normalized ordinary Jones polynomial $V_K(t)=1$ identically, including the unknot $U$. We call them Jones units. A counterexample is a nontrivial unit. Write $\PP$ for the prime counterexamples and $q=|\PP|$, possibly infinite. Distinct reversals and mirrors count separately. No example of a nontrivial unit is assumed.
+
+\lead{Counting the primes.} A square-free product of $r$ prime units receives weight $(-i)^r$. The mean squared modulus of the cumulative count tends to $2^q$, including $+\infty$. Section~\ref{allsigned} recovers the same limit from visibility data over all knot types.
+
+\lead{Distribution.} We obtain an exact growth transform. For instance, prime counts of logarithmic size $C\sqrt{x}$ give total counts of logarithmic size $C^2N/(4\log N)$ in a precise upper-limit sense. We compare this with the original crossing budget and the visibility sum over all knots.
+
+Subexponential growth with at least one prime implies relative cancellation on most budgets, yet arbitrarily large exceptional budgets can persist in abstract models. We quantify a different obstruction when the Euler product converges at its radius.
+
+We give prime and gap theorems under explicit analytic hypotheses. The parity alternative is part of classical additive semigroup theory. We give proofs to make the inputs and their limitations explicit.
+
+\lead{A test on actual prime knots.} Section~\ref{screen} shows why estimating the prime table by sampling Jones values can be misleading. Exponentially many prime nonunits agree with one at every root of unity of order up to the square root of the crossing budget, even with simultaneous linear precision in two other tests.
+
+\lead{Scope.} Neither Jones detection nor finiteness of $\PP$ is proved here. The models illustrate limits of the arithmetic arguments. They make no assertion about which prime counts are realized by knots.
+
+\newpage
+\section{From a knot to a multiplicity vector}\label{monoid}
+For a knot $K$, let $c(K)$ denote its minimum crossing number. By oriented prime decomposition \cite{mastin}, a knot is determined by the multiset of its oriented prime factors. The Jones polynomial multiplies under connected sum. If a product of Laurent polynomials over $\ZZ$ is one, each factor is a signed monomial. For knots $V(1)=1$ and $V'(1)=0$, so the only possibility is one. The derivative identity follows by differentiating the Jones skein relation at one. With the two-component smoothing taking value $-2$, the derivative is unchanged by crossing changes and vanishes on $U$.
+
+Consequently $\UU$ is a free commutative monoid, with one generator for each member of $\PP$. More explicitly,
+\[
+ K=\mathop{\#}_{P\in\PP}P^{\#v_P(K)},\qquad
+ v_P(K)\in\ZZ_{\ge0},\qquad
+ w(K)=\sum_{P\in\PP}c(P)v_P(K).
+\]
+Only finitely many coordinates are nonzero, and $w(U)=0$. Addition of vectors represents connected sum. A divisor of $K$ is a connected summand. Its coordinates can be chosen independently between zero and the corresponding $v_P(K)$. In particular $K$ has $\prod_P(1+v_P(K))$ divisors.
+
+\lead{Why retain orientations?} Reversal acts on the whole vector by a permutation. Forgetting orientations identifies a vector with its simultaneous reversal. Multiplying two orbits would allow a reversal on just one input, which can change the output orbit. The Euler product below uses oriented counts. Passing to unoriented counts changes cumulative totals by a factor between one and two.
+
+\lead{Two sizes.} We shall use a constant $L$ such that
+\begin{equation}\label{cross}
+              c(K)\le w(K)\le Lc(K).
+\end{equation}
+The first inequality follows by joining minimal diagrams. Lackenby's theorem \cite{lack} gives $L=152$ for the second. One may use $L=16$ with the stronger estimate in the preprint of Qiu and Wang \cite{qw}. None of the arguments requires $L=1$.
+
+\lead{The arithmetic and geometric counts.} For $n\ge1$ write $a_n$ for the number of $P\in\PP$ with $c(P)=n$. For $n\ge0$ write $b_n$ for the number of $K\in\UU$ with $w(K)=n$. Thus $b_0=1$. Put
+\[
+ A(x)=\sum_{n\le x}a_n,\qquad H(x)=\sum_{n\le x}b_n,\qquad
+ B(x)=\#\{K\in\UU:c(K)\le x\}.
+\]
+Here and below the sum defining $A$ starts at one. These counts satisfy
+\begin{equation}\label{sandwich}
+           A(x)\le H(x)\le B(x)\le H(Lx).
+\end{equation}
+The first count is exactly the prime crossing count. Only the composite terms in the other two counts can differ.
+
+\newpage
+\section{Recovering the prime table}\label{inverse}
+Define the ordinary generating function $F$ and its exponential parametrization $\mathcal Z$ by
+\begin{equation}\label{euler}
+ F(z)=\sum_{n\ge0} b_n z^n
+ =\prod_{n\ge1}(1-z^n)^{-a_n},
+ \qquad \mathcal Z(s)=F(e^{-s}).
+\end{equation}
+The product holds formally, since each prime contributes its geometric series and only finitely many primes can contribute through a given degree. Giving the $i$th prime knot cost $\log p_i$ for the $i$th rational prime $p_i$ would give factors $(1-p_i^{-s})^{-1}$ in $\mathcal Z(s)$. If $q=\infty$, this would reproduce the Riemann zeta function for $\Re s>1$. In \eqref{euler}, changing the order of the prime knots has no effect.
+
+\begin{prop}[Exact inversion]\label{recover}
+The first $N$ coefficients of positive degree of $F$ determine $a_1,\ldots,a_N$. If $\mu$ is the ordinary integer M\"obius function, then
+\begin{align}
+ \psi_n&=n b_n-\sum_{k=1}^{n-1}\psi_k b_{n-k}
+          =\sum_{d\mid n} d\,a_d, \label{psi}\\
+ n a_n&=\sum_{k\mid n}\mu(k)\psi_{n/k}.\label{mob}
+\end{align}
+\end{prop}
+\begin{proof}
+The logarithmic derivative $zF'(z)/F(z)$ sums $a_d d z^d/(1-z^d)$ over $d$. Reading its coefficient in degree $n$ gives the divisor sum. Multiplying by $F$ gives the recurrence. Integer M\"obius inversion gives \eqref{mob}.
+\end{proof}
+
+\lead{A collision of costs.} Consider an abstract example with two generators of cost $h$ and one of cost $2h$. Up to cost $3h$ the coefficients are as follows.
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Cost & $0$ & $h$ & $2h$ & $3h$\\
+\midrule
+All products $b_n$ &1&2&4&6\\
+Logarithmic derivative $\psi_n/h$ &0&2&4&2\\
+Prime count $a_n$ &0&2&1&0\\
+\bottomrule
+\end{tabular}
+\end{center}
+At cost $2h$ the four products include two squares and one mixed pair. The recurrence gives $\psi_{2h}/h=8-4=4$. Removing the contribution of the two cheaper generators leaves $2$, which gives exactly one prime after division by $2$.
+
+\lead{A finite prime list.} If $0<q<\infty$ and the costs are $d_1,\ldots,d_q$, then
+\[
+ H(x)=\frac{x^q}{q!\,d_1\cdots d_q}+O(x^{q-1}).
+\]
+Indeed the unit cubes based at the nonnegative lattice points of $\sum d_i v_i\le x$ cover this simplex and lie in the simplex with budget $x+\sum d_i$. Their total volume is $H(x)$. Removing the unknot subtracts one.
+
+\lead{What data are needed?} A list of oriented knot types through $N$ crossings, with prime decompositions, suffices to construct $b_n$ through $N$ by \eqref{cross}. Conversely, the recurrence uses only $b_n$ once available. Feeding it the numbers of knots of \emph{actual} crossing number $n$ would require a separate justification. Cost intervals containing no primes can still contain many products.
+
+\newpage
+\section{Convergence and the finite-prime case}\label{radius}
+Let
+\[
+             \gamma=\limsup_{x\to\infty}\frac{\log(1+A(x))}{x}.
+\]
+There are at most exponentially many knot types through $x$ crossings. One elementary encoding roots a connected four-valent plane map and marks a spanning tree. The rooted plane tree has at most $4^n$ choices on $n$ vertices. Distributing at most four extra ends at each vertex among the ordered tree corners costs a bounded factor per vertex. Cutting along a tree neighborhood leaves a disk in which the remaining $2(n+1)$ ends are paired without crossings, in at most $4^{n+1}$ ways. Root conventions and choosing overpasses and orientation cost at most an additional exponential factor. Thus $\gamma<\infty$.
+
+\begin{theorem}[Radius and continuation]\label{pc}
+If $q>0$, the radius of $F$ is $R=e^{-\gamma}$. There are no zeros in $|z|<R$, and
+\[
+       \limsup_{x\to\infty}\frac{\log H(x)}{x}=\gamma.
+\]
+If $0<q<\infty$, $F$ is rational and has pole order $q$ at $1$. If $q=0$, $F=1$. If $q=\infty$ and $\gamma=0$, the unit circle is a natural boundary.
+\end{theorem}
+\begin{proof}
+For $0<r<e^{-\gamma}$, $\sum a_n r^n<\infty$ by the definition of $\gamma$. The logarithm of the product converges absolutely and uniformly on $|z|\le r$ since its absolute series is bounded by $\sum a_n r^n/(1-r)$. This proves nonvanishing and $H(x)\le r^{-x}F(r)$. The reverse rate follows from $H\ge 1+A$. For $\gamma>0$ this also gives the asserted radius by comparison with the prime series. For $\gamma=0$ a single generator and all its powers give radius at most one.
+
+For finite $q$ take the finite product. For infinite $q$ and radius one, any $k$ distinct generators give $F(r)\gg_k(1-r)^{-k}$ as $r\uparrow1$. This precludes a rational function. The P\'olya--Carlson theorem for integer power series of radius one \cite{pc} now gives the natural boundary.
+\end{proof}
+
+\lead{A consequence for the actual crossing budget.} By \eqref{sandwich}, $\log B(x)=o(x)$ if and only if $\gamma=0$. Thus in the subexponential regime even local analytic continuation across \emph{one} point of the unit circle would imply prime finiteness. This is a conditional implication. We have no such continuation for the Jones series.
+
+\lead{A warning.} At positive growth rate a rational $F$ can come from infinitely many primes. For an alphabet of size $b\ge2$, take a generator of cost $hn$ for each cyclic word of least period $n$ and length $n$, counted up to rotation. Counting all $b^n$ words by their least period gives $\sum_{d\mid n}d\,a_{hd}=b^n$. Equation \eqref{psi} then yields $F(z)=(1-bz^h)^{-1}$. This is a model of the arithmetic only.
+
+\newpage
+\section{A growth scale between powers and exponentials}\label{transform}
+The Euler product also detects growth too slow to move the radius inside the unit circle. Suppose for a moment that $A(x)$ is roughly $\exp(C\sqrt x)$. We can choose about $\exp(C\sqrt x/2)$ factors, each costing at most $x$. A multiset of this size still has an exponential number of choices per factor on the scale $\sqrt x$. This tradeoff is the reason a logarithm appears in the total count.
+
+\begin{theorem}[Prime and total counts]\label{scale}
+Fix $0<\alpha<1$ and set
+\[
+ \beta=\frac{1-\alpha}{\alpha},\qquad
+ D_\alpha=\alpha(1-\alpha)^\beta,\qquad
+ C_\alpha=\limsup_{x\to\infty}\frac{\log(1+A(x))}{x^\alpha}.
+\]
+With natural logarithms and extended nonnegative values,
+\begin{equation}\label{exactgrowth}
+ \limsup_{T\to\infty}\frac{(\log T)^\beta}{T}\log H(T)
+                 =D_\alpha C_\alpha^{1/\alpha}.
+\end{equation}
+The same upper limit for $B(T)$ lies between the right side and $L$ times that side.
+\end{theorem}
+\begin{proof}
+For the lower bound suppose $0<C<C_\alpha$. Choose arbitrarily large integers $x$ with $A(x)\ge e^{Cx^\alpha}$. Let $k=\lfloor e^{(1-\alpha)Cx^\alpha}\rfloor$ and $T=kx$. All multisets of $k$ primes from the first $A(x)$ fit this budget, so
+\[
+ H(T)\ \ge\ \binom{A(x)+k-1}{k}
+       \ \ge\ \bigl(A(x)/k\bigr)^k.
+\]
+Here $\log T\sim(1-\alpha)Cx^\alpha$ and $\log H(T)\ge k\alpha C x^\alpha$. Substitution gives the lower bound $D_\alpha C^{1/\alpha}$. This covers the infinite case by increasing $C$. At zero the lower bound is immediate.
+
+For the upper bound take $C>C_\alpha$ finite, so $a_n\le C_0 e^{Cn^\alpha}$ for a fixed $C_0$. For $\epsilon>0$ put
+\[
+ t=(1+\epsilon)D_\alpha C^{1/\alpha}(\log T)^{-\beta},\qquad
+ t'=t\frac{1+\epsilon/2}{1+\epsilon}.
+\]
+The maximum of $Cx^\alpha-t'x$ on $x\ge0$ equals
+$(1+\epsilon/2)^{-1/\beta}\log T=(1-\delta)\log T$ for some $\delta>0$, by differentiation. Reserving $t-t'$ to sum a geometric progression gives
+\[
+ \log F(e^{-t})\le\frac{\sum a_n e^{-tn}}{1-e^{-t}}
+ \ll_{\epsilon,C} t^{-2}T^{1-\delta}
+ =o\bigl(T/(\log T)^\beta\bigr).
+\]
+Use $H(T)\le e^{tT}F(e^{-t})$ and let $\epsilon\downarrow0$, then $C\downarrow C_\alpha$. The bounds on $B$ follow from \eqref{sandwich} since $\log(LT)\sim\log T$.
+\end{proof}
+
+\newpage
+\section{An interval test over all knot types}\label{visibility}
+There is a way to measure the scale in Theorem~\ref{scale} without first selecting the knots with $V_K=1$. This section uses the established visibility and dilation estimates \cite{dilation,visibility,interval}. We state precisely which parts are needed.
+
+Let $\overline K$ be the mirror of $K$. For $n\ge1$, take reduced Khovanov homology over $\mathbb F_2$ of $(K\#\overline K)^{\#n}$, normalized so the reduced unknot lies in quantum degree zero. Choose a homogeneous basis vector uniformly. Write $p_n(K)$ for the probability that its quantum degree $2j$ has a nonzero coefficient of $t^j$ in the Jones polynomial of that same connected sum. For a positive integer $N$ set
+\[
+ n=256[2(2N+1)]^6,\qquad y_K=n p_n(K)^2,\qquad
+ Z_N=\sum_{N<c(K)\le2N} y_K e^{-y_K}.
+\]
+Here the sum uses \emph{unoriented} types, keeping distinct mirrors. This statistic is different from the Euler product $\mathcal Z(s)$.
+
+\begin{corollary}\label{weights}
+With the notation of Theorem~\ref{scale}, put $E=D_\alpha C_\alpha^{1/\alpha}$. Then
+\[
+       2E\ \le\ \limsup_{N\to\infty}
+       \frac{(\log N)^\beta}{N}\log(1+Z_N)
+       \ \le\ 2LE .
+\]
+In particular $\log(1+A(x))=O(x^\alpha)$ if and only if
+$\log(1+Z_N)=O(N/(\log N)^\beta)$. The same holds with little $o$ on both sides.
+\end{corollary}
+\begin{proof}
+The uniform estimate \cite{visibility,interval} bounds the entire nonunit contribution by $O(e^{-bN^2})$ for an absolute $b>0$. Every weight is at most one. A unit in the interval has weight at least $c_0/N^2$ for an absolute $c_0>0$, by the lower bound in \cite{interval} and the variance bound $s_K\le c(K)^2/4\le N^2$. Here $s_K$ is the variance of half the quantum degree of a uniformly chosen homogeneous basis vector for the reduced mod-two homology of $K$ itself. Thus
+\[
+ \frac{c_0}{2N^2}\bigl(B(2N)-B(N)\bigr)
+          \le Z_N\le B(2N)+O(e^{-bN^2}).
+\]
+The factor two allows for orientation. The upper bound follows from Theorem~\ref{scale}. When $E>0$ there are infinitely many prime units, so $B(N)=o(B(2N))$ by the dilation theorem \cite{dilation}, which passes from unoriented to oriented counts by a factor at most two. The logarithm of the lower bound loses only $O(\log N)$. Restriction of a cumulative count to even budgets preserves its normalized upper limit by rounding up. In fact the displayed upper limit for $Z_N$ equals twice the corresponding upper limit for $B(N)$. At $E=0$ this follows already from the upper bound.
+\end{proof}
+
+\panel{\textbf{Example.} At $\alpha=1/2$ the exact upper limit for additive cost is $C_{1/2}^2/4$. In the actual interval the bounds are $C_{1/2}^2/2$ and $LC_{1/2}^2/2$. No estimate establishing that $C_{1/2}$ is finite for Jones units is assumed or obtained.}
+
+\newpage
+\section{Signed counts on both crossing budgets}\label{mertens}
+Call $K$ square-free if all its multiplicities are at most one. Define
+\[
+ \mu_J(K)=
+ \begin{cases}
+ (-1)^{\sum_P v_P(K)},&K\text{ square-free},\\
+ 0,&\text{otherwise}.
+ \end{cases}
+\]
+Thus $\mu_J(U)=1$. Summing over the divisors of $K$ gives one at $U$ and zero elsewhere, by expanding $(1-1)^r$ for the $r$ distinct factors. In particular
+\begin{equation}\label{recip}
+ \sum_{K\in\UU}\mu_J(K) z^{w(K)}=\frac1{F(z)},\qquad
+ \sum_{N\ge0} M_w(N)z^N=\frac1{(1-z)F(z)},
+\end{equation}
+where $M_f(N)=\sum_{K\in\UU,\ f(K)\le N}\mu_J(K)$ for $f=w$ or $c$. Write $U_f(N)$ for the corresponding unsigned total, including the unknot. Thus $U_w=H$ and $U_c=B$.
+
+\begin{theorem}[Cancellation in the mean]\label{mean}
+If $\PP$ contains a prime of crossing number $d$, both budgets satisfy
+\[
+ \sum_{n=0}^{N}\frac{|M_f(n)|}{U_f(n)}
+                  \le 2d\bigl(1+\log U_f(N)\bigr).
+\]
+If $\gamma=0$ and $q>0$, the normalized sums tend to zero along a set of budgets of natural density one. If $0<q<\infty$, the signed counts themselves vanish for $N\ge\sum_{P\in\PP} c(P)$. For $q=0$ they are always one.
+\end{theorem}
+\begin{proof}
+Add two copies of the chosen prime to each unit through $n-2d$. This is injective and produces nonsquare-free units through $n$ for either cost. Consequently, for $n\ge2d$,
+\[
+ \frac{|M_f(n)|}{U_f(n)}
+ \le 1-\frac{U_f(n-2d)}{U_f(n)}
+ \le \log U_f(n)-\log U_f(n-2d).
+\]
+Sum and bound the first $2d$ terms by one each. If $\gamma=0$ the mean tends to zero by Theorem~\ref{pc}. For each $j\ge1$ the fraction of terms exceeding $1/j$ therefore tends to zero. Discard those terms beyond a cutoff after which their fraction is at most $2^{-j}$. The union of the discarded tails has density zero, by separating finitely many $j$ from the geometric tail. In the finite positive case the stated budget includes every square-free product, so the sum is $(1-1)^q$.
+\end{proof}
+
+\lead{How much cancellation?} The proof bounds even the fraction of square-free elements. It works because adding a fixed square is cheap. It uses no equidistribution between even and odd numbers of factors. Section~\ref{models} separates the two effects. First we change the weight to retain the number of primes.
+
+\newpage
+\section{A signed count that measures the number of primes}\label{phase}
+The ordinary M\"obius sum eventually gives zero for \emph{every} nonempty finite prime list. To retain its size, replace the minus sign on each prime by $-i$. Write $\Omega(K)=\sum v_P(K)$ and set
+\[
+  \xi(K)=\mu_J(K)i^{\Omega(K)},\qquad
+  S_j=\sum_{\substack{K\in\UU\\ w(K)\le j}}\xi(K),\qquad
+  E_N=\frac1{N+1}\sum_{j=0}^N|S_j|^2 .
+\]
+The unknot contributes one. A prime contributes $-i$, a pair of distinct primes contributes $-1$, and a repeated factor gives zero. In particular this count can be kept as two signed integer totals.
+
+\begin{theorem}[A second moment]\label{energy}
+For all $N\ge0$, writing $x_+=\max(x,0)$, we have
+\begin{align*}
+ E_N={}&\sum_{\substack{K\in\UU\\ K\ {\rm square\mbox{-}free}}}
+         \left(1-\frac{2w(K)}{N+1}\right)_+
+       +\frac1{2(N+1)}\sum_{j=0}^N |S_j-S_{N-j}|^2,\\
+ &\hspace{20mm}\lim_{N\to\infty}E_N=2^q,\qquad 2^\infty=+\infty .
+\end{align*}
+In particular $E_N\ge 1+A((N+1)/4)/2$. If $k$ distinct prime units have total cost $T$, then $E_N\ge 2^k(1-T/(N+1))$.
+\end{theorem}
+\begin{proof}
+Let $G(z)=\prod_{n\ge1}(1-i z^n)^{a_n}$. Its coefficients sum the weights $\xi$ at exact cost. Write $G^*(z)=\overline{G(\bar z)}$. Multiplication gives
+\[
+ \frac{G(z)G^*(z)}{(1-z)^2}
+       =\frac{\prod_n(1+z^{2n})^{a_n}}{(1-z)^2}.
+\]
+The left coefficient at $N$ is $\sum_{j=0}^N S_j\overline{S_{N-j}}$, necessarily real. The right coefficient counts each square-free unit with multiplicity $(N+1-2w(K))_+$. Expand the squared differences to get the identity. Keeping just the primes gives the first bound. Keep all subsets of the $k$ primes for the second, using that each prime occurs in half the subsets. This forces divergence for an infinite prime list, however widely spaced. For a finite list $S_j=(1-i)^q$ once $j$ reaches the sum of the prime costs, giving the stated limit.
+\end{proof}
+
+\lead{Two primes of costs $h$ and $2h$.} Only four products have nonzero weight. The pair contributes $-1$, which cancels the unknot in the last column.
+\begin{center}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Budget $j$ & $0\le j<h$ & $h\le j<2h$ & $2h\le j<3h$ & $3h\le j$\\
+\midrule
+$S_j$ & $1$ & $1-i$ & $1-2i$ & $-2i$\\
+$|S_j|^2$ & $1$ & $2$ & $5$ & $4$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\panel{\textbf{Interpretation.} The limits $1,2,4,8,\ldots$ correspond to $0,1,2,3,\ldots$ oriented prime counterexamples. A bounded subsequence suffices for finiteness. The use of $w$ is essential to this proof because the two costs in the convolution must add.}
+
+\newpage
+\section{Computing the moment over all knots}\label{allsigned}
+Extend $w,\Omega,\xi$ to every oriented knot by using its full list of prime factors, with the same rule for repeated factors. For the top budget $N$ put $J=2(N+1)$, $n=256J^6$ and use $p_n(K)$ from Section~\ref{visibility}. Define
+\[
+ \chi_N(K)=\frac{1}{1+\exp(n p_n(K)^2-8J^2)},\qquad
+ \widetilde S_{j,N}=1+\sum_{1\le w(K)\le j}\xi(K)\chi_N(K).
+\]
+The sum takes all oriented types. Keep the same $N$ in the weight throughout the average $\widetilde E_N=(N+1)^{-1}\sum_{j=0}^N|\widetilde S_{j,N}|^2$. The initial one inserts the unknot separately.
+
+\begin{corollary}\label{smoothed}
+For some $b>0$ one has $\widetilde E_N=E_N+O(e^{-bN^2})$. In particular
+\[
+ \lim_{N\to\infty}\widetilde E_N=2^q,\qquad
+ \limsup_{N\to\infty} \frac{\log\widetilde E_N}{N}=2\gamma .
+\]
+\end{corollary}
+\begin{proof}
+For $1\le w(K)\le N$ we have $c(K)\le N$. The separation estimate \cite[Section~2]{interval} gives $np_n^2\le4$ on units and $np_n^2\ge16J^2$ on the others. Thus the error per term is at most $\exp(4-8J^2)$. There are at most $\exp(O(N))$ terms by Section~\ref{radius}. The triangle inequality, also after squaring, proves the estimate uniformly in $j$.
+
+The upper exponential rate is at most $2\gamma$ since $|S_j|\le H(N)$. This settles the case $\gamma=0$ by $E_N\ge1$. Suppose $\gamma>0$. We show that the radius of $G$ is $R=e^{-\gamma}$. The product converges inside $R$ and
+\[
+ \log G(z)=-i\sum_{d\ge1}a_d z^d+L_2(z),
+ \qquad L_2\text{ holomorphic for }|z|<\sqrt R,
+\]
+by summing repetitions of order at least two. Also $|G(r)|^2=\prod(1+r^{2d})^{a_d}$ has a finite positive limit at $R$. If $G$ extended across $R$, it would have a local logarithm there. This would continue the prime series across its positive radius, which is impossible. Indeed all derivatives of that series on the positive axis are nonnegative. A Taylor disk at $r<R$ reaching beyond $R$ would, by expanding the nonnegative terms, give convergence of the original series beyond $R$.
+
+Hence $G(z)/(1-z)$ has radius $R$, so $\limsup |S_N|^{1/N}=1/R$. Use $E_N\ge|S_N|^2/(N+1)$ for the reverse rate.
+\end{proof}
+
+\lead{Why the choice of sign matters.} The unrestricted word model of Section~\ref{radius} has infinitely many primes but $1/F=1-bz^h$. Its ordinary M\"obius sum is eventually $1-b$. With the factor $-i$, the product with the conjugate series has nonnegative coefficients and retains every square-free product.
+
+\lead{The missing bound.} A subsequence with $\widetilde E_N<2-\epsilon$ for a fixed $\epsilon>0$ would settle detection. We have no such upper bound. The calculation separates the counting problem from the analytic estimate that would resolve it.
+
+\newpage
+\section{How much growth survives cancellation?}\label{angle}
+The moment also measures the intermediate growth of the prime list. Even the ordinary M\"obius sum from Section~\ref{mertens}, whose ratio to the total tends to zero on most budgets when $q>0$ and $\gamma=0$, retains this information on a suitable sequence of budgets when $\gamma=0$.
+
+\begin{theorem}\label{angthm}
+For $0<\alpha<1$ use the notation of Theorem~\ref{scale}. Then
+\[
+ \limsup_{N\to\infty}\frac{(\log N)^\beta}{N}\log\sqrt{\widetilde E_N}
+                      =D_\alpha C_\alpha^{1/\alpha}.
+\]
+The identity holds also with $\sqrt{\widetilde E_N}$ replaced by $\sqrt{E_N}$, or, when $\gamma=0$, by $1+|M_w(N)|$.
+\end{theorem}
+\begin{proof}
+All upper bounds follow from $H(N)$ and Corollary~\ref{smoothed}. When $\gamma>0$ both sides for the moment are infinite by that corollary. Suppose $\gamma=0$. Write $P=G$ for the second moment, and $P=1/F$ for the ordinary sum. For $0<r<1$ put $M_P(r)=\max_{|z|=r}|P(z)|$. We claim that for integers $x\ge1$,
+\[
+                 \log M_P(r)\ \ge\ \frac{r^x A(x)}{2x}.
+\]
+For $G$, integrate $\log|G(re^{i\theta})|$ on $[0,\pi]$ against the probability density $2(\pi-\theta)/\pi^2$. In the absolutely convergent logarithm, even repetitions give cosines of positive even frequencies, of mean zero. The sine of frequency $k\ge1$ has mean $2/(\pi k)$. The average is therefore
+\[
+ \frac2\pi\sum_{d\ge1}\frac{a_d}{d}
+       \sum_{j\ge0}\frac{(-1)^j r^{(2j+1)d}}{(2j+1)^2}
+ \ \ge\ \frac{16}{9\pi}\sum_{d\ge1}\frac{a_d r^d}{d},
+\]
+by the first two terms of the alternating series. For $1/F$ choose $n\le x$ maximizing $a_n$. Integrate $\log|1/F(re^{i\theta})|$ against $(1-\cos n\theta)/(2\pi)$ on the full circle. The result is $r^n\psi_n/(2n)\ge r^n a_n/2$. Both bounds imply the claim.
+
+If the asserted lower bound fails, choose $0<C<C_\alpha$ and $0<B<B'<D_\alpha C^{1/\alpha}$ with $B$ above the actual upper limit. The coefficients of $P/(1-z)$ then have modulus at most $\exp(Bn/(\log n)^\beta)$ eventually, absorbing the factor $\sqrt{n+1}$ in $|S_n|\le\sqrt{(n+1)E_n}$ by the strict margin. Choose arbitrarily large $x$ with $A(x)\ge e^{Cx^\alpha}$ and put $t=\alpha C x^{\alpha-1}$, $r=e^{-t}$. We get
+\[
+ \log M_P(r)\ \ge\ \frac{e^{(1-\alpha)Cx^\alpha}}{2x}.
+\]
+Yet for $n\ge Y=\lceil\exp((B'/t)^{1/\beta})\rceil$ the series terms on this circle are bounded by $\exp(-(1-B/B')tn)$. The earlier terms total at most $\exp(O(Y))$, so $\log M_P(r)=O(Y)$. This contradicts $(B'/(\alpha C))^{1/\beta}<(1-\alpha)C$.
+\end{proof}
+
+\newpage
+\section{A bias at the radius of convergence}\label{bias}
+Let $q>0$. Put $m_N=M_w(N)/H(N)$. One might expect that a limit of these signed proportions must be zero. The answer depends on the value of the \emph{unsigned} Euler product as one approaches its radius $R$ along the positive real axis.
+
+\begin{theorem}[Critical value]\label{critical}
+Define $F(R)=\lim_{r\uparrow R}F(r)$, allowing infinity, and $1/\infty=0$. Then
+\[
+         \liminf_N m_N\ \le\ -F(R)^{-2}\ \le\ \limsup_N m_N .
+\]
+In particular a finite $F(R)$ rules out cancellation $M_w(N)=o(H(N))$. If $m_N$ converges, its limit is determined.
+\end{theorem}
+\begin{proof}
+Write $X=F/(1-z)$ and $Y=1/((1-z)F)$, so $[z^N]X=H(N)$, $[z^N]Y=M_w(N)$ and $XY=T=(1-z)^{-2}$. If $F(R)=\infty$, then $Y(r)/X(r)=F(r)^{-2}\to0$. The quotient is an average of $m_N$ with weights $H(N)r^N/X(r)$ for which every fixed initial segment has vanishing mass. This proves the claim in this case.
+
+Suppose $F(R)<\infty$. Then $R<1$ since one prime supplies infinitely many powers. The preceding average retains mass at small $N$. Instead we compare all Taylor coefficients at $r$ near $R$. If the assertion fails, there is either a number $b>-F(R)^{-2}$ with $m_N\ge b$ eventually, or a number $b<-F(R)^{-2}$ with $m_N\le b$ eventually.
+
+Use lower-case $x_j,y_j,t_j$ for the Taylor coefficients of $X,Y,T$ at $r$. We have $|y_j|\le x_j$ by coefficient domination at the origin. Correct the finitely many exceptional coefficients there by a fixed polynomial $P$ with nonnegative coefficients. With $p_j$ its Taylor coefficients at $r$, the alternatives give $y_j\ge bx_j-p_j$ or $y_j\le bx_j+p_j$, respectively. The quantity $Y(r)+bX(r)$ is bounded below by $\delta>0$ or above by $-\delta<0$, respectively, for $r$ close to $R$. In either case, isolating $x_0y_j+y_0x_j$ in $XY=T$ gives, for $j\ge1$,
+\[
+          \delta x_j\le t_j+X(R)p_j+\sum_{i=1}^{j-1}x_i x_{j-i}.
+\]
+This estimate yields a common positive Taylor radius. Indeed take the analytic solution at zero, with $B_*(0)=0$, of
+\[
+ \delta B_*(u)=T(R+u)-T(R)+X(R)[P(R+u)-P(R)]+B_*(u)^2 .
+\]
+It exists by the implicit function theorem. Its coefficients are nonnegative and dominate the $x_j$ for $j\ge1$ by induction. For small fixed $u>0$, the nonnegative binomial expansion therefore gives $\sum_N H(N)(r+u)^N=\sum_j x_j u^j<\infty$, even when $r+u>R$. This contradicts the radius of $X$.
+\end{proof}
+
+\newpage
+\section{Two tests of the cancellation argument}\label{models}
+The following examples use formal generators. Neither assumes the existence of any counterexample knot. They test what can be deduced from factorization, additive cost and the size of the counts alone.
+
+\lead{A negative limiting mean.} Fix an integer $h\ge1$. Use one generator of cost $hn$ per cyclic binary word of length $2n$, least period $2n$ and exactly $n$ ones. A balanced word is a repetition of a balanced word of least period $2d$ for some $d\mid n$. Counting the possible starting positions gives
+\[
+  \binom{2n}{n}=\sum_{d\mid n}2d\,a_{hd},\qquad
+  \log F(z)=\sum_{n\ge1}\binom{2n}{n}\frac{z^{hn}}{2n}.
+\]
+This is $\log C(z^h)$ for the Catalan series
+\[
+        C(x)=\frac{1-\sqrt{1-4x}}{2x}
+            =\sum_{j\ge0} C_j x^j,\qquad C_j=\frac1{j+1}\binom{2j}{j}.
+\]
+For the logarithm identity, differentiate in $x$ and use $2x C'(x)/C(x)=(1-4x)^{-1/2}-1$. The radius is $R=4^{-1/h}$ and $F(R)=2$. Since $1/C(x)=1-xC(x)$, for $l=\lfloor N/h\rfloor$ we obtain
+\[
+          H(N)=\sum_{j=0}^l C_j,\qquad
+          M_w(N)=1-\sum_{j=0}^{l-1} C_j .
+\]
+Now $C_{j-1}/C_j\to1/4$, hence the ratio of successive partial sums also tends to $1/4$ in the same order, by taking ratios of increments. Thus $M_w(N)/H(N)\to-1/4$, just as Theorem~\ref{critical} predicts. The unrestricted four-letter word model in Section~\ref{radius} has the very same radius, yet $M_w(N)=-3$ eventually.
+
+\lead{Cancellation on most budgets can miss both extremes.} Choose successively $n_j>2n_{j-1}$ and place $r_j=\lfloor\exp(\sqrt{n_j})\rfloor$ generators at cost $n_j$. Take $n_j$ sufficiently large that all earlier generators together produce at most $\exp(\sqrt{n_j}/2)$ products through $2n_j$. This is possible since each earlier list is finite and gives polynomial growth. The cumulative prime count is subexponential, since through $n_j$ it is at most $j\exp(\sqrt{n_j})$ and stays constant until $n_{j+1}$.
+
+At $n_j$ the new single primes dominate, giving $m_{n_j}\to-1$. At $2n_j$ the $\binom{r_j}{2}$ pairs of distinct new primes dominate. Products with at most one new prime number at most $(1+r_j)\exp(\sqrt{n_j}/2)$, and there are only $r_j$ new squares. Thus $m_{2n_j}\to1$. This shows why Theorem~\ref{mean} specifies the set of budgets.
+
+\newpage
+\section{A prime count from an exponential main term}\label{weak}
+Suppose $b_n\sim C\lambda^n$ with $C>0$, $\lambda>1$. Write $R=1/\lambda$. The main term counts all units of cost $n$, including products of smaller units. The logarithmic derivative provides an average with a simple normalization.
+
+\begin{theorem}[Mean prime law]\label{average}
+Under this hypothesis,
+\[
+             \sum_{k\le N}k a_k R^k\sim N.
+\]
+In particular for every fixed $\epsilon>0$ there is a prime unit of crossing number in $(N,(1+\epsilon)N]$ for every sufficiently large $N$.
+\end{theorem}
+\begin{proof}
+Put $t_n=b_nR^n\to C$, $u_n=\psi_n R^n\ge0$ and $S_N=\sum_{k=1}^N u_k$. Equation \eqref{psi} gives $n t_n=\sum_{k=1}^n u_k t_{n-k}$. For $0<\eta<C$ choose $l$ with $|t_j-C|\le\eta$ for $j\ge l$. Taking $n=N+l$ gives
+\[
+                    (C-\eta)S_N\le(N+l)t_{N+l}.
+\]
+Thus $S_N=O(N)$. For the reverse bound average the recurrence over the last $\lfloor\sqrt N\rfloor$ integers through $N$. The left side is $CN+o(N)$. Terms with $n-k\ge l$ cost at most $(C+\eta)S_N$ on average. Each $u_k$ enters at most $l$ other terms with bounded multipliers, costing $O(lS_N/\sqrt N)$ in the average. Let $\eta$ decrease to zero. This gives $S_N\sim N$.
+
+Proper divisors contribute a summable error, since
+$\sum_{d\ge1} d a_d R^{2d}/(1-R^d)<\infty$ by $a_d\le b_d=O(R^{-d})$. Subtracting the two asymptotics at $N$ and $(1+\epsilon)N$ proves the gap assertion.
+\end{proof}
+
+\lead{Gaps can still be long.} Following the model in \cite[Section~3]{imw}, start with $a_n=\lfloor\lambda^n/n\rfloor$. Delete all generators with costs in
+\[
+         [2^j,\,2^j+\lfloor 2^j/j^2\rfloor],\qquad j\ge2.
+\]
+Nevertheless $b_n\sim C\lambda^n$ for some $C>0$. Indeed $\log F(Rx)+\log(1-x)$ has absolutely summable coefficients. The rounding errors have summable cost $O(\sum R^n)$, the deleted terms cost $O(\sum j^{-2})$, and repetitions of order at least two cost at most $\sum a_n R^{2n}/(1-R^n)$. Exponentiation preserves absolute summability by the convolution norm bound. Hence $(1-x)F(Rx)$ has summable coefficients with positive sum $C$, so $b_nR^n\to C$ by taking partial sums. These gaps exceed every fixed power $N^\theta$ with $\theta<1$ along their starting points.
+
+\newpage
+\section{The parity alternative and the M\"obius test}\label{parity}
+An exponential error term gives more information. The possible zero at the negative radius is classical in additive arithmetical semigroups \cite{imw}. We spell out the argument because the same zero also controls the signed count.
+
+\begin{theorem}\label{strong}
+Assume $b_n=C\lambda^n+O(\kappa^n)$ with $C>0$ and $0<\kappa<\lambda$, $\lambda>1$. Write $R=1/\lambda$. Exactly one row of the following table applies for some $\theta$ with $1<\theta<\lambda$.
+\begin{center}\normalfont\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Boundary value & Prime count $n a_n$ & Signed total $M_w(n)$\\
+\midrule
+$F(-R)\ne0$ & $\lambda^n+O(\theta^n)$ & $O(\theta^n)$\\
+$F(-R)=0$ & $(1-(-1)^n)\lambda^n+O(\theta^n)$ &
+$B_0(-\lambda)^n+O(\theta^n)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Values at $-R$ refer to analytic continuation. Here $B_0=1/((1+R)R F'(-R))>0$ in the second row. The first row is equivalent both to $M_w(n)=o(H(n))$ and to divergence of $\sum_{n\ {\rm even}} a_n R^n$.
+\end{theorem}
+\begin{proof}
+The hypothesis continues $F(z)-C/(1-\lambda z)$ analytically past the circle. For a boundary zero at $R e^{i\varphi}$, write $\log F(z)=\sum_{n\ge1}\ell_n z^n$ in the open disk. Then $\ell_n\ge0$ and
+\[
+ \log\bigl(F(r)|F(re^{i\varphi})|\bigr)
+      =\sum_n\ell_n r^n(1+\cos n\varphi)\ge0.
+\]
+The pole is simple, so the zero is simple too and the sum stays bounded. Since $1-\cos(2x)\le4(1+\cos x)$, $\log F(r)-\log|F(re^{2i\varphi})|$ stays bounded. The only pole is at $R$, hence $e^{2i\varphi}=1$ and the zero is $-R$. At $\varphi=\pi$ the sum is twice the even part of $\log F$. Terms from prime repetitions of order at least two have finite total there. Therefore $F(-R)=0$ exactly when the indicated even prime sum converges.
+
+Subtract $z/(R-z)$ from $zF'/F$, and in the zero case also add $z/(-R-z)$. The result is analytic in a larger disk by isolation of zeros and poles. Cauchy's estimate gives the displayed main terms for $\psi_n$. The proper divisors cost $O(n^2\lambda^{n/2})$ since $a_d\le b_d$. Enlarge $\theta<\lambda$ to absorb this. Extracting the coefficients in \eqref{recip} gives the last column by the same argument, removing the simple pole at $-R$ when present. Positivity of $F(-r)$ for $0<r<R$ gives $F'(-R)>0$ in that case. Finally $H(n)\sim C\lambda^n/(1-R)$.
+\end{proof}
+
+\lead{Sharpness.} In the example $\pi_3$ of Indlekofer, Manstavi\v{c}ius and Warlimont \cite[p.~451]{imw}, put $a_n=\lfloor2\lambda^n/n\rfloor$ at odd $n$ and zero elsewhere. Then $F(z)=(1+\lambda z)E(z)/(1-\lambda z)$ with $E$ analytic and nonvanishing for $|z|<\lambda^{-1/2}$, since the rounding and higher-power series in the logarithm converge there. This realizes the second row with all even costs empty.
+
+\lead{The same main term in both rows.} Take $\lambda=2$ in this example and call the series $F_o$. Set $F_b=F_o/((1+2z)(1-z))$. The denominator equals one at $1/2$ and cancels the zero at $-1/2$. Both series have the same $C$ and $\lambda$ with exponentially smaller errors. To verify nonnegative prime counts, let $N_j(b)$ count primitive necklaces of length $j$ on $b$ letters as in Section~\ref{radius}. Factoring $1/(1+2z)=(1-2z)/(1-4z^2)$ changes $a_n$ by
+\[
+       -N_n(2)+\mathbf 1_{2\mid n}N_{n/2}(4)+\mathbf 1_{n=1},
+\]
+including the factor $1/(1-z)$. At odd $n$ use $N_n(2)\le2^n/n$. At even $n$ group the letters of a primitive binary necklace in consecutive pairs. The two alignments give distinct primitive four-letter necklaces, since equality would give an odd rotational symmetry. Unpacking recovers the binary necklace. Thus $N_{n/2}(4)\ge2N_n(2)$.
+
+\newpage
+\section{A bound on gaps from a single arc}\label{arc}
+The preceding argument used the entire circle. A smaller arc already controls the longest run of consecutive crossing numbers with no prime counterexample. Here the hypotheses are conditional on the series of exact units.
+
+\begin{theorem}[Local prime bound]\label{arcgap}
+Suppose $0<R<1$ is the radius of $F$. For $m>0$ and $0<\delta\le\pi$ suppose
+\[
+           \frac{Rx F'(Rx)}{F(Rx)}-\frac{mx}{1-x}
+\]
+continues holomorphically across $\{e^{i\theta}:|\theta|<\delta\}$. Put $d=\lfloor 2\pi/\delta\rfloor$. There is a constant $c>0$ such that every sufficiently late block $I$ of $d$ consecutive integers satisfies
+\[
+               \sum_{n\in I} nR^n a_n\ge c.
+\]
+In particular consecutive occupied prime crossing numbers eventually differ by at most $d$. The bound is sharp for abstract free commutative monoids.
+\end{theorem}
+\begin{proof}
+Let $D$ be the first fraction, $u_n=R^n\psi_n$, $v_n=nR^n a_n$. Nonnegativity gives $u_n\le eD(e^{-1/n})=O(n)$. By \eqref{psi},
+\[
+ 0\le u_n-v_n\le\sum_{k\le n/2} u_k R^{n-k}=O(n R^{n/2}).
+\]
+Thus $G(x)=\sum_{n\ge1}(v_n-m)x^n$ continues across the same arc.
+
+Let $K$ be a Schwartz function with $\widehat K(\theta)=\int_{\RR}K(x)e^{-ix\theta}\,dx$ smooth and compactly supported in $(-\delta,\delta)$. Fourier inversion gives
+\[
+ \sum_{n\ge1}(v_n-m)K(n-t)=
+ \frac1{2\pi}\int\widehat K(\theta)G(e^{i\theta})e^{-it\theta}\,d\theta=o(1)
+ \qquad(t\to+\infty).
+\]
+Indeed insert $r^n$ on the left and $G(re^{i\theta})$ on the right, then let $r\uparrow1$ by rapid decay and uniform continuation on the support. The integral decays by integration by parts. Poisson summation gives $\sum_{n\in\ZZ}K(n-t)=\int K$ since the transform misses all nonzero multiples of $2\pi$. The terms $n\le0$ tend to zero in total.
+
+Choose $\pi/\delta<A<(d+1)/2$. There exists $g$ with smooth transform compactly supported in $(-\delta/2,\delta/2)$ and $\|xg\|_2<A\|g\|_2$. Indeed approximate $\cos(\pi\theta/\delta)$ on this interval in $H^1_0$ by smooth compactly supported transforms. By Plancherel the ratio tends to $\pi/\delta$. Hence $K(x)=(A^2-x^2)|g(x)|^2$ has the required Fourier support by convolution and has positive integral. Center $t$ at the midpoint of $I$. Outside $I$ the kernel is nonpositive, so $\|K\|_\infty\sum_{n\in I}v_n\ge m\int K+o(1)$.
+
+For sharpness put $a_{dk}=\lfloor m R^{-dk}/k\rfloor$ and all other counts zero. The growth gives radius $R$. Rounding and proper divisors give errors analytic past the circle, so $D(x)=dm x^d/(1-x^d)$ up to such an error. The pole at one cancels in the hypothesis and the other $d$th roots lie outside the open arc.
+\end{proof}
+
+\newpage
+\section{How many evaluations identify the prime table?}\label{screen}
+Call a knot a survivor at order $h$ if $V_K(\zeta)=1$ at every root of unity of order at most $h$. This is an exact, finite test. For each crossing budget $X$, consider replacing the identity by this test when computing $a_n$ for $n\le X$. The following theorem shows that the required order has scale $\sqrt X$. It concerns identification of the \emph{polynomial} one. Identifying its knot types remains a separate problem.
+
+\begin{theorem}[Precision and prime counts]\label{false}
+For every sufficiently large integer $X$, put $h=\lfloor\sqrt X\rfloor$ and $p=\lfloor X/304\rfloor$. There are at least
+\[
+                    2^{\,3X/64-O(\sqrt X)}
+\]
+distinct unoriented prime knots $K$ with $X/2<c(K)\le X$ which survive at order $h$ and have Alexander polynomial one. They satisfy simultaneously
+\[
+ 0\ne V_K-1\ \in\ 2^p(t-1)^{6p}(t+1)^{3p}\ZZ[t^{\pm1}].
+\]
+The gcd of the coefficients of $V_K-1$ is exactly $2^p$.
+
+More generally, for each fixed $0<\eta<4/3$, exponentially many such prime nonunits survive at $h=\lfloor\eta\sqrt X\rfloor$ with $p$ a positive linear function of $X$ up to rounding, depending on $\eta$.
+
+For fixed $\eta>\pi/\sqrt2$ and large $X$, survival at this order forces $V_K=1$ for every knot of at most $X$ crossings. If the exponent interval of $V_K$ contains zero, $\eta>\pi/\sqrt3$ suffices. The latter condition on the interval holds in particular for $V_K\equiv 1\bmod 2$.
+\end{theorem}
+
+\lead{Proof of the upper assertions.} A connected diagram of $c$ crossings has all-$A$ and all-$B$ state circle counts $s_A,s_B$ with $s_A+s_B\le c+2$. Indeed the surface obtained by attaching one saddle per crossing between the two states and capping their circles is connected and has Euler characteristic $s_A+s_B-c$. Each state change alters the circle count by one. Thus, before writhe correction, the reduced bracket has exponents in
+$[-c-2s_B+2,c+2s_A-2]$. Correcting by $(-A^3)^{-\mathrm{wr}}$ and setting $t=A^{-4}$ gives span at most $c$ and exponents of magnitude at most $3c/2$. Thus $V_K-1$, if nonzero, has span at most $3c/2$, or at most $c$ if the original exponent interval contains zero.
+
+A nonzero Laurent polynomial has at most its span in distinct nonzero roots. The number required here is
+\[
+  \sum_{r\le h}\varphi(r)=\frac{1+\sum_{k\le h}\mu(k)\lfloor h/k\rfloor^2}{2}
+      =\frac{3}{\pi^2}h^2+O(h\log(2h)).
+\]
+The middle expression counts coprime pairs in a triangle by reflection. The estimate follows on expanding the squares and using $\sum\mu(k)/k^2=6/\pi^2$. Apply it to $V_K-1$ with $c=c(K)$ to obtain the two stated constants. The lower assertions occupy the next three sections.
+
+\newpage
+\section{Multiplying tangle coefficients}\label{tangle}
+We give the construction in detail. It uses the multiplicative operation of the earlier tangle and precision calculations \cite{tangle,precision}. Its role here is to insert many different orders of roots at a cost proportional to their sum.
+
+Use the writhe-corrected Kauffman bracket with $\delta=-A^2-A^{-2}$ per extra circle and $t=A^{-4}$. For two oppositely directed through arcs let $I$ denote the vertical matching and $E$ the horizontal one. We require the closure by a top and a bottom cap to be the unknot. Thus for bracket $fI+gE$ we have $f+\delta g=1$. Write $Y=E-\delta I$, so the bracket is $I+gY$.
+
+\begin{lemma}\label{multiply}
+Two such tangles with coefficients $g_1,g_2$ give another of the same type at an additional cost of $56$ crossings. Its coefficient is $Q g_1g_2$ with $Q$ primitive of $A$-span $56$ and order two at each of $A^4=1,-1$.
+\end{lemma}
+\begin{proof}
+Use twelve vertical strands ordered $a_i,b_i,c_i,e_i$ for $i=1,2,3$ with alternating directions starting down. Cap consecutive pairs at the top. At the bottom join $b_i,c_i$ and $e_i,a_{i+1}$ cyclically. Move $a_1,e_1,a_2,e_2,a_3$ to the left in order under the pairs $(b_i,c_i)$. Leave $e_3$ on the right. On the three pairs apply the doubled braid $[\sigma_1^2,\sigma_2^2]$, replacing each strand by two parallels without internal twists. Undo the shuffle. This costs $12+32+12$ crossings and has writhe zero. Insert the sites on $a_i,b_i$ below the inverse shuffle.
+
+When a site is straight, its lower cup on $b_i,c_i$ slides through the parallel crossings by Reidemeister II, deleting that pair. Removing any strand trivializes the commutator. The shuffles cancel and the two other sites close as a connected sum of their caps. Each remaining $Y$ is killed by a cap. Multilinearity gives the reduced bracket
+\[
+       P(I+x_1Y,I+x_2Y,I+x_3Y)=1+H_* x_1 x_2 x_3.
+\]
+Fill sites one and two and turn the exterior of the third by a quarter turn. Before turning, it has horizontal matching. Indeed straight filling gives a knot, excluding vertical matching and any closed component, and the diagonal matching violates orientation. Its new capped closure is that same unknot. The two matching evaluations give $1+(1-\delta^2)g_{\rm out}x_3$, so $Q=H_* /(1-\delta^2)$.
+
+For reproducibility, in steps of four from $A^{-38}$ the coefficients of $Q$ are
+\[
+ (1,-4,5,-1,-7,13,-10,0,10,-12,6,1,-4,3,-1).
+\]
+Use $A^s I+A^{-s}E$ at a braid crossing of sign $s=\pm1$. Starting at the top caps, the $E$ term joins the two former partners, or contributes a loop if already paired. Insert $(-\delta,1)$ at each $Y$ and close five bottom cups, leaving one arc. This finite recurrence is implemented in the accompanying script and gives the displayed list. Its polynomial after removing the monomial is divisible exactly twice by each of $A^4-1,A^4+1$.
+\end{proof}
+
+\newpage
+\section{Choosing the leaves and closing the tangle}\label{leaves}
+\lead{The coefficient divisible by two.} Use the $20$-crossing pair of Eliahou and Fromentin \cite{ef,tangle}. With $+$ for horizontal sum and $*$ for vertical stacking, form $T=((((1/2)+1)*2)+(-3))*2$, where an integer is a horizontal string of crossings and $1/2$ stacks two positive crossings. Reflect $T$ in the horizontal axis keeping overpasses, take the sum with that reflection, and turn the result a quarter turn. Each half has through pairing after turning, by tracing the ends. The capped raw bracket of the first half is $A^{-6}$ with our crossing choice. For example in horizontal, vertical coordinates the sum rule is
+\[
+ (f,g)+(r,s)=(fr,fs+gr+\delta gs).
+\]
+Interchange coordinates before and after this rule to stack. Start with $(A,A^{-1})$ and invert $A$ for reflection. These rules give the asserted cap and the list below. The normalized cap is a monomial and hence one by the value and derivative at one. At ten crossings it is the unknot by \cite{ts}. The same holds for the reflection, and the pair caps to their connected sum. The writhes cancel. In steps of four from $A^{-26}$ the pair's $g$ is
+\[
+           (2,-8,18,-30,36,-30,12,12,-30,36,-30,18,-8,2).
+\]
+Its content is two, its $A$-span is $52$ and the orders at $A^4=1,-1$ are four and one.
+
+\lead{The roots of unity.} Use $j$ full twists of two opposite strands. The cap undoes the twists by curls. With braid generator $AI+A^{-1}E$ the writhe is $-2j$ and the normalized through coefficient is $A^{8j}=t^{-2j}$. Hence
+\[
+       g_j=\frac{1-t^{-2j}}{\delta}
+           = A^{-2}t^{-2j}\frac{1-t^{2j}}{1+t}.
+\]
+It has content one and $A$-span $8j-4$. The quotient loses the root $-1$.
+
+For $h/2<v\le h$ use one such leaf with $j=v/\gcd(v,2)$, keeping repetitions. Write $s$ for their number, $S=\sum 2j$ for their crossing cost. Every $d\le h$ divides some $v$ in that interval, by taking the largest multiple of $d$ up to $h$. Each $v$ divides its $2j$. The even $v$ cost $v$ and the odd $v$ cost $2v$, so
+\[
+          s=\lceil h/2\rceil,\qquad S=9h^2/16+O(h).
+\]
+Combine these leaves with $p$ copies of the pair in any fixed full binary tree. By Lemma~\ref{multiply} the resulting coefficient $G$ has the following data.
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Diagram cost & $76p+56s+S-56$\\
+$A$-span of $G$ & $108p+52s+4S-56$\\
+Content & $2^p$\\
+Orders at $A^4=1,-1$ & $6p+3s-2,\quad 3p+2s-2$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Indeed $G=Q^{p+s-1}g^p\prod g_j$. Spans and orders add, and contents multiply by Gauss's lemma. For $s\ge1$ the other factors restore the missing root $-1$.
+
+\newpage
+\section{Counting different prime outputs}\label{outputs}
+Close the two strands along the sides of the zero-framed band of a long companion $J$, with the matching arranged to give the caps for $J=U$. Denote the result by $K$. For the reduced bracket $W(J)$ of the zero-framed two-parallel closed along its strands, linearity in $I+GY$ gives
+\[
+                   V_K-1=G\bigl(W(J)-\delta\bigr).
+\]
+In fact $I$ closes to the boundary of the band, an unknot, and $E$ closes to the parallel. This is a winding-zero satellite pattern taking $U$ to $U$, so $\Delta_K=1$ by the Alexander satellite formula.
+
+Take $J=J_1\#\overline{J_2}$ for two hyperbolic two-bridge knots with $m$ crossings whose reduced alternating diagrams have the same writhe. Thus $J$ has a zero-writhe alternating diagram with $u=2m$ crossings. Write $s_A,s_B$ for its state counts, with $s_A+s_B=u+2$. Its blackboard parallel is zero-framed and adequate on both sides with $4u$ crossings and counts $2s_A,2s_B$ \cite[Lemma~6]{fkp}. In each parallel block the uniform smoothing gives two copies of each original smoothing arc. Each small crossing connects different copies of a circle or copies of distinct circles. Thus the first change merges circles and subsequent changes add at most one each. The extreme exponents of $W$ are $4u+4s_A-2$ and $-4u-4s_B+2$, with unit coefficients. Both survive subtraction of $\delta$.
+
+Consequently $V_K-1$ is nonzero with content $2^p$ and the required divisibility, since the changes between $A^4$ and $t$ preserve multiplicities and the factors are monic up to sign. The constant term of $V_K$ is odd. Hence
+\[
+  27p+13s+S+6m-13=\mathrm{span}_t(V_K-1)
+                 \le c(K)\le76p+56s+S-56+8m .
+\]
+The meridian meets the pattern twice with opposite signs. Wrapping zero would put it in a ball, contradicting dependence on $J$, so wrapping is two. There is no local knotted arc because the unknot companion gives the unknot. Thus the output is prime \cite[Section~1]{sat}. Indeed a decomposing sphere in minimal position has only essential intersection circles on the companion torus, by the innermost disk argument. An innermost disk with at most one puncture contradicts incompressibility outside or wrapping two inside. A disjoint sphere would give a local summand.
+
+There are $\gg2^m$ choices up to mirrors by \cite[p.~7]{suzuki}, omitting the bounded number of torus types by alternating hyperbolicity. Pigeonholing the $2m+1$ writhes gives $\gg2^{2m}/m^2$ unordered pairs. For fixed tree, the multiset of hyperbolic JSJ pieces of the output is the fixed multiset of the pattern plus the two companion exteriors \cite[Prop.~4.31]{budney}. The pattern is essential, the gluing tori incompressible, and mergers of adjacent Seifert pieces leave that multiset intact. Subtraction recovers the pair up to mirrors by knot complement determination.
+
+Take $h=\lfloor\eta\sqrt X\rfloor$, $p=\lfloor\rho X\rfloor$ with $0<\rho\le1/152$ and $76\rho+9\eta^2/16<1$. Set $m=\lfloor(X-76p-56s-S)/8\rfloor$. Then $m\asymp X$ and $c(K)\ge3X/4-30p-29s+S/4-19>X/2$ for large $X$. At $\eta=1,\rho=1/304$ we get $2m=3X/64+O(\sqrt X)$, proving Theorem~\ref{false}.\hfill$\square$
+
+\newpage
+\phantomsection\pdfbookmark[1]{Sources and reproducibility}{sources}
+\begingroup\small
+\begin{thebibliography}{99}
+\setlength{\itemsep}{4.5pt}
+\bibitem{mastin} M. Mastin, \href{https://arxiv.org/abs/1411.2527}{An enhanced prime decomposition theorem for knots with symmetry information}, Proposition 3.
+\bibitem{lack} M. Lackenby, \href{https://arxiv.org/abs/0805.4706}{The crossing number of composite knots}, Theorem 1.1.
+\bibitem{qw} R. Qiu and C. Wang, \href{https://arxiv.org/abs/2407.10467v2}{A lower bound of the crossing number of composite knots}, preprint, version 2, Theorem 1.1.
+\bibitem{pc} J. P. Bell, K. Gunn, K. D. Nguyen and J. C. Saunders, \href{https://arxiv.org/abs/2206.00862}{A general criterion for the P\'olya--Carlson dichotomy and application}, Theorem 1.1 for the classical theorem.
+\bibitem{imw} K.-H. Indlekofer, E. Manstavi\v{c}ius and R. Warlimont, \href{https://web.vu.lt/mif/e.manstavicius/wp-content/uploads/2016/08/EM-10.pdf}{On a certain class of infinite products with an application to arithmetical semigroups}, \emph{Arch. Math.} 56 (1991), 446--453. See Theorem 1(ii), Corollary 1 and the examples in Section 3.
+\bibitem{dilation} Jones--Vassiliev project, \repo{Detection_5/jones-dilation.tex}{Counting Jones units by crossing number}, Detection 5.
+\bibitem{visibility} Jones--Vassiliev project, \repo{Detection_6/jones-visibility.tex}{Counting knots by the visibility of Jones coefficients}, Detection 6, Section 4.
+\bibitem{interval} Jones--Vassiliev project, \repo{Detection_6/jones-intervals.tex}{Jones visibility on intervals of crossing numbers}, Detection 6, Sections 1--3.
+\bibitem{tangle} Jones--Vassiliev project, Detection 6, Trial 18, \repo{Detection_6/jones-trial-18/skein.md}{two-strand tangle calculation} and \repo{Detection_6/jones-trial-18/higher.md}{three-site exterior}.
+\bibitem{precision} Jones--Vassiliev project, \emph{Linear Jones precision and the weighted interval}, local Trial 21, \texttt{precision.md} and \texttt{check.py}. Sections~\ref{tangle}--\ref{outputs} reproduce the inputs and extend the construction by using twists of several different orders.
+\bibitem{ef} S. Eliahou and J. Fromentin, \href{https://arxiv.org/abs/1610.05560}{A remarkable 20-crossing tangle}.
+\bibitem{ts} R. E. Tuzun and A. S. Sikora, \href{https://researchconnect.buffalo.edu/en/publications/verification-of-the-jones-unknot-conjecture-up-to-22-crossings/}{Verification of the Jones unknot conjecture up to 22 crossings}.
+\bibitem{fkp} D. Futer, E. Kalfagianni and J. S. Purcell, \href{https://arxiv.org/abs/1002.0256}{Slopes and colored Jones polynomials of adequate knots}, proof of Lemma 6.
+\bibitem{sat} Jones--Vassiliev project, \repo{Detection_6/jones-trial-16/satellite.md}{Satellite argument}, Detection 6, Trial 16, Section 1.
+\bibitem{suzuki} M. Suzuki, \href{https://arxiv.org/abs/1606.04677}{Epimorphisms between 2-bridge knot groups and their crossing numbers}, p. 7, for the Ernst--Sumners formula.
+\bibitem{budney} R. Budney, \href{https://arxiv.org/abs/math/0506523}{JSJ-decompositions of knot and link complements in $S^3$}, Proposition 4.31.
+\end{thebibliography}
+\endgroup
+
+\lead{Reproduction.} The linked project files refer to the fixed revision \texttt{1cef0bf}. Run \texttt{python3 -IB checks.py} in the source directory to check the finite Laurent computations, the arithmetic recurrences and examples of the second-moment identity. These checks cover the finite algebra. The topological arguments and limiting statements require the proofs above.
+\end{document}

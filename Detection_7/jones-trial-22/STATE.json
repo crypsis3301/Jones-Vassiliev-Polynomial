@@ -1,0 +1,81 @@
+{
+  "target": "CONJECTURE.md",
+  "round": 22,
+  "baseline": {
+    "repository": "https://github.com/crypsis3301/Jones-Vassiliev-Polynomial",
+    "commit": "1cef0bf04425265b9c0c4023190469d831350e9f",
+    "local": "../jones-trial-21/RESULTS.md",
+    "sha256": "61d9da507809f4840cab89b3b1222059f0b743c4afd21092f059eed0647afdea"
+  },
+  "status": "open",
+  "checked": [
+    {
+      "id": "A22",
+      "claim": "Cyclic branched-cover transfer, separation, surgery tests and example",
+      "proof": "a.md",
+      "review": "a-review.md"
+    },
+    {
+      "id": "B22",
+      "claim": "Actual equal-Jones pair with multiplicatively independent higher-color ratios",
+      "proof": "b.md",
+      "review": "b-review.md"
+    },
+    {
+      "id": "C22",
+      "claim": "Irreducible fillings and the sphere obstruction for determinant-one tangle choices",
+      "proof": "c.md",
+      "review": "c-review.md"
+    },
+    {
+      "id": "W22",
+      "claim": "Moving windows, prime summand cost and additive replacement",
+      "proof": "windows.md",
+      "review": "windows-review.md"
+    },
+    {
+      "id": "S22",
+      "claim": "Prime phase and composite level surgery bounds",
+      "proof": "surgery.md",
+      "review": "surgery-review.md"
+    },
+    {
+      "id": "L22",
+      "claim": "Exclusion of paired lens spaces and integral homology sphere realizations",
+      "proof": "balanced.md",
+      "review": "balanced-review.md"
+    },
+    {
+      "id": "J22",
+      "claim": "Third color transfer, obstruction under finiteness and distinct behavior of B22 covers",
+      "proof": "colors.md",
+      "review": "colors-review.md"
+    }
+  ],
+  "obstructions": [
+    "No method here forces a cover of a nontrivial unit into any excluded congruence class. A single surgery of the specified slope misses all Alexander-trivial knots by homology. The paired target passes this preliminary test.",
+    "B22 refutes universal ordinary-to-higher color propagation. Its common polynomial is nonconstant. No special implication for the actual fiber of one is proved.",
+    "C22 rules out the proposed unknot versus composite closure construction. A single knot does not give all independent filling choices.",
+    "Appending all affordable units survives every moving reference. No bound uniform in the extra budget was obtained."
+  ],
+  "pending_reviews": [],
+  "assignments": [],
+  "next_action": "Investigate which topology of cyclic branched covers with trivial first homology survives r-moves beyond quantum norms. A useful sufficient result would force a nontrivial candidate into a forbidden class in balanced.md, with no extra Jones hypothesis. Do not assume the surgery description exists.",
+  "stop_reason": "The three independent proposals and the window test have been developed, challenged and checked. The topology needed for a global exclusion remains missing. Neither detection nor prime finiteness follows.",
+  "summary": "RESULTS.md",
+  "procedure": "PROTOCOL.md",
+  "openings": [
+    "a-opening.md",
+    "b-opening.md",
+    "c-opening.md"
+  ],
+  "review_scope": "Separate model reviews of the named propositions. The review of A22 led to explicit marking and even-color conventions in a.md. colors-review.md also checks the odd-degree d+1 bound and ordinary comparison for 2d+1. Additional refinements first proposed inside reviews are not required for the primary claims. No formal or external peer review.",
+  "checks": [
+    "replay.py",
+    "replay.txt",
+    "cover_check.py",
+    "b_check.py",
+    "b_review.py"
+  ],
+  "publication": "Local trial only. The target Git repository was not modified."
+}

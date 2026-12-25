@@ -1,0 +1,21 @@
+$ python3 -IB check_jets.py
+Bracket differences agree at 233 multi-indices (189 with repetitions).
+Independent-set derivatives and 10 leading monomials agree for k=1..4.
+Clique products, log jets and 10 leading powers agree for d=2..5.
+Cumulant inequalities agree through order 64.
+Verified 73112 interpolation entries and 24 monomial bounds.
+$ python3 -IB check_arm.py
+All cyclic closure orders on 23713 trees through size 10, 16014 SSEEEE corners protected.
+Direct traversal in both colors agrees with the recurrence through size 9.
+t=1, 113 crossings, 8 bit assignments, ordered passes and interstrand sums of magnitude 16.
+t=3, 253 crossings, 128 bit assignments, ordered passes and interstrand sums of magnitude 16.
+t=5, 393 crossings, 2048 bit assignments, ordered passes and interstrand sums of magnitude 16.
+Integral Fox checks passed for both arms and sample identity and +1 tangles.
+$ python3 -IB enumerate.py
+d w z M cap 9.4 0.27395 0.6168 130 1.419470052782
+five, small, middle, tail 0.0003387116982011609 0.0007026604925644002 0.0004442426838898992 3.571938892731878e-05
+P, X, slack, no Fox 0.0015213342635827791 0.0010791977330734752 9.737642482531938e-07 -2.5657923584084698e-05
+Arm arithmetic passed.
+$ python3 -IB check_windows.py
+Translation and applicable carry bounds passed for 51360 formal windows.
+Constant-cost intervals verified for three artificial jump sizes.

@@ -1,0 +1,55 @@
+{
+  "round": "moment-06",
+  "target": "target.md",
+  "baseline": "1cef0bf04425265b9c0c4023190469d831350e9f",
+  "previous": "../jones-moment-05/STATE.json",
+  "status": "Research milestone for all four-ended cuts, wrapping-two stable crossing number, and conditional prime-unit distribution. Global Jones detection and prime finiteness open.",
+  "controlling_proof": "unrolling.tex",
+  "progress": {
+    "objects": "Theorem 2, Corollary 3. Even and odd rational lengths force endpoint matching. No new unconditional exclusion of an individual Jones unit.",
+    "attainable_values": "Theorem 12 and Proposition 13. The earlier two-filling condition implies divergence of the reciprocal rank sum over prime units. The number of exceptions remains unknown.",
+    "asymptotics": "Theorem 8. Stable crossing number two with bounded additive error at wrapping two. Conditional counts and a normal limit for generated sums in sections 26 through 30.",
+    "geometry": "Theorems 7, 10 and 11 bound individual pairs, compute gluing ranks and estimate rank up to a linear factor from at most sixteen marked rational closures."
+  },
+  "independent_model_reviews": {
+    "unrolling": [
+      "unroll-review.md",
+      "connectivity-review.md",
+      "split-review.md",
+      "proof-review.md"
+    ],
+    "gluing": [
+      "curves-review.md",
+      "pairgeo-review.md",
+      "oracle-review.md",
+      "audit-review.md"
+    ],
+    "crossing": [
+      "width-review.md",
+      "twist-review.md",
+      "last-review.md"
+    ],
+    "arithmetic": [
+      "count-review.md",
+      "arithmetic-review.md",
+      "doubling-review.md"
+    ],
+    "earlier_approaches": [
+      "local-review.md",
+      "strategy-review.md"
+    ]
+  },
+  "finite_checks": "verification.txt",
+  "pending_reviews": [],
+  "obstructions": [
+    "The rank estimate alone does not bound the number of summands subject to the Jones identity.",
+    "Divergence requires a two-filling trigger. Isolated prime units need not supply it."
+  ],
+  "excluded_from_claims": [
+    "Exact doubled polynomial module in doubling-review.md is an unverified possible extension.",
+    "Auxiliary oracle improvements beyond the sixteen-measurement theorem are unused."
+  ],
+  "next_action": "Use the full signed Laurent identity in section 31 at multiple compatible cuts. Test whether realizable simultaneous data allow unbounded transverse multiplicities after accounting for local knot insertion. For distribution, seek a global upper bound on the reciprocal prime rank sum. Convergence would exclude the repeated nonnugatory strip, but would still allow isolated prime exceptions.",
+  "stop_reason": "The requested breakthrough threshold was reached by a checked sharp geometric estimate and the global rank calculation. No assertion of priority, formal verification or external peer review.",
+  "publication": "Local only. No change to sibling repository."
+}
