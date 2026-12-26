@@ -1,0 +1,940 @@
+\documentclass[11pt,reqno,oneside]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amssymb,booktabs}
+\usepackage[a4paper,left=25mm,right=25mm,top=24mm,bottom=25mm,headheight=14pt,headsep=7mm]{geometry}
+\usepackage{xcolor}
+\definecolor{sea}{HTML}{00636A}
+\usepackage[colorlinks=true,urlcolor=sea,linkcolor=sea,citecolor=sea,
+pdftitle={Jones unknot detection. A result index and four combinations}]{hyperref}
+\newcommand{\rev}{441a7e3bb228f01d59bf32022f633cdc89431863}
+\newcommand{\src}[2]{\href{https://github.com/crypsis3301/Jones-Vassiliev-Polynomial/blob/\rev/#1}{#2}}
+\newcommand{\hd}[1]{\par\addvspace{7pt}\noindent\textbf{#1.}\enspace}
+\newcommand{\go}[2]{\par\addvspace{6pt}\noindent\textbf{#1.}\enspace #2}
+\newcommand{\V}{\mathcal V}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\Kh}{\widetilde{\mathrm{Kh}}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Vol}{\operatorname{vol}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\title[Jones unknot detection]{Jones unknot detection\\ A result index and four combinations}
+\date{26 December 2026}
+\begin{document}
+\begin{abstract}
+The main geometric exclusion in the repository forces a hyperbolic piece in
+the double branched cover of every nontrivial prime Jones unit. I give four
+deductions from the drafts. One locates an exponential rank test in a single
+bidegree. Another forces a nonzero fourth Conway coefficient of a special form
+at small Floer rank. A third gives a two-coefficient test on a Whitehead double. The fourth raises the conditional lower count for prime
+ribbon units from exponent $1/4$ to any exponent below $1/2$ in base two,
+retaining bounded bridge and unknotting numbers. Two missing estimates are
+identified precisely. The unrestricted detection implication remains unproved.
+\end{abstract}
+\maketitle
+
+\section{What the results give together}\label{verdict}
+Let $U$ be the unknot in $S^3$. Write $J_j$ for the reduced zero-framed
+Jones polynomial in dimension $j$, with $J_1=1$, $J_2=V$ and $J_j(U)=1$.
+A \emph{unit} is a knot with $V_K=1$. A unit splits into prime units.
+Indeed the Laurent polynomials of the prime factors multiply to one.
+Each is a signed monomial, and its value and derivative at one are $1,0$.
+Thus one can start with a nontrivial prime unit $P$ if detection fails.
+
+\hd{What the first exception must look like}
+Its determinant is one. Its determinant curvature is zero. Its double
+branched cover has a hyperbolic piece. It has ascending number at least
+three, and if equality holds every minimizing diagram has all three
+first visits to the switches before any second visit. The rank manuscript
+would give $h(P)\ge9$, where $h=\dim_{\F}\Kh(-;\F)$. These conclusions concern
+the same $P$ and are mutually compatible. See Sections~\ref{direct}--\ref{rank}.
+
+\hd{What a single exception would produce}
+There are two cases, and either consequence could occur for different knots.
+\begin{enumerate}
+\item If some nontrivial knot has $J_3=1$, then for each $0<\epsilon<1/2$
+there are at least $2^{(1/2-\epsilon)N}$ prime ribbon units through $N$
+crossings for all large $N$, with genus one, Alexander polynomial one and
+bounded bridge and unknotting numbers. The bounds may depend on
+$\epsilon$ and the initial knot. See Theorem~\ref{ribbons}.
+\item If $J_3(P)\ne1$, there is a fixed polynomial $W\ne1$ of span $37$
+from \src{Detection_10/jones-moment-30/third-color.tex}{Paper XI,
+Corollary 8}. For some $\eta>0$ and all large $N$, prime knots $Q$ with
+$c(Q)\le N$ and $V_Q=W$ realize at least $\eta N^2$ distinct third
+colors with $\log M(J_3(Q))\ge\eta N$, where $M$ is Mahler measure.
+\end{enumerate}
+The second family consists of nonunits. A frequency bound for ordinary
+units cannot control this count. Section~\ref{finish} gives an equivalent
+test using only the unit population. In particular, Section~\ref{probe} gives a
+simple numerical target. On the Whitehead double of the ribbon double,
+two ordinary coefficients sum to one or to at least six. A universal
+upper bound of five on units would give the color lift. Detection by
+the third color would still be needed.
+
+\hd{Scope of the index}
+The links point to \href{https://github.com/crypsis3301/Jones-Vassiliev-Polynomial/tree/\rev}{revision \texttt{441a7e3}}.
+Sections~\ref{direct}--\ref{local} index selected research claims, including
+updates outside the root README. Later proofs cite the draft inputs they use.
+I surveyed 146 TeX files and the collection guides, and checked selected proofs. The repository contains overlapping
+versions and internal checks. No independent certification of all proofs or
+claim of priority is intended.
+
+\newpage
+\section{Direct results for the original knot}\label{direct}
+The test in this section uses $V_K$ and membership in a specified class.
+Here $c$ is minimum crossing number, $g$ is Seifert genus, and $g_c$ is
+canonical genus, the minimum genus returned by Seifert's algorithm over
+diagrams. The index orders the results by their use in a proof of detection.
+
+\go{1. The double branched cover}{\src{Detection_9/jones-moment-17/curvature17.tex}{Note 17, Theorems 1, 2, 4, 6 and 7}.}
+For a knot of determinant one write
+\[
+ C(K)=\left.\frac{d^2}{d\theta^2}\log|V_K(-e^{i\theta})|\right|_{\theta=0}.
+\]
+If the double branched cover has no hyperbolic piece in its prime and
+JSJ decompositions, the draft gives $C(K)\ge48\,\Omega(K)$, with $\Omega$
+the number of nontrivial prime factors with multiplicity. This includes
+arborescent knots. The proof combines a four-point splitting identity
+$C(K)=C(K_T)+C(K_W)+2X(T)X(W)$ with the classification in Lemma 5.
+The auxiliary knots use the opposite determinant slopes. Proposition 8
+allows both signs of $C$ for arbitrary covers, so this induction needs the
+topology. For units, writing $\V$ for the sum of hyperbolic volumes,
+\[
+ \V(\Sigma_2(K))\ge0.9427\,\Omega(K),\qquad
+ \V(\Sigma_d(K))\ge (0.9427/3)d\,\Omega(K)\quad(d\ge2).
+\]
+
+\go{2. Ascending number and intervals}{\src{Novel/01-ascending-number-two/JVP_ascending_two.tex}{Combined paper, Theorem 1.1},
+\src{Detection_1/JVP_detection.tex}{Proposition A},
+\src{Detection_1/JVP_path.tex}{path and star argument},
+\src{Detection_1/JVP_containment.tex}{containment, Theorem 1}.}
+A switch is first encountered as an underpass in a based traversal. Its
+interval runs between its visits. At ascending number at most two, $V=1$
+implies $U$. Even $u_2=[z^2]V(e^z)=0$ and $V(3/5)=1$ suffice there.
+The interval test works for arbitrarily many switches if each connected
+component of the intersection graph has size at most three and no triple
+intersection. Larger stars are covered under the leaf winding restriction.
+The six orders $ABC\,\pi(A)\pi(B)\pi(C)$ remain for three simultaneous switches.
+See \src{Detection_1/JVP_three_post.tex}{short middle motions},
+\src{Detection_1/JVP_syllables.tex}{three syllables} and
+\src{Detection_1/JVP_residual.tex}{the nested residual case}.
+For the nested word $ABCCBA$, \src{Detection_1/JVP_motion.tex}{motion
+rigidity} leaves a pseudo-Anosov motion after removing the reducible
+cases. This last reduction requires all seven proper resolutions also
+to be units.
+
+\go{3. Sums and satellites}{\src{Detection_1/JVP_unity_extensions.tex}{Extensions, Theorems 1.1, 1.7, 3.1 and 4.1}.}
+Start with alternating knots, torus knots and closed three-braid knots.
+Close the class under connected sums and odd-winding satellites $P(K)$
+with both $P(U)$ and $K$ already in the class. Determinant one and $u_2=0$
+detect $U$ throughout. Separate results allow arbitrary terminal powers
+in the two-post construction and restrict the linking with an axis of
+period $p^a$ to $\pm1\bmod 2p^{a+1}$.
+
+\go{4. Braid and contact bounds}{\src{Detection_1/JVP_detection_bounds.tex}{Degree bounds, \S1},
+\src{Detection_1/JVP_four_braid.tex}{four-braid Theorem 1},
+\src{Detection_10/jones-moment-34/four.md}{Round 34, applying Rideout}.}
+A nontrivial unit must have maximum self-linking over the knot and its
+mirror at most $g_c-2$. For $T\ge0$ the maximal Thurston--Bennequin
+number, the draft gives $c(K)\ge3T+7$. The
+\src{Detection_1/JVP_Seifert_genus.tex}{ordinary genus variant} fails
+for the constant-coefficient criterion. Its full-polynomial version is
+open. The same paper proves detection for strongly quasipositive knots
+and mirrors with braid index at most five and genus at most three. On four strands the updated result leaves
+$|w|\in\{1,3\}$ and forces HOMFLY--PT polynomial one, hence $\Delta_K=1$.
+The writhe-five case of the earlier draft is excluded. Trivial HOMFLY--PT
+on four strands remains a separate problem.
+
+\newpage
+\section{Counting, finite tests and the order of the quantifiers}\label{counting}
+\go{5. The simplest counting target}{\src{Detection_5/jones-dilation.tex}{Dilation theorem},
+\src{Detection_9/jones-moment-25/all-knots.tex}{Paper VII, Theorems 1--2 and final count}.}
+Let $U_N$ count nontrivial oriented units with $c\le N$, including composites.
+A single prime exception $P$ gives distinct powers by genus additivity and
+$c(P^{\#s})\le s c(P)$. Hence
+\[
+ \text{detection}\quad\Longleftrightarrow\quad
+       \liminf_{N\to\infty} U_N/N=0 .
+\]
+For the \emph{unoriented} count $B_N$ including $U$, the dilation paper gives
+$B_{\lfloor\lambda N\rfloor}/B_N\to\lambda^q$ for $\lambda>1$, where $q$
+counts oriented nontrivial prime units. Infinite $q$ means divergence.
+Even proving $q<\infty$ would leave positive finite $q$.
+
+\go{6. Actual upper bounds}{\src{Detection_2/jones-three-skill.tex}{Span and frequencies},
+\src{Detection_3/jones-unit-counts.tex}{two-budget count},
+\src{Detection_4/04-effective.tex}{effective bound},
+\src{Detection_9/jones-moment-26/integral-factors.tex}{Paper VIII, Theorems 1--2}.}
+One diagram meeting both a crossing bound $N$ and diagram-genus bound $g'$
+is required in the early counts. For each $g'$ there is a finite witness
+bound with $\log W(g')=\tfrac52g'\log g'+O(g')$. There is no bound on the
+first failing $g'$. With crossing number alone, Paper VII gives
+$U_N/A_N\le e^{-bN}$, where $A_N$ counts determinant-one knots and
+$A_N^{1/N}\to\Lambda>1$. Paper VIII forces a linear power of $1+t^2-t^6$
+as a factor outside an exponentially small fraction, also for determinant-one
+primes. These rates allow $U_N$ of order $N$ or larger.
+
+\go{7. Rooted diagrams}{\src{Detection/05-jones-growth/JVP_growth.tex}{Draft 05, Theorem 2.1 and Corollary 2.2},
+\src{Detection/06-log-average/JVP_log_average.tex}{Draft 06},
+\src{Detection/14-asymptotics/JVP_asymptotics.tex}{Draft 14},
+\src{Detection_1/JVP_escape.tex}{Escape, \S\S10--11}.}
+If $a_n,b_n$ count rooted $n$-crossing diagrams of unknots and units,
+respectively, detection is equivalent to equality of their exponential
+growth rates, and to $\sum b_n\alpha^{-n}<\infty$ for
+$\alpha=\lim a_n^{1/n}$. The lower bound
+\src{Detection/04-shadow-count/Shadow_unknot_count.tex}{$2^{\lceil\sqrt n\rceil}$ unknot resolutions}
+on each shadow and the \src{02-shadow-bounds/JVP_shadow_bounds.tex}{sharp concentration bounds}
+leave an exponential gap. The conditioned random sums in Draft 14 use
+yet another law. Subexponential decay in the number of summands there
+is compatible with failed detection.
+
+\go{8. Equality of polynomials}{\src{Detection/01-limits/JVP_limits.tex}{Draft 01, Theorem 7.1},
+\src{Detection/02-connected-sums/JVP_sums.tex}{Draft 02, Theorem 4.1},
+\src{Detection_9/jones-moment-24/jones-jets.tex}{Paper VI, Theorem 6}.}
+The sharp cutoffs four for four-block three-braids and eight for the
+specified additive family give knot detection within those classes.
+Generally $V_K\ne1$ implies $\ord_{t=1}(V_K-1)<0.968c(K)+2$.
+A unit passes every such jet test. \src{Detection_10/jones-moment-27/simultaneous-tests.tex}{Paper IX}
+constructs exponentially many prime nonunits with linear finite-type
+agreement and near-maximal Jones span. \src{Detection_10/jones-moment-29/modular-growth.tex}{Paper X}
+separates raising prime powers from adding a new prime to a modulus.
+
+\hd{Geometric restrictions on finite tests}
+\src{Detection_1/JVP_disk.tex}{Parallel ribbon disks, Theorem 6.1}
+constructs genus-one ribbon knots with trivial Alexander polynomial
+passing fixed Taylor tests at both real points and any prescribed finite
+list of root tests on all normalized parallels simultaneously. The
+examples have nonconstant Jones polynomial. Fixing a finite list of
+roots before choosing the knot is essential.
+
+\go{9. Weighted counts}{\src{Detection_6/jones-intervals.tex}{Visibility intervals},
+\src{Detection_6/jones-covers.tex}{finite group counts},
+\src{Detection_7/jones-distribution/jones-arithmetic.tex}{phase moment},
+\src{Detection_7/jones-moment-03/transfer.tex}{Theorem 8}.}
+These recover $q$ or test its finiteness using different weights. For
+example the phase moment tends to $2^q$. The required upper bound on
+the moment does not follow from the unweighted rarity estimate.
+
+\newpage
+\section{What additional measurements and local hypotheses buy}\label{local}
+\go{10. Shadow data}{\src{Detection/15-radius/JVP_radius.tex}{Draft 15, Theorem 1.1},
+\src{Detection_1/JVP_detection_bounds.tex}{local encoding and switch layers}.}
+The labelled $u_2$ values through Hamming distance two recover signed
+interlacement data and hence $h$ by the binary reduced complex. A central
+value and all labelled single switches can agree for ranks $1$ and $49$.
+The local replacement in the second paper packages data into one new
+knot polynomial modulo five. Neither result gives those data from $V_K$.
+In \src{Detection_1/JVP_agreement.tex}{Agreement, Theorem 1.1},
+let $G(D)$ be the best agreement probability of $u_2$ modulo five with
+a single labelled unknot diagram on a uniform
+$\lfloor(n-1)/2\rfloor$-switch. The assertion $V_D=1\Rightarrow
+G(D)>3/4$ on all diagrams is equivalent to detection. The
+\src{Detection_1/JVP_Fourier.tex}{Fourier} and
+\src{Detection_1/JVP_Fourier_central.tex}{positive sum} papers
+give sufficient extra hypotheses for related correlations.
+
+\go{11. Geometric descent}{\src{Detection/09-multiple-cuts/JVP_multiple_cuts.tex}{Draft 09},
+\src{Detection/10-minimality/JVP_minimality.tex}{Draft 10},
+\src{Detection/11-terminal-tests/JVP_terminal.tex}{Draft 11},
+\src{Detection/12-switch-compression/JVP_compression.tex}{Draft 12},
+\src{Detection_10/jones-minimality-37/README.md}{Round 37}.}
+At minimum switch count among all counterexamples, an eligible cut
+and a common motion passing the monomial criterion would give descent.
+At fixed switch count $r$, order $O_r(n^{3/4})$ on boundedly many
+reference knots can evaluate specified motions. The existence of one
+successful motion remains open. At minimum \emph{crossing} count, a four-point
+cut with at least two crossings per side cannot have both model replacements
+give units. The two-by-two gluing matrix would be singular, forcing one
+tangle to have the model bracket. Two shorter closures and rational tangle
+recognition finish the argument. Some shadows lack such a cut. The two
+minimizations cannot automatically be imposed on one diagram. The note
+also forbids two disjoint disks admitting cheaper replacements preserving
+their bracket vectors up to monomials and their endpoint pairings.
+
+\go{12. Two successful fillings}{\src{Detection/13-twists-and-cuts/JVP_twists_and_cuts.tex}{Draft 13},
+\src{Detection_8/jones-moment-07/detours.tex}{Note 07, Theorem 1 and Corollary 2},
+\src{Detection_9/jones-moment-18/fillings18.tex}{Note 18}.}
+Two different unit twist parameters on one nonnugatory antiparallel disk
+would force infinitely many prime units of a common $h$ and exponentially
+many primes across ranks. A single filling is insufficient. Indeed every
+knot admits presentations with one prescribed filling and large Jones
+norm for every competing rational knot filling. A chosen presentation
+can conceal local simplifications.
+\src{Detection_10/jones-moment-32/README.md}{Round 32} makes the
+unknotting-number-one case equivalent to splitting a two-component link
+with unlink polynomial admitting a coherent band to $U$. A vanishing
+first difference on one edge does not force a mixed symbol to vanish.
+
+\go{13. Bridge spheres}{\src{Detection_10/exploration/v4/README.md}{Bridge theorem and three-bridge corollary},
+\src{Detection_10/exploration/v4/plat/README.md}{candidate column}.}
+For $b\ge2$ bridges take the two columns in the full matching space and
+the ideal $I$ of their two-row minors over $\Z[x^{\pm1}]$, $x=-A^{-2}$.
+With $D=(x+x^{-1})^2$ and bar denoting inversion, unity forces
+$\sum_{j=0}^{b-2}D^j\in I\bar I$ and finite quotient by $I$.
+Thus proportionality over $\mathbb C^*$ rules out unity. A single exceptional
+finite-field proportionality rules out the unknot, while a reciprocal pair
+at simple roots rules out unity. The proposed integral column is a formal
+solution. Braid realization is missing.
+
+\go{14. The color lift}{\src{Detection_9/jones-moment-15/satellite15.tex}{Note 15B, Theorems 2--5},
+\src{Detection_10/jones-moment-31/two-bands.tex}{Paper XII},
+\src{Detection_10/jones-moment-35/moving-colors.tex}{moving-color Corollary 2}.}
+A \emph{universal} implication $V=1\Rightarrow J_3=1$ can be applied
+again to cables of both signs to recover all odd colors, then all colors
+by cyclotomic divisibility. One knot having two colors equal to one does
+not supply the universal implication. Exact agreement at primitive
+orders $N_j$ infinitely often in dimensions $n_j\to\infty$ with
+$n_j/N_j\to0$ is equivalent to agreement of the entire sequence.
+The ordinary input supplies no such sequence of samples.
+\src{Detection_10/jones-moment-33/README.md}{Round 33}
+exhibits failures of the proposed modular substitutes for the lift.
+For the preferred $(2,1)$ cable $C_2$ and $D(K)=K\#(-K)$, the
+\src{Detection_1/JVP_disk.tex}{disk argument, Theorem 3.2} already
+has a one-coefficient test on $D(C_2(D(K)))$. Its constant Jones
+coefficient is one on a successful lift and at least 25 on a failure.
+
+\newpage
+\section{One bidegree and a lower bound on rank}\label{rank}
+\hd{Inputs}
+Use the normalized planar bicomplex of
+\src{Detection/16-planar/JVP_planar.tex}{Draft 16},
+\src{Detection/18-antisymmetrizer/JVP_A7.tex}{Draft 18, Corollary 4.5} and
+\src{Detection/19-pairings/JVP_pairings.tex}{Draft 19, Theorems 3.2, 4.1 and 5.2}.
+Its commuting differentials are $\Delta$ (horizontal) and $\delta$
+(vertical), with gradings $(p,j)$ for cohomological and half-quantum
+degree. Put $I=\operatorname{im}\delta$. The two pairing ranks have
+minimum $u=(h-1)/2$, the number of positive Bar--Natan bars. Their
+interval upper bound $U_{\rm int}$ can be large on unknots.
+\src{Detection/20-orders/JVP_orders.tex}{Draft 20, Theorem 1.1}
+gives $U_{\rm int}\ge n$ for $n$ copies of a fixed twelve-crossing
+unknot, even after optimizing over multiplicative row orders.
+
+\begin{proposition}\label{central}
+Write $K_n=K^{\#n}$ and $L_n=K_n\#\overline{K_n}$. In any normalized
+presentation of $L_n$ set
+\[
+ X_n=\dim H_\Delta^{0,0}(I),\qquad
+ B_n=\sum_{p,j}\big(\dim\Kh^{p,j}(K_n;\F)\big)^2 .
+\]
+Here $B_n$ is local to this section. If $a$ is the longest bar of $K$
+(or zero if absent), then
+\[
+ \frac{B_n-1}{2}\le X_n\le aB_n+1,\qquad
+ \lim_{n\to\infty}(1+X_n)^{1/n}=h(K)^2.
+\]
+\end{proposition}
+\begin{proof}
+By \src{Detection/17-mirror/JVP_mirror.tex}{Draft 17, Lemma 2.1 and Theorem 3.1},
+the double has $(B_n-1)/2$ torsion targets at $(0,0)$. Bar lengths
+under tensor products are inherited or are minima, hence at most $a$.
+Draft 19, Theorem 4.1 counts one class in $X_n$ from a bar
+$(p,i)\to(p+1,i+b)$ precisely if $p+1=0$ and $i<0\le i+b$.
+This includes every central target. All counted targets have
+$0\le i+b<a$, and there is at most one additional class from the free
+summand. The dimension of $\Kh^{0,j}(L_n)$ is the inner product of
+the array of dimensions for $K_n$ with its $j$-translate, at most $B_n$.
+This proves both inequalities. The array for $K_n$ has sum $h(K)^n$
+and support of size $O_K((n+1)^2)$ by tensor product. Cauchy--Schwarz
+bounds $B_n$ between $h(K)^{2n}/O_K((n+1)^2)$ and $h(K)^{2n}$.
+Taking roots finishes the proof.
+\end{proof}
+
+\hd{Consequence}
+Even $\liminf (1+X_n)^{1/n}<9$ for each unit would suffice, since
+$h$ is odd and rank one detects by
+\href{https://arxiv.org/abs/1005.4346}{Kronheimer--Mrowka} and universal
+coefficients. The same sufficient condition applies to the pivot bound
+$w_{0,0}$ of Draft 19. Section~\ref{loss} tests this bound on actual unknots.
+The Jones constraint fixes an alternating sum,
+leaving even and odd classes together. The exact exponential rate of $X_n$
+shows how much information the desired estimate must recover.
+If the rank-nine theorem in Section~\ref{small} is accepted, even
+a strict bound below $81$ on the lower exponential rate for every
+unit suffices. The loss of rate nine in Section~\ref{loss} leaves this
+relaxed threshold open.
+
+\hd{Other rank bounds}
+\src{Detection_7/jones-moment-05/pairing.tex}{Note 05, Theorem 1}
+leaves at most $((h+1)/2)^n-1$ unmatched bars for units. The paired
+bars can still contribute exponential rank. The at most sixteen marked
+fillings of \src{Detection_7/jones-moment-06/unrolling.tex}{Note 06, Theorems 10--11}
+give $h\le Z_{\rm fill}\le\max(9,(c-3)/2)h$ for their combined statistic. The missing upper estimate persists.
+
+\newpage
+\section{Small rank forces a specific fourth coefficient}\label{small}
+\hd{Status of the inputs}
+The \src{Detection_1/JVP_rank_nine.tex}{rank manuscript, Theorem 1 and
+\S\S5--7} claims $h\ge9$ for a nontrivial unit, $h\ge11$ in the
+nonfibered case and $h\ge13$ in genus one. It uses
+\href{https://arxiv.org/abs/2505.01914}{Nahm} and
+\href{https://arxiv.org/abs/2612.31249}{Wang}. The exclusion of rank
+seven uses a delicate marked chain comparison in \S3. Accepting this
+exclusion, a unit with $U_{\rm int}\le3$ or $X_1\le3$ is trivial, since
+$B_1\ge h$. The implication below only needs the support reduction
+in \S\S1, 5--7, not the marked comparison excluding rank seven.
+
+Write $R=\dim_{\F}\widehat{\mathrm{HFK}}(K;\F)$ and let
+$\nabla_K(z)=1+a_2 z^2+a_4 z^4+\cdots$. Here $a_4$ is a Conway
+coefficient. We use $\Delta_K(t)=\nabla_K(t^{1/2}-t^{-1/2})$.
+\begin{proposition}\label{arithmetic}
+Assume the cited Floer support reduction. A nontrivial unit with $R\le9$
+satisfies, for odd $3\le A\le B$,
+\[
+ 2g-1=AB,\qquad
+ |a_4|=\frac{A(A^2-1)B(B^2-1)}{24}\in24\Z_{>0}.
+\]
+Thus on the class $R\le9$ the exclusion of these values, in particular
+$a_4=0$, suffices for ordinary detection. The same holds when $h\le10$
+by $R\le h$ and parity.
+\end{proposition}
+\begin{proof}
+Jones unity gives $a_2=0$. Write $b=g-1$. The nonfibered and genus-one
+reductions in the rank paper rule out those cases at $R\le9$.
+For clarity, the remaining support calculation uses only $R\le9$.
+There are at most four generators in positive Alexander degrees. Degree
+$g$ has rank one and $b$ has positive rank. Their two degrees alone
+cannot solve the signed second-moment equation, since $g^2/b^2$
+cannot be an integer at most three. With three positive generators
+the three distinct squares satisfy $g^2=b^2+n^2$. Set $k=0$.
+With four generators the central rank is one. If a rank-two degree
+occurs, its coefficient cannot vanish. Normalization at one forces
+the two singleton signs to agree and oppose the double sign.
+This requires $2n^2=g^2+b^2$ or $n^2=2b^2-g^2=(g-2)^2-2$,
+impossible by size or modulo four. With four distinct degrees the
+only possible pairing of squares gives $g^2+k^2=b^2+n^2$,
+where $0<k<n<b$. In each case $A=n-k,B=n+k$ are odd,
+and $A=1$ would give $n=g$.
+
+The absolute fourth Taylor coefficient of $\Delta_K(e^z)$ equals
+$|a_4|$, since $a_2=0$. Symmetry of the Alexander coefficients gives
+\[
+ |a_4|=\frac{g^4+k^4-b^4-n^4}{12}
+       =\frac{(2g-1)(b^2-k^2)}6 .
+\]
+Now $4(b^2-k^2)=(A^2-1)(B^2-1)$. Each product of three consecutive
+integers centered on an odd integer is divisible by $24$.
+\end{proof}
+\noindent
+By \src{Detection_1/JVP_unity_extensions.tex}{the fourth-order formula},
+$[z^4](J_j(K;e^z)-1)=-(j^2-1)(j^2-4)a_4$. Every $j\ge3$ therefore
+differs at order four in this residual class. In particular
+$[z^4](J_3(K;e^z)-1)$ is a nonzero multiple of $960$.
+
+\hd{A joint restriction with the clasp test}
+For this same small-rank class Proposition~\ref{two} below forces
+$Z\ge7$. If $J_3$ has span at most $22$, then in fact $Z\ge277$.
+By \src{Detection_1/JVP_ribbon.tex}{Ribbon doubles, \S3}, the only
+surviving case has span $20$ and
+\[
+ J_3=1-e t^a(1-t)(1-t^2)(1-t^4)(1-t^{10})(1+t^3),
+ \quad e=a_4/4,\quad a\in\{-18,-14,-10,-6,-2\}.
+\]
+Multiplying by $1-t^3$ changes the last factor to $1-t^6$.
+The resulting product of five binomials has squared coefficient norm
+$16$. The inner products of its five shifts with $1-t^3$ in the order
+listed are $-2,1,0,1,-2$. Thus $Z\ge1+8e^2-2|e|$, and $|e|\ge6$.
+This calculation imposes no upper bound on the span.
+
+
+\newpage
+\section{Many alternating companions at fixed braid index}\label{braids}
+We adapt the partially commutative word count used by
+\href{https://doi.org/10.1090/spmj/1844}{Alekseev, Vershik and Malyutin}.
+The additional requirements here are a fixed bridge bound, recognition
+after passing to knot types and linear volume.
+
+\begin{lemma}\label{many}
+Fix even $m\ge4$, and put
+\[
+ \lambda_m=4\cos^2\!\frac{\pi}{m+1},\qquad d_m=7(m-1)+\binom m2 .
+\]
+For large $n$ there are at least $\lambda_m^{n-o(n)}$ distinct prime
+hyperbolic alternating knots, even identifying mirrors and reversals,
+with bridge number at most $m$. They have alternating diagrams of
+$n$ to $n+d_m$ crossings with at least $n/100$ twist regions.
+\end{lemma}
+\begin{proof}[Proof, first part]
+Take words in the alternating braid letters
+$x_i=\sigma_i^{(-1)^{i-1}}$, $1\le i<m$. A trace identifies just
+interchanges of letters with $|i-j|\ge2$. Projections on adjacent
+letter pairs determine a trace. Indeed the first letter of one word
+can move to the front of the other, since no neighbor precedes its
+first occurrence. Cancel it and proceed by induction. This also
+gives cancellation of a specified suffix.
+
+The trace counts have generating function
+\[
+ \left(\sum_{k=0}^{m/2}(-1)^k\binom{m-k}{k}t^k\right)^{-1}
+ =\prod_{j=1}^{m/2}\left(1-4t\cos^2\!\frac{j\pi}{m+1}\right)^{-1}.
+\]
+For the first equality with the counting series, use inclusion and
+exclusion on possible initial letters. They commute pairwise and
+each prescribed commuting set can be removed, leaving an arbitrary
+trace. There are $\binom{m-k}k$ sets of size $k$. The denominator is
+$\det(1-\sqrt t\,A)$ for the path adjacency matrix on $m$ vertices,
+by the matching expansion. Sine eigenvectors give the product.
+In particular there are at least $\lambda_m^n$ traces of length $n$.
+
+Append seven rounds, each consisting of all odd indices and then all
+even indices. Append at most $\binom m2$ more letters to make the
+permutation an $m$-cycle, using adjacent swaps. The closure is one knot
+and has bridge number at most $m$. Over and under alternate since the
+parity of a strand's position changes exactly at its crossings.
+
+\hd{The Tait graph}
+In the annular projection shade radial gaps $0,2,\ldots,m$ black.
+The two extreme gaps give hubs. Each internal even gap gives a cycle
+of regions, called a rim. A letter of even index cuts that gap and
+gives one edge on the rim. Each odd letter joins neighboring layers
+by a spoke. Merge parallel spokes and suppress rim vertices without
+spokes. In this simple core each rim has at least six distinct vertices
+with spokes in both directions, from the intervals between consecutive
+complete rounds. Across each interface there are at least six such
+connections with disjoint endpoints except at a hub.
+
+Deleting two vertices in different layers leaves every surviving layer
+connected and every necessary interface joined. Deleting two on one
+rim leaves a vertex joining the two sides. Each remaining segment of
+that rim has a spoke to at least one side. Thus the core is 3-connected.
+Subdividing rim edges and duplicating spokes preserves 2-connectivity
+and gives no loops or bridges. The alternating diagram is reduced and
+prime by the Tait graph criterion. Its core excludes the standard
+two-strand case. The alternating knot theorems of Menasco give
+primeness and hyperbolicity.
+\renewcommand{\qedsymbol}{}\end{proof}
+
+\newpage
+\section*{Proof of Lemma~\ref{many}, continued}
+\hd{How many traces can give the same knot}
+By flyping, the cycle matroid of a reduced alternating presentation
+of a fixed knot is determined up to duality. See also
+\href{https://arxiv.org/pdf/1103.0487}{Greene, Theorem 1.2 and the discussion of 2-isomorphism}.
+Allowing mirrors costs at most another constant. In our graphs the
+two-element circuits identify exactly the parallel families. After
+their simplification, two-element cocircuits identify the nontrivial
+series classes, precisely the subdivided rim edges. Indeed the core is
+simple and 3-connected, hence has no edge cut of size one or two.
+Removing one edge on each of two different subdivided paths cannot
+disconnect the graph. Retain the sizes and the kind of each class
+on the corresponding edge of the recovered core.
+
+The core matroid determines the graph with these decorations. Its
+vertex stars are exactly the bonds whose deletion leaves a connected
+cycle matroid. Deleting a vertex leaves a 2-connected graph, whereas a
+nonstar bond separates two sides each containing edges. This recognizes
+the endpoints of every edge. By
+\href{https://arxiv.org/abs/2109.04085}{Whitney's embedding theorem}
+the spherical embedding is unique up to reflection. Subdivisions are
+forced. Parallel copies occupy consecutive positions bounding empty
+bigons, since removing their two endpoints leaves the rest of the core
+connected, and the multiplied edges themselves were not subdivided.
+Thus the medial construction recovers the projection up to a bounded
+number of choices.
+
+Orient the knot and smooth its crossings coherently. There are $m$
+Seifert circles, the positions of the braid. Label them and choose a cut
+point between consecutive crossing sites on each. There are at most
+$2m!(2(n+d_m))^m$ choices. For the correct choices the ordered sites on
+circle $i$, $2\le i\le m-1$, give exactly the projection onto
+$x_{i-1},x_i$ by reading the label of the other incident circle.
+Guess the bounded suffix and cancel it in these projections. This
+recovers the original trace with only polynomial ambiguity for fixed $m$.
+
+\hd{Discarding diagrams with few twists}
+A twist region is a maximal bigon chain or an isolated crossing. Shrink
+each of $j$ regions to a vertex. The remaining plane map has $e=2j$
+edges. There are at most $\operatorname{poly}(e)16^e$ connected plane
+maps with $e$ edges. To see this, choose a spanning tree with $u$ edges,
+encode its plane contour in at most $4^u$ ways, interleave the other
+edge ends in at most $2^{2e}$ ways and pair these ends without crossings
+in at most $4^{e-u}$ ways in the complementary disk. A contour start,
+a root and the choice of $u$ cost polynomial factors.
+
+At each vertex allow up to sixteen choices of attachment and crossing
+sign for the twist, in addition to its length. Positive lengths summing
+to at most $n+d_m$ give $\binom{n+d_m}j$ choices. Hence the number with
+at most $n/100$ twists is bounded by
+\[
+ \operatorname{poly}_m(n)\sum_{1\le j\le n/100}4096^j\binom{n+d_m}j
+ \le \exp((0.14+o(1))n).
+\]
+Here $0.01\log4096-0.01\log0.01-0.99\log0.99<0.14$.
+Since $\lambda_m\ge\lambda_4>2.6$, discarding this many knot types
+preserves the asserted lower rate.\hfill$\square$
+
+\hd{Volume}
+By \href{https://arxiv.org/pdf/math/0012185}{Lackenby, Theorem 1},
+each surviving exterior has volume at least
+$v_3(n/100-2)/2$, where $v_3>1$ is the volume of the regular ideal
+tetrahedron. We need only this lower bound, which holds without a
+twist-reduced hypothesis.
+
+
+\newpage
+\section{A stronger consequence of a trivial third color}
+Let $\Sigma_d(P)$ be the cyclic $d$-fold cover branched along $P$.
+As in Section~\ref{direct}, $\V$ is simplicial volume multiplied by
+$v_3$, so hyperbolic pieces contribute their ordinary volumes.
+
+\begin{theorem}\label{ribbons}
+Suppose some $K\ne U$ satisfies $J_3(K)=1$. For every
+$0<\epsilon<1/2$ there are constants $b_0,u_0$ such that for all
+sufficiently large $N$ at least $2^{(1/2-\epsilon)N}$ distinct prime
+ribbon units $P$, even identifying mirrors and reversals, satisfy
+\[
+ \begin{gathered}
+ c(P)\le N,\quad g(P)=1,\quad \Delta_P=1,\quad
+ b(P)\le b_0,\quad u(P)\le u_0,\\
+ \V(\Sigma_d(P))\ge dN/1000\qquad\text{for every integer }d\ge2.
+ \end{gathered}
+\]
+If all colors of $K$ are one, the counted knots can all be required to
+have every color one.
+\end{theorem}
+\begin{proof}
+Use \src{Detection_9/jones-moment-15/satellite15.tex}{Note 15B, Lemma 1
+and Theorems 2 and 4}. Attach two zero-framed knotted strips on opposite
+sides of a square disk, with alternating attachment sites. Denote the
+boundary by $B(L,H)$ when the strips are tied into $L,H$. Then
+\[
+ 1-V_{B(L,H)}
+ =\frac{t+1+t^{-1}}{t+2+t^{-1}}\,(J_3(L)-1)(J_3(H)-1).
+\]
+Take $L=K\#(-K)$, with $-K$ the reversed mirror. This is a nontrivial
+ribbon knot with $J_3(L)=1$. For every nontrivial $H$ the cited results
+give the stated primeness, ribbon, genus and Alexander properties, and
+$u(P)\le8u(K)$, $b(P)\le2b(H)+O_L(1)$. They also give the assertion
+about all colors by the identity action on each tensor square.
+
+Fix even $m$ and take the knots of Lemma~\ref{many}. Retain a class of
+common diagram writhe, losing at most a factor $2(n+d_m)+1$. For each
+unordered pair of distinct representatives $A,B$, in a chosen order, use
+$H=A\#(-B)$. Unique prime factorization distinguishes the pairs even
+after forgetting orientations and mirrors. The diagram has zero writhe
+and at most $2(n+d_m)$ crossings. Thus $b(H)\le2m-1$ and the two
+blackboard parallels give $c(P)\le8n+C_{K,m}$ without a framing cost.
+
+The fixed pattern has wrapping two. By the
+\src{Detection_6/jones-trial-16/satellite.md}{bounded multiplicity lemma,
+Trial 16, \S1}, at most a constant number of companions give one output.
+Indeed along the fixed path of the
+\href{https://arxiv.org/pdf/math/0506523}{Budney companionship tree}
+one cancels the fixed children at each cabling or hyperbolic node and
+the fixed summands at each composing node, allowing two orientations
+per step. Hence there are at least $\lambda_m^{2n-o(n)}$ outputs.
+
+Finally the winding is zero, so the cover contains $d$ copies of the
+companion exterior. Their boundary tori are incompressible. On the
+pattern side a compression would give an equivariant disk by the
+\href{https://mat.uab.cat/~porti/main.pdf}{equivariant loop theorem, 3.19}.
+The boundary components are freely permuted, so the translates are
+disjoint. The disk misses the fixed set and projects to a meridian disk
+missing the pattern, contrary to wrapping two. See
+\src{Detection_9/jones-moment-25/all-knots.tex}{Paper VII, Persistence in the row}.
+By additivity along incompressible tori the two hyperbolic summands in
+each copy contribute together at least $v_3(n/100-2)$.
+
+Now set $n=\lfloor(N-C_{K,m})/8\rfloor$. The volume bound follows for
+large $N$. The lower base-two rate is $(\log_2\lambda_m)/4$, tending
+to $1/2$. Choose $m$ first to give a strict margin over $1/2-\epsilon$.
+\end{proof}
+\noindent
+The construction strengthens the exponent $1/4$ of Note 15B.
+It supplies satellites with hyperbolic pieces in their covers.
+Their geometry is consistent with the exclusions in Section~\ref{direct}.
+
+
+
+\newpage
+\section{Two ordinary coefficients on a single clasp}\label{probe}
+This is a variant of the cable argument in
+\src{Detection_1/JVP_ribbon.tex}{Ribbon doubles, \S4}, using the
+\src{Detection_10/jones-moment-31/two-bands.tex}{clasp formula of Paper XII}.
+The change of pattern puts the observation on a knot of unknotting
+number one whenever the input is nontrivial.
+
+Write $D(K)=K\#(-K)$ with $-K$ the reversed mirror. Use the untwisted
+Whitehead double $\mathcal W$ with the clasp for which the full twist
+acts by $t^{-2}$ on the three-dimensional summand in Paper XII. Define
+\[
+ Z(K)=[t^0]V_{\mathcal W(D(K))}+[t^1]V_{\mathcal W(D(K))}.
+\]
+If the opposite convention for the Jones variable is used, replace
+$t^1$ by $t^{-1}$ in the extraction.
+\begin{proposition}\label{two}
+For any knot $K$, write $J=J_3(K)=\sum_j c_j t^j$. Then
+\[
+ \boxed{\displaystyle Z(K)=\frac12\sum_{j\in\Z}(c_j-c_{j-3})^2.}
+\]
+For any knot $Z(K)\ge M(J)^2/2$. On an ordinary unit,
+\[
+ J=1\ \Longrightarrow\ Z=1,\qquad J\ne1\ \Longrightarrow\ Z\ge 6.
+\]
+If $a_4(K)\ne0$ on a unit, then $Z\ge7$.
+\end{proposition}
+\begin{proof}
+Write $f^*(t)=f(t^{-1})$, $d=t+1+t^{-1}$ and
+$R=V_{\mathcal W(D(K))}-1=\sum r_jt^j$. The clasp formula gives
+\[
+ R=\frac{(t-1)d}{t(1+t)}(JJ^*-1),\qquad R^*=-t^2R .
+\]
+Multiply by $(1-t^2)d=t^{-1}+1-t^2-t^3$. On the left the constant
+term is $r_1+r_0-r_{-2}-r_{-3}=2(Z-1)$. On the right the multiplier
+of $JJ^*-1$ is $(2-t-t^{-1})d^2=(1-t^3)(1-t^{-3})$. Taking constant
+terms gives the identity. The norm of $(1-t^3)J$ in $L^2$ of probability
+Haar measure dominates its Mahler measure, which equals $M(J)$.
+
+Here is a useful integral estimate. Suppose $G$ is an integral Laurent
+polynomial differing from $t^a$ but agreeing at $t=e^z$ through order $r$
+for $r\ge1$. Then $\|G\|_2^2\ge2r+1$. Indeed, otherwise
+$\|G\|_1\le\|G\|_2^2\le2r$. The positive coefficient mass exceeds the
+negative mass by one, so it is at most $r$. List the indices of positive coefficients
+with multiplicity. Do the same for
+negative coefficients, with absolute multiplicity, adjoining $a$ to this
+second list. The lists have equal sizes and equal first $r$ power sums.
+Newton's identities force equality, a contradiction. The argument
+also covers a negative target monomial by negation.
+
+Write $F=(1-t^3)J$, $E=F-(1-t^3)$. On a unit $E(e^z)=O(z^5)$ and
+by \src{Detection_1/JVP_ribbon.tex}{Ribbon doubles, \S3, the two real points},
+\[
+ E(-e^z)=-240a_4z^4+O(z^5).
+\]
+The even and odd parts of $F$ therefore agree through order three
+with $1$ and $-t^3$ respectively. If both parts differ, the squared
+norm is at least $7+7$, and both must differ if $a_4\ne0$ by taking
+half the sum and difference of these expansions. If just one differs,
+$a_4=0$, so $J(e^z)-1=O(z^5)$ and $E(e^z)=O(z^6)$. The changed
+part agrees through order five and the squared norm is at least
+$11+1$. Since $2Z=\|F\|_2^2$ this proves the bounds.
+\end{proof}
+
+\hd{Which knot is measured}
+For $K\ne U$ the clasp switch unknots the probe, whose nontriviality
+follows from the wrapping-two argument in Paper XII. Its surface gives
+genus one and hence primeness, with Alexander polynomial one. It is
+ribbon by the parallel-disk proof of Note 15B, Lemma 1, since $D(K)$
+is ribbon and the extra full twist lies in the joining band. The
+original identity $V_K=1$ does not determine the two measured
+coefficients by any implication established here.
+
+\newpage
+\section{What still needs proving}\label{finish}
+There is an exact two-part test involving only populations of ordinary
+units. Its two parts use different counting conventions.
+
+\hd{A small-value event for diagrams}
+Choose a rooted $n$-crossing diagram uniformly among units, allowing curls
+and composites. A root is a directed edge on the oriented sphere. Write
+$Z(K)$ as in Proposition~\ref{two}. Consider
+\begin{equation}\tag{M}
+ \Pr\{\log Z(K)\le\eta_n n\}\ge\exp(-\eta_n n)
+ \quad\text{for infinitely many $n$, for some $\eta_n\downarrow0$}.
+\end{equation}
+\hd{An upper bound for knot types}
+For fixed $b$ let $p_b(N)$ count the prime ribbon units with all the
+geometric constraints in Theorem~\ref{ribbons}, taking $b_0=b$ and
+$u_0=8$. Count knot types up to mirror and reversal. Consider
+\begin{equation}\tag{R}
+ \sup_{b\ge1}\ \liminf_{N\to\infty}
+      \frac{\log_2(1+p_b(N))}{N}<\frac12 .
+\end{equation}
+The strict margin must be uniform in $b$. The crossing threshold can
+depend on $b$. Only the unknotting bound is fixed in advance.
+
+\begin{corollary}
+Ordinary Jones detection is equivalent to the conjunction of (M) and (R).
+\end{corollary}
+\begin{proof}
+Detection gives both conditions immediately. We first prove that (M)
+forces the universal implication $V=1\Rightarrow J_3=1$.
+
+Otherwise take a smallest unit diagram with $J_3\ne1$. Its interlacement
+is connected, since a paired proper gap gives a connected sum of smaller
+units, one still failing the implication. Its $m_3=\log M(J_3)$ is strictly positive
+by \src{Detection_9/jones-moment-15/satellite15.tex}{Note 15B, Theorem 5}.
+Indeed integrality and measure one force all nonzero roots $\alpha$ onto
+the unit circle. Each contributes $1/|1-\alpha|^2$ to the second
+logarithmic derivative in $z$ at $t=e^z=1$, incompatible with
+$J_3(e^z)=1+O(z^4)$. A monomial is fixed by the same expansion.
+
+Apply the marking proof of \src{Detection_1/JVP_escape.tex}{Escape,
+\S10} to this one rooted block of size $s$. To spell out the specialization,
+write $B(z)=\sum b_nz^n$ for the unit series and $\rho$ for its radius.
+Marking disjoint occurrences gives $L^{-1}B(z/L^2)$ with
+$L=1-(v-1)z^s$, since deleting marked copies leaves $2\ell+1$ gaps at
+size $\ell$. Connected interlacement precludes overlaps. The radius
+near $v=1$ solves $r/L(r)^2=\rho$. Supermultiplicativity gives
+$b_n^{1/n}\to1/\rho$, so the exponential moment rate at $v=e^t$ is
+$2\rho^st+O(t^2)$ in the limsup. Small negative $t$ bounds the chance
+of fewer than $\rho^s n$ copies by $e^{-\gamma n}$ for some $\gamma>0$.
+The logarithmic measure adds on summands and is nonnegative on each.
+Since $\log Z\ge 2m_3-\log 2$, this contradicts (M).
+
+Now any nontrivial unit $K$ has $J_3(K)=1$. Its untwisted Whitehead
+double $T$ is a nontrivial unit with $u(T)=1$ by
+\src{Detection_10/jones-moment-31/two-bands.tex}{Paper XII, the clasp formula}.
+Apply the universal implication a second time to get $J_3(T)=1$.
+Theorem~\ref{ribbons} with input $T$ gives $u_0=8$ for every $\epsilon$,
+contradicting (R).
+\end{proof}
+
+
+\hd{Why these estimates are missing}
+\src{Detection_10/jones-moment-30/third-color.tex}{Paper XI, Theorem 1}
+refutes a measure bound by fixed powers of the ordinary coefficient
+mass on unrestricted knots. Its examples are nonunits. It supplies
+neither (M) nor a counterexample to (M). In (R) the required upper
+bound concerns absolute counts. The exponential rarity in Paper VII
+is relative to an exponentially growing denominator. No rate estimate
+there gives the uniform margin in (R).
+\newpage
+\section{Exponential loss at a single bidegree}\label{loss}
+
+The pivot bound for Proposition~\ref{central} can grow exponentially on
+genuine unknots. Here is a consequence of the block calculations in
+\src{Detection/19-pairings/JVP_pairings.tex}{Draft 19, \S\S5--6} and
+\src{Detection/20-orders/JVP_orders.tex}{Draft 20, \S\S2--4}.
+Let $D$ be the twelve-crossing unknot of Draft 20. Use the mirror $D^*$
+with checkerboard colors exchanged. Take one-vertex unions realizing
+$E_n=(D\# D^*)^{\#n}$. Both signs form spanning trees in each block,
+also after duality. Thus the presentations are normalized. Write
+\[
+ C_m=\sum_{r+s+t=m}\binom m{r,s,t}^{\!2}
+ \ \ge\ 9^m/\binom{m+2}{2}
+\]
+by Cauchy--Schwarz. Use the endpoint and step capacities $l_{p,j},w_{p,j}$
+of Draft 19, computed from leading monomials of the horizontal complexes
+$L$ and $I=\operatorname{im}\delta$, respectively. Each capacity is the
+minimum of the resulting homology dimensions over the specified orders
+and over the primal and transposed descriptions.
+
+Here $L$ is the full horizontal complex. In the notation of Draft 19,
+$c$ now denotes the degree of its distinguished vertical class, and
+$f$ denotes the free Bar--Natan degree. A bar $(p,i,a)$ goes from
+$(p,i)$ to $(p+1,i+a)$ and uses the steps $(p+1,j)$ for $i<j\le i+a$.
+The interval bound maximizes the number of bars within the endpoint
+and step capacities, reserving the free class and its steps and
+imposing the Jones Euler identity.
+A leading monomial is the largest monomial with nonzero coefficient.
+At each vertex keep the lines indexed by possible leading monomials.
+The horizontal deletion maps project variables to zero and therefore
+preserve each retained label or kill it. This is the associated graded
+complex whose homology defines the bound.
+
+\begin{proposition}\label{lossprop}
+For all multiplicative orders, $l_{0,0}(E_n)\ge C_n$.
+For the step capacities suppose that one first compares total degree in
+one block, with larger degree leading, then refines by a multiplicative
+order. The block and orders may vary with the degree and side.
+For $n\ge2$,
+\[
+ w_{0,0},w_{1,0}\ge C_{n-2},\qquad
+ U_{\rm int}(E_n)\ge2C_{n-2},
+\]
+even with the true free degree fixed. Yet $X_n=0$ on these presentations.
+\end{proposition}
+
+\begin{proof}[Proof of the endpoint estimate]
+Draft 20 gives classes at $(0,0),(0,-1),(-1,-1)$ for $D$ in the
+homology of the associated graded of $L$ on either side. In the dual
+graph the same signed edges are used, exchanging primal and dual incidence
+variables. The product matrix transposes, and complementing the negative
+mask takes $(p,j)$ to $(-p,-j)$ for $L$. Thus $D^*$ supplies the negatives.
+Under any multiplicative order, products of local echelon bases have
+distinct product pivots. Their associated graded horizontal complexes
+tensor, since each deletion acts in a single block. Equal multiplicities
+of the three choices on the two sides yield $C_n$ classes at $(0,0)$.
+Using one pair separately gives $l_{p,j}\ge C_{n-1}$ at $(0,0),(1,0)$,
+$(0,-1),(-1,-1)$.
+\end{proof}
+
+\hd{Size of the error}
+For $n=2,3,4,5,6$ the lower bounds for $U_{\rm int}$ here are
+$2,6,30,186,1278$. These lower bounds grow at exponential rate nine. The restriction
+on the first comparison is used only in the next part. This calculation
+does not exclude all possible orders, nor does it preclude a useful
+upper bound on specially chosen diagrams.
+
+\newpage
+\begin{proof}[Proof of the step and interval estimates]
+Write $Z=\ker\delta$ in this proof. Split off the first compared block,
+using a subscript $1$ for it and primes for the remaining blocks.
+In the next calculation all spaces denote their associated graded
+spaces for the induced monomial filtrations. The image calculation in
+Draft 19, \S6 gives
+\[
+ I_{\rm tot}=I_1\otimes L'+Z_1\otimes I'.
+\]
+Indeed, before refining by monomials, split the first vertical complex
+into pairs and homology. The image of the source of a pair tensored with
+any vector leads at the target tensored with that vector. An unpaired
+vector contributes the image on the remaining factors. Refinement uses
+echelon bases adapted to the nested spaces $I\subset Z\subset L$ and
+multiplicativity. Thus there is a short exact sequence of horizontal
+complexes
+\[
+ 0\to I_1\otimes L'\to I_{\rm tot}\to
+ (Z_1/I_1)\otimes I'\to0 .
+\]
+Its connecting map on homology is $\partial\otimes q$, where $\partial$
+comes from $I_1\subset Z_1$ and $q$ is induced by $I'\subset L'$.
+This follows by lifting a cycle in the first factor and leaving the
+second cycle fixed.
+
+At bidegrees $a,b$ in the respective factors let $d=\dim H(L')_b$
+and $t=\rk q_b$. The cokernel entering $(a,b)$ and the kernel leaving
+it contribute at least
+\[
+ (d-t)\dim H(I_1)_a+t\dim H(Z_1)_a
+\]
+to $\dim H(I_{\rm tot})_{a+b}$, by exactness for the first factor.
+Both local dimensions are at least one for $a=(0,0)$ on $D$ and
+$a=(1,1)$ on $D^*$. Indeed this holds before filtration by the step
+formula of Draft 19, Theorem 4.1 with $c=-3,3$ respectively,
+and the exact sequence $0\to Z_1\to L_1\to I_1[1,1]\to0$, where
+the last term in degree $(p,j)$ means $(I_1)_{p+1,j+1}$.
+The actual horizontal homology of $L_1$ is a single central class. On $D$ that class maps to zero
+in $H(I_1)_{1,1}$, giving a lift to $H(Z_1)_{0,0}$. On $D^*$ the
+class in $H(I_1)_{1,2}$ injects into $H(Z_1)_{1,1}$ by exactness.
+Passing to associated graded spaces preserves these lower bounds.
+
+For $I$ the transposed coordinates are $(1-p,1-j)$ by total degree
+$m+1$ in Draft 19. Thus the two requested bidegrees on the two sides
+give the four corners of $[0,1]^2$. Subtract $a$ from any corner.
+The resulting $b$ can be supplied by the unused partner of the first
+block and at most one additional pair, using the three choices above.
+The remaining $n-2$ pairs supply at least $C_{n-2}$ classes.
+Finally $c=f=0$ on $E_n$, so there are no free steps and $X_n=0$.
+Reserve one free endpoint at $(0,0)$, then take $C_{n-2}$ copies each
+of the bars $(-1,-1,1)$ and $(0,-1,1)$. The capacities suffice since
+$C_{n-1}>C_{n-2}$, and their Euler terms cancel in pairs.
+\end{proof}
+
+\hd{Verification and scope}
+I ran 17 selected repository checks with their default workloads.
+They covered Drafts 08 and 17--20, the rank, unity and four-braid
+scripts, both curvature checks, Papers VII--VIII, the writhe-five
+and moving-color checks, and the two bridge calculations. All exited
+successfully. The accompanying Python program separately checks the
+block multiplicities through $n=12$, the two signed support patterns
+through genus 160, the clasp algebra on 243 formal inputs and the
+construction of 8,668 traces at widths $4,6,8,10$. It uses only the
+standard library. The trace tests check permutations, alternation,
+counts and core connectivity. They do not certify knot equivalence
+or the asymptotic estimates.
+
+\hd{Assessment}
+I would first try to bound $Z$ on exact units using the interaction
+between the two parallel strands in the clasp construction. A bound
+of five suffices. The two measured coefficients belong to a specified
+satellite. The disk and switch arguments do not yet bound them from
+the input polynomial. The separate estimate (R) would still be
+needed on the counting route.
+\end{document}
