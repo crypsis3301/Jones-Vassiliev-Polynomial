@@ -1,0 +1,1091 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[top=25mm,bottom=24mm,left=25mm,right=25mm,headheight=15pt,headsep=9mm,footskip=12mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,amssymb,mathpazo,microtype,fancyhdr,titlesec,booktabs,xcolor,tikz}
+\usepackage[colorlinks=true]{hyperref}
+\definecolor{ink}{HTML}{152E41}
+\definecolor{sea}{HTML}{00665B}
+\definecolor{mist}{HTML}{E5F2ED}
+\definecolor{slate}{HTML}{486276}
+\definecolor{rust}{HTML}{AA4B2D}
+\hypersetup{linkcolor=sea,urlcolor=sea,citecolor=sea,pdftitle={Splitting the Jones polynomial at the determinant},pdfsubject={Determinant-one knots and four-point cuts}}
+\newcommand{\tagline}[1]{\textsf{\footnotesize\bfseries\color{sea}#1}}
+\newcommand{\lead}[1]{\par\medskip\noindent\textbf{\color{sea}#1}\enspace}
+\newcommand{\panel}[1]{\par\smallskip\noindent\begingroup\setlength{\fboxsep}{9pt}\colorbox{mist}{\parbox{\dimexpr\linewidth-18pt\relax}{#1}}\endgroup\par\smallskip}
+\newcommand{\UU}{\mathcal U}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\repo}[2]{\href{https://github.com/crypsis3301/Jones-Vassiliev-Polynomial/blob/9886e08473f894aaa4a4941c458e15037a510631/#1}{#2}}
+\newtheoremstyle{main}{7pt}{6pt}{\itshape}{}{\color{sea}\bfseries}{.}{.5em}{}
+\theoremstyle{main}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\titleformat{\section}{\Large\bfseries\color{ink}}{\color{sea}\thesection}{.6em}{}
+\titlespacing*{\section}{0pt}{15pt plus 3pt minus 2pt}{8pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\tagline{JONES POLYNOMIALS}}\fancyhead[R]{\small\sffamily\color{slate}Four-point cuts}
+\fancyfoot[L]{\footnotesize\sffamily\color{slate}Research draft\quad/\quad Note 17}
+\fancyfoot[R]{\bfseries\color{sea}\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\setlength{\parindent}{1.2em}
+\setlength{\emergencystretch}{1.5em}
+\setlength{\abovedisplayskip}{7pt}
+\setlength{\belowdisplayskip}{7pt}
+\linespread{1.27}
+\setlength{\parskip}{2pt}
+\raggedbottom
+\begin{document}\color{ink}
+\newcommand{\np}{\newpage\section}
+\newcommand{\arx}[2]{\href{https://arxiv.org/pdf/#1}{#2}}
+
+\newcommand{\dd}{\mathrm d}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\Ck}{\mathcal C}
+\newcommand{\Det}{\operatorname{det}}
+\newcommand{\Rea}{\operatorname{Re}}
+\noindent\tagline{RESEARCH NOTE \quad 17 \qquad KNOTS IN THE THREE-SPHERE}
+
+\medskip
+\noindent{\LARGE\bfseries Splitting the Jones polynomial\\[3pt] at the determinant\par}
+
+\medskip
+\noindent Call a knot $K$ a \emph{unit} if $V_K=1$ as a Laurent polynomial.
+Cut any knot of determinant one along a sphere meeting it
+in four points. How should we close the two pieces? At $t=-1$ each
+piece looks like a rational tangle. Use that rational tangle to close
+the \emph{other} piece. Both new knots again have determinant one.
+
+For the ordinary Jones polynomial, normalized by $V_U=1$, put
+\[
+ \Ck(K)=\left.\frac{\dd^2}{\dd\theta^2}
+       \log|V_K(-e^{\ii\theta})|\right|_{\theta=0}.
+\]
+The modulus removes framing phases. For determinant one, $\Ck$ is
+also the coefficient of $\theta^2$ in $|V_K(-e^{\ii\theta})|^2$.
+We call it the curvature at the determinant.
+
+\panel{For \textbf{every} such cut, with pieces $T,W$ and new knots
+$K_T,K_W$, we obtain
+\[
+ \Ck(K)=\Ck(K_T)+\Ck(K_W)+2X(T)X(W).
+\]
+The integer $X$ is determined by one piece alone. If $V_K=1$ and
+both integers are positive, at least one new knot must have
+\emph{negative} curvature.}
+
+The sign has force because it persists when pieces are assembled.
+For example, stacking rational tangles of denominators 2 and 3 in
+the convention of Section~\ref{trees} gives $X=12$. Gluing two
+such stacks contributes $288$ before we count either cap.
+
+\begin{theorem}\label{arb}
+Every nontrivial arborescent knot of determinant one has
+$\Ck\ge48$. The constant is sharp. In particular the Jones
+polynomial detects the unknot among arborescent knots.
+\end{theorem}
+
+The global consequence concerns cyclic branched covers. If $V_K=1$, each nontrivial
+prime factor has a hyperbolic piece in its double branched cover
+(Theorem~\ref{main}). In every degree $n\ge2$ the total volume
+of the hyperbolic pieces is at least $0.9427\,n/3$ per prime
+factor, with multiplicity (Theorem~\ref{allvol}). We do not
+settle detection for unrestricted knots.
+
+\np{Choosing the two closures}
+Use the reduced bracket, with one circle worth $1$ and every
+additional circle worth $d$. Near the determinant set
+\[
+ \begin{gathered}
+ x=e^{\ii\theta},\qquad t=A^{-4}=-x,\qquad A^2=-\ii e^{-\ii\theta/2},\\
+ d=-A^2-A^{-2}=2\sin(\theta/2),\qquad s=d^2,\qquad v=1-s .
+ \end{gathered}
+\]
+Writhe normalization is a phase, so the modulus on a knot equals $|V_K(t)|$. Write the bracket of
+a two-string tangle as $aI+bE$ in the vertical through and
+cup-cap matchings. Stacking has identity $I$ and $E^2=dE$.
+The vertical trace closes with $I$. Gluing in compatible
+coordinates has matrix
+\[
+ G=\begin{pmatrix}d&1\\1&d\end{pmatrix}.
+\]
+Each matching closed against itself has two circles. The other two
+entries count one circle.
+
+\lead{Integral lines.}
+In the pair $(a,c)=(a,A^2b)$ the ratio $c/a$ is a real-coefficient
+rational function of $x$, whenever defined. In fact after removal of
+one common phase both entries lie in $\ZZ[x^{\pm1}]$. To see this,
+compare the smoothing states after closing by $I$. A smoothing
+change alters the number of closed circles by one and the bracket
+exponent by two modulo four. Each internal circle contributes
+$d=-A^2(1-x)$. The two output matchings differ by one in their
+closing circle count. The extra $A^2$ on $b$ thus makes every
+exponent agree modulo four.
+
+At zero angle, gluing reads the integral cross sum of the two
+vectors up to phase. Negating the second coordinate on the opposite
+side converts this to a determinant. The condition $|V_K(-1)|=1$
+therefore makes the two lines primitive and of distance one.
+
+\lead{Changing the marking.}
+The vertical half twist represented by $AI+A^{-1}E$ sends
+$(a,c)$ to $(a,a+xc)$ up to phase. A quarter turn exchanges $a,b$,
+so at $x=1$ it sends $(a,c)$ projectively to $(-c,a)$.
+These generate the integral slope action. Undo the basis formed by
+the two primitive lines, changing the signs of representatives if
+necessary. In the resulting common coordinates the lines of the
+two sides are $I$ and $E$. Changes on the opposite side act dually,
+as follows by gluing with the inverse change.
+
+\np{The interaction of the two pieces}
+The rational tangle on a given slope is unique up to isotopy
+relative to the marked boundary, by rational tangle classification
+(see \arx{2005.08162\#page=4}{Sikora, Section 2.1} and
+\arx{2005.08162\#page=15}{Corollary 19}, allowing reciprocal slope
+conventions). Thus replacing each side in turn by its rational
+slope gives well-defined transverse closures. They have determinant
+one. In particular each is a knot, since a link of more than one
+component has even determinant. This parity also follows by reducing
+the bracket at $A^2=-\ii$ modulo the prime above two. Switching
+crossings then has no effect and an extra circle gives zero.
+
+\lead{A marking-independent integer.}
+For $u=(a,b)^t$ define
+\[
+ H(T)=u^*Gu,\qquad P_T=H(T)/d,\qquad X(T)=(1-P_T(0))/2 .
+\]
+Here the last value is a limit. Reflected gluing gives $H$,
+since reflection conjugates coefficients on the unit circle.
+Changing both markings cancels on gluing, so $H$ is unchanged.
+Equivalently the twist and swap above preserve $G$. The limit
+exists since $\Rea(\bar a b)=0$ at zero angle by the integral
+coordinates. For a primitive line, put it at $I$. Then
+$|a(0)|=1$ and $b(0)=0$. The ratio $b/(da)=(c/a)/(x-1)$
+has a real integral limit by the Laurent description. Thus
+$X=-\lim b/(da)$ is integral. Rational tangles have $P_T=1$.
+
+\begin{theorem}\label{split}
+For any determinant-one knot and any four-point cut,
+\begin{equation}\label{eq}
+ \Ck(K)=\Ck(K_T)+\Ck(K_W)+2X(T)X(W).
+\end{equation}
+\end{theorem}
+\begin{proof}
+In the common marking write the two vectors as $(a,b)$ and $(e,c')$,
+respectively. Their transverse brackets are $F=a+db$, $G'=c'+de$.
+The closed bracket equals $FG'+vbe$. Dividing by $FG'$ gives
+\[
+ 1+s v\frac{b}{dF}\frac{e}{dG'}
+   =1+\theta^2 X(T)X(W)+O(\theta^3).
+\]
+Taking logarithms of moduli proves the assertion.
+\end{proof}
+
+\np{What happens at a branch}\label{trees}
+We use the usual tree description of arborescent knots. Each leaf
+is a rational two-string tangle. At a trivalent vertex stack three
+pieces cyclically, closing by the vertical trace. Looking towards
+one incident edge, the other two pieces simply stack. Edge collars
+allow arbitrary changes of marking. With two leaves glue the two
+balls directly. This is the rational sum and rotation construction
+since a quarter turn interchanges the two sum directions.
+We include composite trees, called generalized arborescent in
+\arx{math/0610775\#page=2}{Futer and Gu\'eritaud, Definitions
+1.2--1.4}. A bracelet with $j$ slots is a cyclic stack of $j$
+pieces, since cutting its unknotted band at transverse intervals
+leaves two boundary strands between consecutive slots. Absorb
+twists into a slot marking. A single slot gives a rational leaf,
+and a band without slots gives a two-braid closure.
+Parenthesizing adjacent slots gives trivalent vertices,
+and a two-slot bracelet is a collar. See also
+\arx{math/0610775\#page=16}{Section 3}.
+
+\begin{center}
+\begin{tikzpicture}[line width=1.2pt,scale=.86]
+\foreach \x in {-1,1}{
+\draw[ink] (0,0)--(\x*1.65,0)--(\x*2.9,.63)
+  (\x*1.65,0)--(\x*2.9,-.63);
+\fill[sea] (\x*1.65,0) circle (3pt);
+\foreach \y in {-1,1}{
+\filldraw[draw=sea,fill=mist] (\x*2.9,\y*.63) circle (3.8pt);}
+\node[slate] at (\x*3.32,.63) {$2$};
+\node[slate] at (\x*3.32,-.63) {$3$};
+\node[sea] at (\x*1.1,.45) {$12$};}
+\draw[rust,dashed] (0,-.62)--(0,.62);
+\end{tikzpicture}
+\end{center}
+\noindent The four outside numbers are $p=|a(0)|$ in the
+marking at each vertex. The inside numbers give $X$ on each
+side of the cut. A change of marking along the middle edge
+preserves those two numbers.
+
+Put $Y=|a|^2$, $Z=|a+db|^2$ and $u=-P_T(0)$. Both $Y$ and $Z$
+multiply under stacking. Expanding the definitions gives
+$sP_T=Z-vY$. Hence at zero angle a stack of two pieces satisfies
+\begin{equation}\label{stack}
+ u_{12}=p_1^2p_2^2+p_1^2u_2+p_2^2u_1 .
+\end{equation}
+For two rational leaves with $p_i\ge2$ this is
+$(p_1^2-1)(p_2^2-1)-1$. The two $p_i$ are coprime, since
+otherwise both coordinates of their stack at zero would have a
+common divisor, impossible in a determinant-one gluing.
+Thus $u_{12}\ge23$ and $X\ge12$.
+
+Appending a rational leaf with $p\ge2$ multiplies the old $u$
+by $p^2$ and adds a nonnegative term. When both children have
+$u\ge23$, at least one $p_i$ is nonzero, since otherwise the
+stack vanishes at zero angle. Consequently $u\ge23$ persists
+through arbitrary branching.
+
+
+\np{Three leaves and the role of the phase}
+We prove Theorem~\ref{arb} by induction on the number of leaves.
+Two rational leaves with determinant one give the unknot. The two
+slopes are neighbors, so we may put one at $E$ and the other at a
+vertical braid and remove its curls.
+
+At a vertex a rational leaf of $p=1$ is a braid by the same
+classification. Absorb it into a boundary marking, removing a leaf.
+A leaf of $p=0$ is $E$. It separates a connected sum of the two
+other branches closed with $E$, as one sees by cutting the two
+arcs joining these branches and capping the cuts. Both closures
+have fewer leaves and determinant one by multiplicativity. The
+claim follows by additivity of $\Ck$ for connected sums.
+
+Suppose all remaining leaves have $p\ge2$. For four or more leaves
+cut any internal edge. The two rational closures each have fewer
+leaves, since we replaced at least two by one. By induction both
+have nonnegative curvature. The calculation on the previous page and
+\eqref{eq} give $\Ck\ge2\cdot12^2=288$.
+
+\lead{The three-leaf calculation.}
+There is now no internal edge to cut. For a single rational
+leaf put $\lambda=(a+db)/a$, and write $z=r/p=c(0)/a(0)$.
+Since $\lambda=1+(x-1)c/a$ and $P_T=1$, we have
+\[
+ |\lambda|^2=v+s/Y,\qquad
+ \log\lambda=\ii z\theta-\tfrac12(1-p^{-2})\theta^2+
+                  \ii\beta\theta^3+O(\theta^4).
+\]
+Here $Y=|a|^2$. The imaginary part is odd by conjugation.
+For three leaves set $D=\prod p_i$, $L=\sum p_i^{-2}$,
+$B=\sum z_i$ and $R=\prod|\lambda_i|$. Closing the stack
+gives the trace $(\prod(a_i+db_i)-v\prod a_i)/d$. Thus
+\begin{equation}\label{trace}
+ |V|^2=\frac{\prod Y_i}{s}
+ \left[(R-v)^2+2Rv\left(1-\cos\textstyle\sum\arg\lambda_i\right)\right].
+\end{equation}
+Taking the limit gives $|DB|=1$. In particular the $p_i$ are
+pairwise coprime. The radial term $(R-v)^2$ contributes a
+positive square to $\Ck$. We need to control the phase through
+order three because of division by $s$.
+
+\np{Two estimates for a rational leaf}
+\begin{lemma}
+With $Y=p^2(1-\sigma^2\theta^2+O(\theta^4))$ one has
+$0\le\sigma^2\le p^2/4$ and $|\beta|\le p/12$.
+\end{lemma}
+\begin{proof}
+A vertical twist multiplies $\lambda$ by $x$ and preserves $Y$.
+It therefore preserves both quantities we wish to bound.
+A vertical braid, the case $p=1$, has $\beta=\sigma^2=0$.
+
+For the variance choose $0<r<p$ by vertical twists. In the
+coordinates $(a,c)$ the two positive shears are
+\[
+  (a,c)\longmapsto (a,a+xc),\qquad
+  (a,c)\longmapsto (x^{-1}a+c,c).
+\]
+The second comes from rotating the inverse of the first. Start
+with $(1,0)$ and apply the first shear to reach $(1,1)$ at $x=1$.
+Thereafter use the reverse of subtraction of the smaller entry
+from the larger at $x=1$. Since the maximum decreases at each
+subtraction, at most $p$ letters in total suffice to reach $(p,r)$.
+Rational classification identifies this with the required tangle.
+The two Laurent entries have nonnegative coefficients, and each
+step increases their joint exponent range by at most one.
+Hence $\sigma^2$ is the variance of the exponents of $a$, weighted
+by their coefficients divided by $p$. Measuring squared deviations
+from the midpoint gives the upper bound.
+
+For the cubic estimate choose instead $0<|r|\le p/2$. A quarter
+turn sends $\lambda$ to $1+s/(\lambda-1)$. Starting at denominator
+$m$ with slope $w\ne0$, this gives
+\[
+ \beta_{\rm new}=\frac{\beta_{\rm old}}{w^2}+
+       \frac{1}{12}\left(w-\frac5w+\frac{1+3/m^4}{w^3}\right).
+\]
+Indeed, writing $h=(m^{-2}-1)/2$ and $l=\log\lambda$, substitute
+$1/(e^l-1)=1/l-1/2+l/12+O(l^3)$. The imaginary cubic coefficient
+before taking the new logarithm is
+$\beta_{\rm old}/w^2+h^2/w^3+w/12+1/(12w)$.
+The logarithm adds $h/w^3-1/(2w)+1/(3w^3)$.
+
+Apply this from the swapped leaf with $m=|r|$ and $w=-p/r$.
+The parenthesis has modulus at most $|w|$ since $|w|\ge2$.
+If $m=1$ the old cubic vanishes. Otherwise induction bounds the
+new one by $(m^3/p^2+p/m)/12\le p/12$.
+\end{proof}
+
+\np{The least curvature}
+Write $F=\sum\beta_i$. In \eqref{trace} use
+\[
+ R=1-\tfrac12(3-L)\theta^2+O(\theta^4),\qquad
+ \sum\arg\lambda_i=B\theta+F\theta^3+O(\theta^5).
+\]
+Since $s=\theta^2-\theta^4/12+O(\theta^6)$ and $D^2B^2=1$,
+the coefficient of $\theta^2$ in the squared modulus is
+\[
+ \Ck=\frac{D^2(1-L)^2}{4}+2D^2BF-\sum\sigma_i^2
+           -\frac{5-L}{2}+\frac{1-B^2}{12}.
+\]
+Applying the two estimates yields
+\begin{equation}\label{lower}
+ \frac{\Ck}{D^2}>
+ \frac{(1-L)^2}{4}-\frac{\sum p_i}{6D}
+      -\frac{\sum p_i^2}{4D^2}-\frac{5}{2D^2}.
+\end{equation}
+The sorted triple dominates $(2,3,5)$ coordinatewise. The leading
+term increases since $L<1$. Each penalty decreases, as $p_i/D$
+is the reciprocal of the product of the other two denominators.
+
+\begin{center}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Triple & $D$ & Lower bound for $\Ck$ from \eqref{lower}\\
+\midrule
+$(2,3,5)$ &30& $>18$\\
+$(2,3,7)$ &42& $>66$\\
+$(3,4,5)$ &60& $>300$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Every other possible triple dominates one of the last two rows.
+For $(2,3,5)$ the equation $DB=\pm1$ determines each $r_i$
+modulo $p_i$ once the sign is fixed, by reducing the equation
+modulo that $p_i$. Mirroring changes the sign. The remaining
+integer shifts have sum zero and preserve \eqref{trace}.
+Take $r=(1,-1,-1)$. These are rotated braids of exponents
+$-2,3,5$ in our convention. Substituting
+$(a,b)=((x^j-1)/d,1)$ for each braid after rotation gives
+modulus $|x-x^{-3}-x^{-5}|$. Its squared modulus has second
+coefficient $9^2-(-1)(-33)=48$. This proves Theorem~\ref{arb},
+including sharpness. The example is nontrivial since its curvature
+is nonzero.\hfill$\square$
+
+
+\np{What a pair of parallel strands contributes}\label{parallel}
+A graph knot has graph manifold exterior. These knots are obtained
+from the unknot by connected sums and cabling, allowing both signs.
+Indeed the Seifert root of a nontrivial knot exterior gives a sum,
+a cable or a torus knot, and the description iterates on the
+remaining pieces (\arx{2002.00564\#page=21}{Sakuma, Section 3} and
+\arx{1501.01105\#page=2}{Motegi and Takata, introduction}).
+
+\begin{theorem}\label{graph}
+The lower bound $48$ of Theorem~\ref{arb} holds also for graph
+knots and for trees in which any number of leaves are replaced by
+two parallel copies of a long graph knot. Each replacement allows
+arbitrary boundary markings and framing twists.
+\end{theorem}
+
+To understand the extra leaf we need only the third color $J_3$.
+We use zero framing and the dimension index, with $J_n(U)=1$
+and $J_2=V$ up to inversion of the variable. Reduced colors
+multiply on connected sums by composing the scalar actions of
+the two long knots on the simple color. See also
+\href{https://nyjm.albany.edu/j/2021/27-26p.pdf\#page=16}
+{Baker, Motegi and Takata, Section 4}. Write $q$ for this
+variable and $D_n=[n]J_n$, where
+\[
+ [n]=\frac{q^{n/2}-q^{-n/2}}{q^{1/2}-q^{-1/2}},
+ \qquad D_{-n}=-D_n .
+\]
+For a parallel with zero framing, $a+db=1$ since the cap closes
+the boundary of the ribbon disk. More precisely, adjust curls
+on the long core to make the blackboard framing zero. The two
+oppositely directed sides of the capped strip give cancelling
+writhe at each core crossing, and the closing arcs have no
+crossings. Thus the boundary unknot has framing zero, which fixes
+the phase in this equality. The unreduced trace is
+$d^2a+db$. The third color uses the second Chebyshev polynomial
+$z^2-1$ in the parallel core (\arx{math/0407521\#page=6}{L\^e,
+Section 1.3}), so $D_3=(d^2-1)a$ and $a=J_3$.
+
+We will prove for every nontrivial graph knot $L$ that
+\begin{equation}\label{ce}
+ J_3(L,-e^{\ii\theta})=1+c\theta^2+\ii e\theta^3+O(\theta^4),
+ \qquad c\ge24,\quad 4|e|\le c^2.
+\end{equation}
+The opposite variable convention negates $e$ and changes none
+of the bounds. Now $sP_T=1-v|a|^2$ gives $X(T)=c$.
+A rational cap giving determinant one has second integral
+coordinate of absolute value one since $T$ has line $I$.
+It is a rotated vertical braid of exponent $j$, with vector
+$((x^j-1)/d,1)$ up to phase. Gluing gives
+\[
+ 1+(x^j-1)\bigl(a+(1-a)/s\bigr).
+\]
+At $j=0$ the closure is trivial. Otherwise the curvature is
+$j^2c(c-1)+2je\ge c(c/2-1)\ge264$.
+
+\np{Odd colors at the determinant}
+For a cable with winding $p\ge2$ and meridional coefficient $r$
+coprime to $p$, write $M=(n^2-1)/4$, $H=pM-pk^2-k$ and
+$N=pk(pk+1)$. The cabling formula of
+\arx{1501.01574\#page=11}{Kalfagianni and Tran, equation (3)} is
+\begin{equation}\label{cabling}
+ D_n(\text{cable})=\sum_{k=-(n-1)/2}^{(n-1)/2}q^{rH}D_{2pk+1}(L)
+\end{equation}
+in unit steps. Throughout put $q=\exp(\ii\pi+h)$.
+
+For $n=2m+1$ we claim
+\[
+ (-1)^m D_n=1+M(\alpha h^2+\beta h^3)+O(h^4),\quad
+ \alpha=(1-c)/2,\quad \beta=-e/2 .
+\]
+For the unknot this follows by expanding
+$\cosh((m+1/2)h)/\cosh(h/2)$, with $c=e=0$.
+Division by the dimension shows that $c,e$ add in connected sums.
+The expansion extends to negative indices by $m\mapsto-m-1$.
+
+For cabling the signs are $(-1)^{m+k}$, since $M$ is even and
+$p+r(p+1)$ is odd. For this signed sum the even moments of $k$
+through degree six are $1,M,M^2-M,M^3-3M^2+3M$, by adding
+the sums at $m$ and $m-1$. Odd moments vanish. Hence
+\[
+ \begin{aligned}
+ \langle H\rangle&=0,& \langle H^2\rangle&=(1-p^2)M,&
+ \langle H^3\rangle&=-3p(p^2-1)M,\\
+ \langle N\rangle&=p^2M,&\langle NH\rangle&=p(p^2-1)M .
+ \end{aligned}
+\]
+Expand $e^{rhH}(1+N(\alpha h^2+\beta h^3))$. Writing
+$D=(p^2-1)(r^2-1)$ gives the recursion
+\[
+ c'=p^2 c+D,\qquad e'=p^2e+rp(p^2-1)(c+r^2-1).
+\]
+For $|r|\ge2$ coprimality gives $D\ge24$ and $D\ge4p|r|$,
+by monotonicity from $(2,3)$ and $(3,2)$. In
+$(c')^2-p^2c^2=p^2(p^2-1)c^2+2p^2Dc+D^2$ the last two terms
+dominate $4p|r|((p^2-1)c+D)$. For $|r|=1$ the first suffices
+since $c=0$ or $pc\ge4$. A unit meridional coefficient on the
+unknot gives the unknot. Addition preserves the bounds, proving
+\eqref{ce} by induction and specialization at $m=1$.
+
+\np{Even colors and odd winding}
+For $n=2m$ with $m\ge1$ put $M=m^2-1/4$. Then
+\[
+ [2m]=-\ii(-1)^m m h\bigl(1+(M/6-1/12)h^2+O(h^4)\bigr).
+\]
+We show by induction that all even reduced colors of a graph knot
+at $-1$ have the same value $\delta$. When $|\delta|=1$ we show
+also, for some real $u,f$ independent of $m$, that
+\begin{equation}\label{even}
+ J_{2m}=\delta e^{uh}\bigl(1-(C/2+f(m^2-1))h^2+O(h^3)\bigr),
+ \quad f\ge c/6,\quad C\ge c/4 .
+\end{equation}
+At $m=1$ this identifies $C=\Ck$ by $h=\ii\theta$.
+The unknot starts with zero coefficients. The constants multiply
+and $u,f,C$ add under connected sum, since determinant one
+requires both determinants to be one.
+
+For odd $p$, set $k=j+1/2$, $-m\le j<m$, and $w=pk+1/2$.
+The input color in \eqref{cabling} is $2w$. Its combined sign is
+\[
+ e^{\ii\pi rH}(-1)^w=
+ (-1)^{rpm^2+(1-r)(p+1)/2+(p-r)j}.
+\]
+For odd $r$ the sign is $(-1)^m$ and $\sum w=m$.
+For even $r$ it is a fixed sign times $(-1)^j$ and
+$\sum(-1)^j w=p(-1)^{m-1}m$. After division by $[2m]$ the
+constant is independent of $m$. Its absolute value is respectively
+$|\delta|$ or $p|\delta|$. Thus determinant one requires odd $r$
+and a determinant-one companion.
+
+For odd $r$ the weights $w/m$ sum to one. Write $E$ for the
+corresponding signed average. The ordinary means of $k^2,k^4$
+are $M/3,M(3M-1)/15$. Weighting by $1+2pk$ gives
+\[
+ E(H)=0,\quad E(H^2)=(1-p^2)M/3,\quad E(N)=p^2M .
+\]
+In \eqref{cabling} the dimension ratio contributes
+$(p^2-1)M/6$ at order two, the exponential contributes
+$r^2(1-p^2)M/6$ and the old quadratic term contributes
+$-C/2-f(p^2M-3/4)$. Hence
+\[
+ f'=p^2f+D/6,\quad C'=C+\tfrac32(p^2-1)f+D/4,\quad u'=u.
+\]
+These preserve both inequalities in \eqref{even}.
+
+\np{Even winding and the parallel leaves}
+Now $p$ is even, $r$ odd. The input colors in \eqref{cabling}
+are odd, with combined phase $e^{\ii\pi rH}(-1)^{pk}=(-\ii)^r(-1)^j$.
+Use the functional
+\[
+ W(g)=\frac{1}{(-1)^{m-1}m}\sum_{j=-m}^{m-1}(-1)^j g(j+1/2).
+\]
+Even moments vanish by reflection. Subtracting consecutive
+unnormalized sums leaves the two endpoints, giving
+$W(k)=1$, $W(k^3)=M-1/2$, $W(k^5)=(M-1)^2$. Thus
+\[
+ \begin{aligned}
+ W(H)&=-1,\qquad W(H^2)=-p,\qquad
+ W(H^3)=-3p^2(1-M)-M+1/2,\\
+ W(N)&=p,\qquad W(NH)=p^2(1-M).
+ \end{aligned}
+\]
+The weighted sum of $e^{rhH}(1+N(\alpha h^2+\beta h^3))$ is
+\[
+ -rh+p(\alpha-r^2/2)h^2+
+ \bigl(r^3 W(H^3)/6+r\alpha p^2(1-M)+p\beta\bigr)h^3+O(h^4).
+\]
+Restoring $(-\ii)^r(-1)^{m-1}m$ and dividing by $[2m]$
+gives constant $\ii r(-\ii)^r$. Thus $|r|=1$ for determinant one.
+In this case the reduced color becomes
+\[
+ 1+rpc h/2+\bigl(p^2c(1-M)/2+pe/(2r)\bigr)h^2+O(h^3).
+\]
+So $f'=p^2 c/2$ and $C'=p^2c(c-1)/4-pe/r$.
+For a nontrivial companion this is at least
+$p^2c((1-1/p)c-1)/4\ge264$, and at least $c'/4$.
+For odd winding with $|r|>1$ one has $D\ge192$ since
+$p,|r|$ are odd and coprime, so $C'\ge48$. With $|r|=1$ the
+odd-winding recursion preserves the lower bound. This proves
+the graph knot assertion.
+
+\lead{Back to the tree.}
+Absorb a trivial parallel as a rational leaf. Induct lexicographically on leaf count and number of nontrivial
+parallels. Reduce rational leaves of $p_{\rm leaf}=0,1$ as before.
+Cut off a parallel. The opposite side, if a lone rational leaf,
+was handled in Section~\ref{parallel}. Otherwise it has $u\ge23$
+by \eqref{stack}, starting also with $2c-1\ge47$ at each parallel.
+The two cap curvatures are nonnegative by the cap calculation
+and induction, since one parallel becomes rational.
+Now \eqref{eq} gives at least $2\cdot24\cdot12$.
+This proves Theorem~\ref{graph}.\hfill$\square$
+
+
+\np{From an integral homology sphere back to a knot}\label{top}
+Write $\Sigma_n(K)$ for the cyclic branched cover of degree $n$.
+For a prime knot, its double branched cover is irreducible.
+We call the cover a graph manifold if its JSJ pieces are Seifert
+fibered, including the case of one Seifert manifold.
+
+\begin{lemma}\label{structure}
+Suppose $K$ is prime, $\det K=1$ and $\Sigma_2(K)$ is a graph
+manifold. Then $K$ is a graph knot or has a tree presentation of
+the kind in Theorem~\ref{graph}.
+\end{lemma}
+
+\noindent We prove the lemma in this and the next three sections.
+The additional parallel leaves account for pairs of pieces
+interchanged by the deck involution. Simply identifying all graph
+covers with arborescent knots would miss this possibility.
+
+\lead{The JSJ tree.}
+Write $M=\Sigma_2(K)$ and let $\tau$ denote the involution.
+By
+\href{https://web.math.ucsb.edu/~millett/Papers/1986Millett6LickorishCommMathHelv.pdf\#page=2}
+{Lickorish and Millett, pp.~349--350},
+$|V_K(-1)|=|H_1(M;\ZZ)|$. Thus $M$ is an integral homology sphere. When $M$ is Seifert fibered
+the branch knot is torus or Montesinos, hence covered. For this
+fact and irreducibility see
+\href{https://msp.org/gtm/2002/05/gtm-2002-05-003p.pdf\#page=47}
+{Hillman, Section 16.3, around Theorem 16.4}.
+Otherwise the JSJ family is nonempty and $M$ is Haken. Choose the JSJ tori invariant as a family
+by Meeks--Scott (see
+\href{https://www.kurims.kyoto-u.ac.jp/~tomotada/ttm/ikeda_t.pdf\#page=2}
+{Ikeda, Section 2}). A torus bundle would have positive first
+Betti number. All the tori separate, so the graph is a tree.
+
+For each vertex space $V$, Mayer--Vietoris gives a surjection
+$H_1(\partial V)\to H_1(V)$ by splitting $M$ along $\partial V$.
+The group of the base orbifold modulo its boundary curves therefore
+has trivial abelianization. Indeed $\pi_1(V)$ surjects onto the
+orbifold group and torus boundary groups project to boundary
+groups. Thus the capped underlying surface is a sphere. For cone
+orders $\alpha_i$, the remaining abelianization is
+$\bigoplus_i\ZZ/\alpha_i$ modulo the diagonal generator. Its
+vanishing implies that the orders are pairwise coprime.
+
+\np{Where can the branch circle lie?}
+The preceding conditions exclude the twisted interval bundle over
+the Klein bottle in either fibration. Essentiality and minimality
+exclude solid tori and torus products. Thus the base has negative
+orbifold Euler characteristic. Its group has trivial center,
+as is also seen from the free product description for a base with
+boundary. The central infinite cyclic fiber subgroup of $\pi_1(V)$
+is therefore the entire center. Each piece has infinite fundamental group by boundary
+incompressibility and is irreducible since no essential torus
+can lie in a ball. On invariant pieces we can choose
+an invariant fibration by Meeks--Scott, in the form of
+\href{https://mat.uab.cat/~porti/main.pdf\#page=66}
+{Boileau, Maillot and Porti, Theorem 3.25}. The homology
+argument applies to this choice too.
+
+\lead{If the two sides of a torus are exchanged,}
+the fixed circle lies entirely on it. The orientation-reversing
+torus involution has quotient a M\"obius band, since its quotient
+has one boundary circle and Euler characteristic zero. An invariant
+collar descends to the orientable thickening of the band. In the
+normal disk of the fixed circle both coordinates change sign,
+so the image of the torus ends along a radius. The band boundary
+goes twice about the solid torus core. The exterior of the
+thickening is one side of the cut, a graph manifold. This gives a
+cable of a graph knot.
+
+\lead{Otherwise} the fixed vertices form a nonempty subtree.
+At a fixed point of an invariant seam the normal eigenvalue is
+$+1$, since the sides are preserved. The fixed curve is transverse
+to the seam. Choose a fixed piece meeting it in its interior.
+
+If the action preserves the orientation of the fibers there, an
+invariant fiber with a fixed point is fixed pointwise. Thus the
+whole connected fixed circle is that fiber. Drilling it leaves
+a free fiber-preserving action on this piece. All other invariant
+pieces have free action. Their quotients are Seifert fibered by
+the invariant fibrations. Pieces exchanged in pairs give one copy
+downstairs. The seam images are tori, incompressible in the knot
+exterior since a compression would lift. This gives a graph knot.
+
+If the fiber orientation is reversed, the base action is a reflection.
+Extend across the boundary disks by coning. An orientation-reversing
+involution of the sphere with a fixed point reflects in a circle,
+as is seen by cutting along the fixed circle and interchanging the
+two disks. Each cone point is fixed by uniqueness of its order.
+Each invariant boundary circle meets the reflection circle twice.
+Its torus has four fixed points, so across it the next piece
+again has reversed fiber orientation.
+
+\np{Rings in the quotient}
+All fixed vertices are therefore accounted for. The invariant seams
+give four-point spheres, and every remaining subtree is exchanged
+with a disjoint copy. We describe one reflected vertex.
+
+Remove invariant neighborhoods of exceptional fibers and, if
+necessary, of an ordinary invariant fiber so that the fixed arcs
+in the base are intervals. To take these tubes saturated by fibers, use an invariant
+metric. Multiplying the vertical unit field by the regular fiber
+length generates a period-one circle action. At a fiber of order
+$\alpha$ the length extends smoothly with value $\alpha$ times
+the exceptional length by integration in the local cyclic chart.
+The involution reverses this action. Average a metric over the
+resulting compact group and take small metric tubes about the orbits.
+
+The quotient half of the base is a disk
+$D$ with interior holes for the exchanged boundary pairs. The outer
+boundary alternates mirror intervals and gaps for invariant boundary
+circles. The oriented circle bundle over $D$ is trivial. Use an
+invariant fiber metric and choose angular origin at a fixed endpoint
+over each mirror interval. These adjustments extend over $D$,
+since the intervals are disjoint and each rotation angle lifts to
+a real function. The quotient is $D\times S^1$ folded by
+$z\sim\bar z$ only over the mirror intervals, with branch arcs
+$z=\pm1$.
+
+Temporarily fill the interior holes by products. With the full rim
+mirrored this is an unknotted band with its two boundary curves.
+Indeed the folded outer collar has cross section
+$([0,1]\times S^1)/(0,z)\sim(0,\bar z)$, a disk with two marked
+points. The inner product solid torus attaches exchanging meridian
+and longitude. A gap removes a ball around a transverse interval
+joining the two strands. Thus we get a cyclic stack with slots.
+Each removed fiber neighborhood returns as a rational tangle.
+In normal coordinates along its reversed core the involution is
+$(t,w)\mapsto(-t,h(t)\bar w)$ with $h(-t)=h(t)$ of modulus one.
+An even square root removes $h$. The resulting simultaneous
+reflections of a disk and circle have ball quotient with two
+trivial arcs, by taking a reflected rectangle for the disk and
+quotienting the two reversed coordinates first.
+
+The temporary filling cores $\{x\}\times S^1$ slide to disjoint
+short mirror intervals. By the same folded cross section each
+bounds a disk meeting exactly two strands. The resulting rings lie
+in disjoint balls away from the other slots, even after assembly.
+In fact gluing the punctured three-spheres along the tree gives
+$S^3$. To restore a ring $R$, insert the exchanged subtree's
+representative $Y$, a graph manifold with incompressible torus
+boundary in $S^3$. The complementary side is a solid torus by
+\href{https://cml.centre-mersenne.org/item/10.5802/cml.12.pdf}
+{Alexander's theorem, as stated by de la Harpe and Weber,
+Theorem 14}, since $Y$ has incompressible boundary. Thus $Y$ is the exterior
+of a graph knot $H$.
+
+
+\np{Restoring the companions}
+The disk bounded by $R$, trimmed near the ring, still gives a
+meridian disk on the solid torus side. It misses the other holes.
+It can meet the branch locus since we are identifying slopes in
+the ambient sphere. Thus the preferred longitude $\lambda_R$
+maps to $\pm\mu_H$, and $\mu_R$ maps to
+$\pm\lambda_H+n\mu_H$ for some integer $n$.
+
+Cut the original solid torus exterior of $R$ along that meridian
+disk. The result is a ball, and restoring a short product collar
+of the disk adds a handle carrying two straight strands. In a
+neighborhood of $H$ put the knotting of its core and the framing
+change in this handle. The same two strands become two parallel
+copies of a long $H$ with full twists. The complementary ball can
+retain its whole tangle. This description realizes the specified
+slopes, which determine the torus gluing up to isotopy. The
+disjoint ring balls permit successive substitutions. We may now
+absorb the full twists in the boundary markings. Splitting the
+cyclic stacks into trivalent ones proves Lemma~\ref{structure}.
+\hfill$\square$
+
+\begin{theorem}\label{main}
+Let $K$ be any determinant-one knot. If no prime factor of its
+double branched cover has a hyperbolic JSJ piece, then
+\[
+             \Ck(K)\ \ge\ 48\,\Omega(K),
+\]
+where $\Omega$ counts nontrivial prime knot factors with
+multiplicity. The coefficient $48$ is sharp.
+\end{theorem}
+\begin{proof}
+A decomposing sphere meeting the branch set twice lifts to a
+sphere. Capping the two sides by trivial arcs downstairs gives
+the connected-sum formula for the covers. Every prime knot factor
+has determinant one. By irreducibility and
+\arx{1205.0202\#page=13}{geometrization} its cover is a graph
+manifold under the hypothesis. Apply
+Lemma~\ref{structure} and Theorems~\ref{arb} and~\ref{graph},
+then add the curvatures. The example with denominators $(2,3,5)$
+has a Seifert fibered cover by the Montesinos construction. Its
+curvature is $48$, so the bound also forces it to be prime.
+\end{proof}
+
+\panel{Every nontrivial prime factor of an ordinary Jones unit has a
+hyperbolic piece in its double branched cover. Indeed each factor
+has Jones polynomial a signed monomial by multiplicativity,
+and hence determinant one and curvature zero. A closed
+hyperbolic manifold counts as one piece.}
+
+
+\np{Volume at every covering degree}\label{vol}
+Let $\mathcal V(M)=v_3\|M,\partial M\|$, where the norm is real
+simplicial volume and $v_3$ is the volume of a regular ideal
+hyperbolic tetrahedron. This is the sum of the hyperbolic volumes
+of the JSJ pieces over the prime factors, with curvature convention
+$-1$ for the metrics. Write $E(K)$ for the exterior.
+We use additivity under connected sums and incompressible torus
+gluings, and monotonicity under Dehn filling.
+See \arx{1910.06120\#page=2}{Theorem 1 and the discussion of the
+classical volume formula}, \arx{2002.00564\#page=53}{Sakuma,
+Section 8.4}, and
+\href{https://people.math.ethz.ch/~iozzi/BBFIPP_revised1021.pdf\#page=4}
+{Bucher et al., Theorem 3 and Corollaries 4 and 6}.
+
+\begin{theorem}\label{allvol}
+For every ordinary Jones unit $K$ and every integer $n\ge2$,
+\[
+ \boxed{\qquad \frac{0.9427}{3}\,\Omega(K)\ \le\
+       \frac{\mathcal V(\Sigma_n(K))}{n}\ \le\ \mathcal V(E(K)).\qquad}
+\]
+At degree two one has $\mathcal V(\Sigma_2(K))\ge0.9427\,\Omega(K)$.
+\end{theorem}
+
+Under a degree $d$ map of pairs the source norm is at least $|d|$
+times the target norm by pushing forward fundamental cycles. For
+finite covers summing the lifts gives equality. Fill the connected
+$n$-fold cyclic exterior cover $E_n(K)$ on the lift of $n$ meridians
+to get the upper bound. It applies to every knot.
+
+For the lower bound take first a prime factor $J$. By
+Theorem~\ref{main} its double cover has a hyperbolic piece and
+therefore its exterior has positive volume. We show the presence
+of a hyperbolic piece at every odd prime degree $p$ too.
+If $J$ is hyperbolic, its cover is hyperbolic with isometric
+deck action by \arx{2002.00564\#page=30}{Sakuma, Theorem 4.9}.
+The exceptional figure-eight knot at degree three has determinant
+five. It remains to treat a prime satellite.
+
+\np{The fixed circle in an odd cover}
+For a prime satellite and $p>2$ the exterior JSJ tori lift to the
+JSJ family in the branched cover. The cover is irreducible and the
+fixed circle lies inside a single piece. For odd prime $p$ take the
+deck action geometric, preserving the Seifert fibrations and acting
+isometrically on hyperbolic interiors. We use
+\arx{math/0702783\#page=4}{Boileau and Paoluzzi, Section 2,
+before and including Lemma 1}, and
+\arx{math/0702783\#page=10}{Section 3, before Lemma 6}.
+For one rotation see also
+\arx{2002.00564\#page=28}{Sakuma, Theorem 4.5}, and
+\arx{1506.01895\#page=23}{Boileau et al., Lemma 4}.
+
+If every piece were Seifert fibered, the fiber through a fixed point
+would be invariant. An odd-order action on a circle with a fixed
+point is trivial, so this fiber is the whole fixed circle. Drilling
+it leaves a Seifert piece, even for an exceptional fiber. It would
+follow that $E_p(J)$ is assembled from Seifert pieces along tori
+and has volume zero, contradicting
+$\mathcal V(E_p(J))=p\mathcal V(E(J))>0$.
+
+\lead{The numerical bound.}
+By \arx{1507.07894\#page=3}{Atkinson and Futer, Theorem 1.3},
+every orientable finite-volume hyperbolic three-manifold has volume
+at least $0.9427$, taking the trivial group. This proves the
+claimed bound for degrees two and three. At a prime $p\ge5$
+choose one hyperbolic piece. If it has $p$ translates their
+total volume is at least $0.9427p$. Otherwise the piece is invariant,
+and the order-$p$ action there is faithful since off the branch
+circle it is free. The same theorem gives at least $0.9372p$.
+
+For any prime divisor $p$ of $n$ the quotient map
+$\Sigma_n(J)\to\Sigma_p(J)$ has degree $n/p$. Thus
+\[
+ \frac{\mathcal V(\Sigma_n(J))}{n}\ge
+ \frac{\mathcal V(\Sigma_p(J))}{p}\ge 0.9427/3 .
+\]
+Finally, a decomposing sphere lifts to a single sphere in every
+degree, since its two branch points have full monodromy. Both
+sides lift connectedly. Capping by balls covering trivial arcs
+proves the connected-sum formula in every degree. Add over all
+prime factors, including repeated occurrences. This proves
+Theorem~\ref{allvol}.\hfill$\square$
+
+\np{Large degrees and the remaining gap}
+For \emph{every} knot $K$ the upper bound in Theorem~\ref{allvol}
+is asymptotically exact. Indeed for $n\ge7$,
+\begin{equation}\label{asym}
+ \left(1-\frac{4\pi^2}{n^2}\right)^{3/2}\mathcal V(E(K))
+ \ \le\ \frac{\mathcal V(\Sigma_n(K))}{n}\
+ \le\ \mathcal V(E(K)).
+\end{equation}
+
+\begin{proof}
+It suffices by additivity to treat a prime knot. Let $R$ be the
+piece meeting the exterior boundary. The other pieces contribute
+$n$ times their original volumes in total, since the cutting tori
+remain incompressible after branching by the result used above.
+Thus if $R$ is Seifert fibered the upper bound is exact.
+
+If $R$ is hyperbolic its lift has degree $n$ and is connected,
+since the boundary meridian generates the cover. Enlarge the
+meridian cusp alone to maximal size. The shortest nonzero cusp
+translation has length at least one. In upper half space, normalize
+the horoball at infinity to height one. The other horoballs in its orbit have diameters of
+supremum one. A smaller supremum would permit further expansion,
+since lowering the height to $t<1$ multiplies these diameters by
+$1/t$. Any nonzero cusp translation takes each such ball to a
+distinct one with disjoint interior. Its length is at least the
+supremum of their diameters.
+
+The filling slope upstairs projects to $n$ meridians and is primitive
+because the peripheral kernel is generated by this multiple and the
+preferred longitude. Thus its limiting length is at least $n>2\pi$.
+Apply \arx{math/0612138\#page=2}{Futer, Kalfagianni and Purcell,
+Theorem 1.1} to this one cusp, using embedded horoballs increasing
+to the limit. The theorem allows partial fillings, and
+geometrization holds. The filled lift has hyperbolic volume at
+least $n(1-4\pi^2/n^2)^{3/2}$ times the volume of $R$. Adding
+the unaffected pieces proves \eqref{asym}.
+\end{proof}
+
+\lead{What one counterexample would do.}
+If $J$ were a prime exception, the sum of $m$ copies would
+still have polynomial one. The volume of each cover would
+multiply by $m$. The lower bound in Theorem~\ref{allvol}
+grows at that same rate. In particular the bound is compatible
+with one exceptional prime and all its powers. It does not
+decide whether the set of exceptional primes can be finite
+and nonempty.
+
+
+\np{Which curvatures occur?}
+\begin{prop}\label{spectrum}
+Among determinant-one knots, allowing connected sums and the
+unknot, the exact curvature sets are
+\[
+\begin{array}{ll}
+ 48\ZZ_{\ge0}+216\ZZ_{\ge0}
+  &\text{if all double-cover prime factors are graph manifolds},\\
+ 24\ZZ &\text{without any restriction on the cover}.
+\end{array}
+\]
+\end{prop}
+\begin{proof}
+Write $V(t)V(t^{-1})=f(t+t^{-1})$ with $f\in\ZZ[y]$, using
+the recurrence for $t^j+t^{-j}$. We have $f(j)=1$ for all
+integers $-2\le j\le2$. At the endpoints this is determinant one
+and normalization. At the three interior points use the cube,
+fourth and sixth root evaluations of
+\href{https://web.math.ucsb.edu/~millett/Papers/1986Millett6LickorishCommMathHelv.pdf\#page=2}
+{Lickorish and Millett}. In the sixth root formula the mod-three
+homology of the double cover vanishes. Thus $\prod_{j=-2}^2(y-j)$
+divides $f(y)-1$. Since $t+t^{-1}=-2+\theta^2+O(\theta^4)$,
+$\Ck=f'(-2)\in24\ZZ$.
+
+In a rational tree, the three-leaf case $(2,3,7)$ gives
+$\Ck=216$. Take the rotated braid exponents $-2,3,7$, since
+$1/2-1/3-1/7=1/42$. In \eqref{trace} the modulus then equals
+$|1+t^2-t^6+t^7-t^8|$ up to inversion.
+All triples except $(2,3,5)$ and $(2,3,7)$ dominate
+$(2,3,11)$, $(2,5,7)$ or $(3,4,5)$. Their respective lower
+bounds from \eqref{lower} exceed $221$, $397$ and $421$, respectively.
+The larger reduced trees and the nontrivial parallel steps also
+give at least $216$.
+
+For graph knots an odd winding step with odd $|r|>1$ on a
+trivial companion gives $D/4$ divisible by $48$, since both
+squares minus one are divisible by eight and one by three.
+With nontrivial determinant-one companion the term
+$\tfrac32(p^2-1)f$ is at least $192$ since $c\ge96$.
+Indeed the first nontrivial determinant-one step has $D\ge192$
+in odd winding or gives $c'\ge4\cdot24$ in even winding. Further
+determinant-one steps and sums preserve this bound. Thus with
+the old $C\ge48$ the new value exceeds $216$, also when $|r|=1$.
+Even winding gave at least $264$ directly.
+
+\newpage
+\noindent Every multiple of $24$ at least $216$ is a nonnegative
+combination of $48$ and $216$ by considering its residue modulo
+$48$. The reductions and additivity prove containment in the first
+row. Both small triples have Seifert fibered double covers, so
+their connected sums realize that entire row.
+
+For the unrestricted row we need just one negative value.
+The following planar diagram has all edge labels from $0$
+through $27$. Each row below lists crossings in cyclic order,
+beginning at an underpass, with opposite entries continuing
+the strand. It is the diagram for $14n10510$ from the
+\href{https://github.com/knotinfo-org/assets}{KnotInfo data}.
+\[
+\begin{array}{ccc}
+(2,0,3,27)&(0,9,1,10)&(8,1,9,2)\\
+(3,15,4,14)&(4,19,5,20)&(12,6,13,5)\\
+(25,7,26,6)&(7,23,8,22)&(15,10,16,11)\\
+(11,18,12,19)&(20,13,21,14)&(16,23,17,24)\\
+(24,17,25,18)&(21,26,22,27)&
+\end{array}
+\]
+Following opposite entries gives one component and the rotation
+system has sixteen faces, hence genus zero. Here is a reproducible
+bracket computation. In each quadruple $(a,b,c,d')$ take
+$(ab)(cd')$ or $(ad')(bc)$ with weights $1,z=A^{-2}$
+respectively. Sum $z^j(-z-z^{-1})^{l-1}$ over the $2^{14}$
+choices, where $j$ counts second choices and $l$ counts cycles
+of the smoothed diagram. Up to a signed monomial, in $t=z^2$,
+the result is
+\[
+ -1+t+t^4-t^5+t^6-t^7+t^9-t^{10}+t^{11}.
+\]
+Its determinant is one and its curvature is $-96$. For direct
+verification see \texttt{curvcheck.py}. The additive monoid
+generated by $-96,48,216$ is $24\ZZ$, since $216-2\cdot96=24$
+and $-96+3\cdot24=-24$. This proves the second row.
+\end{proof}
+
+\panel{The negative example summed with two copies of the
+$(2,3,5)$ example has determinant one and curvature zero.
+Its Jones span is positive by additivity. A proof for arbitrary
+knots using the splitting formula has to control this kind of
+cancellation or use further information from the full polynomial.}
+\np{A test using the full polynomial}\label{norm}
+Can we exclude a gluing even when the curvature vanishes? Put
+$\bar t=t^{-1}$ and extend the bar to Laurent polynomials by
+substitution. Recall $s=d^2=2+t+t^{-1}$ and $v=1-s$.
+
+\begin{prop}\label{normtest}
+For any two unmarked two-string tangles define
+\[
+ Q_{T,W}=\frac{1-H(T)H(W)}{v}.
+\]
+This is an integral Laurent polynomial in $t$. If \emph{any}
+gluing gives an ordinary Jones unit, then $Q_{T,W}=F\bar F$ for
+some $F\in\ZZ[t^{\pm1}]$. Consequently after reduction modulo any
+prime, each irreducible factor invariant under inversion up to
+a Laurent unit has even multiplicity.
+\end{prop}
+
+\begin{proof}
+In the markings of a gluing let $u,w$ denote the two bracket
+vectors. The Gram determinant on the columns $(\bar u,w)$ gives
+\[
+ |V_K|^2-H(T)H(W)=v\,|\det(\bar u,w)|^2
+\]
+when the result is a knot. Here $\bar A=A^{-1}$, and the identity
+on the circle is a Laurent identity. By Section~1 we may write
+$u=A^j(f,A^{-2}g)^t$ and $w=A^k(h,A^{-2}\ell)^t$ with
+$f,g,h,\ell\in\ZZ[t^{\pm1}]$. Thus the determinant is
+$A^{k-j-2}(\bar f\ell-t^{-1}\bar g h)$. The phase cancels in
+its norm.
+
+For integrality without assuming a unit gluing, the same expressions
+give $H(T)/d=f\bar f+g\bar g-(t\bar f g+\bar g f)/(1+t)$,
+integral by substitution at $-1$. At $A=e^{\ii\pi/3}$ one has
+$d=1$ and $a+b=1$, since every circle weighs one and the smoothing
+weights sum to one. Thus both $H$ equal one when $t$ is a primitive
+cube root of unity, giving divisibility by $v=-t^{-1}(t^2+t+1)$.
+Finally $Q_{T,W}(-1)=1$. The reduction is nonzero, and inversion
+pairs the factors of $F$ with those of $\bar F$.
+\end{proof}
+
+The test uses only the two pieces, because $H$ is unchanged under
+independent changes of marking. In particular $H(W)=d$ for
+\emph{every} rational filling. The next example separates the
+integral condition from nonnegativity on the entire unit circle.
+
+\panel{This is a necessary condition on \emph{each cut} of a unit.
+To settle detection by this method one would need to force a
+failed norm condition somewhere in every nontrivial candidate.
+We do not know how to do this even when the double branched
+cover is hyperbolic.}
+
+\np{A zero-curvature example with no unit filling}
+Write $U$ for the vertical half twist, $S$ for the quarter turn,
+$L=SU^{-1}S$, and $R(p,r)$ for a rational tangle of slope $r/p$.
+Juxtaposition inside parentheses denotes vertical stacking. Set
+\[
+ B=U^{-5}L^{-1}\big(R(2,1)R(3,1)\big),\qquad
+ T=L^2\big((LB)(L^{-3}D)\big).
+\]
+For $D$ remove the fourth crossing $(2,12,3,11)$ from the following
+diagram in the conventions of Section~18. Its first and second
+smoothings mark $I,E$ on the exposed ends, respectively.
+\[
+\begin{array}{ccc}
+(4,0,5,27)&(0,8,1,7)&(8,2,9,1)\\
+(2,12,3,11)&(12,4,13,3)&(5,19,6,18)\\
+(19,7,20,6)&(9,21,10,20)&(21,11,22,10)\\
+(13,23,14,22)&(23,15,24,14)&(15,25,16,24)\\
+(25,17,26,16)&(17,27,18,26)&
+\end{array}
+\]
+The diagram has sixteen faces and one component. Resolving the
+remaining crossings with weights $1,z=A^{-2}$ gives
+\[
+ D=(-z^{-1}-z^5+z^7-z^{11}+z^{13},\
+ -1+z^2-z^4+z^8-z^{10}+z^{12}).
+\]
+The $E$-closure of $T$ has determinant one, curvature zero and
+Jones span 18. To reproduce the arithmetic, stack by
+$(a,b)(c,e)=(ac,ae+bc+dbe)$, use $U=(1,z)$, swap for $S$ and take $R(p,1)=SU^{-p}I$.
+The closure is $a+db$. In $y=t+t^{-1}$ the coefficients of
+$Q_{T,E}$ in increasing order are
+\[
+ \begin{gathered}
+ 1,-8,36,-58,-81,319,-110,-420,\\
+ 372,106,-209,23,43,-11,-3,1 .
+ \end{gathered}
+\]
+For consecutive $a,b$ in $-2,-1,-1/2,0,1/2,1,2$ expand
+$(1+w)^{15}Q_{T,E}((a+bw)/(1+w))$. The respective minima among
+the sixteen coefficients are
+\[
+ 1,\quad 289133/32768,\quad 1,\quad 4343/32768,\quad 4343/32768,\quad 1 .
+\]
+Thus $Q_{T,E}>0$ on $[-2,2]$. Yet modulo two,
+$t^{16}(dH(T)-1)$ vanishes at a primitive fifth root and has
+derivative $t^{14}(1+t^2)$. The fifth cyclotomic polynomial is
+irreducible there since two has order four modulo five. It divides
+the numerator exactly once and does not divide $v$. Hence
+\textbf{no rational filling of $T$ gives a unit}. See
+\texttt{normcheck.py} for the exact computations.
+\end{document}

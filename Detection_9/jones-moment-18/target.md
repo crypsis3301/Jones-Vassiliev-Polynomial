@@ -1,0 +1,3 @@
+# Ordinary Jones detection, global
+
+Determine whether any nontrivial oriented classical knot K in the 3-sphere can have ordinary normalized Jones polynomial V_K=1. In particular can the number q of oriented nontrivial prime knot types with V=1 be positive and finite? No extra filling, satellite or family hypothesis. Track crossing, reduced mod-two Khovanov rank and number of oriented prime units by crossing bound separately. Baseline Jones-Vassiliev-Polynomial 9886e08473f894aaa4a4941c458e15037a510631 plus prototype Notes 08–17. Retain the full frozen comparison of [Note 17](../jones-moment-17/target.md) unchanged. Work locally. No publication.

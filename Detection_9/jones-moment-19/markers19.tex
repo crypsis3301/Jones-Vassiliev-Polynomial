@@ -1,0 +1,1061 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[top=25mm,bottom=24mm,left=25mm,right=25mm,headheight=15pt,headsep=9mm,footskip=12mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,amssymb,mathpazo,microtype,fancyhdr,titlesec,booktabs,xcolor,tikz}
+\usepackage[colorlinks=true]{hyperref}
+\definecolor{ink}{HTML}{152E41}
+\definecolor{sea}{HTML}{00665B}
+\definecolor{mist}{HTML}{E5F2ED}
+\definecolor{slate}{HTML}{486276}
+\definecolor{rust}{HTML}{AA4B2D}
+\hypersetup{linkcolor=sea,urlcolor=sea,citecolor=sea,pdftitle={Counting prime knots after finitely many Jones tests},pdfsubject={Seifert genus and distinguishable insertions}}
+\newcommand{\tagline}[1]{\textsf{\footnotesize\bfseries\color{sea}#1}}
+\newcommand{\lead}[1]{\par\medskip\noindent\textbf{\color{sea}#1}\enspace}
+\newcommand{\panel}[1]{\par\smallskip\noindent\begingroup\setlength{\fboxsep}{9pt}\colorbox{mist}{\parbox{\dimexpr\linewidth-18pt\relax}{#1}}\endgroup\par\smallskip}
+\newcommand{\UU}{\mathcal U}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\repo}[2]{\href{https://github.com/crypsis3301/Jones-Vassiliev-Polynomial/blob/9886e08473f894aaa4a4941c458e15037a510631/#1}{#2}}
+\newtheoremstyle{main}{7pt}{6pt}{\itshape}{}{\color{sea}\bfseries}{.}{.5em}{}
+\theoremstyle{main}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\titleformat{\section}{\Large\bfseries\color{ink}}{\color{sea}\thesection}{.6em}{}
+\titlespacing*{\section}{0pt}{15pt plus 3pt minus 2pt}{8pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\tagline{JONES POLYNOMIALS}}\fancyhead[R]{\small\sffamily\color{slate}Prime knot counts}
+\fancyfoot[L]{\footnotesize\sffamily\color{slate}Research draft\quad/\quad Note 19}
+\fancyfoot[R]{\bfseries\color{sea}\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\setlength{\parindent}{1.2em}
+\setlength{\emergencystretch}{1.5em}
+\setlength{\abovedisplayskip}{7pt}
+\setlength{\belowdisplayskip}{7pt}
+\linespread{1.23}
+\setlength{\parskip}{2pt}
+\raggedbottom
+\begin{document}\color{ink}
+\newcommand{\np}{\newpage\section}
+\newcommand{\arx}[2]{\href{https://arxiv.org/pdf/#1}{#2}}
+
+\newcommand{\BB}{\mathcal B}
+\newcommand{\YY}{\mathcal Y}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\bmp}[2]{\href{https://mat.uab.cat/~porti/main.pdf\#page=#1}{#2}}
+\newcommand{\gabai}{\href{https://doi.org/10.4310/jdg/1214437784}{Gabai, Corollary 6.18}}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\F}{\mathbb F}
+\newcommand{\rot}{\mathrm{rot}}
+\noindent\tagline{RESEARCH NOTE \quad 19 \qquad KNOTS IN THE THREE-SPHERE}
+
+\medskip
+\noindent{\LARGE\bfseries Counting prime knots after finitely\\[2pt] many Jones tests\par}
+
+\bigskip
+\noindent Suppose we list the prime knots through $N$ crossings.
+We discard every knot of determinant greater than one. Then we
+check the ordinary Jones polynomial at a fixed finite list of
+arguments and discard any knot that disagrees with the unknot.
+What fraction of the remaining list can still have $V_K=1$?
+
+Count oriented, nontrivial prime knot types in the oriented
+three-sphere, once each. Write $c(K)$ for minimum crossing
+number and $g(K)$ for Seifert genus. Use $V_U=1$. The list $S$
+may contain complex roots of unity and units of finite
+commutative rings. Let $\PP$ be the surviving set, with
+$P_N=\#\{K\in\PP:c(K)\le N\}$.
+
+\begin{theorem}\label{main}
+For every $S$ there is a prime $m>3$ such that, writing
+$\BB=\{K\in\PP:V_K(-2)\ne0\bmod m\}$, we have
+\[
+ \limsup_{X\to\infty}\frac1X\sum_{N=1}^X
+ \frac{\#\{K\in\BB:c(K)\le N\}}{P_N}<1.
+\]
+For every $G(N)\to\infty$,
+\[
+ \boxed{\displaystyle
+ \lim_{X\to\infty}\frac1X\sum_{N=1}^X
+ \frac{\#\{K\in\BB:c(K)\le N,\ g(K)\ge G(N)\}}{P_N}=0 .}
+\]
+Use zero for a fraction with empty denominator. If the initial
+list is empty we may take $m=11$.
+\end{theorem}
+
+\panel{Every prime Jones unit lies in $\BB$. Both upper bounds hold with all oriented prime knots through
+$N$ in the denominator and just prime Jones units in the
+numerator. The second allows an arbitrarily slow genus cutoff. It leaves the
+contribution of bounded genera open. Neither assertion decides
+unknot detection or finiteness of the prime exceptions.}
+
+\np{An inequality before taking limits}\label{packing}
+The extra test in Theorem~\ref{main} requires just a nonzero
+value. A unit gives one. Write $B_N$ for the count in $\BB$
+through $N$ and put
+\[
+              s_K=\left\lceil\log_6(4g(K)-2)\right\rceil .
+\]
+Thus even genus one gives one choice of site.
+
+\begin{theorem}\label{pack}
+For some positive integer $C$ depending only on the test list,
+every crossing budget satisfies
+\[
+ P_N-B_N\ \ge\
+ \sum_{K\in\BB}\
+ \sum_{\substack{k\ge1\\ c(K)+Ck\le N}}\binom{s_K+k-1}{k}.
+\]
+\end{theorem}
+
+\noindent Here is the interpretation of the term with $k=2$.
+Starting from one knot $K$ choose two sites among $s_K$ sites
+in a minimum diagram. We may use the same site twice. The
+$s_K(s_K+1)/2$ choices give that many different prime knot types.
+Every output passes the old tests but has value zero at the new
+argument. From the knot type alone one can recover the input
+and the sites chosen with multiplicity.
+
+\lead{The two parts of the proof.}
+A \emph{tether} is an embedded unoriented arc ending at two
+different points of $K$ and otherwise disjoint from it. Use tame
+arcs with the usual transverse ends. Equivalence allows
+orientation-preserving homeomorphisms of the oriented pair
+$(S^3,K)$. Call an arc peripheral if its truncation in the knot
+exterior can be homotoped into the boundary with ends free there.
+
+First we find $s_K$ inequivalent nonperipheral tethers
+simultaneously in the drawing. The essential estimate uses
+the actual genus, even for satellites with many symmetries.
+Second we replace their neighborhoods by recognizable tangles.
+The double branched cover explains how to locate them again.
+The bracket distinguishes them from pieces already present.
+
+\np{A function measuring the longitude}\label{function}
+Let $X$ be the exterior of any nontrivial oriented knot,
+$G=\pi_1X$ based on the boundary, and
+$P=\langle\mu,\lambda\rangle$ its peripheral group. Use
+the positive meridian and the oriented preferred longitude.
+Set $L=4g(K)-2$.
+
+\begin{lemma}\label{b}
+There is a function $b:G\to\RR$ invariant under the based
+actions of oriented knot symmetries, with
+\[
+ b(\mu)=0,\qquad b(\lambda)=L,\qquad b(u^{-1})=-b(u),
+ \qquad |b(u)+b(v)-b(uv)|\le1 .
+\]
+The last difference vanishes if either factor is in $P$.
+Base paths for the symmetry actions run along the boundary.
+\end{lemma}
+
+\noindent We construct a deck-invariant alternating cocycle $f$
+on triples of boundary planes of the universal cover of $X$.
+These planes form the set $G/P$. A cocycle here has alternating
+sum zero on the four faces of every ordered quadruple. We want
+$|f|\le1$, invariance under lifted symmetries, and evaluation
+$L$ on the oriented Seifert class $z$. Evaluate a triangulated
+surface with vertices on its boundary by taking the three planes
+of each lifted triangle and summing with signs.
+
+Given $f$, the group cocycle $f(P,uP,uvP)$ is a coboundary.
+Indeed $X$ is aspherical by irreducibility and the sphere theorem,
+and $H^2(X;\RR)=0$ by Alexander duality. Thus write it as
+\[
+                  b(u)+b(v)-b(uv).
+\]
+The freedom to add a homomorphism gives a unique choice with
+$b(\mu)=0$, since the meridian generates the abelianization.
+This proves symmetry invariance. Repeated planes give the exact
+peripheral and inverse rules. Base the triangle edges on the
+boundary. Interior edge values cancel, leaving $b(\lambda)=L$.
+This proves Lemma~\ref{b} once we have $f$.
+
+\lead{Why the symmetries matter.}
+The value on a tether, closed up by boundary paths, is now
+well defined modulo $L$ up to sign even after changing the
+representative by a symmetry.
+
+\np{Building blocks for the cocycle}\label{pieces}
+Cut $X$ along its JSJ tori. The pieces are hyperbolic, torus
+knot exteriors, cable spaces or composing spaces by
+\arx{math/0506523\#page=20}{Budney, Theorem 4.18}. Write $z_v$
+for the class in each piece dual to the restricted meridional
+character and $x$ for the Thurston norm. We need
+\[
+ 2g(K)-1=x(z)\ \le\ \sum_v x(z_v).
+\]
+For the inequality take minimizing surfaces in the pieces.
+On each cut torus remove trivial boundary curves by disks,
+then join adjacent opposite curves by annuli. Neither operation
+increases negative Euler characteristic. The remaining coherent
+systems match since their boundary classes agree up to sign.
+Discard trivial disks and spheres, then glue. The result represents
+$z$ since its boundary does and $H_2(X)=0$. The same boundary
+simplification at the outside torus gives the genus formula.
+
+We will construct compatible cocycles $f_v$ on the boundary
+planes of the pieces, each bounded by one and evaluating to
+$2x(z_v)$. We use \gabai, which identifies the relative real
+simplicial seminorm with twice the Thurston norm.
+
+\lead{Hyperbolic pieces.}
+Hahn--Banach gives a relative singular $2$-cocycle bounded by
+one taking this value. Indeed norm the class, pull back the
+functional to relative cycles, then extend it to relative chains.
+The functional vanishes on boundaries.
+
+Upstairs, replace ordered tuples of points by singular simplices
+with the indicated vertices, compatibly on faces and equivariantly
+under deck transformations. If all points lie on one boundary
+plane, stay in it. Induction works by contractibility of both
+the universal cover and each plane, with free action on point
+tuples. Evaluating the lifted cocycle gives a cocycle on triples
+of points. Alternate over all orders with signs and divide by six.
+These changes preserve evaluation. The straightening and the
+alternated straightening are chain homotopic to the original
+map by extending the homotopy one simplex at a time in the same
+contractible spaces.
+
+\np{Passing from points to planes}\label{planes}
+On each boundary plane choose a mean on an orbit of its
+stabilizer, equivariantly over the planes. Such a mean exists
+since the stabilizer is $\ZZ^2$. Average the point cocycle over
+these choices at its three vertices, averaging also over all
+six orders of taking means. This gives an alternating cocycle
+on planes. Indeed averaging the four-point identity over all
+orders gives exactly the three-variable averages on its faces.
+
+\lead{Evaluation survives.}
+Before averaging, compare a triangle with vertices $x_i$ and a
+triangle with vertices $y_i$ on the same respective planes.
+The prism identity expresses the difference as the sum on the
+three side rectangles. For an oriented edge $ij$ the two
+triangles of its rectangle can be taken as
+\[
+       (x_i,x_j,y_j),\qquad (x_i,y_j,y_i).
+\]
+Antisymmetrize this side contribution in the two indices,
+or average the prism identity over all orders of the vertices.
+On taking means over the $y_i$, the mean on a side depends only
+on the data on that side. Thus it cancels across internal edges
+and vanishes along the boundary. This works even when two
+corners project to the same vertex on the surface.
+
+A hyperbolic piece has only finitely many actions on its planes
+modulo the deck group. Indeed by Mostow--Prasad rigidity the
+outer actions are finite, and each parabolic stabilizer specifies
+one lifted cusp by its fixed point at infinity. Average the plane
+cocycle over the finite image of the piece stabilizer induced by
+the knot symmetries. It preserves $z_v$, so the value is unchanged.
+Transport to other members of the same orbit of pieces.
+
+\lead{Why averaging needs a separate argument elsewhere.}
+A composing space can be a product of a many-holed disk with
+a circle. Permuting the holes and braiding them can induce
+infinitely many actions on the boundary planes. We use a
+cocycle specified by their circular order instead.
+
+\np{Cyclic order in the Seifert pieces}\label{order}
+Orient the base orbifold $B$ and regular fiber $h$ compatibly
+with the piece. Write $a$ for the value on $h$ of the character
+dual to $z_v$. The base is a disk with two cone points of
+coprime orders, an annulus with one cone point, or a planar
+surface with at least three boundary circles. Each has negative
+orbifold Euler characteristic.
+
+Make the boundary circles into cusps. The boundary planes
+upstairs correspond to lifted cusps, since the fiber subgroup
+lies in every boundary group. On triples use the cyclic order
+$o$, with values $1,-1$ and zero on repetitions. It is a
+cocycle, as one sees by ordering four points on a circle.
+The order is intrinsic. In the universal disk a triod going
+out along three different cusp lifts reads off the order of
+their ends. A lifted base homeomorphism carries it to a triod
+with the corresponding ends. Thus the sign changes exactly
+under base orientation reversal.
+
+\lead{Computing the value.}
+Take a degree $D$ surface cover $B'$ of $B$.
+For cone orders $p,q$ use the kernel of
+$C_p*C_q\to C_p\times C_q$ and for the annulus use the kernel
+of $\ZZ*C_p\to C_p$. These are torsion-free by the free product
+normal form. The pullback circle bundle is a product since
+$H^2(B')=0$. By K\"unneth the transfer of $z_v$ is
+\[
+             a[B'\times\{*\}]+u,\qquad
+ u\in H_1(B',\partial B')\otimes H_1(S^1).
+\]
+The vertical part has zero simplicial seminorm by circle
+self-covers of annuli and tori. The section pairs with $o$ to
+$-2\chi(B')$. Indeed truncate an ideal triangulation, drawing
+one triangle per hexagon with three different ideal labels
+and the others with repeated labels. The section's norm is the
+same by \gabai, or the surface norm formula. Pushing down and
+dividing by $D$ gives the upper bound on the norm of $z_v$,
+attained by $f_v=\mathrm{sign}(a)o$.
+
+\np{One triple, one piece}\label{glue}
+A cocycle on planes in the preceding argument defines a relative
+singular cocycle. Label points of the universal cover by planes,
+equivariantly, using the actual plane on the boundary. Evaluate
+on the labels of the vertices of a lifted simplex. The prism
+identity makes the class independent of choices.
+
+Homeomorphisms between the Seifert pieces preserve the fibrations
+up to isotopy by
+\arx{math/9610220\#page=14}{Jiang, Wang and Wu, Theorem 3.1
+and the following paragraph}. A reversal of base orientation
+also reverses fiber orientation. Thus the sign in $f_v$ makes
+the choice compatible with the transported class, including
+when $a=0$.
+
+Use the following form of the construction of
+\arx{1305.2612\#page=11}{Bucher et al., Theorem 4.1}.
+In the universal cover take the dual tree of pieces, adding a
+leaf for each outer boundary plane. Put each plane at the
+midpoint of its edge, including the planes above the cutting
+tori. For a vertex $v$ representing a piece, send every plane
+to the first plane on its path from $v$, denoted $r_v$. Put
+\[
+ F(A,B,C)=\sum_v f_v(r_v A,r_v B,r_v C).
+\]
+At most one term contributes. Three distinct directions
+are possible only at the median of the three midpoints.
+Thus $|F|\le1$ and the four-point identity holds term by term.
+On planes incident to one piece the restriction is its cocycle.
+
+Label points on all cutting planes by those planes. Evaluate
+on a connected Seifert surface cut transversely along the tori.
+All parts have boundary and we can triangulate them with vertices
+there. The sum is $\sum_v2x(z_v)\ge4g-2$. The reverse bound
+holds by \gabai\ on $X$. Relabeling all but the outer boundary
+by outer planes gives the same evaluation by the prism identity.
+
+Thus $f$ is the restriction of $F$ to the outer planes. It is
+invariant under lifted oriented pair symmetries, since these can
+be isotoped to respect the JSJ family by
+\href{https://pi.math.cornell.edu/~hatcher/3M/3M.pdf\#page=15}{Hatcher,
+Theorem 1.9}. This completes Lemma~\ref{b}.\hfill$\square$
+
+\np{Where the sites come from}\label{arcs}
+\begin{prop}\label{sites}
+Every diagram of a nontrivial knot supplies at least $s_K$
+inequivalent nonperipheral tethers. Any multiset of them
+admits simultaneous disjoint placements with a bounded
+crossing cost per copy for replacements from a fixed finite
+menu of marked two-string tangles.
+\end{prop}
+
+Draw the knot over the sphere and put a vertical interval in
+each crossing gap. Each region gives a map of an abstract disk whose boundary
+follows the strands and these intervals. It may visit a
+crossing more than once. Each abstract corner
+is opened to an interval. For example, near a crossing with
+the upper strand along the first axis at height one and the
+lower at height minus one use
+\[
+ (|x|,|y|,z)=(r(1-t),rt,1-2t),\quad 0\le t\le1 .
+\]
+At $r=0$ this traces the whole interval. A tube of radius
+$\eta$ about the two strands cuts this chart at
+$t=\eta/\sqrt{4+r^2}$ and $1-\eta/\sqrt{4+r^2}$.
+The truncated intervals agree in all four sectors.
+Extend heights over the remainder of each region. Take the disks with the plane
+orientation, weighted by the winding number of the diagram,
+using an outside face of weight zero. Across any strand the
+jump is one and the two opposite corner sums at a crossing
+agree. The resulting chain has boundary $K$.
+
+\begin{center}
+\begin{tikzpicture}[scale=.8,line cap=round]
+\draw[line width=1.25pt] (-1.6,0)--(1.6,0) (0,-1.4)--(0,-.16) (0,.16)--(0,1.4);
+\draw[line width=1.1pt,rust] (0,.61)--(.61,0);
+\fill[rust] (0,.61) circle(.04) (.61,0) circle(.04);
+\node at (-.76,.74) {$w+1$};\node at (.97,.85) {$w$};
+\node at (-.76,-.78) {$w$};\node at (.97,-.78) {$w-1$};
+\begin{scope}[xshift=5cm]
+\foreach \i in {0,...,4}{\coordinate (a\i) at ({90+72*\i}:1.52);}
+\draw[very thick,sea] (a0)--(a1)--(a2)--(a3)--(a4)--cycle;
+\draw[line width=1pt,rust] (a0)--(a2) (a0)--(a3);
+\foreach \i in {0,...,4}{\fill[ink] (a\i) circle(.08);}
+\end{scope}
+\end{tikzpicture}
+\end{center}
+\noindent\small\textcolor{slate}{Left, a crossing interval can
+slide to a nearby corner arc. Right, contract the strand sides
+of a region to vertices. The remaining sides are crossing
+intervals. Diagonals give additional tethers.}\normalsize
+
+\medskip
+Truncate along a small tube of $K$. Each polygon now has
+alternating sides on the peripheral torus and along the
+truncated intervals. Triangulate after treating the peripheral
+sides as corners. A monogon or bigon needs no diagonals.
+The new edges and the intervals are our list.
+
+\np{An integer matrix from one diagram}\label{matrix}
+Base all the edges by paths along the peripheral torus, using one
+fixed path for each actual endpoint. For
+each class of nonperipheral edges fix a representative value
+$y_i$ of $b$, for $1\le i\le s$. Each actual oriented edge
+contributes $\pm y_i$ plus an integer multiple of $L$, by
+Lemma~\ref{b}. Fix this expression once on each edge and
+negate it on reversal. Peripheral edges contribute multiples
+of $L$ only.
+
+Go around a truncated triangle. Absorb the peripheral paths
+into neighboring sides. Their contributions add exactly.
+The remaining three elements multiply to one, so the sum of
+their values has absolute value at most one, by inversion and
+one application of the defect bound. The same holds for the
+shorter faces. This gives an integer matrix $A$ and column $w$
+with
+\[
+      \|Ay+Lw\|_\infty\le1,\qquad
+      \sum_i|A_{ji}|\le3 .
+\]
+Let $u$ assign to each triangle its original face weight.
+Then $u^t A=0$ and $u^t w=1$. All interior edge contributions
+cancel literally. The chain left on the peripheral torus
+winds once along $K$, and the meridian contributes zero.
+
+Thus $w$ lies outside the column span. Take $r=\mathrm{rank}\,A$
+independent columns and $r+1$ rows giving a nonsingular square
+matrix after adjoining $w$. Its nonzero integer determinant
+has absolute value at least one. Multiply the last column by
+$L$ and add the combination giving $Ay$. Expansion along the
+new column and Hadamard's inequality give
+\[
+                4g-2=L\le(r+1)3^r\le6^s .
+\]
+
+\lead{Placing the copies.}
+Separate repeated ends of diagonals along the strands in their
+face order. A crossing interval slides to a straight segment
+with ends slightly displaced on the upper and lower strands
+in one adjacent sector. Its interior stays strictly between
+their heights. Use a box small enough to miss every other
+diagonal. All sites now have disjoint narrow planar disks with
+two trivial caps. Parallel copies fit in disjoint subdisks.
+Each alone represents its original tether. The menu costs at
+most its maximum diagram size per copy.\hfill$\square$
+
+\np{A tangle with two different jobs}\label{row}
+We now construct a two-string tangle that acts like the
+horizontal matching $I$ in all the prescribed tests. At a new
+test it kills the whole bracket, whatever is attached to it.
+Use $e$ for the vertical matching, juxtapose horizontally and put
+\[
+        d=-A^2-A^{-2},\quad e^2=de,\quad
+        [1]=AI+A^{-1}e,\quad t=A^{-4}.
+\]
+Here $[n]$ is the integer twist tangle. Write $+$ for horizontal
+juxtaposition, and $\rot$ for a quarter turn acting by negative
+reciprocal on fractions.
+
+For all tests except the complex argument $-1$, let $D$ be
+a common even period for the crossing and the writhe scalar
+$-A^3$. At complex roots the eigenvalues $A,-A^{-3}$ are distinct
+roots of unity. At ring tests adjoin $A$ by the monic relation
+$A^4=t^{-1}$. The resulting free extension contains the original
+ring and is finite. The crossing is invertible there.
+The determinant will handle the omitted argument.
+
+Pick an odd prime $q\equiv1\bmod D$, for example a prime divisor
+of $\Phi_D(D)$, where $\Phi_D$ is cyclotomic. Such a divisor is
+coprime to $D$, so the order of $D$ modulo it is exactly $D$.
+Choose a prime
+\[
+        m\mid 3\cdot 2^{q-1}-1,\qquad m\not\equiv1\bmod q .
+\]
+The integer is $2\bmod q$, which guarantees a choice, and
+$m\ne2,3,q$. Choose a large positive integer $\ell$ so that
+\[
+        s=q\ell+1,\quad p=qs+1,\quad
+        p\equiv0\bmod\mathrm{lcm}(D,\ord_m 2).
+\]
+Indeed $q$ is invertible modulo the last modulus.
+Then $\ell\equiv-2\bmod D$ and $p,q,s$ are pairwise coprime,
+only $p$ even. Put $R=pqs$. Use the row and its correction
+\[
+   T=(-1/p)+(1/q)+(-\ell/s),\qquad
+   H=\rot(T)+[R].
+\]
+This adapts the finite-test calculation from project Note 08.
+Keeping a single row lets us recognize one piece of a knot.
+
+\np{The two bracket calculations}\label{brackets}
+The three terms of $T$, in order, are
+\[
+ \rot([p]),\qquad \rot([-q]),\qquad
+ \rot\big([q]+\rot([-\ell])\big).
+\]
+At an old test with a crossing period, replace $p,q,\ell$ by
+$0,1,-2$ in these boxes and $R$ by zero in the correction.
+The differences are even, so all endpoint permutations and
+orientation choices persist. The changes in writhe give trivial
+factors by the choice of $D$. The row becomes
+$e+[1]+[-2]$, isotopic to $e$ after removing curls. Thus the
+normalized values after inserting $H$ agree with those for
+$I$. We can also add $D$ half twists on the two ends of one
+horizontal cap. They disappear in the same calculation.
+
+\lead{The new argument.}
+At $t=-2\bmod m$ work in a finite extension of $\F_m$ containing
+$A$. Then $d^2=2-2-2^{-1}=-1/2$. By taking powers,
+\[
+                  A^{-a}[a]=I+\frac{2^a-1}{d}\,e .
+\]
+The first rotated box is proportional to $e$ since $2^p=1$.
+Its product with the second is zero, since
+\[
+                 d^2+2^{-q}-1=0
+                 \qquad (2^{-q}=3/2).
+\]
+Both coordinates of the row vanish. Rotation, twists and
+attachment of the rest of a diagram preserve the vanishing.
+
+In particular the zero property can be recognized without a
+boundary marking. The two elementary closures pair against
+the basis with Gram matrix having diagonal $d$ and off-diagonal
+one. Its determinant $-3/2$ is nonzero. Thus both coordinates
+vanish precisely when every exterior gives zero bracket.
+Use oriented ambient charts throughout. An actual reflection
+would change the argument by inversion.
+
+\panel{With no old tests one may take $D=2$, $q=3$, $m=11$,
+$\ell=4$, $s=13$ and $p=40$. The old list still requires
+determinant one. We verify that requirement next.}
+
+\np{How to recognize the old caps}\label{slopes}
+Take the double branched cover of a two-string ball. Its
+boundary torus covers a four-point sphere, called a pillow
+when the points have orbifold order two. The cover of a
+rational tangle is a solid torus. Its meridian is the filling
+slope. Use column coordinates $(b,a)$ for the slope of $a/b$,
+so $I$ gives $(1,0)$, $e$ gives $(0,1)$, and an integer twist
+adds $b$ to $a$. See
+\arx{2005.08162\#page=4}{Sikora, Section 2.1} for the rational
+tangle convention, with the sign fixed here by $[1]$.
+
+The hollow row has cover $F\times S^1$, where $F$ is a disk
+with three smaller disks removed on a diameter. Reflect the disk
+in that diameter and conjugate the circle. Before drilling the
+holes the quotient is a two-cap ball. The fixed diameters at
+circle coordinates $\pm1$ give two strands with the holes
+arranged along them. Write $x_0,x_1,x_2,x_3$ for the four
+section circles oriented around their disks and $h$ for the
+fiber. Orient $h$ so that the positive crossing gives slope
+$x_i+h$. Then $x_0=\sum_{i=1}^3 x_i$. A filling of fraction
+$a/b$ kills $b x_i+a h$ by the two elementary slopes, twists
+and quarter turns.
+
+For $T$ the relations are
+\[
+ p x_1-h=0,\qquad q x_2+h=0,\qquad s x_3-\ell h=0 .
+\]
+Since $-qs+ps-\ell pq=1$, they give $R x_0+h=0$.
+Adding $x_0=0$ gives determinant of absolute value one.
+Thus first homology is infinite cyclic generated by $x_0$.
+The boundary kernel and the regular fiber transform as follows:
+\[
+\begin{array}{c|ccc}
+ &T&\rot(T)&H\\ \hline
+ \text{kernel}&(R,1)&(1,-R)&(1,0)\\
+ \text{fiber}&(0,1)&(1,0)&(1,R).
+\end{array}
+\]
+The optional cap twist fixes the kernel and changes the fiber
+to $(1\pm DR,R)$. The two possible fiber slopes are distinct.
+
+\np{Simultaneous replacement}\label{replacement}
+The cover of $H$ is Seifert over a disk with three cone orders
+$p,q,s$. The inversion preserves the fibers as a family,
+including in the attached solid tori by the linear slope models.
+Thus the quotient orbifold is Seifert as well, using
+\bmp{43}{Boileau, Maillot and Porti, Section 2.4.1} (BMP).
+The cover is irreducible with incompressible boundary. Indeed
+the kernel from $C_p*C_q*C_s$ to the direct product is
+torsion-free, giving a finite cover which is a negative Euler
+characteristic surface with boundary times a circle.
+
+Filling transversely to the kernel with distance one gives
+trivial first homology, while filling on the kernel gives
+$\ZZ$. The mod-two first Betti number is the number of
+branch components minus one by
+\href{https://web.math.ucsb.edu/~millett/Papers/1986Millett6LickorishCommMathHelv.pdf\#page=2}{Lickorish and Millett, p.~350}.
+Thus the tangle has no closed strand and has the pairing of $I$.
+
+\lead{Drilling all the arcs.}
+Take a nontrivial prime $K$ of determinant one and any nonempty
+system of disjoint nonperipheral tethers with distinct ends.
+Each tether ball, a neighborhood of the arc and its two short
+end strands, lifts to a solid torus. Let $Y$ be their common
+exterior upstairs in the integral homology sphere
+$M=\Sigma_2(K)$, and $\YY$ its quotient as an orbifold.
+The branch set has order two.
+
+The orbifold $\YY$ is irreducible. A sphere missing $K$ has
+an empty side missing every tether ball since each ball meets
+$K$. A sphere meeting $K$ twice cuts off a trivial arc by
+primeness. No tether lies on that side. Its truncation would
+retract to the peripheral annulus of a trivial arc.
+Parity and the order-two labels exhaust orientable spherical
+suborbifolds. The manifold cover excludes bad suborbifolds.
+Irreducibility lifts to $Y$ by
+\bmp{63}{BMP, Theorem 3.23 and its remark}.
+
+\np{Keeping every seam}\label{seams}
+A compressible boundary would make $Y$ a solid torus by
+irreducibility. Neither this nor $Y=T^2\times I$ is possible.
+Restoring the tori would give $M$ as a union of two solid tori,
+hence $S^3$ since its homology is trivial in degree one. This
+contradicts the branched covering theorem for $K\ne U$
+(\arx{2002.00564\#page=29}{Sakuma, Theorem 4.8}).
+
+Replace each ball by $H$ in the marking of the old caps, with
+either optional twist. The pairing reconnects the
+strands as before, with their original orientations outside
+the balls. Write $J$ for the new knot.
+The covers of both knots restrict to the same connected cover
+of $\YY$. The complement of the open balls in $S^3$ is simply
+connected. Thus the strand complement there is normally
+generated by meridians, all sent to the nonidentity of
+$\ZZ/2$. The same argument works in each ball.
+
+In Mayer--Vietoris each old meridian imposes the same relation
+as before, by Section~\ref{slopes}. A complementary boundary
+generator eliminates the new free generator. The gluing graph
+is a tree. Hence $H_1(\Sigma_2(J);\ZZ)=0$. This gives
+$\det J=1$, and $V_J(-1)=1$ since
+$V_J(-1)\equiv V_J(1)-2V'_J(1)=1\bmod4$.
+The cover is irreducible by incompressible torus gluing and
+contains incompressible tori. Thus $J$ is nontrivial prime,
+since a nontrivial sum would split the cover with neither
+summand $S^3$.
+
+\lead{The cutting system downstairs.}
+Take a minimal toric system of $\YY$ by
+\bmp{52}{BMP, Theorem 3.3}, and append the seams of all inserted
+balls in the output orbifold $\OO=(S^3,J,2)$. This orbifold
+is irreducible by primeness. The cuts separate it into Seifert
+or atoroidal pieces. By \bmp{62}{BMP, Corollary 3.20} the old essential cuts
+inject on orbifold groups in $\YY$. They and the seams inject
+in the output by incompressible gluing upstairs. Indeed any
+kernel element has trivial cover monodromy and lifts. A
+compression would kill a nonzero power of an infinite-order
+boundary loop of the torus or pillow. There are no parallel pairs by
+\bmp{58}{BMP, Corollary 3.13}. A product between consecutive
+cuts would violate essentiality on the old side, or between
+two seams would require all of $Y$ to be a torus product.
+
+\np{Choosing the twists and reading the markers}\label{read}
+At a lifted seam consider the adjacent component $Q$ of
+$Y$ after cutting along the old system upstairs. It cannot be
+a torus product. The involution would preserve both its ends,
+since the seam is connected upstairs and invariant. The
+\href{https://msp.org/gt/2009/13-2/gt-v13-n2-p15-s.pdf\#page=42}{Meeks--Scott product action theorem}
+then gives a product downstairs, already excluded.
+
+Any Seifert piece here has orientable base, since a reversing
+loop would give a Klein bottle in a mod-two homology sphere.
+For $Q$ if Seifert, and for the inserted cover, the regular
+fiber slope is unique. The base group is a free product of a
+free group and cyclic cone groups. It is centerless since the
+solid torus and torus product cases are excluded. Thus the
+center upstairs is precisely the fiber subgroup. Choose one
+of the two twists at each seam so these fiber slopes disagree
+whenever $Q$ is Seifert.
+
+If a subsystem omits a seam, the seam stays essential in the
+piece containing it by absence of parallel pairs. That piece
+cannot be atoroidal. If it were Seifert, so would be its lift
+containing the seam. Its group contains the injected torus
+group, excluding the $S^2\times\RR$ case. Every internal torus separates in the
+homology sphere. It cannot be horizontal since a horizontal
+torus has nonzero algebraic intersection with the regular
+fiber for orientable base. Hence one can cut successively
+along vertical tori by \bmp{46}{BMP, Proposition 2.16},
+using collar levels for boundary-parallel tori. This would
+induce matching fiber slopes at the omitted seam, impossible.
+With all seams retained the old cuts were already minimal.
+
+By \bmp{52}{BMP, Theorem 3.3} the system is intrinsic up
+to isotopy downstairs. We may straighten an equivalence near
+the knot to act by normal bundle isometries, giving an orbifold
+map. An isotopy of the system extends over the pair by extending
+its velocity field in charts and averaging over the local groups. In it select the terminal balls with one pillow
+boundary, two strands and zero bracket at the new test.
+All inserted balls qualify. Any other such ball lies entirely
+on the old side and would still occur in the input. This
+contradicts $V_K(-2)\ne0\bmod m$. We have recovered exactly
+the inserted balls, independently of their number.
+
+\np{Restoring the original knot and the arcs}\label{restore}
+For each selected ball the kernel of the map from boundary
+homology to the first homology of its branched cover specifies
+the old meridian slope. Attach the rational ball with this
+slope. We must recover even the arc joining the two caps.
+
+Model the covering solid torus by $S^1\times D^2$ with
+involution $(z,w)\mapsto(\bar z,\bar w)$. Its core descends
+to the standard connecting arc. Indeed, writing the disk as
+a rectangle with one coordinate reflected identifies the
+quotient with an interval times a disk with two branch points.
+The middle circle of the reflected annulus projects to an arc
+joining these points.
+
+A boundary map preserving the meridian is isotopic on the
+four-point sphere to an affine pillowcase map
+(\href{https://amj.math.stonybrook.edu/html-articles/Files-2015-2024/17-71/index.html}{pillowcase modular group},
+or Farb and Margalit, Proposition 2.7). The translation upstairs
+is a half-lattice vector. Since the meridian is preserved up
+to sign, the map extends by
+\[
+  (z,w)\longmapsto
+  (\delta z^\epsilon,\delta' z^a w_*),\qquad
+  \delta,\delta',\epsilon\in\{1,-1\},\quad
+  a\in\ZZ,\quad w_*\in\{w,\bar w\}.
+\]
+This extension commutes with the involution and preserves the
+core. A boundary isotopy can be absorbed in a product collar
+missing the core. Use oriented planar charts at the sites,
+taking each original short connector to this middle arc.
+Consequently any equivalence of oriented outputs extends
+after restoration over all the recovered arcs simultaneously.
+The unchanged exterior strands determine the orientation.
+
+\lead{Proof of Theorem~\ref{pack}.}
+Choose a minimum diagram and $s_K$ inequivalent sites for each
+$K\in\BB$. Place any multiset of size $k$ by
+Proposition~\ref{sites}. The cost per copy is at most
+$C=p+2q+\ell+R+D$ using the narrow planar disks.
+The recovery gives the input type and then every multiplicity
+since distinct sites are individually inequivalent. All outputs
+with $k>0$ lie in $\PP\setminus\BB$ by Section~\ref{brackets}.
+Summing over the multisets proves the inequality.\hfill$\square$
+
+\np{Two fractions at the same cutoff}\label{limits}
+The denominator is eventually positive. Close the corrected
+row $H$ by the transverse matching $e$. This gives determinant
+one, passes the old tests and vanishes at the new one. The
+correction twists curl away. Undoing the quarter turn gives
+the numerator closure of $T$. The filling has distance one
+from the regular fiber, so its cover is Seifert over the sphere
+with the three cone orders $p,q,s$. Choose $\ell$ large
+enough for negative base characteristic. The cover is irreducible
+and not $S^3$ by the Seifert description, so the knot is prime.
+Repeating with the new test adjoined also gives members of $\BB$.
+
+We use just $\log P_N\le bN$ for an absolute $b$ where $P_N>0$.
+For $n$ crossings, root a plane spanning tree of the diagram at
+a corner. There are at most $4^n$ plane trees. Place the $2n+2$
+unused half-edges along the $2n-2$ contour steps in at most
+$2^{4n}$ ways and pair them by a noncrossing matching in the
+complementary disk in at most $4^{n+1}$ ways. Allow $2^n$
+crossing choices and $4n$ directed starting positions.
+This overcount suffices after summation.
+
+\lead{Proof of Theorem~\ref{main}.}
+Write $d_N=1-B_N/P_N$ once the denominator is positive.
+Let $T_N=\sum_{k\ge0}B_{N-Ck}$ with negative indices zero.
+Since $s_K\ge1$, Theorem~\ref{pack} gives $T_N\le P_N$.
+For all sufficiently large $N$,
+\[
+ d_N\ge 1-B_N/T_N=T_{N-C}/T_N .
+\]
+The sum of $\log(T_N/T_{N-C})$ from that point to $X$ is
+at most $CbX$ by telescoping. Jensen's inequality gives a
+lower limit at least $e^{-Cb}$ for the averages of $d_N$.
+
+The single-insertion term bounds the large-genus fraction by
+\[
+  \min\left(1,\frac{P_{N+C}/P_N}{\lceil\log_6(4G(N)-2)\rceil}\right).
+\]
+The same telescoping on $\log P_N$ gives an upper bound
+$Cb(X+C)$ on the sum of the log ratios through $X$.
+For $T>1$ the ratio $P_{N+C}/P_N$ exceeds $T$ on a set of
+upper density at most $Cb/\log T$. Elsewhere the displayed
+bound tends to zero. Let $T$ tend to infinity.\hfill$\square$
+
+\np{A power of the genus}\label{power}
+All the insertions together give a stronger estimate. For
+$0<z<1$ put $a(z)=-\log(1-z^C)/\log6>0$. Then
+\[
+ \sum_{K\in\BB}z^{c(K)}(4g(K)-2)^{a(z)}
+ \ \le\sum_{K\in\BB}\frac{z^{c(K)}}{(1-z^C)^{s_K}}
+ \ \le\sum_{K\in\PP}z^{c(K)} .
+\]
+Indeed expand the middle term by multisets. Count the original
+at $k=0$ and charge every other term to its distinct output.
+This holds also for infinite sums.
+
+\begin{corollary}
+Given $\epsilon>0$, some $\alpha>0$ depending only on $S$ and
+$\epsilon$ satisfies, outside a set of crossing budgets of
+upper natural density at most $\epsilon$,
+\[
+ \frac{1}{P_N}
+ \sum_{\substack{K\in\BB\\ c(K)\le N}}(4g(K)-2)^\alpha
+ \ \le\ 2 .
+\]
+\end{corollary}
+\begin{proof}
+Choose $A>e^b$ so $b/(\log A-b)\le\epsilon$.
+Call a budget good if $P_N>0$ and
+$P_{N+j}\le A^j P_N$ for every $j\ge1$.
+For each bad start $N\le X$ with $P_N>0$, take a witnessing
+interval $[N,N+j)$. Its end is at most $X/(1-b/\log A)$
+by the exponential bound. Select from left to right, skipping
+starts already covered. The disjoint intervals have total
+length at least the number of bad starts and the increase of
+$\log P$ exceeds that length times $\log A$ if any were
+selected. This gives the asserted density bound.
+
+At a good $N$ take $z=1/(2A)$. For inputs through $N$, charge
+each output $J$ the weight $z^{\max(c(J)-N,0)}\ge z^{Ck}$.
+Including $k=0$, the total charge is at most
+$\sum_{j\ge0}z^jP_{N+j}\le2P_N$. Expand as above with
+$\alpha=a(z)$.
+\end{proof}
+
+\panel{One may restrict each numerator to genuine Jones units.
+The theorem bounds their share in a specified population.
+A sparse infinite set of prime exceptions remains compatible
+with every estimate here.}
+
+\np{Eighteen crossings per insertion}\label{short}
+If the initial list is empty, so we require just determinant
+one, Theorems~\ref{main} and~\ref{pack} hold with
+\[
+                         m=11,\qquad C=18 .
+\]
+Here is a smaller marker. The existence argument for $P_N>0$
+in Section~\ref{limits} still uses the three-term row.
+
+Take a two-term row $T'=(-7/10)+(1/3)$. To draw the first
+fraction start with $[3]$, turn and append $[-2]$, turn and
+append $[1]$, then turn once more. For the second turn $[-3]$.
+Write $(u,v)$ for the bracket $uI+v e/d$ up to nonzero scalar.
+At the new argument the two operations act by
+\[
+  \rot:(u,v)\mapsto(v,d^2u),\qquad
+  +[j]:(u,v)\mapsto(u,2^j(u+v)-u).
+\]
+Starting with $(1,0)$, these give $(u,u+v)=(0,2),(6,0)$
+respectively modulo 11. Both coordinates in this last basis
+multiply. Thus every exterior gives zero.
+
+In the order $(a,b)$ for slope $a/b$, the primitive kernel is
+$(-11,30)$ by the two filling relations, since $10,3$ are
+coprime. More explicitly $10x_1=7h$, $3x_2=-h$ give
+$x_1=21z$, $x_2=-10z$, $h=30z$ with $z$ a generator.
+A quarter turn followed by appending $[j]$ acts by
+$U_j(a,b)=(ja-b,a)$. For $j=-2,1,-2,1,-2$ in order the
+successive kernels are
+\[
+      (-8,-11),\quad(3,-8),\quad(2,3),\quad(-1,2),\quad(0,-1).
+\]
+The fiber differs from the kernel, and the disk base with
+cone orders $10,3$ has negative orbifold Euler characteristic.
+Use either zero or one extra half twist on a cap. Both give
+the horizontal pairing, since the twist exchanges the ends
+of that same cap. All seam and recovery arguments therefore
+apply. The cost is $6+3+8+1=18$.
+
+\np{A shorter correction for every list}\label{generalshort}
+For the parameters of Section~\ref{row} a similar construction
+allows
+\[
+                  C=p+2q+\ell+q^2+D .
+\]
+Keep only the first two terms $(-1/p)+(1/q)$ of $T$. Their
+product already gives zero at the new test. Their cover is
+Seifert over the disk with cone orders $p,q$. The relations
+$p x_1=h$ and $q x_2=-h$ give infinite cyclic first homology
+because $p,q$ are coprime. Writing $z$ for a generator, the boundary classes
+have images
+\[
+                x_1+x_2=(q-p)z,\qquad h=pqz.
+\]
+Thus, still in the order $(a,b)$, the kernel starts at
+$(p-q,pq)$. Apply $U_q$, $U_{-\ell}$ and $U_{q^2}$ in that
+order. Since $p-q=\ell q^2+1$ we get
+\[
+ (p-q,pq)\longmapsto(-q^2,p-q)
+ \longmapsto(-1,-q^2)\longmapsto(0,-1).
+\]
+The starting regular fiber $(1,0)$ differs from the starting
+kernel, so again there are two different fiber slopes available
+after the optional $D$ half twists.
+
+At each old test with a crossing period the initial pair
+reduces to $e+[1]$, a vertical matching up to a curl.
+The three corrections reduce to $U_1,U_2,U_1$ since
+$q\equiv1$ and $-\ell\equiv2$ modulo $D$. On the reduced
+diagram their successive slopes are
+\[
+                \infty\longmapsto 1
+                   \longmapsto 1\longmapsto 0 .
+\]
+Hence the reduced diagram is the horizontal matching up to
+rational tangle isotopy. As in Section~\ref{brackets}, all
+twist reductions preserve the normalized evaluations.
+
+\panel{For both shorter markers the original knot and the
+locations of the insertions are recovered by the same rule.
+There is no need to recognize a particular planar drawing in
+the output.}
+
+
+\np{A cost linear in the period}\label{period}
+If we may choose the new finite field argument, there is a
+much smaller bound uniform in the old tests. Keep the even
+period $D$ of Section~\ref{row}. We now obtain Theorem~\ref{pack}
+with $\BB$ defined by nonvanishing at this new argument and
+\[
+                           C=22D+9 .
+\]
+Use $p=8D$, $q=4D+1$, which are coprime. As before take
+$(-1/p)+(1/q)$. Apply $U_j$ successively with
+$j=8D+4,-D,-4$. The kernel $(p-q,pq)$ becomes
+\[
+        (-4,4D-1),\qquad(1,-4),\qquad(0,1).
+\]
+At the old tests with a crossing period the row reduces to
+$e+[1]$. Its corrections reduce to $U_4,U_0,U_{-4}$, taking
+the vertical slope to $4,-1/4,0$ successively. The fiber still
+differs from the kernel, allowing the optional $D$ half twists.
+This gives the stated cost.
+
+\lead{Finding a zero without choosing a prime in advance.}
+We want a finite field of odd characteristic with an element $y$
+such that
+\[
+                      y^2-y+2=0,\qquad y^{4D}=-1 .
+\]
+Let $a,\bar a$ be the complex roots of the quadratic. The
+resultant is the integer
+\[
+       |1+a^{4D}|^2=1+2^{4D}+a^{4D}+\bar a^{4D}
+       \ \ge\ (2^{2D}-1)^2>2 .
+\]
+It is two modulo four. Indeed $r_n=a^n+\bar a^n$ starts at
+$2,1$ and satisfies $r_n=r_{n-1}-2r_{n-2}$, giving
+$r_{4D}\equiv1\bmod4$. Any odd prime divisor therefore gives
+a common root over a finite extension.
+
+Use $t=-y$, adjoining $A$ if needed. Then $y\ne0,1$,
+$y^p=1$ and $y^{-q}=-y^{-1}=y+y^{-1}-1$.
+Thus $d^2=2-y-y^{-1}\ne0$ and $d^2-1=-y^{-q}\ne0$.
+Exactly as in Section~\ref{brackets}, the first box is proportional
+to $e$ and the second annihilates it. This proves the assertion.
+
+\np{Letting the tests grow}\label{moving}
+For each positive integer $r$, let $P_{r,N}$ count the
+oriented nontrivial primes through $N$ of determinant one with
+\[
+                        V_K\equiv 1\pmod{t^r-1}.
+\]
+This is exactly agreement at every $r$th root of unity, by
+monic division after clearing negative powers. Use $D=4r$
+in Section~\ref{period}, since $A^{4r}=1$ at these arguments
+and the complex test at $-1$ is handled separately.
+
+\begin{theorem}
+Let $G(N)\to\infty$ and let $U_N(G)$ count genuine prime
+Jones units through $N$ with $g(K)\ge G(N)$. If $h(N)\ge1$
+and $h(N)=o(\log\log G(N))$, then
+\[
+ \boxed{\displaystyle
+ \lim_{X\to\infty}\frac1X\sum_{N=1}^X
+        \max_{1\le r\le h(N)}\frac{U_N(G)}{P_{r,N}}=0 .}
+\]
+Empty fractions are zero. Neither cutoff needs to be monotone.
+\end{theorem}
+
+\begin{proof}
+Write $U_N$ for the count without a genus cutoff and put
+$s_N=\lceil\log_6(4G(N)-2)\rceil$ for large $N$. For every
+$r$, one insertion gives
+\[
+ P_{r,N+88r+9}\ge s_N U_N(G),\qquad P_{r,N}\ge U_N.
+\]
+Call $N$ bad if the maximum exceeds $\epsilon>0$. Round $h(N)$
+up to a power of two $H_N$. Given $M>0$, start far enough out
+that $\log(\epsilon^2s_N)\ge M H_N$ and $H_N\le\log\log G(N)$.
+Select the first bad $N$ through $X$, skip $[N,N+97H_N)$ and
+repeat on the remaining indices.
+
+If the next selection $N'$ has $H_{N'}\le H_N$, use its
+witness $r'\le H_{N'}$ for the insertion at $N$. Then
+\[
+ U_{N'}\ge U_{N'}(G)>\epsilon P_{r',N'}
+ \ge\epsilon s_N U_N(G)>\epsilon^2s_N U_N .
+\]
+Thus $\log U$ gains at least $M H_N$ at each such step.
+
+Split the selected heights into maximal strictly increasing
+runs. Each sums to at most twice its last height. Except for
+the final run these last heights sum to at most $bX/M$, since
+$U_N$ is positive at selections, nondecreasing, and at most
+$e^{bN}$. The final height is at most $\log\log X$, since
+badness requires $G(N)\le N$ by the Seifert algorithm. Hence at
+most $194(bX/M+\log\log X)$ indices on this tail are bad.
+Let $X$ and then $M$ tend to infinity. The bad set has density
+zero for every $\epsilon$, and the maximum is bounded by one.
+\end{proof}
+
+The bound includes any list, varying with $N$, whose arguments
+all satisfy $t^r=1$ for a common $r\le h(N)$, even in finite
+rings. By substitution its survivor count is at least $P_{r,N}$.
+\np{What a positive share would require}\label{next}
+Fix $S$ and use one construction of Theorem~\ref{pack}, of
+cost $C$. In any $n$-crossing diagram of $K$, take $k$ disjoint
+planar disks as in Section~\ref{matrix}, each showing two
+trivial caps and their standard connecting arc. Require all
+these tethers to be nonperipheral. Charge this presentation
+\[
+                         n-c(K)+Ck .
+\]
+Count the unordered systems of tethers up to equivalence of
+the oriented pair, across all diagrams. Let $a_j(K)$ count
+those of least charge at most $j$, including the empty system.
+The equivalence must carry the whole system at once.
+
+\begin{corollary}
+Suppose the fraction $U_N/P_N$ of genuine prime Jones units
+has positive upper Ces\`aro mean. Then for some integer
+$g_0$ and some $A>1$, the same holds when the numerator counts
+only units satisfying
+\[
+       g(K)=g_0,\qquad a_j(K)\le A^{j+1}
+                   \quad\text{for every integer }j\ge0 .
+\]
+\end{corollary}
+
+\begin{proof}
+For some $\epsilon>0$ the budgets with $U_N\ge\epsilon P_N>0$
+have positive upper density. By Section~\ref{power} we can
+choose $B>e^b$ so a set of positive upper density remains
+after requiring $P_{N+j}\le B^j P_N$ for all $j\ge1$.
+Put $z=1/(2B)$.
+
+For each unit through such an $N$ use one least-charge
+presentation per system. Section~\ref{restore} recovers the
+entire system, so the outputs are distinct even across diagrams.
+For the empty system use $K$ itself. There are at most $P_{N+j}$
+choices of exact charge $j$ in total. The sum of $z^j$ over all
+choices is at most $2P_N$. Hence at least $\epsilon P_N/2$
+units have individual sum at most $4/\epsilon$. Each satisfies
+$a_j(K)\le (4/\epsilon)(2B)^j$ simultaneously for all $j$.
+
+Take $A=\max(4/\epsilon,2B)$. Since $a_C(K)\ge s_K$, these
+units have bounded genus. Their combined share has positive
+upper mean, so some one genus has positive upper mean.
+\end{proof}
+\end{document}

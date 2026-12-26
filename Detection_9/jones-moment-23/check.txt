@@ -1,0 +1,7 @@
+mod 2: Phi_7 = (t^3+t^2+1)(t^3+t+1), ord(t) = 7
+absolute norms at a primitive seventh root for g and 2: 8 64
+ideal-power norm checks: 1089
+cyclic lists with shared feet and varying cuts: 1509
+record unions: 19552 including repeated selections: 11648
+subset weights for 0 through 69 terminal pieces passed
+three-letter multiset bounds through word length 9 passed

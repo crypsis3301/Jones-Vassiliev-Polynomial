@@ -1,0 +1,1412 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[top=25mm,bottom=24mm,left=25mm,right=25mm,headheight=15pt,headsep=9mm,footskip=12mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,amssymb,mathpazo,microtype,fancyhdr,titlesec,booktabs,xcolor,tikz}
+\usepackage[colorlinks=true]{hyperref}
+\definecolor{ink}{HTML}{152E41}
+\definecolor{sea}{HTML}{056961}
+\definecolor{mist}{HTML}{EBF4F2}
+\definecolor{slate}{HTML}{486276}
+\definecolor{rust}{HTML}{AA4B2D}
+\hypersetup{linkcolor=sea,urlcolor=sea,citecolor=sea,pdftitle={Testing a tangle with one knot},pdfsubject={Cut knots and the Jones polynomial}}
+\newcommand{\tagline}[1]{\textsf{\footnotesize\bfseries\color{sea}#1}}
+\newcommand{\lead}[1]{\par\medskip\noindent\textbf{\color{sea}#1}\enspace}
+\newcommand{\panel}[1]{\par\smallskip\noindent\begingroup\setlength{\fboxsep}{9pt}\colorbox{mist}{\parbox{\dimexpr\linewidth-18pt\relax}{#1}}\endgroup\par\smallskip}
+\newcommand{\UU}{\mathcal U}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\repo}[2]{\href{https://github.com/crypsis3301/Jones-Vassiliev-Polynomial/blob/9886e08473f894aaa4a4941c458e15037a510631/#1}{#2}}
+\newtheoremstyle{main}{7pt}{6pt}{\itshape}{}{\color{sea}\bfseries}{.}{.5em}{}
+\theoremstyle{main}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\titleformat{\section}{\Large\bfseries\color{ink}}{\color{sea}\thesection}{.6em}{}
+\titlespacing*{\section}{0pt}{0pt}{10pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\tagline{JONES POLYNOMIALS}}\fancyhead[R]{\small\sffamily\color{slate}Testing a tangle with one knot}
+\fancyfoot[L]{\footnotesize\sffamily\color{slate}Research draft\quad/\quad 25 December 2026}
+\fancyfoot[R]{\bfseries\color{sea}\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\setlength{\parindent}{1.2em}
+\setlength{\emergencystretch}{1.5em}
+\setlength{\abovedisplayskip}{7pt}
+\setlength{\belowdisplayskip}{7pt}
+\linespread{1.32}
+\setlength{\parskip}{2pt}
+\raggedbottom
+\begin{document}\color{ink}
+\newcommand{\np}{\newpage\section}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\wt}{\operatorname{wr}}
+\newcommand{\Hx}{\mathcal H}
+\newcommand{\RRR}{\mathcal R}
+\newcommand{\A}{\mathcal A}
+\newcommand{\FF}{\mathbb F}
+\newcommand{\arx}[2]{\href{https://arxiv.org/pdf/#1}{#2}}
+\newcommand{\ZZZ}{\mathcal Z}
+\newcommand{\rk}{\mathsf{I}}
+\newcommand{\bb}{\mathcal B}
+\noindent\tagline{RESEARCH NOTE \quad 09 \quad / \quad KNOT DETECTION}
+\par\medskip
+{\LARGE\bfseries Testing a tangle with one knot\par}
+\smallskip
+{\large\color{slate}Sharp recovery of the annular bracket and tests for Jones units\par}
+\bigskip
+
+\noindent
+Fix $k$ disjoint caps on a sphere. Is there a way to close an
+unknown $k$-string tangle so that the resulting knot tells us
+whether we started with these particular caps? There is one
+closure that works for every tangle with the given boundary.
+
+\panel{\textbf{One test.} For each marked system $H$ of trivial
+arcs we construct a tangle $Z_H$ in the other ball. For every
+tangle $Y$ on the first side,
+\[
+  Y\cup Z_H\text{ is the unknot}
+  \quad\Longleftrightarrow\quad
+  Y\simeq H\text{ relative to the boundary}.
+\]
+The test can be arranged with one fixed two-string tangle per
+cap. It works for arbitrarily many caps.}
+
+Suppose we can measure only the ordinary Jones polynomial.
+Call a knot with normalized polynomial one a \emph{unit}. For
+the same test, if $Y\cup Z_H$ is a unit, then $Y$ consists of
+the indicated caps with local unit knots tied in them, with one
+possible exception. A single failure of this conclusion forces
+infinitely many prime units of one common total reduced Khovanov
+rank over $\FF_2$.
+
+The motivation is a proposed construction from one unknown
+unit $K$. Cut $K$ open and use several copies in a pattern in
+the solid torus. Can a polynomial identity involving only the
+cap closure hide the geometric wrapping until $K$ is nontrivial?
+We show that the wrapping is already visible on explicit cuts
+of the unknot. In the proposed setting, two explicit knot
+diagrams then suffice to exhibit a counterexample.
+
+For every knot pattern with at most $D$ annular diagram
+crossings, one ordinary satellite Jones polynomial determines
+the normalized annular bracket. The least possible crossing
+number of a universal companion is $\max(3,D+1)$.
+
+There is a stronger test for units. If a pattern on a nontrivial
+alternating companion of crossing number $c$ gives a unit and
+$D\le2c$, it gives a unit on \emph{every} companion. Positive
+wrapping then forces exponentially many prime units. We have
+found no nontrivial unit. Detection and finiteness remain open.
+
+\np{Cuts with prescribed caps}\label{multi}
+Work with tame knots and tangles. An input ball $B$ carries
+$2k$ boundary points. Disjoint disks on its boundary, called
+patches, each contain two of the points. Join each pair by
+an arc in its disk and push slightly into the other ball.
+The resulting marked cap system is $H$. For $k$ proper arcs $X$
+write $H(X)$ for the closure. We require this to be a knot,
+so the arcs and pairs together form one cycle.
+
+Given any such $X$, we modify it in a collar to obtain $G_H(X)$
+without changing $H(X)$. For a fixed choice $X^0$ forming an
+unknot with the caps, set $Z_H=G_H(X^0)$. The choice may be made
+with any prescribed endpoint pairing forming one cycle.
+An \emph{exterior} $F$ is a fixed system of arcs outside
+disjoint marked input balls $B_i$ in $S^3$. Any prescribed
+mirrors and changes of marking are absorbed into the physical
+inputs and their caps throughout.
+
+\begin{theorem}\label{single}
+For any number of balls and any cuts $X_i$ as above, let
+\[
+ R=F\big(G_{H_1}(X_1),\ldots,G_{H_m}(X_m)\big)
+\]
+be a knot. If $R$ is the unknot, there are disjoint spheres
+meeting it twice which split the exterior into the designated
+closures and trivial factors. If $V_R=1$, the same statement
+holds with fixed local units in place of trivial factors, unless
+\[
+ \tag{I}\label{infinite}
+ \text{infinitely many oriented prime units have the same rank.}
+\]
+Here rank means total reduced Khovanov dimension over $\FF_2$.
+\end{theorem}
+
+The splitting is independent of all new inputs. Thus for
+\emph{arbitrary} replacements $T_i$ with $H_i(T_i)$ knots,
+the output is the connected sum of the $H_i(T_i)$ and the fixed
+factors. Orient each piece by the final traversal, allowing
+reversals if changing pairings changes direction. In particular,
+for a unit $R$ in the splitting case all $H_i(X_i)$ are units.
+Indeed Jones polynomials multiply and their spans add. A knot
+monomial is one by $V(1)=1$ and $V'(1)=0$.
+
+\np{A two-string ingredient}\label{small}
+We recall the tangle $S=S_0$ of \cite[Theorem 9]{detours}.
+A two-string tangle is called \emph{essential} here if no
+proper disk disjoint from its strings separates the endpoints
+two and two. A local knot is a ball meeting one strand in a
+knotted arc and otherwise missing the tangle. A prime two-string
+tangle is essential and has no local knots.
+
+For clarity, read braid words downwards and use
+$[a,b]=aba^{-1}b^{-1}$. Take the pure six-strand braid
+\[
+ [[\sigma_1^2,\sigma_2^2],
+       [\sigma_4\sigma_3^2\sigma_4^{-1},\sigma_5^2]].
+\]
+Cable it with untwisted widths $(2,1,2,2,1,2)$ and add one
+idle strand on either side. Call this twelve-strand braid $C$.
+On twelve positions use the word
+\[
+              \sigma_6^n C\,\sigma_1\sigma_3^{-1}
+                                   \sigma_9\sigma_{11}^{-1}.
+\]
+Join consecutive pairs at the top starting with $(1,2)$.
+At the bottom start with $(2,3)$ and end with $(12,1)$.
+Call the closure $J_n$. Removing the box $\sigma_6^n$ gives
+the fixed tangle $S$. The identity filling $\mu$ gives $J_0$.
+
+\lead{Inputs from the earlier note.}
+The tangle $S$ is prime, $J_0$ is the unknot, and $J_1$ has
+determinant one but $V_{J_1}\ne1$. Its double cover branched
+over the strands is the exterior of a nontrivial knot in $S^3$,
+with meridian $\mu$. If a prime tangle $B'$ in the opposite
+ball gives a knot on attaching $S$, the earlier theorem gives
+infinitely many different prime knots with this same Jones
+polynomial and this same rank. That theorem varies two
+\emph{other} bands of $C$'s diagram. Here we keep $S$ fixed
+and vary the excised crossing box.
+
+It follows that if a unit contains $S$ and the other side is
+essential after its local knots are removed, then
+\eqref{infinite} holds. Removing local factors preserves unity.
+The statement also applies after mirroring and changing boundary
+markings. We next show why the rational alternative is rigid.
+
+\np{Exactly one rational unit closure}\label{rational}
+\begin{lemma}\label{cap}
+The only rational tangle completing $S$ to a Jones unit is the
+designated filling $\mu$, up to isotopy relative to its marking.
+\end{lemma}
+\begin{proof}
+At the box the exterior strands are paired across the top and
+across the bottom. Indeed positions $6,7$ below it run through
+the pure braid and join by a bottom cap. The other two ends are
+connected by the long arc. All $J_n$ are knots. In the direction
+down the braid the signs above the box may be taken as
+\[
+                  (+,-,+,-,-,+,-,+,+,-,+,-).
+\]
+By purity and the final four transpositions these agree with
+the cap pairings for either parity. Only signs $6,7$ below
+the box interchange. Every pairwise signed crossing count in
+$C$ is zero by additivity on pure braids and the commutator.
+The final four letters contribute $-1,+1,-1,+1$, and the twists
+are antiparallel. Thus the writhe is $-n$ even for odd $n$.
+
+Use the bracket variable $A$, with $t=A^{-4}$ and circle value
+$\delta=-A^2-A^{-2}$. One positive half twist acts by
+$AI+A^{-1}e$, where $e^2=\delta e$. Its eigenvalues are
+$A$ and $-A^{-3}$. The writhe correction per letter is $-A^3$,
+so the corrected eigenvalues are $q=-A^4$ and $1$. Consequently
+\[
+                   V_{J_n}=1+\frac{q^n-1}{q-1}(V_{J_1}-1).
+\]
+Only $n=0$ gives unity. On the other hand $V_{J_1}(-1)=1$,
+since its absolute value is one and every knot polynomial
+satisfies $V(-1)\equiv1\bmod4$ by its value and derivative at one.
+Setting $q=1$ gives determinant one for all $J_n$.
+
+The rational fillings above lift to slopes $\mu+n\eta$ with
+$\Delta(\mu,\eta)=1$, since a half twist lifts to a Dehn twist.
+In meridian and longitude coordinates the homology order of
+a filling is the absolute meridian coefficient, here the knot
+determinant. Thus $\eta$ is the preferred longitude up to sign.
+The list exhausts every slope of order one. Rational tangles
+are classified by their filling slopes \cite{conway}, proving
+the lemma.
+\end{proof}
+
+\np{Adding the test to an arbitrary cut}
+At each pair of endpoints interrupt the two leads of $X$ in
+a small ball just inside their patch. Insert a copy of $S$,
+with the two caps of $\mu$ facing outward and inward respectively.
+The little ball meets the large sphere in the original patch.
+As the closure by $\mu$ is connected, the two strings go from
+the outer pair to the inner pair. A half twist preserving the
+outer cap can exchange the labels if necessary. For a single
+pair we can leave $X$ unchanged.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=.9cm,line width=1.2pt]
+\foreach \x in {0,4.3,8.6}{
+\draw[slate,dashed,thin] (\x-.7,1.9)--(\x+2.5,1.9);
+\draw[sea] (\x+.45,1.9) arc (180:0:.45);}
+\foreach \x in {0,4.3,8.6}{
+\foreach \i in {.45,1.35}{
+\draw[ink] (\x+\i,1.9)--(\x+\i,-.1);}}
+\draw[draw=ink,fill=mist] (4.45,.35) rectangle (5.95,1.55);
+\node at (5.2,.95) {$S$};
+\draw[rust,thin] (4.14,1.9)--(4.14,.31) arc (180:360:1.06 and .39)--(6.26,1.9);
+\draw[->,sea] (2.35,1)--(3.48,1);
+\draw[->,sea] (6.79,1)--(7.92,1);
+\node[font=\small,slate] at (.9,-.62) {Original cap};
+\node[font=\small,slate] at (5.2,-.62) {Insert at the pair};
+\node[font=\small,slate] at (9.5,-.62) {After capping};
+\end{tikzpicture}
+\end{center}
+
+Attaching the outer cap makes the remaining arc trivial. Its
+closure by the inner cap is the unknot, and cutting a trivial
+knot along a sphere meeting it twice leaves trivial arcs. One
+sees this by cutting a spanning disk after removing closed
+intersection curves. The modifications therefore preserve
+$H(X)$. For $Z_H$, arrange the patches in the prescribed cyclic
+order and connect successive pairs inside by a shifted set
+of caps forming an unknot together with $H$. Apply the same
+modifications.
+
+\lead{The key disk.}
+Suppose $R$ in Theorem~\ref{single} is a unit and
+\eqref{infinite} fails. The complement of each little ball
+has a separating disk. Indeed otherwise removing local knots
+leaves an essential tangle and Section~\ref{small} applies.
+A separating disk after removal can avoid the small neighborhoods
+where the local knots are restored. If $R$ is actually the unknot,
+two essential sides are impossible regardless of
+\eqref{infinite}. By the loop theorem the four-punctured sphere
+would inject on each side and hence into the unknot exterior
+by van Kampen, embedding a free group of rank three in $\ZZ$.
+
+Any such disk separates the exterior into two balls with one
+arc each. The knots on these arcs are local factors. After
+taking them out, the two caps give a rational unit closure of $S$.
+By Lemma~\ref{cap} the disk boundary is isotopic to the patch
+rim on the four-punctured sphere.
+
+\np{Finding a disk that misses the other patches}\label{rims}
+A disk for one probe might run through many others. The next
+step lets us select a disk after deciding which probes still
+matter. We call a probe \emph{active} when we include it
+in the current subcollection.
+
+\begin{lemma}\label{rimlemma}
+For every nonempty collection of active probes, some active
+rim bounds a disk disjoint from the knot and with interior
+disjoint from all other active rims.
+\end{lemma}
+\begin{proof}
+Take a separating disk outside one active little ball, disjoint
+from the knot, meeting the other active spheres transversely.
+Choose it to minimize the number of intersection loops.
+A loop cutting off an unpunctured disk on one sphere is
+removable. Take such a disk innermost on that sphere, replace
+the corresponding subdisk of the separating disk by a pushed
+copy, and smooth into the retained collar. The new disk has
+the same boundary and fewer loops.
+
+Any remaining loop separates the four punctures two and two.
+Indeed either sphere disk together with the subdisk on the
+separating disk has even intersection number with the knot.
+This parity argument also works for a singular sphere by
+mod-two homology in $S^3$.
+
+An innermost remaining loop on the separating disk thus
+gives a separating disk missing the other active balls.
+It must lie outside the little ball it meets by essentiality
+of $S$. If there are no loops we can use the original disk.
+The preceding section identifies the boundary curve up to
+isotopy. Move it to the actual patch rim by an isotopy in a
+collar missing the strands and the other active balls.
+\end{proof}
+
+\lead{The reason to vary the collection.}
+A patch already isolated from all the others on its sphere
+need never be active again. We keep the original probes in
+place while changing the larger spheres surrounding them.
+Thus this lemma always applies to the same knot $R$, even
+if a cut divides a group of many patches into two groups
+of quite different sizes.
+
+\np{Splitting all the input balls}\label{split}
+\begin{proof}[Proof of Theorem~\ref{single}]
+Start with $M_i=B_i$. Enlarge these disjoint regions by
+attaching thin two-handles in their common exterior, avoiding
+all strands. Each handle runs along a disk whose boundary
+separates nonempty sets of whole patches on one sphere.
+It splits that sphere into two. All regions remain punctured
+balls since they are connected submanifolds of $S^3$ bounded
+by spheres. Each boundary sphere has at least one patch.
+
+Mark the rims on every sphere having at least two patches.
+If any remain, use Lemma~\ref{rimlemma}. Straighten the disk
+collar to leave the incident sphere on one side. The disk
+and the sphere both give zero framing to the boundary, so
+this can be done in an arbitrarily small neighborhood.
+Make the interior transverse to all the boundary spheres
+and minimize the total number of intersection loops.
+
+Remove loops cutting off unpunctured disks as before.
+An unpunctured disk contains no marked rim since every such
+rim has punctures on both sides. This includes the disk's own
+boundary rim. Parity excludes a loop cutting off just one
+endpoint. In particular there is no intersection on a sphere
+having one patch.
+
+Take an innermost loop on the disk, or the original boundary
+when there are none. Its disk has interior missing all boundary
+spheres. Its boundary separates nonempty sets of whole patches.
+In fact it avoids their rims or equals one. Inside a patch it
+must surround both points and may be moved just outside it
+through an empty annulus. Push a rim itself off in the same way.
+
+The disk cannot be inside the incident $M_i$. A proper disk in
+a punctured ball separates, and every other boundary sphere
+lies entirely on one side. The strands in $M_i$ together with
+the patches form a connected cycle. The disk would separate
+that cycle while missing it. Thus we can attach the next
+two-handle in the common exterior.
+
+Each step increases the number of boundary spheres by one.
+At termination every sphere has one patch and two punctures.
+Cut along all of them and cap trivially. In $M_i$ use caps
+right over the original patches, recovering $H_i$ on any
+input. The handles contain no strands. The remaining pieces
+are fixed factors. Rejoining along the tree of spheres gives
+precisely the claimed connected sum.
+\end{proof}
+
+\np{A single closure and what it detects}\label{one}
+\begin{corollary}\label{oneball}
+For a single input ball with $k\ge1$ pairs, $Y\cup Z_H$ is
+the unknot exactly when $Y$ is the marked trivial tangle $H$.
+If $Y\cup Z_H$ is a unit, then $Y$ is $H$ with local units on
+its arcs, unless \eqref{infinite} holds.
+\end{corollary}
+\begin{proof}
+There is only one exterior ball. Each handle used above cuts
+it on a proper disk. The final pieces are balls with one arc
+each, one per marked pair. All knotting on such an arc can be
+put in a smaller ball by leaving the two endpoint collars
+straight. The trivial replacement lies over the given patch.
+This gives the claimed isotopy respecting the boundary, and
+all the local factors are trivial for the actual unknot.
+Conversely, using the given trivial caps yields the unknot,
+and tying local units into them gives a unit.
+\end{proof}
+
+\lead{A rank bound in the exceptional case.}
+If a unit test fails to split, at least one small probe has
+a prime complementary tangle after local knots are removed.
+Write $P$ for the resulting knot. It is a prime summand of
+the test by \cite[Theorem 9]{detours}. The infinitely many
+prime units can be taken to have rank $h(P)$, a divisor of
+$h(R)$. Here $h$ denotes the total reduced dimension over
+$\FF_2$. Indeed the reduced complexes tensor under connected
+sum. On the marked circles identify $X\otimes X$ with $X$
+in the reduced state bases, using the label $X$ from
+$\FF_2[X]/(X^2)$. This respects each edge map by $X^2=0$
+and $\Delta X=X\otimes X$. Apply the field K\"unneth formula.
+
+\lead{Relation to earlier tests.}
+The tests of \cite{probe} use a collection of closures to
+recover a relative bracket. The test here asks only for
+recognition of one marked system of caps, with the stated
+alternative for polynomial recognition. The argument works
+for any number of strands. It uses one simultaneous filling
+even for repeated or correlated inputs, extending the scope
+of \cite{repeat,bridge}.
+
+\np{Testing a pattern in a solid torus}\label{torus}
+The wrapping number of a knot in a solid torus $V$ is its
+minimum number of intersections with a meridian disk. Its
+winding number is the absolute algebraic intersection.
+Let $F$ now be an exterior in $V$.
+
+\begin{theorem}\label{wrap}
+Suppose a knot obtained by inserting the $G_{H_i}(X_i)$
+has wrapping zero or one. A minimizing meridian disk can
+be chosen to miss all input balls. In particular if \emph{any}
+knot substitution has wrapping greater than one, every one
+of these test knots has wrapping greater than one.
+\end{theorem}
+
+\begin{proof}
+First we show that a meridian disk with at most one puncture
+can be chosen disjoint from all little probe balls. Allow also
+auxiliary balls with two punctures on their boundary, starting
+with any single-arc inputs. Minimize the number of intersection
+loops with all these spheres.
+
+Suppose a loop cuts off a disk on a sphere with at most one
+endpoint. Take an innermost such disk on the sphere.
+The corresponding subdisk of the meridian has at most one
+puncture, hence the same number by parity. To apply parity,
+embed $V$ in $S^3$ and take the mod-two cycle given by the
+two disks. Replace the subdisk of the meridian by a pushed
+copy of the sphere disk. This reduces the number of loops
+without changing the intersection count with the knot.
+
+Any surviving loop thus lies on a four-point sphere and
+divides the ends into pairs. An innermost one on the
+meridian bounds an unpunctured disk by the same parity test.
+It lies outside the little ball by essentiality of $S$, and
+its interior misses every ball. Attach a thin two-handle to
+the little ball along this disk. Both resulting spheres have
+two punctures.
+
+In $S^3$ the complement of the enlarged region consists of
+two balls, one containing the connected exterior of $V$.
+Adjoin the other ball to the region. This gives a ball in
+$\operatorname{int}V$ with two ends, swallowing every other
+ball it meets. Retain it as an auxiliary ball. The number
+of four-ended balls decreases.
+
+\np{Keeping the meridian outside the large balls}
+Repeat the reduction, minimizing anew for the same knot.
+Eventually we have a minimizing meridian disk missing every
+little ball. This first argument works with arbitrary essential
+two-string probes, independently of the Jones polynomial.
+
+Now enlarge the original $B_i$ as in Section~\ref{split}.
+At each stage choose the meridian disk to avoid the little
+balls and to minimize the remaining intersections with all
+the boundary spheres of the $M_i$. It misses the patches,
+which lie on the little balls. We continue to avoid the
+original one-arc balls as well.
+
+Remove loops bounding unpunctured subdisks on these spheres.
+The replacing disk misses all patches since each patch
+contains endpoints and the intersection loops miss the patches.
+It can thus also be kept disjoint from the little balls. If
+loops remain, every one separates nonempty sets of whole
+patches. An innermost loop on the meridian again bounds an
+unpunctured disk. It cannot lie inside its incident region
+because of the connected cycle there. Use it to attach the
+next handle in the common exterior.
+
+This decreases the remaining number of divisions as before.
+We can always minimize anew since the little balls stay fixed.
+The eventual meridian misses every enlarged boundary sphere.
+Its boundary lies on $\partial V$, so it misses all the original
+balls, as claimed.
+\end{proof}
+
+\lead{Only two copies and four ends.}
+For the proposed two-copy construction one may use $S$ itself
+as the input in each ball with $H=\mu$. The first part of
+the proof suffices. No simultaneous choice of special cuts
+on an unknown knot is needed.
+
+\lead{A test with no diagram of an unknown knot.}
+In a general fixed exterior take $Z_{H_i}$ in every slot.
+Each closure is $U$. If a formula valid for all cuts of a
+hypothetical unit $K$ is given, one can tie $K$ locally into
+a strand of each such test before invoking the formula.
+Removing these local copies changes the framed skein by at
+most a signed framing monomial, since $V_K=1$. This step
+requires that the formula apply to those marked representatives.
+It does not follow from success on a particular cut.
+
+\np{Two diagrams suffice}\label{two}
+Write $z$ for the core circle in the annular bracket,
+with every contractible circle valued at $\delta$.
+
+\begin{theorem}\label{twotest}
+Suppose a fixed exterior has annular bracket $\pm A^d z$
+on the simultaneous known tests $Z_{H_i}$. If any knot
+substitution has wrapping greater than one, at least one
+of the ordinary closure of the test and its one-full-twist
+closure is a nontrivial Jones unit. If the annular test has
+$D$ crossings and a radial cut of size $b$, a counterexample
+therefore has at most $D+b(b-1)$ crossings.
+\end{theorem}
+\begin{proof}
+The ordinary closure is a knot. At $A=-1$ crossing changes
+preserve the bracket and the absolute value on a link of
+$c$ components is $2^c$, here two. In the annulus at $A=-1$
+put $z=-(s+s^{-1})$. A curve of winding $w$ evaluates to
+$-(s^w+s^{-w})$. Indeed multiplying these expressions over
+components satisfies the smoothing relation by the sum of the
+expressions for winding $u+v$ and $u-v$, with the bracket
+signs. On crossingless circles the values agree. Thus the
+test has winding one, and by Theorem~\ref{wrap} its wrapping
+exceeds one.
+
+A disk twist acts on the core only by a framing factor.
+Every twisted closure has normalized Jones polynomial a signed
+monomial, hence one. Suppose two distinct twists were unknots.
+Use one as the starting knot $L$, with axis $a$. Then the
+exterior of $L$ is a solid torus, and $a$ in it has winding
+one. It cannot be a core since the pair would be a Hopf link
+and the pattern would have wrapping one. It cannot lie in a
+ball by linking number.
+
+The other twist gives a nonmeridional surgery on $a$ returning
+a solid torus. By the solid-torus surgery classification
+\cite[p.~3746]{gabai}, a noncore knot of nonzero winding with
+this property is a torus curve or a one-bridge braid of
+winding at least two. A torus curve of winding one is a core. This is a
+contradiction. In particular indices zero and one suffice.
+The extra full twist costs $b(b-1)$ crossings.
+\end{proof}
+
+\np{What the proposed construction must accomplish}
+Take a four-ended tangle $X$ with designated closure $H(X)$.
+Divide its ordinary closure bracket by $\delta$ and write this
+scalar as $\ell(X)$. It equals $V_{H(X)}$ up to framing.
+The envisaged identity for two identical copies is
+\[
+                    [F(X,X)]=\ell(X)^2z
+\]
+up to a fixed signed framing monomial. For two identical
+skein-linear copies this is a quadratic identity in the two
+planar matching coefficients. Theorem~\ref{twotest}
+explains why solving the three coefficient equations together with
+the wrapping requirement would be so consequential.
+
+\panel{Insert $S$ in both slots with the designated marking.
+If the two ordinary knots obtained at twists zero and one
+are both unknotted, the identity and wrapping requirement
+cannot both hold. If the identity holds and any substitution
+has wrapping greater than one, these same two diagrams include
+a counterexample.}
+
+In particular if a crossing count is preferred without a
+designated seam, a connected diagram with $D$ crossings has
+$D+2$ regions on the sphere. A simple dual path between the
+two holes of the annulus crosses at most $D+1$ edges. Taking
+the corresponding meridional cut in Theorem~\ref{twotest}
+gives the bound $D^2+2D$.
+
+\lead{From one such pattern to prime units.}
+Let $Q$ be the resulting pattern of wrapping $r>1$. Its
+core skein implies $V_{Q(C)}=V_C$ for all companions by
+framing correction and normalization. The two-diagram test
+supplies a nontrivial unit $J$. Apply $Q$ to the connected
+powers of $J$. Strip the fixed local summands from $Q$,
+leaving wrapping at least $r$ since local summands may be
+tied back away from a minimizing disk. The remaining
+satellite is prime for each nontrivial companion, by the
+decomposing-sphere argument of \cite[Section 1]{sat}.
+It is a unit by multiplication. Schubert's bridge inequality \cite{schubert}
+bounds its bridge number below by $r$ times that of the
+companion, unbounded by connected-sum additivity of bridge
+number minus one. This would force infinitely many prime units.
+We have no exterior passing the test with the required wrapping.
+
+\np{An obstruction for the five-strand blocks}\label{stack}
+We turn to a concrete attempt to make the coefficient of
+$z$ a framing monomial. The ingredients are the words from
+Bigelow \cite{bigelow} and the one-cup representation as in
+Ren \cite{ren}. Read downwards. A signed index is a crossing
+with the indicated sign. Set
+\[
+\begin{aligned}
+ x&=(-3,2,1,1,2,4,4,4,3,2),\\
+ y&=(-4,3,2,-1,-1,2,1,1,2,2,1,4,4,4,4,4),\\
+ u&=xy^{-1},\qquad T=(4,3,2,1,1,2,3,4).
+\end{aligned}
+\]
+A block $D_n$ has three inputs, a cup joining the last two
+of five positions, the braid $uT^nu^{-1}$, then a cap joining
+the first two of five, leaving three outputs.
+\begin{center}
+\begin{tikzpicture}[x=.78cm,y=.68cm,very thick]
+\foreach \i in {1,...,5}{
+\draw[ink] (\i,.6)--(\i,1.18) (\i,-.6)--(\i,-1.18);}
+\draw[rust] (4,1.18) arc (180:0:.5);
+\draw[rust] (1,-1.18) arc (180:360:.5);
+\foreach \i in {1,...,3}{
+\draw[sea] (\i,1.18)--(\i,2.06);
+\draw[sea] (\i+2,-1.18)--(\i+2,-2.06);}
+\draw[draw=ink,fill=mist] (.56,-.6) rectangle (5.44,.6);
+\node[ink] at (3,0) {$uT^nu^{-1}$};
+\node[anchor=west,text width=7cm,font=\small,slate] at (6.14,0)
+{The exponent $n$ is internal to this block. Between successive
+blocks there may be any three-braid, including in the gap closing
+the stack around the annulus.};
+\end{tikzpicture}
+\end{center}
+
+\begin{theorem}\label{no}
+Form any cyclic stack of $r\ge1$ blocks with arbitrary nonzero
+$n_i\in\ZZ$ and arbitrary three-braid gaps. If it is a knot,
+its wrapping number is three and its annular bracket has degree
+one. On \emph{every} companion the satellite has Jones
+polynomial different from one.
+\end{theorem}
+
+The proof uses two real evaluations of the bracket, with
+reciprocal parameters. Each braid word can be arbitrarily long.
+The enumeration in Section~\ref{boxes} concerns intervals
+containing all integer exponents. There is no cutoff on the
+number of blocks or the crossing number.
+
+\np{Two matrices and one trace}\label{transfer}
+For the remainder of the note use $q=-A^{-4}$. Remove the
+factor $A^s$ at a crossing of sign $s$, leaving
+$I+A^{-2s}e_i$. In a quotient with a prescribed number of
+through strands, discard diagrams reducing that number.
+At five positions with three through strands, start with the
+last cup. The stripped $uTu^{-1}$ returns this state multiplied
+by $A^{-4}$. Thus all integer powers preserve its line, and
+the first-pair cap then kills it. Every stack has zero
+three-through coefficient.
+
+On three positions with one through strand, take as ordered
+basis the cups at $1,2$ and $2,3$, acting on columns. Multiply
+entry $(i,j)$ by $A^{-2(i-j)}$, a diagonal conjugation.
+The positive generators and the zero-power block become
+\[
+ U=\begin{pmatrix}q&1\\0&1\end{pmatrix},\quad
+ L=\begin{pmatrix}1&0\\-q&q\end{pmatrix},\quad
+ R=M_0=\begin{pmatrix}0&0\\q-1&1\end{pmatrix},
+\]
+where $M_n$ denotes the matrix of $D_n$. The core coefficient
+after removal of the scalar is
+\[
+             f(q)=\operatorname{tr}(M_{n_1}S_1\cdots M_{n_r}S_r)
+\]
+where each gap $S_i$ acts first in $M_{n_i}S_i$ on column
+vectors. Indeed the traces of $e_1,e_2,e_1e_2,e_2e_1$ are
+$\delta,\delta,1,1$, the core coefficients of their closures.
+There is no identity term. The core coefficient is nonzero since
+ordinary knot polynomials take value one at $t=1$.
+
+Inserting the companion evaluates the remaining core, giving
+the normalized polynomial $f(-A^{-4})V_C(A^{-4})$ up to a
+signed monomial in $A$. A Laurent product can equal one only
+if each factor is a Laurent unit. Thus a necessary condition is
+$f(q)=\pm q^m$ for some integer $m$. In particular $|f(1)|=1$.
+
+\np{The power recurrence and the wrapping number}\label{lift}
+On the five-position space with one through strand the
+stripped transfer of $T$ satisfies
+$(T-q^2I)(T-q^4I)=0$. The finite checks are given below.
+Interpolation over $\mathbb Q(q)$ therefore gives for all
+integer powers
+\[
+ M_n=q^{2n}R+q^{2n-2}[n]_{q^2}(M_1-q^2R),\qquad
+              [n]_w=\frac{w^n-1}{w-1}.
+\]
+The data at one are
+\[
+ M_1(1)=\begin{pmatrix}0&0\\98&-293\end{pmatrix},\qquad
+ M'_1(1)=\begin{pmatrix}117600&-329280\\80984&-226729\end{pmatrix}.
+\]
+In particular $M_n(1)$ has first row zero and second row
+$(98n,1-294n)$. Its first row derivative is
+$n(117600,-329280)$. Thus
+\[
+       (\det M_n)'(1)=23520n(5-98n)\ne0\qquad(n\ne0).
+\]
+Every factor is nonsingular over $\mathbb Q(q)$, including
+the braid gaps.
+
+\lead{A twofold lift.}
+Write $P$ for the product in the trace. Lift the framed
+pattern to the double cyclic cover of the solid torus.
+It has stripped core coefficient $\operatorname{tr}(P^2)$,
+since the cut-open diagram is repeated twice. If a meridian
+met the knot once, that cut would give a scalar one-strand
+tangle in the bracket. Repeating it twice squares its scalar.
+The two calculations refer to the same lifted framed link.
+Any overall scalar removed at the three-point cut is squared
+in the lift, so
+\[
+       \operatorname{tr}(P^2)=(\operatorname{tr}P)^2 .
+\]
+This contradicts $\det P\ne0$ by the two-by-two trace
+identity. Parity is odd at every meridian, so the displayed
+three-point cut is minimal.
+
+
+\np{Which gap braids can survive the determinant?}
+Suppose that $|f(1)|=1$. Put $e=(0,1)^t$ and $h_i=98n_i$.
+Each block at one has rank one, with
+$M_{n_i}(1)=e(h_i,1-3h_i)$. Multiplying gives
+\[
+    f(1)=\prod_i (h_i,1-3h_i)S_i(1)e .
+\]
+The factors are integers, hence all are $\pm1$. At $q=1$,
+\[
+ (h_i,1-3h_i) U(1)^3 L(1)^{h_i}=(0,1).
+\]
+Consequently after removing these two powers on the left, the
+remaining unimodular matrix has bottom right entry $\pm1$.
+Up to overall sign it has the form
+\[
+        \begin{pmatrix}1-jk&j\\-k&1\end{pmatrix}
+               =U(1)^jL(1)^k .
+\]
+
+The map of the three-braid group to $\mathrm{PSL}_2(\ZZ)$
+here has kernel generated by the full twist. Indeed in the
+braid presentation set $a=\sigma_1\sigma_2\sigma_1$ and
+$b=\sigma_1\sigma_2$. The relation becomes $a^2=b^3$.
+Quotienting by this central element gives $C_2*C_3$ and
+the displayed generators at one give the standard presentation
+of the modular group. Direct multiplication gives
+$(UL)^3=-q^3 I$. Removing central powers changes $f$ only
+by a signed monomial, so we may assume
+\[
+                         S_i=U^3 L^{98n_i} U^{j_i}L^{k_i}.
+\]
+
+\lead{Removing the unbounded scalar.}
+For $q=2,1/2$ write
+\[
+ d_n=q^{2n-2}[n]_{q^2},\qquad
+ M_n=d_n(M_1+\lambda_n R),\qquad
+ \lambda_n=q^2\big(1/[n]_{q^2}-1\big).
+\]
+Since $[n]_w\ge1$ for $n>0$ and $|[n]_w|\ge1/w$ for $n<0$,
+we have $|\lambda_n|\le20$. Moreover
+$|d_n(2)d_n(1/2)|\ge1$, by pairing reciprocal terms in the
+two geometric sums, which have constant sign separately.
+
+\np{A finite interval check for infinitely many words}\label{boxes}
+Divide each power $U^s,L^s$ by $\max(1,q^s)$. When $j_i=0$
+first combine the lower powers into a single one, relabeling
+its exponent $k_i$. With hats denoting these normalized
+powers put
+\[
+  P_i=(M_1+\lambda_{n_i} R)
+     \widehat{U^3}\,\widehat{L^{h_i}}\,\widehat{U^{j_i}}\,\widehat{L^{k_i}},
+\]
+where $h_i=0$ when $j_i=0$ and $|h_i|\ge98$ otherwise.
+For each $q$ use the following closed interval $I$ and bound $b$.
+\begin{center}
+\begin{tabular}{ccc}
+\toprule
+$q$ & $I$ & $b$\\ \midrule
+$2$ & $[0.4291,0.4298]$ & $50\,000$\\
+$1/2$ & $[0.9096,0.9100]$ & $500$\\ \bottomrule
+\end{tabular}
+\end{center}
+For $z\in I$ write $(X',Y')^t=P_i(1,z)^t$.
+The certificate verifies that $|X'|>b$ with a constant sign
+for each fixed matrix and that $Y'/X'$ lies in the middle
+$80$ percent of $I$.
+
+Here is the entire subdivision. For each of $j_i,k_i$ take
+the eleven singletons $-5,\ldots,5$ and the two tails ending
+at $-6$ or starting at $6$. The $h_i$ options are zero or
+two tails as above. This gives $13(1+12\cdot2)=325$ boxes.
+For an exponent $s$ put
+$(a,b')=(1,q^s)/\max(1,q^s)$. Then
+\[
+ \widehat{U^s}=\begin{pmatrix}b'&(b'-a)/(q-1)\\0&a\end{pmatrix},
+ \qquad
+ \widehat{L^s}=\begin{pmatrix}a&0\\-q(b'-a)/(q-1)&b'\end{pmatrix}.
+\]
+On each cell this pair stays in the segment between its two
+endpoint values, using the limit on an infinite tail. Both
+output coordinates are separately affine in the three segments,
+in $z$ and in $\lambda\in[-20,20]$. Test the corners, requiring
+one sign for $X'$ in each box. With the sign fixed the two
+slope inequalities are linear. Convex combinations in each
+variable prove the bounds throughout.
+
+\np{Why the estimate survives every stack length}
+\begin{proof}[Completion of Theorem~\ref{no}]
+Use the basis $(1,\min I)^t,(1,\max I)^t$ and choose the
+overall sign of each $P_i$ so that $X'>0$. The two columns
+in the new basis are positive. Their sums exceed $b$ and
+each entry is at least one tenth of its column sum. Both
+properties follow by writing the output slope as a convex
+combination of the two endpoints.
+
+For a product of $r$ such matrices, the column sums exceed
+$b^r$ by induction. Both entries of each column are still at
+least one tenth of its sum by positive combination of the
+columns of the leftmost factor. Therefore the absolute trace
+exceeds $b^r/5$. Restore the deleted positive normalizations,
+the factors $d_n$ and the central monomials. This gives
+\[
+             |f(2) f(1/2)|>
+                  \frac{(50\,000\cdot500)^r}{25}>1.
+\]
+A signed monomial gives exactly one. This contradiction proves
+the theorem.
+\end{proof}
+
+\lead{Reproducing the checks.}
+In the source archive, use Python 3 to run
+\texttt{algebra\_test.py} and \texttt{cone.py} in order.
+The first uses only planar pairings. Record a partner
+at each site or a free mark for a through strand. A cup-cap
+reconnects the two sites and their former partners, charging
+$\delta$ for an existing pair and discarding a join of two free
+sites. Expand $I+A^{-2s}e_i$ for each braid letter of sign $s$.
+
+The script checks the last cup on five positions and the
+recurrence on all five states with one free end. Appending the
+last cup to the two input states, applying the word and capping
+the first two sites gives the columns of the block matrix after
+the diagonal change in Section~\ref{transfer}. These calculations
+also check the values and derivatives in Section~\ref{lift}.
+The second script uses rational arithmetic for every endpoint in
+Section~\ref{boxes}. The least absolute first coordinates exceed
+$50\,484$ and $557$ respectively. No floating-point sign test
+is used.
+
+
+\np{One companion determines the annular bracket}\label{read}
+The two-diagram test of Section~\ref{two} used an annular
+skein hypothesis. We can check that hypothesis with one ordinary
+Jones polynomial. In fact a single companion distinguishes
+all different normalized annular brackets up to a specified
+crossing budget.
+
+For a knot pattern $P$ let $\mathcal B_P$ be its annular
+bracket multiplied by $(-A^3)^{-w}$, where $w$ is the writhe
+of the ordinary diagram on the unknotted torus. Give every
+contractible circle value $\delta$. Thus the core has
+$\mathcal B=z$ and a trivial knot in a ball has $\mathcal B=\delta$.
+Insert patterns using zero framing.
+
+\begin{theorem}\label{readthm}
+For each integer $c\ge3$ there is an explicit prime knot $C$
+of crossing number $c$ such that for all knot patterns $P,Q$
+with annular diagrams having fewer than $c$ crossings,
+\[
+               V_{P(C)}=V_{Q(C)}
+        \quad\Longleftrightarrow\quad \mathcal B_P=\mathcal B_Q .
+\]
+For a budget of $D\ge0$ crossings the least possible crossing
+number of such a companion is $\max(3,D+1)$.
+\end{theorem}
+
+Indeed for any companion with at most $D$ crossings, put a copy
+of that knot in a ball disjoint from a meridian disk and compare
+with the core. Both give the companion, but their skeins are
+$\delta V_C$ and $z$. This excludes the unknot as well, and
+every nontrivial knot has at least three crossings.
+
+For odd $c$ take $T(2,-c)$, the negative two-braid knot.
+For even $c$ use the rational knot of Section~\ref{even}.
+
+\lead{An application before the proof.}
+Choose $c=\max(3,D+1)$ for the known test pattern $P$ of
+Section~\ref{two} with $D$ crossings.
+Then $V_{P(C)}=V_C$ already implies $\mathcal B_P=z$ by
+comparison with the core. If $V_{P(C)}=1$, comparison with
+the trivial knot in a ball gives $\mathcal B_P=\delta$,
+so every companion gives a unit. These are exact implications
+for every knot pattern within the budget. They do not say
+that equal annular brackets determine isotopy.
+
+\np{The range of a pattern coefficient}\label{range}
+Write $e_0=1$, $e_1=z$, $e_{j+1}=ze_j-e_{j-1}$. For a
+pattern with $d\le D$ crossings write
+\[
+                        \mathcal B_P=\sum_{j\ge0}p_j(A)e_j.
+\]
+All contributing indices, including a possible zero, have
+the winding parity.
+This follows from the number of essential state circles
+modulo two. Let $s_A,s_B$ count all circles in the two extreme
+planar smoothings, and put
+\[
+     L=-d-2s_B-3w,\qquad U=d+2s_A-3w .
+\]
+Here $U$ denotes an upper endpoint. Then
+\[
+ \operatorname{supp}p_j\subseteq[L+2j,U-2j],\qquad
+ U-L\le4D+4,\qquad [L,U]\subseteq[-6D-2,6D+2].
+\]
+Indeed a state with $l$ choices of the $B$ smoothing contributes
+$A^{d-2l}$ and has at most $s_A+l$ and at most $s_B+d-l$
+circles. At least $j$ of them are essential to contribute to
+$e_j$, since $z^a$ expands in indices at most $a$ with constant
+integer coefficients. Only contractible circles contribute
+powers from $\delta$. The claimed bounds now follow from
+$|w|\le d$, $s_A,s_B\le d+1$ and $s_A+s_B\le d+2$.
+For the last inequality cap the connected saddle cobordism
+between the extreme states. The resulting closed surface has
+Euler characteristic $s_A+s_B-d\le2$.
+
+Let $E_j$ denote evaluation of $e_j$ on the zero-framed $C$,
+including the unknot factor. By skein evaluation,
+\[
+                      \delta V_{P(C)}=\sum_j p_j E_j .
+\]
+The framing correction agrees with that on the ordinary
+closure because the inserted longitude has framing zero.
+Equivalently, the linking change for a pair of curves is the
+product of their signed windings times the longitude framing
+change. Apply this to the pattern and its push-off.
+
+\np{Separating the colors}\label{colors}
+Put $[m]=A^{2m-2}+A^{2m-6}+\cdots+A^{-2m+2}$.
+For the negative two-braid knot the colored evaluations have
+the following form with signs $\epsilon_{ji}\in\{1,-1\}$,
+\[
+ E_j=\sum_{i=0}^j\epsilon_{ji}[2i+1]\,
+              A^{\,2c(j(j+2)-i(i+1))}.
+\]
+To see this, fuse two strands of color $j$. The possible
+colors are $2i$ with $0\le i\le j$, each once. On that channel
+a negative crossing has eigenvalue
+$(-1)^{j-i} A^{j(j+2)-2i(i+1)}$ by the fusion and untwisting
+formulas \cite[Section 3.2]{fusion}. Closing gives the quantum
+dimension $[2i+1]$. Correcting the $-c$ framing multiplies by
+$((-1)^j A^{j(j+2)})^c$. In particular $\epsilon_{ji}=(-1)^i$
+for odd $c$. The highest exponent belongs to $i=0$ because
+$2ci(i+1)>4i$ for $i\ge1$. Thus
+\[
+ \deg E_j=2cj(j+2),\qquad
+ \begin{aligned}
+ E_0&=1,\\
+ E_1&=A^{6c}-[3]A^{2c},\\
+ E_2&=A^{16c}-[3]A^{12c}+[5]A^{4c}.
+ \end{aligned}
+\]
+
+\begin{proof}[Proof of Theorem~\ref{readthm} for odd $c$]
+One implication follows by evaluation. Suppose two evaluations
+agree. Subtract the expansions and let $j$ be the largest index
+where the coefficients differ, if any. The two patterns may
+have different writhes, but all coefficients in the difference
+are supported in $[-6D-2,6D+2]$ for $D<c$.
+
+If $j\ge3$, the gap in the degrees of $E_j,E_{j-1}$ is
+$2c(2j+1)\ge14c>12D+4$. Hence the leading term at $j$
+survives, a contradiction. For $j=2$ with no odd term, the gap
+from $E_0$ is $16c$, again sufficient. A single remaining
+index cannot vanish on evaluation.
+
+\np{When the winding parities differ}
+It remains possible that one pattern has only even indices
+and the other only odd ones. They have no common indices to
+cancel before evaluation. Hence the equality would have to be
+\[
+                        p_0+p_2 E_2=q_1 E_1
+\]
+with the even and odd coefficients coming from their respective
+patterns. Here $q_1\ne0$. By Section~\ref{range},
+\[
+      4c+4\ \le\ \spn_A(q_1 E_1)
+                 \ \le\ 4D+4c+4\ \le\ 8c.
+\]
+If $p_2=0$ the left side of the proposed equality has span at
+most $4D+4$, too small.
+
+Otherwise put $m=\deg p_2$. The common range for the even
+pattern gives $\deg p_0\le m+4D$ when this term is present,
+and $\min\operatorname{supp}p_2\ge m-4D+4$. The highest term
+of $p_2[5]A^{4c}$ at
+\[
+                           m+4c+8
+\]
+is above every term of $p_0$. It lies below every term of
+$p_2[3]A^{12c}$, whose least degree is at least
+$m-4D+12c$. Indeed $8c>4D+8$. It also lies below every term
+of $p_2 A^{16c}$. Thus this term survives together with the
+top term of degree $m+16c$. The even side has span at least
+$12c-8>8c$, the last contradiction.
+\end{proof}
+
+\lead{Recovering the coefficients.}
+Start with $\delta V_{P(C)}$ and put $a=-6D-2$. For $j=D+1$
+down to $3$, terms of the remainder in degrees at least
+$a+\deg E_j$ can only come from $p_j E_j$. Divide from the
+top down to this cutoff to find all of $p_j$, then subtract its
+full product. The bounds in Section~\ref{range} give $j\le D+1$.
+
+If a nonzero remainder has span at most $4D+4$, it is $p_0$.
+Span between $4c+4$ and $8c$ gives $p_1 E_1$. Otherwise
+recover $p_2$ by the same division, now using the gap of $16c$
+over $E_0$. Subtraction leaves $p_0$.
+
+
+\np{Companions with even crossing number}\label{even}
+For even $c\ge4$ put $m=(c-2)/2$. Use the numerator closure
+with positive continued fraction
+\[
+             [m,1,1,m]=\frac{2m^2+2m+1}{2m+1}=\frac pq .
+\]
+The numerator is odd and $q^2+1=2p$. Thus this is an
+amphichiral rational knot \cite{conway}. The usual positive
+twist diagram is reduced alternating with $2m+2=c$ crossings.
+For $m=1$ use the equivalent $[2,2]$ diagram.
+
+Both this knot and the negative two-braid knot for odd $c$
+have crossing number $c$. Indeed the unreduced ordinary bracket
+has span $4c+4$ by the alternating degree formula below, which
+by Section~\ref{range} applied to planar diagrams precludes
+fewer crossings. Both have bridge number two, so are prime by
+the bridge sum formula \cite{schubert}.
+
+\begin{proof}[Proof of Theorem~\ref{readthm} for even $c$]
+The extreme degrees of $E_j$ for this companion are $\pm d_j$,
+where
+\[
+                        d_j=cj(j+1)+2j.
+\]
+In fact, set $n=j+1$ in the unreduced colored degree formulas
+for adequate diagrams \cite[Theorem 3.2]{adequate}. A reduced
+alternating diagram is adequate and $s_A+s_B=c+2$. Taking
+the difference of the extreme degrees and converting to $A$
+gives
+\[
+       \spn_A E_j=2cn^2+2(2-c)n-4=2cj(j+1)+4j .
+\]
+Amphichirality exchanges the ends by $A\mapsto A^{-1}$.
+For $j=0$ the assertion follows directly from $E_0=1$.
+
+Consider any nonempty set of nonzero terms remaining in a
+single evaluation and let $j$ be the highest remaining index.
+Both extreme degrees come from $p_j E_j$. Indeed lower
+indices are at most $j-2$ by parity. For $j\ge2$ the gap is
+\[
+              d_j-d_{j-2}=2c(2j-1)+4>4D+4,
+\]
+larger than the entire coefficient range of this pattern.
+For $j=0,1$ there are no lower terms.
+
+\np{Reading the largest remaining index}\label{largest}
+In particular the remainder $R$ is nonzero. Using the support
+bound for $p_j$ gives
+\[
+   2cj(j+1)+4j\ \le\ \spn_A R\ \le\ 2cj(j+1)+4D+4.
+\]
+These intervals are disjoint in increasing order. The gap to
+the next interval is $4c(j+1)+4j-4D>0$. Thus the span alone
+identifies $j$, even without knowing the winding parity.
+
+The bottom degree of $R$ now determines
+\[
+              u=\min\operatorname{supp}p_j
+               =\min\operatorname{supp}R+d_j .
+\]
+All lower coefficients in this pattern have top degree at
+most $u+4D+4$. Consequently their products with their colors,
+when present, have degree at most
+\[
+                      u+4D+4+d_{j-2}<u+d_j .
+\]
+Divide $R$ by $E_j$ from the top down to degree $u+d_j$ of
+the dividend. At each step the leading term of $E_j$ determines
+the next coefficient of $p_j$. Subtract the full product.
+All the bounds persist after this deletion.
+
+Iteration until the remainder is zero therefore recovers
+every coefficient uniquely. This proves the implication from
+ordinary evaluation to equality of normalized annular brackets.
+The converse follows by skein evaluation.
+\end{proof}
+
+\lead{Example with three crossings allowed.}
+The companion is the figure-eight knot. At $D=3$ the first
+three possible span intervals of the unreduced evaluation are
+\[
+               [0,16],\qquad [20,32],\qquad [56,64].
+\]
+They correspond to largest indices $0,1,2$. In the third
+case subtracting the recovered color-two term leaves the
+constant coefficient. A trefoil companion cannot work on
+this whole budget by the ball example.
+
+\panel{Once the coefficients are known, one may change the
+companion or apply any integral disk twist. Evaluation and the
+twist action on the skein determine the resulting Jones
+polynomials. The geometric wrapping number can still vary.}
+
+
+\np{Testing for a unit on any adequate companion}\label{adequate}
+For the unit question the permitted pattern can be considerably
+larger. Here $C$ need not be one of the companions chosen above.
+A diagram is adequate if, in each of its two extreme states,
+the two arcs at every smoothing belong to different circles.
+
+\begin{theorem}\label{unit}
+Let $C$ have an adequate diagram with $c>0$ crossings and
+$s=s_A+s_B$ extreme state circles in total. Let $P$ be any
+knot pattern with an annular diagram of $D$ crossings. If
+\[
+                          3D<4c+2s-2 ,
+\]
+then $V_{P(C)}=1$ if and only if $\mathcal B_P=\delta$.
+In particular for a reduced alternating diagram the conclusion
+holds for every $D\le2c$.
+\end{theorem}
+
+\begin{proof}
+Write $h_i=\max\operatorname{supp}E_i$ and
+$b_i=-\min\operatorname{supp}E_i$. The same adequate degree
+theorem \cite[Theorem 3.2]{adequate} gives
+\[
+\begin{aligned}
+ h_i&=2c_-i^2+(4c_- -2c+2s_A)i,\\
+ b_i&=2c_+i^2+(4c_+ -2c+2s_B)i,\\
+ h_i+b_i&=2ci^2+2si ,
+\end{aligned}
+\]
+where $c_\pm$ count positive and negative crossings.
+Both quadratics are convex and vanish at zero. In particular
+we can use one end of the degree range even if the other
+end is badly positioned for separating colors.
+
+Suppose $\sum_i p_i E_i=\delta$. Let $j$ be the largest index
+with $p_j\ne0$. First take $j\ge3$ and choose $g$ to be $h$
+or $b$ so that $g_j\ge cj^2+sj$. Read degrees in $A$ or
+$A^{-1}$ accordingly. By parity and convexity, every lower
+index present satisfies
+\[
+               g_i\le (i/j)g_j,\qquad
+               g_j-g_i\ge 2cj+2s .
+\]
+
+\np{Why the last two colors matter}\label{lasttwo}
+The hypothesis and $s\le c+2$ give
+\[
+             6D<8c+4s-4\le 9c+3s-2.
+\]
+In particular $2cj+2s>4D+4-2j$ for $j\ge3$. The top
+degree of $p_j E_j$ in the chosen direction therefore
+survives. Indeed the coefficient range of Section~\ref{range}
+has width at most $4D+4$, and the coefficient of index $j$
+lies at least $2j$ inside each end. This surviving degree
+is at least
+\[
+             cj^2+sj-6D-2+2j>2 ,
+\]
+which contradicts the target $\delta$.
+
+If $j=2$, parity gives $p_2 E_2=\delta-p_0$. The left side
+has span at least $8c+4s$. The right side has span at most
+$6D+4$. To see this, $p_0$ has width at most $4D+4$ inside
+$[-6D-2,6D+2]$, and the two extra exponents are $\pm2$.
+The strict hypothesis rules out this equality too.
+
+If $j=1$, the whole sum is $p_1 E_1$ and its span is at least
+$2c+2s>4$. Thus only $j=0$ remains, giving $p_0=\delta$.
+The converse is immediate. For a reduced alternating diagram
+$s=c+2$ and the strict inequality becomes $3D<6c+2$.
+\end{proof}
+
+\panel{\textbf{A consequence for individual diagrams.}
+With the crossing bound in Theorem~\ref{unit}, the single
+equation $V_{P(C)}=1$ implies
+\[
+                V_{P(H)}=1\qquad\text{for every knot }H.
+\]
+It also implies winding zero by evaluation at $A=-1$ as in
+Section~\ref{two}. Thus a nonzero winding immediately rules
+out the original unit.}
+
+Here $D$ counts crossings in the annular diagram with the
+specified zero framing. The satellite itself can have many more.
+
+
+\np{From one such satellite to exponentially many}\label{rate}
+\begin{corollary}\label{growth}
+Suppose a unit admits the presentation in Theorem~\ref{unit}
+with positive geometric wrapping $r$. Then $r\ge2$ is even.
+There are fixed bounds on Seifert genus, bridge number and
+unknotting number, and a fixed Alexander polynomial, such that
+the count $p_0(N)$ of prime units satisfying all these restrictions
+through minimum crossing number $N$ obeys
+\[
+     \liminf_{N\to\infty}\frac{\log p_0(N)}{N}
+                   \ \ge\ \frac{\log 2}{r^2}.
+\]
+One may identify both reversals and mirrors.
+\end{corollary}
+
+In particular, if there are only finitely many prime units,
+then \emph{every} positive-wrapping presentation of \emph{any}
+unit on a nontrivial alternating companion of crossing number
+$c$ requires at least $2c+1$ annular crossings.
+
+\begin{proof}
+The winding is zero, so parity gives the assertion on $r$.
+Every companion gives a unit. This is precisely the input to
+the counting argument of \cite[Sections 1 and 4]{sat}. For
+clarity we give the reduction and the count.
+
+Remove fixed local knots to get a pattern $Q$. The fixed
+pattern lemma of \cite[Section 1]{sat} gives the same wrapping
+$r$, primality of $Q(H)$ for nontrivial $H$, and bounded
+multiplicity in $H$ for any output. The multiplicity argument
+uses the companionship tree \cite{budney}, cancelling the
+fixed children at each vertex and using prime decomposition
+at connected sums. Every $Q(H)$ is a unit by multiplication.
+
+Winding zero gives a fixed surface for $Q$ in the torus by
+tubing opposite intersections of a spanning surface with the
+axis. Zero framing preserves its Seifert form. Null homotopy
+in the torus gives a bounded number of crossing changes to
+an unknot in a ball by a generic homotopy. Companions of
+bridge number three give bounded bridge number by running
+$r$ parallel strands along a bridge presentation, correcting
+the framing on a monotone segment and inserting the fixed
+pattern tangle on another such segment.
+
+\np{Counting companions and testing the core}\label{core}
+There are $\gg 2^n$ two-bridge knots of crossing number $n$
+up to reflection \cite{suzuki}. Take minimal diagrams and keep
+a common writhe class of size $\gg 2^n/n$. For each unordered
+pair $A,B$ of different members, choose one order and take
+$H=A\#(-B)$, using the reverse mirror of $B$. These companions
+are distinct by prime decomposition and have bridge number
+three. Each has a $2n$ crossing diagram of writhe zero. Hence
+$Q(H)$ has cost at most $a+2r^2 n$ for fixed $a$ by taking
+parallels. Bounded multiplicity, even with mirrors identified,
+gives $\gg 4^n/n^2$ outputs. Set $n=\lfloor(N-a)/(2r^2)\rfloor$
+to obtain the bound.
+\end{proof}
+
+\begin{prop}\label{corethm}
+For any adequate companion $C$ with $\spn_t V_C>D$ and
+any knot pattern of at most $D$ crossings in the annulus,
+\[
+                       V_{P(C)}=V_C\iff\mathcal B_P=z .
+\]
+This holds for every alternating companion of crossing
+number greater than $D$.
+\end{prop}
+\begin{proof}
+Here $4D+4<2c+2s$ so $D<c$. For $j\ge3$ in the proof of
+Theorem~\ref{unit} the surviving extreme also exceeds $g_1$
+since $g_j-g_1\ge(j-1)(cj+s)>6D+2-2j$. For $j=2$ we would
+need $p_2 E_2=E_1-p_0$. The right side has span at most
+\[
+       \max\{2c+2s,\ 4D+4,\ 6D+2+\max(h_1,b_1)\}.
+\]
+Adequacy gives $s_A,s_B\ge2$, so $\max(h_1,b_1)\le4c+2s-4$.
+Also $6D+2<3c+3s-4$. Thus the third entry is less than
+$7c+5s-8<8c+4s$ by $s\le c+2$. All three are too small
+for the left side. Index zero alone is excluded by the span
+of $E_1$, and index one forces $p_1=1$ by cancellation.
+The converse follows by evaluation.
+\end{proof}
+
+\np{What to ask of a proposed operation}\label{conclusion}
+Consider again an exterior $F$ with a fixed list of input
+balls. Prescribe the boundary pairing in each slot, and let
+$P$ be the result on the known cuts $Z_{H_i}$ of the unknot.
+Suppose the outputs are knots and the diagram of $P$ has
+$D$ crossings in the annulus. Take any alternating companion
+$C$ with crossing number greater than $D$.
+
+\begin{corollary}
+Suppose $V_{P(C)}=V_C$. If even one substitution gives a knot
+of wrapping greater than one, the two explicit diagrams of
+Section~\ref{two} include a nontrivial unit of at most $D^2+2D$
+crossings. In that event there are infinitely many prime units.
+\end{corollary}
+\begin{proof}
+Proposition~\ref{corethm} gives the normalized core bracket.
+Apply Theorems~\ref{wrap} and~\ref{twotest}, then the argument
+following Theorem~\ref{twotest}.
+\end{proof}
+
+For example, suppose the same two-slot exterior gives
+\[
+                  V_{F(X,X)(C)}=V_K^2 V_C
+\]
+for every marked cut $X$ closing to a fixed knot $K$.
+Tie $K$ locally into the known cut in both slots.
+The left side becomes $V_K^2 V_{P(C)}$. Cancel the nonzero
+factor. Thus a single ordinary equality on that representative
+already supplies the hypothesis. One need not assume a second
+unit filling, or even that $K$ is a unit, for this cancellation.
+
+\panel{The issue is which cuts the construction accepts.
+A fixed exterior working on every representative must pass
+the known test. An operation using a particular cut because
+of additional properties of that cut can evade the argument.}
+
+In the sphere the order of choices is stronger still.
+One can modify each cut by $G_H$ before any exterior is
+specified. Even an exterior chosen after seeing the modifications
+is subject to Theorem~\ref{single}. We do not know how to
+produce the required nonsplitting unit or proper pattern
+from an arbitrary nontrivial unit.
+
+
+\newpage
+\begingroup
+\small
+\linespread{1.15}\selectfont
+\begin{thebibliography}{99}
+\setlength{\itemsep}{5pt}
+
+\bibitem{bigelow}
+S.~Bigelow, \arx{math/9904100}{The Burau representation is not
+faithful for $n=5$}, p.~403.
+
+\bibitem{budney}
+R.~Budney, \arx{math/0506523}{JSJ-decompositions of knot and link
+complements in the 3-sphere}, Proposition~4.17 and Theorem~4.18.
+
+\bibitem{gabai}
+J.~Hom, T.~Lidman and F.~Vafaee,
+\href{https://msp.org/agt/2014/14-6/agt-v14-n6-p21-s.pdf}{Berge--Gabai
+knots and $L$-space satellite operations}, p.~3746, for the
+solid-torus surgery theorem.
+
+\bibitem{adequate}
+E.~Kalfagianni, \arx{1601.03307}{A Jones slopes characterization
+of adequate knots}, Theorem~3.2.
+
+\bibitem{fusion}
+E.~Kalfagianni and C.~R.~S.~Lee,
+\href{https://users.math.msu.edu/users/kalfagia/diameter.pdf}{Jones
+diameter and crossing number of knots}, Section~3.2, Figure~5.
+
+\bibitem{conway}
+L.~H.~Kauffman and S.~Lambropoulou,
+\arx{math/0311499}{On the classification of rational tangles}
+and \arx{math/0212011}{On the classification of rational knots},
+especially Theorems~5 and~6 of the latter.
+
+\bibitem{ren}
+Q.~Ren, \arx{2609.11084}{A counterexample to the wrapping number
+conjecture}, Section~2.2.
+
+\bibitem{schubert}
+J.~Schultens, \arx{math/0111032}{Additivity of bridge number of
+knots}, including Theorem~3 on satellites.
+
+\bibitem{suzuki}
+M.~Suzuki, \arx{1606.04677}{Epimorphisms between $2$-bridge knot
+groups and their crossing numbers}, p.~7 for the
+Ernst--Sumners count.
+
+\medskip
+\item[]\textbf{\color{sea}Project drafts.}
+The following links refer to revision \texttt{9886e08}.
+The small tangle and prime multiplicity arguments depend on
+these working proofs.
+
+\bibitem{probe}
+\repo{Detection_4/09-tangles.tex}{Testing a tangle with knot closures},
+Detection 4.
+
+\bibitem{bridge}
+\repo{Detection_5/jones-trial-11/bridge.md}{What a universal
+construction from cut knots would have to use}, Trial 11.
+
+\bibitem{sat}
+\repo{Detection_6/jones-trial-16/satellite.md}{Proper satellites
+and growth of prime Jones units}, Trial 16, Sections 1 and 4.
+
+\bibitem{repeat}
+\repo{Detection_7/jones-moment-02/tangle.md}{Testing a fixed
+construction on different cuts of one knot}, Note 02.
+
+\bibitem{detours}
+\repo{Detection_8/jones-moment-07/detours.pdf}{Fixed ranks in
+Jones polynomial fibers}, Note 07, Theorem 9 and its appendices.
+\end{thebibliography}
+\endgroup
+\end{document}

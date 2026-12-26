@@ -1,0 +1,841 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[top=25mm,bottom=24mm,left=25mm,right=25mm,headheight=15pt,headsep=9mm,footskip=12mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,amssymb,mathpazo,microtype,fancyhdr,titlesec,booktabs,xcolor,tikz}
+\usepackage[colorlinks=true]{hyperref}
+\definecolor{ink}{HTML}{152E41}
+\definecolor{sea}{HTML}{00665B}
+\definecolor{mist}{HTML}{E5F2ED}
+\definecolor{slate}{HTML}{486276}
+\definecolor{rust}{HTML}{AA4B2D}
+\hypersetup{linkcolor=sea,urlcolor=sea,citecolor=sea,pdftitle={What the third color detects},pdfsubject={Prime exceptions and satellite patterns}}
+\newcommand{\tagline}[1]{\textsf{\footnotesize\bfseries\color{sea}#1}}
+\newcommand{\lead}[1]{\par\medskip\noindent\textbf{\color{sea}#1}\enspace}
+\newcommand{\panel}[1]{\par\smallskip\noindent\begingroup\setlength{\fboxsep}{9pt}\colorbox{mist}{\parbox{\dimexpr\linewidth-18pt\relax}{#1}}\endgroup\par\smallskip}
+\newcommand{\UU}{\mathcal U}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\repo}[2]{\href{https://github.com/crypsis3301/Jones-Vassiliev-Polynomial/blob/9886e08473f894aaa4a4941c458e15037a510631/#1}{#2}}
+\newtheoremstyle{main}{7pt}{6pt}{\itshape}{}{\color{sea}\bfseries}{.}{.5em}{}
+\theoremstyle{main}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\titleformat{\section}{\Large\bfseries\color{ink}}{\color{sea}\thesection}{.6em}{}
+\titlespacing*{\section}{0pt}{15pt plus 3pt minus 2pt}{8pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\tagline{JONES POLYNOMIALS}}\fancyhead[R]{\small\sffamily\color{slate}Cables and satellites}
+\fancyfoot[L]{\footnotesize\sffamily\color{slate}Research draft\quad/\quad Note 15B}
+\fancyfoot[R]{\bfseries\color{sea}\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\setlength{\parindent}{1.2em}
+\setlength{\emergencystretch}{1.5em}
+\setlength{\abovedisplayskip}{7pt}
+\setlength{\belowdisplayskip}{7pt}
+\linespread{1.31}
+\setlength{\parskip}{2pt}
+\raggedbottom
+\begin{document}\color{ink}
+\newcommand{\np}{\newpage\section}
+\newcommand{\arx}[2]{\href{https://arxiv.org/pdf/#1}{#2}}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Det}{\operatorname{det}}
+\newcommand{\lk}{\operatorname{lk}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\C}{\mathbb C}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\mm}{\mathfrak m}
+\newcommand{\auxpaper}{\href{matrices15.pdf}{Note 15A}}
+\newcommand{\earlier}{\repo{Detection_6/jones-trial-16/satellite.md}{Trial 16}}
+\newcommand{\cable}{\arx{1501.01574\#page=11}{Kalfagianni and Tran, equation (3)}}
+\newcommand{\sq}{R}
+\newcommand{\inv}[1]{\overline{#1}}
+\clubpenalty=5000\widowpenalty=5000\displaywidowpenalty=5000
+\noindent\tagline{RESEARCH NOTE \quad 15B \quad / \quad KNOT DETECTION}
+\vspace{7mm}
+
+\noindent{\huge\bfseries What the third color detects\par}
+\smallskip
+\noindent{\Large\color{sea}Two knotted bands and the ordinary Jones polynomial\par}
+\bigskip
+
+\noindent Tie a knot into each of two untwisted bands on a disk. Arrange
+the ends alternately and put the bands on opposite sides. Let $B(L,H)$
+be the boundary, where $L$ and $H$ are the two knots. The ordinary Jones
+polynomial of this boundary satisfies a product identity,
+\[
+  1-V_{B(L,H)}=\frac{q+1+q^{-1}}{q+2+q^{-1}}\,
+                  (J_3(L)-1)(J_3(H)-1).
+\]
+Here $J_n$ is the zero-framed reduced Jones polynomial in dimension $n$.
+Thus $J_1=1$, $J_2=V$ and the unknot $U$ has every $J_n=1$.
+
+\panel{\textbf{A consequence for the number of exceptions.}
+If \emph{any} nontrivial knot has $J_3=1$, then at least
+$2^{N/4-o(N)}$ prime ribbon knots through $N$ crossings have ordinary
+Jones polynomial one, genus one and Alexander polynomial one. Their
+bridge and unknotting numbers can be bounded independently of $N$.}
+
+\medskip
+We also use the product in reverse. Ordinary Jones evaluations on
+prime genus-one ribbon knots recover every color of every knot.
+There is a finite size bound for each color. Finally, an application
+of \auxpaper\ distinguishes exponentially many third colors among
+the exceptions whenever a knot with $J_3=1$ has a later nontrivial color.
+
+The starting hypothesis in the panel is open. No implication from
+$V=1$ alone to $J_3=1$ is assumed in these results.
+
+\lead{Relation to previous work.}
+\repo{Detection_7/jones-trial-24/RESULTS.md}{Trial 24} already gives
+the exponent $(\log2)/4$ for prime units without the ribbon requirement.
+Its \repo{Detection_7/jones-trial-24/strategy-review.md}{two-band calculation}
+uses a twist in one band. Here both bands are untwisted and a fixed
+ribbon input supplies the ribbon condition without losing the exponent.
+The \repo{Detection_1/JVP_Whitehead.tex}{earlier Whitehead tower}
+recovers colors from iterated doubles. Our probes have a uniform
+topological restriction and an explicit finite diagram bound.
+
+\np{The two bands}
+Use oriented tame knots in the oriented sphere. The symbol $-K$ means
+the reversed mirror and $K^{\# n}$ denotes a connected power. Write
+$c,b,u,g$ for crossing number, bridge number, unknotting number and
+Seifert genus. A \emph{unit} means a knot with $V=1$.
+
+Take a square disk in a separating sphere. In one complementary ball
+attach an oriented strip to the north and south sides, and in the
+other attach one to the east and west sides. Leave four short corner
+arcs of the disk boundary. Each strip is the product ribbon of a
+long knotted arc with its zero framing relative to the standard
+closing arc on the sphere. Close the first arc to obtain $L$ and
+the second to obtain $H$. We use the orientations of the balls in
+the ambient sphere to specify handedness.
+
+\begin{center}
+\begin{tikzpicture}[scale=.88, every node/.style={font=\small}]
+\filldraw[fill=mist,draw=ink,line width=1pt,rounded corners=3pt] (-1.5,-1) rectangle (1.5,1);
+\draw[sea,line width=3pt] (-.78,1)--(.78,1) (-.78,-1)--(.78,-1);
+\draw[rust,line width=3pt] (-1.5,-.52)--(-1.5,.52) (1.5,-.52)--(1.5,.52);
+\node[sea] at (0,1.45) {$L$};
+\node[sea] at (0,-1.45) {$L$};
+\node[rust] at (-1.95,0) {$H$};
+\node[rust] at (1.95,0) {$H$};
+\node[ink] at (0,0) {disk};
+\draw[->,line width=.85pt,slate] (2.65,0)--(3.7,0);
+\begin{scope}[shift={(6.15,0)}]
+\foreach \x in {-1.15,1.15} {
+ \draw[sea,line width=1.2pt] (\x,-1.05)--(\x,1.05);
+ \filldraw[draw=ink,fill=white] (\x,-.92) circle (2.6pt);
+ \filldraw[draw=ink,fill=white] (\x,.92) circle (2.6pt);
+}
+\filldraw[fill=mist,draw=sea] (-1.47,-.4) rectangle (1.47,.4);
+\node[sea] at (0,0) {parallel of $L$};
+\draw[rust,line width=1.2pt] (-1.15,1.05)--(1.15,1.05)
+ (-1.15,-1.05)--(1.15,-1.05);
+\node[rust] at (0,1.49) {pair along $H$};
+\node[rust] at (0,-1.49) {return along $H$};
+\end{scope}
+\end{tikzpicture}
+
+{\small\color{slate}The four attachment intervals alternate. On the right,
+the two horizontal arcs travel together as the zero-framed parallel
+of $H$ in the second ball. The drawing records the gluing.}
+\end{center}
+
+The resulting surface has genus one and a single boundary component.
+The corners identify the four ends of the parallel of $L$ with those
+of the parallel of $H$ after a quarter turn. When either band is
+trivial, its two sides close the other two strands by a cup and cap.
+This boundary bounds the strip about the other arc with its two
+short ends, hence is unknotted.
+
+With $L$ fixed, this is a satellite pattern in $H$. It meets the
+displayed meridian disk twice in opposite directions. The two
+zero-framed parallels and the corner joining arcs also specify the
+framing convention for our evaluations.
+
+\section{Nontriviality and the ribbon choice}
+\begin{lemma}\label{top}
+If $L,H\ne U$, the knot $B(L,H)$ is prime of genus one with
+Alexander polynomial one. For fixed nontrivial $L$ the pattern in $H$
+has geometric wrapping number two and winding zero.
+If $L$ is ribbon, so is $B(L,H)$. For $L=A\#(-A)$ we have
+$u(B(L,H))\le 8u(A)$.
+\end{lemma}
+\begin{proof}
+Start with both strips trivial and encircle the middle of each by
+a small unknotted axis bounding a disk cutting across that strip.
+The axes are an unlink, with disjoint disks in the two balls.
+The boundary loop reads $xyx^{-1}y^{-1}$, up to choice of meridians,
+starting point and direction, in the free group on the two axis
+meridians. Indeed its passages through the two disks alternate and
+have opposite signs on each disk.
+
+No component splits off. If the boundary splits off it is
+null-homotopic in the unlink complement. If an axis splits off, the
+boundary lies in a ball with the other unknotted axis removed, where
+zero linking again makes it null-homotopic. Both contradict the
+commutator. Every boundary torus of the link exterior is therefore
+incompressible. A compression disk would have longitude slope by
+linking number and would give a spanning disk disjoint from the
+other components.
+
+Tying the strips replaces the axis neighborhoods by the exteriors
+of $L,H$ with meridian and preferred longitude exchanged up to signs.
+This is the zero-framed satellite construction, since the meridional
+disk of the complementary solid torus has boundary the axis longitude.
+Both inserted exteriors have incompressible boundary. The amalgamated
+product normal form preserves the injections of the torus groups
+at each gluing, using the loop theorem for injectivity. Thus the final exterior contains a copy of $\ZZ^2$
+in its group, impossible for an unknot exterior.
+
+The spanning surface gives genus one, hence primality by genus
+additivity. The winding-zero satellite formula for the Alexander
+polynomial gives $\Delta_{B(L,H)}=\Delta_{B(L,U)}=1$.
+Wrapping at most two and even follows from the disk. Wrapping zero
+would make the output independent of $H$, contradicting nontriviality.
+
+Cutting away the $H$ band leaves the two boundary strands of an
+untwisted annulus about $L$. A ribbon disk for $L$ in the four-ball
+has two disjoint small parallel translates, each with no radial
+maxima by stability of the Morse critical points. Their boundary framing is zero by disjointness. Attaching
+the deleted band in a collar adds one saddle joining the two disks
+to form a disk with no maxima. This proves the ribbon assertion.
+
+The standard ribbon double $A\#(-A)$ can be drawn with opposite
+writhes on the two diagrams, hence zero blackboard framing. Pair
+every unknotting switch on $A$ with its reflected switch on $-A$.
+The total writhe remains zero and the resulting long arc is trivial
+with zero framing. Each crossing switch lifts to four switches
+on a parallel. The output is now $B(U,H)=U$, proving the bound.
+\end{proof}
+
+\lead{Costs.}
+For fixed $L$, the ordinary bridge bound is $b(B(L,H))\le 2b(H)+O_L(1)$.
+Take two nearby copies of a bridge presentation outside a small
+monotone interval. Insert the framing turns on that interval with
+both strands monotone in height, and then the fixed tangle with
+a bounded number of maxima. For a zero-writhe diagram of $H$ with
+$s$ crossings we have $c(B(L,H))\le4s+O_L(1)$ by using the two
+blackboard parallels. For arbitrary diagrams first correct the framing
+with at most $s$ curls. These bounds are symmetric between the bands.
+
+\section{What the ordinary polynomial measures}
+Write $q=A^{-4}$ in the bracket, put $\delta=-A^2-A^{-2}$, and use
+unreduced bracket trace with empty diagram one. Let $I$ denote two
+straight strands and $E$ the cup-cap. Then $E^2=\delta E$ and
+$P=I-E/\delta$ projects onto the three-dimensional summand of the
+tensor square of the fundamental representation.
+
+We recall a general fact about a framed long knot. Coloring it with
+an object $W$ gives an endomorphism natural in $W$. An intertwiner
+slides along the strand by naturality of crossings and duality of
+cups and caps. On a simple of dimension $j$ the map is scalar and
+its zero-framed scalar is $J_j$ by closing and dividing by the quantum
+dimension. Consequently on a direct sum of simples the operator
+is the direct sum of those scalars, including multiplicities. Cabling
+the strand means using a tensor product as its color. These statements
+are over the generic rational function field, and all evaluations
+below are identities there.
+
+\begin{theorem}\label{product}
+For any two knots, writing $[j]=(q^{j/2}-q^{-j/2})/(q^{1/2}-q^{-1/2})$,
+\[
+ V_{B(L,H)}=1-\frac{[3]}{[2]^2}
+                    (J_3(L)-1)(J_3(H)-1).
+\]
+In particular $B(L,H)$ is an ordinary unit precisely when at least
+one input has $J_3=1$.
+\end{theorem}
+\begin{proof}
+Put $x=J_3(L)-1$ and $y=J_3(H)-1$. The two parallel operators are
+$I+xP$ and $I+yP$. A quarter turn exchanges $I$ and $E$, so gluing
+gives the trace
+\[
+  \tr\big((E+x(E-I/\delta))(I+yP)\big)
+          =\delta-xy(\delta^2-1)/\delta .
+\]
+Indeed $\tr E=\delta$, $\tr I=\delta^2$, $EP=0$, and
+$\tr P=\delta^2-1$. Divide by $\delta$ and use
+$\delta^2=[2]^2$. There is no residual framing power. The
+right side after division has value one and derivative zero at one,
+as does the normalized Jones polynomial. These fix any signed
+monomial ambiguity.
+\end{proof}
+
+For other colors too, the framing correction for this gluing is
+independent of the knots tied into the bands. Each substitution is
+a zero-framed satellite insertion, which changes the framing of the
+output by the companion framing change times the square of winding.
+Equivalently, use zero-writhe diagrams of both inputs. Crossings
+introduced on a two-parallel then give zero net writhe, and the
+corner arcs are fixed. The disk with two untied strips gives the
+trivial normalization.
+
+\lead{A first equivalence.}
+The third color detects the unknot on all knots if and only if
+$V$ detects the unknot among the $B(L,H)$ with $L,H\ne U$.
+Indeed a third-color counterexample can be paired with any
+nontrivial knot, and conversely a pair giving an ordinary unit
+provides a third-color counterexample by Theorem~\ref{product}.
+One may even fix $H$ to be the square knot, as we verify next.
+
+\section{Reading colors from ordinary values}
+Recall Habiro's expansion, as in
+\arx{math/0508100}{Garoufalidis and L\^e, \S3.2}.
+For each knot there are $H_k\in\ZZ[q^{\pm1}]$, $H_0=1$, with
+\begin{equation}\label{hab}
+ J_n=\sum_{k=0}^{n-1} H_k(q)\prod_{j=1}^k(X_n-X_j),
+          \qquad X_j=q^j+q^{-j}.
+\end{equation}
+Here $X_j$ denotes a Laurent polynomial, and we denote the simple
+object of dimension $j$ by $W_j$. This also proves the two
+normalizations at one used above. At $q=e^h$ the coefficient of
+$h^2$ in $J_n$ equals $(n^2-1)H_1(1)$.
+
+Take a trefoil $T$, so $V_T=q+q^3-q^4$ up to inversion and
+$H_1(1)=-1$. For $R=T\#(-T)$, multiplicativity gives
+\[
+              J_j(R;e^h)=1-2(j^2-1)h^2+O(h^3).
+\]
+In particular $J_3(R)\ne1$. Hence $V_{B(L,R)}$ determines $J_3(L)$
+exactly by Theorem~\ref{product}.
+
+Write $C_{\epsilon,p}L$ for the cable with winding $p\ge2$ and
+meridional coefficient $\epsilon=\pm1$ in the zero framing. For
+$D_j=[j]J_j$ and $D_{-j}=-D_j$ at positive $j$, \cable\ gives
+\begin{equation}\label{cab}
+ D_n(C_{\epsilon,p}L)
+  =q^{\epsilon p(n^2-1)/4}
+       \sum_{k=-(n-1)/2}^{(n-1)/2}
+        q^{-\epsilon k(pk+1)}D_{2pk+1}(L),
+\end{equation}
+where the step is one. All applications use $p$ even or $n$ odd.
+For $n=3$ the $k=0$ term is one. After removing this term and the
+known prefactor, the two signs give the matrix
+\[
+ \begin{pmatrix}
+ q^{-(p+1)} & -q^{-(p-1)}\\
+ q^{p+1} & -q^{p-1}
+ \end{pmatrix}
+\]
+on the pair $(D_{2p+1},D_{2p-1})$. Its determinant is
+$q^2-q^{-2}$, nonzero as a rational function.
+
+\begin{theorem}\label{recover}
+Let $K$ be any knot given by a diagram with at most $N$ crossings.
+For each $r\ge2$ its polynomial $J_r(K)$ can be recovered from
+$O(r\sqrt{N+1})$ ordinary Jones evaluations. Every knot evaluated
+is prime and ribbon of genus one with Alexander polynomial one
+and unknotting number at most eight. Each has a diagram with
+$O(r^2(N+1)^2)$ crossings.
+\end{theorem}
+\begin{proof}
+Put $L=K\#T$. For an even integer $m\ge2$ use the list
+\[
+ B(L,R),\qquad B(C_{\epsilon,p}L,R)
+    \quad(\epsilon=\pm1,\ p=2,4,\ldots,m).
+\]
+Both inputs of every pair are nontrivial. Indeed $L$ has $T$ as a
+summand. In a cable the companion torus is incompressible outside
+by nontriviality, and inside because any compression in the solid torus
+would be a meridional disk missing a curve of nonzero winding.
+The claims about the probes now follow from Lemma~\ref{top}, since
+$u(T)=1$. The product formula and the two signs of \eqref{cab}
+supply all the odd colors of $L$ through $2m+1$.
+Divide by the corresponding $J_j(T)$, which are nonzero by their
+value at one, to get those of $K$.
+
+For even $r$ we need an interpolation step. All exponents of $J_r(K)$
+lie in $[-D,D]$ for
+\[
+                      D=10(r+1)^2(N+1).
+\]
+Indeed add at most $N$ framing curls and use the annular Chebyshev
+expansion in at most $r-1$ parallels. With $s\le2N(r-1)^2$
+crossings, a state has at most $s+r$ circles since smoothing increases
+the number of components by at most one per step. The absolute
+$A$-exponents are at most $3s+2r$. Exact division by the symmetric
+quantum dimension cannot enlarge the range in either direction.
+This proves the stated conservative bound in $q$.
+
+Take the least even $m\ge\sqrt D$. In \eqref{hab} truncate at
+$k=\max(r,2m+1)$ and replace $X_n$ by a variable $Z$. The resulting
+polynomial $F$ gives every required evaluation, since the extra terms
+contain a zero factor. Divide it by the monic polynomial
+\[
+                G(Z)=\prod_{i=0}^{m}(Z-X_{2i+1}).
+\]
+The remainder is integral Laurent in its coefficients and determined
+by interpolation over the fraction field on the known odd nodes.
+Thus we know $J_r(K)$ modulo $G(X_r)$ in the Laurent ring.
+For even $r$ the modulus has span
+\[
+   2\sum_{i=0}^{m}\max(r,2i+1)\ge 2(m+1)^2>2D .
+\]
+Two representatives supported in $[-D,D]$ must coincide, because
+spans add in a product. To compute the representative, strip the
+monomial from the modulus, multiply the residue by $q^D$, and
+reduce over $\Q$ modulo the resulting polynomial, whose constant
+coefficient is nonzero. Divide the resulting remainder by $q^D$.
+Odd $r$ is already on the list.
+
+There are $m+1$ evaluations. A zero-framed diagram for $L$ costs
+$O(N+1)$ crossings. Take $p$ parallels and the $p-1$ crossings of
+the meridional turn, correct the new framing by curls, and then use
+the two bands, one of fixed cost. This costs $O(m^2(N+1))$ crossings,
+as asserted. The estimate counts queries and diagram sizes. It
+makes no computational complexity claim about evaluating the
+ordinary polynomial.
+\end{proof}
+
+\section{A counting consequence with a ribbon constraint}
+For a knot $A$ the standard ribbon disk for $A\#(-A)$ can be seen by
+taking a proper long arc $\alpha\subset B^3$ and the disk
+$\{(x,t)\in B^4:x\in\alpha\}$. Its boundary runs over the arc in
+the two hemispheres with opposite orientations. The squared radius
+$\|x\|^2+t^2$ on the disk has no interior maximum. A generic choice
+makes it Morse. We will use this construction on the fixed side of
+$B$, leaving the other knot free to vary.
+
+\begin{theorem}\label{count}
+If $K\ne U$ and $J_3(K)=1$, then for some constants $b_0,u_0$
+the number $p(N)$ of prime ribbon units $P$ with
+\[
+ c(P)\le N,\quad g(P)=1,\quad \Delta_P=1,\quad
+ b(P)\le b_0,\quad u(P)\le u_0
+\]
+satisfies $\liminf_{N\to\infty}N^{-1}\log p(N)\ge(\log2)/4$.
+This holds even identifying mirrors and reversals. If $K$ has
+every color one, one can require every $P$ counted to have every
+color one.
+\end{theorem}
+\begin{proof}
+Fix $L=K\#(-K)$. For every nontrivial $H$ the knot $B(L,H)$
+has the required topological properties by Lemma~\ref{top}, with
+the bridge bound uniform whenever $b(H)$ is bounded.
+It is a unit by Theorem~\ref{product}. If every color of $K$ is one,
+the same holds for $L$. Its long-knot operator on every tensor
+square is then identity. In all colors the gluing gives the values
+of $B(U,H)=U$.
+
+Use the companion count from \earlier, \S\S1 and 4.
+The pattern has wrapping two by Lemma~\ref{top}, so the bounded
+multiplicity lemma there applies. It has no local knot since its
+unknot closure is unknotted. In particular the number of distinct
+oriented nontrivial companions of a given output is bounded in
+terms of the fixed pattern alone.
+
+By the two-bridge enumeration of Ernst and Sumners, as recorded in
+\arx{1606.04677\#page=7}{Suzuki, p.~7}, there are $\gg2^n$
+two-bridge knot types of crossing number $n$, even up to mirrors.
+Choose minimal diagrams and keep one writhe class containing
+$\gg2^n/n$ types. For each unordered pair of distinct types $A,B$
+use one ordering and take $H=A\#(-B)$. Prime decomposition
+distinguishes the pairs, since two-bridge knots are prime by
+bridge additivity. The companions have bridge number three and
+diagrams of $2n$ crossings with writhe zero. The displayed costs
+in Section 2 give
+\[
+            c(B(L,H))\le 8n+C_L.
+\]
+Here is also a direct multiplicity check for this choice of $H$.
+By \href{https://www.math.ucdavis.edu/~jcs/pubs/satelliteknots.pdf}{Schubert's bridge bounds as stated by Schultens, Theorem 3},
+a two-bridge knot has no essential companion torus. Thus $H$ has
+a composing piece and two leaves in its JSJ decomposition.
+Gluing the fixed pattern exterior along the incompressible companion
+torus gives a bounded number of JSJ pieces, since redundant tori can
+be removed. By \arx{math/0506523}{Budney, Propositions 4.14 and 4.17,
+Theorem 4.18 and Corollary 4.19}, each possible $H$ is a summand of
+a JSJ companion. Each such companion has bounded bridge number
+by the bridge bound for the output and the satellite inequality.
+By bridge additivity it therefore has boundedly many prime factors
+and boundedly many summands. This proves the needed uniform bound.
+
+Thus we obtain $\gg_L 4^n/n^2$ distinct outputs at this cost,
+allowing a further constant factor for mirrors and reversals.
+Set $n=\lfloor(N-C_L)/8\rfloor$ to finish.
+\end{proof}
+
+In the earlier winding-zero argument the ribbon count came from
+choosing the two variable knots equal. Putting the ribbon double in
+the fixed band allows all pairs in the count. This improves the
+earlier guaranteed ribbon exponent from $(\log 2)/8$ to $(\log 2)/4$
+under the third-color hypothesis, and fixes the genus at one.
+
+\section{How little control on units would suffice}
+For a nonzero rational function $f$ put
+\[
+ \mm(f)=\log M(f)=\int_0^{2\pi}\log|f(e^{it})|\frac{dt}{2\pi}.
+\]
+This quantity adds on products. For an integral Laurent polynomial
+it is nonnegative by Jensen's formula. Write $V_K=\sum a_jq^j$
+and $E(K)=\sum a_j^2$. The auxiliary question in this series is
+\begin{equation}\tag{Q}\label{Q}
+                       M(J_3(K))\le E(K)\quad\text{for all }K.
+\end{equation}
+\href{products15.pdf}{Note 15C} tests this estimate under mixed
+connected sums. Here we isolate what is needed from it on units.
+
+\begin{theorem}\label{unit}
+The following conditions are equivalent.
+\begin{enumerate}
+\item On all units of crossing number at most $N$, the maximum
+      of $\mm(J_3)$ is $o(N)$.
+\item $M(J_3)$ is uniformly bounded on the units.
+\item For every knot, $V=1$ implies $J_3=1$.
+\item On all knots the three tests $V=1$, $J_3=1$, and
+      $J_j=1$ for every $j$ are equivalent.
+\end{enumerate}
+In particular \eqref{Q} implies all four.
+\end{theorem}
+\begin{proof}
+Under condition 1 take any unit $K$. Every $K^{\#s}$ is a unit of
+crossing number at most $s(c(K)+1)$. Its logarithmic measure in
+dimension three is $s\mm(J_3(K))$. Hence $\mm(J_3(K))=0$.
+This also follows under condition 2, which implies condition 1.
+
+Remove a power of $q$ from $J_3(K)$ to get a polynomial with
+nonzero constant coefficient. By integrality and Jensen's formula,
+measure one forces leading coefficient of absolute value one and
+every root of modulus at most one. The constant coefficient then
+forces every root to have modulus one. There is no root at one.
+Equation~\eqref{hab} at $n=2$ gives $H_1=0$ since $V_K=1$, so
+$J_3(K;e^h)=1+O(h^4)$. Each nonzero root $\alpha$ contributes
+\[
+   \left.\frac{d^2}{dh^2}\log(e^h-\alpha)\right|_{h=0}
+                  =\frac{-\alpha}{(1-\alpha)^2}
+                  =\frac{1}{|1-\alpha|^2}>0
+\]
+to the second logarithmic derivative. The monomial has zero
+contribution. Thus there are no such roots. The value and first
+derivative fix $J_3(K)=1$, proving condition 3.
+
+Assume condition 3, and start with \emph{any} $K$ satisfying
+$J_3(K)=1$. For even $p\ge2$ suppose $J_{p-1}(K)=J_{p+1}(K)=1$.
+At $n=2$ the cable formula~\eqref{cab} uses just these dimensions
+up to sign. Both cables give the ordinary value of the corresponding
+cable of $U$, which is unknotted. Condition 3 applies to both cables,
+so they have third color one. Our two-sign system then gives
+$J_{2p-1}(K)=J_{2p+1}(K)=1$. Beginning at $p=2$ and increasing by
+two proves every odd color is one, since the next inputs are among
+the odd indices already covered.
+
+Finally a common truncation in~\eqref{hab} gives
+\[
+                 X_n-X_r\ \mid\ J_n(K)-J_r(K)
+                      \qquad(n>r).
+\]
+As $n$ runs through large odd indices, the divisor has unbounded
+span. The dividend is the fixed $1-J_r(K)$, which must vanish.
+This proves condition 4, which gives condition 2 with bound one.
+On units the right side of~\eqref{Q} equals one.
+\end{proof}
+
+\begin{corollary}\label{fork}
+If the number of prime ribbon units in Theorem~\ref{count} has lower
+exponential rate less than $(\log 2)/4$ for every choice of $b_0,u_0$
+(counting at least one for purposes of taking logarithms), then every
+nontrivial unit $K$ satisfies $M(J_3(K))>1$. In particular, under
+this count hypothesis, condition 1 of Theorem~\ref{unit} is equivalent
+to ordinary unknot detection.
+\end{corollary}
+\begin{proof}
+The count excludes every nontrivial knot with $J_3=1$.
+For an ordinary unit, measure one in dimension three would force
+$J_3=1$ by the root argument alone. The converse implication for
+detection follows by restricting to the unknot.
+\end{proof}
+
+The count hypothesis holds in particular if there are only finitely
+many prime units. Thus an exceptional finite nonempty set of primes
+would force a violation of \eqref{Q} on each member, with
+exponentially growing violations on its connected powers.
+Neither hypothesis of this detection criterion has been proved
+in general.
+
+
+\section{Growth on prime ribbon knots}
+We will use the following input from \auxpaper, Theorem 1. For
+\begin{equation}\label{function}
+ f(K)=\sum_{j=1}^d b_j(z)J_j(K),\qquad
+ b_j\in\Q(z),\quad d\ge2,\quad b_d\ne0 ,
+\end{equation}
+where $z$ is a fixed root of $q$, fix any braid index $m\ge4$.
+For some $\eta>0$ and all sufficiently large $N$ there are
+$e^{\eta N}$ or more distinct values on hyperbolic knots of braid
+index $m$ with $c\le N$ and $\mm(f)\ge\eta N$.
+An integral power substitution leaves the mean unchanged.
+This input uses no kernel assumption. We use the fixed braid index
+to bound the bridge number of the companion.
+
+For the $j$-colored two-band calculation let $P_k$ project onto
+$W_{2k+1}$ in the multiplicity-free decomposition
+\[
+            W_j\otimes W_j=\bigoplus_{k=0}^{j-1}W_{2k+1}.
+\]
+We identify duals by self-duality in the ribbon category.
+The parallel operator of a knot $L$ is
+$T_j(L)=\sum_{k=0}^{j-1}J_{2k+1}(L)P_k$. Write $\rho$ for the
+quarter turn of the four endpoints. It is a linear isomorphism
+of the intertwiner space by bending legs, and $\rho(I)$ spans the
+line of $P_0$ by the cup-cap relation. Write
+$\rho(T_j(L))=\sum_k a_k(L)P_k$. Taking the trace gives
+\begin{equation}\label{rotate}
+ J_j(B(L,H))=\lambda_j\sum_{k=0}^{j-1}
+                    [2k+1]a_k(L)J_{2k+1}(H).
+\end{equation}
+The nonzero factor $\lambda_j$ includes the normalizing dimension
+and any fixed convention for rotation. It is independent of both
+knots by the zero-framing observation after Theorem~\ref{product}.
+All coefficients are rational after a common root substitution.
+
+\begin{theorem}\label{ribbon}
+For each $f$ in~\eqref{function} there are constants $\eta>0$ and
+$b_0$ such that for all sufficiently large $N$ there are at least
+$e^{\eta N}$ distinct values $f(P)$ with $\mm(f(P))\ge\eta N$ on
+prime ribbon knots satisfying
+\[
+          c(P)\le N,\quad g(P)=1,\quad\Delta_P=1,\quad
+          b(P)\le b_0,\quad u(P)\le 8d .
+\]
+\end{theorem}
+\begin{proof}
+Take $L_i=R^{\#i}$ for $1\le i\le d$. The scalars
+$r_k=J_{2k+1}(R)$, $0\le k<d$, are nonzero and pairwise distinct
+by their expansions at $e^h$ in Section 4. The coordinate matrix
+of the $T_d(L_i)$ is $(r_k^i)_{k,i}$. Its determinant is a
+Vandermonde times $\prod_k r_k$. These $d$ operators therefore
+span the intertwiner space, and so do their rotations. In particular
+some $i$ has $a_{d-1}(L_i)\ne0$ in dimension $d$.
+
+Fix that $i$. The function $H\mapsto f(B(L_i,H))$ contains
+$J_{2d-1}(H)$ with nonzero coefficient by~\eqref{rotate}, since
+no lower color can contribute this index. Apply the input from
+\auxpaper\ with highest dimension $2d-1$. By Lemma~\ref{top}
+all those nontrivial companions give prime ribbon knots of genus
+one and Alexander polynomial one. The knot $L_i$ is the ribbon
+double of a sum of $i$ trefoils, so $u\le 8i$. The fixed braid
+index gives the required bridge bound. The crossing cost is at most
+$8c(H)+O_{L_i}(1)$. Rescale the crossing budget and decrease $\eta$
+to account for it.
+\end{proof}
+
+This gives the growth assertion with two different topological
+restrictions. The hyperbolic knots from \auxpaper\ serve as companions.
+The knots in Theorem~\ref{ribbon} are satellites containing essential
+tori. The quantities distinguished are the functions themselves.
+Two of their Mahler measures may agree.
+
+\section{Third colors of ordinary units}
+\begin{theorem}\label{vary}
+Suppose some knot $K$ satisfies $J_3(K)=1$ and has at least one
+color different from one. There are constants $\eta>0$, $b_0,u_0$
+such that, for all sufficiently large $N$, at least $e^{\eta N}$
+\emph{distinct third colors} occur on prime ribbon units $P$ with
+\[
+ c(P)\le N,\quad g(P)=1,\quad\Delta_P=1,\quad b(P)\le b_0,\quad
+ u(P)\le u_0,\quad\mm(J_3(P))\ge\eta N .
+\]
+\end{theorem}
+\begin{proof}
+By the divisibility in Theorem~\ref{unit} there is a least odd
+$a\ge5$ such that $J_a(K)\ne1$. We first produce a knot $L$
+with $J_3(L)=1$ and $J_5(L)\ne1$. If $a=5$ use $K$. Otherwise
+both $C_{\epsilon,2}K$ have $J_3=1$ by~\eqref{cab}, since that
+formula uses only dimensions $1,3,5$ up to signs at $n=3$.
+
+Choose the odd $n$ with $a=2n-3$ or $2n-1$, so $5\le n<a$.
+Apply~\eqref{cab} at $p=2$ in dimension $n$ and subtract the
+unknot formula. The interior indices have absolute value at most
+$2n-5<a$. Only the extremes $k=\pm(n-1)/2$ can contribute.
+They give the dimensions $2n-1$ and $-(2n-3)$. For either sign
+the exponents $-\epsilon k(2k+1)$ of the two coefficients differ
+by $\pm(n-1)$, and changing sign inverts both powers. Thus the
+two equations are independent. Since at least one extreme differs
+from its unknot value, some cable has $J_n\ne1$. Its first odd
+discrepancy is strictly smaller. Repetition terminates at five.
+
+Now set $A=L\#(-L)$. We have $J_3(A)=1$ and $J_5(A)\ne1$.
+Indeed $J_5(L)$ has positive span by its normalization at one and
+this span doubles in the product with its mirror. The operator
+\[
+                T_3(A)=I+(J_5(A)-1)P_2
+\]
+is not scalar. As $\rho$ is invertible and $\rho(I)$ spans the
+vacuum line $\Q(z)P_0$, the right side of~\eqref{rotate} contains
+at least one of $J_3(H),J_5(H)$ with nonzero coefficient. Apply
+\auxpaper\ to this function of $H$ and use the same cost bounds as
+in Theorem~\ref{ribbon}, with $u_0=8u(L)$. The product identity
+gives $V_{B(A,H)}=1$ for every $H$.
+\end{proof}
+
+\panel{Consequently it would suffice to bound the maximum of
+$\mm(J_3)$ by $o(N)$ just on the prime ribbon units in
+Theorem~\ref{vary}, for each fixed pair of bounds $b_0,u_0$, to
+deduce that \emph{on all knots} $J_3=1$ forces every color to be
+one. Here the maximum over an empty class is taken to be zero.}
+
+This implication starts with $J_3=1$. The passage from $V=1$ to
+$J_3=1$ in Theorem~\ref{unit} used connected powers, which generally
+leave the prime class.
+
+
+\section{Patterns with a fixed ordinary polynomial}
+Consider a growth assumption across ordinary polynomials. For each fixed
+ordinary polynomial $P$ and each fixed bridge bound $b_0$ require
+\begin{equation}\tag{F}\label{F}
+ \max_{\substack{V_K=P,\ b(K)\le b_0\\c(K)\le N}}
+                      \mm(J_3(K))=o(N),
+\end{equation}
+with zero for an empty set. This tests many ordinary polynomials
+but only within fixed bridge bounds. It follows from \eqref{Q},
+since $E$ depends only on $P$. We make no inference from
+\eqref{F} to condition 1 of Theorem~\ref{unit} via powers.
+
+\begin{theorem}\label{pattern}
+Assume \eqref{F}. If a fixed knot pattern $S$ in the solid torus
+has $V_{S(H)}$ independent of the companion $H$, then $J_j(S(H))$
+is independent of $H$ for every $j$. If the latter conclusion
+fails for a pattern with constant ordinary polynomial, then for
+some fixed ordinary polynomial and bridge bound there are
+$e^{\eta N}$ distinct third colors with $\mm\ge\eta N$ through $N$
+crossings for some $\eta>0$ and all sufficiently large $N$.
+\end{theorem}
+
+\begin{proof}
+For each $j$ the function $H\mapsto J_j(S(H))$ is a finite
+rational combination of $J_i(H)$. Indeed skein resolution in
+the annulus gives polynomials in parallel cores. Change to the
+monic Chebyshev basis of colored cores and evaluate the
+$i$-dimensional core by its quantum dimension times $J_i(H)$,
+with the appropriate sign in bracket convention. See
+\arx{math/0306345}{Masbaum, \S1} for this basis.
+The framing correction is fixed. Replacing the framed core by
+a knot of framing zero preserves linking numbers of pattern curves,
+as can also be seen on zero-writhe diagrams.
+
+If the third color depends on $H$, apply \auxpaper\ to this
+combination. For a fixed pattern we have $c(S(H))\le C_S(c(H)+1)$
+and $b(S(H))\le C_S(b(H)+1)$. Indeed, cut along a fixed transverse
+meridian disk. All but a fixed tangle consists of a fixed number of
+parallel strands about the long knot. Use framing curls for the
+crossing estimate and monotone framing twists for the bridge
+estimate as in Section 2. Thus nonconstant third color gives the
+exponential conclusion after rescaling.
+
+Now apply that dichotomy to $S$ and to each fixed composite
+$C_{\epsilon,p}\circ S$, $p$ even. These are again patterns using
+the preferred framing as just explained. If there is no such
+exponential family, every pattern in this list with constant
+ordinary polynomial has constant third color. This gives constancy
+for $J_1,J_3$ of $S(H)$. If $J_{p-1},J_{p+1}$ of $S(H)$ are
+constant,~\eqref{cab} gives constant ordinary polynomials for both
+composites, possibly different between the two signs. Their third
+colors are constant. Subtract the formulas for two companions and
+use the invertible two-sign system to get constancy of
+$J_{2p-1},J_{2p+1}$. Inducting as before proves the assertion for
+odd colors. Finally $J_r(S(H))-J_r(S(H'))$ is divisible by
+$X_n-X_r$ for arbitrarily large odd $n$ by~\eqref{hab}. It vanishes
+for every $r$. Under \eqref{F} the exponential alternative is
+excluded.
+\end{proof}
+
+The ordinary polynomial witnessing failure can belong to a composite
+pattern. For a construction with several unlinked infection axes
+forming an unlink, freeze all companions except one. Each remaining
+axis is still an unknot. Applying the theorem one slot at a time gives
+the same constancy conclusion in all slots.
+
+\section{A consequence for tangles in every color}
+For a framed tangle $D$ write $B_j(D)$ for its generic tensor with
+every strand colored by $W_j$. A loopless tangle consists entirely
+of arcs. A matching here is a collection of disjoint planar arcs
+joining the boundary points in pairs.
+
+\begin{corollary}\label{tangle}
+Assume \eqref{F}. For any loopless tangle $D$ with $2r$ endpoints
+and matching $P$, if $B_2(D)$ is proportional to $B_2(P)$, then
+$B_j(D)$ is proportional to $B_j(P)$ for every $j$. The scalar
+may depend on $j$.
+\end{corollary}
+
+\begin{proof}
+First the actual pairing of endpoints agrees with $P$. At $A=1$
+a fundamental crossing is the transposition in the alternating
+form model, since $E$ is minus twice the antisymmetric projection.
+The tensor becomes, up to sign, a nonzero product of alternating
+forms along the actual pairs. The proportionality scalar is regular
+and nonzero there by comparing a nonvanishing coordinate of the
+matching. Different pairings give nonproportional products. Assign
+$e_1,e_2$ in some order to the ends of each first pair. Choose
+the orders so both ends of an unmatched second pair receive $e_1$.
+
+For four endpoints put $P$ in cup-cap position. Pair the tangle
+against two parallel strands of an arbitrary long knot $H$ and take
+the trace. The result is a knot since the pairings form a single
+cycle and $D$ has no closed components. It is a fixed pattern in
+$H$. In color two the matching selects just the vacuum, on which
+the parallel operator acts by one. Hence the ordinary polynomial
+is constant, with the zero-framing correction fixed as before.
+Theorem~\ref{pattern} gives constancy in each color $j$.
+
+Write $B_j(D)=\sum_{k=0}^{j-1} a_kP_k$ as a two-strand operator.
+The trace is, up to a fixed nonzero scalar,
+\[
+                 \sum_{k=0}^{j-1} [2k+1]a_kJ_{2k+1}(H).
+\]
+By constancy only $a_0$ can be nonzero. Indeed, testing on
+$H=R^{\#i}$ for $0\le i<j$ gives the Vandermonde system of
+Theorem~\ref{ribbon}, whose first column is constant.
+This proves the claim for four endpoints in all colors.
+
+For more endpoints use a common invertible boundary braid to move
+the matching to consecutive pairs. One can slide an adjacent cup as
+a block past the intervening strands by naturality, put it first,
+and repeat on the remainder. Proportionality is unchanged.
+Cyclically bend one adjacent pair to the input, viewing $D$ as a
+morphism from two strands to
+$2r-2$ strands. Compose on those $2r-2$ strands with a loopless
+tangle $W$ having two outputs and a fixed pairing that concatenates
+the other $r-1$ matching arcs into one path between these outputs.
+Such pairings exist by joining the arcs in order. The composite
+is loopless by the actual pairing calculation. In color two it is
+proportional to cup-cap, since the kept pair remains isolated.
+The four-endpoint case gives the same conclusion in color $j$.
+
+We check that even with this prescribed pairing the tensors of
+$W$ span the full space of intertwiners. By bending legs it suffices
+first to span $\End(W_j^{\otimes r})$ in the quantum group category.
+Generic braid images span this space by
+\arx{0806.3807}{Lehrer and Zhang, discussion following (1.1)}.
+Pure braids already suffice. The crossing square acts on the summands
+$W_{2k+1}$ by distinct twist ratios, as their twist exponents are
+strictly increasing up to simultaneous inversion. Interpolation
+expresses the crossing and its inverse as polynomials in its square.
+Bending these pure braid diagrams gives loopless tangles with one
+common pairing. A fixed invertible braid on the full boundary takes
+this pairing to the chosen path pairing and preserves spanning.
+
+Consequently composing $B_j(D)$ with \emph{any} intertwiner back to
+two strands kills each nontrivial simple summand of its two-strand
+input. By semisimplicity $B_j(D)$ itself kills every such summand,
+since a nonzero map from a simple object admits a left inverse.
+Thus the kept pair lies in its vacuum line. Repeat for every pair.
+The projectors on disjoint pairs commute and their common image is
+the line of $B_j(P)$. The cases $r\le1$ follow by dimension.
+\end{proof}
+
+The contrapositive gives a test of \eqref{Q}. A discrepancy in
+\emph{any} color for a loopless tangle of this kind forces failure
+of \eqref{F} with the exponential witnesses of Theorem~\ref{pattern}.
+We do not know such a tangle. These arguments leave open both
+\eqref{Q} and whether the ordinary Jones polynomial detects the
+unknot.
+\end{document}

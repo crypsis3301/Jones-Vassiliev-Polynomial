@@ -1,0 +1,42 @@
+\lead{Proof of Theorem~\ref{th:all}.}
+Let $T$ be the trefoil given by closing $\sigma_1^3$. The values
+$J_j(T)$ are pairwise distinct. Indeed \eqref{eq:eigs} and
+the two-strand quantum trace give
+\[
+ J_{a+1}(T)=\frac{v^{-3a(a+2)}}{[a+1]}
+                      \sum_{r=0}^a [2r+1]\lambda_{a,r}^3 .
+\]
+The least exponent of $v$ in the $r$-th summand of this sum is
+$-3a(a+2)+6r(r+1)-4r$. Its minimum occurs only at $r=0$.
+The least exponent of $[a+1]$ is $-2a$, so the order at $v=0$
+of the reduced invariant is $-6a(a+2)+2a$, strictly decreasing
+with $a$. For example in the chosen convention the fundamental
+value is $v^{-4}+v^{-12}-v^{-16}$.
+
+Reduced invariants multiply under connected sum. Cutting a knot
+open gives an endomorphism of the simple input, hence the scalar
+$J_j(K)$ by taking the normalized trace, and composition multiplies
+these scalars. On the knots $T_i=\#^i T$, $0\le i\le d-1$,
+with $T_0=U$, the evaluation matrix is therefore
+\[
+             \big(J_j(T_i)\big)_{i,j}
+                    =\big(J_j(T)^i\big)_{i,j}.
+\]
+Its Vandermonde determinant is nonzero. This proves linear
+independence over $\Q(z)$ of the $d$ knot functions and, since
+$J_1=1$, nonconstancy of $f$ even on this list.
+
+The braid $\sigma_1^3\cdots\sigma_i^3$ on $i+1$ strands closes
+to $T_i$, by the braid connected sum joining consecutive trefoils
+along their shared strand. Its exponent is $3i$. For
+$m\ge4d-3$ put $e=0$ if $m$ is odd and $e=1$ otherwise.
+There are $m-i-1\ge3i$ stabilizations available, each changing
+the exponent by $1$ or $-1$. Since $e-3i\equiv m-i-1\bmod 2$
+and $|e-3i|\le m-i-1$ (also for $i=0$), we can reach the
+same exponent $e$ for all these knots. Conjugate the stabilized
+braids so all permutations are the same $m$-cycle.
+
+Choose one resulting braid as $\gamma$. Every other one is in
+$H\gamma$ for $H=P_m\cap\ker\wri$. This is a nontrivial normal
+subgroup, already by the variation just proved.
+Proposition~\ref{prop:growth} proves the first theorem.\hfill$\square$

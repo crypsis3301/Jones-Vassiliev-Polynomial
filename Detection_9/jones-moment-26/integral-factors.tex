@@ -1,0 +1,892 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=27mm,right=27mm,top=26mm,bottom=26mm,headheight=16pt,headsep=10mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathpazo,microtype,enumitem,booktabs,fancyhdr,titlesec,tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage[unicode]{hyperref}
+\definecolor{ink}{HTML}{142E45}
+\definecolor{sea}{HTML}{006A66}
+\definecolor{rust}{HTML}{A24924}
+\definecolor{pale}{HTML}{EAF5F2}
+\hypersetup{pdftitle={Repeated integral factors of the Jones polynomial},pdfsubject={Knot distribution VIII},colorlinks=true,linkcolor=sea,urlcolor=sea,citecolor=sea}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\itshape\color{ink}Repeated integral factors of the Jones polynomial}
+\fancyhead[R]{\small\color{sea}Knot distribution VIII}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{.25pt}
+\titleformat{\section}{\Large\bfseries\color{ink}}{\thesection}{.7em}{}
+\titleformat{\subsection}{\large\bfseries\color{sea}}{\thesubsection}{.7em}{}
+\newtheoremstyle{results}{8pt}{6pt}{\itshape}{}{\bfseries\color{ink}}{.}{.5em}{}
+\theoremstyle{results}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{prop}[theorem]{Proposition}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Acal}{\mathcal A}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\rot}{R}
+\newcommand{\laur}{\Z[t^{\pm1}]}
+\newcommand{\topic}[1]{\par\addvspace{6pt}\noindent\textbf{\color{sea}#1}\quad}
+\setlength{\emergencystretch}{1.8em}
+\setlist{itemsep=2pt,topsep=4pt,leftmargin=1.8em}
+\linespread{1.055}
+\raggedbottom
+\begin{document}
+\begin{center}
+{\small\color{sea}\textsc{Knot distribution VIII}\par}
+\medskip
+{\LARGE\bfseries\color{ink}Repeated integral factors of the Jones polynomial\par}
+\end{center}
+\begin{abstract}
+Take a knot type uniformly through a given minimum crossing number,
+with the option of requiring primeness or determinant one or both.
+Outside an exponentially small fraction, its Jones polynomial is
+divisible by a power of $1+t^2-t^6$ with exponent linear in the
+crossing bound. In particular the Mahler measure grows at least
+exponentially. Even among exponentially large coefficients the
+number of sign changes grows at least linearly. We construct
+infinitely many such factors, also
+after imposing fixed evaluations at the unknot values. The proof
+uses the counting theorems for systems of arcs in Papers V and VII.
+One tangle gives a zero in a cap closure. A second copy and a
+twist turn this into a zero in every closure.
+\end{abstract}
+
+\section{The same real root in many knots}
+
+Let $\rho=1.15096\ldots$ be the positive root of $1+t^2-t^6$.
+Consider oriented nontrivial knots in the oriented three-sphere,
+counted once per type. Use actual minimum crossing number $c(K)$
+and the ordinary Jones polynomial with $V_{\bigcirc}=1$.
+For a population $\Acal$ write
+$A_N=\#\{K\in\Acal:c(K)\le N\}$.
+
+\begin{theorem}\label{main}
+Choose all knots in this convention or only primes. In either
+case one may also require $\det K=|V_K(-1)|=1$.
+There exist $b,\tau>0$ such that for all sufficiently large $N$,
+apart from at most $A_N e^{-bN}$ types through $N$,
+\[
+ \boxed{\quad (1+t^2-t^6)^{\lceil\tau N\rceil}\mid V_K(t)
+                      \quad\text{in }\laur.\quad}
+\]
+In particular $V_K$ and all its derivatives of order below $\tau N$
+vanish at both $\rho$ and $-\rho$.
+\end{theorem}
+
+For any fixed $n\ge5$ coprime to six we can replace the polynomial
+in the box by
+\[
+                         P_n(t)=1+t^2-t^{n+1}.
+\]
+We can also use $P_n(t^{-1})$ by reflection. Any finite selection
+of these conclusions holds simultaneously with common positive
+constants. The constants can depend on the selection and population.
+
+In fact we can take the product of the selected powers. None
+of these polynomials has a root on the unit circle. Such a
+root would make $t^2$ a primitive cube root by $|1+t^2|=1$.
+Then $1+t^2$ has order six, whereas $t^{n+1}$ has order
+dividing three. A shared root of two different choices, including
+the reflections, would give $1+t^2=t^{1\pm n}$ for two distinct
+exponents and so would lie on the circle. Thus the polynomials
+are relatively prime over $\Q$ and primitive over $\Z$.
+
+\begin{theorem}\label{filters}
+In the determinant-one populations let $S$ be a fixed finite
+list of complex roots of unity and units of finite commutative
+rings with identity. Impose $V_K(s)=1$ for $s\in S$.
+There is a positive multiple $M$ of six such that for every
+fixed $n\ge5$ with $n\equiv1\bmod M$, some $\tau,b>0$ give
+\[
+  \#\{K\in\Acal:c(K)\le N,\ P_n^{\lceil\tau N\rceil}\nmid V_K\}
+             \le A_N e^{-bN}
+\]
+for all sufficiently large $N$. The constants may depend on $S,n$.
+\end{theorem}
+
+Theorems~\ref{main} and \ref{filters} concern cumulative counts
+at the same crossing bound. Their input from Papers V and VII
+is the supply of distinguishable systems of arcs at controlled cost.
+Those papers forced high powers of maximal ideals with finite
+residue fields. Such congruences alone give no prescribed complex
+zero. We shall force a polynomial divisor by a new tangle and
+explain how to count its occurrences even though it occupies
+several pieces of a toric splitting.
+
+\topic{Growth and distribution of the roots.}
+For a Laurent polynomial $f$ write $M(f)$ for its multiplicative
+Mahler measure, the absolute leading coefficient times
+$\prod_\alpha\max(1,|\alpha|)$ over the roots after clearing
+monomials. Each nonzero integral polynomial has measure at least
+one. Thus in Theorem~\ref{main}
+\[
+                  M(V_K)\ge \rho^{2\tau N}
+\]
+off the same exceptional set. The bound also holds with some
+base greater than one in Theorem~\ref{filters}, since $P_n(1)=1$
+and $P_n(t)$ is negative for sufficiently large positive $t$.
+The distinction between coefficient size and Mahler measure
+matters here. For instance $(1+t)^m$ has coefficient sum $2^m$
+and measure one.
+
+\begin{corollary}\label{disk}
+In any of these populations, fix a complex open disk meeting the
+unit circle. There is a fixed point of the disk outside the unit
+circle which is a Jones zero of multiplicity at least $\tau' N$
+outside an exponentially small fraction, for some $\tau'>0$.
+The same holds inside the circle.
+\end{corollary}
+\begin{proof}
+Choose a point $u$ on the arc inside the disk with
+$|1+u^2|\notin\{0,1\}$. On a neighborhood take a holomorphic
+logarithm $L(t)$ of $1+t^2$. For $m=n+1$ large choose
+$2\pi j/m$ within $\pi/m$ of an argument of $u$.
+The map $t\mapsto\exp((L(t)+2\pi i j)/m)$ takes a sufficiently
+small closed disk about $u$ into itself and has derivative
+$O(1/m)$ there. Its fixed point is a root of $P_n$ tending to $u$
+and is off the circle. Take $n$ in the allowed progression.
+The conjugate reciprocal root of $P_n(t^{-1})$ tends to the
+same $u$ from the other side. Fix one sufficiently large $n$
+before letting $N$ grow. For the reflected claim with tests,
+apply the theorem to the reflected population with inverse
+arguments. One can use a common period for both lists.
+\end{proof}
+
+\subsection{Sign changes among the largest coefficients}
+Descartes' rule already gives linearly many sign changes from
+one repeated positive root. It allows one huge coefficient
+and many small ones. A second root close to one gives more.
+
+\begin{theorem}\label{large}
+Write $V_K(t)=\sum_j a_j t^j$ and $H_K=\max_j|a_j|$.
+Fix $\varepsilon>0$ in any of the populations above. Retain
+only the indices $j$ such that
+\[
+                          |a_j|\ge H_K e^{-\varepsilon N}.
+\]
+There exist $\delta,b,c>0$ such that, outside a fraction at
+most $e^{-bN}$ for all large $N$, we have $H_K\ge e^{cN}$
+and each of the lists
+\[
+                 (a_j)_{j\ \mathrm{retained}},\qquad
+                 ((-1)^j a_j)_{j\ \mathrm{retained}}
+\]
+in increasing index order has at least $\delta N$ sign changes.
+Here $c$ can be chosen independently of $\varepsilon$.
+In particular the first list can be required to have linearly
+many sign changes with every term of modulus at least $e^{cN/2}$.
+\end{theorem}
+\begin{proof}
+Shift by a monomial to obtain $f(t)=\sum_{j=0}^d a_jt^j$
+with $d\le N$ by the Jones span bound, relabeling the indices.
+This preserves both sign counts.
+Use one allowed factor to obtain the lower bound for $H_K$
+from $M(V_K)\le (N+1)H_K$ by Jensen's formula. Now take a second fixed allowed
+index $n$ so large that the positive root $r$ of $P_n$ satisfies
+$0<\log r<\varepsilon/3$. Indeed $r^{n-1}=1+r^{-2}<2$.
+Outside a further exponentially small fraction both $r$ and
+$-r$ have multiplicity at least $\tau N$ for some $\tau>0$.
+
+Suppose there are $k<\delta N$ changes in the first list,
+where $\delta<\min(1,\tau)$ will be chosen small. In each
+gap where the sign changes put one half-integer $s_i$.
+Choose the sign of
+\[
+                      Q(u)=\pm\prod_{i=1}^k \frac{u-s_i}{N}
+\]
+so that $a_j Q(j)>0$ at every retained index. We have $|Q|\le1$
+on $[0,N]$. From any
+integer $j$ the $i$th nearest chosen half-integer is at
+distance at least $i/4$. Thus
+\[
+          |Q(j)|\ge \frac{k!}{(4N)^k}
+          \ge \left(\frac{k}{4eN}\right)^k
+          \ge e^{-\varepsilon N/3}
+\]
+if $\delta\log(4e/\delta)<\varepsilon/3$, with the empty
+product equal to one. But multiplicity at $r$ gives
+\[
+            0=\left.Q(t\,d/dt)f(t)\right|_{t=r}
+             =\sum_j a_j Q(j)r^j .
+\]
+The term at a largest coefficient is at least
+$H_K e^{-\varepsilon N/3}$. All retained terms have its sign,
+and the discarded terms together have modulus at most
+$(N+1)H_K e^{-2\varepsilon N/3}$. This is impossible for large
+$N$. Apply the argument to $f(-t)$ for the second list and
+take $\varepsilon=c/2$ for the last assertion.
+\end{proof}
+
+\begin{corollary}\label{ends}
+There exist $\eta,\kappa,b>0$ such that outside a fraction
+at most $e^{-bN}$ for all large $N$, every coefficient within
+$\eta N$ degrees of either end of $V_K$ has modulus at most
+$H_K e^{-\kappa N}$.
+\end{corollary}
+\begin{proof}
+Use a common period for the tests and their inverses and
+fix one allowed $P_n$ with positive root $r>1$. Require both
+it and its reciprocal factor to multiplicity $m=\lceil\tau N\rceil$.
+After shifting to degrees $0,\ldots,d$, write $f$ for either
+the polynomial or its reversal. Both have a zero of order
+at least $m$ at $u=1/r$. Dividing by
+$((z-u)/(1-uz))^m$ gives a holomorphic function of modulus
+at most $(N+1)H_K$ on the unit circle, hence on the closed disk.
+On $|z|=1/2$ this gives
+\[
+   |f(z)|\le(N+1)H_K \left(\frac{u+1/2}{1+u/2}\right)^m
+                \le (N+1)H_K e^{-aN}
+\]
+for some $a>0$, since the fraction is less than one.
+Cauchy's estimate costs a factor $2^j$ at index $j$.
+Take $\eta=a/(4\log 2)$ and $\kappa=a/2$.
+\end{proof}
+
+\topic{Scope for detection.}
+Any one of the divisors excludes $V_K=1$. Conversely even a
+single prime exception would give every connected power as an
+exception. The results still allow these powers. The conclusion
+about multiplicity describes the distribution among knot types,
+without a claim of complete detection or of finiteness of prime
+exceptions.
+
+\section{Turning one zero into two}
+
+Use two vertical strands $I$, the cup and cap $E$, and stacking
+as product. Put $z=A^{-2}$, $t=z^2$, $x=-t$, and
+\[
+ d=-z-z^{-1},\qquad d^2=2-x-x^{-1},\qquad v=1-d^2=x+x^{-1}-1.
+\]
+Ignore common signed powers of $A$ when computing divisibility.
+For a tangle $T=aI+bE$ the cap joining the two top ends and
+the two bottom ends gives $s=a+db$ with the reduced convention
+that the first circle weighs one. Use the two coordinates $(a,s)$.
+Both multiply under stacking, since $E^2=dE$. A crossing
+$U=I+zE$ has coordinates $(1,x)$. A quarter turn $\rot$ interchanges
+the original coefficients $a,b$, so
+\begin{equation}\label{turn}
+               d(a_{\rot T},s_{\rot T})=(s-a,s-va).
+\end{equation}
+We can divide by $d$ modulo $P_n$ since $d$ is associate to
+$x-1$ and $P_n(-1)=1$.
+
+Suppose $X$ is a two-string tangle with $s_X=0$ modulo $P_n$.
+The following two turns convert the zero of $s$ into a zero of $a$:
+\begin{equation}\label{recipe}
+     Z=\rot(UX),\qquad
+     Y=\rot\big(Z\,\rot(U^n)\big),\qquad B=YX .
+\end{equation}
+Indeed $x^n=x+x^{-1}=v+1$ modulo $P_n$.
+The pair for $Z$ is a multiple of $(1,v)$ and that for
+$\rot(U^n)$ is a multiple of $(v,1)$.
+The two coordinates of their product agree. Thus $a_Y=0$
+and $a_B=s_B=0$, all modulo $P_n$. This used no inverse of a
+coefficient of $X$. Both original entries of $B$ are divisible
+by $P_n$, and this remains true after any boundary turns and twists.
+
+If a knot contains $k$ disjoint balls of this type then every
+term of the simultaneous bracket expansion contains $P_n^k$.
+This works for every orientation-preserving re-marking of
+the ball, since the mapping class acts by invertible changes
+of skein coordinates. A mirror gives the reciprocal factor. The writhe
+correction is a unit. Divisibility descends to $\laur$ by the
+free basis $1,A,A^2,A^3$ of $\Z[A^{\pm1}]$ over $\laur$.
+
+\section{Choosing the tangle \texorpdfstring{$X$}{X}}\label{sec:X}
+
+On three strands let $e_1,e_2$ be the adjacent cup-cap diagrams
+and put $B_3=(1+ze_1)(1+ze_2)$. Let $C_n$ be $B_3^n$ with
+the third strand closed down the right side. Choose
+$\epsilon\in\{1,-1\}$ with $n\equiv\epsilon\bmod6$ and take
+\begin{equation}\label{eq:X}
+                     X=U^\epsilon\rot(C_n).
+\end{equation}
+For $n=\epsilon$ the partial closure $C_\epsilon$ is a curl
+times $U^\epsilon$. Turning this crossing gives its inverse
+up to a monomial. Thus $X$ at the reference exponent $\epsilon$
+is the trivial tangle up to isotopy, and the cap of $X$ at $n$
+is the closure of the $(3,n)$ torus braid up to curls.
+
+\begin{lemma}\label{trace}
+Up to a signed monomial the cap of $X$ has polynomial $P_n$.
+The other standard closure of $C_n$ obtained by joining its
+two top ends and its two bottom ends has bracket a unit.
+At $t=-1$ the relative bracket of $X$ agrees projectively
+with $I$.
+\end{lemma}
+\begin{proof}
+Work first over $\Q(z)$. The three-strand algebra has scalar
+action $e_i\mapsto0$ and the two-dimensional action
+\[
+ e_1=\begin{pmatrix}d&1\\0&0\end{pmatrix},\qquad
+ e_2=\begin{pmatrix}0&0\\1&d\end{pmatrix},\qquad
+ B_3=\begin{pmatrix}0&zx\\z&x\end{pmatrix}.
+\]
+Together these actions are faithful. The four matrices of
+$e_1,e_2,e_1e_2,e_2e_1$ span the two rows independently when
+$d^2\ne1$, and the scalar action separates the identity.
+The reduced closure trace is $(d^2-2)$ times the scalar
+plus the matrix trace, as checked on these five diagrams.
+The matrix satisfies $B_3^3=-x^3 I_2$. For either residue of
+$n$ its $n$th power has trace $x^n$. Full closure gives
+\[
+                 -x-x^{-1}+x^n=-x^{-1}P_n(t).
+\]
+The cap after the turn in~\eqref{eq:X} reads this closure up
+to a monomial. In the algebra,
+$e_1B_3^n=x^{n-\epsilon}e_1B_3^\epsilon$.
+Closing proves the assertion about the other closure, since
+at $\epsilon$ it gives an unknot. Finally at $x=1$ we have
+$d=0$ and the two actions remain jointly faithful. There
+$B_3^n=B_3^\epsilon$.
+\end{proof}
+
+\subsection{The cover of the box}
+
+Use the double cover branched along the strings, with the
+four marked boundary points giving a torus. The permutation of
+the three braid strands is a three-cycle, so the partial closure
+has two arcs and no circle. No ball in $C_n$ meeting the strings
+twice cuts off a knotted arc. Indeed such a local knot would
+be a summand of the nontrivial prime torus knot $T(3,n)$
+\cite[p.~32]{CF} and would therefore have its Jones polynomial.
+It would also divide the unit bracket of the other closure in
+Lemma~\ref{trace}. This is impossible. By the sphere argument
+of \cite[\S2.2]{IV}, the order-two orbifold of the box is
+irreducible and so is its manifold cover \cite[Theorem~3.23]{BMP}.
+
+The cap filling of $X$ gives an integral homology sphere, since
+$|P_n(-1)|=1$. Thus the box cover has first homology $\Z$
+generated by the filling meridian, by Mayer--Vietoris or by
+viewing it as the exterior of the core in that homology sphere.
+If its torus boundary compressed, the cover would be a solid
+torus. Its cap filling would then be the genus-one homology
+sphere $S^3$, impossible for this nontrivial branch knot by
+the branched cover characterization of the unknot
+\cite[Theorem~4.8]{Sakuma}. We have obtained an irreducible
+box with incompressible boundary.
+
+\topic{Slope convention.}
+Write a primitive pair $(q,p)$ as the slope $q/p$ of the
+homology kernel, with $I$ at zero, $E$ at infinity, $U$ adding
+one and $\rot$ taking $u$ to $-1/u$. These are the coordinates of
+\cite[\S5]{I}, with the stacking direction drawn vertically.
+In particular the infinite slope is the cap meridian, or regular
+fiber of the wiring between stacked boxes.
+For a box with infinite cyclic homology generated from the
+boundary, filling along $(a,b)$ gives first homology of order
+$|ap-bq|$, with zero denoting infinite homology. For $X$ the
+cap gives $|p|=1$. The strand permutation is the same as at
+$n=\epsilon$, so $X$ has the pairing of $I$. Both slopes
+$1,-1$ give knots. Lemma~\ref{trace} preserves the bracket at
+$t=-1$ up to a scalar of modulus one, since the removed crossing
+and curl factors there have modulus one. The two fillings of
+$I$ are unknots. The knot determinant formula \cite[\S5.1]{I}
+therefore gives $|q+p|=|q-p|=1$, so $q=0$.
+
+\section{Restoring the two strands}
+
+We construct two versions of a ball which can replace the trivial
+tangle $I$ at a site of a knot. Call either version a marker.
+For an even positive integer $D$ to be specified put
+\begin{equation}\label{marker}
+           H=U^{-(n+1)}\rot(U^{-1}B),
+           \qquad H'=\rot^{-1}\big(U^D\rot(H)\big).
+\end{equation}
+They are the same unmarked ball with two boundary identifications.
+The reason for keeping both is to have two choices of a fiber
+slope when gluing the ball.
+
+For example $n=5$ gives a drawing of $X$ with eleven crossings.
+In~\eqref{recipe} the two copies of $X$, the extra crossing and
+the five twists cost $28$ crossings together. The correction
+in~\eqref{marker} brings the cost of $H$ to $35$. Every knot
+containing this ball has the factor $1+t^2-t^6$, whatever the
+number of crossings outside it. In general $6n+5+D$ bounds
+both costs.
+
+\begin{lemma}\label{top}
+Both markers have two arcs paired as in $I$ and no closed
+components. Their double covers are irreducible with
+incompressible boundary and first homology $\Z$. The boundary
+map is onto with kernel that of $I$. The two slopes of the
+outer Seifert fiber are distinct. Its homology class in the
+marker cover is $n+1$ times a generator up to sign.
+\end{lemma}
+\begin{proof}
+Here is the calculation before the final change of coordinates.
+\[
+\begin{array}{c|cccccc}
+ &X&Z=\rot(UX)&\rot(U^n)&Z\,\rot(U^n)&Y&B=YX\\ \midrule
+q/p&0&-1&-1/n&-(n+1)/n&n/(n+1)&n/(n+1)
+\end{array}
+\]
+For the two rows that involve a product, the cover of the
+wiring is a pair of pants times a circle, as in
+\cite[\S5.3]{I} and \cite[\S2.2]{IV}. If the two input slopes
+are $q_i/p_i$, let $x_i$ be the section circles and $f$ a regular
+fiber. The new homology has generators $x_1,x_2,f$ and relations
+$p_i x_i+q_i f=0$, since each child is generated from its boundary.
+The outer section is $x_1+x_2$. Here $p_1,p_2$ are coprime at
+each step. The relation minors have gcd one and
+$f=p_1p_2$ times a generator up to sign. The outer section then
+represents $-(q_1p_2+q_2p_1)$ times that generator. The two
+boundary images generate and the fractions add.
+
+For the inner row the rational child fills one boundary with
+multiplicity $n$. The resulting collar is Seifert over an
+annulus with one cone of order $n$. The outer row has two
+children with incompressible boundaries. Its collar is a pair
+of pants times a circle. Both collars are irreducible and
+boundary incompressible by the surface cover argument of
+\cite[\S2.2]{IV}. Gluing along the indicated tori proves the
+same properties for the marker. The reflected product
+description also gives Seifert orbifolds downstairs on the
+two collars, with the boundary pillows as cuts.
+
+The operations defining $H$ send the last fraction first to
+$-1/(n+1)$, then to $n+1$ and finally to zero. They carry the
+outer fiber $(1,0)$ to $(-(n+1),1)$ up to sign. The extra
+operation for $H'$ sends $(q,p)$ to $(q,p-Dq)$, preserving zero
+and changing that fiber. Its homology class follows from the
+outer row. The cap filling has trivial first homology while
+the filling by $I$ has infinite cyclic first homology. By the
+mod-two component formula for branched covers \cite[\S5.1]{I},
+these closures have one and two components, respectively.
+This rules out internal circles and forces the pairing of $I$.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[node distance=5mm,
+ block/.style={draw=sea,thick,rounded corners=2pt,fill=pale,
+ minimum height=8mm,minimum width=18mm,align=center,font=\small},
+ edge/.style={thick,ink},every node/.style={text=ink}]
+\node[block] (A) at (0,0) {$X$};
+\node[block] (T) at (0,-1.2) {$\rot(U^n)$};
+\node[block] (M) at (3,-.6) {inner row};
+\node[block] (X) at (3,1) {$X$};
+\node[block] (B) at (6.4,.2) {outer row};
+\node[block] (O) at (10,.2) {exterior};
+\draw[edge] (A) -- node[above,font=\footnotesize] {$U$, turn} (M);
+\draw[edge] (T) -- node[below,font=\footnotesize] {fill} (M);
+\draw[edge] (M) -- node[below,font=\footnotesize] {turn} (B);
+\draw[edge] (X) -- (B);
+\draw[edge] (B) -- (O);
+\draw[rust,very thick,dashed] (8.15,-.32) -- (8.15,.70)
+node[above,font=\footnotesize,text=rust] {seam};
+\end{tikzpicture}
+\caption{Read the two copies of $X$ from left to right. Filling
+the lower boundary gives a cone of order $n$. The dashed line
+is the outer seam. The pieces inside this seam are counted
+together.}
+\label{fig:rows}
+\end{figure}
+
+\subsection{Preserving a list of tests}\label{tests}
+For the unfiltered cases choose $D=2$. For Theorem~\ref{filters}
+choose $D$ a common even period for the actual bracket crossing
+and the writhe scalar $-A^3$ at the tests except complex $-1$,
+as in \cite[\S5.2]{I}. In a finite ring adjoin $A$ by the
+monic equation $A^4=t^{-1}$, a free extension. Increase $D$
+to include the order of the actual three-strand braid crossing
+pair at the finite-ring tests. In these finite algebras all the
+operators used are invertible.
+
+At a complex root other than $-1$ and the primitive cube roots,
+the actual crossing pair has finite order. Indeed $d^2\ne1$,
+and the two faithful actions in Lemma~\ref{trace} give roots
+of unity after cubing, allowing for the removed scalar. Increase
+$D$ to include these orders. At a primitive cube root every knot
+has value one. For example take $A$ with $d=1$ and $A+A^{-1}=1$,
+so the writhe scalar is one and the state sum gives one.
+
+Take $M=6D$ and $n\equiv1\bmod M$. In the marked diagram we
+can replace both copies of the three-strand braid by exponent
+one, $U^n$ by $U$ and $U^{-(n+1)}$ by $U^{-2}$, deleting the
+optional $D$ crossings as well. The strand permutations agree.
+Each change preserves the bracket at the remaining tests and
+also the writhe factor for either orientation of each string.
+Indeed the extra three-strand crossings are repetitions of
+the pure word of exponent three in multiples of $D$ copies,
+with identical orientation signs in successive copies. The
+same argument uses the square of the two-strand braid, or
+directly the constant sign of its oriented crossings.
+
+At exponent one $X$ is trivial, both $Z$ and $\rot(U)$ are
+the inverse crossing to $U$, and $Y=\rot(U^{-2})$ has slope $1/2$.
+Thus $H$ reduces to the rational tangle of slope zero and
+replacing $I$ preserves all these normalized knot evaluations.
+At $-1$ the homology kernel and Mayer--Vietoris preserve the
+determinant. The sign is fixed since $V_K(-1)\equiv1\bmod4$
+by $V_K(1)=1$ and $V'_K(1)=0$.
+
+\section{Recognizing a ball comprising several pieces}\label{seams}
+
+A site consists of two short parallel arcs and a tether between
+their interiors. In a diagram the disk of the site has no
+other strands. As in \cite[\S2]{VII}, call a part with tethers
+indecomposable if no sphere meeting the knot twice, away from
+the tethers, separates it after capping into two parts each
+having a tether or a nontrivial knot. We use the order-two
+orbifold of the knot. A pillow is a sphere with four points
+of order two. A canonical seam is a surface in the minimal
+toric splitting of the orbifold into Seifert and atoroidal
+pieces, unique up to isotopy \cite[Theorem~3.3]{BMP}.
+
+\begin{prop}\label{insert}
+In an indecomposable part with $k\ge3$ sites one can insert
+the markers of~\eqref{marker}, one at each site, to give a
+nontrivial prime knot $J$. Each insertion has bounded crossing
+cost $C=C(n,S)$ in a diagram displaying the sites and preserves
+the pairing, determinant and required tests. The $k$ markers
+can be selected from a fixed collection of mutually disjoint
+balls in $J$ determined up to isotopy by the output. Selecting
+the inserted subset recovers the input and its whole system
+of tethers. The other balls remain disjoint markers after
+restoration.
+\end{prop}
+
+\begin{proof}
+Remove all open site balls. The common exterior orbifold is
+irreducible by the sphere tests of \cite[\S2]{VII}. A sphere
+meeting the strings twice has a trivial one-string side without
+a site, and one missing the strings has an empty side. Here
+we can take the site balls to be neighborhoods of the tethers
+and their feet. The manifold double cover is connected and
+irreducible. Its $k$ boundary tori preclude both a solid torus
+and a torus product, so the boundary injects. The gluing proof of
+\cite[\S6.2]{I} now applies by Lemma~\ref{top}. Mayer--Vietoris
+gives the old first homology of the closed cover, and the
+incompressible tori in the new irreducible cover exclude $S^3$.
+A nontrivial connected sum downstairs would give a nontrivial
+connected sum upstairs, by \cite[Theorem~4.8]{Sakuma}. The
+output is prime. The evaluations were checked in
+Section~\ref{tests}.
+
+\topic{Keeping the outer boundary.}
+In the exterior use a minimal toric splitting. Inside each
+marker begin with the two wiring collars and minimal toric
+splittings in the two $X$ boxes. Include the outer seams.
+The internal pillows at the children of the two collars lift
+to incompressible tori by Lemma~\ref{top}. They are not parallel
+to one another or to the outer boundary. The intervening collars
+are a pair of pants times a circle and a Seifert space over an
+annulus with one cone of order $n>1$. Neither is a product of
+a torus and an interval.
+
+For clarity we use the details of the seam argument in
+\cite[\S6.3]{I}. All lifted cuts inject in the glued manifold.
+The kernel of a surface group downstairs would lie in the
+kernel of the covering character, hence would lift and
+contradict injectivity. A product between cuts would give a
+product between consecutive cuts \cite[Corollary~3.13]{BMP}.
+Within either $X$ or the exterior this would contradict
+minimality or boundary essentiality, unless the entire exterior
+were a product, already excluded. Thus the displayed system
+is essential and nonparallel and gives the required pieces.
+
+Choose $H$ or $H'$ at each seam so the fiber of the outer
+collar disagrees with the adjacent exterior fiber upstairs
+whenever that exterior piece admits a Seifert fibration.
+The uniqueness of the exterior slope is exactly the exterior
+argument of \cite[\S6.3]{I} and \cite[Lemma~9]{V}. A product
+would descend to a product by the product action theorem there.
+The orientable base condition follows because the closed
+cover is a mod-two homology sphere, and the nonproduct piece
+has incompressible boundary. On the marker side the product
+of a pair of pants and a circle has unique fiber slope, detected
+by the center of its group.
+
+Any sufficient subsystem omitting this seam would leave it
+essential in a Seifert piece. Upstairs cut that piece successively
+along the omitted lifted tori, beginning with the seam.
+As in \cite[\S6.3]{I}, these tori can be made vertical. Indeed
+a horizontal torus would have nonzero algebraic intersection
+with a regular fiber, whereas every closed embedded surface
+separates in the closed mod-two homology sphere. A boundary
+parallel torus uses a collar. The resulting fibrations on the
+two original adjacent pieces would then agree on the seam,
+contrary to the choice. This proves that the seam survives.
+Inside each marker we may now minimize the internal system.
+The same unmarked marker occurs at every insertion, with a fixed
+number $h$ of pieces in its minimal splitting.
+
+\topic{Reading the output.}
+The dual graph is a tree, since every cut is a separating
+sphere or torus in $S^3$. For each pillow edge inspect both
+sides. Record a side when it is the unmarked marker with its
+$h$ vertices. The tree has more than $2h$ vertices since there
+are at least three insertions. Two such sides are disjoint.
+Indeed sides of edges of a tree are disjoint, nested, or cover
+the tree. Strict nesting is impossible by equal size. Shrink
+slightly in collars to make the closed balls disjoint.
+Fix a representative of the splitting and the resulting
+collection. As in \cite[\S6.4]{I}, aligning equivalent outputs
+uses an ambient pair isotopy. On each selected boundary the
+intrinsic homology kernel restores the meridian of the trivial
+tangle. The affine extension over its solid torus preserves the
+core, which projects to the tether. These restorations are
+simultaneous and leave the unselected balls in place.
+\end{proof}
+
+\section{How many markers can preparation create?}\label{packing}
+
+For a knot $K$ let $m(K)$ be the largest number of disjoint
+closed balls of our unmarked marker type, allowing arbitrary
+boundary markings and ignoring string orientations. The balls
+are taken by orientation-preserving maps. We have
+\[
+                   m(K)\le\ord_{P_n}V_K\le c(K)/(n+1)
+\]
+by the expansion in Section 2 and the Jones span bound. Here
+$\ord_{P_n}$ is the largest dividing exponent, regardless of
+irreducibility. For the prime count the insertion proposition
+already suffices. For the count with composite knots, Paper VII
+first prepares a drawing using a small number of its own
+markers. We continue to use those original markers for
+preparation. Each of their covers is Seifert over a disk with
+two cone points. The present markers are used only in the
+final counting step.
+
+\begin{lemma}\label{addition}
+The function $m$ is additive under connected sum. If $P$
+is a prime obtained from a knot $A$ by inserting $u\ge1$
+of the original markers of Paper VII at canonical terminal
+seams, then
+\[
+                        m(P)\le m(A)+\max(u,2).
+\]
+\end{lemma}
+\begin{proof}
+A sum can be taken away from given systems of balls. For the
+reverse inequality split maximally along decomposing spheres
+missing a maximizing system, weighting each capped part by its
+number of prime factors plus its number of balls as in
+\cite[Lemma~11]{VII}. This is legitimate since the weights
+add and caps may be shrunk away from further splitting spheres.
+A part containing a ball is nontrivial by divisibility.
+Removing its marker interiors gives an irreducible cover by
+the sphere tests as before. With two or more markers all
+boundaries inject, hence gluing back gives an irreducible
+cover, including when the exterior is a torus product.
+
+With one marker the only additional possibility is a solid
+torus exterior cover. A filling along the outer fiber would
+give first homology of order $n+1$ by Lemma~\ref{top}. This
+is even and hence impossible for a knot. Every other filling
+extends the fibration on the outer collar over an annulus
+with at most one cone point. This is irreducible with
+incompressible boundary, including the product at distance
+one. Gluing on the two children along their incompressible
+boundaries gives an irreducible cover. Thus every part carrying
+a marker is prime. Parts without balls split as usual, proving
+additivity.
+
+For the second assertion take a maximizing packing of at least
+three new balls in $P$. Their boundary tori in the cover inject
+and are pairwise nonparallel. Indeed the prime sphere tests apply
+since a marker cannot lie in a trivial one-string ball, by
+divisibility after closing that ball to an unknot. A product
+between two boundaries would contain the third boundary,
+which bounds its marker cover there. It would be nullhomologous
+in the product. But an injective torus in a torus product
+projects with nonzero degree, a contradiction
+\cite[Corollary~10]{V}.
+Include the internal cuts of the new balls as in
+Proposition~\ref{insert}, and split their exterior minimally.
+The same injection and product tests give a sufficient toric
+system. Pass to a minimal subsystem. Uniqueness lets us place
+the $u$ given old terminal seams among these cuts by an ambient
+isotopy. An old seam can now be \emph{inside} one new ball,
+coincide with its boundary, or be exterior to every new ball.
+
+Discard any ball containing or bounded by an old seam, losing
+at most $u$. No remaining ball can lie inside an old terminal
+ball. Its lifted boundary would be an incompressible torus in
+the old cover over a disk with two cone points. Such a torus
+is boundary parallel by the vertical or horizontal classification
+\cite[Proposition~2.16]{BMP}. This would make the inside of
+that torus homeomorphic to the old cover. But the new cover
+has a non-boundary-parallel incompressible torus, for example
+the boundary of its outer $X$ child. Indeed a product from
+this torus to the outer boundary would contain the other
+child's injective torus bounding that child, again impossible.
+The old cover has no such
+torus. The remaining balls are therefore exterior to all old
+insertions and survive restoration. This proves the bound,
+with the alternative $m(P)\le2$ covering small packings.
+\end{proof}
+
+\section{Counting at the same crossing bound}
+
+Fix one population and an allowed $n$. Put
+\[
+                   \ell=\lim_{N\to\infty}N^{-1}\log A_N>0
+\]
+by \cite[Theorem~1]{IV} for primes and \cite[Theorem~1]{VII}
+for all types. We bound the number of $K$ through $N$ with
+$m(K)<\tau N$.
+
+\subsection{What is needed from Papers V and VII}
+
+For each type under consideration choose a prepared knot $B$
+and a drawing of length $l_B$. Here $B$ denotes a whole knot.
+For the prime-only count take $B=K$ and a minimum diagram.
+For the population allowing composites use
+\cite[Propositions~7 and 10 and the proof of Theorem~12]{VII}
+on all inputs, including primes. Write $L,H_0$ for the two
+large fixed thresholds there, with $H_0$ chosen after $L$.
+Use one fixed eligible ideal of Paper VII with its general
+pair of markers for preparation. The three extra letters are
+copies of $W_a$ with $6a>T_{H_0}$ as in \cite[Lemmas~8--9]{VII}.
+We have
+\begin{align}
+ l_B &\le (1+\epsilon)N+O_{L,H_0}(1),
+       &\epsilon&=D_0/\sqrt L+D_L/H_0, \label{cost}\\
+ \#\{K\text{ giving a fixed }B\}
+       &\le\exp\{\beta(L)N+o_{L,H_0}(N)\},
+       &\beta(L)&\longrightarrow0 . \label{loss}
+\end{align}
+Indeed the original conversions use $k\le c_0N/\sqrt L$ sites,
+each converted part having at least four sites. The final row
+has a single old end marker. The omitted small prime multiset
+has polynomially many possibilities at fixed $H_0$. There are
+$O_{L,H_0}(N)$ readings of the row. Undoing the conversions
+gives~\eqref{loss} by the frame count of \cite[\S3]{VII}.
+The inputs may be an arbitrary subset of the population.
+By Lemma~\ref{addition} the conversions increase $m$ by at most
+$k$ in total. Apply it once more to the capped row with the
+three fixed letters, retaining the other summands by additivity.
+This gives
+\begin{equation}\label{pack}
+              m(B)\le m(K)+c_0 N/\sqrt L+O_{L,H_0}(1).
+\end{equation}
+For the prime-only argument take all losses and extra costs
+in~\eqref{cost}--\eqref{pack} to be zero.
+
+Retain one choice per distinct $B$. Let $W_B(x)$ count the
+records of systems of sites in the chosen drawing, with weight
+$x^j$ for a system of $j$ sites. Use the inequivalent systems
+of \cite[Theorem~4 and \S6]{V} in the prime case, and the
+projected records of \cite[Proposition~10 and \S7]{VII} in the
+prepared case. We use two properties.
+\begin{enumerate}
+\item A record has a representative with all its sites in one
+indecomposable part. The type $B$ and the system with that part
+restored determine the record. The total weight at sizes
+zero, one and two is $O(1+l_B^2)$.
+\item For each fixed $0<x<1$ and $\eta>0$ there is $\delta>0$
+such that at most $e^{\eta l}$ types with an $l$-crossing drawing
+(minimum in the prime case) and choices have
+$\log W_B(x)\le\delta l$, for all large $l$.
+In the prepared case the same $\delta$ works independently
+of $H_0$. The starting threshold for $l$ may depend on $H_0$.
+\end{enumerate}
+The first property is the recovery input of the weighting
+arguments of \cite[Lemma~9]{V} and \cite[Theorem~12]{VII}.
+It involves the exterior and the restored tethers. It makes
+no prescription for the contents of the inserted balls.
+
+\subsection{Charging a record to the output}
+Let $C$ bound the cost of the new markers, including the
+boundary operations, and set $x=(2e^\ell)^{-C}/2$.
+Write $W_B^*$ for $W_B$ with sizes below three omitted.
+For $(2e^\ell)^{-1}\le y<e^{-\ell}$ we claim
+\begin{equation}\label{weight}
+           \sum_B y^{l_B}2^{-m(B)} W_B^*(x)
+                    \le\sum_{J\in\Acal} y^{c(J)}<\infty .
+\end{equation}
+Finiteness is by the growth limit. Use one representative per
+record of size $j\ge3$. Insert the new markers in its
+indecomposable part. By Proposition~\ref{insert} the result
+there is prime. Leave the other summands attached. The entire
+output $J$ is in the population with $c(J)\le l_B+Cj$.
+
+Index the prime occurrences of $J$ arbitrarily. In each occurrence
+whose minimal splitting has more than $2h$ vertices, count the
+$h$-vertex marker sides of Proposition~\ref{insert}. Count
+nothing in the smaller occurrences. Let $q$ be the total. The
+prime carrying the $j$ insertions has at least $jh+1$ vertices,
+so every insertion is counted. A valid subset of $j$ restores
+$B$ and the record. The other $q-j$ balls remain disjoint in
+$B$, also across sums taken away from the balls. Thus
+$m(B)\ge q-j$ and the weight charged for this record is at most
+\[
+ y^{l_B+Cj}2^{-m(B)-j}\le y^{c(J)}2^{-q}.
+\]
+At most $2^q$ subsets occur including all sizes, proving
+\eqref{weight}.
+
+\begin{proof}[Proof of Theorems~\ref{main} and \ref{filters}]
+Use the second record property with $\eta=\ell/4$.
+Shrink $\delta$ if needed to have $\delta\le\min(1,\ell/4)$.
+Set $s=\delta/32$, $\tau=s/\log 2$ and $y=e^{-\ell-s}$.
+Choose $L$ and then $H_0$ so that
+\[
+       \beta(L)<s,\qquad c_0\log(2)/\sqrt L<s,\qquad
+                         \epsilon\ell<s .
+\]
+From $m(K)<\tau N$ we have $m(B)\log2\le 2sN+O_{L,H_0}(1)$.
+
+There are at most $\exp(\ell N/2+o(N))$ distinct $B$ with
+$l_B\le N/2$. Among the rest at most
+$\exp((1+\epsilon)\eta N+o(N))$ have $\log W_B(x)\le\delta l_B$,
+by summing over lengths. Every remaining $B$ has
+$W_B^*(x)\ge\tfrac12 e^{\delta N/2}$ for large $N$. Hence the
+logarithm of its contribution to~\eqref{weight} is at least
+\[
+ \big[-(\ell+s)(1+\epsilon)-2s+16s\big]N-O_{L,H_0}(1)
+                   \ \ge\ (-\ell+11s)N-O_{L,H_0}(1).
+\]
+Thus there are $O_{L,H_0}(e^{(\ell-11s)N})$ of these types.
+Allowing~\eqref{loss} and using $A_N=\exp(\ell N+o(N))$
+gives the claimed bound, for instance with $b=8s$.
+Section 2 gives the integral divisibility.
+\end{proof}
+
+\topic{A further conditioning.}
+The same estimate with possibly smaller $b$ holds when the
+chosen population must also agree with the unknot through
+Taylor degree $\lfloor\gamma\log N\rfloor-1$ at one, for a
+sufficiently small $\gamma>0$. The denominator still has
+logarithm $\ell N+o(N)$ by \cite[Theorem~1]{VI} and
+\cite[Theorem~4]{VII}, using first disagreement in degree
+$\lfloor\gamma\log N\rfloor$. The exceptional numerator can
+only decrease. In particular these Taylor conditions can hold
+alongside linearly many copies of each prescribed factor.
+They do not close the gap between an exponentially small
+fraction and the absolute count needed for detection.
+
+\begin{thebibliography}{99}
+\small
+\bibitem{I} \emph{Seifert genus and the distribution of prime knots
+with trivial Jones polynomial}. Companion manuscript I.
+\bibitem{IV} \emph{Counting prime knots by ordered sums and Jones tests}.
+Companion manuscript IV.
+\bibitem{V} \emph{Exponential rarity of prime knots with trivial Jones
+polynomial}. Companion manuscript V.
+\bibitem{VI} \emph{Prime knots with prescribed Jones coefficients}.
+Companion manuscript VI.
+\bibitem{VII} \emph{Growth and Jones detection among all knot types}.
+Companion manuscript VII.
+\bibitem{BMP} M.~Boileau, S.~Maillot and J.~Porti,
+\href{https://mat.uab.cat/~porti/main.pdf}{\emph{Three-Dimensional Orbifolds
+and Their Geometric Structures}}, Panoramas et Synthèses \textbf{15}
+(2003). Numbering follows the linked version.
+\bibitem{CF} A.~Cattabriga and S.~Francaviglia,
+\href{https://poisson.phc.dm.unipi.it/~camponovo/libri/knot.pdf}{\emph{Knot Theory and Applications, Lecture Notes}},
+\S5.2.
+\bibitem{Sakuma} M.~Sakuma,
+\href{https://arxiv.org/abs/2002.00564v2}{A survey of the impact of
+Thurston's work on knot theory}, in \emph{In the Tradition of Thurston},
+Springer, 2020, 67--160.
+\end{thebibliography}
+\end{document}

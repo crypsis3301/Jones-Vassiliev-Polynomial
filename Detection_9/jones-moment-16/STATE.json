@@ -1,0 +1,59 @@
+{
+  "target": "target.md",
+  "round": 16,
+  "baseline": "Jones-Vassiliev-Polynomial at 9886e08473f894aaa4a4941c458e15037a510631 plus local Notes 08–15. No archive changes.",
+  "status": "Preliminary selection and independent checks complete. Global Jones detection and prime finiteness open.",
+  "selection": {
+    "rule": "selection.md",
+    "closest_attempt": "../jones-moment-14/mahoverview.md lines 20–24 and ../jones-moment-15/products15.tex Theorem 7",
+    "obstruction": "No bound for all ordinary units and no measure imposing the desired uniform inequality for arbitrary knots.",
+    "new_input": "A signed tree and genus inequality, and a restriction on connected sums after three-strand twisting. Neither provides the missing estimate.",
+    "evidence": [
+      "constraint.md",
+      "three-strands.md",
+      "operation.md"
+    ],
+    "test": "Look for a witness passing the unchanged comparison while violating the new bounds. A successful unit-preserving operation must work on arbitrary units. An independent estimate must apply without a stronger unproved hypothesis.",
+    "decision": "Defer the prior next action from Note 15. Do not keep fitting densities, repeating cut searches or generating twist families as a substitute for an input that advances detection."
+  },
+  "checked": [
+    {
+      "result": "Three-strand twist multiplicative independence for nonzero indices on coherent disks and mixed nonconstant families. The c=3|n| case requires trefoil output and |n|=1.",
+      "files": [
+        "three-strands.md",
+        "triple-review.md",
+        "independence-review.md",
+        "finalcheck.md"
+      ]
+    },
+    {
+      "result": "Two signed checkerboard bounds on every diagram. The mod-four congruence already follows from determinant one, and adding removable crossings can make a diagram pass.",
+      "files": [
+        "constraint.md",
+        "graph-review.md",
+        "graphcheck.py",
+        "verification.txt"
+      ]
+    }
+  ],
+  "progress": {
+    "objects": "No verified strict exclusion. Keep the same frozen class as Note 14 with Note 13 Theorem 12 on all summands.",
+    "attainable_values": "Unknown change in possible minimum crossing numbers or reduced mod-two Khovanov ranks of actual nontrivial units.",
+    "asymptotics": "No improvement in the count of oriented prime exceptions. Twisted nonunits are a different population."
+  },
+  "obstructions": [
+    "No new composition law on arbitrary ordinary units. The two-copy idea repeats earlier work, with geometric realization unproved.",
+    "The diagram witness fails C0 and is not a comparison witness.",
+    "No reason is known why a nontrivial hypothetical unit would violate either new constraint."
+  ],
+  "pending_reviews": [],
+  "assignments": [
+    "Fresh coordinator behavior check, read-only",
+    "Independent restricted exploration of a diagram constraint and a two-copy operation",
+    "Three-strand calculation, independent sign and endpoint review, factor review and final proof check",
+    "Independent signed graph review and exact example replay"
+  ],
+  "remaining_limits": "Local only. No external peer review or formal proof check.",
+  "next_action": "If resuming, evaluate candidates against selection.md. In particular require evidence of a new restriction, a new operation preserving ordinary unity, or an independent theorem applicable to the gap. A single failing diagram would suffice for a strict exclusion if its actual knot passes the full frozen comparison.",
+  "stop_reason": "Revised coordinator installed and tested. Feasibility review and proofs recorded. No new mechanism for the proposed inequality or unit-preserving composition was established."
+}

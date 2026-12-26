@@ -1,0 +1,7 @@
+# Independent exploration, Jones moment 8
+
+Target is all ordinary oriented knots in S^3 satisfying V=1 from this identity alone. The central problem is existence and finiteness of nontrivial primes. A weaker target is a global restriction on the number or distribution of exceptions. Baseline for later comparison is ../Jones-Vassiliev-Polynomial at 9886e08473f894aaa4a4941c458e15037a510631.
+
+## Initial direction before consulting the archive
+
+Study the signed Tait graph at t=-1. The reduced signed Laplacian is unimodular, so the transfer-current matrix P is an integral, generally nonsymmetric idempotent. The diagonal signed leverage at each crossing is an integer, so P_ee(P_ee-1) is nonnegative. Seek a second-order or higher expansion of log Jones using the spanning-tree expansion of the signed Tutte polynomial to constrain this sum and the off-diagonal transfer entries. If that quantity can be bounded uniformly over some *minimal* projection by the unit conditions, it could reduce to a finite search. The weighted loop variable vanishes at the expansion point, so forests and unicyclic graphs contribute to derivatives and their signs must be retained. A second direction is to translate exact graded Euler characteristic into restrictions on the Bar-Natan complex, testing them against integral Khovanov and adjacent spectral sequences. A third possibility is a substitution count from pinning signs in a fixed shadow via the signed determinant condition at every twist region.

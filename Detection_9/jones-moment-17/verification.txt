@@ -1,0 +1,12 @@
+K14n10510 [-1, 1, 0, 0, 1, -1, 1, -1, 0, 1, -1, 1] -96
+K14n21881 [1, 0, 1, 0, 0, 0, 0, 0, -1] 96
+Triple (2, 3, 5) C 48 first four terms 67321/3600 Jones [-1, 0, 0, 0, 1, 0, 1]
+Triple (2, 3, 7) C 216 first four terms 470569/7056 Jones [1, 0, 1, 0, 0, 0, -1, 1, -1]
+Triple (2, 3, 11) C 360 first four terms 3852121/17424 Jones [1, -1, 1, 0, 0, 1, -1, 1, -1]
+Triple (2, 5, 7) C 648 first four terms 23355323/58800 Jones [-1, 1, -1, 1, 0, 0, 2, -1, 1, -1]
+Triple (3, 4, 5) C 600 first four terms 6070561/14400 Jones [1, -1, 1, -1, 0, 1, -1, 1, -1, 1]
+Checked 193 triples
+Six leaves (23232, 48, 168, 12, 27312) zero through (384, 48, 12, 12, 720)
+All multiples of 24 (0, 24, 0)
+Opposite signs (216, 648, -12, 36, 0) [-1, 1, -1, 1, 1, -1, 2, -1, 1, 1, -1, 1, -1, 0, 0, -1]
+Both positive (-1704, 840, 12, 36, 0) span 35

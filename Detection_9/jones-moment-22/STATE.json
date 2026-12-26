@@ -1,0 +1,84 @@
+{
+  "round": 22,
+  "target": "target.md",
+  "baseline": {
+    "git": "Jones-Vassiliev-Polynomial 9886e08473f894aaa4a4941c458e15037a510631; local only",
+    "I": "../prime-jones-distribution/prime-jones-distribution.tex d2c75831e19b0259d6f40d3def600ac8578ac4bbe79bb6d45506d206286884b4",
+    "II": "../jones-moment-20/jones-all-genera.tex c2e00814b852681cd939cae7e185c50db6dd8c5e114b550b0839d065a53e7759",
+    "III": "../jones-moment-21/fixed-fields.tex 8212c424b5f1c1e1369b53e83d76b8343ba97b74207824101b7c73368ab7e544",
+    "comparison": "Note 14 and subsequently checked restrictions unchanged."
+  },
+  "manuscript": "ordered-products.tex",
+  "paper": "ordered-products.pdf",
+  "status": "New global counting and finite-test results established in local draft. All-budget pointwise convergence, finite exceptions and detection remain open.",
+  "selection": {
+    "record": "selection.md",
+    "closest_attempt": "III Theorems 1 and 6, I Theorem 6, Note 12 and earlier counting bounds on descriptions and types.",
+    "obstruction": "No forced shortening on arbitrary minimum diagrams. A fixed positive shift does not control the last crossing levels.",
+    "new_input": "One marker for an entire ordered sum. An intrinsic path through the prime-sum decomposition remembers the order. Balanced rows of capped unknots use a rational closing twist and singular arc incidence to recover order.",
+    "test": "Recoverability with linear ambiguity independent of the number of summands, convergence at the actual growth radius, and uniform lower count when the test order is a fraction of the budget.",
+    "decision": "Pass. Critical convergence, suppression throughout every weighted tail, density-one intervals with varying tests and exponentially many prime knots at one nonconstant polynomial. No pointwise inference on sparse exceptional budgets."
+  },
+  "checked": [
+    {
+      "id": "M22-1",
+      "claim": "Theorems 1,4. A_N cumulative by minimum crossing number on all oriented prime types or determinant-one primes with any fixed S. Its Nth root converges to its supremum lambda. F(1/lambda)<=1, even with a directed nonperipheral path class recorded at a planar site. One marker encodes a whole ordered word at constant total cost with O(c(J)) preimages.",
+      "evidence": [
+        "ordered-products.tex",
+        "order-review.md",
+        "seam-review.md",
+        "crit-review.md",
+        "ms-audit.md"
+      ]
+    },
+    {
+      "id": "M22-2",
+      "claim": "Theorem 2 and Corollary 7. Suppression exp(-epsilon (log log N)^(1/4)) for the unit share in every cumulative-count tail at the true critical radius. Critical exponential moment for the larger low ideal order numerator. For each j>=1, pointwise O_j((log log N)^(-j/2)) with determinant-only shift 28j.",
+      "evidence": [
+        "ordered-products.tex",
+        "crit-review.md",
+        "ms-audit.md"
+      ]
+    },
+    {
+      "id": "M22-3",
+      "claim": "Theorem 8. At equal bounds and on every integer of intervals starting at a density-one set, unit share <=exp(-(log log n)^delta), length (log log N)^delta, every fixed 0<delta<1/4. Simultaneous for common orders <=h(n)=o(log log log n). Zero for empty ratios.",
+      "evidence": [
+        "ordered-products.tex",
+        "ms-audit.md",
+        "ms-letter-audit.md"
+      ]
+    },
+    {
+      "id": "M22-4",
+      "claim": "Theorem 3 with (13). For even m>=2, L=N-m large, at least lambda0^L exp(-O(L^theta)) prime types with minimum crossing between m and N share a single W nonconstant and congruent to one modulo (t^m-1)(t-1)^2(t^2+t+1), lambda0=1.716672749282... and theta=log(sqrt(2))/log(lambda0). Threshold independent of m. Thus inf_S lambda_P(S)>=lambda0. At m=900 and j=10 the explicit example gives 92378 types in [980,1000].",
+      "evidence": [
+        "ordered-products.tex",
+        "blank-review.md",
+        "collision-audit.md",
+        "ms-letter-audit.md",
+        "check.py",
+        "check.txt"
+      ]
+    }
+  ],
+  "progress": {
+    "objects": "No additional exclusion of actual Jones units from the full inherited comparison. Theorem 3 constructs actual prime nonunits passing the specified tests.",
+    "attainable_values": "Excluded crossing numbers and reduced mod-two Khovanov ranks unchanged. The known realized finite-test collision multiplicities are lower bounds only.",
+    "asymptotics": "Growth for the original type populations at the true rate, convergence at its radius and quantitative critical tail estimates. Equal-budget decay controls growing intervals and variable tests beyond III's mean. Uniformly exponential false positives even at even orders arbitrarily close in proportion to N."
+  },
+  "assignments": [
+    "Fresh exploratory geometry, algebraic shortening and adversary in geo.md, alg.md, adverse.md. These are working notes only and are not used in the integrated proof.",
+    "Preliminary stack.md, independently checked in order-review.md and seam-review.md, with the annulus proof superseding the provisional based argument. Section drafted in order.tex, edited in the integrated manuscript. Analytic development in crit-review.md.",
+    "Second construction in blank-review.md and strengthened in collision-audit.md. Arithmetic script and transcript checked again after adding exact Laurent division, doubled mirror pairs and the 900th-root example.",
+    "Integrated reviews ms-audit.md, ms-letter-audit.md. Adopted clarifications on integer costs, finite site choices and outer filling. Added Figure 1 and abstract/intro references. Final source digest 29320397969199e8c8c35d2654a8da036d73a1b98b7b219e878b06b5af13309d."
+  ],
+  "obstructions": [
+    "The existence of an exponential growth rate allows o(N) fluctuations in log counts and does not control fixed-length jumps. The interval estimate permits sparse failures.",
+    "A cheap local homological replacement cannot be assumed to occur on a minimal diagram. The preliminary obstruction in adverse.md concerns nonminimal diagrams and abstract counts."
+  ],
+  "pending_reviews": [],
+  "remaining_limits": "Model checks only. External peer review, formal verification and priority study not performed. No goal budget supplied.",
+  "next_action": "For equal bounds investigate mechanisms forcing an incidence estimate on sparse exceptional levels, or controlling the local growth of the filtered cumulative counts. For detection distinguish the full identity from all fixed or variable finite tests. See §6 and adverse.md.",
+  "stop_reason": "New ordered-product, growth and near-span collision results constitute the requested distribution breakthrough. No publication or git changes."
+}

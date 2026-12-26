@@ -1,0 +1,161 @@
+\section{Counting the pieces}\label{sec:tree}
+
+We prove Proposition~\ref{prop:J}. First we count the children of
+all composing pieces with many children. We can then afford to fix
+these children individually. A recursion on the tree of pieces will
+count the remaining vertices.
+
+\subsection{Simultaneous choices at composing pieces}
+
+Specify $q$ composing pieces and let $Y$ be the union of their child
+sets, of total size $r$. Fix each specified piece by fixing the two
+directed tethers at a corner of a triangle centered there. We call
+these a centered pair. We will also fix some records. Write $H$
+for the current subgroup of pair symmetries and $H_u$ for the
+subgroup obtained by fixing one more record $u$. After $t$ records
+we have fixed at most $2q+4t$ directed tethers. Take $C$ and $z=e^{-C}$
+as in Lemma~\ref{lem:encode}. With $\gamma=4C$ we have
+\begin{equation}\label{eq:tree-cost}
+          \sum_s z^s N_s\le W(x)\exp\big(\gamma(q+t+1)\big)
+\end{equation}
+for the numbers $N_s$ of $H$-orbits represented by $s$-element
+subsets of $Y$, or by sets of $s$ available records.
+
+We claim that for a constant $M$ depending only on $x$,
+\begin{equation}\label{eq:parents}
+               \log W(x)\ge 2r/M-\gamma(q+2).
+\end{equation}
+Put $\ell=\log(1+z)$ and choose positive integers $A,B$ in order so that
+\[
+      A\ell\ge 11\gamma+2,\qquad
+      \log(B/A)-C\ge 2(11\gamma+2).
+\]
+Take $L=\max(20,\lceil L(B,A)\rceil)$ from Lemma~\ref{lem:split},
+$M=2AL$ and $p=r/M$. Assume $r>0$.
+
+While an $H$-orbit in $Y$ has size $m>M$, fix a record reducing
+all orbits inside it to size at most $0.9m$ by Lemma~\ref{lem:split}.
+Each orbit lies at a single parent. Charge $1/m$ to each of its
+members. For any one child the successive sizes at which it is
+charged decrease by factors at most $0.9$. Summing backwards from
+its last charge gives a total of at most $10/M$ per child.
+Thus we fix at most $10p$ records.
+
+Now let $b(H)$ count the orbits on \emph{all} of $Y$. While
+$b(H)<Ap$ and some available $u$ gives
+$b(H_u)-b(H)\ge A$, fix one such $u$. This takes at most $p+1$
+more records, including the last step. Thus $t\le 11p+1$.
+If $b(H)\ge Ap$, take one child from each orbit. All subsets of
+these representatives are inequivalent under $H$, giving weight
+at least $(1+z)^{Ap}$. Equation~\eqref{eq:tree-cost} now gives
+\eqref{eq:parents}.
+
+Otherwise each available record splits fewer than $A$ orbits,
+since every orbit on which $H_u$ is intransitive adds at least one
+to $b(H_u)-b(H)$. Orbits of size below $L$ contain fewer than
+$ApL=r/2$ children. The remaining orbits $E_1,\ldots,E_k$ have
+size at most $M$, so $k\ge p/2$. The stabilizer of any record
+has at most $A$ orbits on $E_i$ since the total gain is less than
+$A$. For each $E_i$ choose a list of
+$B$ records splitting it, pairwise inequivalent under $H$, by
+Lemma~\ref{lem:split}. Choose one record independently from each
+list and keep only the unordered set of chosen records.
+
+How many of the $B^k$ choices can give the same orbit of sets?
+Take a set $U$ so obtained and let $a_i$ count its members that
+split $E_i$. A single element of $H$ carries any equivalent set to
+$U$ and preserves every $E_i$ setwise. The choice from list $i$
+must therefore go to one of those $a_i$ members, since stabilizers
+are conjugated by transport. Each member identifies at most one
+choice from that list. Even when records coincide across lists,
+the number of choices giving this orbit is at most
+\[
+       \prod_i a_i\le \left(\frac{\sum_i a_i}{k}\right)^k
+                  \le \left(\frac{A|U|}{k}\right)^k\le A^k .
+\]
+Here we used the bound on the number of orbits split by each
+member of $U$. Since $|U|\le k$, the weight is at least
+$z^k(B/A)^k$. Hence
+\[
+   \log W(x)\ge k\big(\log(B/A)-C\big)-\gamma(q+11p+2)
+              \ge 2p-\gamma(q+2),
+\]
+proving \eqref{eq:parents}.
+
+\subsection{Subsets of the tree}
+
+Take $Q=\lceil\gamma M\rceil$ and specify all composing pieces
+with at least $Q$ children. Since $Qq\le r$, \eqref{eq:parents}
+gives $r\le M(\log W(x)+2\gamma)$. Start afresh, fixing centered
+pairs for these $q$ parents and all $r$ children. Call the resulting
+group $G$. At every composing piece its stabilizer in $G$ has
+child orbits of size at most $Q$.
+
+Use the rooted tree of pieces without the outer leaf. For a vertex
+$v$ let $T_v$ consist of $v$ and its descendants, and let $Z_v$
+be the sum of $z^{|S|}$ over orbits of vertex subsets $S$ of $T_v$
+under the stabilizer $G_v$. Consider one orbit $O$ of $d$ children
+of $v$, with representative $w$. Write $m_O$ for the order of the
+permutation group induced on $O$.
+
+At a hyperbolic piece $m_O\le 2d^2$. Indeed by rigidity the cusp
+permutations come from isometries preserving the incoming cusp,
+with linear part $\pm I$ on its horotorus by the two kernel slopes
+as in \II~\cite[\S3.3]{II}. At the root the sign is positive.
+Restriction to this horotorus is faithful on the isometries, since
+a lift fixing a horosphere pointwise is the identity. The translations
+thus give an abelian subgroup of index at most two. It has at most
+two orbits on $O$, and on each its image has order equal to the
+orbit size, since in an abelian transitive action all point
+stabilizers agree. This proves the bound. At a composing piece
+$m_O\le d!$ with $d\le Q$. Other pieces have at most one child.
+
+Identify the trees at the children in $O$ with $T_w$ by elements
+of $G_v$. A subset in each tree now determines a color, its
+$G_w$-orbit in $T_w$. This is independent of the identification
+since two choices differ by an element fixing $w$. Let $F_O$ be
+the weighted count of color assignments on $O$ modulo its induced
+permutation group, with weights multiplied over children.
+Assignments on distinct orbits can all be realized together, and
+we can mark $v$ independently. Thus
+\begin{equation}\label{eq:tree-rec}
+      Z_v\ge (1+z)\prod_O F_O,\qquad
+      F_O\ge\max\{Z_w,Z_w^d/m_O\}.
+\end{equation}
+The first term in the maximum uses the empty assignment and each
+nonempty color on just one child. The second divides the total
+weight by the largest possible orbit size.
+
+Put $H_v=\log Z_v$. There are constants $a,c_0>0$ depending only
+on $z,Q$ such that
+\[
+          \log m_O\le a(d-1),\qquad \log F_O\ge c_0d .
+\]
+Indeed $H_w\ge\ell$, and for large $d$ only the hyperbolic case
+occurs, with $d\ell-\log(2d^2)\ge d\ell/2$. For bounded $d$ use
+$F_O\ge Z_w$. If $H_v\le 2a$ then $|T_v|$ is bounded by a constant
+$P=P(z,Q)$. By \eqref{eq:tree-rec}, the logarithm increases by at
+least $\ell$ from child to parent, and the number of children anywhere
+in this tree is at most $2a/c_0$.
+
+For $H_v>2a$ we prove $H_v\ge a+c|T_v|$ by induction, taking
+$0<c\le\min\{\ell/2,c_0/(2P),\ell/P\}$. If no child exceeds
+the threshold, write $D_v$ for the number of children. Then
+\[
+    H_v\ge a+\tfrac12(\ell+c_0D_v),\qquad |T_v|\le 1+PD_v .
+\]
+Otherwise each orbit above the threshold contributes at least
+\[
+       \log F_O\ge d(a+c|T_w|)-a(d-1)=a+cd|T_w|.
+\]
+Each remaining orbit contributes at least $c_0d\ge cd|T_w|$,
+and $v$ contributes $\ell$. This proves the induction. Below or
+at the threshold $H_v\ge\ell\ge c|T_v|$ as well.
+
+Finally the root $o$ is fixed, so its own mark gives a factor
+$1+z$. Applying Lemma~\ref{lem:encode} to the other vertices gives
+\[
+        cJ\le H_o\le \ell+\log W(x)+C(2q+2r+1)
+                       =O_x(1+\log W(x)).
+\]
+This proves Proposition~\ref{prop:J}.\hfill$\square$

@@ -1,0 +1,11 @@
+{
+ "goal":"detection",
+ "facts":["minimal_exists_if_nontrivial_unit","minimal_projection_prime","crossing_bound","finite_Fourier"],
+ "candidates":["force_adjacent","avoid_trivial_adjacent","force_multi","surviving_color","rank_sublinear","separate_trivial"],
+ "rules":[
+  {"if":["force_adjacent","avoid_trivial_adjacent","minimal_projection_prime","minimal_exists_if_nontrivial_unit"],"then":"detection"},
+  {"if":["force_multi","surviving_color","minimal_exists_if_nontrivial_unit","crossing_bound","finite_Fourier"],"then":"detection"},
+  {"if":["rank_sublinear"],"then":"detection"},
+  {"if":["separate_trivial","force_adjacent","minimal_exists_if_nontrivial_unit","minimal_projection_prime"],"then":"detection"}
+ ]
+}

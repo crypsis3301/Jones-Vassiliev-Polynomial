@@ -1,0 +1,20 @@
+python3 -IB check_levels.py
+z = 5 mod 11 gives [0, 8, 4]
+z = 9 mod 11 gives [2, 0, 9]
+1680 small comparisons with cyclotomic determinants passed
+374 Mroczkowski examples checked by modular exponents
+python3 -IB redcheck.py
+-10 86 22 1 -7 41
+-1 32 4 513 -7 14
+0 26 2 1 0 0
+1 32 0 513 -10 11
+2 38 -2 1 -13 11
+10 86 -18 1 -37 11
+20 146 -38 1 -67 11
+30 206 -58 1 -97 11
+40 266 -78 1 -127 11
+50 326 -98 1 -157 11
+R [1, -6, 17, -29, 25, 17, -99, 186, -219, 156, -14, -137, 225, -223, 159, -84, 32, -8, 1]
+mass 3275 constant -185
+moments [0, 0, 0, 0, 0, 480]
+V mod Phi_20 [-589, 702, -110, -232, 60, -154, 590, -530]

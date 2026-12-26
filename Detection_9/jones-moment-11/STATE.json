@@ -1,0 +1,89 @@
+{
+  "target": "target.md",
+  "round": 11,
+  "baseline": "9886e08473f894aaa4a4941c458e15037a510631",
+  "inputs": "Adjacent Jones–Vassiliev checkout plus local Notes 08–10.",
+  "status": "Local draft. Simultaneous prime approximation and restrictions on reattachment at an arbitrary four-point cut. The original detection and prime-finiteness questions remain open.",
+  "manuscript": "approximation.tex",
+  "paper": "approximation.pdf",
+  "verification": "verification.txt",
+  "checked": [
+    {
+      "id": "M11-A",
+      "claim": "All targets, all sufficiently large lower crossing budgets, prime knots in constant-width intervals satisfying all listed tests simultaneously. Includes the ribbon variant and every cyclic cover.",
+      "proof": "Theorem 1, Corollaries 2 and 7. Sections 1–21 of the integrated draft supersede family.md, depth.md and the original truncation convention.",
+      "reviews": [
+        "word-review.md",
+        "pattern-review.md",
+        "depth-review.md",
+        "manuscript-review.md"
+      ]
+    },
+    {
+      "id": "M11-R",
+      "claim": "The same counts survive exponential lower bounds on actual reduced mod-two Khovanov rank. All constructed knots are nonunits for large budgets.",
+      "proof": "Theorem 8, Lemma 9, Proposition 10. Uses the nonzero determinant on the cap closure of the rotated stack.",
+      "reviews": [
+        "rank-review.md",
+        "depth-review.md"
+      ]
+    },
+    {
+      "id": "M11-C",
+      "claim": "Eventual upper bound exp(.014X) on determinant-one knots with c at most X violating F2. For target U both constructed populations remain exponentially large in C2.",
+      "proof": "Proposition 11. Trial 26 Wronskian bound and rarity.md.",
+      "reviews": [
+        "rarity-review.md",
+        "depth-review.md"
+      ]
+    },
+    {
+      "id": "M11-F",
+      "claim": "At most 16 unoriented unit types or four modulo mutation per fixed tangle pair unless fixed-rank polynomial lower counts of every degree and exponential prime proliferation hold.",
+      "proof": "Theorem 12 and the mutation paragraph. Only the free direction uses Note 07, Theorem 1 and its Corollary 2.",
+      "reviews": [
+        "algebra-review.md",
+        "sixteen-review.md",
+        "cut-review.md"
+      ]
+    },
+    {
+      "id": "M11-D",
+      "claim": "Necessary condition on fixed proposals for descent. No existence statement.",
+      "proof": "Section 37 and geometry.md.",
+      "reviews": [
+        "geometry-review.md",
+        "cut-review.md"
+      ]
+    },
+    {
+      "id": "M11-U",
+      "claim": "Absolute through-N upper counts are o(8.998^N) for all oriented knots and o(8.997^N) for units. The unit improvement uses determinant one.",
+      "proof": "explore.md with the Note 04 hierarchy and tree estimates. Exact budgets in exp11_count_plus.py and cr11.py.",
+      "reviews": [
+        "count-review.md"
+      ]
+    }
+  ],
+  "separate": "The review extensions to 8.995 and 8.993 use an additional five-slot rule. The computations were reproduced, but that rule is left for a separate fresh review before promotion.",
+  "comparison": {
+    "objects": "No verified new global object exclusion relative to the specified C2 and additional checks. Keep the comparison class unchanged.",
+    "values": "Unknown for exact units. No log-rank sublinearity on all knots passing only the simultaneous tests even with the ribbon, Seifert and C2 conclusions for U.",
+    "asymptotics": "Exponential prime approximation through power-law test depths, versus Trial 26 growing tests. Smaller upper-count bases versus Note 04. Neither yields finiteness or a density ratio."
+  },
+  "next": "Use the exact Laurent identity on a single diagram across overlapping cuts. Test whether it forces a reduction with a surviving nonabelian representation. A crossing-minimal nontrivial unit is not presumed prime.",
+  "checks": [
+    "word11_check.py",
+    "dep11_check.py",
+    "ptr11_spin.py",
+    "rk11_check.py",
+    "alg11_checks.py",
+    "ar11_factor.py",
+    "sx11_check.py",
+    "geo11_check.py",
+    "exp11_count.py",
+    "exp11_count_plus.py",
+    "cr11.py"
+  ],
+  "review_kind": "Separate model reconstructions and finite exact checks, no formal or external peer review."
+}

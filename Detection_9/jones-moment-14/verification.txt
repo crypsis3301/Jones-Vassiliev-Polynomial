@@ -1,0 +1,3 @@
+125 formal polynomials passed the endpoint, moment, grid and reciprocal checks.
+The sampled twist exponents and signs agree with the proof.
+The A5 trefoil check recovered six maps, the two longitude sums and exponent 30.

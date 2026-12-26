@@ -1,0 +1,5 @@
+# Experiment 15. Does the Jones polynomial detect the unknot?
+
+For every oriented classical knot K in the three-sphere, prove V_K=1 implies K is the unknot or give an actual counterexample. Secondary question: finiteness and growth of the set of nontrivial prime exceptions. Seek a further global breakthrough beyond Note 14 without imposing a subfamily or assuming a special move. Separate implications, diagnostics and negative results from actual detection or a new bound.
+
+Baseline ../Jones-Vassiliev-Polynomial at 9886e08473f894aaa4a4941c458e15037a510631 and local Notes 08–14. The frozen object comparison from Note 14 applies to any claim of a strict exclusion. Results involving new invariants or uniform estimates are assessed separately. Local work only in jones-moment-15. No Git changes or publication. The current auxiliary question (Q) is whether the multiplicative Mahler measure of the reduced zero-framed third color J_3(K) is at most the sum E(K) of squares of coefficients of the ordinary Jones polynomial V_K, for every knot. Higher colors use dimension indexing with J_2=V. We are looking for global implications or a serious counterexample to this route.

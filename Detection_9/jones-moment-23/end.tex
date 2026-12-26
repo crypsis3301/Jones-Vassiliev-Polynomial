@@ -1,0 +1,153 @@
+\section{Divisibility and coefficients}\label{sec:end}
+
+Fix $\AAc$ and an ideal satisfying \eqref{eq:eligible}. Choose one
+minimum diagram and one simultaneous family for each $K\in\AAc$.
+Write $W_K$ for its polynomial of systems and put
+\[
+                  W_K^*(x)=\sum_{k\ge3}d_k(K)x^k .
+\]
+Discarding the first three terms costs only $O(n^2)$ at $0<x<1$
+when $c(K)=n$. Indeed there are $n$ crossing intervals and at
+most $4n$ diagonals, by summing the face degrees. With at least
+three sites we can use the weighting of \IV~\cite[\S3.2]{IV}
+even when the determinant is unrestricted.
+
+\begin{lemma}\label{lem:weighted}
+For some integer $C>0$ depending only on the tests and the ideal,
+with $x=R^C/2$, we have
+\begin{equation}\label{eq:weighted}
+   \sum_{K\in\AAc}R^{c(K)}2^{-\val(K)}W_K^*(x)
+               \le \sum_{J\in\AAc}R^{c(J)}\le1 .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Use the two markers of \III~\cite[\S5]{III}, taking the empty
+list for all primes. Let $C$ bound the crossing cost of either
+replacement. For each class of systems of size $k\ge3$ choose one
+representative and replace its $k$ pairs of caps. We recall why
+the simultaneous construction of \III~\cite[\S6.1]{III} gives
+an output $J\in\AAc$ with $c(J)\le c(K)+Ck$ and allows recovery
+once the inserted pieces are specified.
+
+Give the knot branching order two and remove the open site balls.
+The remaining orbifold is irreducible by \II~\cite[\S6.1]{II}.
+In particular, a sphere meeting the strands twice has a trivial
+one-string ball on one side in the original pair by primeness.
+That side contains no removed site by admissibility. As in
+\I~\cite[\S6.1]{I}, the common double branched cover $Y$ of the
+remaining pair is connected and irreducible. It has $k$ boundary
+tori, one over each four-point sphere. A compressible boundary
+torus would make $Y$ a solid torus, and $k\ge3$ excludes both
+this case and a torus product. This replaces the use of determinant
+one in that step of \I.
+
+Each marker preserves the pairing. Its cover is irreducible with
+incompressible boundary, and the map on first homology from the
+boundary surjects onto $\ZZ$ with the same kernel as for the
+removed solid torus. Thus the gluing argument of
+\I~\cite[\S6.2]{I} gives a nontrivial prime knot and
+\[
+ H_1(\Sigma_2(J);\ZZ)\cong H_1(\Sigma_2(K);\ZZ),
+\]
+where $\Sigma_2$ denotes the double branched cover. In particular
+the determinant is preserved. The markers preserve the prescribed
+evaluations away from complex $-1$. At that point the determinant
+fixes the sign as well, since $V_L(-1)\equiv1\bmod4$ for every
+knot $L$.
+
+Adjoin the four-point spheres, called seams, to a minimal toric
+splitting of the remaining orbifold. At each seam choose a marker
+whose fiber slope differs from that of the adjacent old piece
+upstairs if the latter is Seifert fibered. The two markers have
+distinct slopes and the old pieces are fixed before gluing.
+As in \I~\cite[\S6.3]{I} every inserted ball is then a
+terminal piece in the minimal toric splitting of the output
+orbifold. As in \IV~\cite[\S2.3]{IV}, odd determinant suffices
+here. It gives $H_1(\Sigma_2(J);\F_2)=0$, so every closed connected
+embedded surface upstairs separates. This excludes nonorientable
+Seifert bases via the Klein bottle over a reversing loop, and
+excludes horizontal cutting tori by intersection with a fiber.
+Thus omitting a seam in a Seifert piece would force matching fiber
+slopes across it.
+
+The splitting is unique up to isotopy. Fix one representative
+for each oriented output type $J$. Let $q$
+count its terminal balls of either marker type, forgetting boundary
+markings and string orientations but preserving ambient orientation.
+Each valid subset of $k$ inserted balls determines the input and
+its entire system. Indeed the homology kernels recover the filling
+meridians, and the simultaneous extensions of \I~\cite[\S6.4]{I}
+preserve the cores projecting to the tethers. The other $q-k$
+balls persist in $K$, disjoint after shrinking in collars. By
+simultaneous bracket expansion \cite[\S6.1]{III} they give
+$V_K\in\mm^{q-k}$, hence $\val(K)\ge q-k$.
+
+The contribution of this input system on the left of
+\eqref{eq:weighted} is therefore at most
+\[
+           R^{c(K)+Ck}2^{-k-\val(K)}\le R^{c(J)}2^{-q}.
+\]
+There are at most $2^q$ subsets over all sizes together. Summing
+over outputs gives the first inequality, and \eqref{eq:rate}
+gives the second.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:ideal}]
+Use Theorem~\ref{thm:small} with $x$ from Lemma~\ref{lem:weighted}
+and $\eta=\frac12\log\lambda$. For the resulting $\delta>0$ put
+$\tau=\delta/(4\log 2)$. There are at most $\lambda^{N/2}$ types
+in $\AAc$ through $N/2$ by \eqref{eq:rate}. Summing the bound
+$e^{\eta n}$ over $N/2<n\le N$ excludes another $O(\lambda^{N/2})$
+types with $\log W_K(x)\le\delta n$. Every remaining type has
+\[
+             W_K^*(x)\ge e^{\delta n}-O(n^2)
+                          \ge \tfrac12 e^{\delta N/2}
+\]
+for all large $N$. If $\val(K)<\tau N$, its summand in
+\eqref{eq:weighted} is at least $\tfrac12 R^N e^{\delta N/4}$.
+Hence the count in \eqref{eq:linear} is at most
+\[
+                  O(\lambda^{N/2})+2\lambda^N e^{-\delta N/4}.
+\]
+Since $A_N=\lambda^N e^{o(N)}$, this proves \eqref{eq:linear}
+for some $b>0$. For finitely many ideals use the smallest $\tau$,
+sum the exceptional counts and decrease the smallest $b$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+We need an evaluation on the unit circle which cannot vanish.
+Choose a prime $\ell>D$ with $\ell\ge7$, a primitive $\ell$th root
+$\zeta$, and any irreducible factor $g$ of
+$\Phi_\ell(t)=1+t+\cdots+t^{\ell-1}$ modulo two.
+In $k=\F_2[t]/(g)$ the image $\alpha$ of $t$ has order $\ell$,
+since $\Phi_\ell(1)=\ell$ is odd. Thus $-\alpha=\alpha$ gives
+an eligible ideal $\mm=(2,\widetilde g)$. For $\ell=7$ this
+includes the cubic of Section~\ref{sec:start}.
+
+Put $B=\ZZ[\zeta]$ and $v=V_K(\zeta)$. We have $v\ne0$, since
+otherwise the minimal polynomial $\Phi_\ell$ would divide $V_K$
+after clearing negative powers. Evaluation at $1$ would then give
+$\ell\mid V_K(1)=1$.
+Under $t\mapsto\zeta$ the ideal $\mm$ maps onto the maximal
+ideal $\mathfrak p$ of $B$ with quotient $k$ defined by
+$\zeta\mapsto\alpha$. Thus $vB\subseteq\mathfrak p^{\val(K)}$.
+Each successive quotient $\mathfrak p^i/\mathfrak p^{i+1}$ is
+a nonzero $k$-space. Indeed if the powers were equal, Nakayama's
+lemma applied after localization would give
+$\mathfrak p^i B_{\mathfrak p}=0$, although this finitely generated
+ideal contains $2^i$.
+
+The index of $vB$ is the absolute determinant of multiplication
+by $v$ on $B$. Taking the product over the embeddings gives
+\[
+  2^{\val(K)}\le |k|^{\val(K)}\le [B:vB]
+       =\prod_{j=1}^{\ell-1}|V_K(\zeta^j)|
+       \le \|V_K\|_1^{\ell-1}.
+\]
+Take $a=\tau\log 2/(\ell-1)$ with $\tau$ from
+Theorem~\ref{thm:ideal}. The asserted coefficient bound follows
+from \eqref{eq:linear}. Every prime Jones unit has coefficient
+norm one, so $\limsup U_N^{1/N}\le\lambda e^{-b}$ by
+\eqref{eq:rate}, giving \eqref{eq:gap}.
+\end{proof}

@@ -1,0 +1,67 @@
+python3 -IB adv12check.py
+word lengths 340 96 0 column transitions [62, 104, 120]
+copies 0 crossings and arcs [320, 640] tests 11520
+copies 1 crossings and arcs [326, 652] tests 11736
+copies 2 crossings and arcs [332, 664] tests 11952
+python3 -IB joint12check.py
+5120 short braid root brackets plus 89 seven-strand closures checked
+strands 7 k 1 cost 48 D 1 minima 0 1 1
+strands 7 k 2 cost 88 D 1 minima 2 3 5
+strands 7 k 3 cost 128 D 1 minima 16 17 33
+strands 7 k 5 cost 208 D 1 minima 858 859 1717
+strands 7 k 8 cost 328 D 1 minima 283794 283795 567589
+strands 7 k 12 cost 488 D 1 minima 627337152 627337153 1254674305
+strands 9 k 2 cost 104 D 3 minima 6 9 15
+strands 9 k 2 cost 106 D -5 minima 10 15 25
+strands 11 k 2 cost 152 D 361 minima 722 1083 1805
+strands 9 k 5 cost 224 D 3 minima 2574 2577 5151
+strands 9 k 5 cost 226 D -5 minima 4290 4295 8585
+strands 11 k 5 cost 272 D 361 minima 309738 310099 619837
+strands 7 k 3 cost 130 D 1 minima 16 17 33
+strands 9 k 3 cost 178 D -5 minima 80 85 165
+strands 11 k 3 cost 226 D 1 minima 16 17 33
+python3 -IB cj12exact.py
+5209 integer TL and Fox comparisons, peak intermediate entry 12432
+7 strands, 488 letters, minima (627337152, 627337153, 1254674305)
+7 strands, 130 letters, minima (16, 17, 33)
+9 strands, 178 letters, minima (80, 85, 165)
+11 strands, 226 letters, minima (16, 17, 33)
+python3 -IB tr12check.py
+Laurent cases 7904
+Unique cheaper fan neighbors 114
+python3 -IB loc12check.py
+indices (3, 2) trace rank 5
+trace rows [[2, 4, 4, 2, 8, 4], [2, 4, 4, 8, 2, 4], [0, 0, -6, 0, 0, 6], [2, 4, 4, 2, 8, 4], [2, 4, 4, 2, 8, 4], [0, -6, -6, 0, -12, 0], [0, -6, 0, 0, -12, -6], [0, 6, 0, 0, 0, -6], [0, 0, 0, -6, -6, -12]]
+maximum 4 |Tr|^2 per wrong pairing [100, 100, 256, 400, 100, 52, 64, 208, 52, 64, 208, 52, 64, 100]
+python3 -IB loc12det.py
+0 minimum Newton coefficients [132, 174, 72, 0, 0]
+1 minimum Newton coefficients [133, 174, 72, 0, 0]
+2 minimum Newton coefficients [132, 174, 72, 0, 0]
+python3 -IB barrier12.py
+word lengths 340 96 0 column transitions [62, 104, 120]
+copies 0 crossings and arcs [320, 640] tests 11520
+copies 1 crossings and arcs [326, 652] tests 11736
+copies 2 crossings and arcs [332, 664] tests 11952
+Terminals [(35, -1, -48, 5), (306, 1, -26, -3), (5, -1, -25, -3), (309, -1, -13, -4)]
+Ordinary 11520 197595
+Including seams 13152 197595
+Threshold 197596
+Amplifier 8 459 283794 9211866 1
+Amplifier 16 907 1384580094744 44883140241120 1
+Verified two sizes and outer seam constant terms.
+python3 -IB uniform12.py
+Integral bad set 150 -711 6187
+Spread -22 22 437 nonzero range 21 87
+Amplifier multiplicities Counter({0: 326, 5: 88, 6: 20, 7: 3})
+Crossings per box 141376284
+Absolute constants times 16 [0, 36, 52, 65, 81, 117, 153, 169, 198, 234, 286, 315, 403]
+Spread -5 5 97 nonzero range 4 19
+Nonzero slopes have modulus at least 16.
+python3 -IB cb12roots.py
+Single-layer exceptions 131 -711 6187
+All-depth exceptions 150 -711 6187
+Spread -22 22 437 nonzero range 21 87
+Choices {0: 326, 5: 88, 6: 20, 7: 3} crossings 34083 141376284
+python3 -IB cb12bracket.py
+Diagrams 8 adjacent pairs 69 fillings 1173
+Closure determinants [3, 1, 1, 5, 3, 5, 75, 5]

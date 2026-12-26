@@ -1,0 +1,1208 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[top=25mm,bottom=24mm,left=25mm,right=25mm,headheight=15pt,headsep=9mm,footskip=12mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,amssymb,mathpazo,microtype,fancyhdr,titlesec,booktabs,xcolor,tikz}
+\usepackage[colorlinks=true]{hyperref}
+\definecolor{ink}{HTML}{152E41}
+\definecolor{sea}{HTML}{00665B}
+\definecolor{mist}{HTML}{E5F2ED}
+\definecolor{slate}{HTML}{486276}
+\definecolor{rust}{HTML}{AA4B2D}
+\hypersetup{linkcolor=sea,urlcolor=sea,citecolor=sea,pdftitle={One root of unity for arbitrarily long connected sums},pdfsubject={Uniform tests for Jones polynomial equality}}
+\newcommand{\tagline}[1]{\textsf{\footnotesize\bfseries\color{sea}#1}}
+\newcommand{\lead}[1]{\par\medskip\noindent\textbf{\color{sea}#1}\enspace}
+\newcommand{\panel}[1]{\par\smallskip\noindent\begingroup\setlength{\fboxsep}{9pt}\colorbox{mist}{\parbox{\dimexpr\linewidth-18pt\relax}{#1}}\endgroup\par\smallskip}
+\newcommand{\UU}{\mathcal U}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\repo}[2]{\href{https://github.com/crypsis3301/Jones-Vassiliev-Polynomial/blob/9886e08473f894aaa4a4941c458e15037a510631/#1}{#2}}
+\newtheoremstyle{main}{7pt}{6pt}{\itshape}{}{\color{sea}\bfseries}{.}{.5em}{}
+\theoremstyle{main}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\titleformat{\section}{\Large\bfseries\color{ink}}{\color{sea}\thesection}{.6em}{}
+\titlespacing*{\section}{0pt}{0pt}{10pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\tagline{JONES POLYNOMIALS}}\fancyhead[R]{\small\sffamily\color{slate}Testing connected sums}
+\fancyfoot[L]{\footnotesize\sffamily\color{slate}Research draft\quad/\quad Note 13}
+\fancyfoot[R]{\bfseries\color{sea}\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\setlength{\parindent}{1.2em}
+\setlength{\emergencystretch}{1.5em}
+\setlength{\abovedisplayskip}{7pt}
+\setlength{\belowdisplayskip}{7pt}
+\linespread{1.40}
+\setlength{\parskip}{2pt}
+\raggedbottom
+\begin{document}\color{ink}
+\newcommand{\np}{\newpage\section}
+\newcommand{\arx}[2]{\href{https://arxiv.org/pdf/#1}{#2}}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Det}{\operatorname{det}}
+\newcommand{\lk}{\operatorname{lk}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\C}{\mathbb C}
+\newcommand{\franz}{\href{https://msp.org/agt/2006/6-3/agt-v6-n3-p19-s.pdf\#page=8}{Wang, Theorem 3.2}}
+\noindent\tagline{RESEARCH NOTE \quad 13 \quad / \quad KNOT DETECTION}
+\vspace{8mm}
+
+\noindent{\huge\bfseries\color{ink}One root of unity for arbitrarily\\[3pt]long connected sums\par}
+\vspace{4mm}
+\noindent{\large\color{slate}How much of the Jones polynomial survives a single evaluation?\par}
+\vspace{6mm}
+
+Choose any finite list of knots with at most $D$ crossings each.
+Use as many copies of each as desired, in any combination, and
+take their connected sum $J$. The Jones polynomial of $J$ can
+have arbitrarily large span. How large an order of root of unity
+does it take to tell if this polynomial is one?
+
+\panel{One sufficiently large prime order works for all such lists
+at once. The order can be polynomial in $D$. Even a prescribed
+target knot with at most $D$ crossings can replace the unknot.}
+
+The reason is arithmetic. If a product of algebraic integers is
+one, every factor is a unit in its ring of integers. We give a
+uniform bound on the degree of an irreducible polynomial that
+can take such a value without being cyclotomic. For cyclotomic
+factors the ordinary complex absolute value near one finishes
+the argument. The number of factors never enters this test.
+
+The last part concerns geometry. Starting with any knot of Jones
+polynomial one, make a sequence of full twists on disks meeting
+any number of strands. When all twist counts are divisible by a
+large prime, even one short summand of the output must satisfy
+a symmetry condition, irrespective of its complement. A separate
+three-strand calculation gives a crossing bound and an explicit
+prime example separating earlier tests.
+
+\medskip
+\noindent\textbf{Scope.} All knots are classical knots in $S^3$.
+A \emph{Jones unit} has normalized Jones polynomial one.
+We recover polynomial equality. Whether a nontrivial Jones unit
+exists, or whether the prime ones are finite in number, stays open.
+
+\np{A small example at order five}
+Consider the trefoil $T$ with the choice of mirror for which
+$V_T=t+t^3-t^4$, its mirror $\overline T$, and the figure-eight
+knot $E$. Their \href{https://maths.dur.ac.uk/users/andrew.lobb/gt2014_BAD/notes.pdf\#page=23}{usual Jones polynomials}
+are, after removing monomials,
+\[
+   f=1+t^2-t^3,\qquad g=t^3+t-1,\qquad h=1-t+t^2-t^3+t^4.
+\]
+Suppose two products built from these knots give equal Jones
+values at $z=\exp(2\pi i/5)$. All three values are nonzero,
+since the first two polynomials have degree below four and the
+third differs from $\Phi_5$. Cancel the copies common to the two
+sides. There is no need to put an initial bound on any multiplicity.
+
+The two fifth roots $5,9$ modulo $11$ satisfy $\Phi_5=0$ there.
+They give two ring maps $\ZZ[z]\to\mathbb F_{11}$. The monomials
+we removed are invertible under both maps. The table tracks just
+the three factors.
+\[
+\begin{array}{c|rrr}
+ z\ \text{maps to}& f&g&h\\ \hline
+ 5&0&8&4\\
+ 9&2&0&9
+\end{array}
+\]
+Thus any remaining trefoil on one side would require the same
+trefoil on the other. The second map does the same for its mirror.
+Finally $|h(z)|=2/|1+z|>1$, since $(1+z)h(z)=1+z^5$.
+The multiplicities of the figure-eight knot agree as well.
+
+For unrestricted choices of factors there is no reason to expect
+such a small table to suffice. Our substitute will be a bound on
+the order of a finite ring in which two polynomials vanish
+together. We first treat the simplest target, the value one,
+where the issue is whether each individual value is invertible.
+
+\np{The size of one factor}
+Write $c(K)$ for minimum crossing number and $\zeta_n=\exp(2\pi i/n)$.
+Let $\mathcal S_D$ consist of the unknot and all connected sums of
+any finite number of knots of crossing number at most $D$. This includes all knots whose prime summands have crossing number
+at most $D$. We use only the displayed decomposition and do not need
+crossing additivity. For integer $D\ge1$ put
+\[
+ L=1+\log D,\qquad B(D)=10^{18}D^3L^5,\qquad X(D)=10^9D L^4.
+\]
+All logarithms are natural. The constants allow room in the estimates.
+
+\begin{theorem}\label{main}
+Let $J\in\mathcal S_D$ and $p$ be prime.
+\begin{enumerate}
+\item If $p\ge B(D)$ and $c(K)\le D$, then
+\[
+          V_J(\zeta_p)=V_K(\zeta_p)\quad\Longrightarrow\quad V_J=V_K .
+\]
+\item If $p\ge 512^D B(D)$, the implication holds for any two
+members $J,K$ of $\mathcal S_D$.
+\item For $c(K)\le D$, it also suffices that $V_J(\zeta_q)=V_K(\zeta_q)$
+for any $D+1$ distinct primes $q$ in $[X(D),2X(D)]$.
+\end{enumerate}
+In the first and third assertions it suffices in place of
+$J\in\mathcal S_D$ that every nonmonomial irreducible factor
+of $V_J$ over $\Q$ have degree at most $D$ after shifting its
+least power to zero.
+\end{theorem}
+
+The last condition applies also to a single prime knot.
+The coefficient sizes of its irreducible factors are unrestricted.
+For the first assertion when $K$ is the unknot we will also give a
+test at composite orders. If $V_J=1$, multiplicativity and additivity
+of span imply that every connected summand has monomial Jones
+polynomial, necessarily one by the normalizations on the next page.
+
+\np{From knots to integer polynomials}
+We use $V_U=1$ for the unknot, the Kauffman bracket with
+circle value $-A^2-A^{-2}$, writhe correction $(-A^3)^{-w}$ and
+$t=A^{-4}$. For a knot with a diagram of $c$ crossings,
+\[
+ V_K\in\ZZ[t,t^{-1}],\quad V_K(1)=1,\quad V_K'(1)=0,\qquad
+ \spn V_K\le c,\quad \log\|V_K\|_1\le 3c .
+\]
+The norm is the sum of absolute coefficients. A crossing switch
+does not change the value at one. Differentiating the skein relation
+$t^{-1} V_+-t V_-=(t^{1/2}-t^{-1/2})V_0$ there gives equality of
+the derivatives for knots, since the two-component value is $-2$.
+Cutting at an arc in each summand gives multiplicativity by the
+one-dimensional two-ended bracket space.
+
+For the span, write $s_A,s_B$ for the extreme states' circle counts.
+A change of smoothing costs two powers of $A$ and can add at most
+one circle. Thus the bracket span is at most
+$2c+2(s_A+s_B-2)$. The connected surface formed by the two sets
+of state disks and the $c$ saddles has Euler characteristic
+$s_A+s_B-c\le2$. This gives the bound after division by four.
+Each of the $2^c$ states has at most $c+1$ circles, as one sees by
+smoothing the knot one crossing at a time. Its mass after division by
+one circle is at most $2^c$.
+
+\lead{The algebraic problem.}
+Call $F\in\ZZ[t,t^{-1}]$ normalized if $F(1)=1$, $F'(1)=0$.
+Factor it as
+\[
+                  F(t)=t^u\prod_g g(t)^{m_g}.
+\]
+Take distinct primitive irreducible integer polynomials $g$ with
+$g(0)\ne0$ and positive multiplicities. We can arrange $g(1)=1$,
+since their values multiply to a sign. Once the list with
+multiplicities is known, the derivative condition determines $u$.
+A product of normalized polynomials of span at most $D$ thus has
+each $\deg g\le D$ even when $u$ and the total span are unbounded.
+
+\np{What a norm detects}
+For one such $g=a\prod_{i=1}^d(t-\alpha_i)$ put
+\[
+ H=\log M(g)=\log|a|+\sum_i\log^+|\alpha_i|,\qquad
+ R_g(k)=\left|\prod_{z^k=1}g(z)\right|.
+\]
+Here $M$ is the Mahler measure and $\log^+ r=\max(0,\log r)$.
+The product is the absolute value of an integer resultant. At prime
+order $p$, since $g(1)=1$, it is the absolute field norm of
+$g(\zeta_p)$ in $\Q(\zeta_p)$. Set $\ell=1+\log d$.
+
+\begin{lemma}\label{norm}
+If $g$ is noncyclotomic, then $H\ge10^{-4}\ell^{-3}$ and, for $k\ge1$,
+\[
+       |\log R_g(k)-kH|
+        \le 2\cdot10^{14}d^3\ell^4(1+\log k)H .
+\]
+In particular $R_g(k)>\exp(kH/2)$ for $k\ge B(D)$ and $d\le D$.
+\end{lemma}
+
+\begin{proof}
+For $d\ge3$ the height bound of
+\arx{1211.3110\#page=3}{Voutier} gives
+$H>\tfrac14(\log\log d/\log d)^3$. Use $\log\log 3>.09$.
+For $d\le2$, a nonunit leading or constant coefficient gives
+$M\ge2$, by also considering the reciprocal. For the remaining
+quadratics the minimum noncyclotomic measure is at least
+$(1+\sqrt5)/2$ by the quadratic formula. The remaining linear
+polynomials are cyclotomic.
+
+Replace each $\alpha_i$ of modulus greater than one by
+$\alpha_i^{-1}$ and leave the others alone. Denote the resulting
+list, with multiplicities, by $\beta_i$. Factoring out the large
+powers gives the exact identity
+\begin{equation}\label{small}
+            \log R_g(k)=kH+\sum_{i=1}^d\log|1-\beta_i^k| .
+\end{equation}
+A root close to a $k$-th root of unity could offset the first term.
+The point of the height estimate is to control how close it can be
+in terms of this same $H$.
+
+\newpage
+\noindent\tagline{THE NORM ESTIMATE \quad / \quad CONTINUED}
+\medskip
+
+For each $\beta_i$, both its modulus and its reciprocal modulus
+are at most $\exp H$, using $M(g)=M(t^dg(t^{-1}))$.
+The principal logarithm has modulus at most $H+\pi$.
+The absolute logarithmic height of $\beta_i$ is $H/d$.
+In the multiplicative estimate of Matveev given in
+\href{https://www.numdam.org/item/10.5802/jtnb.642.pdf\#page=17}
+{Bugeaud, Luca, Mignotte and Siksek, \S8.2, Theorem 3},
+use the second inequality, with one number, exponent $k$, field
+degree $d$ and modified height parameter $H+4$. Its nonvanishing
+hypothesis holds since $\beta_i$ is not a root of unity. We get
+\[
+ \log|1-\beta_i^k|>
+ -3\cdot30^5\,2^{5.5}d^2\ell(1+\log k)(H+4).
+\]
+The upper bound is $\log 2$. Now $H+4\le40001\,\ell^3H$
+and the numerical coefficient is less than $3.4\cdot10^9$.
+Summation proves the estimate in the lemma. Finally
+$1+\log B(D)\le51L$ and $k/(1+\log k)$ increases for $k>1$.
+This proves the last assertion.
+\end{proof}
+
+\lead{Why the norm alone is insufficient.}
+For example $g(t)=t^2-t+1$ has $g(1)=1$ and
+\[
+             g(t)=\frac{(1-t^6)(1-t)}{(1-t^3)(1-t^2)} .
+\]
+For every prime $p>3$ the norm of $g(\zeta_p)$ is one. Indeed
+the norm of each $1-\zeta_p^r$ in this expression is $p$.
+Yet $|g(\zeta_p)|=|2\cos(2\pi/p)-1|<1$ for $p\ge5$.
+We shall use this strict inequality simultaneously for all
+cyclotomic factors. Products of cyclotomic factors really occur
+in knot polynomials, as shown by
+\arx{2102.10364}{Mroczkowski}.
+
+\np{One evaluation with target one}
+\begin{theorem}\label{one}
+Let $F$ be normalized with every $\deg g\le D$. Each of the
+following conditions implies $F=1$.
+\begin{enumerate}
+\item $n\ge B(D)$ and $F(z)=1$ at every $n$-th root except possibly $-1$.
+For prime $n$ it suffices to evaluate at $\zeta_n$.
+\item $F(\zeta_n)=1$, $n>2D^2$ and, with $\omega(n)$ the number of
+distinct prime divisors,
+\[
+ \varphi(n)>2\cdot10^{14} D^3 L^4(1+\log n)2^{\omega(n)} .
+\]
+\end{enumerate}
+In either case, even without a bound on the remaining factors,
+each factor of degree at most $D$ must be cyclotomic.
+\end{theorem}
+\begin{proof}
+At each tested root every factor is an algebraic integer dividing
+one. The product of its values on a Galois orbit thus has absolute
+value one. Under the first hypothesis, for a noncyclotomic $g$
+of degree $d\le D$ this gives
+\[
+            \log R_g(n)\le \log|g(-1)|\le H+d\log 2 .
+\]
+The first inequality uses $|g(-1)|\ge1$ even for odd $n$.
+This contradicts Lemma~\ref{norm}, since
+$(n/2-1)H>d\log2$. For the second hypothesis the logarithm
+of the absolute norm is
+$\sum_{k\mid n}\mu(n/k)\log R_g(k)$ by M\"obius inversion.
+The main term is $\varphi(n)H$ and at most $2^{\omega(n)}$ error
+terms occur, so this logarithm is positive, again impossible.
+
+Each remaining factor $\Phi_j$ has $\varphi(j)\le D$ and
+$j\le 2D^2$, since $\varphi(j)^2/j\ge1/2$ by the prime power
+formula. The orders $1,2$ are excluded by $g(1)=1$. Pair roots
+of arguments $\pm\theta$, $0<\theta<\pi$. Since
+$\theta\ge 2\pi/j>2\pi/n$, each pair contributes, relative to
+its modulus at one, the factor
+\[
+        \frac{\cos(2\pi/n)-\cos\theta}{1-\cos\theta}\in(0,1).
+\]
+Thus $|F(\zeta_n)|=1$ leaves no such pair. Normalization finishes.
+\end{proof}
+
+\np{Several smaller orders}
+For any $\eps>0$, the second test of Theorem~\ref{one} works
+for every $n\ge C_\eps D^{3+\eps}$. Indeed
+$\varphi(n)\ge n/2^{\omega(n)}$ and $4^{\omega(n)}=O_\eta(n^\eta)$
+for every $\eta>0$, by separating primes below $4^{1/\eta}$.
+We now bring the orders closer to $D$. The argument uses the
+fact that one root cannot closely approximate two distinct roots
+of small order. A related use of separated orders occurs in the
+\repo{Detection_6/jones-trial-19/explore.md}{earlier Trial 19 calculation}.
+
+\begin{lemma}\label{many}
+Write $X=X(D)$. For a noncyclotomic $g$ as in Lemma~\ref{norm}
+of degree $d\le D$, at most $\lfloor d/2\rfloor$ primes
+$p\in[X,2X]$ satisfy $\log R_g(p)<pH/2$.
+\end{lemma}
+\begin{proof}
+Subtract \eqref{small} at $1$ from its value at $p$, using
+$g(1)=1$. If the prime is exceptional, some $\beta=\beta_i$
+satisfies
+\[
+ \left|\frac{1-\beta^p}{1-\beta}\right|
+      <\exp(-(p/2-1)H/d)<(2X)^{-8}.
+\]
+Indeed $(p/2-1)H/d>40000L$ and $\log(2X)\le27L$.
+Since $|\beta|\le1$, this gives $|1-\beta^p|<(2X)^{-7}$.
+Taking a principal logarithm of $\beta^p$, dividing by $p$
+and exponentiating locates $\beta$ within $4(2X)^{-7}$
+of a $p$-th root of unity. Here $|\log(1+z)|\le2|z|$ and
+$|e^z-1|\le2|z|$ for $|z|\le1/2$.
+The root cannot be one. Otherwise each term in
+$1+\cdots+\beta^{p-1}$ is within $4p(2X)^{-7}$ of one.
+
+The nonidentity roots for distinct primes in this interval
+are separated by at least $4/(2X)^2$ by their angular distance.
+The same separation holds for distinct roots at one prime.
+Every prime in question is odd, so a root and its conjugate
+are distinct. Both consume indices in our conjugation-invariant
+list, and different primes consume disjoint pairs.
+\end{proof}
+
+\np{What the small orders give separately}
+The interval in Lemma~\ref{many} has room for $D+1$ primes.
+For example the bounds $\pi(x)\ge x/\log x$ and
+$\pi(x)\le1.3x/\log x$ in this range
+(\arx{2108.09857\#page=5}{Bilu, Gun and Hong, (2.4)})
+give more than $0.6X/\log X$ primes.
+
+\begin{corollary}\label{allsmall}
+Let $F$ be any normalized polynomial. If $F(\zeta_p)=1$ for
+$D+1$ distinct primes of $[X,2X]$, each irreducible factor of
+degree at most $D$ is cyclotomic. If the tests hold at \emph{all}
+orders $3\le r\le2X$, there is no such factor.
+\end{corollary}
+\begin{proof}
+A noncyclotomic factor would have norm one at every tested
+prime. Lemma~\ref{many} excludes this. For a cyclotomic factor
+$\Phi_j$ of degree at most $D$ one has
+\[
+    \frac{j}{\varphi(j)}
+      \le 1+\omega(j)\le 1+\frac{\log j}{\log 2}.
+\]
+Indeed the $i$-th distinct prime dividing $j$ is at least $i+1$,
+so the product for $j/\varphi(j)$ is bounded by a telescoping
+product. Together with $j\le 2D^2$ this gives $j<X/2$.
+The test at $j$ itself would give zero.
+\end{proof}
+
+Under just the prime tests, if every degree is bounded by $D$
+we can again use the cosine inequality at any tested prime.
+This proves the target-one case of Theorem~\ref{main}(3).
+Under all orders the conclusion holds separately for every
+small factor, even if there are other factors of arbitrarily
+large degree. For example, among knots whose polynomials agree
+with one through order $R$, any summand with a nonconstant
+Jones polynomial has crossing number
+$\gg R/(1+\log R)^4$ as $R\to\infty$. Take
+$D=\lfloor R/(2\cdot10^9(1+\log R)^4)\rfloor$.
+
+\np{Divisibility before and after evaluation}
+To compare two nonconstant polynomials we must distinguish
+different factors that have equal norms, or norms supported
+on common primes. We use the following elementary consequence
+of the Sylvester matrix.
+
+\begin{lemma}\label{index}
+Let $g,b$ be relatively prime over $\Q$, primitive in $\ZZ[t]$,
+with $\deg g=d>0$, $\deg b=e$. Let $S$ be a nonempty finite set
+of distinct primes. If $g(\zeta_p)\ne0$ and
+$g(\zeta_p)\mid b(\zeta_p)$ in $\ZZ[\zeta_p]$ for every $p\in S$,
+then
+\[
+ \prod_{p\in S}|N_{\Q(\zeta_p)/\Q}(g(\zeta_p))|
+      \ \mid\ |\Res(g,b)|,\qquad
+ \log|\Res(g,b)|\le e\log M(g)+d\log\|b\|_1.
+\]
+\end{lemma}
+\begin{proof}
+The ring $A_p=\ZZ[\zeta_p]/(g(\zeta_p))$ is finite of order
+the indicated absolute norm by the determinant of multiplication.
+For distinct primes $p,q$, $\Phi_q(\zeta_p)$ is a unit, since
+$(1-\zeta_p^q)/(1-\zeta_p)$ has norm one. Thus $\Phi_p,\Phi_q$
+generate the unit ideal over $\ZZ[t]$. By the Chinese remainder
+theorem the polynomial ring surjects onto $A=\prod_{p\in S} A_p$,
+where both $g$ and $b$ vanish.
+
+Already the polynomials of degree below $d+e$ map onto $A$
+additively. Modulo any rational prime $l$, the reduction of
+$g$ is nonzero, so powers of degree below $d$ span $A/lA$.
+The additive cokernel is finite and vanishes modulo every
+prime, hence is zero. The $d+e$ coefficient columns of
+$t^i g$ for $0\le i<e$ and $t^i b$ for $0\le i<d$
+are relations. Their determinant gives the asserted divisibility.
+Finally evaluate $b$ at the roots $\alpha_i$ of $g$, using
+$|b(\alpha_i)|\le\|b\|_1\max(1,|\alpha_i|)^e$.
+\end{proof}
+
+\np{The target can be a prescribed knot}
+Let $F$ be the polynomial under test with each $\deg g\le D$,
+and $G$ a normalized target of span at most $D$ with
+$\log\|G\|_1\le 3D$. Use either one prime $p\ge B(D)$ or
+any $D+1$ distinct primes in $[X,2X]$. Assume the values match
+at each chosen $\zeta_p$. We prove $F=G$.
+
+\lead{Cancellation.}
+No factor vanishes at a chosen root, since $\Phi_p(1)=p$.
+Cancel all common factors. Keep the two remaining products
+$F_0,G_0$ as ordinary integer polynomials with nonzero constant
+terms. Their evaluations now agree up to a power of $\zeta_p$.
+We have
+\[
+ \deg G_0\le D,\qquad
+ \log\|G_0\|_1\le D\log 2+\log M(G_0)\le4D.
+\]
+Indeed $\|b\|_1\le 2^{\deg b}M(b)$ by expanding linear factors,
+and $M(G_0)\le M(G)\le\|G\|_1$ by multiplicativity and Jensen's
+formula, since every nonzero integer factor has measure at least one.
+
+Suppose $g$ is a noncyclotomic factor of $F_0$ of degree $d$,
+with $H=\log M(g)$. Lemma~\ref{index} gives
+\[
+                  \sum_p\log R_g(p)\le DH+4dD .
+\]
+For the single prime the left side exceeds $pH/2$.
+For the set of smaller primes at least $D/2$ terms are
+$\ge XH/2$ by Lemma~\ref{many}, and all are nonnegative.
+Either lower bound exceeds $DH+4dD$ since
+$H\ge10^{-4}L^{-3}$. Hence $F_0$ has only cyclotomic factors.
+
+Every remaining $\Phi_j$ has $j<p/2$. Thus its value has
+absolute norm one by the product formula in the next section.
+So every factor of $G_0$ has norm one at each test. By the
+same norm bounds $G_0$ has only cyclotomic factors too.
+
+\np{Separating the cyclotomic factors}
+We give the final step in a form that also works for two long
+products. Suppose two products of $\Phi_j$, with $1<j<p/2$,
+agree at $\zeta_p$ up to a power of $\zeta_p$. We show that all
+multiplicities agree. Expand
+\[
+                 \Phi_j(t)=\prod_{r\mid j}(1-t^r)^{\mu(j/r)}.
+\]
+The exponents on the right sum to zero. Since each
+$1-\zeta_p^r$ has norm $p$, the value of $\Phi_j$ has norm one.
+Dividing the two products and taking absolute values gives
+integers $a_r$ with
+\[
+     \sum_{1\le r<p/2}a_r=0,\qquad
+     \prod_{1\le r<p/2}|1-z^r|^{a_r}=1
+          \quad(z^p=1,\ z\ne1).
+\]
+All the indicated values follow by conjugating the original
+equality before taking absolute values.
+
+Squaring the product pairs $r$ with $-r$. The resulting exponents
+on the nonzero residues mod $p$ are symmetric and sum to zero.
+The Franz independence lemma (\franz) makes each of them zero.
+If any multiplicity differed, the greatest such $j$ would have
+$a_j\ne0$, a contradiction. Thus after common factors were
+cancelled, neither side has any factor left. The original
+polynomials agree up to a monomial, which is fixed by the two
+normalizations.
+
+This completes parts 1 and 3 of Theorem~\ref{main}. The point of the
+small-order argument is that the orders can be chosen in advance.
+\panel{The same $D+1$ primes suffice for equality with \emph{any}
+one knot having at most $D$ crossings. The other side may have
+arbitrary span, provided its individual factor degrees are at
+most $D$.}
+
+\np{Two products of unbounded length}
+We need a bound on the number of \emph{different} factors,
+since the other side no longer has bounded mass.
+There are at most $2\cdot512^D$ oriented knot types through
+$D$ crossings. Here is a rough count. For $s\ge2$ crossings
+choose a rooted plane spanning tree in a connected projection.
+There are at most $4^{s-1}$ such trees. Distribute the $2s+2$
+remaining ends in order across the $2s-2$ corners in at most
+$2^{4s-1}$ ways. The complement of a neighborhood of the tree
+is a disk, so pair the ends by a noncrossing matching, at most
+$4^{s+1}$ choices. Choose the $s$ overpasses and an orientation.
+The product is at most $512^s$. Include the unknot and sum.
+Thus at most $2D\cdot512^D$ distinct irreducibles can occur.
+Each has log measure at most $3D$ by the bound for its source knot.
+
+Cancel common factors as before. If a noncyclotomic factor
+remains, take one, $g$, of greatest multiplicity $m$ among
+noncyclotomic factors on both sides. Take $b$ to be the product
+of the distinct noncyclotomic factors on the opposite side,
+each once. Then
+\[
+                g(\zeta_p)\mid b(\zeta_p)\quad\text{in }\ZZ[\zeta_p].
+\]
+Indeed $g(\zeta_p)^m$ divides $b(\zeta_p)^m$, since all opposite
+multiplicities in question are at most $m$ and cyclotomic values
+are units. Take the quotient and use integral closedness of
+the \href{https://www.ericmoorhouse.org/handouts/cyclotomic_fields.pdf\#page=28}{ring of integers $\ZZ[\zeta_p]$} in the cyclotomic field.
+
+For each factor $b_i$ of $b$, $\log\|b_i\|_1\le4D$.
+By Lemmas~\ref{norm} and \ref{index} and multiplicativity,
+\[
+ p H/2 < \log R_g(p)
+       \le \sum_i\log|\Res(g,b_i)|
+       \le 2D\cdot512^D\, (8D^2).
+\]
+This is impossible for $p\ge512^D B(D)$. The previous section
+finishes the proof of Theorem~\ref{main}(2).
+
+\np{One small factor among arbitrary others}
+Fix $D$. Consider a normalized $F$ with $F(z)=1$ at all
+$n$-th roots. We want to rule out a \emph{single} irreducible
+factor of degree at most $D$, even if every other degree is much
+larger. Let $m(D)$ be the least positive $n$ that always does this,
+and $m_*(D)$ the corresponding least $n$ if the test at $-1$
+is omitted whenever present. Let $m_K,m_{K,*}$ denote the
+versions restricted to ordinary knot polynomials. The subscript
+$K$ here ranges over all knots. All four quantities concern
+a whole set of roots for a chosen $n$.
+
+\begin{theorem}\label{individual}
+As $D\to\infty$,
+\[
+ \log m(D)\sim\sqrt D,\quad \log m_*(D)\sim D,\quad
+ (3/4-o(1))D\le\log m_{K,*}(D)\le(1+o(1))D .
+\]
+In particular $\log m_K(D)\le(1+o(1))\sqrt D$.
+The sharp lower bounds for the first two quantities are for
+normalized polynomials. There is no assertion of realization by
+knots for those lower bounds.
+\end{theorem}
+
+\lead{Constructing the orders.}
+Let $p$ range over primes and $a$ over positive integers. Put
+\[
+        n_0=\operatorname{lcm}\{p^a:\ \varphi(p^a)\le\sqrt D\},
+ \qquad n_1=\operatorname{lcm}\bigg(n_0,\prod_{2<p\le D+1}p\bigg).
+\]
+The prime number theorem gives $\log n_0\sim\sqrt D$ and
+$\log n_1\sim D$. Indeed the primes in $n_0$ are those up to
+$\sqrt D+1$, and the higher powers are at most $2\sqrt D$.
+The logarithmic contribution of higher powers through $Y$ is
+$O(\sqrt Y\log Y)$ by counting their bases. Both orders
+eventually exceed $B(D)$, so Theorem~\ref{one} rules out every
+small noncyclotomic factor in either problem.
+
+\np{Testing a cyclotomic factor}
+Suppose $\Phi_j\mid F$, $\varphi(j)\le D$, $j>1$.
+The order $j$ cannot be a prime power, since
+$\Phi_{p^a}(1)=p$. Take $n=n_0$ or $n_1$, and let
+$r=\gcd(j,n)$. At most one prime divides $j/r$. Indeed each
+such prime $q$ has its full power $q^b$ in $j$ satisfying
+$\varphi(q^b)>\sqrt D$. Two would violate the degree bound
+by multiplicativity. In particular $r>1$.
+
+If $j=r$, evaluation at $\zeta_r$ gives a zero. Otherwise
+$j=rq^a$ for a prime $q$ and $a\ge1$. Write $r=q^b u$ with
+$q\nmid u$. In characteristic $q$, for every $s\ge1$,
+\[
+        \Phi_{q^s u}(t)\equiv\Phi_u(t)^{q^{s-1}(q-1)}\pmod q
+\]
+by the quotient formula for cyclotomic polynomials.
+Thus $\Phi_j(\zeta_r)$ vanishes on reduction modulo any prime
+over $q$, since $\Phi_u(\zeta_r)$ does. It cannot be a unit.
+Consequently the test at order $r$ suffices, regardless of
+the other factors.
+
+For $n_0$ this gives the first upper bound. For $n_1$ the
+missing order two causes no difficulty. Every prime dividing
+$j$ is at most $D+1$, so $r$ contains at least two distinct
+primes. This proves the second upper bound.
+
+\lead{An intermediate variant.}
+With $n_0$ and the test at $-1$ omitted, the only obstruction
+left by the proof is $r=2$. For large $D$ one has $4\mid n_0$,
+so $j=2q^a$ with $q>\sqrt D+1$ an odd prime.
+Then $\Phi_j(-1)=q$. A single summand of determinant one
+therefore has no such factor, even if $F(-1)$ is unrestricted.
+This gives the smaller order for that summand alone.
+
+\np{Why two missing primes matter}
+We give lower bounds for the two polynomial problems.
+Suppose distinct primes $p,q\le\sqrt D$ both fail to divide
+$n$. Take $g=\Phi_{pq}$, of degree at most $D$. Its image
+is a unit in $\ZZ[t]/(t^n-1)$. Indeed, the product over all
+$n$-th roots is one. The value at one is one, and away from
+one use
+\[
+ g(t)=\frac{(1-t^{pq})(1-t)}{(1-t^p)(1-t^q)}.
+\]
+The powers $p,q,pq$ each permute the nonidentity roots.
+The product is the determinant of multiplication by $g$ in
+this free integral quotient. This is an instance of the
+unit criterion of \arx{1410.2465}{Broche and del R\'io}.
+
+For the test omitting $-1$, suppose instead that an odd prime
+$p\le D+1$ fails to divide $n$. Use
+$g=\Phi_{2p}=(1+t^p)/(1+t)$ and let $h$ be $t^n-1$ with
+$t+1$ divided out if $n$ is even. Raising to $p$ permutes
+the roots of $h$, so the same determinant is one in
+$\ZZ[t]/(h)$.
+
+In the first case use $h=t^n-1$. In either case lift
+an inverse to get $g b=1+h a$ with $a,b\in\ZZ[t]$. The polynomial
+\[
+                     F=g(b-a(1)h)
+\]
+is divisible by $g$, equals one at all tested roots and satisfies
+$F(1)=1$, $F'(1)=0$, since $h(1)=0$ and $g(1)=1$.
+Thus an order working for the first problem must be divisible
+by all but at most one prime through $\sqrt D$. An order for
+the second must contain every odd prime through $D+1$.
+The prime number theorem gives the two matching lower bounds.
+
+\np{How much of the lower bound occurs for knots?}
+For an odd integer $s>1$ write
+\[
+         P_s(t)=t^{-(s-1)/2}\frac{1+t^s}{1+t}.
+\]
+By \arx{2102.10364\#page=3}{Mroczkowski, Theorem 2},
+this is the Jones polynomial of a knot whenever
+$s=k^2+k-1$ or $s=2k^2-1$ for an integer $k\ge2$.
+For the first choice use $W_{k-1,k}$ and for the second
+$W_{2(k-1),k-1}$ in that theorem.
+
+Take a prime $p>5$ with $p\le D+1$, missing from $n$.
+If either $5$ or $2$ is a square modulo $p$, one of the two
+expressions for $s$ can be made zero modulo $p$, by the
+quadratic formula. At the same time arrange $k=0\bmod 2n$
+by the Chinese remainder theorem. Now $s\equiv-1\bmod 2n$.
+For each $z^n=1$ other than $-1$ we get
+\[
+        P_s(z)=z\frac{1+z^{-1}}{1+z}=1 .
+\]
+Yet $\Phi_{2p}$ divides $P_s$ up to a monomial since $p\mid s$,
+and its degree is $p-1\le D$.
+
+Quadratic reciprocity gives the eligible residues
+$p\equiv\pm1\bmod 5$ or $p\equiv\pm1\bmod 8$.
+They occupy twelve of the sixteen reduced classes modulo forty.
+By the prime number theorem in progressions the sum of $\log p$
+over these primes through $D+1$ is $(3/4+o(1))D$.
+Every one must divide $n$. This proves the last lower bound
+in Theorem~\ref{individual}.
+
+These knots may have very large crossing number. A factor
+$\Phi_{2p}$ in a polynomial need not by itself represent a
+connected summand. The lower bound concerns individual
+algebraic factors, as in the question defining $m_{K,*}$.
+
+\np{An exact criterion for the two polynomial tests}
+The asymptotics for normalized polynomials admit a precise
+arithmetic version. For each prime $p$ put
+\[
+                    a_p=(p-1)p^{v_p(n)} .
+\]
+This is the totient of the first power of $p$ missing from $n$.
+
+\begin{prop}\label{exact}
+For all sufficiently large $D$, the full test defining $m(D)$
+works at $n$ if and only if $a_p a_q>D$ for every two distinct
+primes $p,q$. For the test defining $m_*(D)$ one needs in addition
+that each odd prime through $D+1$ divide $n$.
+\end{prop}
+\begin{proof}
+Suppose $a_p a_q\le D$ and take
+$j=p^{v_p(n)+1}q^{v_q(n)+1}$. In every prime characteristic $l$,
+roots of $\Phi_j$ have order $j/l^{v_l(j)}$, by the reduction
+formula above and separability at orders prime to $l$. This order
+cannot divide $n$ as at least one of the two deficient powers
+survives. Thus $\Res(\Phi_j,t^n-1)$ is divisible by no prime
+and is nonzero. The inverse construction works with
+$g=\Phi_j$, of degree $a_p a_q$ and value one at one.
+This proves necessity for either test. The extra requirement
+was proved using $\Phi_{2p}$.
+
+The pair inequalities force $n$ divisible by all but possibly
+one prime through $\sqrt D$, so $n\ge B(D)$ for large $D$.
+For a candidate $\Phi_j$ of degree at most $D$, if $j/\gcd(j,n)$
+had two distinct prime factors $p,q$, then
+$\varphi(j)\ge a_p a_q>D$. Thus the proof with $r=\gcd(j,n)$
+applies. In the second test, $j$ has an odd prime factor at most
+$D+1$, so $r\ge3$.
+\end{proof}
+In particular $\log m(D)=\log n_0+O(\log D)$ and
+$\log m_*(D)=\log n_1+O(\log D)$. At most one prime can lack
+any prescribed power of $n_0$ by the pair inequalities. Its total
+missing power is at most $2\sqrt D$.
+
+\np{From polynomial tests to disk surgeries}
+A full twist on a disk is a turn of all the arcs in its product
+neighborhood. The disk may meet any number of strands with any
+directions. The following use of root evaluations allows a new
+disk at every step, including steps after arbitrary isotopy.
+
+\begin{theorem}\label{motion}
+Let $K$ be any Jones unit. Obtain $J$ by a finite sequence
+of disk twists whose integral counts are all divisible by $n$.
+\begin{enumerate}
+\item For $n\ge B(D)$, every irreducible factor of $V_J$ of
+degree at most $D$ is cyclotomic. If $J\in\mathcal S_D$ then
+each summand is a Jones unit.
+\item For all sufficiently large $D$, with $n=n_1$ from
+Theorem~\ref{individual}, \emph{every} summand of $J$ of
+crossing number at most $D$ is a Jones unit, regardless of its
+complement. At $n=n_0$ the same holds for each such summand of
+determinant one.
+\item For prime $n>2D$, each summand $P$ of $J$ of crossing
+number at most $D$ satisfies $V_P(t)=V_P(t^{-1})$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+We show first that $V_J(z)=V_K(z)$ for every $n$-th root $z$
+of order $r\ge3$. The value at one is automatic. The first two
+assertions will then follow from Theorems~\ref{one}
+and \ref{individual} and the intermediate variant, since a
+summand of span at most $D$ has each irreducible degree at most $D$.
+
+The key point for unbounded width is to work modulo the diagrams
+invisible to all closed pairings. Use the planar bracket category
+at $A^{-4}=z$, with $d=-A^2-A^{-2}\ne0$. Quotient by the
+morphisms which give zero on every closure. This is a tensor
+ideal since the surrounding diagram is part of the pairing.
+The normalization dividing by one circle is harmless.
+
+\newpage
+\noindent\tagline{DISK SURGERIES \quad / \quad THE TWIST SCALARS}
+\medskip
+
+Write $d_0=1$, $d_1=d$, $d_{j+1}=d\,d_j-d_{j-1}$. Then
+\[
+ d_j=(-1)^j\frac{A^{2j+2}-A^{-2j-2}}{A^2-A^{-2}},
+\]
+so the first zero is $d_{r-1}$. Recall the short projector
+argument. With $P_0,P_1$ the identities, $H=P_j\otimes I$
+and $e_j$ the last cup-cap, set
+\[
+           P_{j+1}=H-\frac{d_{j-1}}{d_j}He_jH
+                \qquad(1\le j\le r-2).
+\]
+These idempotents kill turnbacks and closing their last strand
+gives $(d_{j+1}/d_j)P_j$. Indeed in $He_jH$ the last cup and
+cap factor through $P_{j-1}$ by the preceding turnback identities.
+In the reverse order the maps give the last-strand closure of
+$P_j$, equal to $(d_j/d_{j-1})P_{j-1}$ by induction.
+Thus the subtracted term is a projector onto a copy of $P_{j-1}$,
+removing the last turnback. The previous ones already vanish.
+Closing the last strand gives $(d-d_{j-1}/d_j)P_j$ as claimed.
+The trace of $P_{r-1}$ is zero and other planar pairings have
+turnbacks, so $P_{r-1}$ vanishes in the quotient.
+Tensoring by one strand at a time therefore decomposes width $b$
+into copies of $P_k$ with $0\le k\le r-2$, $k\equiv b\bmod2$.
+
+Twisting the whole ribbon means a full braid twist and a curl on
+each strand. It commutes past the projection and inclusion diagrams
+by framed isotopy. On $P_k$ its scalar is
+$(-A^3)^k A^{k(k-1)}$, since turnbacks vanish. If $w$ is the
+signed strand count, the full braid twist adds writhe $w^2-b$.
+The normalized operator consequently acts by
+\[
+          (-1)^{k-w^2}A^{k(k+2)-3w^2}.
+\]
+Here $k\equiv w\bmod2$, so the sign is positive and the exponent
+is divisible by four. Its $n$-th power is one. Closing each move
+proves the asserted equality of evaluations.
+
+\newpage
+\noindent\tagline{DISK SURGERIES \quad / \quad A LINEAR THRESHOLD}
+\medskip
+
+For the third assertion let $p=n$ and let $g$ be any irreducible
+factor from $P$, shifted to have nonzero constant coefficient,
+of degree $d\le D$. Then $g(\zeta_p)$ is a unit. We recall the
+reciprocity argument of \arx{1410.2465\#page=4}{Broche and del R\'io}.
+The quotient $g(\zeta_p)/g(\zeta_p^{-1})$ is an algebraic integer
+all of whose conjugates have absolute value one. By Kronecker's
+theorem it is a root of unity, hence $\pm\zeta_p^a$ in this field.
+Reduction modulo $1-\zeta_p$ gives the plus sign since $g(1)=1$
+and $p$ is odd.
+
+Reduce $g(t)-t^ag(t^{-1})$ modulo $t^p-1$ to degree less than
+$p$. Its value at $\zeta_p$ is zero, so the coefficients are equal
+by the minimal polynomial. Their sum is zero, so each vanishes.
+The nonzero endpoint coefficients force both $a$ and $a-d$ to
+belong to $[0,d]$ as residues. Since $p>2d$, we have $a=d$
+modulo $p$. This gives ordinary reciprocity of $g$.
+It follows that $V_P(t)=t^u V_P(t^{-1})$ for some integer $u$.
+Differentiating at one gives $u=0$.
+\end{proof}
+
+\lead{A limit on the size of a possible improvement.}
+Start with the two-braid unknot $\widehat{\sigma_1}$ and make $p$
+full twists for any odd prime $p$. The resulting $T(2,2p+1)$
+passes the test at $\zeta_p$. It has a diagram with $2p+1$
+crossings and determinant $2p+1$, by the two-bridge determinant
+formula. It is a nonunit. Thus a uniform threshold above which
+all primes suffice in Theorem~\ref{main}(1) with target one
+cannot be $o(D)$.
+
+The same root evaluations can be used when the initial polynomial
+is unknown. We give such a test next, then specialize to three
+strands where a cheaper knot can sometimes be obtained.
+
+\np{Reading unity from other knots}
+We extend the \repo{Detection_6/jones-trial-19/explore.md}
+{two-strand ideal test of Trial 19}. Start at any knot $K$.
+For a disk meeting $b\ge1$ strands, write $V_j$ for the Jones
+polynomial after $j$ full twists and set $s=\lfloor b/2\rfloor+1$.
+For a positive step $m$, take the ideal
+\[
+      I_m=(V_m,V_{2m},\ldots,V_{sm})\ \subseteq\ \ZZ[t,t^{-1}].
+\]
+The assertion $I_m=(1)$ requires an integral Laurent combination
+equal to one. Coprimality over $\Q$ alone would lose information.
+
+\begin{corollary}\label{ideal}
+Let $D$ be sufficiently large, with every irreducible degree of
+$V_K$ at most $D$. For \emph{any} disk as above,
+\[
+           V_K=1\quad\Longleftrightarrow\quad I_{n_1}=(1).
+\]
+If $\det K=1$, one may use $n_0$ in place of $n_1$.
+Alternatively, without a determinant hypothesis it suffices to
+test $I_m=(1)$ for every integer $3\le m\le2X(D)$.
+The disk and its width may change with $m$ in this last test.
+\end{corollary}
+
+\begin{proof}
+Over $\Q(A)$ the same projector argument works through every
+width. Writing $w$ for the signed strand count, set
+$E_k=(3w^2-k(k+2))/4$ for $0\le k\le b$ with $k\equiv b\bmod2$.
+The normalized $m$-fold twist is annihilated by
+$\prod_k(Y-t^{mE_k})$. Applying the fixed exterior gives a relation
+among $V_0,V_m,\ldots,V_{sm}$ with coefficients in $\ZZ[t,t^{-1}]$.
+The coefficient of $V_0$ is a signed monomial. Thus $V_0=1$
+implies $I_m=(1)$ for every $m$.
+
+Conversely, at each $m$-th root of order at least three all the
+generators evaluate to $V_0(z)$. Evaluating the integral combination
+makes this an algebraic unit. The individual factor arguments
+of Theorem~\ref{individual} and Corollary~\ref{allsmall} use only
+this unit property and $V_0(1)=1$. With $n_0$ use the determinant
+to supply the missing test. No irreducible factor remains and
+normalization gives one.
+\end{proof}
+\np{A descent test using different outputs}
+A small summand need not account for the whole output. We show
+how to look for it even if the rest varies from one test to another.
+Say that $P$ \emph{occurs at order $m$ from $K$} if some finite
+sequence of disk twists with all counts divisible by $m$ transforms
+$K$ to $P\# Q$. Here $Q$ can be any knot, including the unknot.
+
+\begin{corollary}\label{occur}
+Let $K$ be a Jones unit and $c(P)\le D$.
+\begin{enumerate}
+\item If $P$ occurs at some $m\ge B(D)$, then $V_P=1$ or
+its second Conway coefficient $a_2(P)$ is strictly negative.
+\item If $a_2(P)\ge0$ and $V_P\ne1$, the knot $P$ can occur at
+at most $\lfloor D/2\rfloor$ distinct primes in $[X(D),2X(D)]$.
+\item Without a sign condition, if $P$ occurs at every integer
+from $3$ to $\lfloor2X(D)\rfloor$, then $V_P=1$.
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+Occurrence makes each factor of $V_P$ an algebraic unit at
+$\zeta_m$, for $m\ge3$. Theorem~\ref{motion} in the first case
+and Lemma~\ref{many} beyond the second threshold leave only
+cyclotomic factors. If there is at least one conjugate pair,
+the cosine calculation of Theorem~\ref{one} gives
+$|V_P(e^{ix})|=1-cx^2+O(x^4)$ near zero for some $c>0$.
+But $V_P'(1)=0$ and $V_P''(1)=-6a_2(P)$, as recalled below,
+give quadratic coefficient $3a_2(P)$. Finally the argument of
+Corollary~\ref{allsmall} excludes every factor in the third case.
+\end{proof}
+
+Take a hypothetical nontrivial unit $K$ of least crossing number.
+No nontrivial $P$ with $c(P)\le D<c(K)$ can pass any of these
+sufficient conditions for unity. The complements and the disks
+may change with the order. The missing step is to force such a
+$P$ from the geometry of $K$.
+
+\linespread{1.32}\selectfont
+\np{Twisting three strands with mixed orientations}
+\label{mixed}
+Let an embedded disk with boundary disjoint from $K$ meet it transversely in
+three interior points with algebraic intersection $\pm1$. Call this
+a \emph{mixed disk}. Straighten its three arcs in a product neighborhood
+and insert $D^j$, where $D=(\sigma_1\sigma_2)^3$. Purity keeps the
+exterior orientations and gives knots $K_j$ with $K_0=K$.
+
+\begin{theorem}\label{mixthm}
+If $V_K=1$, then on every mixed disk either all $V_{K_j}=1$ or
+$c(K_j)\ge3|j|$ for every $j\ne0$. In particular the latter bound
+holds if any double branched cover $\Sigma_2(K_i)$ has nonzero
+integral first homology.
+\end{theorem}
+
+\begin{proof}
+The three pairs contribute $2,-2,-2$ to writhe. Thus with
+$\sigma_i=AI+A^{-1}e_i$, $t=A^{-4}$, the normalized twist is
+$M=A^6D=A^{12}B^3$, where $B=(I+xe_1)(I+xe_2)$ and $x=A^{-2}$.
+The relations $e_i^2=\delta e_i$, $\delta=-A^2-A^{-2}$ and
+$e_ie_{3-i}e_i=e_i$ give on the ordered basis $e_1,e_2e_1$
+\[
+ B=\begin{pmatrix}0&-x^3\\x&-x^2\end{pmatrix},
+ \qquad B^3=x^6 I .
+\]
+Hence $Me_1=e_1$. Centrality of $D$ and conjugacy of the braid
+generators give $Me_2=e_2$. Thus $M$ acts trivially on the ideal
+generated by the $e_i$ and by $A^{12}$ on the quotient.
+Consequently $(M-I)(M-t^{-3}I)=0$. The roots are distinct and
+invertible over $\mathbb Q(A)$. Closing against the fixed exterior
+and using $V_K=1$ yields for every integer $j$
+\[
+ V_{K_j}=1+(t^{-3j}-1)b,\qquad b=(V_{K_1}-1)/(t^{-3}-1).
+\]
+In fact $b\in\ZZ[t^{\pm1}]$. Every knot takes value one at all
+cube roots, so monic division after clearing negative powers suffices.
+For the primitive roots choose $A^2+A^{-2}=1$. Then $\delta=-1$
+and $A-A^{-1}=A^3=-A^{-3}$. The oriented smoothing has $s$ circles
+with $s-1$ congruent to the crossing count modulo two by Seifert's
+surface formula. Each smoothing change reverses the circle sign.
+Thus the bracket factors into $-(A-A^{-1})$ per positive and
+$-(A^{-1}-A)$ per negative crossing, exactly cancelling normalization.
+
+\np{When fewer crossings give descent}
+For $j\ne0$ put $N=3|j|$. If $c(K_j)<N$, then
+$\spn V_{K_j}<N$ by the Jones span bound. Distinct supported powers
+remain distinct modulo $t^N-1$. The preceding formula reduces to
+one there, forcing a single monomial with coefficient one. Its
+derivative forces exponent zero, so $b=0$. Finally
+\href{https://friedl.app.uni-regensburg.de/papers/determinant-of-amphichiral-knots-june-19-2017.pdf}{the determinant identity}
+$|V_L(-1)|=|H_1(\Sigma_2(L),\ZZ)|$ rules out $b=0$ under the
+homology hypothesis.
+\end{proof}
+The theorem applies also to each summand of a unit. Multiplicativity
+and additivity of span force each polynomial to be a monomial, and
+the same normalization finishes.
+
+\begin{corollary}
+A nontrivial unit $K$ admits a nontrivial unit of smaller crossing
+number if some mixed disk has distinct indices $i,j$ with
+\[
+c(K_i)<3|i|,\qquad \max\{c(K_i),c(K_j)\}<c(K).
+\]
+\end{corollary}
+\begin{proof}
+Both outputs are units. If both are unknots, take the first as
+the new index zero. The twisting circle in its solid torus exterior
+has absolute winding one by the mixed intersection signs.
+Twisting an additional $j-i$ times is nonmeridional surgery of slope
+$\mu\pm(j-i)\lambda$ in the disk framing, again giving a solid
+torus. By Gabai's theorem as stated by
+\arx{1406.1597}{Hom, Lidman and Vafaee, pp.~1--2}, the circle is
+a torus knot or a one-bridge braid. The latter needs a bridge
+parameter between $1$ and winding minus two. A winding-one torus
+knot is a core. The resulting Hopf link leaves every twist unknotted,
+contradicting $K\ne U$.
+\end{proof}
+For example, in a minimal diagram displaying a mixed $D^a$ with
+$|a|\ge2$ and $n<3|a|$ other crossings, retaining zero or one twist
+of the same sign costs at most $n$ or $n+6$, both below $n+6|a|$.
+Thus a crossing-minimal nontrivial unit excludes these blocks.
+More generally on such a knot any $i$ with $c(K_i)<\min(3|i|,c(K))$
+must yield the unknot and be the only crossing-reducing index on
+its disk. Nothing here guarantees a crossing reduction.
+
+\np{Two six-plats that violate the bound}
+\label{mixedwitness}
+We compare with \repo{Detection_7/jones-trial-26/BASELINE.md}{Trial~26's fixed class C2} (the tests C0, F1 and
+F2 below) and the independent \repo{Detection_7/jones-moment-05/target.md}{Note~05 tests}. Take the six-plat of
+\repo{Detection_7/jones-trial-25/03/adversary.md}{Trial~25, round~3}, varying its exponent. Read from top to bottom
+with adjacent caps at both ends,
+$[u,v]=uvu^{-1}v^{-1}$, and put
+\[
+ g=[\sigma_2^2\sigma_4^2,\sigma_3^{-2}],\qquad
+ J_a=\operatorname{plat}_6(gD^ag^{-1}\sigma_2\sigma_4).
+\]
+The bottom labels $1,3,2,5,4,6$ join the cap matchings in one cycle.
+The top arrows $+--++-$, with $+$ downward, agree with both matchings.
+Since $g$ is pure the first three strands are mixed at $D$.
+The writhe is $2-2a$. Cancellation gives the two-crossing unknot
+at $a=0$. Thus Theorem~\ref{mixthm}'s calculation gives
+\[
+ V_{J_a}=1+t^{-7}(t^{-3a}-1)R(t)
+\]
+where the coefficients of $R$, starting in degree zero, are
+\[
+\begin{aligned}
+(&1,-6,17,-29,25,17,-99,186,-219,156,\\
+ &-14,-137,225,-223,159,-84,32,-8,1).
+\end{aligned}
+\]
+To reproduce $R$, start with the top matching of weight one. For
+each $\sigma_i^\eps$ ($\eps=\pm1$) retain each matching with
+multiplier $A^\eps$ and also pair $i,i+1$ with multiplier
+$A^{-\eps}$, joining their former partners or multiplying by
+$\delta$ if already paired. Sum equal matchings. Close against
+the bottom caps with weight $\delta^{\#\text{circles}-1}$ and
+multiply by $(-A^3)^{-2+2a}$. At $a=1$ subtract one and divide by
+$t^{-7}(t^{-3}-1)$ to obtain the list. The accompanying
+\texttt{redcheck.py} also checks it directly at $10$ and $20$.
+
+\panel{Take $K=J_a$ for $a=10,20$. Since $R(-1)=256$, the output
+$K_{1-a}=J_1$ has determinant $513$. Yet $K_{-a}=J_0$ has crossing
+number zero. Both knots violate the geometric conclusion.}
+
+\np{Checking the polynomial and homology tests}
+For both examples every tenth root gives one since $10\mid3a$.
+In particular the determinant is one. The sums
+$\sum_i i^k R_i$ for $0\le k\le5$ are
+$0,0,0,0,0,480$. Hence
+\[
+ V_{J_a}-1=-12a(t-1)^6+O((t-1)^7).
+\]
+This passes the Taylor tests through degree four and gives Conway
+coefficient $a_2=-V''(1)/6=0$, completing C0. Indeed differentiation
+of the skein relation gives $V'_L(1)=-3\lk(L)$ on two components
+by changing intercomponent crossings to split them. Differentiating
+twice at a knot crossing gives $V''_+(1)-V''_-(1)=-6\lk(L_0)$,
+as required by the Conway skein relation.
+
+The two translates of $R$ are disjoint. At degree zero the added
+one changes $-186$ to $-185$. Thus
+\[
+ \|V_{J_a}\|_1=2\sum_i|R_i|-1=3275,\qquad
+ 3a+18=\spn V_{J_a}\le c(J_a)\le6a+26 .
+\]
+By graded Euler characteristic the reduced mod-two Khovanov rank
+is at least $3275$ and occupied half-quantum span at least $3a+18$.
+These meet the rank threshold nine and the span alternative
+$J\ge4$ of \repo{Detection_5/README.md}{Detection~5}. Its extra
+diagonal, map and rank-gap constraints concern $J=3$. The Floer
+interval comparison under its stated inputs and the Bar--Natan
+torsion exponent bound $24\sqrt c$ of \repo{Detection_7/jones-moment-04/cuts.tex}{Note~04, Theorem~1}, apply
+to actual knots generally. Prescribing every row's Euler
+characteristic would impose the original polynomial identity.
+
+\lead{The extra test T.}
+At primitive twentieth roots $J_{20}$ gives one since $20\mid60$.
+For $J_{10}$ the remainder modulo $\Phi_{20}=t^8-t^6+t^4-t^2+1$
+has constant coefficient $-589$, by reducing the displayed formula.
+Both fail at Taylor order six. The separation concerns the fixed
+tests even after adding T.
+
+\np{Signature, bridges and arbitrary presentations}
+\lead{Signature.} Perform an oriented saddle on strands one and two
+just above $D^a$. Slide the resulting cap through the twist by
+rotating its arc with the disk, avoiding the third point in each
+slice. The cap returns to its initial position and the remaining
+one-strand braid is trivial. Thus the saddle output is independent
+of $a$. The two saddles via this link give a connected oriented
+genus-one cobordism to $J_0$. Capping yields $g_4\le1$, so
+$|\sigma|\le2$ by \arx{1710.10530}{Livingston, Corollary~7}.
+Pairing opposite terms gives $\Delta(-1)\equiv\Delta(1)=1\bmod4$
+for the symmetric Alexander polynomial. Thus $\Delta(-1)=1$ by
+determinant one. For a size $2g$ Seifert matrix $S$ this gives
+$\det(S+S^t)=(-1)^g$. Hence the negative index has parity $g$,
+forcing $4\mid\sigma$ and $\sigma=0$.
+
+\lead{F1 and primality.} The plat gives at most three bridges.
+For F1 we check a stronger assertion for all satellites
+$P(L^{\#s})$, $s\ge1$, of absolute winding at least two.
+A nontrivial companion requires at
+least four bridges by \arx{math/0111032}{Schubert's inequalities
+in Schultens}, as geometric index dominates winding. For $L=U$
+each lifted companion exterior in $\Sigma_4(J_a)$ is a solid torus
+with integral first homology generated by its boundary. A composite
+would have two two-bridge factors by bridge additivity minus one.
+The \arx{1508.01431}{double cover of a two-bridge knot $p/q$}
+is $L(p,q)$, giving determinant $|p|$. At $|p|=1$ the knot
+is \arx{math/0601525}{unknotted}. Multiplicativity excludes this.
+
+\lead{F2.} For every pure braid power $\beta^s$ of width $n$,
+word length $\ell$ for $\beta$ and $h_0$ exterior crossings,
+\repo{Detection_7/jones-trial-25/02/forward.md}{Trial~25} requires determinant one at every replacement $\beta^u$
+if $|s|>B_0$. Write
+\[
+ d=1+\tfrac1{n+1}\tbinom{2n}n,\quad q=\tbinom d2,\quad
+ p=6\ell,\quad C=6h_0+qp,
+\]
+\[
+ B_0=(d-1)!\left[4C+\tbinom{d-1}2
+ \big(8(d-1)C+2+4qp\big)\right].
+\]
+We verify this even for presentations unrelated to our plats.
+
+\np{Polynomial equality for all replacements}
+\label{mixprop}
+Purity preserves connectivity and makes writhe additive on copies.
+Write $V_u$ for the replacement polynomial in $A$, and $F=V_s$.
+Its radius (largest absolute exponent) is $4(3a+7)\le268$.
+Ignore trivial blocks. At width two $\beta=\sigma_1^k$ for even
+$k\ne0$. From the two crossing eigenvalues $A,-A^{-3}$, the
+normalized block eigenvalues $x,y$ are powers of $A$ with
+exponents $-2k,-6k$ or $4k,0$ according to orientation. In
+\[
+ 0=(V_1-yV_0)x^s+(xV_0-V_1)y^s-(x-y)F
+\]
+group equal bases. Coefficient radii are at most
+$6h_0+6\ell+268$ by the state bound. Centers differ by at least
+$4|s|$, exceeding twice this radius beyond $B_0=240h_0+864\ell+4$.
+Thus each group vanishes and $V_u=F$ always.
+
+For $n\ge3$ use Trial~25's propagation argument. Normalized left
+multiplication $P$ by $\beta$ on the $d-1$ planar matchings and
+its inverse have radius at most $p$, allowing one circle and the
+writhe correction per crossing. Purity gives $P(1)=I$ since
+crossings become involutions and the length is even.
+For $|A|=1$ near $i$ the gluing form $\delta^{\#\text{circles}}$
+is positive definite. At $\delta=2$ it is the Gram matrix of
+indicators of binary words constant on each arc. Arcs join opposite
+parities in cyclic order. Flipping alternate bits thus gives distinct
+lexicographically first words encoding opening
+and closing endpoints, hence independence. Turnbacks are self-adjoint
+by gluing, so crossings are unitary. The squarefree part of the
+characteristic polynomial therefore annihilates $P$ generically
+by specialization on this arc away from poles.
+
+On the smooth splitting curve over $\C(A)$ of degree $m\le(d-2)!$
+(the quotient killing turnbacks supplies a rational root), take
+the distinct eigenvalues together with $1$, denoted $\lambda_i$.
+Only the fibers over zero and infinity support their divisors.
+There $|\ord_v\lambda_i|\le pe_v$ by scaling $P^{\pm1}$ to
+integrality, with $e_v$ the ramification index. Distinct bases
+have nonconstant ratio since all specialize to one above $A=1$.
+
+\np{The bound for an isolated equality}
+The discriminant $\prod_{i<j}(\lambda_i-\lambda_j)^2$ is Laurent
+by symmetry and integrality, of radius at most $2qp$. Off the two
+end fibers, branching requires a collision by local analytic
+splitting. Thus at most $4qp$ other branch values occur, giving
+$2G-2\le4mqp$ for the genus by Riemann--Hurwitz.
+
+By diagonalization and fixed exterior closure, $V_u-F$ is a sum
+of $c_i\lambda_i^u$. Clear the Vandermonde determinant for
+$0\le u<r$, $r\le d$ the number of bases. Each resulting coefficient
+$a_i$ has pole degree at most $2mC'$ for
+$C'=\max(6h_0,268)+qp$. Indeed row $j$ of Cramer's determinant
+costs $jp$ at either end before ramification, plus at most
+$\max(6h_0,268)$ once per determinant for the replaced column,
+since $V_j$ has radius $\le6h_0+jp$.
+
+If any terms remain, vanishing at $s$ gives a minimal constant-linear
+dependence among $k\ge2$ nonzero terms. Divide by the last to get
+$f_i=(a_i/a_k)(\lambda_i/\lambda_k)^s$, $f_k=1$. Their zeros and
+poles occupy a set $S$ of size $\le8m(k-1)C'+2m$ by the coefficient
+bound. Each $i<k$ has pole degree $\ge |s|-4mC'$ since a
+nonconstant base ratio has pole degree at least one.
+
+Wronskians omitting one function are proportional nonzero
+$b$-differentials for $b=\binom{k-1}2$, by the relation, triangular
+chain rule and the leading Vandermonde after choosing a basis of
+distinct orders at a regular point. Locally omit a least-order
+function. Derivative orders $0,\ldots,k-2$ cost at most $b$ in
+total on $S$, and regularity suffices elsewhere. Summing orders gives
+\[
+ |s|-4mC'\le\sum_v-\min_i\ord_v f_i
+ \le b(|S|+2G-2),
+\]
+since each principal divisor has degree zero and $f_k=1$.
+Now $\ell\ge2$ by purity and nontriviality, so $qp\ge180$ and
+$C'\le 5C\le(d-1)C$. With $m\le(d-2)!$
+this forces $|s|\le B_0$. Hence beyond $B_0$ every $V_u=F$,
+proving F2. Both primes separate the stated tests and $J_{20}$ still does so after adding T. No count or rank bound for genuine units follows.
+\end{document}

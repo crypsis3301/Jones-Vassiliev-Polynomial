@@ -1,0 +1,101 @@
+{
+  "target": "target.md",
+  "round": 21,
+  "baseline": {
+    "Jones-Vassiliev-Polynomial": "9886e08473f894aaa4a4941c458e15037a510631",
+    "I": [
+      "../prime-jones-distribution/prime-jones-distribution.tex",
+      "d2c75831e19b0259d6f40d3def600ac8578ac4bbe79bb6d45506d206286884b4"
+    ],
+    "II": [
+      "../jones-moment-20/jones-all-genera.tex",
+      "c2e00814b852681cd939cae7e185c50db6dd8c5e114b550b0839d065a53e7759"
+    ],
+    "comparison": "Inherit Note 14 and subsequent checked restrictions unchanged."
+  },
+  "manuscript": "fixed-fields.tex",
+  "paper": "fixed-fields.pdf",
+  "status": "Fixed allowance established in the draft. Equal-bound pointwise convergence, finiteness of prime units and full detection remain open.",
+  "selection": {
+    "record": "selection.md",
+    "closest_attempt": "Paper II, Theorems 1 and 13, and the unpublished three-entry preliminary argument in ../jones-moment-20/triples.md.",
+    "obstruction": "Truncation in II made the maximum number of sites diverge with the crossing allowance. Its tree estimate did not bound the label count with four sites.",
+    "new_input": "Use the corner longitude and second edge to locate a turn. Reuse its position in another pair. Use the first degree of disagreement of two turn vectors, then the transitive action of edge insertions. Separate the twist normal closure from the integral congruence condition on slopes.",
+    "test": "Uniform properness of a single finite set of system sizes and bounded-cost markers for additional finite-field evaluations.",
+    "decision": "Systems of size one and two suffice. An explicit pair costs 14 crossings per site. Paragraphs on equal-bound counts in §6.4 distinguish the remaining obstacle."
+  },
+  "checked": [
+    {
+      "id": "M21-1",
+      "claim": "Proposition 5 and Theorem 6. For every allowed family in any diagram, J <= exp(O(1+D_2^2)). At most exp(exp(exp(bM^2))) oriented prime types admit D_2 <= M, M >= 2.",
+      "evidence": [
+        "fixed-fields.tex",
+        "median.md",
+        "tree-review.md",
+        "pairs.md",
+        "pairs-review.md",
+        "geometry-audit.md"
+      ]
+    },
+    {
+      "id": "M21-2",
+      "claim": "Lemma 8 and Proposition 9. When r >= 7 and r does not divide D, both marker tangles exist with cost exp(O_D((log Q)^alpha)) for absolute alpha > 1, with both coefficients zero over the entire coefficient algebra modulo the ideal, including possible nilpotents.",
+      "evidence": [
+        "fixed-fields.tex",
+        "field-review.md",
+        "field-audit.md",
+        "check.py",
+        "check.txt"
+      ]
+    },
+    {
+      "id": "M21-3",
+      "claim": "Lemma 10. For the empty list, costs of 14 for (2,t^3+t^2+1) and 17 for (11,t+2) suffice. No optimality claim.",
+      "evidence": [
+        "small.md",
+        "fixed-fields.tex",
+        "field-audit.md",
+        "count-audit.md",
+        "check.py",
+        "check.txt"
+      ]
+    },
+    {
+      "id": "M21-4",
+      "claim": "Theorems 1 and 2. U_N/P_{N+s}(S) = O_S(1/sqrt(log log N)) with fixed s(S), s(empty)=28. The corresponding count failing ideal power h has bound O_S(h^2/sqrt(log log N)) relative to P_{N+2C_m}, uniform for eligible m,h. Oriented prime types through minimum crossing number. All genera. Empty ratios zero.",
+      "evidence": [
+        "fixed-fields.tex",
+        "geometry-audit.md",
+        "field-audit.md",
+        "count-audit.md"
+      ]
+    },
+    {
+      "id": "M21-5",
+      "claim": "Theorems 2 and 11, Corollary 3. Equal crossing bounds averaged uniformly over 1 <= N <= X. A fixed finite collection has failure mean O(1/log_3 X) for h=floor((log_2 X)^delta), 0<delta<1/4. Simultaneous Q <= exp(kappa(log_4 X)^(1/alpha)) gives O((log_3 X)^(rho-1)), 0<rho<1. Logs are iterated. For rational u outside 0,1,-1, any fixed finite product of powers of primes outside a finite set depending on u,S divides the numerator in mean share one.",
+      "evidence": [
+        "fixed-fields.tex",
+        "field-audit.md",
+        "count-audit.md"
+      ]
+    }
+  ],
+  "progress": {
+    "objects": "The earlier comparison and its restrictions remain unchanged. No new witness lost from that comparison.",
+    "attainable_values": "No new crossing number or reduced mod-two Khovanov rank excluded for actual prime units.",
+    "asymptotics": "A fixed positive allowance suffices where II required an arbitrary diverging allowance. See §6.4 for abstract sequences proving the logical distinction. The rational conclusion improves from infinitely many primes to all but finitely many. New estimates include powers of polynomial factors and growing collections over finite fields."
+  },
+  "obstructions": [
+    "The cumulative count for the last 28 levels relative to P_N is uncontrolled. A unit-share spike forces almost every unit through N into those levels. No bound on the consecutive ratios required to exclude spikes is available here.",
+    "The argument uses the unit condition through finite evaluations. Prescribing any one additional allowed finite list still leaves exponential lower growth by II Lemma 12."
+  ],
+  "assignments": [
+    "Fresh development and reviews in median.md, tree-review.md, pairs.md and pairs-review.md. labels.tex records the preliminary delegated section, superseded by the final source.",
+    "Prime-field exploration in equal.md. Extension-field argument checked and developed in field-review.md, small pair in small.md. Preliminary conditional implications there are superseded by the manuscript. triples-review.md concerns an earlier intermediate argument.",
+    "Three independent integrated section checks in geometry-audit.md, field-audit.md and count-audit.md. Incorporated precision edits to the basings, reference choices, shear condition, polynomial and finite-product quantifiers. Final LaTeX SHA-256 starts 8212c424b5f1. Independent finite checks in check.py."
+  ],
+  "pending_reviews": [],
+  "remaining_limits": "Independent model review and exact arithmetic tests only. No external peer review, proof assistant, priority search or publication. No stated resource cap.",
+  "next_action": "For equal-budget pointwise convergence seek a comparison specific to the last 28 levels of unit counts or prove P_{N+28}/P_N=o(sqrt(log log N)). For absolute detection seek a consequence of the full Laurent polynomial identity beyond fixed finite tests.",
+  "stop_reason": "The fixed-allowance result is a distribution breakthrough on the stated population. The manuscript and its checks are prepared locally."
+}

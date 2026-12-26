@@ -1,0 +1,73 @@
+{
+  "round": 23,
+  "target": "target.md",
+  "baseline": "Adjacent Jones-Vassiliev-Polynomial 9886e08473f894aaa4a4941c458e15037a510631 and frozen Papers I–IV with manifests in target.md. Local only.",
+  "status": "Strict exponential gap for the original cumulative type comparison, with every genus and every sufficiently large equal bound, in the integrated draft. Jones unknot detection and finiteness of prime exceptions remain open.",
+  "manuscript": "exponential-gap.tex",
+  "paper": "exponential-gap.pdf",
+  "source_sha256": "2f9538121103eb6ffb1a4bbd0bd96b1f1942c05fe6bea38f4f00e29d27f4c2ac",
+  "pdf_sha256": "d81a445abbe9cb64efb7404ea64d414d487fff1e580b308d9d1b22b33a6cfd69",
+  "selection": {
+    "record": "selection.md",
+    "closest_attempt": "IV Theorem 8, §6, Notes 10, 16, 19",
+    "obstruction": "A fixed positive crossing shift, critical summability and growth limits permit sparse exceptional crossing budgets. In the ordered-sum construction the marker forces a finite-field zero.",
+    "new_input": "Count simultaneous systems using cyclic endpoint order, real primitives after omitting one hole, and frequency vectors. Compress exceptional diagrams by local presentations after planar separation. Apply the critical weight to exponential system counts.",
+    "test": "Strict exponential gap across all types, or amplification from an arbitrary hypothetical prime unit. Compare fixed and changing polynomial growth.",
+    "decision": "Equal-bound exponential gap and uniform fixed-polynomial rate loss proved in draft. No exact-unit preserving amplification obtained."
+  },
+  "checked": [
+    {
+      "id": "V-G",
+      "claim": "Thm 4, Prop 5 and Lemmas 6–8. Arbitrarily small exponential rate for types of small system weight. JSJ size at most linear in 1+log W with no restriction on interchangeable branches.",
+      "evidence": [
+        "primitive-audit.md",
+        "tree-audit.md",
+        "referee.md"
+      ]
+    },
+    {
+      "id": "V-U",
+      "claim": "Thms 1–2 and Cor 3. Exponential rarity of prime Jones units and all knots of small coefficient norm within each stated population of primes. Linear ideal order outside exponentially small share, strict rate loss after a fresh eligible test.",
+      "evidence": [
+        "end-audit.md",
+        "referee.md",
+        "additions-audit.md"
+      ]
+    },
+    {
+      "id": "V-T",
+      "claim": "Cor 10 and §6. Linear number of specified tangle balls with disjoint nonparallel incompressible tori upstairs, and exponential lower bounds for reduced mod-two Khovanov rank with exponentially rare exceptions.",
+      "evidence": [
+        "referee.md",
+        "additions-audit.md"
+      ]
+    },
+    {
+      "id": "V-F",
+      "claim": "Thm 11. Strict uniform upper rate gap at any fixed polynomial, full growth rate at varying maximizers, including inside one mutation class and one common crossing level selected through N.",
+      "evidence": [
+        "end-audit.md",
+        "additions-audit.md",
+        "referee.md"
+      ]
+    }
+  ],
+  "progress": {
+    "objects": "No new exclusion of a specific Jones unit within the inherited comparison of Note 14. No new claim of a counterexample.",
+    "attainable_values": "No actual crossing number or rank newly excluded for hypothetical units.",
+    "asymptotics": "Exponential suppression at equal minimum crossing bounds on the whole sequence, for each fixed list. No exact-level density bound or uniformity in varying lists. IV still applies to its varying tests."
+  },
+  "assignments": [
+    "Local exploratory notes amp.md, growth.md, site.md and site-audit.md. Branch-erasure and composition proposals are unused. The gap in their stated unrestricted conclusions is bypassed via balance.md and entropy.md.",
+    "Sections 4–6 prepared separately and incorporated. The integrated source supersedes all section fragments, exploratory documents and draft constants. The five reviews in checked cover the new arguments with earlier papers as inputs. The archive includes these reviews and omits stand-alone working fragments and exploratory notes.",
+    "Finite arithmetic check.py and check.txt. Checked Euler formula of Patterns in knot cohomology I, page 7. Applied reviewers’ clarifications on fixed supports, repeated corner use, and maximizing collections."
+  ],
+  "obstructions": [
+    "Any finite positive set of hypothetical prime units, and infinite sets below the rate gap, are compatible with these estimates.",
+    "The marker of IV cannot preserve unity. No new nonsplitting composition law was obtained. The additional companion-growth claims in local amp.md are conditional and unpromoted."
+  ],
+  "pending_reviews": [],
+  "remaining_limits": "No numerical gap constant, external peer review, formal verification or priority study. No publication or commits.",
+  "next_action": "Have a specialist audit the dependency chain, especially II’s compactly supported obstruction and I’s simultaneous marker recovery. For amplification, seek an operation triggered by an arbitrary unit with near-full input rate, sublinear extra cost and subexponential ambiguity into low-norm primes, or a way to turn suppression into an absolute count. Do not infer abundance from connected sums.",
+  "stop_reason": "The unrestricted exponential rate gap for all sufficiently large budgets and the fixed-versus-varying polynomial theorem meet the renewed distribution breakthrough objective."
+}

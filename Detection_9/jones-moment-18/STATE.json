@@ -1,0 +1,84 @@
+{
+  "target": "target.md",
+  "round": 18,
+  "baseline": "Jones-Vassiliev-Polynomial 9886e08473f894aaa4a4941c458e15037a510631 and local prototype Notes 08–17. Comparison unchanged from Note 14. Local only.",
+  "status": "The global detection and finite-positive prime exception questions remain open. The manuscript proves uniform isolation of a chosen filling and a quantitative converse for the reflected bracket test.",
+  "selection": {
+    "record": "selection.md",
+    "closest_attempt": "Note 17 Sections 19–20 and Note 10 Lemma 6",
+    "obstruction": "Preserving a cap alone gives no second filling of the same Jones polynomial.",
+    "new_input": "Vary the through coefficient while fixing the knot cap. Use the reflected bracket for a bound uniform in the competing slope and for a two-variable norm test.",
+    "decision": "Count distinct prime competitors using the double branched covers. Track parameter pairs passing the norm test separately."
+  },
+  "manuscript": "fillings18.tex",
+  "paper": "fillings18.pdf",
+  "reproduction": [
+    "plats18.py",
+    "plats18.txt"
+  ],
+  "checked": [
+    {
+      "id": "M18-1",
+      "claim": "Exponential growth of coefficient mass and reduced mod-two Khovanov rank simultaneously at all other rational knot fillings of the constructed tangles. The integral of the positive logarithm has a uniform linear lower bound.",
+      "evidence": [
+        "isolation.md",
+        "isoreview.md",
+        "paperreview.md"
+      ]
+    },
+    {
+      "id": "M18-2",
+      "claim": "For every knot K, exponentially many distinct prime neighbors under a crossing budget N at distance one, once N is at least C(c(K)+1). Double-cover homology and torsion linking pairing agree. Total hyperbolic volume of each double cover increases by at least a positive constant times N. Distinct tangles have disjoint sets of competing knot outputs.",
+      "evidence": [
+        "cover.md",
+        "coverreview.md",
+        "paperreview.md"
+      ]
+    },
+    {
+      "id": "M18-3",
+      "claim": "All pairs pass the norm test for a unit cap. For any nonunit cap the passing pairs form a finite union of translates of subgroups of rank at most one. A universal list of O(C log(2C)) pairs suffices for input diagrams with at most C crossings.",
+      "evidence": [
+        "sparse.md",
+        "linear.md",
+        "normreview.md",
+        "paperendreview.md"
+      ]
+    },
+    {
+      "id": "M18-4",
+      "claim": "Two prime six-plats and their mirrors pass the fixed comparison but fail on the displayed cuts. The stronger disjunction outside that comparison rejects them too.",
+      "evidence": [
+        "strategy.md",
+        "strictreview.md",
+        "plats18.py",
+        "plats18.txt",
+        "paperendreview.md"
+      ]
+    }
+  ],
+  "other": [
+    "hyper.md and hyperreview.md study the deck involution when prime units have subexponential growth, with remaining alternatives.",
+    "explore.md and explorereview.md study a sign obstruction for reflected forms with any number of strands."
+  ],
+  "not_used": [
+    "The additional finite test in cuts.md.",
+    "The optional even-winding refinement in hyperreview.md.",
+    "Additional sharpening of the count of distinct two-bridge exteriors in paperreview.md."
+  ],
+  "progress": {
+    "objects": "At least two exclusions through crossing bound 322 and four through 610 relative only to the fixed comparison. All are nonunits.",
+    "attainable_values": "No elimination of a crossing number or reduced mod-two Khovanov rank for actual prime units.",
+    "asymptotics": "Exponential lower bound for prime nonunit neighbors. Linear bound in the radius for passing pairs of each nonunit. No new bound on the number of oriented prime units by crossing."
+  },
+  "obstructions": [
+    "A chosen unit filling can have arbitrarily expensive competitors at every other rational slope, even for the unknot.",
+    "The converse uses the nonunit assumption. A new geometric reason for a norm failure is required to prove detection.",
+    "The existence of a fixed hyperbolic piece of the double cover is compatible with the current constraints."
+  ],
+  "pending_reviews": [],
+  "assignments": "Research and review in separate contexts. Two final independent manuscript checks and two exact computations of the examples. See README.md.",
+  "remaining_limits": "No external peer review, formal verification or priority claim. No publication.",
+  "next_action": "In a minimum diagram of a least-crossing nontrivial prime unit, compare the exteriors of all crossing balls. Seek a topologically forced failure at some cut, without using nonunity of the cap. Use the unknot, the six-plats and Theorem 1 as controls.",
+  "stop_reason": "Milestone reached. The uniform result for every competing rational filling yields an exponential theorem about the distance-one neighborhood of every knot. The norm criterion also gives a strict separation against the fixed comparison. The original detection and finiteness questions remain open."
+}

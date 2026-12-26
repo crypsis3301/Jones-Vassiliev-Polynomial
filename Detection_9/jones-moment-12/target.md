@@ -1,0 +1,5 @@
+# Experiment 12. Descent for the ordinary Jones polynomial
+
+For every oriented classical knot K in the three-sphere with normalized ordinary Jones polynomial V_K(t)=1, prove that K is the unknot, or construct a counterexample. Focus on the following contradiction. If there is a nontrivial unit of minimum crossing number, produce a nontrivial unit of strictly smaller minimum crossing number. Do not assume primality, a special family, any additional successful filling or a priori diagram bounds. Test preservation of unity, nontriviality and strict decrease for the same output. Direct solutions by other routes are welcome. The secondary problem is finiteness of nontrivial prime units.
+
+Fixed input is ../Jones-Vassiliev-Polynomial at 9886e08473f894aaa4a4941c458e15037a510631 plus Notes 08–11 in the prototype. Work only in jones-moment-12, no Git edits or publication. Do not normalize a finite computation, a formal tangle or a reformulation into an object exclusion. For any claimed strict new global exclusion use the same C2 and additional Note 05 tests as in Note 11. Record the precise gap and test the route if direct descent is not proved.

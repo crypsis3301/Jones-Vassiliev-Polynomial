@@ -1,0 +1,8 @@
+python3 -B algebra_test.py
+Single transfer, moments at q=1, three-through vanishing, T recurrence passed.
+Double at A=2 passed. Exponents and bounds in units of 10^30 {0: None, 16: (-19, -18), -8: (19, 20), -40: (-2, -1)}
+python3 -B cone.py
+PASS 2 325 33552705588153029286594073317057864063990933/664613997892457936451903530140172288000 50484.50031830692
+PASS 1/2 325 2961869173081776624060046415930463339577569/5316911983139663491615228241121378304000 557.0656769331694
+python3 -B decode.py
+PASS trefoil and figure-eight E_1, low-term cancellation, 3105 support tests (synthetic even colors except E_0 and figure-eight E_1)

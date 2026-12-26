@@ -1,0 +1,170 @@
+\section{Short presentations}\label{sec:compress}
+
+\begin{proof}[Proof of Theorem~\ref{thm:small}]
+Fix a minimum diagram with $n$ crossings and write $W=W(x)$.
+Put $G=\pi_1 X$ and $\Gamma=G/\langle\!\langle\mu^3\rangle\!\rangle$
+for the positive meridian $\mu$. The commutator subgroup of $\Gamma$
+is the group of the threefold cyclic branched cover, and at most
+eight oriented prime types give any one $\Gamma$ by \cite[\S5.4]{II}.
+To shorten the presentation of $\Gamma$ we use the triangle relation.
+Two sides and the peripheral factors determine the third side.
+We shall count pairs of sides by marking many corners simultaneously.
+
+\topic{Fixing the labels.}
+Here $P=\pi_1T=\langle\mu,\ell\rangle$ with $\ell$ the preferred
+longitude, and $H=\langle\mu\rangle$. From a cut on the knot go
+forward on $T$ to each foot, making less than one longitudinal turn
+and zero at the cut. These paths base a directed tether $e$ at
+the cut, giving $y_e\in G$ and a label $Hy_eH$ independent of
+meridional choices \cite[\S2.2]{II}. In the lifted tree let $L_0$
+be the outer leaf stabilized by $P$. The walk downstairs obtained
+from $[L_0,y_eL_0]$ is independent even of the cut.
+
+Choose $1\le s\le\max(1,J-1)$ distinct nonperipheral diagram
+tethers, the \emph{anchors}, whose walks cover the cutting edges
+\cite[\S5.1]{II}. Direct them and put the cut at the start of the
+first. We claim that every oriented pair symmetry fixing each
+directed anchor acts trivially on \emph{all} labels.
+
+Indeed each projected walk is fixed at every step, so the symmetry
+fixes the quotient tree. On each cutting torus it acts by $\pm I$
+on homology, since it preserves the two inclusion kernels into the
+sides and the orientation \cite[\S3.3]{II}. The sign at $T$ is
+positive. Follow an anchor from $T$. After straightening the
+splitting we can correct a lift by a deck transformation to fix
+the directed segment, since its two ends are preserved up to common
+translation. At each turn the incoming and outgoing planes are
+distinct. Their stabilizers carry the indicated signs independently
+of the correction, since each edge group is abelian and
+self-normalizing \cite[\S5.3]{II}. At a hyperbolic piece with positive
+incoming sign, the rigidity isometry inducing the lifted action
+centralizes two independent translations at the incoming cusp.
+With this cusp at infinity it is a translation, and fixing the
+second cusp makes it the identity. At a Seifert piece the same
+nontrivial regular fiber belongs to both stabilizers, so their signs
+agree. Thus every sign is positive by coverage.
+
+We can now apply the based argument of \cite[\S\S5.2--5.3]{II}
+directly. The cut gives a based action fixing $P$ and each anchor label.
+If the first letter $y$ goes to $\mu^a y\mu^b$, conjugate the
+action by $\mu^{-a}$. This fixes the first segment and hence the
+root group and its incident edges, since the root is noncomposing.
+No nonzero meridian power fixes the second
+edge of a nonperipheral segment, as the intersection of the two
+edge groups is trivial or a fiber group of nonzero longitude degree.
+Thus in the image $\mu^u y'\mu^v$ of any anchor $y'$ we have $u=0$.
+Applying this to its inverse gives $v=0$ as well, so all anchor
+segments are fixed simultaneously. At each
+piece the turns join the boundary components in a connected graph,
+since on a walk to any child each intervening excursion returns by
+the same quotient edge. This is the connectivity needed for the
+composing pieces in that argument. The adjusted action fixes the
+visited vertex groups, which generate $G$ by connectedness and
+coverage. Undoing the conjugation preserves every $H$-double coset.
+
+\topic{Cutting the diagram.}
+Choose one direction per letter in the presentation of
+\cite[\S2.2]{II}, continuing the basings back over the short
+displacements. Besides $[\mu,\ell]$ and $\mu^3$
+there is one relator per subdivided disk, with at most three signed
+diagram letters $y_e$ alternating cyclically with $\ell^a\mu^b$,
+$|a|\le3$. Use $0\le b<3$ throughout. Each label gives at most
+nine elements in $\Gamma$. Replace each inadmissible letter by
+its peripheral word with $|a|\le1$.
+
+Subdivide the four-valent shadow at diagonal ends and add the
+diagonals with midpoint vertices. The crossings and midpoints
+represent the diagram letters. In each disk join a new central
+vertex to the letter vertex of each side occurrence by an incidence
+edge. Draw these radii in the abstract disk, allowing repeated
+vertices after identification. The connected plane graph has
+bounded degree (at most eight at a crossing) and $O(n)$ vertices,
+since the original face lengths sum to $4n$.
+
+For an integer $L\ge2$ cut edges to leave connected patches of at
+most $L$ vertices. We can arrange that
+\[
+ B=1+\#\{\text{cut edges}\}=O(1+n/\sqrt L).
+\]
+Indeed on $m>L$ vertices isolate a planar separator \cite{LT}
+of size $O(\sqrt m)$ in the underlying simple graph by cutting
+all incident edges. Recurse on the components of size at most
+$2m/3$. The charge $O(1/\sqrt m)$ per vertex sums geometrically
+to $O(1/\sqrt L)$ along its chain of components.
+
+Cut the parameter circle at each cut shadow edge away from the
+displacements, and at the first anchor start. Read the resulting
+$r\le B+1$ runs from this start, including it in the first run.
+Each run follows the shadow in one patch, counting displaced
+crossing feet at their crossing. Set aside as exceptional
+all disks meeting a cut incidence edge or a cut half-diagonal, all
+whose corners straddle a parameter cut and all incident to the
+letter at the anchor cut. There are $O(B)$ such disks. On each
+side of a strand the corner interiors are disjoint, and displacements
+pass no other foot. Each remaining relation lies in one patch
+and at every corner the two feet lie in one run. Uncut
+half-diagonals put the corresponding midpoints in the run's patch.
+
+\topic{Two starts in a run.}
+Within each patch identify admissible letters of equal actual
+value in $\Gamma$. These are redundant equalities, so eliminating
+letters preserves the group. In each remaining disk with at least
+two admissible occurrences choose two sharing a corner, possible
+since there are at most three sides. Direct both out of the corner
+and order them by their starts in the run, allowing ties. Let $a_i$
+count distinct ordered pairs of labels so obtained in run $i$.
+Within its patch each pair permits only boundedly many relator
+words. Choose representatives among the nine values, positions,
+signs and peripheral factors. The third value, if needed, is
+forced and has at most one admissible local name. The same reasoning
+gives only boundedly many words per patch with at most one
+admissible occurrence.
+
+Fix any set $Q$ of $q$ runs with $a_i>0$. Independently choose
+one pair of labels in each, using a fixed representative corner
+per choice. Unite their tethers with the anchors. On a representative
+of the resulting system mark the first anchor start, all anchor
+starts and the multiplicity of selected starts at every foot.
+This costs $O(s+q)$ bits by unary multiplicities, even when a tether
+is used repeatedly. Equal records induce a comparison matching the
+directed anchors individually in order from the cut. The list of
+selected starts splits into consecutive pairs in the fixed order
+of $Q$, and a repeated foot gives the same directed tether each
+time. Hence the anchor argument recovers the chosen label pairs.
+There are $\prod_{i\in Q}a_i$ choices and
+$\sum_{k\le s+2q}d_k\le x^{-s-2q}W$ possible systems. Thus
+\[
+ \sum_{i\in Q}\log a_i\le\log W+C_x(s+q).
+\]
+Take only the runs with $a_i>A$, where $\log A>C_x+1$.
+Then $q\le\log W+C_xs$. Each such run contributes $O(L)$ pairs
+by the number of disk centers in its patch. All others together
+contribute at most $Ar$. Thus after deleting duplicate internal
+words per patch and keeping all exceptions we have
+$O_x(B+L(s+\log W))$ words. The same bound holds for local names,
+since every letter occurs and we keep words without free reduction.
+
+\topic{Joining the patches.}
+Contract a spanning tree per patch and delete uncut internal edges.
+The connected plane multigraph left has $B-1$ edges, including
+possible loops. Record it in $O(B)$ bits by a rooted plane spanning
+tree in parentheses, the extra half-edges interleaved with its
+contour, and their noncrossing matching in the complementary disk
+by another parenthesis string. This traversal numbers the patches
+and the incident edge ends in each, called ports.
+
+Direct a cut incidence from letter to disk, write the local name
+or peripheral substitution at its source port and use its terminal
+port number in the disk word. Flag other cut edges as unused.
+With $O(L)$ ports, names and words per patch, each port, bounded
+word and patch header costs $O(\log(2L))$ bits including counts
+and delimiters. The matched ports recover the full presentation.
+By Proposition~\ref{prop:J}, $s=O_x(1+\log W)$, so the length is
+\[
+ O_x\big((1+n/\sqrt L+L(1+\log W))\log(2L)\big).
+\]
+Choose $L$ large and then $\delta>0$ small so that for $\log W\le
+\delta n$ this costs at most $\eta n/(2\log 2)$ bits for large $n$.
+Counting all strings up to that length and allowing eight types
+per group gives at most $e^{\eta n}$ types as claimed.
+\end{proof}

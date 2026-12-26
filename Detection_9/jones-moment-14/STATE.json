@@ -1,0 +1,72 @@
+{
+  "target": "target.md",
+  "round": 14,
+  "baseline": "Jones-Vassiliev-Polynomial 9886e08473f894aaa4a4941c458e15037a510631 plus local Notes 08–13",
+  "status": "Global structural results verified in draft. Detection and finiteness open.",
+  "checked": [
+    {
+      "results": "14A Theorems A and 1, Proposition 3, Corollary 4 and Lemma 5",
+      "files": [
+        "zeros.tex",
+        "degreeaudit.md",
+        "rootsverify.md",
+        "zerosreview.md"
+      ]
+    },
+    {
+      "results": "14A Theorem 6, Corollary 7 and Theorem 8",
+      "files": [
+        "zeros.tex",
+        "analytic.inc",
+        "rootsverify.md",
+        "zerosreview.md"
+      ]
+    },
+    {
+      "results": "14A formal obstruction, sections 23–26",
+      "files": [
+        "modelreview.md",
+        "sharpcheck.md"
+      ]
+    },
+    {
+      "results": "14B Theorems 1–2 and Corollary 9, relative to external inputs as stated",
+      "files": [
+        "summands.tex",
+        "eisaudit.md",
+        "summandsreview.md"
+      ]
+    },
+    {
+      "results": "Exact braid pilot and supplementary checks",
+      "files": [
+        "braids.py",
+        "braid-results.txt",
+        "braidaudit.md",
+        "verify.py",
+        "verification.txt"
+      ]
+    }
+  ],
+  "progress": {
+    "objects": "No strict exclusion against frozen comparison. Cofinal extraction is obstructed for arbitrary prime knots.",
+    "attainable_values": "Nontrivial colored sequences have a Mahler gap. A fixed product attained at unbounded orders inherits off-circle divisors and a bound for simultaneous factors. Divisibility of the family of integral Eisermann counts characterizes summands subject to recognition.",
+    "asymptotics": "At least linearly many displaced roots for every high color. Uniform across all units if prime units are finite. No unconditional improvement to absolute counts."
+  },
+  "obstructions": [
+    "No upper bound from V=1 on the actual two-parallel. Formal families have the opposite behavior.",
+    "No Jones implication forcing a successful twist. Unbounded orders need not be cofinal."
+  ],
+  "assignments": [
+    "Degree, grid, transfer and analytic supplement",
+    "Marked numerical and group-ring tests, tree alternative",
+    "Independent verification and pilot computations"
+  ],
+  "pending_reviews": [
+    "Optional radial law in sharpcheck.md outside the two drafts.",
+    "Exploratory mahoverview.md and chainreview.md sections 2 to 4 outside the main claims."
+  ],
+  "verification": "Independent model checks and exact finite computations. No formal proof assistant, human review or reproof of external recognition theorems.",
+  "next_action": "Seek a counterexample or a proof of (Q) on page 29 of Note 14A. Stress-test mixed connected sums with different angular peaks and families with bounded ordinary energy before attempting a universal cable estimate. A weaker bound M(J3) ≤ E^C with C absolute has the same unit implication.",
+  "stop_reason": "Global research advances reached and audited. The original Jones question and the proposed cable inequality remain open."
+}

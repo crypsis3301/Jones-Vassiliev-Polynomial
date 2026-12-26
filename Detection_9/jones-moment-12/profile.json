@@ -1,0 +1,46 @@
+{
+  "goal": "detection",
+  "status": "conditional",
+  "routes": [
+    {
+      "missing": [
+        "rank_sublinear"
+      ],
+      "cost": 1
+    },
+    {
+      "missing": [
+        "avoid_trivial_adjacent",
+        "force_adjacent"
+      ],
+      "cost": 2
+    },
+    {
+      "missing": [
+        "force_adjacent",
+        "separate_trivial"
+      ],
+      "cost": 2
+    },
+    {
+      "missing": [
+        "force_multi",
+        "surviving_color"
+      ],
+      "cost": 2
+    }
+  ],
+  "profile": {
+    "total": 64,
+    "unresolved": 15,
+    "newly_sufficient_if_proved": {
+      "avoid_trivial_adjacent": 3,
+      "force_adjacent": 9,
+      "force_multi": 5,
+      "rank_sublinear": 15,
+      "separate_trivial": 3,
+      "surviving_color": 5
+    }
+  },
+  "common_to_all_routes": []
+}

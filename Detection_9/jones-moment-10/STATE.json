@@ -1,0 +1,64 @@
+{
+  "target": "target.md",
+  "round": 10,
+  "baseline": "9886e08473f894aaa4a4941c458e15037a510631",
+  "status": "Local milestone for composition laws. Global Jones detection, finiteness of prime exceptions and unrestricted reciprocal-rank bounds are open.",
+  "manuscript": "composition.tex",
+  "paper": "composition.pdf",
+  "verification": "verification.txt",
+  "checked": [
+    {
+      "id": "M10-T",
+      "claim": "Finitely many output types on one tuple force geometric splitting for fixed exterior reconnections. Otherwise prime factors have positive exponential rate at bounded bridge, at least 0.4035259/m for maximum copy multiplicity m.",
+      "proof": "Theorem 1, Corollary 2, Proposition 7, sections 1–2 and 4–16. Signed slope arithmetic in ex10_inversion.py.",
+      "reviews": [
+        "inversion-review.md",
+        "universal-review.md",
+        "text-review.md"
+      ]
+    },
+    {
+      "id": "M10-C",
+      "claim": "On a cut with at least three arcs, a unit output throughout its simultaneous cap orbit under a nonsplitting exterior forces superpolynomial prime-unit growth at fixed bridge number. One size-dependent test suffices.",
+      "proof": "Theorem 3 and Corollary 10, sections 17–34, using Lemmas 8 and 9.",
+      "reviews": [
+        "transfer-review.md",
+        "geometry-review.md",
+        "single-review.md",
+        "text-review.md"
+      ]
+    },
+    {
+      "id": "M10-L",
+      "claim": "Bounded Jones span on one tuple of knots, across its cuts, forces the product formula on all inputs. Failure has linear span witnesses. One prescribed output tests universal unit preservation under a diagram budget and guarantees nontriviality for nonsplitting exteriors.",
+      "proof": "Theorems 4 and 11, Corollary 13, sections 3, 35–39, 42. Uses density from Lemma 8, the triple list of Corollary 10 and the stack construction. Explicit state enumeration in ex10_bracket.py.",
+      "reviews": [
+        "law-review.md",
+        "independent-law-review.md",
+        "text-review.md"
+      ]
+    },
+    {
+      "id": "M10-P",
+      "claim": "The stacks can force specified hyperbolic pieces in prime factors with infinitely many companions of the same Jones polynomial and common bigraded reduced Khovanov homology over F2. Synchronization is possible.",
+      "proof": "Corollary 12 and section 41, additionally using project Note 07 Theorem 9 and the finiteness assertions in its proof.",
+      "reviews": [
+        "text-review.md"
+      ]
+    }
+  ],
+  "progress": {
+    "objects": "A genuine operation on knot types by fixed cut reconnection always splits. Nonsplitting examples exist as reconnections, e.g. an alternative cap pairing giving a knot for a two-arc input. No nonsplitting example passing the unity test is known. No unconditional prime Jones unit is excluded.",
+    "attainable_values": "For each fixed exterior and pairing system, bounded output span on any one cut fiber gives exactly the product law, otherwise output spans are unbounded on every such fiber. No new restriction on the existence of any absolute prime-unit rank is claimed.",
+    "asymptotics": "Counts of prime types by crossing and bounded bridge, up to mirror and reversal, under the stated composition hypotheses. For a fixed nonsplitting exterior the lower rate applies for all large N, not merely a subsequence. Restriction to one cap orbit gives all polynomial lower bounds with one bridge bound. No unconditional lower bound on prime units."
+  },
+  "obstructions": [
+    "A Jones unit supplies its cap evaluation. It does not supply unity under a nonsplitting reconnection on the prepared representative. Such success can already be tested on unknots.",
+    "Laws using a preferred cut need an existence proof for every putative counterexample. The full cut and orbit hypotheses cannot be imposed on such laws without proof."
+  ],
+  "pending_reviews": [],
+  "assignments": [],
+  "remaining_limits": null,
+  "next_action": "Use the obstruction when selecting a different problem. A possible test is to choose cuts by a minimality property of the capped knot and determine what variations of such cuts actually preserve that property before imposing a Jones law.",
+  "stop_reason": "The requested research milestone was reached by the two classifications and the one-diagram test. The general detection and prime-finiteness problems remain open."
+}

@@ -1,0 +1,332 @@
+\section{From marked arcs to a finite alphabet}\label{sec:present}
+
+Suppose that two diagram tethers are equivalent. The symmetry taking
+one to the other can move the paths used to read the presentation of
+$G$. In particular the two tethers can have different labels in
+$H\backslash G/H$. We shall mark a few more tethers, the \emph{anchors},
+and compare the two tethers with all the anchors held in place.
+
+\subsection{Choosing the anchors}
+
+Write $L_0$ for the leaf of the lifted tree $\TT$ stabilized by $P$.
+To a directed letter $x$ associate the segment
+\[
+                         [L_0,xL_0].
+\]
+Changing $x$ to $pxq$ with $p,q\in P$ translates the segment by $p$.
+Thus its walk in the quotient tree is independent even of the choice
+of cut on the knot.
+
+These walks cover every JSJ edge. Indeed, by generation of $G$ by
+$P$ and the diagram letters, we can get from $L_0$ to any translate
+of $L_0$ by concatenating translates of the segments and their
+reverses. For any lift of a JSJ edge, take its endpoint on the side
+away from $L_0$. The stabilizer of this vertex contains an element
+moving the edge, since the piece group is nonabelian and the edge
+group is abelian. This element takes $L_0$ to the opposite side of
+the edge. One of the segments in the concatenation must cross it.
+
+For each JSJ edge choose a tether whose walk crosses it, using
+a tether only once if it serves several edges. Each chosen tether is
+nonperipheral, since a peripheral letter gives a constant segment.
+For a single piece take any nonperipheral letter, which exists since
+$P$ alone cannot generate $G$. Thus we have
+\[
+                       1\le s\le\max(1,J-1)
+\]
+distinct anchors. Order and direct them, and put the cut at the
+initial foot of the first.
+
+Each time one of their segments passes through a lifted piece it
+makes a \emph{turn}, an ordered pair of distinct incident edges.
+The two edges can lie over the same boundary torus. On the boundary
+components of each piece downstairs draw a graph joining the two
+components of every turn in this piece. This graph is connected.
+Indeed, to reach any child edge, follow an anchor walk from the
+extra leaf until it first takes that edge. On the first visit to the
+piece it enters by the parent edge, with $T$ playing this role at
+the root. Each intervening excursion out of the piece returns by
+the very edge it took out, since the quotient is a tree. The turns
+therefore join the parent boundary to the prescribed child.
+
+\subsection{Turns in a composing space}
+
+The base of a composing space is a disk with $m\ge2$ holes. A
+symmetry can braid the holes while preserving every boundary
+component. To control this motion we use the paths between boundary
+circles given by the turns. The ends of each path are free to move
+on their respective circles. We retain the direction of each path.
+
+\begin{lemma}\label{lem:turns}
+An orientation-preserving homeomorphism of this base preserving
+each boundary component induces the trivial outer automorphism of
+its fundamental group if it preserves a family of relative path
+classes individually and their graph on the boundaries is connected.
+\end{lemma}
+
+\begin{proof}
+Choose paths to the boundary circles and directions giving free
+generators $x_1,\ldots,x_m$ with outer boundary $x_0=x_1\cdots x_m$.
+Put $X_i=\langle x_i\rangle$. A path from circle $i$ to circle $j$
+has class $X_i h X_j$ in the free group $F$, since the two endpoint
+motions contribute exactly the two boundary factors. Choose a
+representative $f$ of the induced outer automorphism fixing $x_0$, and
+write
+\[
+                  f(x_i)=w_i x_i w_i^{-1},\qquad w_0=1 .
+\]
+The $w_i$ describe the changes of paths to the boundary circles,
+up to right multiplication by $X_i$. Thus a fixed path class gives
+\begin{equation}\label{eq:turn}
+                  f(h)=w_i x_i^r h x_j^t w_j^{-1}
+                  \qquad(r,t\in\ZZ).
+\end{equation}
+Indeed the class read with the original paths is
+$X_i w_i^{-1} f(h) w_j X_j$.
+
+In $F_{\rm ab}$ put $e_i=[x_i]$, $c_i=[w_i]$, so that
+$e_0=\sum_{i=1}^m e_i$. As $f$ acts trivially here,
+\eqref{eq:turn} gives
+\[
+                     c_i-c_j\in\ZZ e_i+\ZZ e_j .
+\]
+There is also a symmetry between the coordinates of the $c_i$,
+\[
+                    c_i(j)=c_j(i)\qquad(1\le i<j\le m).
+\]
+In fact, reduce $f(x_0)=x_0$ modulo third commutators. The
+commutators are now central, giving $\prod_i[w_i,x_i]=1$.
+Map $x_i,x_j$ to $I+E_{12},I+E_{23}$ in the upper unitriangular
+integer matrices of size three, killing the other generators.
+The top right entry gives the claimed symmetry.
+
+Root a spanning tree of the graph at $0$. Along the path to $j$
+the differences above express $c_j$ modulo $\ZZ e_j$ as a multiple
+of $e_0$ plus a combination of the $e_i$ for strict nonroot
+ancestors $i$ of $j$. The coefficient of $e_0$ can be taken constant
+on each branch out of $0$, as only the first edge introduces it.
+Comparing coordinates across any two branches shows that this
+coefficient has a common value $a$. Conjugate $f$ by $x_0^{-a}$,
+retaining $w_0=1$. Only the ancestor coordinates can now occur
+off the diagonal. If $i$ is a strict nonroot ancestor of $j$, then
+$c_j(i)=c_i(j)=0$ as well. Adjust the $w_i$ on the right by powers
+of $x_i$ so that all $c_i$ vanish.
+
+For each tree edge, $e_i,e_j$ are independent, even at $0$ since
+$m\ge2$. Thus $r=t=0$ in \eqref{eq:turn} with these new choices.
+Multiplying the representatives $h$ along the tree path from $0$
+to $j$, taking inverses when needed, gives an element $h_j$ with
+\[
+                          f(h_j)=h_j w_j^{-1}.
+\]
+If all $w_i$ belong to the $k$th lower central subgroup of $F$,
+the generator formulas give the identity modulo the next subgroup.
+The equations for $h_j$ then put all $w_j$ in that next subgroup.
+Induction and residual nilpotence give $w_j=1$ for every $j$.
+
+To recall the last fact, expand $x_i$ as $1+Z_i$ in noncommuting
+formal power series. A commutator of elements equal to $1$ below
+degrees $a,b$ equals $1$ below degree $a+b$, by comparing the two
+products. Hence the intersection of the lower central subgroups
+expands to $1$. For a nonempty reduced syllable word
+$x_{i_1}^{a_1}\cdots x_{i_l}^{a_l}$ the coefficient of
+$Z_{i_1}\cdots Z_{i_l}$ is $\prod_j a_j\ne0$. Consecutive indices
+differ, so every syllable must contribute one letter. This proves
+faithfulness and finishes the proof.
+\end{proof}
+
+\subsection{Fixing the labels}
+
+\begin{lemma}\label{lem:anchorlabels}
+With the cut and the $s$ anchors chosen above, the number of
+different labels $Hx_eH$ among the generators of the diagram is at
+most
+\[
+         3+s+J!\,2^{J-1}\,2^{s+1}(s+1)!\,D_{s+1}.
+\]
+\end{lemma}
+
+\begin{proof}
+Restrict first to the subgroup of symmetries fixing the tree of
+pieces and acting with positive sign on every cutting torus. Its
+index is at most $J!\,2^{J-1}$. Consider such a symmetry preserving the ordered
+directed anchors. The cut gives a based automorphism $\alpha$ of
+$G$ fixing $P$ pointwise and preserving every anchor label. Use
+the induced $\alpha$-equivariant map of $\TT$ fixing $L_0$, after
+arranging preservation of the JSJ family by isotopy
+\cite[Theorem~1.9]{Hatcher}. Following the basepoint during the
+isotopy retains the based action. A fixed edge has its stabilizer
+fixed pointwise, by the sign condition and abelianity of the torus
+group.
+
+\topic{Two incident lifts.}
+Suppose a lifted piece has two distinct fixed incident edges.
+At a hyperbolic piece the action on its stabilizer is the identity.
+Indeed Mostow--Prasad rigidity \cite[Theorem~B]{Prasad} realizes
+the actual automorphism by an isometry upstairs, absorbing inner
+automorphisms by deck transformations. The two cusp points are
+distinct. An isometry centralizing the two independent parabolic
+translations at the first point acts by a translation there, and
+fixing the second point makes it the identity.
+
+At a Seifert piece the quotient by the central regular fiber is
+the base orbifold group. Distinct incident lifts give distinct
+cusps of the universal cover of the base, since the fiber belongs
+to every boundary group. In the finite-area hyperbolic metric on
+the base interior the cusp groups are full point stabilizers with
+pairwise trivial intersections. Thus upstairs two boundary groups
+intersect precisely in the fiber. In either geometry the boundary
+groups are self-normalizing, since a normalizer must preserve the
+corresponding cusp point.
+
+The map on a Seifert piece is isotopic to a fiber-preserving map
+by \cite[Theorem~3.1 and the paragraph following it]{JWW}, as
+in \I. The boundary is nonempty and the base has negative orbifold
+Euler characteristic, excluding the exceptions. The map preserves the fiber
+direction by the boundary signs, hence also the base orientation.
+For a cable space or torus knot exterior the base action is inner.
+Replacing boundary circles by punctures gives a sphere with three
+distinguished points, counting the cone points. Each is fixed, as
+the two cone orders in the torus knot case are distinct. The map is
+isotopic to the identity on the marked sphere, which gives the same
+outer action after imposing the cone relations.
+
+For a composing space we obtain the same conclusion once all the
+anchor segments are fixed pointwise. Each fixed turn gives a fixed
+relative path class on the base. Indeed an ordered pair of incident
+lifts up to simultaneous deck translation records a path between
+the two boundary tori up to motion of its ends. Projecting to the
+base removes the fiber, already in both boundary groups. Turns at
+different lifts of the piece can be read together since changing
+the model lift changes the automorphism only by an inner one. The
+connected graph above now permits application of Lemma~\ref{lem:turns}.
+
+Whenever the base action is inner, its conjugating element preserves
+both fixed cusps and so is trivial. The remaining automorphism of the
+piece group multiplies elements by fiber powers. Their exponents give
+a homomorphism to $\ZZ$ factoring through the base, since the central
+fiber is fixed. On each boundary, an element projecting to a cusp
+generator goes to a conjugate of itself by the positive sign condition.
+The conjugator projects to an element centralizing that generator,
+hence lies in the abelian boundary group upstairs. Thus the exponent
+vanishes on the boundary generators. It vanishes also on the cone
+generators by finite order in the base. These generate the genus-zero
+base group together, so the action on the piece group is trivial.
+
+\topic{Starting at the root.}
+For the first anchor $x$ we know only that
+$\alpha(x)=\mu^a x\mu^b$. Replace $\alpha(g)$ by
+$\mu^{-a}\alpha(g)\mu^a$ for every $g$, a change invisible on
+every $H$-double coset. The new tree
+map fixes $L_0$ and $xL_0$, hence the entire segment between them.
+In particular it fixes two incident edges at the root lift.
+By primeness the root is hyperbolic, a cable space or the entire
+torus knot exterior \cite[Theorem~4.18]{Budney}. The preceding argument
+therefore gives the identity on the root group already. It fixes
+every incident edge there, since each is determined by its stabilizer.
+
+No nonzero power of $\mu$ fixes a second incident edge besides the
+one at $L_0$. In the hyperbolic case the two stabilizers intersect
+trivially. In the Seifert cases their intersection is the fiber
+group and the fiber on $T$ is a parallel of the knot, of nonzero
+longitude degree. Now write the new image of any anchor $y$ as
+$\mu^u y\mu^v$. The second edge of $[L_0,yL_0]$ goes to its
+$\mu^u$-translate, forcing $u=0$. Applying this to $y^{-1}$ gives
+$v=0$. All anchor segments are consequently fixed pointwise.
+The piece arguments now apply at every visited vertex.
+
+\topic{Generating the group.}
+Let $D$ be the connected union of the anchor segments and $B$ the
+subgroup generated by its vertex stabilizers. Every vertex in $BD$
+has stabilizer contained in $B$. Two vertices there over the same
+quotient vertex are $B$-equivalent. Indeed the path between them
+lies in $BD$, since $D$ meets its translate by each generator.
+Its projection is a closed walk in a tree. At a backtrack a member
+of the middle vertex stabilizer carries the outgoing edge to the
+incoming one. Apply it to the rest of the path and cancel the two
+edges. Induction on length proves the equivalence.
+
+By coverage, every incident edge type occurs at some representative
+in $D$. Transport to any equivalent vertex and use transitivity of
+its stabilizer on incident edges of that type. Thus $BD$ contains
+every edge incident to each of its vertices and equals $\TT$.
+All translates of $L_0$ are now $B$-equivalent, and $P\le B$, so
+$B=G$. Our adjusted automorphism is the identity on $B$, proving
+that the original symmetry fixes all $H$-double cosets.
+
+Append one further admissible diagram tether to the anchors,
+directed as in the presentation. There are at most
+$2^{s+1}(s+1)!\,D_{s+1}$ ordered directed types, as the entries
+are distinct. Each type splits into at most $J!\,2^{J-1}$ types
+under the restricted symmetries. Within each resulting type the
+last label is constant by what we just proved. The anchors themselves
+add at most $s$ labels and the excluded tethers at most three
+by \eqref{eq:three}.
+\end{proof}
+
+\subsection{Counting presentations}
+
+\begin{proposition}\label{prop:alphabet}
+For integers $L,M\ge2$, the number of oriented prime knot types
+admitting a diagram as above with $J\le L$ and
+$D_{\max(2,L)}\le M$ is at most
+\[
+             \exp\left(\big(M\exp(O(L\log L))\big)^{O(1)}\right).
+\]
+The constants are absolute.
+\end{proposition}
+
+\begin{proof}
+Impose $\mu^3=1$ and call the resulting group $\Gamma$. Each
+$H$-double coset gives at most nine elements of $\Gamma$. Since
+$s+1\le\max(2,L)$, Lemma~\ref{lem:anchorlabels} bounds the number
+of distinct elements represented by diagram generators, even after
+adjoining $\mu,\lambda$, by
+\[
+                         A=M\exp(O(L\log L)).
+\]
+Keep one diagram generator for each value among the diagram
+letters. We may impose the equalities of the others with these
+representatives as redundant relations and eliminate them. Keep
+$\mu,\lambda$ separately. In each face relation the at most three
+diagram letters now alternate with torus words whose longitude
+exponents have absolute value at most three. Reduce their meridian
+exponents modulo three. All relators, including the peripheral
+commutator and $\mu^3$, have absolutely bounded length. On a
+numbered alphabet of at most $A$ letters there are $A^{O(1)}$
+possible such words. Discarding repeated relations and counting
+all subsets gives at most $\exp(A^{O(1)})$ presentations.
+
+To see how much of $K$ this group remembers, let $\Sigma$ be the
+threefold cyclic cover of $S^3$ branched over $K$. Then
+\[
+                 \Gamma_{\rm ab}=\ZZ/3,\qquad
+                 \Gamma'=\pi_1(\Sigma).
+\]
+Indeed $G_{\rm ab}$ is infinite cyclic generated by the meridian.
+The kernel of reduction modulo three gives the cyclic cover of the
+exterior. Filling its boundary kills the lift of $\mu^3$, whose
+normal closure in the kernel equals its normal closure in $G$
+since $1,\mu,\mu^2$ are coset representatives. Conjugation by
+$\mu$ on this kernel descends to the deck action up to inner
+automorphism.
+
+The closed orientable manifold $\Sigma$ is irreducible by primeness of
+$K$ \cite[proof of Lemma~1(a), p.~4]{BP}. Its fundamental group
+determines its homeomorphism type by \cite[Theorem~2.2(1)]{AFW}
+once we handle lens spaces. Suppose $\Gamma'$ is finite cyclic of
+order $n>1$. On $H_1(\Sigma)=\Gamma'$ the deck generator acts by a unit
+$u$ modulo $n$. It preserves the nonsingular linking pairing by
+orientation preservation. A generator pairs with itself to a
+fraction of denominator $n$ in lowest terms, so $u^2=1$ modulo
+$n$. Also $u^3=1$, whence $u=1$. Thus $\Gamma'$ is central, making
+$\Gamma$ abelian since its quotient by $\Gamma'$ is cyclic. This
+contradicts $n>1$. The trivial fundamental group determines $S^3$
+by the Poincar\'e theorem.
+
+Finally Boileau and Paoluzzi \cite[Theorem~1(ii)]{BP} give at most
+two inequivalent prime knots with a given threefold cyclic branched
+cover. Their equivalence allows any homeomorphism of the sphere.
+Allowing for the orientations of the sphere and of the knot gives
+at most eight of our types per group. This proves the bound.
+\end{proof}

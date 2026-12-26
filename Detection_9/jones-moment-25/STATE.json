@@ -1,0 +1,77 @@
+{
+  "round": 25,
+  "target": "target.md",
+  "baseline": "Jones-Vassiliev-Polynomial 9886e08473f894aaa4a4941c458e15037a510631 and matching I–VI manifests. Work local to the prototype.",
+  "status": "Growth and strict exponential rarity by minimum crossing number extended to all oriented knot types in the draft. Universal detection and finiteness of prime exceptions remain open.",
+  "manuscript": "all-knots.tex",
+  "paper": "all-knots.pdf",
+  "selection": {
+    "record": "selection.md",
+    "closest_attempt": "Note 3, IV Theorem 4, V Theorems 1–2, VI Theorem 1",
+    "obstruction": "A minimal diagram can hide a connected sum. Separate drawings cost too much. Splitting a system of marked arcs loses the ordering of their feet.",
+    "new_input": "Four rows of tethers around projection patches confine cuts. A letter with large simplicial volume in the threefold branched cover allows recovery of a single prime group from partial relations. Active tethers stay together. Actual marker counts add under sum.",
+    "test": "A strict pointwise exponential gap among all types including arbitrary multiplicities of hidden factors. Retain full growth in logarithmic Taylor sections.",
+    "decision": "Integrate the all-type results in VII. Neither an identity-preserving new operation nor an exclusion of individual units is asserted."
+  },
+  "checked": [
+    {
+      "id": "VII-G",
+      "claim": "Theorem 1. The all-type rate exists. Allowing o(N) summands gives exactly the prime rate. A strict difference implies a linear multiplicity of a bounded prime for almost all types.",
+      "evidence": [
+        "composite.md",
+        "frame-audit.md",
+        "row-audit.md",
+        "referee.md"
+      ]
+    },
+    {
+      "id": "VII-Q",
+      "claim": "Lemmas 8 and 9, Proposition 10. The projected presentation recovers the necessary prime group. The small-weight exponent is independent of the residual threshold.",
+      "evidence": [
+        "shield.md",
+        "reduction.md",
+        "volume-audit.md",
+        "project-audit.md",
+        "referee.md"
+      ]
+    },
+    {
+      "id": "VII-P",
+      "claim": "Lemma 11, Theorems 12, 3 and 2. Linear disjoint marker count outside an exponentially small fraction, strict gap for low ideal order and low coefficient norm, hence for Jones units.",
+      "evidence": [
+        "pack-audit.md",
+        "additive-audit.md",
+        "referee.md"
+      ]
+    },
+    {
+      "id": "VII-T",
+      "claim": "Theorem 4. Every degree in a logarithmically growing interval is realized at full rate as first Taylor disagreement. The exponential gap remains among long initial matches.",
+      "evidence": [
+        "referee.md",
+        "../jones-moment-24/jones-jets.tex"
+      ]
+    }
+  ],
+  "progress": {
+    "objects": "The fixed Note 14 comparison remains unchanged. No new exclusion of a single hypothetical unit.",
+    "attainable_values": "Taylor degrees from two through a fixed positive multiple of log N are realized with full all-type exponential rate. No additional excluded value for units.",
+    "asymptotics": "All nontrivial oriented types, including composites, at actual minimum crossing cost. The full growth limit and strict rate gap persist under the fixed tests of IV and the proportion bound persists within the stated Taylor matches."
+  },
+  "assignments": [
+    "The explorations unit.md and structure.md remain local unreviewed proposals outside the distribution proof and archive.",
+    "The frames section was drafted separately and embedded with a diagram in all-knots.tex. The integrated paper governs, including the corrected decoder and d≥2 for branched cover disks.",
+    "Finite checks are in check.py and check.txt. They do not verify the topological arguments."
+  ],
+  "obstructions": [
+    "One prime exception gives at least linear growth by connected sum. Any finite positive number gives polynomial growth. Even superpolynomial growth with small exponential rate is compatible with the upper bound.",
+    "The markers preserve specified evaluations, force a finite-field zero and cannot give new exact units.",
+    "The unrestricted all-type and prime rates have not been shown equal. Cancellation in the recovery does not separate prime diagrams with a joint cost bound."
+  ],
+  "pending_reviews": [],
+  "remaining_limits": "Model reviews conditional on prior inputs. No external peer review, formal verification, priority claim or publication.",
+  "next_action": "To test detection require a new absolute estimate on the exact numerator. An upper bound o(N) even along a subsequence would suffice. To test finiteness seek polynomial growth on a subsequence. A stricter exponential gap by itself leaves either possibility open.",
+  "stop_reason": "The extension to all knot types at actual minimum crossing number with a strict gap, also among long Taylor matches, meets the renewed distribution breakthrough objective.",
+  "source_sha256": "7f089d9453b404202a634f95e6b5cdf82c6dfb7767af89a26370fea6b509bd1c",
+  "pdf_sha256": "04b46d6c74344241902a787e3ecfeabc6f30cd82879f71cc81485f2f83a07329"
+}

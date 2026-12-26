@@ -1,0 +1,70 @@
+{
+  "target": "target.md",
+  "round": 13,
+  "baseline": "9886e08473f894aaa4a4941c458e15037a510631",
+  "inputs": "Adjacent archive at the stated revision plus local Notes 08–12. No Git changes.",
+  "status": "Reviewed local draft. Detection and finiteness of nontrivial prime units remain open.",
+  "manuscript": "levels.tex",
+  "paper": "levels.pdf",
+  "verification": "verification.txt",
+  "checked": [
+    {
+      "id": "M13-1",
+      "claim": "Theorem 1. One large enough prime order tests equality against a bounded target independently of the number of factors of bounded degree. A choice of D+1 smaller orders also works. For connected sums with both sides unbounded there is an exponential prime threshold in the summand crossing bound.",
+      "reviews": [
+        "levelaudit.md",
+        "finalproof.md",
+        "checkgeom.md"
+      ]
+    },
+    {
+      "id": "M13-2",
+      "claim": "Theorem 7 and Proposition 8. Local irreducible exclusions, logarithmic asymptotics, obstruction by actual knot polynomials and exact criterion under stated normalizations.",
+      "reviews": [
+        "localreview.md",
+        "finalproof.md"
+      ]
+    },
+    {
+      "id": "M13-3",
+      "claim": "Theorem 9, Corollaries 10 and 11. Arbitrary disk surgeries, ideal criterion and a restriction on common summands allowing different complements.",
+      "reviews": [
+        "levelaudit.md",
+        "finalproof.md",
+        "checkgeom.md"
+      ]
+    },
+    {
+      "id": "M13-4",
+      "claim": "Theorem 12 and Corollary 13. Mixed disks, conditional crossing descent and two prime witnesses.",
+      "reviews": [
+        "redcheck.md",
+        "finalmixed.md"
+      ]
+    }
+  ],
+  "progress": {
+    "objects": "Strictly fewer objects in the frozen C2 plus Note 05 comparison after imposing the mixed-disk covering and crossing-number restriction. J10, J20 separate. J20 also passes T.",
+    "attainable_values": "No proved change for minimum crossing number, Khovanov rank or cover rank of units.",
+    "asymptotics": "Asymptotics of least local factor test order improved and proved for the normalized polynomial problem. No improved count of all units or prime exceptions.",
+    "hypothesis": "The disk tests use unity. Only specific root values are needed at each specified order. Additional arbitrary algebraic factors are allowed under Theorem 7."
+  },
+  "obstructions": [
+    "A polynomial which equals one identically passes every evaluation, whether or not the knot is trivial.",
+    "No argument forces a cheaper nontrivial common summand from arbitrary units, or a mixed disk with the required decrease."
+  ],
+  "working_notes": {
+    "levels.md": "Preliminary calculations. Consult the final paper for the corrected endpoint wording, resultant argument and strengthened prime list.",
+    "reductions.md": "Preliminary proposal. Use 3275 for mass as in redcheck.md and the paper.",
+    "mixed.inc": "Before final edits. The entire manuscript is now self-contained in levels.tex.",
+    "localreview.md": "Only the local assertions reproduced in the manuscript were integrated. The additional family-specific arguments are exploratory.",
+    "strategy13.md": "Strategic reassessment and other candidates.",
+    "chains.md": "Parked, not independently checked or used.",
+    "explore.md": "Parked, not independently checked or used."
+  },
+  "pending_reviews": [
+    "Only if resumed, independently reconstruct chains.md and explore.md and any auxiliary claims outside the paper."
+  ],
+  "next_action": "Test geometric extraction of a strictly cheaper nontrivial summand at a minimum counterexample. Allow complements to vary as on page 23. Test topological obstacles independently from the arithmetic restrictions.",
+  "stop_reason": "The uniform theorem on unbounded products, precise local-factor criterion and strict geometric exclusion meet the requested breakthrough milestone. No solution of Jones detection is claimed."
+}

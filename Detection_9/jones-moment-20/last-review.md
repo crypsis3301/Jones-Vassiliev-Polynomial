@@ -1,0 +1,27 @@
+# Independent review of the counting and arithmetic
+
+I read [the manuscript](jones-all-genera.tex) at SHA-256 prefix
+`9f7210612c4c` and checked its use of [the companion paper](../prime-jones-distribution/prime-jones-distribution.tex)
+at `d2c75831e19b`. I worked from the two manuscripts without opening prior notes or reviews. After my initial findings were sent, the live agent list showed a one-line summary of another assignment.
+
+**Verdict.** I found no failed inference in §§6–8. The title, abstract and opening claims are justified in their stated Cesàro sense, assuming the geometric estimates in §§2–5. I checked the quantitative dependence on those estimates. This review takes the geometric classification theorems used in the two manuscripts as inputs.
+
+**Clarification in §8.** At the end of the row calculation I would write “The reduction in I, §5.5 therefore preserves the normalized evaluations of the closed knot at the old tests other than complex \(-1\). For that test the determinant-one argument in I, §6.2 gives value one.” A curl in the reduced row can change the relative bracket by a unit. The old-test comparison needs the writhe normalization.
+
+## Insertion and recovery
+
+I, Proposition 8 has two extra hypotheses. In I, §6.1 a sphere meeting the knot twice bounds a trivial one-string ball on some side. A removed ball on that side would place its tether entirely inside the trivial ball. Admissibility rules this out directly. The cover, homology, gluing and minimality arguments of I, §§6.1–6.3 then apply. They use the individual seam kernels and the choice between two distinct slopes at each boundary. These data can come from different pairs of markers at different sites. The input's nonzero auxiliary value is used in I, §6.4 only to select the pieces to remove. Once given a subset, the meridian and affine extension argument gives a simultaneous equivalence preserving the tethers and the orientation from the exterior strands.
+
+The pairing of the two matchings has determinant up to sign \(d^2-1\), so zero in both coordinates survives re-marking. The monic lift produces a free algebra over \(\mathbb Z/m^r\) whose residue is the specified extension field. The derivative \(4A^3\) is invertible, hence the chosen residue root lifts to the required precision. Each disjoint ball contributes a factor of \(m\) to every term of the simultaneous expansion. The normalization is a unit, and constants inject into the algebra. Even if two terminal pieces share a pillow, collars give disjoint smaller balls with unchanged pair types. Thus the restored knot with valuation below \(h\) has at most \(h-1\) old qualifying balls. Counting \(k\)-subsets gives exactly the proposed upper bound \(\binom{k+h-1}{k}\). This proof applies verbatim to the rational arguments in §7.
+
+## Growth and the rate
+
+The two choices of \(p\) in I, §5.5 can share \(q,m'\) and both exceed \(q\). The largest finite element order in the quotient of the cover group by its center then distinguishes them, even after the slope choice. The seed from I, Lemma 9 has value one, so recognition in I, §6.4 is exact. Parallel copies have \(k\) consecutive feet on the first strand. The recovered oriented cyclic order permits at most \(2k\) starting positions, including the case of repeated colors. The bound \(2^k/(2k)\) gives exponential growth at all large budgets by taking the floor. Adjoining the prescribed auxiliary field argument yields the claimed lower bound on \(B_N(m,1;t_0)\).
+
+The disjoint-interval argument is uniform in \(R>e^\beta\), including when \(R\) depends on \(X\). The weights give the series \((1-1/(2h))^{-h}-1\le1\) by Bernoulli, with equality when \(h=1\). From \(J\le\exp(a(1+D_4))\) and the presentation count with \(D_L\le\exp(L^2)\) one gets \(\log\#E_M\le\exp(O(L^2))\) when nonempty. With the proposed choice of \(M\) this is \(X^{o(1)}\), smaller than the logarithm of the exponential lower bound for \(N\ge\sqrt X\). Outside \(E_M\) either \(Mz^4\) or \(e^{L^2}z^L\) bounds the weight from below. Both dominate \(M^{1-4(\delta+\eta)}\) for the indicated \(\eta\). The exceptional budgets cost \(O(1/\log M)\), giving the stated fourth iterated logarithm. The proof claims neither the endpoint \(\delta=1/4\) nor pointwise convergence.
+
+## Rational arguments
+
+For \(|a|>b\) the sign of \(G\) is the sign of \(a\). Modulo \(q>|a|+b\), Fermat gives \(F\equiv a(a-b)\), hence \(|G|\equiv|a|\) even for negative \(a\). This residue is neither zero nor one. Reduction of \(F\) excludes factors of \(abQ\), and \(G\equiv qb^q\bmod(a-b)\) excludes every factor of \(a-b\). A prime factor \(m\not\equiv1\bmod q\) exists and satisfies \(q\nmid m-1\). The equation for \(y\) excludes old primes since they would give \(y^{-q}=y^{-1}\) and force \(y=1\). All units of \(\mathbb F_2\) and \(\mathbb F_3\) give \(d^2\in\{0,1\}\), already excluded. Thus the twist congruence is soluble and the two vanishing channels in I, §5.3 apply. Mirroring respects the population after inverting the tests. Nonvanishing also follows directly by reducing at a prime divisor of one of \(|a\pm b|>1\).
+
+As a separate arithmetic check I tested all 78 triples with \(1\le b<|a|\le8\), \(\gcd(a,b)=1\), and \(q\in\{3,5,7,11,13\}\) exceeding \(|a|+b\). Trial division of \(|G|\) always supplied an eligible factor. For every such factor I checked the two exclusions for \(d^2\), the equation for \(y^{-q}\), and \(\gcd(q,m-1)=1\).

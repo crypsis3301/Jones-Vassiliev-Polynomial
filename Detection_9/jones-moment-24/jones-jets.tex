@@ -1,0 +1,1044 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=28mm,right=28mm,top=27mm,bottom=27mm,headheight=15pt,headsep=8mm,footskip=12mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathpazo,microtype,etoolbox}
+\usepackage{xcolor,tikz,booktabs,enumitem,fancyhdr,titlesec,caption}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage[unicode,bookmarksnumbered]{hyperref}
+\definecolor{navy}{HTML}{142D43}
+\definecolor{teal}{HTML}{006963}
+\definecolor{ochre}{HTML}{A44516}
+\definecolor{grayblue}{HTML}{4F6472}
+\definecolor{pale}{HTML}{EDF5F4}
+\hypersetup{pdftitle={Prime knots with prescribed Jones coefficients},
+ pdfsubject={Full exponential growth at logarithmic order},
+ colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\YY}{\mathcal Y}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\rot}{\operatorname{rot}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv\kern.1em#1}}
+\newtheoremstyle{result}{8pt}{6pt}{\itshape}{}{\bfseries\color{navy}}{.}{.5em}{}
+\theoremstyle{result}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\newcommand{\topic}[1]{\par\medskip\noindent\textbf{\color{navy}#1}\quad}
+\titleformat{\section}{\Large\bfseries\color{navy}}{\textcolor{teal}{\thesection}}{.65em}{}
+\titleformat{\subsection}{\large\bfseries\color{navy}}{\thesubsection}{.55em}{}
+\titlespacing*{\section}{0pt}{16pt plus 3pt minus 2pt}{7pt}
+\titlespacing*{\subsection}{0pt}{13pt plus 2pt minus 2pt}{5pt}
+\captionsetup{font=small,labelfont={bf,color=teal},labelsep=period,margin=2mm}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape\color{grayblue}Prescribed Jones coefficients}
+\fancyhead[R]{\small\color{grayblue}\nouppercase{\leftmark}}
+\renewcommand{\sectionmark}[1]{\markboth{\thesection\quad #1}{}}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{.25pt}
+\setlength{\emergencystretch}{1.9em}
+\setlist{leftmargin=1.9em,topsep=4pt,itemsep=2pt,parsep=1pt}
+\AtBeginEnvironment{thebibliography}{\par\medskip\small\raggedright}
+\linespread{1.09}
+\raggedbottom
+\clubpenalty=8000
+\widowpenalty=8000
+\displaywidowpenalty=6000
+\newcommand{\I}{\textup{I}}
+\newcommand{\II}{\textup{II}}
+\newcommand{\TT}{\mathcal T}
+\newcommand{\mm}{\mathfrak m}
+\newcommand{\PSL}{\mathrm{PSL}}
+\newcommand{\PGL}{\mathrm{PGL}}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\pr}{\mathbb P}
+\newcommand{\laur}{\ZZ[t^{\pm1}]}
+\newcommand{\dbl}{\backslash}
+\newcommand{\III}{\textup{III}}
+\newcommand{\AAc}{\mathcal A}
+\newcommand{\sspan}{\operatorname{span}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\IV}{\textup{IV}}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\diag}{\mathcal D_K}
+\newcommand{\val}{\nu_{\mm}}
+\newcommand{\Ve}{\textup{V}}
+\newcommand{\jj}{\ell}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\TL}{\mathrm{TL}}
+\newcommand{\Nrm}{\mathcal H}
+\newcommand{\sgn}{\operatorname{sgn}}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\color{navy}\fontsize{22}{26}\selectfont\bfseries
+Prime knots with prescribed\\
+Jones coefficients\par}
+\vspace{2mm}
+{\color{grayblue}\small Research draft \enspace $\cdot$ \enspace Prime knot distribution VI}
+\end{center}
+\begin{abstract}
+Through minimum crossing number $N$, how many prime knots first
+differ from the unknot in degree $d$ of the Taylor expansion of the
+Jones polynomial at one? For every $2\le d\le c\log N$ we obtain
+the full exponential growth rate of prime knots, uniformly in $d$.
+The same holds within the primes of determinant one, even after
+any fixed finite list of the evaluations specified below. In each case
+a single polynomial shared by one mutation class suffices. We can
+replace the unknot by any target of sublinear crossing number
+satisfying the same tests.
+The construction uses a closing tangle whose error gains one order
+per layer, and five-strand braids correcting successive coefficients
+at a total cost exponential in the order and sublinear in the
+crossing budget. For any knot through $N$, agreement with the
+unknot through degree $\lfloor0.968N+2\rfloor$ forces $V_K=1$.
+\end{abstract}
+
+\section{The first disagreement}\label{sec:first}
+Write the normalized Jones polynomial at $t=1$ as
+\[
+                V_K(1+s)=1+a_2(K)s^2+a_3(K)s^3+\cdots .
+\]
+The coefficients are integers, also when negative Laurent powers
+occur. The linear term vanishes for every knot. If the first
+$d-1$ coefficients agree with the unknot and $a_d(K)\ne0$, then
+we know both how long the agreement lasts and that $K$ is detected.
+How many prime knots can have exactly this behavior?
+
+Throughout, count oriented nontrivial prime knot types in the
+oriented three-sphere, once each. Use minimum crossing number $c(K)$.
+Fix one population $\AAc$.
+\begin{itemize}
+\item Take all prime knots.
+\item Or require $\det K=|V_K(-1)|=1$ and $V_K(x)=1$ at each
+member of a fixed finite list $S$ of complex roots of unity or
+units of finite commutative rings with identity. The empty list
+here imposes just the determinant.
+\end{itemize}
+Let $A_N$ count members with $c(K)\le N$. We use the growth
+theorem of \IV~\cite[Theorem~1]{IV},
+\begin{equation}\label{eq:growth}
+      1<\lambda=\lim_{N\to\infty}A_N^{1/N}
+              =\sup_{m\ge1} A_m^{1/m}<\infty .
+\end{equation}
+Use the same tests on target knots, allowing composites and the
+unknot. In the first population all targets are allowed.
+
+\begin{theorem}\label{thm:rates}
+There is $\gamma>0$ depending only on the population. For
+$2\le d\le\gamma\log N$ and a target $P$ with $c(P)=o(N)$
+satisfying the same tests (including determinant one when imposed),
+the number of $J\in\AAc$ through $N$ such that
+\begin{equation}\label{eq:contact}
+                   \ord_{t=1}(V_J-V_P)=d
+\end{equation}
+is $\lambda^{N-o(N)}$. The estimate holds uniformly over the stated
+degrees and over $c(P)\le h(N)$ for each $h(N)=o(N)$. It still
+holds for the largest collection with a single Jones polynomial,
+one common minimum crossing number and one Conway mutation class
+after forgetting knot orientation. The common data may depend on
+$N,d,P$.
+\end{theorem}
+
+For example, take $P$ to be the unknot and $d=\lfloor\gamma\log N\rfloor$.
+Even the exact equalities $a_2=\cdots=a_{d-1}=0$ leave the full
+exponential rate. They can hold among knots for which the sum of
+the absolute Jones coefficients is exponentially large.
+
+\begin{corollary}\label{cor:gap}
+Through $N$ let $B_N$ count the primes in $\AAc$ agreeing with
+the unknot through Taylor degree $\lfloor\gamma\log N\rfloor-1$.
+There are $a,b>0$ such that, for all sufficiently large $N$,
+\[
+  \frac{\#\{J\text{ counted by }B_N:\|V_J\|_1<e^{aN}\}}{B_N}
+              \le e^{-bN},
+  \qquad \|V\|_1=\sum_i |[t^i]V|.
+\]
+In particular this bounds the proportion with $V_J=1$.
+\end{corollary}
+\begin{proof}
+By the theorem $B_N=\lambda^{N-o(N)}$.
+Paper \Ve~\cite[Theorem~1]{V} bounds the numerator even without
+the Taylor conditions by $A_N e^{-b_0 N}$ for suitable $a,b_0>0$.
+Use \eqref{eq:growth} and take $b=b_0/2$.
+\end{proof}
+
+These statements concern the Taylor coefficients of the ordinary
+Jones polynomial. Simultaneous agreement of all finite type
+invariants up to a given degree is a different question. For
+constructions in that setting see Stoimenow~\cite{Sto}. The rate
+in \eqref{eq:growth} concerns a cumulative count. Neither the
+fraction passing the Taylor tests nor the rate at each exact
+crossing level is determined here.
+
+\topic{The construction.}
+Choose many small primes and form a long ordered word. With ordinary
+connected sum almost all the order information disappears. We use
+the construction of \IV\ which closes the word to a prime while
+retaining its order. There are two difficulties.
+\begin{enumerate}
+\item The closing tangle changes the coefficients. In Section~\ref{sec:close}
+we make this change, through any desired degree, identical to
+multiplication by the polynomial of a single known knot.
+\item The word can have a sum of second coefficients of size $N$.
+Repeating knots with opposite second coefficient could use a
+positive fraction of the budget. Instead we realize contributions
+of both signs proportional to $n^2$ at cost $O(n)$. In degree $j$
+we do the same with $n^j$, without disturbing lower degrees.
+\end{enumerate}
+The latter operations have to work integrally. To see why the cost
+matters, suppose the step size in degree $j$ grows like $D^j$.
+Repeating the initial word by the product of the first $d$ step
+sizes would use $\exp(O(d^2))$ copies. We will need only
+$\exp(O(d))$. The reason is a divisibility property of the higher
+coefficients of the very braids we use to correct a lower one.
+
+\section{A closing tangle for a prescribed order}\label{sec:close}
+For the unrestricted population take $S=\varnothing$ in the
+constructions below, without imposing determinant one on the
+input primes. Call a knot \emph{auxiliary} if it has determinant
+one and passes $S$. This includes the unknot and allows composites.
+
+\begin{lemma}\label{lem:close}
+For each $k\ge1$ there is an auxiliary knot $L_k$ with
+$c(L_k)\le C+4k$. Given any ordered word of at least three
+oriented nontrivial prime knots $K_i$, put $K=\#_i K_i$.
+One can produce an oriented nontrivial prime $J$ with
+\begin{align}
+ c(J)&\le C+4k+\sum_i c(K_i),\qquad \det J=\prod_i\det K_i ,
+     \label{eq:cost}\\
+ V_J&\equiv V_{L_k}\prod_i V_{K_i}\pmod{(t-1)^{k+1}} .
+     \label{eq:jet}
+\end{align}
+If $\det K=1$, then $V_J(x)=V_K(x)$ at all $x\in S$.
+For fixed $k$ an output $J$ has at most $2c(J)$ input words.
+Here $C$ depends only on $S$.
+\end{lemma}
+
+\subsection{What to insert}
+Use one letter of \IV~\cite[\S2]{IV} per oriented prime. In a
+minimum diagram cut out two crossingless caps connected by a
+nonperipheral arc. That is, the arc truncated at the boundary
+of the knot exterior cannot be homotoped into that boundary
+with its ends free there. The existence of such sites and the
+following facts are the open row and reading results of \IV.
+\begin{itemize}
+\item Place the remaining two-string boxes in order side by side,
+turning them about their horizontal axes as necessary for the
+orientations. Closing the row with two caps gives $K$. Keeping
+the connecting arc as well recovers the ordered word up to at
+most two readings.
+\item The double branched cover of the open row is irreducible
+with incompressible torus boundary. Its order-two orbifold is
+irreducible. These assertions hold also for unrestricted primes.
+\end{itemize}
+We will recover the arc by recognizing the tangle replacing the caps.
+
+Use the bracket variable $A$, $t=A^{-4}$, and loop value
+$\delta=-A^2-A^{-2}$. In the horizontal product let $I$ denote
+two through strands and $e$ two caps, so $e^2=\delta e$.
+Let $R$ denote a quarter turn and $[i]$ an integral twist,
+$[1]=AI+A^{-1}e$. Use one fixed horizontal marker $H$ from
+\III~\cite[Proposition~9 and \S6.1]{III}, with $S$ as old tests
+and one eligible extra field. Such a field exists for every $S$.
+Its two relative coefficients vanish at the extra argument, and
+its pairing and boundary homology kernel are those of $I$.
+Inserting $H$ in place of $I$ preserves the old evaluations
+apart from the separately treated complex argument $-1$.
+
+Write $U_2(T)=R(T)+[2]$, with $+$ denoting horizontal
+concatenation. Set
+\[
+ B=R([-2]),\qquad F(T)=U_2(T+B),\qquad H_j=F^j(H).
+\]
+The box $B$ is rational of fraction $1/2$. Its left cap joins
+the two strings coming from $T$ and its right cap gives the
+other string. The turn and two twists restore the pairing $I$,
+with no closed strand. In $F(I)$ the opposite twists cancel.
+Use $R(H_k)$ to replace the caps, optionally adding $[2]$ on
+the right afterwards. With $I$ in place of $H$, that last twist
+on $e$ gives just curls. Consequently the prescribed evaluations
+are preserved in both versions. Define $L_k$ by using the
+untwisted version on the empty horizontal row $I$.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,
+ box/.style={draw=navy,rounded corners=1.5pt,fill=pale,minimum height=1.02cm,minimum width=1.28cm,font=\small},
+ strand/.style={line width=1.1pt,teal,line cap=round}]
+ \node[box] at (0,0) {$H_j$};
+ \foreach \s in {-1,1}{
+ \draw[strand] (-1,.28*\s)--(-.64,.28*\s);
+ \draw[strand] (.64,.28*\s)--(1.02,.28*\s);
+ }
+ \draw[navy,rounded corners] (1.02,-.51) rectangle (2.25,.51);
+ \draw[strand] (1.02,.28)..controls (1.7,.28) and (1.7,-.28)..(1.02,-.28);
+ \draw[strand] (2.25,.28)..controls (1.57,.28) and (1.57,-.28)..(2.25,-.28);
+ \draw[strand] (2.25,.28)--(2.6,.28) (2.25,-.28)--(2.6,-.28);
+ \node[below,font=\small] at (1.63,-.53) {$B$};
+ \draw[->,navy,thick] (2.92,0)--node[above,font=\small] {turn, add $[2]$} (5.58,0);
+ \node[box] at (6.8,0) {$H_{j+1}$};
+ \foreach \s in {-1,1}{
+ \draw[strand] (5.86,.28*\s)--(6.16,.28*\s) (7.44,.28*\s)--(7.74,.28*\s);
+ }
+ \draw[->,ochre,thick] (8.05,0)--(8.99,0);
+ \node[text=ochre,align=center,font=\small] at (10.15,0) {one more\\order};
+\end{tikzpicture}
+\caption{The pairing in one layer. The drawing of $B$ indicates
+only which ends join. Its two crossings are essential to the
+calculation. Trace the two right ends of $H_j$ into the left cap.
+At $t=1$ this operation sends both basis diagrams to multiples
+of the same diagram after the turn and twists.}
+\label{fig:layer}
+\end{figure}
+
+\topic{The error term.}
+The bracket calculation is linear, with
+\[
+ B=(1-A^4)I+A^{-2}e,\quad [2]=A^2 I+(1-t)e,\quad
+ F(I)=I,\quad F(e)=-(t+t^{-1})[2].
+\]
+Indeed $eB=(1-A^4+A^{-2}\delta)e$ and the turn sends $e$ to
+$I$. If $H_j=\alpha_j I+\beta_j e$, it follows that
+\begin{equation}\label{eq:rec}
+         \beta_k=\big((t+t^{-1})(t-1)\big)^k\beta_0 .
+\end{equation}
+At $A=1$, closing $H$ against $e$ and $I$ gives unnormalized
+values $(1,-2)$ up to a common sign. The closures have one and
+two components, and the writhe signs have the same parity.
+Solving for the two coefficients using $\delta=-2$ gives
+$\beta_0(1)=0$. Thus the unwanted term has order at least $k+1$.
+
+After rotation, the surviving term is $\alpha_k e$. The optional
+twist on that term introduces a power of $-A^3$ because it gives
+curls. Apply the bracket functional of the row and normalize
+by writhe. Doing the same on the empty row to eliminate $\alpha_k$
+gives
+\[
+ V_J=(-A^3)^w V_{L_k}V_K+O((A-1)^{k+1})
+\]
+for some integer $w$. Evaluation at one forces the sign to be
+positive and differentiation there gives $3w=0$, since
+$k\ge1$ and every knot has $V'(1)=0$. The parameter $t-1$
+has a simple zero at $A=1$. Monic division after clearing negative
+powers therefore gives \eqref{eq:jet} over the integers.
+
+\subsection{Why the order can still be read}
+We give the changes needed to the marked closure proof of
+\IV~\cite[\S2.3]{IV}. A layer has double cover obtained from
+the product of a pair of pants with a circle by filling one inner
+torus with the rational box $1/2$, as in the reflected product
+model of \I~\cite[\S5.3]{I}. In section and fiber coordinates
+$x_0=x_1+x_2,f$ a slope $(a,b)$ represents $b x_i+a f$.
+The old cover has first homology infinite cyclic generated from
+the boundary, with kernel $I=(0,1)$, initially by the choice
+of $H$. On attachment its generator can be eliminated and we
+impose $x_1=0$. The other relation is $2x_2+f=0$. Thus $x_0=x_2$
+generates infinite cyclic homology and the new kernel is $(1,2)$.
+The map $U_2$ sends $(a,b)$ to $(2a-b,a)$, restoring kernel $I$
+and carrying the outer fiber $(1,0)$ to $(2,1)$.
+
+After the final turn the kernel is $e=(1,0)$ and the fiber is
+$(-1,2)$. The optional twist fixes $e$ and changes this fiber
+to $(3,2)$. By Mayer--Vietoris the new filling has exactly
+the first homology of the ordinary cap filling. This proves
+the determinant assertion, including $\det L_k=1$. Since
+$V(-1)\equiv1\bmod 4$ for knots \cite[\S6.2]{I}, determinant one
+also gives the required complex value at $-1$.
+
+Each layer between its two boundaries is Seifert over an annulus
+with one cone point of order two. The innermost piece covers a
+disk with two coprime cone orders at least three. The involutions
+preserve the fibrations. These bases have negative orbifold
+Euler characteristic, giving irreducibility and boundary injection
+by the finite surface cover argument of \IV~\cite[\S2.2]{IV}.
+Gluing to the open row preserves irreducibility and injection.
+The torus subgroup excludes the unknot and irreducibility of the
+cover excludes a nontrivial connected sum, as in \IV.
+
+To a minimal toric splitting of the row orbifold add all the
+seams from the innermost marker out to the row. These are pillows,
+spheres with four points of order two. Their lifts are injective
+tori and injection downstairs follows by the covering character.
+There is no product between cuts. The old cuts were essential
+and nonparallel, the innermost piece has only one boundary and
+each layer has nonabelian cover group. Thus the cuts are
+essential and nonparallel by the criteria in \IV~\cite[\S2.3]{IV}.
+
+On its inner boundary each layer has fiber $e$, at distance one
+from the old kernel $I$. The neighboring fiber has distance two
+for a previous layer and the product of the two cone orders for
+the original marker. At the last seam choose one of our two
+outer slopes missing the row's adjacent fiber if that piece
+upstairs is Seifert. The argument of \IV~\cite[\S2.3]{IV}
+applies unchanged to this end of the open row. In particular the
+adjacent lifted piece cannot be a solid torus or a product, and
+a Seifert fibration there has a unique fiber slope from the
+center of its group. For our layers the same uniqueness follows
+from the centerless base groups.
+
+For clarity, omitting a seam in a smaller splitting would leave
+it essential in the enlarged piece, which would have to be
+Seifert. Lift this fibration, cut first at the seam and then at
+the other omitted lifted tori. Each separates, since the closed
+cover has zero first homology modulo two by odd determinant.
+A horizontal torus would have nonzero algebraic intersection
+with a fiber. Thus one can cut vertically, using a collar for a
+boundary-parallel torus, by the vertical or horizontal torus
+criterion \cite[Proposition~2.16]{BMP}. The induced fiber slopes
+would agree, contrary to the choices above. With all seams kept,
+old minimality suffices. Hence we may use uniqueness of the
+minimal toric splitting just as in \IV.
+
+From a proposed terminal $H$ piece there is only one path
+outward through $k$ consecutive two-boundary layers in a valid
+reading. This identifies the entire replacement ball. Its
+homology kernel recovers the cap slope, so the cap extension
+of \IV~\cite[\S2.3]{IV} restores the oriented sum and the
+undirected connector. This allows at most two readings.
+If there are $q$ candidate terminal pieces, disjoint after
+shrinking collars, simultaneous expansion gives
+$g^q\mid V_J\bmod p$ for the extra irreducible field polynomial
+$g$ in characteristic $p$ \cite[\S6.1]{III}. This uses only the
+unmarked pieces. The reduction is nonzero at one and has span
+at most $c(J)$, so $q\le c(J)$. This proves Lemma~\ref{lem:close},
+including the cost since each layer adds four crossings.
+\hfill$\square$
+
+\section{Changing one coefficient at a time}\label{sec:braid}
+We now construct the knots used to correct a product, including
+the contribution from $L_k$. Use
+\[
+       u=A-1,\qquad t=(1+u)^{-4},\qquad
+       \jj_j(Q)=[u^j]\log V_Q((1+u)^{-4}) .
+\]
+These coefficients add under connected sum. The change of
+parameter has nonzero linear term. Thus the first difference of
+two logarithms has the same order as the first difference of the
+two original polynomials at $t=1$. Although $\jj_j$ is rational,
+it is integral when the preceding coefficients vanish, by
+expanding $V_Q$ itself in $u$.
+
+\begin{lemma}\label{lem:braid}
+There are an even integer $M\ge2$ and $C>1$, depending only on
+$S$, with the following property. Put
+\[
+         a=24M,\qquad D=2a,\qquad b_j=3D^j/4 .
+\]
+For $j\ge2$, $n\ge1$ and either sign, there is an auxiliary knot
+$Q=Q_{j,n}^{\pm}$ with $c(Q)\le C^j n$ and
+\[
+ \log V_Q((1+u)^{-4})=\pm b_j n^j u^j+O(u^{j+1}).
+\]
+For $r\ge j$ one has $|\jj_r(Q)|\le (Cn)^r$. For every prime
+$p\mid D$, writing $v_p$ for the ordinary valuation and
+$v_p(0)=+\infty$, one also has
+\begin{equation}\label{eq:val}
+          v_p(\jj_{j+s}(Q))\ge (j-4-3s)v_p(D)
+                    \qquad(s\ge0).
+\end{equation}
+\end{lemma}
+
+\subsection{Why five strands suffice}
+Use the Temperley--Lieb diagram algebra with the same loop
+value $\delta$. Its basis consists of planar pairings. Stacking
+two basis diagrams removes each resulting circle at cost
+$\delta$. Write $1$ for straight strands and $e_i$ for the
+cup and cap at positions $i,i+1$. On parallel oriented strands
+the writhe-normalized positive braid generator is
+\[
+                    R_i=-A^{-2}1-A^{-4}e_i .
+\]
+Close with value one for the first circle and $\delta$ for each
+additional circle.
+
+\topic{Three strands preserve the old values.}
+Put $E=e_1$, $F_0=e_2$ and $Z=(R_1R_2)^3$, the full twist.
+Then, with $W=\delta(E+F_0)-EF_0-F_0E$,
+\[
+ Z=t^3 1+t^4(t-1)W,\qquad
+ W^2=(\delta^2-1)W,\qquad (Z-t^3 1)(Z-t^6 1)=0 .
+\]
+For the first equality expand using $E^2=\delta E$,
+$EF_0E=E$ and their interchanges. The coefficients of
+$1,E,F_0,EF_0,F_0E$ are respectively $A^{-12}$,
+$A^{-14}-A^{-22}$ twice and $A^{-16}-A^{-20}$ twice.
+For the second, $WE=(\delta^2-1)E$ and likewise for $F_0$.
+Use $\delta^2-1=t+1+t^{-1}$ for the third.
+
+Choose an even $M$ for which $Z^M=1$ at $-1$ and all tests
+apart from complex primitive cube roots. Indeed $Z^2=1$ at
+$-1$. At other complex arguments with $t^3\ne1$ the annihilating
+polynomial has two distinct roots of unity. At $1$ the first
+formula gives $Z=1$. For a unit $t$ of a finite ring $R_0$,
+adjoin $A$ in the finite free extension $R_0[A]/(A^4-t^{-1})$.
+The diagram algebra is finite there and $Z$ invertible.
+At a complex primitive cube root choose $A$ with $\delta=1$.
+All closed states then have weight one, and $A+A^{-1}=-A^3$,
+so every knot already takes the value one. Thus products of
+conjugates of $Z^{\pm M}$ can be inserted into an unknot braid
+closure without losing any test or determinant one.
+
+\topic{Five strands isolate a pair.}
+At $u=0$, let $P_{i,i+1}=1+e_i$. They square to one and
+satisfy the braid relations since $R_i(0)=-P_{i,i+1}$. This
+defines $P_\sigma$ for each permutation. The twist formula gives
+\[
+        Z=1-4u(6\,1-P_{12}-P_{13}-P_{23})+O(u^2),
+\]
+using $P_{13}=1+E+F_0+EF_0+F_0E$ at $u=0$.
+For every triple $B\subset\{1,\ldots,5\}$ take a fixed braid
+conjugate $Z_B$ moving the twisted triple to $B$. Its first
+coefficient is the corresponding conjugate by a permutation
+at zero, since its constant term is one.
+
+For a pair $p$ let $w_p(B)=2$ if $|B\cap p|$ is zero or two,
+and $-1$ otherwise. The weights sum to two. Over the triples
+containing a specified pair they sum to six for $p$ itself,
+and to zero for any other pair. For example the three triples
+containing $\{1,3\}$ have weights $2,-1,-1$ when $p=\{1,2\}$.
+In any fixed order form the pure braid
+\[
+      G_p=\prod_{|B|=3} Z_B^{M w_p(B)} .
+      \qquad
+      G_p^n=1+an u(P_p-2\,1)+O(u^2).
+\]
+We use the same notation for a braid and its operator. For
+adjacent $p$ the nonscalar part of the first coefficient is
+just $an e_i$.
+
+\topic{Getting a nonzero closure in both parities.}
+Put $X=G_{12}^n$, $Y=G_{23}^n$, $Z'=G_{34}^n$. Write
+$(B,C)_g=BCB^{-1}C^{-1}$ and $[B,C]=BC-CB$. Define
+\[
+ T_1=Y,\quad T_{i+1}=(X,T_i)_g,\qquad
+ H^{(j)}=
+ \begin{cases}
+ T_j & j\ \text{even},\\
+ (Z',T_{j-1})_g & j\ \text{odd}.
+ \end{cases}
+\]
+The difference $(B,C)_g-1=[B-1,C-1]B^{-1}C^{-1}$ shows that
+the first possible coefficients bracket in the specialized
+algebra. Write $x=P_{12}$, $y=P_{23}$, $z=P_{34}$. As
+$x^2=1$, we have $\ad_x^3=4\ad_x$ for $\ad_x(v)=[x,v]$.
+Consequently
+\[
+ H^{(j)}=1+(an u)^j
+ \begin{cases}
+  4^{(j-2)/2}[x,y] & j\ \text{even},\\
+  4^{(j-3)/2}[z,[x,y]] & j\ \text{odd}
+ \end{cases}
+ +O(u^{j+1}).
+\]
+
+Close this braid or its inverse after
+$\sigma_1\sigma_2\sigma_3\sigma_4$. The latter alone closes to
+the unknot by successive destabilizations. Its permutation is
+$\pi=(12345)$, so adding a pure braid still gives a knot. Its
+operator at zero is $P_\pi$. The closure of $P_\sigma$ at zero
+is $2^{\#\mathrm{cycles}(\sigma)-1}$, counting fixed points.
+Indeed the permutation sign on five strands cancels the sign of
+$(-2)^{\#\mathrm{cycles}(\sigma)-1}$ from the link evaluation.
+Counting cycles gives
+\[
+\begin{array}{c|rrrrrr}
+ w&xy&yx&zxy&zyx&xyz&yxz\\ \hline
+ \text{closure of } P_\pi w&1&4&2&8&2&2
+\end{array}
+\]
+and hence $-3$ and $-6$ for the two brackets. Repeating $x$ even
+in the last odd step would have given zero, since
+$[x,[x,y]]=2(y-xyx)$ and either transposition splits the cycle.
+
+Subtract the unmodified closure before taking the degree $j$
+coefficient. Its difference starts in degree $j$, so the closing
+operator and functional can be evaluated at zero for that term.
+The result is $-b_j n^j$ and inversion gives $+b_j n^j$.
+The word length grows at most by doubling and adding $O_S(n)$
+at each step. This proves the cost and leading coefficient.
+
+\subsection{Controlling the later coefficients}
+The length estimate alone would give a poor bound on later
+terms. We use two properties of the commutator recursion.
+
+\topic{A disk independent of the number of brackets.}
+On a fixed small disk about $u=0$ give the complex diagram
+algebra on five strands a submultiplicative norm, for example a
+fixed sufficiently large multiple of the sum of absolute diagram
+coefficients. This works uniformly because the multiplication
+table is bounded there. Each fixed $G_p$ and its inverse is
+$1+O_S(|u|)$. The identity for a difference of powers, or the
+binomial expansion, shows that $G_p^{\pm n}$ is as close as
+desired to one on $|u|\le c/n$ by choosing $c$ small. Inverses
+on a fixed small neighborhood of one are uniformly bounded by
+the geometric series. The formula for $(B,C)_g-1$ gives
+\[
+             \|(B,C)_g-1\|\le C_0\|B-1\|\|C-1\|.
+\]
+Choose the neighborhood small enough that the recurrence stays
+inside it. The inverses are also uniformly close to one. The
+closing functional including the four final crossings is bounded
+and takes value one on the identity braid. Thus the closed
+polynomial stays within $1/2$ of one, uniformly in the depth.
+Cauchy's bound on its logarithm gives $|\jj_r|\le(Cn)^r$.
+
+\topic{Divisibility after a long string of brackets.}
+Now work over $\ZZ[[u]]$ in the same diagram basis. All braid
+operators, inverses and multiplication coefficients are integral
+series. At a step with $G=X$ or $Z'$ and current braid $T$ the
+linear map applied to $T-1$ is
+\begin{equation}\label{eq:slot}
+ S_0\longmapsto [G-1,S_0]G^{-1}T^{-1}
+       = uan\,\ad_{e_i}(S_0)+u^2 E_i(S_0),
+\end{equation}
+where $E_i$ is an integral series of linear maps. Importantly,
+$\ad_{e_i}$ on the right uses the \emph{full} multiplication
+at $u$, so
+\[
+                  \ad_{e_1}^3=\delta^2\ad_{e_1}
+\]
+holds identically by $e_1^2=\delta e_1$.
+
+Factor one $u$ from each of the $j-1$ maps and from $Y-1$.
+To obtain degree $j+s$, choose $t_0\le s$ error terms in
+\eqref{eq:slot}. Ignoring a possible last $e_3$, $m\ge j-2-t_0$ leading $e_1$ terms remain in at most $t_0+1$
+runs. They supply $a^m$. A run of length $l$ supplies at
+least $l-2$ factors of $\delta$ by the displayed identity.
+Of the resulting factors at most $s-t_0$ can use a term of
+positive degree. The others contribute $\delta(0)=-2$.
+Hence at least
+\[
+       m-2(t_0+1)-(s-t_0)\ \ge\ j-4-3s
+\]
+constant factors of two are available whenever the bound is
+positive. Together with $a^m$ this gives the required powers
+of $D=2a$ for $H^{(j)}-1$. Multiplication by the integral inverse
+for the opposite sign and application of the closing functional
+preserve the estimate, since the bound weakens with $s$.
+
+For the logarithm, powers $q\ge2$ of $V_Q-1$ can contribute to
+degree $j+s$ only if $qj\le j+s$, so $s\ge j$ and
+$v_p(q)\le s$. The coefficients before division by $q$ are
+integral, and $-s\ge(j-4-3s)v_p(D)$ in this range. This proves
+\eqref{eq:val} and finishes Lemma~\ref{lem:braid}.
+\hfill$\square$
+
+\section{Paying for exact integral correction}\label{sec:cost}
+\enlargethispage{-8pt}
+Let $W$ be the product of the Jones polynomials of at most $N$
+knots of a fixed finite alphabet $\BB$ and one copy of $V_{L_k}$.
+Write $\jj_j$ also for the logarithmic coefficients of products.
+We keep the alphabet fixed for now. Later it will be enlarged
+to approach \eqref{eq:growth}.
+
+\begin{proposition}\label{prop:correct}
+Put $R_*=D^{10(k+1)}$. For $k\ge2$ one can multiply $W^{R_*}$
+by Jones polynomials of auxiliary knots of total crossing cost
+at most $C_{\BB} L^k\sqrt N$ to obtain a polynomial congruent
+to $1$ modulo $(t-1)^{k+1}$. The constant $L>1$ depends only
+on $S$. This cost counts the corrections alone.
+\end{proposition}
+
+\begin{proof}
+For $2\le j\le k$ reserve the multiplicities
+\[
+                        R_j=D^{10(k-j)}.
+\]
+At the start of step $j$ let $f$ be the current product, initially
+$W^{R_*}$. Maintain the two conditions
+\begin{align}
+ \jj_i(f)&=0 &&(1\le i<j), \label{eq:low}\\
+ v_p(\jj_r(f))&\ge v_p(R_r b_r)
+       &&(j\le r\le k,\ p\mid D).  \label{eq:high}
+\end{align}
+Initially \eqref{eq:low} follows from $V'(1)=0$. Since the series
+of $W$ is integral in $u$ with constant one,
+$v_p(\jj_r(W))\ge-r$ by the logarithm series. For $\nu=v_p(D)$,
+\[
+ 10(k+1)\nu-r \ \ge\ (10(k-r)+r+1)\nu
+                       \ \ge\ v_p(R_r b_r),
+\]
+which starts \eqref{eq:high}.
+
+The first condition makes $\jj_j(f)$ the integral coefficient
+$[u^j]f$. All prime factors of $R_j b_j$ divide $D$, so the second
+condition gives an integer
+\[
+                       q_j=\jj_j(f)/(R_j b_j).
+\]
+Write $|q_j|$ in base $2^j$. A digit $u_i$ in place $i$
+gives $u_i$ copies of $n=2^i$, producing a list $(n_l)$ with
+\[
+ \sum_l n_l^j=|q_j|,\qquad
+ \sum_l n_l\le 2^{j+1}|q_j|^{1/j}.
+\]
+The list is empty at zero. For example $19=2\cdot 2^3+3\cdot 1^3$
+for $j=3$. Use $R_j$ copies of $Q_{j,n_l}^{\pm}$ for each entry,
+with sign opposite to $q_j$. This clears degree $j$ exactly.
+
+For $r=j+s$ with $s\ge1$, each group of $R_j$ copies contributes
+to $\jj_r$ with valuation at least
+\[
+ \big(10(k-j)+j-4-3s\big)\nu
+      \ \ge\ \big(10(k-r)+r+1\big)\nu
+      \ \ge\ v_p(R_r b_r)
+\]
+by Lemma~\ref{lem:braid}. This proves the induction. At the end,
+vanishing through $u^k$ implies the required integral congruence
+by the simple change of parameter and monic division.
+
+\topic{How large can the next correction become?}
+Before each step set
+\[
+   H_j=\max\left(1,\ \max_{j\le r\le k}
+                 \left(\frac{|\jj_r(f)|}{R_j}\right)^{1/r}\right).
+\]
+We have $|q_j|\le H_j^j$. In a later degree $r\ge j$,
+$\sum_l n_l^r\le(\sum_l n_l^j)^{r/j}\le H_j^r$.
+By the complex estimate of Lemma~\ref{lem:braid}, the new
+coefficient has magnitude at most $R_j(1+C^r)H_j^r$.
+In particular
+\[
+             H_{j+1}\le D^{10/(j+1)}(1+C)H_j
+             \qquad(j<k).
+\]
+The total cost at step $j$ is at most
+$R_j C^j 2^{j+1} H_j$.
+
+Finally, each alphabet member has $|\jj_r|\le C_{\BB}^r$
+by analyticity at zero. For a knot diagram of $q$ crossings
+the bracket state sum after writhe normalization has Laurent
+coefficient sum in absolute value at most $2^{O(q+1)}$ and
+exponents in $A$ of size $O(q+1)$. Indeed there are $2^q$ states
+and at most $q+1$ circles per state. On a disk
+$|u|\le C_1^{-q-1}$ with $C_1$ sufficiently large, the polynomial
+therefore differs from its value one by at most $1/2$, by bounding
+the derivative of each Laurent monomial on $|u|\le1/2$.
+Cauchy's estimate gives $|\jj_r(L_k)|\le (C_2^{k+1})^r$.
+Since $R_*/R_2=D^{30}$ and $r\ge2$, we obtain
+$H_2\le C_{\BB} C_3^k\sqrt N$. The step bounds now sum to
+$C_{\BB} L^k\sqrt N$, enlarging $L$ only in terms of $S$.
+\end{proof}
+
+\section{Counting prime outputs}\label{sec:count}
+\begin{proof}[Proof of Theorem~\ref{thm:rates}]
+Fix $m$ with $A_m>1$ and use all $A_m$ prime types through
+$m$ in our population as the alphabet $\BB$. Set $k=d$.
+We first specify the extra knots to append, then choose the word
+length so that the full cost fits.
+
+Take a most frequent multiset among all words of length $l$
+on $\BB$. The number $T$ of words of that multiset satisfies
+\begin{equation}\label{eq:multiset}
+                          T\ge A_m^l/(l+1)^{A_m} .
+\end{equation}
+Concatenate $R_*$ independently chosen such words. Let $W_0$
+be the Jones product for one block. We obtain $T^{R_*}$ different
+prefixes of one length with product $W_0^{R_*}$. Set
+$W=W_0 V_{L_k}$. Use the following common suffix for every prefix.
+\begin{enumerate}
+\item Append $R_*-1$ copies of $L_k$. Lemma~\ref{lem:close}
+will supply the missing copy in the Taylor expansion.
+\item Append the corrections of Proposition~\ref{prop:correct}
+for $W^{R_*}$. These depend on the multiset alone.
+\item Append the target $P$ and one $Q_{k,1}^{\pm}$.
+\end{enumerate}
+For each appended knot use its prime factors in a fixed order,
+omitting unknots. By Lackenby's inequality
+\cite[Theorem~1.1]{Lac}, the sum of the minimum crossing numbers
+of those factors is at most $152$ times the crossing number of
+the appended knot. There is no need for additivity. In the
+determinant-one population all factors have determinant one.
+The individual factors need not pass $S$, since the prescribed
+values multiply to one over the suffix.
+
+Close the whole word by Lemma~\ref{lem:close}. In the notation
+$u=A-1$ its polynomial satisfies
+\[
+      V_J((1+u)^{-4})
+         = V_P((1+u)^{-4})\,(1\pm b_k u^k)+O(u^{k+1}).
+\]
+In particular the first difference in $t-1$ is exactly in degree
+$k$, with either sign available and magnitude $b_k/4^k$.
+The remaining population conditions follow from \eqref{eq:cost}
+and preservation of the tests.
+
+\topic{Choosing the budget.}
+Beyond the $m l R_*$ crossing allowance for the prefix, we have
+used at most
+\[
+ C+4k+152\big((R_*-1)(C+4k)+C_{\BB}L^k\sqrt N
+                    +c(P)+C_4^k\big).
+\]
+Here the exponential bases are independent of $m$.
+Consequently there is $F>1$ depending only on $S$ such that both
+$R_*$ and the displayed allowance are bounded by
+$C_m F^k\sqrt N+152h(N)$ when $c(P)\le h(N)$.
+Choose $\gamma>0$ with $\gamma\log F<1/4$.
+Denote the latter bound by $\Delta_N$ and take
+\[
+                      l=\left\lfloor
+                      \frac{N-\Delta_N}{mR_*}\right\rfloor .
+\]
+For fixed $m$, uniformly in $k\le\gamma\log N$ and the targets,
+$\Delta_N=o(N)$, $l\to\infty$, $l\le N$ and $m l R_*/N\to1$.
+Thus the use of Proposition~\ref{prop:correct} was legitimate.
+The repetition affects each block length, while the independent
+permutations retain the exponential count.
+
+\topic{Keeping one polynomial.}
+At least half the prefixes use the same final twist option.
+Their closures agree up to Conway mutations after forgetting
+knot orientation, by the box interchanges of
+\Ve~\cite[Theorem~11]{V}. Indeed adjacent boxes can be swapped
+by turning the pair about a vertical axis and then turning each
+box separately. Individual orientation adjustments are horizontal
+half turns. These operations preserve both crossingless bracket
+matchings. Any remaining signed monomial in writhe normalization
+is fixed by $V(1)=1$ and $V'(1)=0$. The suffix is unchanged
+as a word, so the polynomial is common.
+
+Each output accounts for at most $2N$ words. Retaining one
+minimum crossing number leaves at least $T^{R_*}/(4N^2)$ types.
+By \eqref{eq:multiset} their logarithmic count divided by $N$
+has lower limit at least $(\log A_m)/m$, since
+$R_* A_m\log(l+1)/N\to0$ for fixed $m$. Taking the supremum
+over $m$ in \eqref{eq:growth} proves the result.
+\end{proof}
+
+\topic{Where the detection question remains.}
+For every prescribed degree in the theorem, including degrees
+tending to infinity, the construction gives a common polynomial
+with full exponential multiplicity. Yet the terminal marker
+forces a zero over a finite field, so every output differs from
+the unknot polynomial. Fixing the whole polynomial at one gives
+the strict rate loss of \Ve. Even a single exceptional prime
+would be compatible with that loss. Its higher connected powers
+would all be composite.
+
+\topic{Comparison with deeper agreement.}
+The earlier project note \emph{How closely can prime knots imitate
+a given knot?} (Note 11, Theorem 1) obtains at least $e^{0.08N}$
+prime types in a bounded window above $N$ for each fixed target.
+They agree on all finite type invariants through
+$\lfloor N^{\log_2((1+\sqrt5)/2)}/1000\rfloor$, a much larger degree.
+That result does not identify the rate with $\lambda$ or prescribe
+the first degree of disagreement. Those are the gains here.
+
+\section{How late can the first difference occur?}\label{sec:upper}
+Theorem~\ref{thm:rates} allows the agreement to grow with $N$.
+For an upper bound we can use the size of the Laurent coefficients.
+We no longer assume primeness or any evaluation tests.
+
+\begin{theorem}\label{thm:upper}
+Suppose $V_K\ne1$. Put $n=\sspan V_K$, $N=c(K)$ and
+$r=\ord_{t=1}(V_K-1)-1$. Then $1\le r\le n\le N$ and
+\begin{equation}\label{eq:factorial}
+       \exp\left(\frac{r^2}{2n+1}\right)
+       \ \le\ \sqrt{\frac{(n+r)!\,(n-r)!}{(n!)^2}}
+       \ \le\ \|V_K\|_1\ \le\ \theta^N,
+\end{equation}
+where $\theta$ is the positive root of $\theta^3=\theta^2+\theta+1$.
+More generally, for any knots $K,P$ with $V_K\ne V_P$,
+\begin{equation}\label{eq:linear}
+     \ord_{t=1}(V_K-V_P)<0.968\,c(K)+\sspan V_P+2 .
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+The derivative removes the isolated constant term in $V_K-1$,
+which could lie outside the exponent interval of $V_K$.
+Take $tV'_K$ and divide by the largest absolute exponent of
+$V_K$. The latter is positive since $V_K(1)=1$ and $V_K\ne1$.
+Reverse $t$ if needed and shift the powers to place the chosen
+endpoint at zero. The resulting polynomial has degree at most
+$n$, coefficient vector $v$ on $0,\ldots,n$ with $|v_0|\ge1$,
+and $\|v\|_2\le\|V_K\|_1$. Its order at one is $r$.
+Hence $1\le r\le n$. The usual span bound gives $n\le N$
+\cite[\S2.3]{IV}.
+
+Apply $(t\,d/dt)^i$ at one for $0\le i<r$. It follows that $v$
+is orthogonal to the vectors of sampled polynomials of degree
+less than $r$. Let $\Pi$ be orthogonal projection onto that
+space. Cauchy--Schwarz gives
+\[
+           1\le|\langle v,(1-\Pi)e_0\rangle|
+                      \le\|v\|_2\,\|(1-\Pi)e_0\|_2.
+\]
+Here $e_0$ denotes the first coordinate vector. We compute the
+second norm using the Gram determinant
+\[
+             D_r(m)=\det\left(\sum_{i=0}^{m-1} i^{a+b}
+                              \right)_{0\le a,b<r},
+\]
+with the constant monomial equal to one. The squared norm is the
+ratio of the Gram determinant after adjoining $e_0$ to the
+original one. Expanding along this extra coordinate, or subtracting
+the first sample from each column using $e_0$, leaves the samples
+$1,\ldots,n$. Translating the variable by one changes the
+monomial basis by a triangular matrix of determinant one.
+Thus the ratio is $D_r(n)/D_r(n+1)$.
+
+Each matrix entry is a polynomial in $m$ of degree $a+b+1$,
+by summing powers. The determinant has degree at most $r^2$.
+For a negative integer $m$, the polynomial sum is the negative
+of the sum over $m,\ldots,-1$, by the first difference identity.
+Consequently at every integer $h$ with $|h|<r$ the matrix has
+rank at most $|h|$. Subtracting constant linear combinations of
+rows makes at least $r-|h|$ rows vanish there, giving that many
+factors of $m-h$. Their degrees sum to $r^2$, and $D_r(r)>0$
+by the Vandermonde determinant. Hence
+\[
+    D_r(m)=C_r\prod_{|h|<r}(m-h)^{r-|h|},\qquad
+    \frac{D_r(n)}{D_r(n+1)}=\frac{(n!)^2}{(n-r)!(n+r)!}.
+\]
+This proves the middle estimate. For the first one, sum
+$\log((n+i)/(n+1-i))\ge 2(2i-1)/(2n+1)$ for $1\le i\le r$
+and divide by two.
+
+For the last estimate take the checkerboard graph of a minimum
+diagram. Thistlethwaite's spanning tree expansion
+\cite[\S4]{Th} contributes one signed monomial per tree, so the
+tree count bounds $\|V_K\|_1$. We recall the short argument for
+the planar tree bound of Stoimenow \cite[Remark~1.10]{CKP}.
+A connected plane graph with $m>0$ edges or its dual has at
+least $(m+2)/2$ vertices by Euler's formula. Their tree counts
+are equal by complementary duality. In the graph with more
+vertices the average degree is less than four, so take a vertex
+with at most three incident nonloop edges. It has at least one
+since the graph has at least two vertices. Order these edges.
+Partition trees by the first such edge used. In class $i$
+delete the preceding edges and contract edge $i$. The resulting
+graph has $m-i$ edges. Induction from the one-vertex case bounds
+the sum by $\sum_{i=1}^3\theta^{m-i}=\theta^m$, counting absent
+classes as zero. Loops and parallel edges cause no change.
+
+For fixed $r$ the factorial ratio decreases with $n$, so we can
+replace $n$ by $N$ in that lower bound. Put
+\[
+  f(x)=\tfrac12\big((1+x)\log(1+x)+(1-x)\log(1-x)\big)
+                       \qquad(0\le x\le1)
+\]
+by continuity. For $0\le x<1$ we have
+$f'(x)=\tfrac12\log((1+x)/(1-x))$, which increases from zero.
+For $1\le r\le n\le N$ the logarithm of the square root
+in \eqref{eq:factorial} is at least
+\[
+ \sum_{i=1}^r f'\left(\frac{i-1/2}{N+1/2}\right)
+ \ \ge\ (N+1/2) f\left(\frac{r-1/2}{N+1/2}\right).
+\]
+For the second inequality use right endpoints on the intervals
+from zero to $1/2$, then to $3/2$ and so on through $r-1/2$,
+with the argument scaled by $N+1/2$.
+Let $\alpha$ be the unique number in $(0,1)$ with
+$f(\alpha)=\log\theta$. Then $\alpha<0.968$, since
+$\theta<1.84$ and $f(0.968)>\log(1.84)$.
+The last comparison can be checked with integers by raising the
+exponentiated inequality to the power $250$.
+It follows that $r<\alpha(N+1/2)+1/2$.
+
+For a general target, let $[a,b]$ be the exponent interval of
+$V_P$ and put $w=b-a$. If $V_K$ is supported there too, then
+the difference has order at most $w$ by shifting to a polynomial
+of degree at most $w$. Otherwise apply
+\[
+                   \prod_{j=a}^{b}\left(t\,\frac{d}{dt}-j\right)
+\]
+to the difference. This kills $V_P$ and lowers the order by at
+most $w+1$. On the remaining powers $t^i$ the magnitude of its
+multiplier $\prod_{j=a}^b(i-j)$ increases with distance from
+$(a+b)/2$. Thus the maximum absolute multiplier occurs at an
+endpoint of $V_K$. Divide by this maximum, reverse and shift as
+before. The normalized polynomial has constant term of magnitude
+at least one, coefficient norm at most $\|V_K\|_1$, and degree
+at most $n$. If its order $r'$ is positive, the same projection
+and tree estimates give $r'<\alpha(N+1/2)+1/2$. Order zero needs
+no estimate. Adding back $w+1$ gives \eqref{eq:linear}.
+\end{proof}
+
+In particular knots with $\log\|V_K\|_1=o(N)$ and $V_K\ne1$
+must disagree with the unknot in degree $o(N)$. A bounded coefficient
+norm gives $O(\sqrt N)$. For unrestricted norm there is still a gap
+between the logarithmic range of full growth and the linear
+bound forcing the polynomial identity. The latter implication
+does not identify the knot type.
+
+\clearpage
+\subsection{A finite test at a given crossing bound}
+For the unknot target, the factorial estimate gives a direct test
+that often improves on the rounded constant in \eqref{eq:linear}.
+Suppose $c(K)\le N$ and $\|V_K\|_1\le B$ for some $B\ge1$.
+Set
+\[
+ d_*(N,B)=1+\max\{0\le r\le N:
+           (N+r)!(N-r)!\le (N!)^2 B^2\},
+\]
+where the maximum is over integers. If the coefficients at $t=1$
+agree with the unknot through degree $d_*(N,B)$, then $V_K=1$.
+Indeed the middle bound in \eqref{eq:factorial}, weakened by
+replacing $n$ with $N$, would otherwise put the first difference
+at or before that degree.
+
+\begin{table}[h]
+\centering
+\caption{Sufficient degree of Taylor agreement for the polynomial
+identity. The last column uses only the crossing bound.}
+\medskip
+\begin{tabular}{r@{\hspace{10mm}}rrr}
+\toprule
+$N$ & $B=10$ & $B=100$ & $B=(46/25)^N$\\
+\midrule
+50 & 16 & 22 & 49\\
+100 & 22 & 31 & 98\\
+500 & 48 & 68 & 485\\
+1000 & 68 & 96 & 968\\
+5000 & 152 & 215 & 4838\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For instance, through $1000$ crossings the first $968$ degrees
+suffice without a norm estimate, and $68$ suffice under a bound
+of ten. These are sufficient cutoffs, with no assertion of
+optimality. The entries follow by integer comparisons in the
+displayed formula, since $\theta<46/25$. The accompanying script
+also checks the Gram determinant ratio on small sample sets.
+
+\begin{thebibliography}{9}
+\bibitem{I} \emph{Seifert genus and the distribution of prime knots
+with trivial Jones polynomial}. Companion manuscript I.
+\bibitem{III} \emph{A fixed crossing allowance for Jones units and
+prescribed zeros over finite fields}. Companion manuscript III.
+\bibitem{IV} \emph{Counting prime knots by ordered sums and Jones tests}.
+Companion manuscript IV.
+\bibitem{V} \emph{Exponential rarity of prime knots with trivial
+Jones polynomial}. Companion manuscript V.
+\bibitem{BMP}
+M.~Boileau, S.~Maillot and J.~Porti,
+\href{https://mat.uab.cat/~porti/main.pdf}{\emph{Three-Dimensional Orbifolds and Their Geometric Structures}},
+Panoramas et Synth\`eses \textbf{15}, Soci\'et\'e Math\'ematique
+de France, 2003. Numbering follows the linked version.
+\bibitem{Lac} M.~Lackenby,
+\href{https://arxiv.org/pdf/0805.4706}{The crossing number of composite knots},
+arXiv:0805.4706v2 (2009).
+\bibitem{Sto} A.~Stoimenow,
+\href{https://doi.org/10.1016/S0040-9383(02)00002-2}{Vassiliev invariants and rational knots of unknotting number one},
+\href{https://stoimenov.net/stoimeno/homepage/papers/rtan.pdf}{author's version} (2002).
+\bibitem{Th} M.~B. Thistlethwaite,
+\href{https://webhomes.maths.ed.ac.uk/~v1ranick/papers/thistlewaitejones.pdf}{A spanning tree expansion of the Jones polynomial},
+\emph{Topology} \textbf{26} (1987), 297--309.
+\bibitem{CKP} A.~Champanerkar, I.~Kofman and J.~S. Purcell,
+\href{https://www.math.csi.cuny.edu/~ikofman/DKH-JKTR.pdf}{Density spectra for knots},
+\emph{J. Knot Theory Ramifications} \textbf{25} (2016), 1640001.
+\end{thebibliography}
+\end{document}

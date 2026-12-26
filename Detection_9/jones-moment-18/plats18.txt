@@ -1,0 +1,23 @@
+(k,x,y) = (10, 2, 2)   letters = 322   components = 1   writhe = 2
+  degrees = (-49, 79)   span = 128   mass = 2419941287
+  A-radius = 316   f mod (t^10-1) = 1
+  moments at 1 = (1, 0, 0, 0, 0, 0, 0, 0, 0, 19595520000)   at -1 = (1, 0, 0)
+  (f,Df) at i as (real,imag) = ((1, 0), (0, -128))
+  middle disk recurrence checked, f_1 != 1 and f_10 = 1
+  short lifts, all equal to 1, at N = (3, 6, 15, 30)
+  128 proper nonempty prefixes excluded, small (Re,Im,m) = ((0, -1, 1),)
+  direct turnback agrees with auxiliary crossing, P degrees = (-130, 130)
+  mod 13, t^2-7t+1   nonsquare discriminant = 6
+  t^130 (P,DP) remainders as (constant,linear) = (0, 0), (3, 10)
+(k,x,y) = (20, -4, 4)   letters = 610   components = 1   writhe = 2
+  degrees = (-99, 163)   span = 262   mass = 1482595470802655
+  A-radius = 652   f mod (t^20-1) = 1
+  moments at 1 = (1, 0, 0, 0, 0, 0, 0, 0, 0, 2508226560000)   at -1 = (1, 0, 0)
+  (f,Df) at i as (real,imag) = ((1, 0), (0, 0))
+  middle disk recurrence checked, f_1 != 1 and f_20 = 1
+  short lifts, all equal to 1, at N = (3, 6, 12, 15, 30, 60)
+  262 proper nonempty prefixes excluded, small (Re,Im,m) = ((0, 1, 1), (1, 1, 0))
+  direct turnback agrees with auxiliary crossing, P degrees = (-263, 263)
+  mod 41, t^2-31t+1   nonsquare discriminant = 14
+  t^263 (P,DP) remainders as (constant,linear) = (0, 0), (32, 9)
+All checks passed.

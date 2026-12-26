@@ -1,0 +1,1591 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[top=25mm,bottom=24mm,left=25mm,right=25mm,headheight=15pt,headsep=9mm,footskip=12mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,amssymb,mathpazo,microtype,fancyhdr,titlesec,booktabs,xcolor,tikz}
+\usepackage[colorlinks=true]{hyperref}
+\definecolor{ink}{HTML}{152E41}
+\definecolor{sea}{HTML}{00665B}
+\definecolor{mist}{HTML}{E5F2ED}
+\definecolor{slate}{HTML}{486276}
+\definecolor{rust}{HTML}{AA4B2D}
+\hypersetup{linkcolor=sea,urlcolor=sea,citecolor=sea,pdftitle={Local changes of Jones units},pdfsubject={Rational fillings and obstructions to crossing descent}}
+\newcommand{\tagline}[1]{\textsf{\footnotesize\bfseries\color{sea}#1}}
+\newcommand{\lead}[1]{\par\medskip\noindent\textbf{\color{sea}#1}\enspace}
+\newcommand{\panel}[1]{\par\smallskip\noindent\begingroup\setlength{\fboxsep}{9pt}\colorbox{mist}{\parbox{\dimexpr\linewidth-18pt\relax}{#1}}\endgroup\par\smallskip}
+\newcommand{\UU}{\mathcal U}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\repo}[2]{\href{https://github.com/crypsis3301/Jones-Vassiliev-Polynomial/blob/9886e08473f894aaa4a4941c458e15037a510631/#1}{#2}}
+\newtheoremstyle{main}{7pt}{6pt}{\itshape}{}{\color{sea}\bfseries}{.}{.5em}{}
+\theoremstyle{main}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\titleformat{\section}{\Large\bfseries\color{ink}}{\color{sea}\thesection}{.6em}{}
+\titlespacing*{\section}{0pt}{0pt}{10pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\tagline{JONES POLYNOMIALS}}\fancyhead[R]{\small\sffamily\color{slate}Local changes of Jones units}
+\fancyfoot[L]{\footnotesize\sffamily\color{slate}Research draft\quad/\quad Note 12}
+\fancyfoot[R]{\bfseries\color{sea}\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\setlength{\parindent}{1.2em}
+\setlength{\emergencystretch}{1.5em}
+\setlength{\abovedisplayskip}{7pt}
+\setlength{\belowdisplayskip}{7pt}
+\linespread{1.23}
+\setlength{\parskip}{2pt}
+\raggedbottom
+\begin{document}\color{ink}
+\newcommand{\np}{\newpage\section}
+\newcommand{\arx}[2]{\href{https://arxiv.org/pdf/#1}{#2}}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Det}{\operatorname{det}}
+\newcommand{\lk}{\operatorname{lk}}
+\newcommand{\slp}{\mathbb P^1(\mathbb Q)}
+\newcommand{\br}[1]{\left\langle #1\right\rangle}
+\noindent\tagline{RESEARCH NOTE \quad 12 \quad / \quad KNOT DETECTION}
+\par\medskip
+\noindent{\LARGE\bfseries What can one crossing change?\par}
+\medskip
+\noindent{\large\color{slate}Tangle replacement, bounded outputs and Jones detection\par}
+\bigskip
+
+Cut a crossing out of a knot diagram. How complicated must a
+replacement be to give a particular knot? There is a prior question.
+Even with an unlimited supply of tangles, can we obtain that knot
+at this site at all?
+
+Call a replacement \emph{local} if it is the original crossing
+with knots tied on the two strings in disjoint balls. We compare
+unframed tangles relative to the marked ends. This convention includes
+the original crossing itself. Local replacement allows one to add
+any connected summand. It cannot take a nontrivial knot to the unknot.
+
+\panel{For every knot $K$ and every $B$ there are arbitrarily large
+prime reduced projections with crossing data representing $K$ on
+which \emph{every} replacement of \emph{any} crossing giving a knot
+of minimum crossing number at most $B$ is local. The replacing tangle
+can have any number of crossings.}
+
+The test behind this assertion is simple to perform. Smooth the
+crossing and measure the determinant. If the output is fixed and
+the move is nonlocal, the determinant grows at most linearly in the
+number of crossings drawn. We make it grow exponentially at all
+sites at once. Rational tangles are controlled by two separated
+ranges of bracket degrees. For other tangles, an incompressible torus
+in the output cover puts a bound on a signature defect.
+
+A \emph{unit} is a classical knot in $S^3$ with ordinary normalized
+Jones polynomial $V=1$. If a nontrivial unit exists, one would like
+to produce a smaller one. The distinction between a chosen drawing
+and a minimum drawing is decisive here. On a minimum drawing a
+cheaper rational unit filling of the same endpoint pairing suffices,
+even if that filling gives the unknot. There is also a restriction involving no second
+Jones test. If detection fails, some prime unit has no negative
+crossing with an unknot smoothing and linking-zero oriented
+smoothing in \emph{any} diagram within two crossings of its minimum.
+Detection and finiteness of prime exceptions remain open.
+
+\lead{Guide to the proofs.}
+The \hyperref[test]{linear bound} and
+\hyperref[all]{simultaneous construction} occupy Sections 1--15.
+The \hyperref[scalar]{exact bracket argument} follows in
+Sections 16--17. For the detection question one may start with
+\hyperref[cheap]{rational descent} and the
+\hyperref[paths]{directed path bound} in Sections 18--27.
+The \hyperref[adj]{six-ended calculation} is independent of
+the three-manifold estimate.
+
+\np{A test on the original crossing}
+Let $c(J)$ be the minimum crossing number of a knot $J$. Write
+$\Det L$ for the order of the first homology of its double branched
+cover, taking zero for infinite homology, also for links. Equivalently
+this is the modulus of the Kauffman bracket at $a=e^{\pi i/4}$ with
+unknot value one. Indeed the Jones and Alexander skein relations
+agree at $t=-1$ with compatible square root, and the latter gives
+the order of the cover homology. For background see
+\arx{math/0309170\#page=8}{Ozsv\'ath and Szab\'o}.
+
+\begin{theorem}\label{test}
+Fix integers $D\ge1$ and $B\ge0$.
+Consider any $n$-crossing knot diagram of determinant $D$.
+If replacing a crossing by a nonlocal tangle gives a knot $J$
+with $c(J)\le B$, then each of the two smoothings $L$ at the
+original crossing satisfies
+\[
+                    \Det L\le C_{D,B}(n+1).
+\]
+For a rational replacement up to local summands, $B$ enters
+only through upper bounds on $\Det J$ and the span of $V_J$.
+\end{theorem}
+
+The theorem compares the determinant of a link drawn with $n-1$
+crossings with the complexity of a \emph{different} knot. The size
+of the proposed replacement occurs nowhere in the conclusion.
+The constants in the topological part are existence bounds.
+
+\begin{theorem}\label{all}
+For every knot $K$ there is a sequence of diagrams of $K$ on prime
+reduced projections, with numbers $n$ of crossings tending to
+infinity, such that both smoothings and the switch at every crossing
+have determinant at least
+\[
+                       b_K\,\Lambda^{n/20},
+\qquad \Lambda=(3+\sqrt5)/2,\quad b_K>0.
+\]
+Consequently the minimum $c(J)$ over \emph{all} sites and
+\emph{all} nonlocal knot replacements tends to infinity.
+\end{theorem}
+
+For example, start from the unknot and fix a trefoil as desired
+output. On late diagrams a trefoil can be tied into a single string.
+Every successful two-string replacement has to be the original
+crossing with that local summand. The theorem concerns the marked
+tangle itself, even when other tangles could in principle yield
+the same knot type.
+
+\np{The two boundary slopes}
+The exterior $Y$ of the crossing has two strings. Write $\mu$ for
+the old crossing and $u$ for either smoothing. We use the same
+letters for rational tangles and their meridians on the double
+cover of the four-point sphere. Slopes are primitive integral
+vectors up to sign, with distance $\Delta$ given by absolute
+determinant. The meridians $\mu,u$ form a basis. Two rational
+tangles glued together give determinant equal to their distance,
+by filling a solid torus. We use the
+\arx{math/0311499}{classification of rational tangles} and the
+\arx{0904.1856\#page=7}{pillowcase description of markings}.
+A twist about a slope is realized by a half twist of two ends
+downstairs. It adds the fixed vector to a transverse basis vector
+in one of the two directions.
+
+Remove local knots from each tangle separately. Each removal
+splits off a nontrivial summand of a knot closure, so the process
+terminates. Write $Y_0$ for the remaining exterior and $P$ for its
+cover. The cover of $Y$ is $P$ with the closed covers of removed
+summands attached by connected sum. The order $D_0$ of
+$H_1(P(\mu))$ divides $D$, and the same product rule for any filling
+uses the same removed factors. Here $P(v)$ means Dehn filling.
+
+\lead{A free coordinate.}
+Since $P$ has torus boundary and a rational homology sphere filling,
+$H_1(P)$ has rank one, by Euler characteristic and the filling
+sequence. Take a primitive element $\lambda$ of the kernel of the
+boundary map to the free quotient. Complete it to a basis
+$(\mu_0,\lambda)$ with $\mu_0$ of positive image $e$. Put
+$h=e|\operatorname{Tor}H_1(P)|$. The slope $v=i\mu_0+k\lambda$
+has filling order $h|i|$. Choose signs and write
+\[
+ \mu=d\mu_0+r\lambda,\qquad u=a_0\mu_0+b\lambda,\qquad
+ d>0,\quad db-ra_0=\pm1 .
+\]
+Thus $hd=D_0$, $d\le D$ and
+\begin{equation}\label{size}
+                 \Det L=D\,|a_0|/d .
+\end{equation}
+It suffices to bound $|a_0|$. The same formulas apply directly
+to the full exterior when the removed factors are retained.
+
+\np{A rational replacement can have arbitrarily many twists}
+We first give the bracket argument for Theorem~\ref{test}.
+Use the entire exterior $Y$. Let $I,E$ be the planar pairings
+with bracket pairing matrix
+$\left(\begin{smallmatrix}\delta&1\\1&\delta\end{smallmatrix}\right)$,
+$\delta=-A^2-A^{-2}$. Work over $\mathbb Q(A)$ and put $q=-A^{-4}$.
+A fixed collar map takes $I,E$ to $\mu,u$. Only finitely many
+initial choices are needed. The exterior functional on this basis
+has values $F,U$, brackets of the original knot and the smoothing
+up to framing. Both have all $A$-degrees of size $O(n+1)$ by the
+state sum. We have $F(a)\ne0$.
+
+Choose $s$ so that $\nu=u-s\mu$ has first coordinate in
+$[0,d-1]$. In the new basis $(\mu,\nu)$ the longitude $\lambda$
+has bounded coordinates, depending only on $D$, by inversion of
+the basis matrix. The change from $u$ to $\nu$ costs $|s|$ twists.
+After removing the common curl factor, the twist fixing $I$
+has eigenvalues $1,q^{\pm1}$ on $I,E-I/\delta$ respectively.
+This follows from $E^2=\delta E$ in the chart with through strands
+and the crossing formula $AI+A^{-1}E$, interchanging the chart
+axes if necessary. The new marking therefore evaluates $I,E$ as
+\[
+ F,\qquad \delta^{-1}(F+q^k G),\qquad
+             G=\delta U-F,\qquad |k|=|s|.
+\]
+In particular $G(a)=-F(a)\ne0$. The normalization is a single
+monomial on the whole functional.
+
+For $Z=z_1 I+z_2 E$ in this marking, the closed value multiplied
+by $\delta$ is
+\begin{equation}\label{blocks}
+      F\,\br{Z,I}+q^k G z_2 .
+\end{equation}
+Both factors involving $Z$ are nonzero for a rational tangle of slope other than $I$. The pairing closes a genuine link, whose
+Jones polynomial at one is nonzero. If $z_2=0$, closing with
+$I$ gives determinant zero since tangle coefficients have no poles
+at $a$. The rational slope would have to equal $I$.
+
+\np{Four ranges of degrees}
+Suppose the replacement after stripping local knots is rational
+of slope $\gamma\ne\mu$. The knot $Y(\gamma)$ is a summand of
+$J$, so its determinant and Jones span are bounded by those of
+$J$, by multiplication and additivity of Laurent span.
+Consequently $1\le\Delta(\gamma,\lambda)\le\Det J$ by the free
+coordinate formula. In the new marking there are only finitely
+many possibilities for $\lambda$. For each, complete it to a basis
+and reduce the coefficient along $\lambda$ modulo the distance.
+Thus $\gamma$ arises from a finite list of representatives $R$ by
+an arbitrary number of twists fixing $\lambda$.
+
+Let $L_0$ be the rational vector for $\lambda$ and $L_0^*$
+the exterior cap of the same slope, transported dually. The
+twist eigenspaces are the line of $L_0$ and the kernel of closing
+with $L_0^*$. Indeed this holds on the axes and a collar map on
+the input acts by the inverse map on functionals. The cap and its
+dual close to a two-component unlink. More generally the pairing
+matrix of two distinct rational slopes against their two dual
+caps has zero diagonal and nonzero off-diagonal at $a$, proving
+independence of the vectors and of the functionals. Up to a common monomial the
+new vector is $Z_0+q^l Z_1$, the two projections of $R$ weighted
+by the twist. Both projections are nonzero by the nonzero closure
+with $L_0^*$ and positive distance from $\lambda$.
+
+Neither $\br{Z_i,I}$ nor the $E$ coordinate of $Z_i$ vanishes.
+For $Z_0$ this uses $\lambda\ne\mu$. For $Z_1$, zero closure
+with both $I,L_0^*$ would make it zero since those functionals are
+independent by the same determinant test. Being a multiple of $I$ is also impossible since
+$\br{I,L_0^*}\ne0$. Clear the finitely many denominators once.
+In units of four $A$-degrees the terms of \eqref{blocks} now lie
+within $O_{D,\Det J}(n+1)$ of
+\[
+                       0,\quad k,\quad l,\quad k+l
+\]
+up to simultaneous sign change. If $|l|\ge |k|/2$, the two extreme
+centers are separated from their neighbors by at least $|k|/2$.
+If $|l|<|k|/2$, group the first and third, then the second and
+fourth. Both grouped polynomials are nonzero by \eqref{blocks}
+applied to the actual slope $\gamma$. The two intervals of centers
+are separated by at least $|k|/2$. In either case bounded output
+span forces $|k|=O_{D,B}(n+1)$, as clearing denominators adds
+bounded span. This proves the required bound by \eqref{size}.
+
+\np{Reading the size of the output}
+\begin{corollary}\label{quant}
+For rational replacements up to local knots with slope different
+from $\mu$, and any $D$, there is a constant depending only on
+$D$ such that
+\[
+                \Det L\ \le\ C_D(n+\Det J+\spn_t V_J+1).
+\]
+Consequently on the diagrams of Theorem~\ref{all}, for each
+fixed Jones polynomial, no such replacement produces that
+polynomial once $n$ is sufficiently large. This applies to
+$V_J=1$ with \emph{no restriction on $c(J)$}. For arbitrary
+knot outputs of such replacements we have
+$c(J)\ge n(\log_2\Lambda)/20-O_K(1)$.
+\end{corollary}
+\begin{proof}
+In a bounded basis a representative at distance $p$ with the
+other coefficient reduced modulo $p$ has a rational drawing of
+$O_D(p+1)$ crossings. Indeed each subtractive Euclidean step
+costs one crossing, and the sum of the absolute coordinates
+decreases. Thus in the preceding argument the state sums for
+$R$ use this many crossings with $p\le\Det J$. Projection uses
+only the fixed vectors for the bounded choices of $\lambda$ and
+their duals. All four support radii after clearing denominators
+are $O_D(n+p+1)$. The output span in $A$ is $4\spn_t V_J$. The separation argument and \eqref{size} prove the
+inequality. Finally $\spn_t V_J=O(c(J)+1)$ and $\Det J\le 2^{c(J)}$ since at $a$ each of
+the states contributes zero or a phase of modulus one.
+\end{proof}
+
+\lead{Why a second argument is needed.}
+A general two-string tangle may have the same bracket as a
+rational tangle, up to a monomial. We have no classification of
+such tangles by their brackets. The new information is a torus
+in the double branched cover of the output. If the torus survives
+there, bounded $c(J)$ leaves only finitely many possibilities for
+the exterior on one side. We will use this fact without making
+any finiteness assumption about the boundary identifications.
+
+\np{When the exterior comes from a finite list}
+After deleting local summands a two-string tangle is rational
+or prime. A separating disk would split it into two trivial
+arcs. Otherwise the absence of local knots and of such a disk is
+the prime condition. Its cover is irreducible with incompressible
+boundary by
+\href{https://msp.org/pjm/1982/100-2/pjm-v100-n2-p02-s.pdf\#page=3}
+{Bleiler, Lemma 1.2}.
+
+Assume the stripped replacement is prime. If $Y_0$ is rational,
+$P$ is a solid torus. Otherwise the cover $Z$ of the stripped
+output is irreducible with an incompressible torus separating $P$
+from the replacement cover. This follows by the incompressible
+gluing lemma, or by minimizing intersections of compressing disks
+and reducing spheres with the joining torus. The stripped knot
+is a summand of $J$. Since $c(J)\le B$, prime decomposition gives
+only finitely many possibilities for it, without a crossing
+additivity assumption. Each $Z$ is a mod-two homology sphere
+since the branch set is a knot.
+
+\begin{lemma}\label{finite}
+In a closed irreducible orientable mod-two homology three-sphere,
+there are finitely many orbits of incompressible tori under
+homeomorphisms.
+\end{lemma}
+\begin{proof}
+Start a torus decomposition by cutting along the specified torus
+and decomposing both sides. Minimize among subcollections giving
+Seifert and atoroidal pieces. By JSJ uniqueness the torus is a
+decomposition torus, parallel to one, or inside a Seifert piece.
+Use \href{https://pi.math.cornell.edu/~hatcher/3M/3M.pdf\#page=15}
+{Hatcher, Theorem 1.9 and Proposition 1.11} for the decomposition
+and the horizontal or vertical alternatives.
+
+The base of each Seifert piece is orientable of genus zero. Otherwise
+a nonzero mod-two class on the capped base pulls back nontrivially
+by surjectivity on fundamental groups to the underlying base. It
+vanishes on the boundary and extends by zero, a contradiction.
+A closed horizontal torus requires closed base and meets a regular
+fiber with nonzero algebraic intersection, impossible since it separates.
+
+Vertical tori project to curves on a planar base. Up to maps fixing
+collars of boundary and exceptional points, the partition of these
+marks determines a curve, by cutting along it. These maps lift over
+the product off the exceptional disks and extend by the identity.
+For closed base fix an extra regular disk off the curves as well.
+\end{proof}
+
+\np{Filling a fixed exterior}
+We now have finitely many possibilities for $P$ as an unmarked
+manifold. In each of them $\lambda$ is intrinsic up to sign.
+The key bound is on $a_0$ even when $\mu$ is free to vary.
+
+\begin{lemma}\label{rho}
+Use the coordinates in \eqref{size} for one fixed $P$, with
+$1\le d\le D$. Put $m=|a_0|>1$. There is a cyclic representation
+of $\pi_1(P(u))$ with Cheeger--Gromov invariant of absolute value
+at least
+\[
+                      m/(3d)-O_{P,D}(1).
+\]
+The bound survives attaching arbitrary closed summands on which
+the representation is trivial.
+\end{lemma}
+
+Here we use the von Neumann signature defect $\rho^{(2)}$ in the
+convention of \arx{1405.1805}{Cha}. For a finite group of order
+$N$ the signature defect across a bordism over the group equals
+the signature of the induced cover divided by $N$ minus the
+ordinary signature, up to the overall boundary sign. This is the
+finite-cover signature formula, also for disconnected induced
+covers. In particular it is additive on connected sums by the
+one-handle bordism. Trivial representations contribute zero.
+We need two further facts. Cha's Theorem 1.5 bounds its modulus
+by $363090$ times the number of tetrahedra of a simplicial
+triangulation, for any group. For a lens space $L(m,d)$ the
+faithful cyclic value has modulus $m/(3d)+O_d(1)$, as we verify
+below. Only the orders of these two estimates matter.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\node[draw=sea,fill=mist,rounded corners,minimum width=3cm,minimum height=.78cm] (p) at (0,2.65) {$P$};
+\node[draw=sea,fill=mist,rounded corners,minimum width=3cm,minimum height=.78cm] (l) at (-3.55,0) {$V_\lambda$};
+\node[draw=sea,fill=mist,rounded corners,minimum width=3cm,minimum height=.78cm] (u) at (3.55,0) {$V_u$};
+\draw[slate,thick] (p) -- node[above left,align=center,font=\small] {fixed filling\\$P(\lambda)$} (l);
+\draw[slate,thick] (p) -- node[above right,align=center,font=\small] {smoothing\\$P(u)$} (u);
+\draw[slate,thick] (l) -- node[above,font=\small] {lens space} node[below,font=\small] {$L(m,d)$} (u);
+\end{tikzpicture}
+\end{center}
+\noindent The vertices are manifolds with the same marked torus
+boundary. Each edge names the result of gluing its two ends.
+The three edge manifolds occur together as one oriented boundary,
+so their signature defects can be compared.
+
+\np{A lens space in the comparison}
+\begin{proof}[Proof of Lemma~\ref{rho}]
+Take the free homomorphism on $P$ modulo $em$. It kills both
+$\lambda$ and $u$, hence extends to either filling. The image
+of $\mu_0$ has order $m$. Compare $P(u)$ with $P(\lambda)$.
+Gluing the two filling solid tori to each other gives the third
+manifold, a lens space of order $m$. Its meridians are
+$\lambda$ and $a_0\mu_0+b\lambda$, so this is $L(m,b)$ up to
+orientation and inversion of the second parameter. Since
+$db\equiv\pm1\bmod m$, it is $L(m,d)$ up to orientation. The
+induced cyclic map is faithful, as its generator maps to the
+image of $\mu_0$.
+
+For precision, make a bordism from the products with an interval
+of the three pieces $P,V_\lambda,V_u$, attaching their boundary
+products $T^2\times[0,1]$ to $T^2\times D^2$ over three disjoint
+closed intervals in $\partial D^2$. The gaps give collars. Round corners. The three ends of the bordism are the
+pairwise gluings with appropriate boundary signs. The homomorphisms
+agree on the central torus, hence extend by van Kampen. The absolute
+signature defect is bounded independently of the gluing matrices.
+Indeed Mayer--Vietoris bounds the second Betti number by the
+sum of those of the four blocks and the first Betti numbers of the
+three overlaps. For the $em$-sheeted cover the same sum is
+$O_P(em)$ by lifting fixed cell structures on each block and
+overlap separately. The base bound is $O_P(1)$.
+
+The manifold $P(\lambda)$ is fixed. Its invariant is uniformly
+bounded by Cha's theorem, even though the cyclic map changes.
+Thus $P(u)$ has the claimed bound by the lens space calculation
+and the triangle inequality. Connected sum additivity proves the
+last assertion.
+\end{proof}
+
+\lead{The important choice of slope.}
+A bound for the meridian $\mu$ in a marking of $P$ would
+require control of a moving knot. Filling by the intrinsic
+longitude gives the fixed comparison manifold without any such
+control.
+
+\np{The linear estimate}
+For completeness, the regular representation formula of
+Atiyah--Patodi--Singer, Proposition 2.12, as in
+\arx{1405.1805\#page=38}{Cha, Lemma 7.1}, gives, up to sign,
+\[
+ \frac1m\sum_{j=1}^{m-1}
+ \cot\frac{\pi j}{m}\cot\frac{\pi d j}{m}
+ =4\sum_{j=1}^{m-1}(j/m-1/2)(\{dj/m\}-1/2).
+\]
+Here $\{x\}$ is fractional part. The equality follows by
+finite Fourier inversion of the function $j/m-1/2$ for
+$1\le j<m$, extended by zero at $j=0$. Differentiating the
+geometric series gives Fourier coefficients
+$\pm(i/2)\cot(\pi j/m)$ off frequency zero and zero at zero.
+The right side is a Riemann sum with error $O_d(1)$ after
+multiplication by $m$, as there are only $d$ affine pieces in
+the fractional part. Substitution $x=(k+y)/d$ on each piece gives
+\[
+   4m\int_0^1 (x-1/2)(\{dx\}-1/2)\,dx=m/(3d).
+\]
+This proves the estimate used in Lemma~\ref{rho}.
+
+\begin{proof}[Conclusion of Theorem~\ref{test}]
+The double cover of the smoothing $L$ is $P(u)$ with the
+removed exterior summands restored. The diagram gives a
+triangulation of this cover of size $O(n+1)$. For instance,
+thicken a planar graph of the diagram, using a bounded template
+per crossing and per edge, with the link a subcomplex. Connect
+components in the sphere by extra edges if necessary. Cone each
+remaining face with as many boundary triangles as its perimeter
+requires and cone the two outside balls. Subdivision along the
+branch set, lifting the cells and subdividing again gives a
+simplicial triangulation with a bounded factor increase. There
+are at most two components in this smoothing.
+
+By Cha's bound the invariant on this cover is $O(n+1)$.
+By Lemma~\ref{rho} it has size at least $|a_0|/(3d)-O_{P,D}(1)$
+for the specified representation if $|a_0|>1$. The finite list
+of $P$ and \eqref{size} give the claim. The rational case was
+proved in Sections 3--5.
+\end{proof}
+
+\np{Making both smoothing determinants large}
+We prove Theorem~\ref{all}. Present $K$ by a braid on an odd
+number $b$ of strands, stabilizing once if necessary. For any
+odd strand number $N$ use the matrix $S$ of dimension $N-1$
+with superdiagonal $1$, subdiagonal $-1$ and zero elsewhere. Set
+\[
+  R_i=1+e_i e_i^t S,\quad
+  R(w)=\prod_{\sigma_i^\epsilon\ \mathrm{in}\ w}R_i^\epsilon,
+  \qquad D(w)=\det(1-R(w)).
+\]
+Here $1$ denotes the identity matrix. The transvections preserve
+$S$ and satisfy the Artin relations. For exponent sum $s(w)$,
+\begin{equation}\label{root}
+  a^{-s(w)}\br{\widehat w}(a)=(-i)^{N-1}D(w).
+\end{equation}
+We include a sign check because we will subtract two such
+determinants.
+
+Either side has the property that the values for the two crossing
+signs sum to twice the value for deletion. Use $AI+A^{-1}E$ for
+a positive letter on the left, and a rank-one update on the right.
+For Fox colorings the local block is
+$\left(\begin{smallmatrix}0&1\\-1&2\end{smallmatrix}\right)$ or
+its inverse, using one consistent choice of overpass. Mirroring
+does not affect the unlink test. On the kernel of the alternating
+sum this block is $R_i$ in the basis $f_j+f_{j+1}$ of consecutive
+sums of coordinate vectors. The constants complement this kernel
+over every prime field since $N$ is odd. Thus $D=0$ modulo a prime
+exactly when a nonconstant coloring exists. Indeed closing the
+braid asks for a fixed vector. The rule $x\mapsto2y-x$ below
+color $y$ gives a bijection across each Reidemeister move by
+idempotence, involutivity and self-distributivity.
+
+For an unlink this gives $D=0$ with several components and
+$|D|=1$ with one, by testing all primes. For any link with more
+than one component $D$ is even, by testing in characteristic two.
+
+\np{All crossings use one quadratic form}
+For a knot braid,
+$D(w)\equiv(-i)^{s(w)-(N-1)}\pmod4$.
+A switch negates both sides modulo four because the deletion
+splits the permutation cycle, so its determinant is even.
+Conjugation preserves both sides. This suffices to compare with
+$\sigma_1\cdots\sigma_{N-1}$, since all full cycles are conjugate
+and imposing the relations $\sigma_i^2=1$ gives the symmetric
+group. A square insertion is an inverse-pair insertion and a switch.
+The reference product sends $e_i$ to $-e_{i+1}$ except for the
+last vector, sent to the sum of the basis. Its characteristic
+polynomial in even dimension $d$ is
+$z^d-z^{d-1}+\cdots-z+1$, giving $D=1$.
+
+For the knot unlink the left side of \eqref{root} is $(-i)^{s(w)}$
+by writhe normalization, so the congruence gives the correct sign.
+Both sides vanish on the other unlinks. Assigning descending
+crossings component by component always gives an unlink.
+Induction on word length, switching from that assignment and using
+the deletion identity, proves \eqref{root}.
+
+Suppose the displayed word represents $H^{-1}WH$, set $M=R(W)$,
+and take a letter $\sigma_i^\epsilon$ after displayed prefix $P$.
+For a knot closure $\det(1-M)$ is odd. Put
+\[
+             v=R(HP)e_i,\qquad Q_M(v)=v^tS(M-1)^{-1}v.
+\]
+Deleting the letter changes the conjugated matrix to
+$(1-\epsilon vv^t S)M$. By the determinant lemma and $v^tSv=0$,
+the signed determinant becomes $D(W)(1-\epsilon Q_M(v))$.
+For a switch replace $\epsilon$ by $2\epsilon$ in this formula.
+The cup-cap smoothing gives $|D(W)Q_M(v)|$ by the bracket
+expansion in \eqref{root}. Thus a large value of one quadratic
+form on every prefix label suffices. It also satisfies
+$Q_M(Mv)=Q_M(v)$ by invariance of $S$.
+
+\np{Six extra strands}
+Add six strands on the left and shift the old braid to indices
+at least seven, calling it $\beta$. Append a cancelling pair at
+each old generator index before the construction. Set
+\[
+    \Delta=\sigma_1\cdots\sigma_6,\quad W=\Delta\beta .
+\]
+Its closure is $K$ by six left stabilizations. Write $v=(x,y)$
+in the first six and remaining coordinates. We have
+\[
+ Q_M(v)=Q(x)-x_6y_1+Q_{R(\beta_{\rm old})}(y),\qquad
+ Q(x)=\sum_{i=1}^6x_i^2-\sum_{i=1}^5x_i x_{i+1},
+\]
+omitting the $y$ terms for $b=1$. Indeed $S$ is invertible in
+even dimension by expansion along the first row.
+Telescoping the factors in $(R(\Delta)-1)S^{-1}$ gives the
+six by six block $L$ with ones on and above the diagonal and
+zeros elsewhere. For the old braid we obtain just the old block
+$C$. Hence
+\[
+  (M-1)S^{-1}
+    =\begin{pmatrix}L&{\bf1} e_1^t C\\0&C\end{pmatrix}
+\]
+because $R(\Delta)e_7=e_7+\sum_{i=1}^6e_i$ when present.
+Inversion gives the formula since $L^{-1}{\bf1}=e_6$.
+Twice $Q(x)$ is the sum of squared endpoint entries and squared
+first differences. In particular it is positive definite.
+
+Put $X=\sigma_1\sigma_2^{-1}$, $Y=\sigma_4\sigma_5^{-1}$ and
+let $X',Y'$ shift these words one place to the right. Take
+$H=X^kY^k$. Moving generators across $\Delta$ shifts their
+indices and $H$ commutes with $\beta$. We may therefore display
+$H^{-1}WH$ as
+\begin{equation}\label{word}
+        Y^{-k}(Y')^k X^{-k}(X')^k\,\Delta\beta .
+\end{equation}
+The two disjoint triples of strands let the power on one side
+act on labels of letters on the other. To make that action
+nonzero we first expand the letters.
+
+\np{Transferring a label}
+In the first four powers of \eqref{word} and then in $\beta$ use
+$r=3,3,4,4,6$ respectively. Leave $\Delta$ unchanged.
+For each letter put $\eta=\operatorname{sign}(i-r)$, $j=i-\eta$,
+and use the chain $g$ of generators from $r$ toward $j$ in
+steps of $\eta$, stopping just before $j$. Use the identity
+\begin{equation}\label{expand}
+ \sigma_i^\epsilon=g
+  (\sigma_j^{-\epsilon}\sigma_i^\epsilon\sigma_j^\epsilon
+     \sigma_i^\epsilon\sigma_j^{-\epsilon})g^{-1}.
+\end{equation}
+It follows from the braid relation since $g$ commutes with
+$\sigma_i$. In the expansion take the label at any letter
+using the prefix internal to that expansion alone. Call it $u$.
+It is supported between $r$ and $i$, and $u_r\ne0$.
+Indeed the middle five labels before applying $g$ have $j$
+coordinates $1,-\epsilon\eta,2,\epsilon\eta,1$ by multiplication.
+The chain transports $e_j$ with coefficient $\pm1$ at $r$ and
+fixes $e_i$. Its own forward labels have coefficient of modulus
+one there by the same propagation. For an inverse-chain letter
+use the whole product times the inverse suffix. Its label is
+the corresponding forward label acted on by $R_i^\epsilon$,
+which preserves coordinate $r$.
+
+For $Z=\sigma_t\sigma_{t+1}^{-1}$ the projection
+\[
+  p_t(v)=(v_t-v_{t+2},\,v_{t+1}-v_{t-1})^t
+\]
+transforms by $\left(\begin{smallmatrix}2&1\\1&1\end{smallmatrix}\right)$,
+setting entries off the coordinate range to zero. The expanding
+eigenvalue is $\Lambda$. The contracting line has irrational
+slope, so the norm after $k$ applications is at least a constant
+times $\Lambda^k$ on any fixed finite set of nonzero integral
+pairs. We verify this hypothesis for the different parts of
+the word.
+
+\np{Growth at every site}
+In the first two powers the multiplier $HP$ up to the start of
+the letter expansion can be written $X^k Z_0$ with $Z_0$ on
+indices at least four. This includes a possible incomplete
+two-letter factor. It leaves $p_1$ unchanged, and $p_1(u)\ne0$
+since $u_3\ne0$ and earlier coordinates vanish. In the next two
+powers write the multiplier as $(Y')^k Z_0$ with indices in
+$Z_0$ at most three. Here $p_5(u)\ne0$ by $u_4\ne0$ and later
+coordinates zero. All these labels have zero old part.
+
+At the $i$th letter of $\Delta$ the label is
+$R(\Delta H)(e_i+\cdots+e_6)$ since $\Delta$ takes this suffix
+sum to $e_1+\cdots+e_i$ under $R$. The suffix has nonzero
+$p_1$ for $i\le3$ or nonzero $p_4$ for $i\ge4$. The two powers
+of $H$ preserve each other's projected pair. Multiplication by
+the fixed invertible $R(\Delta)$ preserves the lower growth estimate.
+
+At an old letter with unexpanded old prefix $P_0$ use instead
+\[
+             M^{-1}v=R(H)z,\qquad z=R(\beta^{-1}P_0)u .
+\]
+Here $z$ runs through a fixed finite set, has its first five
+coordinates zero and sixth coordinate nonzero. Thus $p_4(z)\ne0$.
+The old part and sixth coordinate stay fixed under $H$.
+The cross term and old quadratic form stay bounded. By positive
+definiteness we obtain $Q_M(v)\gg_K\Lambda^{2k}$ everywhere.
+
+\lead{Cost.}
+Within each power the consecutive chains are $g_0$ and
+$g_0\sigma_j$ in alternating order, with $|g_0|\le1$ and $j$
+the companion index of the nearer letter. Cancel common parts
+at each join. This leaves $10k$ middle letters, $2k-1$ intervening
+letters and at most three end letters. From nearer to farther the
+intervening generator cancels against the end of the nearer word
+if its exponent was positive. In the reverse direction it cancels
+against the start of the nearer word if that exponent was negative.
+
+\np{Primeness of the projection}
+At least $k-1$ disjoint pairs cancel per power. Each remaining
+label is unchanged. Thus each power has at most $10k+4$ letters
+and $n\le40k+O_K(1)$. Every middle triple in \eqref{expand}
+survives. The unaltered $\Delta$ supplies a smoothing determinant
+tending to infinity, hence $n\to\infty$.
+
+For each pair of adjacent generator indices $l,l+1$ read just
+those indices cyclically, ignoring signs. There are at least four
+alternations for $k\ge2$. For $l=1,2$ use the triples at $i=l$
+in the last two powers respectively. For $l=3,4,5$ use those
+at $i=l+1$ in the first two powers. For $l\ge6$ the appended
+inverse pair at index $l+1$ provides two triples.
+
+The positions in the braid give cycles by following each position
+straight through all its crossings and back along its closure.
+They partition the projection edges. If a nonconstant two-coloring
+of the vertices cut only two edges there could be just one mixed
+cycle, since neighboring cycles share vertices. The mixed cycle
+cannot be outermost as all its vertices would belong to its only
+neighbor. Its neighbors must have opposite colors and its transitions
+would then number at least four. There are no loops as each
+position meets several crossings. A nugatory vertex would then
+disconnect the graph on removal, with a positive even number of
+its half-edges in each component. This too gives a two-edge cut. It proves primeness and reduction of
+the projection, allowing Reidemeister II moves.
+
+The three determinants are $\gg_K\Lambda^{2k}$ by the common
+quadratic form, which gives the asserted exponent $n/20$.
+Theorem~\ref{test} now excludes bounded outputs simultaneously
+at every site for each sufficiently large diagram. This proves
+Theorem~\ref{all}.\hfill$\square$
+
+\lead{What this proves about a possible unit.}
+One can prescribe $B=c(K)$, or any larger fixed budget. On these
+diagrams all bounded unit outputs then have the form $K\#J'$
+with $J'$ a unit. Indeed every Laurent factor of one is a signed
+monomial, and $V(1)=1$, $V'(1)=0$ make such a knot polynomial
+one. This argument gives no crossing additivity for connected sums.
+
+\np{If the output has no crossing bound}
+The preceding obstruction to bounded outputs made no Jones
+assumption. An exact unit equation gives a second kind of control.
+
+\begin{prop}\label{scalar}
+On the diagrams in Theorem~\ref{all}, for all sufficiently large
+$n$, suppose replacing any crossing $C$ with a tangle drawn with
+$m\le n/30$ crossings gives a unit. Then $K$ is a unit, the
+endpoint pairing is unchanged, and the replacement has the same
+bracket vector as $C$ up to the writhe correction. It preserves
+normalized Jones polynomials on all compatible exteriors.
+\end{prop}
+
+Write $C=A^\epsilon I+A^{-\epsilon}E$, $\epsilon=\pm1$, and the
+inserted bracket as $\alpha I+\beta E$. Let $O$ be the closed
+bracket for $E$, $F=V_K(A^{-4})$, and $w,w'$ the old and new
+diagram writhes. Eliminating the closure for $I$ gives
+\[
+ h-\alpha F=(-A^3)^{-w}\gamma O,
+\quad h=A^\epsilon(-A^3)^{w'-w},
+\quad\gamma=A^\epsilon\beta-A^{-\epsilon}\alpha .
+\]
+At $a$ the bracket state sum gives $|\alpha(a)|\le2^m$, and
+$\gamma(a)$ is a power of $a$ times a Gaussian integer.
+As $|O(a)|\gg_K\Lambda^{n/20}$ we must have $\gamma(a)=0$.
+It follows that $|\alpha(a)|=|F(a)|=1$ by integrality.
+
+Reduce the bracket at $A=1$ modulo two, equivalently reduce
+$a$ to one in characteristic two. Crossing changes have no
+effect here. Descending the two strings in succession reduces
+them to their pairing, with no closed components since the output
+is a knot. The three pairings are $I,E,I+E$. Since $\alpha(a)$
+is a phase unit and $\beta(a)=a^{-2\epsilon}\alpha(a)$, the result
+is $I+E$, the old crossing pairing. The outside orientations can
+therefore be kept and $|w'-w|\le m+1$.
+
+\np{The first surviving coefficient}
+A zero of $\gamma$ at one point need not be an identity. Assume
+$\gamma\ne0$ and use $X=A^4$ near $-1$. Each tangle coefficient
+has one exponent class modulo four and the two classes differ by
+two. Indeed flipping one smoothing changes the weight exponent
+by two. If the planar matching stays unchanged a circle is gained
+or lost. If the matching changes the number of circles stays
+unchanged, as can be checked by closing both planar caps.
+Thus $\gamma$ also has a single class. The equality at $a$
+and $F(a)\ne0$ place $h,\alpha F$ in the same class.
+
+Remove a power of $A$ to make $\gamma$ an integral polynomial in
+$X$. Its first nonzero Taylor coefficient at $-1$ has modulus at
+least one. The other factors on the right are nonzero there,
+of combined modulus $|O(a)|$. This is a lower bound for the first
+nonzero coefficient on the left after shifting by any power of
+$A$ that gives a polynomial in $X$.
+
+Let $B_0$ bound the absolute $A$-exponents in $F$ and $p$ be the
+lowest exponent before cancellation among $h$ and all state
+terms of $\alpha F$. A state has at most $m$ circles, since
+smoothing can add at most one at each site. Thus
+$p\ge-3m-4-B_0$. After shifting by $A^{-p}$ the contribution of
+$h$ is bounded by $2^{(6m+8+B_0)/4}$ in each Taylor coefficient.
+Each state times a term of $F$ contributes its signed coefficient
+times $X^r(X+1)^j$ with $j$ circles and
+$0\le r\le m+1+B_0/2$. The bound per coefficient is $2^r$
+times the absolute coefficient in $F$. Summing the $2^m$ states
+gives $O_K(2^{2m})$, too small since $\Lambda^3>16$.
+
+Hence $\gamma=0$ and $\alpha F=h$. The monomial criterion gives
+$F=1$, proving the bracket assertion. Closing with either planar
+cap now gives a monomial knot polynomial, necessarily one. These
+two tests realize both relative strand orientations, so the same
+writhe correction works on every oriented exterior. This proves
+Proposition~\ref{scalar}.\hfill$\square$
+
+\np{Which shorter fillings suffice?}
+We turn to a crossing-minimum diagram of a nontrivial unit.
+Use a planar disk in which the tangle is rational of slope
+$\alpha$. A slope $(p,q)$ has height zero on the two planar axes.
+Otherwise its height is the sum of the partial quotients for
+$|p|/|q|$. This is the crossing cost of its standard alternating
+drawing. It is minimal relative to the ends. For unequal absolute
+coordinates, turn and mirror the chart so the fraction exceeds one.
+One planar closure is the ordinary reduced alternating two-bridge
+diagram of that continued fraction, with the same crossing count.
+The reduced alternating crossing theorem supplies the lower bound.
+For equal absolute coordinates the ends interleave and one crossing
+is necessary. See also
+\arx{math/0311499\#page=33}{Kauffman and Lambropoulou, Corollaries 5--6}.
+Thus a minimum drawing uses this cost even if the disk was
+presented differently.
+
+\begin{theorem}\label{cheap}
+Suppose $\alpha$ has positive height $r$. If a different rational
+slope $\beta$ of smaller height and the same endpoint pairing
+gives a unit, there is a nontrivial unit of strictly smaller
+crossing number. The unit at $\beta$ may itself be the unknot.
+
+If the original knot minimizes crossing number $c_*$ among all
+nontrivial units, allow $\beta$ to have height \emph{at most} $r$.
+The only possible case is $r=1$ and a switch of the crossing.
+The knot smoothing is an unknot. Both crossing signs yield
+distinct prime units of crossing number $c_*$.
+\end{theorem}
+
+Two slopes have equal pairing exactly when their distance is
+even, since their primitive vectors give the same nonzero class
+modulo two. The opportunity here is that a second filling of the
+same pairing fixes the brackets of infinitely many fillings.
+Their diagram prices and the uniqueness of the unknot filling
+then decide whether the gain in crossing number can be kept.
+
+\np{Interpolating the two fillings}
+In the exterior cover $D=1$ forces $h=d=1$ in the notation of
+Section 2, with no stripping needed. The determinant-one slopes
+are exactly the neighbors of the homological longitude $\lambda$,
+namely $\alpha+j\lambda$. The $\lambda$ closure has determinant
+zero and thus two components, so its pairing is the exterior
+string pairing. The neighbor closures are knots by the parity of
+the determinant. Equivalently their pairings differ from that of
+the exterior.
+
+In this marking a step is a half twist on the two ends of one
+exterior string. Remove the turnback curl from the bracket action.
+The eigenvalues are $1$ and $q=-t$, choosing the positive index
+direction accordingly. With index zero a unit the evaluations
+therefore have the form
+\[
+       P_j=1+x(q^j-1)=t^{U(j\bmod2)} V_j(t)
+\]
+for a fixed rational function $x$. Indeed at even indices the
+orientations of the exterior can be kept. At odd indices one
+exterior arc reverses. The change in the exterior writhe is
+$\pm4\ell$, where $\ell$ is the linking number of the longitude
+closure, and the inserted twists are antiparallel. Thus $U=\pm3\ell$.
+This is the two-string calculation of
+\repo{Detection_4/03-primes.tex}{Detection 4, one rational replacement}.
+
+An additional unit at a nonzero even index gives $x=0$.
+Differentiating $1=t^U V_1(t)$ at one gives $U=0$.
+Here $V'_1(1)=0$ follows from differentiating the knot skein
+relation at one, since the two-component smoothing takes value
+$-2$. Every neighbor now gives a unit.
+
+If any neighbor is the unknot, the exterior cover is a knot
+exterior in $S^3$. It cannot be a solid torus since then every
+determinant-one filling gives $S^3$ and hence the unknot by the
+\arx{2002.00564\#page=29}{branched covering theorem}.
+By \arx{2109.14049\#page=2}{Kotelskiy et al., Theorem 1.2},
+in this situation different slopes produce distinct unoriented
+links. In particular at most one neighbor gives the unknot.
+
+\np{Counting the cheaper neighbors}
+Write $l$ for the height of $\lambda$. For $l=0$ its neighbors
+have heights $|j|$ indexed from the opposite axis, with distance
+$|i-j|$. For $l>0$ use the Farey parents $v,w$ of $\lambda$,
+choosing signs so $\lambda=v+w$. Their heights are below $l$,
+with maximum $l-1$. The neighbors are exactly
+\[
+                   v+j\lambda,\quad w+j\lambda,\qquad j\ge0.
+\]
+In the parent basis the two coefficients differ by one up to
+sign, which proves the list. For $j\ge1$ the cost on each ray is
+$l+j$. To see the height rule, start with the axes bounding the
+quadrant and successively insert the sum of the two bounding
+vectors. Retain the subinterval containing the desired slope.
+This subtracts the smaller coefficient from the larger until
+they agree at one. The insertion depth is exactly the Euclidean
+height. The later parent appears one step earlier, and each
+step beyond $\lambda$ on either ray costs one more.
+
+For $l>0$, if $\alpha$ is a parent, the only other neighbor of
+no greater cost could be the other parent, of distance one.
+Otherwise both parents are cheaper. For $l=0$ there are $2r-1$
+cheaper neighbors. When $r=1$ the unique cheaper neighbor is
+at distance one, with different pairing. Thus under strict cost
+decrease there are at least two cheaper neighbors. With the
+unchanged exterior, at least one produces a nontrivial unit by
+the previous section, at cost at most $c(K)-1$.
+
+In the equal-cost case at a least nontrivial unit this reasoning
+leaves $l=0,r=1$. The two indices are $-1,1$, and the central
+index zero gives the unknot by minimality. The other planar
+axis is the longitude. Both crossing signs have minimum cost
+$c_*$ and their types are distinct. They are prime since a
+homology-sphere surgery on a knot in $S^3$ is prime by
+\arx{math/9704223\#page=21}{Gordon, Corollary 6.7}. A composite
+branch knot would split the cover with both summands nontrivial
+by the branched covering theorem. This proves
+Theorem~\ref{cheap}.\hfill$\square$
+
+\np{The graph at the minimum}
+Suppose a nontrivial unit exists, and let $C=c_*$. Use the
+unoriented knot types of these units with minimum crossing number
+$C$ as vertices, keeping mirrors distinct when appropriate.
+Take every crossing change in every minimum diagram that preserves
+unity. By Theorem~\ref{cheap} the result is again a vertex.
+Direct the edge from the negative crossing to the positive one.
+
+\begin{theorem}\label{paths}
+Every directed walk has length at most $2\lfloor C/3\rfloor-1$.
+More generally, take a sequence $K_0,\ldots,K_d$ of nontrivial
+units joined by negative-to-positive switches with unknot
+nonoriented smoothing and linking-zero oriented smoothing.
+Without any restriction on the sizes of the diagrams used,
+\[
+              d\le \lfloor c(K_0)/3\rfloor+\lfloor c(K_d)/3\rfloor-1 .
+\]
+\end{theorem}
+
+At the minimum the smoothing hypotheses hold by the proof of
+Theorem~\ref{cheap}. In particular the graph is acyclic, even
+if we identify knots with the same bigraded reduced Khovanov
+homology. The possibility of an isolated vertex is important.
+
+\lead{Gradings.}
+Use reduced Khovanov cohomology over $\mathbb F_2$ with the
+unknot in bidegree $(0,0)$. Write $p,m$ for positive and negative
+crossing counts, $b$ for the number of $B$ resolutions and $u$
+for the sum of the unmarked circle labels $\pm1$. The normalized
+cube has
+\[
+ i=b-m,\qquad j=b+p-2m+u,\qquad 2z=j-2i=p-b+u .
+\]
+Here $A$ is the zero resolution. It is oriented at a positive
+crossing. For knots $j$ is even by comparison with the oriented
+state and the parity change in circle count at each switch of
+resolution. The Euler characteristic of a unit gives
+\[
+                \sum_i(-1)^i\dim H^{i,j}={\bf1}_{j=0}.
+\]
+We will measure a switch by the displacement of $z$.
+
+\np{Bounding the available diagonals}
+For a connected projection with all-$A$ and all-$B$ circle
+counts $s_A,s_B$, one has on reduced cohomology
+\begin{equation}\label{khdiag}
+              s_B-1-m\le 2z\le p-s_A+1.
+\end{equation}
+Here is a cube argument that also fixes the shifts.
+Before normalization bound $u-b$ between
+$s_B-1-(p+m)$ and $1-s_A$. If both resolutions at a crossing
+are connected, use induction and the long exact sequence from
+the $B$ subcomplex and $A$ quotient. In the quotient $s_A$
+is unchanged and the count for $B$ differs by one, with one
+fewer crossing. In the subcomplex $s_B$ is unchanged, the
+count for $A$ differs by one and $u-b$ shifts down by one.
+This gives both inequalities for a class coming from either
+term in its bidegree.
+
+Otherwise every crossing is nugatory. A disconnecting smoothing
+separates the adjacent pairs in disjoint outside projections and
+gives a separating curve through the crossing. Choose a side of
+such a separation containing the fewest other crossings. If one
+remained, separating at it on the side away from the first crossing
+would give a smaller choice. Thus a curl can be removed. A positive
+curl adds one to $p,s_A$ and a negative curl one to $m,s_B$.
+Normalized invariance gives \eqref{khdiag} by induction from the
+circle.
+
+On a unit the bracket is $(-A^3)^{p-m}$. Its upper state bound
+is $3(p-m)\le p+m+2s_A-2$, since one change costs two powers
+and can add at most one circle. Consequently
+\[
+       2z\le p-s_A+1\le\min(p,2m)\le 2(p+m)/3 .
+\]
+Reflection gives the opposite estimate. Taking a minimum drawing
+yields $|z|\le r(K)=\lfloor c(K)/3\rfloor$ for any unit. This
+bound concerns the knot independently of which drawing will
+supply the crossing change.
+
+\np{Persistence along a switch}
+Write $L$ for the oriented smoothing, $U$ for the other. The
+counts of negative crossings in the two smoothing diagrams agree.
+Indeed reversing one exterior string changes the mixed writhe
+by $4\lk(L)=0$ up to sign. With a common marked point off the
+disk and brackets denoting increases of bidegree, the two cube
+sequences are
+\[
+\begin{aligned}
+0&\longrightarrow C(U)[1,2]\longrightarrow C(K_+)
+        \longrightarrow C(L)[0,1]\longrightarrow0,\\
+0&\longrightarrow C(L)[0,-1]\longrightarrow C(K_-)
+        \longrightarrow C(U)[-1,-2]\longrightarrow0 .
+\end{aligned}
+\]
+They follow by taking the one-resolution subcomplex in each case.
+As $U$ contributes a single generator, at $i\ne0$ the multiset of
+$(i,z)$ changes by the following rule. At most one $(-1,0)$ is
+lost. All surviving $z$ increase by one. At most one $(1,0)$ is
+then added. Indeed at $i=-1$ the shifted group from $L$ injects
+into the negative endpoint with cokernel of dimension at most
+one at $j=-2$. At $i=1$ the positive endpoint surjects onto the
+shifted group from $L$ with kernel of dimension at most one at
+$j=2$. The other comparisons at nonzero $i$ are isomorphisms.
+
+Thus positive homological degrees persist forwards and negative
+ones backwards. The dimensions suffice, even across changes of
+diagram. In particular if any degree $|i|\ge2$ occurs, the
+maximum $z$ at that degree grades the entire undirected component,
+increasing by exactly one along every directed edge.
+
+Every vertex has cohomology in some degree $i\ne0$. Otherwise
+the Euler identity would give rank one, impossible by
+\arx{1005.4346\#page=2}{Kronheimer--Mrowka, Corollary 1.3 and Proposition 1.4}
+and universal coefficients. The rational reduced rank exceeds
+one, so the mod-two rank does also. If there is a positive degree at the
+start or a negative degree at the end, a diagonal shifts upwards
+by $d$ between endpoints. This gives $d\le r(K_0)+r(K_d)$.
+
+\np{When no class runs the full length}
+In fact equality in the last bound is impossible. For a positive
+degree $i$ persisting from the start, its last diagonal would be
+$r(K_d)$, at $j=2(r(K_d)+i)>0$. The Euler identity requires
+a class of opposite parity at this $j$. Its degree is strictly
+larger by the upper diagonal bound, hence at least two. Translating
+it back all $d$ steps goes below $-r(K_0)$. For a negative
+degree at the end use the lower bound at the start, which forces
+a companion of strictly smaller degree, at most $-2$.
+
+Assume now the start has no positive degree and the end no negative
+degree. Any negative degree on the walk must disappear, so it
+is $-1$, with $z\le0$ since it can disappear only at zero before
+a shift. Every positive degree is $1$ with $z\ge0$ by the
+reverse argument. Let $a$ be the first index having a positive
+degree. At $a-1$ a negative degree must occur.
+
+Follow a negative occurrence there backwards. At the start its
+diagonal is at most $-(a-1)$. Since the start only has degrees
+$-1,0$, the Euler identity forces a class in degree zero at the
+same quantum grading, one diagonal lower. Thus $a\le r(K_0)$.
+Follow a positive occurrence at $a$ forwards. Its final diagonal
+is at least $d-a$. The same reasoning at the end gives
+$d-a+1\le r(K_d)$. Addition proves Theorem~\ref{paths}, saving
+one in this case.\hfill$\square$
+
+\lead{A test with one direction prescribed.}
+A finite acyclic graph has a sink. Consequently, if the set of
+nontrivial units is nonempty, there is a least one for which
+\emph{no negative crossing in any minimum diagram} can be
+switched to preserve unity. At a source interchange the signs.
+This localizes a possible contradiction. It would suffice to
+force one outgoing switch for every least unit, with complete
+freedom to choose the minimum diagram. Even if the first
+resulting knot has the same crossing number, the argument cannot
+run indefinitely. We do not prove the required existence.
+
+The next section gives a test for such a switch using only the
+geometry of its smoothings.
+
+\np{Selecting a terminal knot}\label{terminal}
+There is a direct way to choose the terminal example. Among all
+least nontrivial units take one maximizing
+\[
+   z_+(K)=\max\{(j-2i)/2 : H^{i,j}(K)\ne0,\ i>0\},
+\]
+with the empty maximum understood as $-\infty$. This maximum
+over knots is finite and attained with a nonempty set. Indeed
+every vertex has some nonzero homological degree and mirroring
+negates both gradings by duality of the reduced cubes. Persistence
+would increase $z_+$ at an outgoing edge.
+
+\begin{corollary}\label{terminaltest}
+If nontrivial units exist, there is a least one with the following
+property in every minimum diagram. At each negative crossing either
+the one-component smoothing is nontrivial or the two-component
+smoothing has nonzero linking number.
+\end{corollary}
+
+\begin{proof}
+At a crossing as in the contrapositive, let $U$ be the unknot
+smoothing, $L$ the oriented smoothing, $w$ the exterior writhe
+in the original orientation and $W=(-A^3)^w$. Reversing one
+exterior string changes the writhe by $\pm4\lk(L)=0$.
+Hence $\br{U}=W$. The negative crossing equation gives
+\[
+        A^{-1}\br{L}+A\br{U}=-A^{-3}W ,
+\]
+so $\br{L}=\delta W$. It follows that
+$A\br{L}+A^{-1}\br{U}=-A^3W$, exactly unity at the positive
+crossing. Theorem~\ref{cheap} guarantees a distinct nontrivial
+minimum endpoint, contradicting maximal $z_+$.
+\end{proof}
+
+Thus a proposed move can be tested without calculating another
+Jones polynomial. The geometric condition is strong. In fact on
+these minimum diagrams it is necessary as well, by Sections 19--21.
+Forcing it solely from unity would still require new input.
+In particular a construction starting with a pair of successful
+fillings would assume the very phenomenon to be explained.
+
+\np{Two crossings of slack}\label{slack}
+Call a negative crossing eligible here if the knot smoothing is
+an unknot and the oriented smoothing has linking number zero.
+This definition involves no evaluation of a second knot polynomial.
+
+\begin{theorem}\label{hmin}
+If there is a nontrivial unit, there is a nontrivial prime unit
+$K$ such that in \emph{any} diagram switching an eligible crossing
+produces a nontrivial prime unit $K'$ satisfying
+\[
+                         c(K')\ge c(K)+3.
+\]
+In particular no diagram of $K$ through $c(K)+2$ crossings
+contains an eligible crossing.
+\end{theorem}
+
+\begin{proof}
+A nontrivial unit has a prime unit summand by multiplicativity.
+After mirroring if necessary, such a prime has $z_+>-\infty$.
+Minimize the nonnegative integer
+\[
+                      H(K)=c(K)-3z_+(K)
+\]
+over all such primes, using Section 22. The calculation in
+Section 25 gives unity at the switched endpoint in any diagram.
+Section 23 gives $z_+(K')\ge z_+(K)+1$, so the endpoint is
+nontrivial. The unknot smoothing identifies the exterior cover
+as a knot exterior in $S^3$, and the surgery argument of Section
+20 gives primeness. Thus $H(K')\ge H(K)$, proving the assertion.
+\end{proof}
+
+There is also a bound on the cost of reaching a knot with no
+eligible site through two extra crossings. Start with any prime
+unit of crossing number $C$ with $z_+$ finite. As long as an
+eligible site occurs within this allowance, switch it. Each step
+retains primeness and lowers $H$ by at least one. For $d$ steps
+ending at cost $c_d\le C+2d$, Theorem~\ref{paths} gives
+\[
+ d\le\lfloor C/3\rfloor+\lfloor(C+2d)/3\rfloor-1
+ \ \Longrightarrow\ d\le 2C-3,\qquad c_d\le5C-6 .
+\]
+This endpoint need not minimize $H$ globally. In this extension
+we exclude eligible sites, leaving open whether other switches
+can preserve unity outside the minimum setting.
+
+\np{A disk test without added crossing cost}
+Take the prime $K$ minimizing $H$ in Theorem~\ref{hmin}.
+In any minimum drawing consider a disk meeting just two parallel
+strands oriented the same way. These strands can be far apart
+in the order along the knot. Replace them by a cup and cap.
+If the result is an unknot, the signed crossing sum \emph{between}
+the two exterior arcs, with their original orientations, cannot
+be $-1$.
+
+Indeed insert a cancelling negative and positive crossing in the
+disk. At the negative site the knot smoothing gives the stated
+reconnection with one removable curl. The oriented smoothing
+retains the positive crossing. Its components run along the two
+exterior arcs separately, so their linking number would be
+$(-1+1)/2=0$. This contradicts the two-crossing allowance.
+For instance, take the strands just before a crossing of sign
+$\epsilon$ in a downward braid chart. The sum is
+$2\lk(L)+\epsilon$, with $L$ the oriented smoothing of that
+crossing. A trivial knot smoothing is therefore excluded for
+$\epsilon=-1,\lk(L)=0$ and for $\epsilon=1,\lk(L)=-1$.
+
+\lead{A rational disk.}
+More generally suppose a disk has rational slope $\alpha$ of
+height $r$, and a neighbor $\beta$ of height at most $r$ gives
+the unknot. The exterior longitude $\lambda$ is adjacent to
+both slopes. In a collar chart with smoothings $\beta,\lambda$,
+the first is the knot smoothing and the second the oriented one.
+The old filling is a crossing. It cannot be negative with
+$\lk(Y(\lambda))=0$ in the induced orientation.
+
+Indeed the other crossing has slope $\alpha\pm2\beta$ up to
+sign. Its height is at most $r+2$. For $r=0$ use the axes.
+Otherwise $\beta$ is a Farey parent by the neighbor list.
+Take signs so $\alpha=\beta+v$ with $v$ the other parent.
+The sum $\alpha+2\beta$ takes two further insertions, while
+$\alpha-2\beta=v-\beta$ is the earlier neighbor across the
+parent edge, or the other diagonal for two axes. Thus switching
+and redrawing the new slope in the original chart costs at
+most $c(K)+2$, contrary to Theorem~\ref{hmin}. The collar itself
+need not have small cost.
+
+\np{Two adjacent crossings}
+The test of Theorem~\ref{test} uses four ends. A disk consisting
+of a small neighborhood of a projection edge and its two distinct
+incident crossings has six ends. The following complementary
+result concerns a different construction. It addresses every such
+disk on the same diagram.
+
+\begin{theorem}\label{adj}
+For each positive knot determinant $D$ there is a fixed marked
+diagram of a crossing, isotopic to that crossing relative to the
+ends, with the following property. In any determinant-$D$ knot
+diagram with crossings, replace every crossing by this diagram,
+positioned according to a checkerboard shading and mirrored for
+the opposite sign. On the result neither smoothing at any crossing,
+nor any cheaper filling of any six-ended edge disk giving a knot,
+has determinant $1$ or $D$. A prime reduced projection stays
+prime and reduced. For $D=1$ a template of $141\,376\,284$
+crossings suffices.
+\end{theorem}
+
+A cheaper six-ended filling has zero or one crossing. Discard
+closed components since the output is required to be a knot.
+There are five planar matchings. A self-crossing gives only a
+curl. Otherwise the arc missing the crossing cuts off two
+consecutive ends. Its six positions and two hands give twelve
+further tests. Allowing changed endpoint pairings matters here.
+
+\lead{Signed tree sums.}
+Use the signed black Tait graph with crossing signs $s=\pm1$
+and reduced Laplacian $L$. These signs refer to the shading,
+independent of knot orientation. At $A=a$ only bracket states
+with one circle survive, and they correspond to spanning trees.
+Indeed a thickened planar subgraph has as many boundary circles
+as components plus cycle rank. Inclusion relative to omission
+has phase $i$ or $-i$, so trees give the signed cofactor up to
+a common phase. Hence $|\det L|=D$. All inverse entries are in
+$D^{-1}\ZZ$.
+
+\np{Seventeen numbers at an edge}
+For incidence columns $e,f$ of the two edges directed out of
+the common black region, with signs $s,t$, put
+\[
+ (e,f)^t L^{-1}(e,f)=\begin{pmatrix}a&b\\b&c\end{pmatrix},
+ \qquad d=ac-b^2 .
+\]
+In this part $a$ denotes an inverse entry. Normalize tree sums
+by the signed original determinant. The two single values are
+$a,1-sa$. Assign variable weights $x,y$ in place of $s,t$.
+The determinant lemma gives
+\[
+ 1+(x-s)a+(y-t)c+(x-s)(y-t)d
+     =u+vx+wy+dxy ,
+\]
+where $u=1-sa-tc+st d$, $v=a-td$, $w=c-sd$.
+The coefficients count the contractions indicated by the two
+incidence columns. The third pair merger of black boundary
+intervals uses $e-f$ and gives $z=v+w-2b$. Indeed after removing
+both edges the normalized mixed cofactor stays $b$. Add
+$h(ef^t+fe^t)$ while removing them. The trace term contributes
+$2bh$, the two-dimensional determinant uses $st-h^2$ and
+has no linear term. This works also when the deleted matrix
+is singular. A forced merger already made outside creates a
+cycle and has zero tree contribution.
+
+The five planar partitions of three black intervals now give
+\[
+              u,d,v,w,z .
+\]
+A crossing inserts a signed edge before any merger or after a
+single pair merger. The twelve remaining numbers up to sign are
+\[
+              X\pm Y,\qquad X\in\{u,d\},\quad Y\in\{v,w,z\}.
+\]
+Take absolute values and multiply by $D$ to recover the output
+determinants. Our task is to avoid $\pm1$ and $\pm1/D$ among
+the normalized numbers. The same rule applies simultaneously at
+every edge of the drawing.
+
+\np{What substitution does to the matrix}
+Represent a crossing by a partially closed braid diagram with
+two black poles. In each positive diagram below, ground one pole
+and invert its signed Laplacian. Write $G$ for the resulting
+pairing of incidence columns, $e_*$ for the pole difference.
+The finite calculations verify an integral inverse and
+$G(e_*,e_*)=1$. Set
+\[
+ g_i=G(e_i,e_*),\qquad F_{ij}=G(e_i,e_j)-g_i g_j .
+\]
+The cofactor formula gives an invertible interior block.
+Eliminating it leaves conductance one between the poles, so
+substituting this box does not change any inverse pairing on
+untouched exterior edges.
+
+More precisely, replacing a sign-$s$ edge of diagonal $a$ gives
+the new internal pairing
+\[
+                     s F_{ij}+g_i g_j a .
+\]
+To see this, subtract from the interior variables their harmonic
+extension of the two pole values. Completing the square gives
+an independent interior form and the original exterior form.
+The potential drop on edge $i$ has coefficient $g_i$ on the
+pole difference, and the independent part has inverse pairing
+$F_{ij}$. Mirroring multiplies the internal inverse by $-1$
+and leaves the extension unchanged. This also works with
+coincident poles by restricting their difference to zero.
+Between distinct boxes only the old mixed entry multiplied by
+the two gains survives, up to the incidence directions.
+
+For $p=sa$, an internal edge with positive-template sign $S_i$
+therefore has normalized diagonal
+\begin{equation}\label{child}
+                   p_i=S_i(F_{ii}+g_i^2 p).
+\end{equation}
+All internal tests are affine integral functions of $p$.
+The two-by-two update has rank at most one, so the quadratic
+term in $d$ cancels. A simultaneous sign reversal of the template
+preserves the absolute tests. This reduces infinitely many
+possible exteriors to arithmetic in one variable.
+
+\np{One box and its four corners}
+Use the 320-letter five-strand word $W$ printed on the following
+page. Close strands 3 through 5 on the right, leaving 1 and 2
+open. In the braid group
+\[
+ W=q_0(\sigma_1\sigma_2\sigma_3\sigma_4)q_0^{-1},\qquad
+ q_0=\sigma_3^{-4}\sigma_1^{-4}.
+\]
+For a finite verification take the word
+$q_0^{-1} W q_0(\sigma_1\sigma_2\sigma_3\sigma_4)^{-1}$.
+Repeatedly process the leftmost negative-positive pair. Cancel
+inverses, commute distant letters, and for adjacent indices
+replace $(-i,j)$ by $(j,i,-j,-i)$ by the braid relation.
+The 340 letters become 96. Negate all letters, a braid
+automorphism, and repeat to get the empty word. In the partial
+trace the power of $\sigma_3$ slides off around the closed
+strands. Three destabilizations leave $\sigma_1$ conjugated by
+a power of itself.
+
+Shade sectors numbered from zero on the left, with odd sectors
+black. A letter of odd index joins the black intervals above
+and below with its own sign. An even index joins left and right
+with the opposite sign. Close the braid sectors cyclically
+except the black sector between the two open strands, keeping
+its top and bottom separate. The four terminal crossings, numbered
+from zero, have data
+\[
+\begin{array}{c|rrrr}
+       &\mathrm{TL}&\mathrm{BL}&\mathrm{TR}&\mathrm{BR}\\\hline
+ i     &35&306&5&309\\
+ S_i   &-1&1&-1&-1\\
+ F_{ii}&-48&-26&-25&-13\\
+ |g_i| &5&3&3&4
+\end{array}
+\]
+There is no internal arc between terminals. Reflecting the box
+horizontally or vertically while reversing crossing heights,
+or using both operations, places terminal 306 at any corner while
+retaining the shaded crossing type.
+
+\np{The five-strand certificate}
+Each entry is a signed generator index. Read the rows from
+left to right in order. The verification uses the word as given,
+without simplification before the determinant calculations.
+
+\begin{center}
+\begingroup\small\ttfamily
+\begin{tabular}{@{}r@{\hspace{10pt}}l@{}}
+\toprule
+\textsf{Start}&\textsf{Letters}\\
+\midrule
+0 & +4-3-4-3\quad +4+2-3-2\quad +4+3+3+4\quad -3-4-3-3\\
+16 & -4+2+2-3\quad -3-2-2+4\quad +3-4-3-4\quad -2+3+2+2\\
+32 & +2+2+2-1\quad -2-3-3-2\quad -3+2+3+3\quad -1+2+1-2\\
+48 & -3-2+3+2\quad -3+2+2+2\quad +1+2+1-2\quad -1-3-2+3\\
+64 & +4+3-4-4\quad -3-4+3+4\quad +4+3-4-3\quad -4-3-4+3\\
+80 & +4+3-4-4\quad +3+2+3-2\quad +4+3+2-3\quad -3-3-4-4\\
+96 & -3-4-3-3\quad -4-4-4-3\quad -3-4+3+4\quad +3+3+4+4\\
+112 & +3+3+4+3\quad +4+3+4+3\quad -4+3+3+4\quad -3-3+4+3\\
+128 & +4-3-3+4\quad +3+4-3-2\quad -2-2+3+3\quad +3+2-1-2\\
+144 & -1+2+2-1\quad +2+1-2-1\quad -2-2-1+2\quad +2+2-1+2\\
+160 & +3+2-3+4\quad +3-4-3-4\quad -1-2-1+2\quad -3-2-3+2\\
+176 & +3+2-3-2\quad +3+2+3+2\quad +3+2-3-2\quad -2-3+2-1\\
+192 & +3+2-4-3\quad +4+4+2+3\quad +2-3-2+4\quad -3-4-4-3\\
+208 & -4-4-3+4\quad +3+3+4-2\quad -3-1+2-3\quad -4-4+2+3\\
+224 & -2-3-2-4\quad +3+3+4-3\quad -3-3-4+3\quad +4+3-2-2\\
+240 & +3+4-3-4\quad -1-2+1+2\quad +1+1+2-1\quad -2-4-3+4\\
+256 & +3+4+2+1\quad -2-1+3+3\quad +3+2-1-2\quad -3+2+3-2\\
+272 & -1-2+1+2\quad -1-2+1+2\quad +1+1-3-3\quad -3+4+3-4\\
+288 & -3-4+2-3\quad -2+3+2+3\quad +3+2-3+2\quad -3-3+2+3\\
+304 & +1+2+1-2\quad -3+2+3-4\quad -4-3-4+3\quad +4+3+4+4\\
+\bottomrule
+\end{tabular}\endgroup
+\end{center}
+
+\noindent
+The script \texttt{adv12check.py} checks the braid identity and
+the closed example. The cyclic transitions for pairs of consecutive
+generator indices are $62,104,120$. The closure alone is an
+unknot with prime reduced projection. Its 640 single smoothing
+tests and $640\cdot17$ edge tests already avoid determinant one.
+What remains is to keep the tests valid at the joins between
+different copies in an arbitrary diagram.
+
+\np{The joins inside a box}
+First surround every crossing by its copy of $W$, replacing
+the crossing. Next, along each of the four exterior arcs at a
+box, replace the terminal crossing by another $W$ with 306 facing
+outwards. Continue along this arc by replacing just that terminal
+in the newest copy, always facing 306 outwards.
+
+For the initial box put $H_{ij}=F_{ij}+g_i g_j p$. When a terminal
+$i$ is replaced, each of its three interior arcs goes to an old
+neighbor $j$. Its new endpoint is a terminal $l$ of the child.
+The three entries and two signs at this join, in the positive
+parent convention, are
+\[
+ \left(S_iF_{ll}+g_l^2 H_{ii},\ \pm g_l H_{ij},\ H_{jj}\right),
+                 \qquad S_iS_l,\ S_j .
+\]
+The $p$-dependent part again has rank at most one. We test every
+$l$ and both signs. Later extensions retain these joins, since the
+other three child terminals stay untouched. There are no internal
+terminal-to-terminal arcs to cause interference. This proves by
+induction that each finished edge is internal to a copy, is one of
+these joins, or lies on an arc of the diagram just before the
+initial $W$ substitutions.
+
+\lead{Check at zero.}
+At $p=0$ the single and pair tests in $W$, including the two
+removed closure arcs as extra tests, number $11520$. The joins
+add $4\cdot3\cdot4\cdot2=96$ lists of seventeen. The
+$13152$ intercepts are integral, different from $\pm1$ and of
+modulus at most $197595$. These finite identities are verified
+in \texttt{barrier12.py} by the Laplacian formulas, with every
+proposed inverse multiplied back over the integers.
+
+Set $M=197596$. If $|p|>M$, nonconstant tests have modulus
+greater than one and constant tests avoid all four targets.
+Each of the four terminal updates preserves this strict bound
+by the table. This handles every depth once the initial inputs
+are sufficiently large.
+
+\np{Arcs between boxes}
+An arc of the previous diagram ends at two distinct terminals,
+even for a loop at one old crossing. Extend both ends $h$ times.
+The signs at these two terminals persist, as terminal 306 has
+positive sign. At each step both normalized diagonals undergo
+$p\mapsto-26+9p$ and the mixed entry is multiplied by $\pm9$.
+This is the reason for using the same terminal on the two sides.
+
+For $x=9^h$ the final normalized diagonals and mixed entry have
+the form
+\[
+       13/4+x(p_1-13/4),\qquad
+       13/4+x(p_2-13/4),\qquad \pm x b .
+\]
+The starting $p_1,p_2,b$ are in $D^{-1}\ZZ$. Undo the two
+diagonal signs before using the seventeen formulas. At $x=0$
+the absolute values of the tests times 16 for both choices of
+each sign form the set
+\[
+  \{0,36,52,65,81,117,153,169,198,234,286,315,403\}.
+\]
+Every test times $16D^2$ is an integral polynomial in $x$.
+Subtracting any target times $16D^2$ leaves a nonzero integer
+constant of modulus at most $419D^2$. Choosing $9^h>419D^2$
+excludes a root by reduction modulo $9^h$. In particular $h=3$
+works at $D=1$, with cost $320+12\cdot319=4148$ per site for
+this stage.
+
+\lead{Ordering the construction.}
+Before using a single $W$, we must arrange acceptable values of
+the normalized diagonals. Substituting at only one old crossing
+at a time leaves the other old entries unchanged, so all choices
+can be planned simultaneously. For a fixed rule independent of the
+input diagram we need the same choices to work for an entire
+arithmetic progression of possible values of $p$.
+
+\np{Preparing the initial diagonals}
+The first family of preliminary boxes uses \eqref{word} on eight
+strands with $\beta=\sigma_7$, expanded by \eqref{expand} with
+no cancellations and no appended old pairs. Close strands 1
+through 6 on the left. The conjugator $H$ slides through these
+closing arcs and cancels, and six left destabilizations leave the
+crossing. Shade odd sectors, with sector 7 split at the opening.
+The length is $56k+11$. For $k=8,16$ the inverse calculation
+gives $g_i^2\le1$ and the following ranges of $|F_{ii}|$.
+\[
+\begin{array}{r|rr}
+ k&\min&\max\\\hline
+ 8&283794&9211866\\
+16&1384580094744&44883140241120
+\end{array}
+\]
+For $|p|>9211866+M$ use $k=8$, otherwise use $k=16$.
+Equation \eqref{child} then gives $|p_i|>M$ at every descendant.
+
+To make the choice independent of $p$, use a second family.
+For $a<0$, $b>1$, start with
+\[
+          \sigma_2^a\sigma_1\sigma_2^{b-a}\sigma_3\sigma_2^{1-b}.
+\]
+Close strands 1 and 4 separately on their outside edges. Each
+outer letter destabilizes, leaving $\sigma_2$. Before drawing,
+expand each $\sigma_2^\epsilon$ by the middle five letters of
+\eqref{expand}. With $t$ the accumulated exponent of the middle
+generator before this letter, choose companion index 1 if
+$|t-a|\ge |b+1-t|$ and 3 otherwise. Shade the even sectors.
+The two outside black regions are separate, with the central
+black region changing at each index 2. At $a=-5,b=5$ the
+97 individual maps \eqref{child} are constant or have slope
+of modulus at least 16. Indeed, for endpoint potentials $X,Y$
+and companion rail potential $R$, the central vertex of the
+five-letter expansion has potential $X+Y-R$ by its three
+incident signs. Eliminating it recovers the old edge. Under unit
+pole drop the path potential at $t$ is $1-t$ and the rail has
+$1-c$, with $c=a$ or $b$ chosen as above. Put $v=t-c$.
+The five gain moduli are $|v|,|v+\epsilon|,|2v+\epsilon|,
+|v|,|v+\epsilon|$. Here $|v|\ge5$. The two outer letters have
+zero gain. This also follows from \texttt{uniform12.py}.
+
+\np{A single rule at a prescribed determinant}
+Apply the 97-crossing diagram recursively at every site for $k_0$
+stages, where
+\[
+             16^{k_0}>2D(44883140241120+M).
+\]
+For each resulting crossing its normalized diagonal as a function
+of the original input $p\in D^{-1}\ZZ$ is constant or has slope
+of modulus at least $16^{k_0}$. Its image therefore has at most
+one value of modulus at most $44883140241120+M$. Use the
+eight-strand choice for that one value if present. Outside the
+interval either choice works. This specifies all preliminary
+boxes independently of the exterior. Now apply the $W$ stage
+with the fixed $h$ of Section 34.
+
+\lead{Smaller certificate at determinant one.}
+Instead of estimating the intercepts, collect the integer roots
+of the affine tests at $\pm1$. Evaluate each test at zero and
+one to recover its coefficients. No constant test hits a target.
+There are 131 integers. Enlarge this set by all integral inverse
+images under the four maps \eqref{child} in the terminal table
+until stable. This gives 150 integers between $-711$ and $6187$.
+Avoiding them at the initial site suffices for the entire
+interior construction.
+
+Use the four-strand diagram at $(-22,22)$ with 437 crossings.
+For each of its affine maps choose the first of the following
+options for which every composed image of $\ZZ$ misses the 150
+integers. The options are no further expansion, or the eight-strand
+box with $k=5,6,7$ in that order. For a composed map $A+Bp$
+and forbidden value $z$, test divisibility of $z-A$ by $B$
+if $B\ne0$, and equality $z=A$ if $B=0$. The two constant
+maps of the initial diagram both take value one and need an
+expansion. The counts are $326,88,20,3$. Hence before the final
+stage there are
+\[
+              326+88\cdot291+20\cdot347+3\cdot403=34083
+\]
+crossings. Multiplication by 4148 gives the asserted size.
+
+\np{Checking the projection and the scope}
+All the partially closed boxes used above pass the cyclic
+alternation test of Section 15 on taking the full braid closure.
+Capping the four stubs instead by one new vertex also preserves
+the lower bound four on cuts. Indeed each separated closure pair
+still contributes at least one cut edge, and isolating the cap
+costs four.
+
+To insert a box, remove a crossing and the cap vertex and
+splice the four corresponding stubs. If a vertex coloring splits
+both surviving parts, each part contributes at least two internal
+cut edges. Capping by the majority color of its four stubs adds
+at most two, and the capped cut has size at least four. If a part
+is monochromatic, use that color to cap the opposite part. This
+proves the cut bound on the result. No loops arise in splicing
+the loopless prime reduced projections. This proves
+Theorem~\ref{adj}.\hfill$\square$
+
+\lead{Finite checks.}
+The word and all constants can be checked without constructing
+the large plane diagram. The file \texttt{verification.txt}
+records the commands. The second implementation
+\texttt{cb12roots.py} computes the four-strand maps again from
+a path with two pendant edges and tests the composite images
+directly. The direct bracket evaluation in
+\texttt{cb12bracket.py} compares the seventeen values in 69
+small disks. The general proof uses the tree expansion.
+
+\lead{The remaining problem.}
+The diagrams in the two constructions can be shortened by
+undoing the substitutions or braid moves. Their purpose is to
+test deductions from the polynomial and the compatible cut data
+on an arbitrary drawing. At a true crossing minimum, a separate
+argument can use the fact that every cheaper knot diagram with
+$V=1$ is trivial. Theorem~\ref{cheap} turns this fact into a
+restriction on entire sets of rational fillings. Theorem~\ref{hmin}
+also gives a terminal prime knot for the geometric switch test.
+The missing implication is to force a suitable move at that knot,
+or to exclude it directly. Neither polynomial agreement at the
+cuts nor the termination bound supplies that implication.
+\end{document}

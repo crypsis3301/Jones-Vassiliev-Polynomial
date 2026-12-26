@@ -1,0 +1,1968 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[top=25mm,bottom=24mm,left=25mm,right=25mm,headheight=15pt,headsep=9mm,footskip=12mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,amssymb,mathpazo,microtype,fancyhdr,titlesec,booktabs,xcolor,tikz}
+\usepackage[colorlinks=true]{hyperref}
+\definecolor{ink}{HTML}{152E41}
+\definecolor{sea}{HTML}{056961}
+\definecolor{mist}{HTML}{EBF4F2}
+\definecolor{slate}{HTML}{486276}
+\definecolor{rust}{HTML}{AA4B2D}
+\hypersetup{linkcolor=sea,urlcolor=sea,citecolor=sea,pdftitle={Composition of Jones units},pdfsubject={Changing cuts and counting prime factors}}
+\newcommand{\tagline}[1]{\textsf{\footnotesize\bfseries\color{sea}#1}}
+\newcommand{\lead}[1]{\par\medskip\noindent\textbf{\color{sea}#1}\enspace}
+\newcommand{\panel}[1]{\par\smallskip\noindent\begingroup\setlength{\fboxsep}{9pt}\colorbox{mist}{\parbox{\dimexpr\linewidth-18pt\relax}{#1}}\endgroup\par\smallskip}
+\newcommand{\UU}{\mathcal U}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\repo}[2]{\href{https://github.com/crypsis3301/Jones-Vassiliev-Polynomial/blob/9886e08473f894aaa4a4941c458e15037a510631/#1}{#2}}
+\newtheoremstyle{main}{7pt}{6pt}{\itshape}{}{\color{sea}\bfseries}{.}{.5em}{}
+\theoremstyle{main}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\titleformat{\section}{\Large\bfseries\color{ink}}{\color{sea}\thesection}{.6em}{}
+\titlespacing*{\section}{0pt}{0pt}{10pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\tagline{JONES POLYNOMIALS}}\fancyhead[R]{\small\sffamily\color{slate}Composition of Jones units}
+\fancyfoot[L]{\footnotesize\sffamily\color{slate}Research draft\quad/\quad 25 December 2026}
+\fancyfoot[R]{\bfseries\color{sea}\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\setlength{\parindent}{1.2em}
+\setlength{\emergencystretch}{1.5em}
+\setlength{\abovedisplayskip}{7pt}
+\setlength{\belowdisplayskip}{7pt}
+\linespread{1.32}
+\setlength{\parskip}{2pt}
+\raggedbottom
+\begin{document}\color{ink}
+\newcommand{\np}{\newpage\section}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\wt}{\operatorname{wr}}
+\newcommand{\Hx}{\mathcal H}
+\newcommand{\RRR}{\mathcal R}
+\newcommand{\A}{\mathcal A}
+\newcommand{\FF}{\mathbb F}
+\newcommand{\arx}[2]{\href{https://arxiv.org/pdf/#1}{#2}}
+\newcommand{\ZZZ}{\mathcal Z}
+\newcommand{\rk}{\mathsf{I}}
+
+\newcommand{\CC}{\mathbb C}
+\newcommand{\cat}{\operatorname{Cat}}
+\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\id}{\operatorname{Id}}
+\noindent\tagline{RESEARCH NOTE \quad 10 \quad / \quad KNOT DETECTION}
+\par\medskip
+{\LARGE\bfseries Which compositions of knots\\[2pt]survive a change of cut?\par}
+\medskip
+{\large\color{slate}Connected sums and the number of prime Jones units\par}
+\bigskip
+
+Cut a knot open in several places. Keep the caps that put it
+back together. Make several copies of the cut knot, perhaps
+reflecting some, and reconnect the ends by a fixed system of
+arcs. Can this give a new operation on knots?
+
+\panel{\textbf{A rigidity theorem.}
+If even one fixed tuple of input knots gives only finitely many
+output types as the marked cuts vary, the reconnection is a
+connected sum of the prescribed closures and fixed extra knots.
+Otherwise varying the cuts of that tuple produces exponentially
+many different prime factors through crossing number $N$, at
+bounded bridge number.}
+
+\textbf{What if only the Jones polynomial is fixed?}
+Even a bound on its span for one tuple forces a product
+formula on \emph{all} knots. The polynomial is exactly that
+of the indicated connected sum with a fixed factor. Under
+a diagram size bound one specially prepared tuple of cuts
+tests this law, even for two arcs.
+
+The two conclusions differ. A reconnection can obey the
+polynomial law without a known geometric splitting. If it
+preserves Jones units and does not split, it produces
+exponentially many prime units, even from cuts of unknots.
+
+We also prove a result with less freedom to vary the input. Start with one cut of at least three arcs and allow
+only braids at its ends preserving the caps. In a nonsplitting
+construction, success on this orbit already forces more prime
+units than any polynomial in $N$, at a fixed bridge bound.
+With a diagram size bound one specially chosen cut suffices
+to test this entire orbit.
+
+We do not know how to deduce success on such an orbit from one
+nontrivial knot with Jones polynomial one. Neither the existence
+of that knot nor the finiteness of prime exceptions is settled.
+
+\np{The meaning of composition}\label{def}
+Let $B$ be a ball with $2k$ marked points. Choose $k$ disjoint
+disks on its boundary, each containing a pair. These disks are
+the \emph{patches}. Push an arc in each patch just outside $B$
+to obtain the marked cap system $H$. A \emph{cut} $X$ consists
+of $k$ proper arcs in $B$ such that $H(X)$ is a knot. We fix
+the endpoint pairing of $X$. Together with the pairs of $H$ it
+forms a single cycle. All embeddings are tame.
+
+An exterior $F$ connects the ends of disjoint input balls in
+the three-sphere. We require one knot as output. Several balls
+may receive the same cut, possibly reflected. All markings and endpoint
+pairings are fixed throughout. Each named input is used
+at least once, and its copies change together. We use the physical cap system in
+each ball, so reflection also reflects the prescribed closure.
+
+\lead{Splitting.} We say $F$ splits if there are disjoint
+spheres in the exterior, each meeting the strands twice, that
+cut off the indicated cap closures and fixed factors. In the
+component containing a given ball the trivial caps over the
+cutting spheres recover exactly the prescribed closure on
+\emph{every} replacement. Thus the output is a connected sum
+of the indicated knots and fixed knots. The final traversal
+orients each summand.
+
+\begin{theorem}\label{global}
+Fix $F$ and one tuple of cuts as above. If $F$ does not split,
+there are $B_0,\gamma>0$ such that for every sufficiently
+large $N$ at least $\exp(\gamma N)$ different nontrivial
+prime factors occur among the outputs obtained by varying
+the cuts while keeping their capped knots fixed. Both the
+outputs and the counted factors can have crossing number
+at most $N$ and bridge number at most $B_0$.
+\end{theorem}
+
+It suffices to change collars under the patches. We use
+the same modification in every occurrence, reflected where
+required. We count types even up to reflection and reversal.
+No polynomial is involved in this theorem.
+
+\np{What a Jones-preserving rule would give}\label{unit}
+Write $U$ for the unknot, $V_U=1$, and call a knot $K$ a
+\emph{unit} if $V_K=1$. Every prime factor of a unit is a
+unit. Indeed Jones polynomials multiply, their spans add,
+and a monomial knot polynomial is one by its value and first
+derivative at one. Let $p_B(N)$ count prime units of minimum
+crossing number at most $N$ and bridge number at most $B$.
+
+\begin{corollary}\label{arbitrary}
+If the output remains a unit on all the cuts of the fixed
+tuple, either $F$ splits or there is a fixed $B$ with
+\[
+           \liminf_{N\to\infty}\frac{\log p_B(N)}{N}>0 .
+\]
+In the splitting case the fixed factors and the inputs are units.
+\end{corollary}
+
+In particular, asking for a single output type already forces
+splitting by Theorem~\ref{global}. There is no finiteness
+hypothesis on units in this last assertion.
+
+\lead{A smaller collection of inputs.}
+A pure braid on the ends can change a cut without changing
+its closure if the braid preserves the caps up to unframed
+isotopy relative to the ends. Call such a change a cap move.
+Write $hX$ for the changed cut. In reflected occurrences take
+the reflection of $hX$, including the braid.
+
+\begin{theorem}\label{small}
+Let $X$ have $k\ge3$ arcs and let $H(X)$ be a unit. Use any
+positive number of copies of $X$ and any number of reflected
+copies, allowing also reflection of the entire picture.
+Suppose every simultaneous substitution of $hX$ gives a unit.
+Then $F$ splits with fixed unit factors, or there is a fixed
+$B$ such that for every real $a>0$
+\[
+                 \lim_{N\to\infty}p_B(N)/N^a=+\infty .
+\]
+\end{theorem}
+
+Neither theorem assumes that the original input is a satellite
+or that a second filling of the input is a unit.
+
+
+\np{A classification at the polynomial level}\label{law}
+Index the independent cuts by $i$. Write $a_i,b_i$ for their
+numbers of ordinary and reflected occurrences. Put $K_i=H_i(X_i)$
+and let $R$ be the output. Fix one tuple of unknot cuts with
+the same endpoint pairings and denote the output by $R_U$.
+Such cuts exist. Draw the arcs and give the single traversal
+descending crossings. One can tie any desired knot locally
+into one arc.
+
+\begin{theorem}\label{product}
+The following are equivalent for a fixed exterior.
+\begin{enumerate}
+\item On all marked cuts of \emph{one} fixed tuple of knots,
+the span of $V_R$ is bounded.
+\item For every replacement of the cuts, allowing arbitrary
+capped knots and keeping the pairings, one has
+\[
+   V_R(t)=V_{R_U}(t)
+          \prod_i V_{K_i}(t)^{a_i} V_{K_i}(t^{-1})^{b_i}.
+\]
+\end{enumerate}
+If the law fails, on every fixed tuple of knots there are
+cuts with output span at least $n$ and diagrams of $O(n)$
+crossings for all large integers $n$.
+\end{theorem}
+
+Here span is highest minus lowest exponent. The fixed factor
+is independent of the choice of unknot cuts when the law
+holds. The theorem allows the same cut in arbitrarily many
+slots of either handedness. Its proof is in
+Sections~\ref{five}--\ref{readlaw}.
+
+\panel{\textbf{In particular,} an exterior preserving unity
+on all cuts of even one tuple of units preserves it for all
+tuples of units. If it does not split, Theorem~\ref{global}
+now applies to unknots alone. No unknown input knot is
+needed to produce nontrivial units once such an exterior
+has been found.}
+
+\np{How the insertions work}\label{insert}
+We begin with Theorem~\ref{global}. A \emph{probe} is a
+two-string tangle $S$ in a little ball, with two ends on an
+outer patch and two on an inner patch. Join the outer pair
+and the inner pair separately by trivial caps. Call the
+resulting filling $\mu$. We require $S\cup\mu=U$.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=.88cm,line width=1.15pt]
+\foreach \x in {0,5,10}{
+\draw[slate,dashed,thin] (\x-.85,1.9)--(\x+2.65,1.9);
+\draw[ink] (\x+.4,1.9)--(\x+.4,-.5) (\x+1.4,1.9)--(\x+1.4,-.5);}
+\draw[sea] (.4,1.9) arc (180:0:.5) (10.4,1.9) arc (180:0:.5);
+\draw[sea] (5.4,1.9) arc (180:0:.5);
+\draw[draw=ink,fill=mist] (4.97,.2) rectangle (6.83,1.5);
+\node at (5.9,.85) {$S$};
+\draw[rust,thin] (4.66,1.9)--(4.66,.1) arc (180:360:1.24 and .36)--(7.14,1.9);
+\draw[->,sea] (2.6,.87)--(4.05,.87);
+\draw[->,sea] (7.75,.87)--(9.2,.87);
+\node[font=\small,slate] at (.9,-1.02) {Two leads};
+\node[font=\small,slate] at (5.9,-1.02) {Insert under the cap};
+\node[font=\small,slate] at (10.9,-1.02) {Capped arc};
+\end{tikzpicture}
+\end{center}
+
+The strings must run from the outer pair to the inner pair.
+If necessary exchange their labels by a half turn under the
+outer cap. After adding that cap the remaining arc is trivial.
+Indeed the inner cap closes it to $U$, and a sphere cutting
+an unknot twice cuts off trivial arcs, by cutting a spanning
+disk. Thus one may insert $S$ under each patch of each
+input with at least two arcs, preserving the original pairing
+and the capped knot. Leave single-arc inputs alone.
+
+We call a two-string tangle \emph{essential} if no disk in
+its ball disjoint from the strings separates the four ends
+two and two. For an essential probe the relevant question
+concerns a disk on the \emph{outside}. Its prescribed boundary
+is the rim of the outer patch, separating the two outer from
+the two inner ends with the marking retained.
+
+\begin{lemma}\label{disks}
+Use essential probes as above. If each probe admits a disk
+with the prescribed boundary in its complementary tangle,
+the exterior splits. The disks are not required to be mutually
+disjoint.
+\end{lemma}
+
+We give the argument since the simultaneous assertion permits
+arbitrary correlations among the input cuts.
+
+\np{Finding a disk in the common exterior}\label{diskproof}
+\begin{proof}[Proof of Lemma~\ref{disks}]
+On the four-punctured sphere the isotopy class of a separating
+curve is determined by the slope of its lifts to the branched
+double cover, a torus \cite{pillow}. Two separating disks in
+the same tangle give the same slope. Their lifts bound disks
+in a three-manifold with one torus boundary, so the algebraic
+intersection of the lifted slopes vanishes.
+
+Choose a nonempty subset of the probes. Take an outside
+disk for one of them, transverse to the other chosen spheres,
+minimizing its intersection loops. Remove loops cutting off
+unpunctured disks by replacing a subdisk, using an innermost
+such disk on a sphere. Parity excludes a loop cutting off
+one puncture, since its disk on the sphere together with the
+subdisk on the original disk has even mod-two intersection
+with the knot. This holds also for a singular sphere.
+
+An innermost surviving loop on the disk therefore gives a
+separating disk missing all other chosen probes. It must lie
+outside its own probe by essentiality. If there are no loops
+use the original disk. By slope uniqueness adjust its boundary
+to the actual rim in a collar. Thus \emph{any} chosen subset
+supplies one disk with interior missing all its rims.
+
+Now enlarge the original input balls $B_i$ to regions $M_i$
+by attaching thin two-handles in their common exterior along
+disks missing the knot. Each disk will divide a boundary
+sphere into two spheres with nonempty sets of whole patches.
+The regions stay disjoint and each is a ball with holes,
+since it is connected in $S^3$ and its boundaries are spheres.
+
+Choose the probes on boundary spheres still having at least
+two patches. If there are any, take the disk just obtained.
+Straighten its boundary collar to leave the incident sphere
+on one side. The two surfaces give the same zero framing of
+the rim. Minimize the remaining loops of intersection with
+all the boundary spheres, keeping the disk interior off the
+chosen rims.
+
+\np{Finishing the splitting}\label{splitend}
+Again remove loops cutting off unpunctured disks on the
+spheres. Such disks contain no chosen rim, since each chosen
+rim has punctures to both sides. Parity excludes a loop
+cutting off one endpoint. In particular no loop remains on a
+sphere with only one patch.
+
+Take an innermost loop on the disk, or its boundary if there
+are none. Its subdisk misses the boundary spheres in its
+interior. Its boundary separates nonempty sets of patches,
+after pushing off a rim or sliding a loop inside a patch
+surrounding both endpoints across the empty annulus to the
+outside of that patch.
+
+This subdisk cannot be inside the incident $M_i$. A proper
+disk there separates, and the input strands connected by
+their marked patches form one cycle. The disk would divide
+this cycle without meeting it. We can therefore attach the
+next handle in the common exterior. Each step increases the
+number of boundary spheres by one, up to the number of
+patches.
+
+At termination each boundary sphere has two punctures.
+Cut on all these spheres and cap trivially. On the input
+side the caps go directly over the original patches, for
+arbitrary new inputs. The handles contain no strands. The
+other pieces are fixed, and gluing back along the tree of
+spheres gives precisely the required connected sum.
+\end{proof}
+
+\lead{The contrapositive.}
+For a nonsplitting exterior, at least one little ball has a
+complementary tangle $Y$ with no disk of the prescribed slope.
+It may be a different ball for each choice of probes.
+We will choose the same probe everywhere, up to reflection,
+so its identity can be recovered without locating that ball
+in advance.
+
+\panel{The proof so far uses no feature of the cut knot beyond
+connectedness of its marked closure. The next step is to
+choose a probe with many possible double branched covers.}
+
+\np{A family with an unknot closure}\label{family}
+\begin{lemma}\label{two}
+There are constants $a,c>0$ such that for every large $n$
+there are at least $\exp(an)$ two-string tangles $T$ with
+the same prescribed unknot closure and pairwise nonhomeomorphic
+double branched covers, even allowing reflection. Each cover
+is a hyperbolic knot exterior. The filling slope of the
+unknot closure is its meridian. Each diagram costs at most
+$cn$ crossings, with a bounded number of height extrema.
+\end{lemma}
+
+\begin{proof}
+Use the pillowcase
+$P=(\mathbb R^2/\mathbb Z^2)/\{\pm1\}$ with the four
+half-lattice classes marked. Join the marks horizontally in
+the upper ball along $y=0,1/2$ and vertically in the lower
+one along $x=0,1/2$, pushing the arcs into their balls.
+Between these caps insert mapping cylinders with product
+strands, transporting the lower markings to the upper by
+words in the shears
+\[
+           U_0=\begin{pmatrix}1&1\\0&1\end{pmatrix},
+       \qquad L_0=\begin{pmatrix}1&0\\2&1\end{pmatrix}.
+\]
+Translation by $(1/2,0)$ descends to an involution $R$
+commuting with both maps. Its fixed points are the classes
+of $(1/4,0),(1/4,1/2)$. Extend $R$ by products on the
+cylinders and by cones on the balls, with the caps pushed
+in equivariantly. It reverses each upper cap and exchanges
+the lower two.
+
+The quotient is again $S^3$. In the two quotient balls the
+fixed set gives trivial proper arcs, still trivial after
+absorbing the cylinders into a boundary collar. The branch
+set downstairs is therefore an unknot. The knot upstairs
+projects to one arc between two points of this unknot. In
+the cylinders it has two legs, joined by a single lower cap.
+At the top each leg ends on the fixed set. The lift of the
+arc is one circle.
+
+\np{A diagram downstairs}\label{down}
+Remove a regular neighborhood of the quotient arc, meeting
+the branch set in two shallow caps at its ends. The remaining
+ball contains our tangle $T$. The lift of the removed ball
+is the tubular neighborhood of the upstairs knot. Over the
+middle of the arc there are two tubes, joined at the ends
+by the two balls over the terminal branch segments.
+Thus the tangle cover is the knot exterior and the disk
+separating the two shallow caps lifts to meridian disks.
+
+A short diagram of the upstairs knot alone would not control
+the diagram of $T$. To obtain the latter, take coordinates
+$X=2x,Y=y$ in the quotient pillowcase. The two legs and two
+fixed-set points at each level have positions
+\[
+     Q_j=(0,j/2),\quad F_j=(1/2,j/2),\qquad j=0,1.
+\]
+The induced maps are $(X,Y)\mapsto(X+2Y,Y)$ and
+$(X,Y)\mapsto(X,Y+X)$. They fix both $Q_j$ individually.
+They can be drawn by following the $F_j$ in the twice-punctured
+sphere, keeping the $Q_j$ fixed. Indeed the first is a full
+twist around $Q_0,F_0$ and the second a half twist on $F_0,F_1$.
+For the first, on $0<Y<1/2$ the horizontal displacement
+increases from zero to one full period. For the second use
+$0<X<1/2$, where the vertical displacement ends at half a
+period on the folded seam. One can concentrate either change
+near the moving end by interpolation. The full twist is also
+realized by moving just $F_0$ once around $Q_0$.
+
+Hence the drilled portion of each level is a fixed annulus
+with two moving points. Realize this annulus horizontally as
+$1\le r\le2$, using its product with a vertical interval for
+the cylinders. We may fix the two boundary circles in these
+drawings by using the indicated point motions on the sphere
+before drilling. The tube about the arc has no prescribed
+longitudinal framing. The terminal caps specify its meridional
+filling.
+
+
+\np{The four-strand braid}\label{bore}
+The two lower caps have disjoint parallelism disks exchanged
+by the half turn. One disk projects homeomorphically, so the
+joining arc downstairs is trivial. Drilling it out leaves
+an annulus times an interval. Straighten the arc to the axis
+of a solid cylinder and take out a smaller coaxial cylinder.
+The incident annulus is one end of the product, after
+reparametrizing the rectangular cross section. At the top,
+removing two stubs with free interior ends leaves a ball
+with two marked disks complementary to the attaching annulus.
+
+\begin{center}
+\begin{tikzpicture}[x=.84cm,y=.76cm,line width=1pt]
+\fill[mist] (-2,0) rectangle (2,1.3);
+\fill[mist] (-2,-3) rectangle (-1,0);
+\fill[mist] (1,-3) rectangle (2,0);
+\draw[ink] (-2,-3)--(-2,1.3)--(2,1.3)--(2,-3)--(1,-3)--(1,0)--(-1,0)--(-1,-3)--cycle;
+\draw[slate,dashed] (-2,0)--(-1,0) (1,0)--(2,0)
+(-2,-2.1)--(-1,-2.1) (1,-2.1)--(2,-2.1);
+\foreach \x in {-.36,.36}{\draw[rust,very thick] (\x,0)--(\x,-3);}
+\draw[sea,very thick] (1.5,0)--(1.5,-2.1) (-1.5,0)--(-1.5,-2.1);
+\draw[slate,thin] (.5,.68)--(3,.68) (1.65,-.72)--(3,-.72)
+(.54,-1.65)--(3,-1.65) (1.64,-2.6)--(3,-2.6);
+\foreach \y/\txt in {.68/Fixed upper ball,-.72/Two moving points in the annulus,-1.65/Two straight extensions,-2.6/Fixed lower piece}
+\node[anchor=west,font=\small,ink] at (3.04,\y) {\txt};
+\end{tikzpicture}
+\end{center}
+
+The picture is a radial section of the region. Put the
+variable shell at heights $-1$ to $0$ with the fixed lower
+piece below. Put the upper ball above it, with one marked
+disk over the central bore and the other on top. Fill the
+bore by extending the first disk down between the moving
+strands. The added cylinder attaches along its side and top,
+together a disk. It is a collar extension carrying two
+straight strands. The boundary markings remain standard.
+
+In an annular chart the first twist circle encloses the
+central hole and $F_0$, leaving $F_1$ farther out. The
+second encloses both moving points away from the hole.
+These curves intersect twice, with one mark in each
+complementary region, so one chart realizes both choices.
+Use a radial projection coordinate with $F_1$ beyond the
+circle of motion of $F_0$. One turn crosses each of the
+two straight strands twice. The exchange of $F_0,F_1$
+takes one crossing. Inverse motions have the same costs.
+
+Thus $U_0^{b}$ costs $4|b|$ and $L_0^a$ costs $|a|$,
+apart from a fixed cost at the ends. All the moving part is
+a four-strand braid. Its length costs no additional maxima.
+
+\np{Counting different exteriors}\label{count}
+Use words
+\[
+ M=L_0^{a_1}U_0^{b_1}\cdots L_0^{a_l}U_0^{b_l},
+ \qquad l\ge1,\quad M(0,1)^t=(x,y)^t .
+\]
+Allow nonzero signed integers. In the list
+$a_1,b_1,\ldots,a_l,b_l$ an entry of magnitude one forces
+the next sign to equal its own. Require $|b_l|\ge2$.
+Then
+\[
+                  y/x=[2a_1,b_1,\ldots,2a_l,b_l].
+\]
+Each tail beginning at $2a_j$ has magnitude greater than
+two and sign that of $a_j$. Indeed the next tail beginning
+at $b_j$ differs from that integer by less than $1/2$ and
+has magnitude greater than one by the sign condition.
+The same condition gives the assertion at $2a_j$ even when
+$|a_j|=1$. Reading the nearest even integer, reciprocating
+the remainder, then reading the nearest integer, recovers
+the word uniquely. The last entry is recognized by zero
+remainder.
+
+Take $y>0$ by a simultaneous sign change. We have $y$ odd,
+$1<|x|<y/2$. For the strict lower bound, the successive
+absolute denominators of the continued fraction grow from
+the last entry by the tail inequalities. Equivalently,
+working from the right the first shear gives $|x|\ge2$,
+and at each further step $|x+b_jy|>|x|$ since $|y|>2|x|$.
+The two-bridge slope is $x/y$ up to convention, with the
+upper meridian horizontal \cite{pillow}. Thus these are
+hyperbolic knots, since $x\not\equiv\pm1\pmod y$
+\cite{hyp}. Schubert's classification and the knot
+complement theorem \cite{pillow,gl} allow at most four
+words per unoriented exterior. For fixed $y$ the residues
+are $\pm x^{\pm1}$, each with at most one representative
+of absolute value less than $y/2$.
+
+Just taking $b_j=2$ and $a_j=1,2$ already supplies
+$2^l/4$ types at cost at most $10l+O(1)$.
+\end{proof}
+
+\np{The rate for a single tangle}\label{cost}
+The signed words give a useful check on the size of the
+construction. Weight each word by
+$w=\sum_j(|a_j|+4|b_j|)$. After the first sign, an entry
+of magnitude greater than one gives two choices for the
+next sign and every smaller entry gives one. Put
+\[
+ A(z)=\frac{z(1+z)}{1-z},\qquad
+ B(z)=\frac{z^4(1+z^4)}{1-z^4}.
+\]
+The last $b_l$ has magnitude at least two and no following
+sign. Summing over lengths gives the generating function
+\[
+                    \frac{2A(z)z^8}{(1-z^4)(1-A(z)B(z))}.
+\]
+Its smallest positive pole $r$ satisfies
+\[
+          r^5(1+r)(1+r^4)=(1-r)(1-r^4).
+\]
+This pole is simple by positivity of the derivative of $AB$.
+There is no other pole on its circle since $AB$ has positive
+coefficients at both five and six. Partial fractions give
+a positive constant times $r^{-w}$ asymptotically.
+Thus a single marked tangle has lower exponential rate
+$-\log r=0.4035259\ldots$ per allowed crossing.
+
+\lead{An arithmetic check.}
+The included \texttt{ex10\_inversion.py} enumerates the words
+through weight 30, decodes the slopes and groups residues.
+It gives 19\,942 signed slopes and 9\,817 classes after
+reflection and inversion. The geometric estimates are
+independent of this finite calculation.
+
+\panel{The slope is read upstairs and the cost is paid
+downstairs. Repeating each tangle in several positions and
+passing to a prime factor will reduce this rate. We only
+need a positive rate in Theorem~\ref{global}.}
+
+\np{Why three copies suffice}\label{stack}
+Take three copies of one $T$ in series, joining the two
+inner leads of one to the two outer leads of the next.
+Call this $S$. The marked closure remains an unknot since
+the separating disks between successive copies become
+connected-sum spheres after capping. Denote the branched
+cover of $T$ by $E$.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=.98cm,line width=1pt]
+\foreach \x in {0,2,4}{
+\draw[sea,thick] (\x-.35,.31)--(\x+1.65,.31) (\x-.35,-.31)--(\x+1.65,-.31);
+\draw[draw=ink,fill=mist] (\x,-.54) rectangle (\x+1.3,.54);
+\node at (\x+.65,0) {$T$};}
+\draw[rust] (-.35,.31) arc (90:270:.31) (5.65,.31) arc (90:-90:.31);
+\draw[->,slate] (6.34,0)--(7.3,0);
+\filldraw[fill=mist,draw=ink] (9,0) circle (1.23);
+\foreach \x/\y in {8.43/-.32,9.57/-.32,9/.54}
+{\filldraw[fill=white,draw=sea] (\x,\y) circle (.34);
+\node at (\x,\y) {\small $E$};}
+\end{tikzpicture}
+\end{center}
+
+The branched cover of $S$ consists of three copies of $E$
+attached to three boundary tori of $P\times S^1$, where $P$
+is a disk with three open disks removed. The circle factor
+is a meridian on each copy of $E$ and has slope $\mu$ on
+the fourth boundary. Indeed the two-point joining disks lift
+to annuli with this core. Thicken the annuli together with
+boundary collars. Along the circle direction these are
+products, and transversely one joins three annuli by two
+bands to obtain $P$. This is the usual meridional annulus
+description of a connected-sum exterior \cite{stacks}.
+
+Each gluing is along incompressible boundary in irreducible
+pieces. The remaining boundary is incompressible as well.
+In particular $S$ is essential, since a separating disk
+would lift to compressing disks.
+
+\lead{The purpose of repetition.}
+The opposite tangle might be rational. A filling of a single
+knot exterior can destroy the piece we wish to recognize.
+With three copies, every filling except the meridian leaves
+a central piece having at least three boundary tori and
+retains all three hyperbolic exteriors.
+
+\np{A prime factor remembers the choice}\label{jsj}
+\begin{proof}[Proof of Theorem~\ref{global}]
+For a nonsplitting exterior insert $S$ under every eligible
+patch as in Section~\ref{insert}. Choose a probe whose
+complement $Y$ lacks the prescribed disk, by
+Lemma~\ref{disks}. Remove local knots from $Y$, leaving $Y'$.
+This terminates by prime factorization of the output and
+preserves the separating slopes. A restored local knot can
+be confined to a narrow neighborhood of a straightened arc
+away from a given separating disk. In the other direction a
+disk disjoint from the strings can be cleared of a local
+ball by innermost circles on its twice-punctured sphere,
+using parity. Write $J=S\cup Y'$, a summand of the output.
+
+If $Y'$ is essential, its cover is irreducible with
+incompressible torus boundary by the prime tangle criterion
+\cite[Lemma 1.2]{bleiler}. Attach it to the fourth boundary
+of $P\times S^1$. Otherwise a separating disk cuts off two
+trivial arcs, so $Y'$ is rational. Its solid torus fills
+along a nonfiber slope since its separating curve differs
+from the prescribed rim. The filling extends the fibration
+over a pair of pants with at most one exceptional fiber,
+of order the distance from the fiber slope if greater than
+one.
+
+In either case the resulting central manifold is irreducible
+with three incompressible boundary tori. Take its JSJ
+decomposition and attach the three hyperbolic exteriors
+$E$. Each seam is retained in the JSJ decomposition of
+the closed cover. There is no torus product vertex in the
+minimal decomposition of the central manifold, and every
+new edge has a hyperbolic side \cite{afw}.
+
+The closed double branched cover $\Sigma_2(J)$ is therefore
+irreducible and different from $S^3$. Thus $J$ is a
+nontrivial prime. A nontrivial connected sum would lift to
+a nontrivial connected sum, since only the unknot has $S^3$
+as double branched cover by the Smith conjecture theorem
+\cite{smith}.
+
+\np{Multiplicity and the crossing budget}\label{multiplicity}
+All the outputs produced from the tangles of
+Lemma~\ref{two} admit diagrams with at most $C n+C'$ crossings
+and at most $B_0$ maxima for fixed constants. Indeed each
+of the finitely many variable cylinders is a braid. Fix their
+end positions and use a fixed height presentation of all
+the connecting pieces. These finitely many boxes may be
+placed in disjoint projection rectangles, with fixed leads.
+This works for the prescribed mirrors as well.
+
+Schubert's bridge sum formula \cite{bridge} gives
+$b(J)\le B_0$. Lift a bridge sphere for $J$. Each trivial
+$b(J)$-string tangle lifts to a handlebody of genus $b(J)-1$,
+as seen by taking a disk branched at $b(J)$ points times an
+interval. By the bound of Scharlemann and Schultens
+\cite[Corollary 6.6]{genus}, the closed irreducible cover
+has at most $B_0-2$ non-Seifert JSJ pieces. Each chosen $E$
+occurs at least three times. Thus even up to reflection
+one $J$ can account for at most $(B_0-2)/3$ different
+unoriented exteriors from our list.
+
+By Lackenby's crossing inequality \cite[Theorem 1.1]{lack},
+the minimum crossing number of $J$ is at most
+$152(Cn+C')$. Choose the largest integer $n$ for which this
+is at most $N$. It grows linearly with $N$. The exponential
+count in Lemma~\ref{two}, divided by the fixed multiplicity
+bound, proves Theorem~\ref{global}.
+\end{proof}
+
+\panel{\textbf{Choosing the cut first.}
+For each $E$ we can prepare the modified cuts before choosing
+$F$. Any nonsplitting exterior on these cuts produces a prime
+factor whose double cover contains $E$. This last assertion
+even permits choosing $F$ after seeing the cuts. The uniform
+cost estimates above use a fixed exterior.}
+
+
+\np{Varying just one cap}\label{pilot}
+We give a sharper count. Let $m$ bound the number of
+occurrences of any one input, including reflected occurrences.
+
+\begin{prop}\label{quant}
+In the nonsplitting case of Theorem~\ref{global} the lower
+exponential rate for the prime factors, under both budgets
+in that theorem, is at least $(-\log r)/m$, where $r$ is
+the pole in Section~\ref{cost}.
+\end{prop}
+
+\begin{proof}
+Start with a fixed probe in every eligible patch. Choose one
+ball lacking the exterior disk. Retain as variable only this
+patch and the corresponding patch in the other occurrences of
+the same input. Freeze everything else.
+
+Split this fixed exterior of at most $m$ little balls along
+spheres disjoint from the balls and meeting the strings twice,
+capping trivially, until each piece with balls has irreducible
+branched cover. Here is the standard descent
+\cite{dun,stacks}. In a reducible cover the equivariant sphere
+theorem gives an essential sphere invariant under the deck
+involution or disjoint from its translate. In the latter
+case it projects to a sphere off the strings. All the balls
+are on the knot side, since a knot filling exists. The other
+side would be an empty ball. A free invariant sphere would
+project to a projective plane in $S^3$, and a reflection
+would require a closed fixed curve among the branch arcs.
+A piece with input balls has no closed branch component.
+Consequently the invariant sphere projects to a sphere
+meeting the strings twice.
+
+A division separating the balls reduces their number in
+each piece. A cut removing a fixed part takes off a nontrivial
+summand by essentiality upstairs. Applying prime decomposition
+to the initial output shows termination. The same spheres work for all insertions
+since the pairings stay fixed. On each punctured three-sphere
+the restricted double cover is independent of fillings.
+Meridians of the branch arcs generate first homology and
+determine its mod-two monodromy.
+
+\np{A rate for a fixed number of copies}\label{pilotend}
+Consider the terminal piece containing the chosen ball.
+If an irreducible cover with torus boundary has a compressing
+disk, compressing the torus gives a sphere bounding a ball.
+The manifold is then a solid torus with only one boundary.
+This two-string tangle has no local knots by termination.
+It is rational since essentiality would give incompressible
+boundary by \cite[Lemma 1.2]{bleiler}. Its meridian cannot
+be the prescribed rim.
+Otherwise a separating disk persists after restoring the
+other summands of the initial output. Indeed in the complement
+of the chosen ball these summands are local knots on the
+two strings, and can be restored away from the disk.
+
+If there is no compression, all incident probe covers attach
+along incompressible tori. In the solid-torus case we have
+exactly the nonfiber filling of Section~\ref{jsj}. In either
+case the terminal piece after insertion is itself a prime
+summand, by the same JSJ argument. To see retention of the
+hyperbolic exteriors, first attach only the central product
+pieces at all variable balls, then take the JSJ decomposition
+and finally glue on the hyperbolic exteriors.
+
+Use a stack of three as before, varying just one of its
+tangles and keeping the other two fixed. The argument for
+the stack only needs hyperbolicity of its three exteriors.
+Each prime summand just obtained records at least one copy of
+the variable exterior. The multiplicity bound is now $B_0-2$.
+
+The exterior of the terminal piece has a fixed diagram,
+since the cutting spheres were chosen before the variation.
+For word weight $w$ both the whole output and this prime
+summand have diagrams with at most $mw+O(1)$ crossings.
+The variable braid cylinders also give uniform bridge bounds.
+The signed count of Section~\ref{cost} proves the rate.
+\end{proof}
+
+For example, a proposal using only two copies of a cut knot
+and preserving unity on every marked representative, if it
+does not split, would give a lower exponential rate of at
+least $0.20176$ for prime units at bounded bridge number.
+
+\np{Restricting the changes of cut}\label{orbit}
+We turn to Theorem~\ref{small}. Here we have only braids at
+the ends of one chosen cut. In particular these changes cannot
+insert the preceding two-string tangles at will.
+
+Use the Kauffman bracket with variable $A$, circle value
+$d=-A^2-A^{-2}$, and $t=A^{-4}$. For a knot diagram of
+writhe $w$ the raw bracket divided by $d(-A^3)^w$ is its
+Jones polynomial. Choose a transcendental $A$ on the unit
+circle sufficiently close to the imaginary unit $\mathrm i$.
+The matching space $M$ of $2k$ ends has dimension
+$\cat_k=\binom{2k}{k}/(k+1)$, with basis the planar pairings.
+Its Hermitian form is obtained by reflecting and gluing, with
+each circle worth $d$. Let $u$ be the vector of the adjacent
+caps and $L=u^\perp$. Use real orthonormal coordinates for the
+real Gram matrix. Reflection of a diagram acts by complex
+conjugation of coordinates.
+
+\begin{lemma}\label{dense}
+For $k\ge3$ the pure cap moves, divided by their eigenvalues
+on $u$, have dense image in the unitary group of $L$.
+It suffices to use a finite list of full twists on a cap
+pair and on a cap pair with one further point, transported
+by exchanges of whole pairs and flips of pairs.
+\end{lemma}
+
+We give the proof in some detail. Its role is to let us
+choose many independent projections by conjugating twists.
+They must be chosen by the same word on all copies.
+
+\lead{At $A=\mathrm i$.}
+Put a copy of the antisymmetric two-spin tensor
+$e_+\otimes e_- - e_-\otimes e_+$ at each matched pair,
+ordering the odd endpoint first. On gluing two planar
+matchings each cycle contributes two. The tensors are
+independent since their first basis words, taking $+$ at
+each left end, distinguish the planar pairings. They span
+the spin-zero space by the spin-$1/2$ tensor product rule.
+Thus the Gram matrix is positive definite at this point and
+stays so nearby.
+
+\np{From twists to spin operators}\label{spin}
+A cup-cap $e_j$ at adjacent positions acts at $\mathrm i$
+as twice the orthogonal projection on the antisymmetric
+pair, by contraction. Thus $\sigma_j=A I+A^{-1}e_j$ acts
+there as $\mathrm i$ times transposition. At nearby unit
+values of $A$ these crossings are unitary by the bracket
+relation and $e_j^*=e_j$.
+
+A full twist on two consecutive ends has eigenvalues
+$A^{-6},A^2$ on the turnback space and its complement.
+On three ends the corresponding values are $A^{-6},A^6$.
+Indeed for $D=\sigma_1\sigma_2$ one has
+$D e_1=e_2 e_1$ and
+$D e_2 e_1=-A^{-4} e_1-A^{-2}e_2 e_1$.
+Thus $D^3$ acts by $A^{-6}$ on the two turnback spaces
+by symmetry. Killing both turnbacks gives $A^6$.
+
+The indicated twists preserve the caps. A doubled strand
+capped at one end can be pulled back along its path around
+the extra point, leaving curls on its cap. A transport of
+the chosen pair and the chosen further point to consecutive
+positions, followed by the inverse transport after twisting,
+gives pure moves for every required set of labels. The
+normalized eigenvalues on the complements are $A^8,A^{12}$.
+In the triple case the projection has rank
+$\cat_k-2\cat_{k-1}$, strictly between zero and $\dim L$.
+The two adjacent turnbacks have disjoint sets of basis
+pairings.
+
+\begin{proof}[Proof of Lemma~\ref{dense}]
+At the transcendental value the powers of each normalized
+twist are dense in its phase circle. Thus the complexified
+Lie algebra contains the corresponding complementary
+projections. These projections are continuous at $\mathrm i$
+since the turnback subspaces have fixed bases before transport.
+We prove full Lie rank on $L$ at the limit. A finite nonzero
+minor of Lie words will then persist nearby. We do not assert
+density of twist powers at the limit itself.
+
+\np{Separating the different sets of pairs}\label{support}
+Write $s_{j,+},s_{j,-}$ for the two vector spin operators
+in pair $j$, each equal to the three Pauli matrices divided by
+two on its own factor. Set
+\[
+ S_j=s_{j,+}+s_{j,-},\quad R_j=s_{j,+}-s_{j,-},
+ \qquad p_j=S_j^2/2.
+\]
+The pair projection is $p_j$, selecting the symmetric spin-one
+space $W$ over the antisymmetric singlet. The triple
+projection is
+$\frac23(p_i+S_i\cdot s_{j,\pm})$, by subtracting spin
+Casimir $3/4$ from the total square and dividing by
+$15/4-3/4$. Hence the Lie algebra contains
+\[
+          C_{ij}=S_i\cdot S_j,\qquad D_{ij}=S_i\cdot R_j .
+\]
+
+For a subset $T$ let $M_T$ be the invariant subspace with
+exactly its indicated pairs in $W$ and all others singlets.
+The empty subset gives the cap line, singleton spaces vanish
+and the remaining spaces sum to $L$. The operator $D_{ij}$
+switches the status of $j$, since $R_j$ is antisymmetric.
+The operator
+\[
+    T_{ij}=\tfrac12\big([p_j,[p_j,D_{ij}]]+[p_j,D_{ij}]\big)
+\]
+adds $j$ when $i$ is active and $j$ absent and vanishes
+otherwise. On those factors it is, up to a nonzero scalar,
+the equivariant embedding $W\longrightarrow\bigwedge^2 W$.
+Indeed the three components of $R_j$ on the singlet give an
+orthogonal basis of $W$, and in Cartesian coordinates the
+spin-one matrices are the infinitesimal rotations times
+$\mathrm i$. The resulting tensor is the alternating
+three-index tensor.
+
+For $\ell\ne i,j$, taking the commutator with $C_{j\ell}$
+acts on this map just by left multiplication, since $j$ was
+absent at the source. At the target, $C_{j\ell}$ is zero
+if $\ell$ is absent. If present its possible eigenvalues are
+$-2,-1,1$, by coupling two spin-one factors.
+
+\np{Generating the full matrix algebra}\label{generate}
+Apply a polynomial in this commutator operation equal to one
+at zero and zero at $-2,-1,1$, or its complement. Testing
+each $\ell$ isolates every individual map
+$M_T\to M_{T\cup\{j\}}$ within $T_{ij}$. These maps are
+injective and their adjoints are available because the
+generating projections are self-adjoint.
+
+The spaces for sets of size two and three are lines. The
+incidence graph between these sets is connected. The isolated
+maps and their adjoints give the off-diagonal matrix units
+on edges, and commutators yield all off-diagonal units and
+diagonal differences on their sum.
+
+For a support of size $m\ge4$ the incoming maps span the
+invariants antisymmetric on any specified pair, since
+$\bigwedge^2 W$ is a copy of $W$. Their span under the
+$C_{ij}$ is all of $M_T$. Indeed its orthogonal complement
+would be stable under these self-adjoint operators and
+totally symmetric. On that subspace all $C_{ij}$ for active
+pairs agree by permutation symmetry. Since total spin is
+zero, their sum is $-mI$, so the common value is $-2/(m-1)$.
+This is neither of the possible symmetric-pair eigenvalues
+$-2,1$.
+
+For the matrix-unit step, fix a source line on a two-element
+support. Bracket a map from that line to a preceding layer
+with an isolated incoming map to the new layer. The reverse
+product vanishes. Bracketing with $C_{ij}$ gives its action
+on the image up to a scalar on the source line. The spanning
+argument therefore gives all maps from that line into the
+new layer. Adjoints and commutators complete the induction.
+
+We have obtained $\mathfrak{sl}(L)$ and also a projection
+with nonzero trace. This gives full complex rank, hence real
+dimension $(\dim L)^2$ inside the skew-Hermitian algebra at
+the nearby parameter. The closed group therefore contains
+the connected unitary group of $L$.
+\end{proof}
+
+
+\np{Which arguments does the exterior use?}\label{relevant}
+View the raw exterior bracket as a multilinear functional
+on independent copies of $M$. Call a slot \emph{relevant} if
+the functional is nonzero for some inputs with that
+argument in $L$. We can work either over the rational
+function field or at our transcendental point. The cap
+projection is rational in planar coordinates, obtained from
+the gluing form by dividing by $d^k$.
+
+If no slot is relevant the functional is a multiple of the
+product of the cap rows. On arbitrary cuts of the fixed
+unit, with the same pairings, each cap evaluation differs
+from the original by a signed monomial in $A$. The output
+therefore has monomial Jones polynomial, hence polynomial
+one. Corollary~\ref{arbitrary} gives the result, with
+exponential growth in the nonsplitting case.
+
+Suppose there are $p>0$ relevant slots. Fix the others at
+their base vectors. This simply multiplies the remaining
+tensor by nonzero scalars. In each irrelevant slot the
+exterior with all other inputs fixed has exactly the cap
+pairing of its endpoints. Indeed at $\mathrm i$ the raw
+exterior row is proportional to the cap row. Distinct
+matchings give distinct singlet lines, since one can assign
+opposite signs on every pair of one matching and equal signs
+on a mismatched pair of the other. The row is nonzero since
+the full closure is a knot.
+
+Hence the directions of the two strands at each cap of an
+irrelevant slot are opposite. When the same cap motion is
+used everywhere, these slots can be left unaltered for
+the Jones calculation. Their writhe correction cancels
+the cap eigenvalue. Thus the knots made by moving just
+the relevant slots in synchrony are units. It is these
+knots that we will count.
+
+Write $x$ for the original bracket vector and $x_i=x$ or
+$\bar x$ according to the slot. Each vector has both cap
+and $L$ components nonzero. Its cap closure is a knot,
+and at $\mathrm i$ its matching differs from the cap
+matching because their union forms one cycle.
+
+\np{Independent turns and synchronized turns}\label{turn}
+Choose a list of layers from the outside toward the cut.
+In each layer place a full twist on a triple as in
+Lemma~\ref{dense}, conjugated by a fixed word in those
+cap moves. Each layer has its own conjugator. The same list
+is used in each relevant slot, with reflection as required.
+At exponent zero the conjugations cancel.
+
+Let $z=A^{12}$. The projection $P$ for a triple can be made
+arbitrarily close to any orthogonal projection of its rank
+in $L$, extended by zero on $u$. On a mirrored occurrence
+the corresponding projection is $\bar P$. This is the
+constraint on our choices. A \emph{physical} positive full
+turn in that slot is the reflection of a negative input turn.
+
+Let $\epsilon_1,\epsilon_2,\epsilon_3$ be the signs of the
+strand directions in the output. A physical positive turn
+has writhe
+\[
+            w=(\epsilon_1+\epsilon_2+\epsilon_3)^2-3 .
+\]
+Conjugations cancel in writhe since the intervening twist
+is pure. The raw cap eigenvalue is $A^{-6}$, so the normalized
+operator of $n$ physical turns is
+\[
+    z^{en}\big(I+(z^n-1)P\big),\qquad
+       e=0\ \text{if }w=-2,\qquad e=-2\ \text{if }w=6 .
+\]
+Use $\bar P$ in the reflected case. Calibrate the remaining
+fixed exterior functional by the fixed writhe correction
+and circle division. Its value on the base inputs is one.
+
+The geometric family giving units uses one integer per
+layer, with that physical count on each ordinary occurrence
+and its negative in each reflected occurrence. The two
+kinds of geometric simplification below preserve a knot for
+\emph{independent} counts. This difference lets us prohibit
+them by testing the Jones polynomial with the other counts
+free. We never assert unity in these independent tests.
+
+\np{Removing crossing circles}\label{remove}
+The triple sites give disjoint three-punctured disks on
+the zero-turn knot. Their boundary circles form an unlink,
+each linking the knot with absolute value one or three.
+We recall the needed filling fact. Its long-filling proof
+is given in Sections~\ref{long}--\ref{recovery}.
+
+\begin{lemma}\label{fill}
+For such a marked link, suppose no circle bounds a disk
+missing the others and meeting the knot once, and no two
+circles cobound an annulus missing the knot and the other
+circles. Then for sufficiently large absolute twist counts
+the map from independent count tuples to knot types has
+uniformly bounded multiplicity, for the fixed marked link.
+\end{lemma}
+
+A disk as above makes its individual twist invisible.
+An annulus allows transferring one physical turn from
+one end to the other. Its end framings are zero since the
+circles are unlinked. An annular twist gives opposite shears
+on the two boundary tori, preserving the knot meridian.
+In both cases the statement holds for arbitrary other counts.
+
+\lead{Clearing the annulus.}
+In the absence of the first simplification, if any annulus
+exists we can find one, possibly for another pair, with
+interior missing all marked disks. Start with zero-framed
+collars and minimize transverse intersection loops. A loop
+innermost among those inessential on the annulus cuts off a
+disk there. Its disk on the marked disk has zero or two
+punctures by parity. Two would give a replacement leaving
+a single puncture. For zero take an innermost loop on that
+empty subdisk and replace its annulus disk, reducing the
+number of loops. This loop is inessential by nonzero linking.
+
+Remaining loops are essential and enclose one or three
+punctures. An innermost one enclosing a single puncture
+gives a forbidden disk by adjoining a subannulus. Thus each
+encloses three. Along the annulus choose consecutive different
+disk labels, including the ends. Attach the two puncture-free
+outer collars to this subannulus, pushing off on the sides
+of approach. Its interior misses all disks as required.
+
+\np{Choosing the projections once}\label{generic}
+Consider every sublist obtained by forgetting disks, with
+at least $p+4$ layers retained in each of the $p$ slots.
+Forgetting means setting the corresponding exponents to zero.
+We choose the conjugators so that the only possible transfers
+in any such sublist join opposite-handed slots at the same
+layer, outermost in both. No individual turn can be invisible.
+
+For each proposed simplification, test equality of the
+normalized evaluation under the prescribed change for
+arbitrary independent integer counts. It suffices to deduce
+the stated restrictions assuming equality for \emph{all}
+choices of the projections, one per layer. Indeed a failed
+identity has a witness at fixed integer counts. The resulting
+nonzero real analytic difference has zero set of empty
+interior on the connected product of complex Grassmannians.
+There are finitely many sublists and proposed moves.
+Avoid these zero sets simultaneously and approximate the
+choices by actual conjugators using Lemma~\ref{dense}.
+All failures persist.
+
+Here are two elementary facts used in these tests.
+For a fixed nonzero $v\in L$, the vectors $Pv$ span $L$
+as $P$ ranges over projections of a fixed rank strictly
+between zero and $\dim L$. Indeed the projections span
+$\End(L)$ over $\CC$. Coordinate projections give diagonals
+by sums and differences, and rotations in coordinate planes,
+also with a phase $\mathrm i$, supply both off-diagonal units.
+Hence a single variable layer on $x_i$, using zero and one
+turns, gives a spanning set of $M$. Its operators span
+$\CC\oplus\End(L)$, acting separately on the cap and $L$.
+
+We can use such spanning sets independently on all uninvolved
+slots. Reserve at most three layer labels for the test.
+Give each other slot a retained label distinct from those
+reserved and from the labels already given out. This is
+possible greedily. All other occurrences of these labels
+have exponent zero. Multilinearity now allows arbitrary
+arguments at the uninvolved slots.
+
+\np{Eliminating individual turns and false matches}\label{single}
+If twisting one disk alone is invisible, set all counts at
+its slot to zero as a starting point. First choose $P$ killing
+the $L$ component of $x_i$. The base value one forces
+$e=0$. Then vary $P$. Invisibility would give zero on all
+vectors $Px_i$ and arbitrary other arguments. This contradicts
+relevance.
+
+Suppose a transfer involves two distinct layer labels.
+Choose both projections killing the $L$ components at
+their slots, leaving all other counts zero. The remaining
+scalar exponents must cancel along the transfer. For two
+sites on the same slot set the inner projection to kill
+the $L$ component and allow the outer one to vary. The
+single-site contradiction applies.
+
+For distinct slots keep the projection at the second site
+killing its incident state. On that slot use one further
+layer with a fresh label to obtain a spanning set. If the
+further layer is inside the second site, choose the killing
+projection after choosing the state. If outside, kill the
+original $L$ component. Its scalar contribution still cancels
+against the first site's. Varying the first projection and
+all the remaining arguments again contradicts relevance.
+
+\lead{Equal layer labels.}
+We must now treat two different slots with the same label.
+The two projections $P,Q$ are identical or complex conjugates.
+We can kill the two $L$ components at once since the inputs
+are copies or conjugates of the same vector. Hence the scalar
+exponents again cancel. Powers of $z$ are dense on the unit
+circle. We may differentiate the resulting identity of
+Laurent polynomials in the phase at one.
+
+Suppose first that the first slot has a further layer outside
+the proposed transfer. Use this layer alone there in addition
+to the test site. Its operator can range by linear extension
+over $U'\in\CC\oplus\End(L)$. Fix the other arguments by
+the spanning argument and call the resulting two-slot form
+$T$. Differentiating in the two opposite directions gives
+\[
+                T(U'Px_i,x_j)=T(U'x_i,Qx_j).
+\]
+
+\np{Only one partner is possible}\label{partner}
+Choose $P$ so that $Px_i$ and the $L$ component of $x_i$
+are independent. Take $U'$ killing the latter and the cap
+line. The image of $Px_i$ is then arbitrary in $L$. Thus
+$T(L,x_j)=0$. Going back to the equality gives
+$T(M,L)=0$ by varying $U'$ and $Q$, and then $T(L,M)=0$.
+This contradicts relevance. Interchanging the slots proves
+that the layer must be outermost in both.
+
+Now use fresh labels inside the two sites, one per slot.
+All arguments vary independently over spanning sets. Thus
+\[
+                   T(Pa,b)=T(a,Qb)\qquad(a,b\in M).
+\]
+Both mixed blocks between the cap line and $L$ vanish.
+For the same handedness the matrix $D$ of the block on $L$
+would satisfy $P^t D=DP$ for every matrix $P$ by linearity.
+Taking diagonal matrices first and then off-diagonal units
+forces $D=0$, impossible.
+
+For opposite handedness $Q=\bar P=P^t$ on the orthogonal
+projections, so $D$ is scalar by commutation. In particular
+the full multilinear tensor is invariant under the simultaneous
+action of $\SL(L)$ in the two slots, standard on one and
+contragredient on the other, with the cap line fixed.
+
+A slot cannot have two different such partners. Indeed
+take the commutator of the infinitesimal actions for the two
+pairs. It acts only at the common slot. Since traceless
+matrices are spanned by commutators of traceless matrices,
+this gives independent invariance there, which kills the
+entire $L$ argument. This would make the slot irrelevant.
+
+\panel{We have used independent powers only to test moves
+that would be valid irrespective of those powers. An allowed
+annulus can now be deleted because the two actual synchronized
+counts are opposite. Both become zero under the transfer.}
+
+
+\np{What the pairing looks like at the limit}\label{limit}
+For a possible partner pair fill all other slots by their
+base tangles. Undo the fixed normalization so the resulting
+two-slot form is the raw bracket. The calculation in
+Section~\ref{partner} says it pairs by a scalar on the cap
+line and a scalar on its orthogonal complement, with zero
+cross terms.
+
+This statement specializes to $\mathrm i$. In planar
+coordinates use the real gluing matrix to identify the second
+space with the dual of the first. The resulting operator
+is a linear combination of the identity and the cap projection.
+Both the Gram matrix and projection are regular at $\mathrm i$,
+the Gram matrix invertible. The two scalars are regular too,
+by restricting to the cap and taking the trace. The relations
+hold as rational identities since our parameter is
+transcendental.
+
+At $\mathrm i$ the exterior is just a matching up to phase.
+It has no closed components since the whole output is a
+knot. If $2s$ strands pass between the two spheres its rank
+on the invariant spaces is $\cat_s$. Indeed permutations
+allow us first to contract singlets on one side, then to
+insert them on the other. Contraction is onto the invariants
+of the remaining strands by testing on inserted singlets.
+
+If the scalar on $L$ were nonzero, the rank would be at least
+$\cat_k-1>\cat_{k-1}$. All strands would go through, so the
+operator would be unitary. Put $D=2^k$. At this specialization
+$\|x\|^2=\|u\|^2=D$ and $|u^*x|=2$. The two arguments are
+conjugates. Their raw pairing under a unitary scalar on each
+block has modulus at least
+\[
+                      (D-4/D)-4/D>2,
+\]
+impossible for a knot. Thus the rank is one. There are
+exactly two through strands, since zero would disconnect the
+output. The other $k-1$ pairs on each sphere agree with the
+caps. Indeed completing the two remaining points gives the
+singlet matching spanning the image or adjoint image line,
+and each such line is the cap line.
+
+\np{Two layers that cannot both disappear}\label{barrier}
+Choose two distinct cap pairs $q,r$ and label their points
+$q_1,q_2,r_1,r_2$. Start the list, from the exterior, with
+the triples
+\[
+    A_0=(q_1,q_2,r_1),\qquad B_0=(q_2,r_1,r_2),
+             \qquad A_0=(q_1,q_2,r_1).
+\]
+Give these three positions independent conjugations. Follow
+with $s+p+4$ more layers, where $s$ is arbitrary. Make the
+choice of Section~\ref{generic} for all retained sublists.
+
+If an annulus is available, take one clear of the marked disks
+as in Section~\ref{remove}. It joins two outermost surviving
+disks at the same layer. Cap it by these disks to form a
+sphere. If the first disk in a slot is to disappear, consider
+its unique partner. In their exterior after filling the other
+slots at zero, at least one of $q,r$ is actually paired by
+Section~\ref{limit}.
+
+If $r$ is paired, the first disk cannot disappear. On its
+exterior face the point $r_1$ leads along the pairing to
+$r_2$, then into the second disk. On its other face $q_2$
+runs directly to the second disk. The two paths miss the
+sphere away from their initial points. They would connect
+opposite sides of it via the connected second disk. The
+exterior path may run through other slots, which are disjoint
+from the two incident slot interiors, and all conjugating
+braids preserve the indicated strand labels.
+
+If $q$ is paired, the second disk cannot disappear after
+the first. Use $q_2$ leading to $q_1$ and the third disk
+on the exterior side, and $r_1$ reaching the third disk
+directly on the other side. The possible partner is still
+the same, by uniqueness.
+
+Consequently deletion of a matched pair by the annular
+transfer can remove at most the first layer in any slot.
+Each deletion uses the original sublink with those circles
+forgotten. There are always enough remaining labels to
+apply the same argument anew. Eventually the list has
+neither of the simplifications of Lemma~\ref{fill}.
+
+\np{Counting the surviving knots}\label{super}
+Apply Lemma~\ref{fill} with all surviving layer counts long.
+Vary $s$ of the untouched layer parameters independently
+over the integers in $[T,R]$, holding the others at $T$
+for a sufficiently large fixed $T$. A deleted pair contributes
+nothing, and each varying layer has surviving sites. Distinct
+choices give distinct tuples of physical counts. We obtain
+$\gg_s R^s$ different unit knot types by bounded multiplicity.
+
+All have crossing number at most $A_s+6psR$ for fixed $A_s$.
+The bridge bound $B$ can be chosen independently of $s$.
+Arrange the endpoint motions in fixed braid cylinders with
+monotone height, leaving the rest of the picture fixed.
+Conjugators, full turns and their products add no critical
+points, irrespective of word length. Count the original
+base strands and their connecting arcs just once.
+
+By Schubert's bridge formula each output has at most $B-1$
+nontrivial factors, each of bridge number at most $B$.
+They are units and have crossing number at most
+$152(A_s+6psR)$ by \cite{lack}. Increase $B$ to at least
+two. Count ordered lists of factors padded by unknots,
+allowing the bounded orientation and mirror choices at
+each position. This gives
+\[
+      \big(1+4p_B(152(A_s+6psR))\big)^{B-1}
+                         \ \gg_s\ R^s .
+\]
+Choose $s>a(B-1)$ and take $R$ the integer part of the
+inverse linear crossing budget. This proves
+Theorem~\ref{small}, subject to the filling lemma.
+
+\panel{Even the original knot $X$ need only be given by one
+cut. Its closure remains fixed during every synchronized
+test. The conditional step is the Jones value of the
+\emph{reconnected} knot throughout the tests.}
+
+\np{Long fillings with odd linking}\label{long}
+\begin{proof}[Proof of Lemma~\ref{fill}]
+We give the details adapting the zero-linking argument of
+\cite{fill} to three punctures. Write $J$ for the knot,
+$C_i$ for the circles and $\ell_i=\operatorname{lk}(C_i,J)$.
+In coherent meridian and preferred longitude coordinates
+the slopes are $\mu_i+n_i\lambda_i$, up to the common
+choice of twist sign. Each $\ell_i$ is nonzero, so the
+augmented link is nonsplit. Its exterior is irreducible
+with incompressible boundary. The Hopf case would give a
+once-punctured disk.
+
+Use the JSJ tree rooted at the knot boundary. The hyperbolic
+pieces have finite-volume interiors. The Seifert pieces have
+planar bases with at least three boundary components and
+cone points in total. The Seifert link models of
+\cite[Sections 2--3]{budney} give the following peripheral
+description. A crossing boundary with longitudinal fiber
+must be a key in a keychain product. In the other Seifert
+models the fiber has nonzero meridional coefficient.
+The untwisted re-embedding preserves the external slopes
+and the preferred longitudes at actual link boundaries.
+Indeed reattaching the other complementary regions quotients
+first homology by their external slopes and recovers the
+single component exterior, identifying its longitude.
+
+A second crossing key would give the excluded annulus.
+A central boundary equal to $J$ would give an annulus
+to its meridian, hence a once-punctured disk. Another
+crossing circle cannot be central, since
+$[\lambda_i]=\ell_i[\mu_J]$ cannot be its meridian up to
+sign. Nor can $J$ be another key, since
+$[\lambda_J]=\sum_i\ell_i[\mu_i]$ has zero $\mu_J$
+coordinate. Thus a piece with a crossing key has just
+one such boundary and \emph{all} its other boundaries
+are internal. This is the peripheral issue for nonzero
+linking.
+
+\np{Following a chain of products}\label{chains}
+On each hyperbolic piece sufficiently long fillings leave
+a hyperbolic piece. The cores form the distinguished short
+geodesics, so an isometry between long fillings recovers
+the filled slopes up to the finite isometry group of the
+original piece \cite{fps}. There are only finitely many
+pieces for the fixed link. At any Seifert boundary with
+fiber $a\mu+b\lambda$, $a\ne0$, the new cone order is
+$|b-an_i|$. These orders all become large. The bases retain
+negative orbifold Euler characteristic and a boundary
+toward the root, hence incompressibility and unique
+fibration.
+
+Filling a crossing key just caps a boundary of a planar
+product. If $s_1,\ldots,s_l$ are the remaining oriented
+section boundaries and $f$ the fiber, their classes satisfy
+\[
+                   \sum_j s_j=(c\pm n_i) f .
+\]
+This follows from the original section sum zero by killing
+the filling slope. For $l\ge3$ the product survives. For
+$l=2$ it becomes a torus times an interval. Its transport
+is a fixed map and a power of a primitive fiber twist.
+
+Collapse each maximal chain of such products between surviving
+pieces. Transport slopes to common coordinates by the fixed
+maps. The variable gluing has the form
+\[
+                W=T_{f_1}^{m_1}\cdots T_{f_l}^{m_l},
+          \qquad m_j=\pm n_{i_j}
+\]
+after absorbing constants. Consecutive fiber lines are
+distinct by JSJ minimality. Include endpoint lines
+$f_0,f_{l+1}$ given by Seifert fibers, or at a hyperbolic
+endpoint choose a primitive test line transverse to the
+neighboring fiber.
+
+On the real projective line choose small closed intervals
+$I_j$ around the lines, with consecutive intervals disjoint.
+In unimodular coordinates sending $f_j$ to infinity the twist
+is a unit translation. Choose $I_{j+1}$ of width less than one
+in this chart for every $0\le j\le l$.
+The choices can be made simultaneously by shrinking the
+intervals. For long powers every such translated interval
+lies inside $I_j$.
+
+\np{Recovering all the parameters}\label{recovery}
+The line $Wf_{l+1}$ lies in $I_1$, hence misses $f_0$.
+This ensures transverse adjacent Seifert fibers in the new
+decomposition. Direct adjacencies are unchanged. Together
+with the irreducible, incompressible, nonproduct pieces,
+this proves that the indicated splitting is JSJ
+\cite{afw}. No collapsed chain touches an actual boundary.
+
+For all tuples giving one type, choose orientation-preserving
+maps to one reference exterior. There are boundedly many
+tree identifications. Within each class compare via these
+maps to one member, so corresponding vertices have the
+same labels and numbers of filled cusps. Record the drilled
+peripheral actions of the hyperbolic comparisons,
+which have boundedly many choices by rigidity and the
+short-core description. Record the assignments of cone orders
+to the filled Seifert boundaries, and which of the at most
+two preimages of each order occurs. These choices have
+uniform bounds from the original tree.
+
+Within a class of identical choices compare to one member
+of the class. The hyperbolic boundary actions are now trivial.
+At a Seifert endpoint a comparison preserves the primitive
+fiber up to sign and has determinant one, so projectively
+acts by a power of the fiber twist. Thus the image of the
+right endpoint line is determined modulo $T_{f_0}^{\ZZ}$.
+Its orbit meets $I_1$ just once. In the chart at $f_1$ the
+distinct translates of $I_2$ are disjoint, so this point
+determines $m_1$. Undo that twist and continue to recover
+every exponent of the chain.
+
+All the remaining gluing maps now agree on homology.
+At a Seifert--Seifert adjacency a comparison preserves two
+transverse primitive lines, so is $\pm I$ by integrality
+and determinant one. At a hyperbolic neighbor the action is
+already fixed. Partition by the remaining finite boundary
+choices once more. Each surviving product having a crossing
+key now has all its remaining boundary actions trivial
+between members. The section relation recovers its count
+since the fiber has infinite order. This accounts for every
+parameter and proves uniform bounded multiplicity.
+\end{proof}
+
+
+\np{Testing all cap moves with one cut}\label{one}
+Keep the markings of Theorem~\ref{small} and let $m$ be
+the total number of copies. There is a test that uses one
+specially prepared cut. It requires a diagram size bound.
+
+\begin{corollary}\label{onecut}
+For $k\ge3$ there is a list of $\ell=(\cat_k-1)^2$ conjugates
+of the same triple twist by cap moves, depending only on $k$.
+Apply them in order to $X$, with powers $n_j$, reflecting
+the whole result in the indicated copies. Let $C$ bound the
+number of crossings outside the $m\ell$ power boxes, including
+the transports and both sides of every conjugation. Put
+\[
+   D=6C+30m\ell+2,\qquad
+   n_j=(\lfloor D/6\rfloor+1)(2m+1)^{j-1}.
+\]
+Unity of this output is equivalent to unity on the entire
+simultaneous cap orbit. If $H(X)$ is a unit, success gives
+the alternatives of Theorem~\ref{small}.
+\end{corollary}
+
+\begin{proof}
+At our transcendental value of $A$, conjugates of the triple
+projection are dense among projections of the same rank on
+$L$ by Lemma~\ref{dense}. Such projections span the real
+space of Hermitian operators. Coordinate projections of
+that rank give all diagonal differences and their sum gives
+a multiple of the identity. Rotations in two coordinates
+with relative phases $1,\mathrm i$ give the two remaining
+directions for each off-diagonal pair.
+
+Choose a basis $P_1,\ldots,P_\ell$ of actual conjugates.
+Real independence here equals complex independence by taking
+adjoints. Thus one can test rank over $\mathbb Q(A)$ in the
+planar basis, using $(A^6T-I)/(A^{12}-1)$ for the projection
+of the triple twist $T$. All conjugates kill $u$. Evaluation
+at a transcendental point preserves rank. Conjugating words
+of length at most $\ell-1$ suffice in the generators of
+Lemma~\ref{dense}. The span starts with dimension one and
+grows at each step until invariant under all generators,
+hence also their inverses.
+
+\np{Reading the powers separately}\label{digits}
+In local coordinates the raw twist satisfies, for $z=A^{12}$
+and $M_T=A^6T$,
+\[
+ T^n=A^{-6n}\frac{(zI-M_T)+(M_T-I)z^n}{z-1}.
+\]
+Use $-n$ in reflected boxes. Multiply the output polynomial
+minus one by $d(z-1)^{m\ell}$. The result is a sum
+\[
+             \sum_{\mathbf b} H_{\mathbf b}(A)
+                        A^{12\sum_j n_j b_j}.
+\]
+By Section~\ref{turn} a box contributes $e$ or $e+1$ to
+its digit, $e=0$ or $-2$, with signs reversed on reflection.
+The writhe choices are fixed by the traversal since the
+twists are pure. Thus two digits in any position differ by
+at most $m$ among output terms and at most $2m$ including
+the subtracted term with vector zero.
+
+Each $H_{\mathbf b}$ has support in $[-D,D]$. Replacing
+each box by $I$ or $T$ leaves a knot with at most
+$h=C+6m\ell$ crossings. A smoothing increases the component
+count by at most one, so the raw bracket costs at most
+$3h+2$ in absolute degree. Add $3C$ for fixed writhe and
+$12m\ell$ for numerator scalars. The subtracted term fits
+as well. At the stated powers distinct centers differ by
+more than $2D$, by successive reduction modulo $2m+1$ after
+factoring out $12(\lfloor D/6\rfloor+1)$. Thus success forces
+all coefficients to vanish, giving unity for every tuple
+of powers.
+
+The products of $I+(\exp(\mathrm i\theta_j)-1)P_j$ on $L$
+contain a neighborhood of the identity by the inverse function
+theorem, since the derivatives $\mathrm i P_j$ form a basis.
+Twist powers are dense in these phase circles. Acting by
+$1\oplus U$ and its conjugate in reflected slots, the squared
+modulus of the normalized output is real analytic in $U$.
+Cap scalars and writhe have modulus one. Hence this function
+is one on an open set and so on the connected unitary group.
+For any cap move the actual polynomial $p(A)=V(A^{-4})$
+thus satisfies $p(A)p(A^{-1})=1$ at our transcendental point,
+hence identically. It is a monomial, so is one.
+\end{proof}
+
+
+
+\np{A five-crossing change of length}\label{five}
+We turn to Theorem~\ref{product}. Cap moves at our chosen
+transcendental $A$ preserve the norm in the matching space.
+The following insertion changes that norm while preserving
+the capped knot.
+
+\begin{center}
+\begin{tikzpicture}[x=.92cm,y=.8cm,line width=1.1pt]
+\foreach \x/\power in {0/{2},2.45/{-3}} {
+\draw[ink] (\x,1.1)--(\x,-1.1) (\x+1,1.1)--(\x+1,-1.1);
+\draw[fill=mist] (\x-.25,-.62) rectangle (\x+1.25,.62);
+\node at (\x+.5,0) {$\sigma^{\power}$};}
+\draw[sea] (1,1.1) arc(180:0:.725 and .48);
+\draw[sea] (1,-1.1) arc(180:360:.725 and .48);
+\node[text width=6.3cm,align=left,anchor=west] at (4.4,0)
+{\small Join the two inner ends at the top and at the bottom.
+The four outer ends form the boundary of the new tangle.};
+\end{tikzpicture}
+\end{center}
+
+Both arcs of this tangle $S$ run from top to bottom, by
+parity of the powers. Cap the top pair and the bottom pair.
+This is the ordinary closure of $\sigma^2\sigma^{-3}$,
+as seen by turning the second box through a half turn in
+the plane to read the return path. Thus the closure is the
+unknot. As in Section~\ref{insert}, a stack under a cap
+preserves the marked closure and pairing.
+
+In the two-strand algebra use $I$ for through strands and
+$e$ for the cup-cap. We have
+\[
+\begin{aligned}
+ \sigma^2&=A^2 I+(1-A^{-4})e,\\
+ \sigma^{-3}&=A^{-3}I+(A^{-1}-A^3+A^7)e.
+\end{aligned}
+\]
+Joining horizontally sends $I,I$ to $dI$, either mixed
+pair to $I$, and $e,e$ to $e$. Hence the coefficient of
+$I$ is $A^9-A^5-A^{-7}$ and the cap eigenvalue is $-A^{-3}$.
+Divide by this phase. The operator on the chosen cap pair
+of any matching space is
+\[
+       p+\rho(I-p),\qquad p=e/d,\qquad
+       \rho=A^{-4}+A^8-A^{12}.
+\]
+Here $p$ is orthogonal projection and $pu=u$. The modulus
+of $\rho$ is neither zero nor one since the relevant Laurent
+identities fail at a transcendental point. The script
+\texttt{ex10\_bracket.py} checks all 32 states of each hand.
+
+\np{What one fixed knot tests}\label{spheres}
+In planar coordinates write $x$ for the raw bracket of a cut.
+Its cap evaluation $u^*x$ is nonzero at our parameter, since
+the Jones polynomial of a knot takes value one at one.
+Normalize by
+\[
+              y=\frac{d x}{u^*x},\qquad y_0=\frac{d u}{u^*u}.
+\]
+For every fixed knot and pairing the vectors $y$ of its
+cuts are real Zariski dense in $y_0+L$. That is, a polynomial
+in real and imaginary coordinates which vanishes on those
+vectors vanishes on this whole affine space.
+
+For $k=1$ it is a point. For $k\ge2$ choose a cap pair and
+start at any one cut. Then $(I-p)y\ne0$. At $A=\mathrm i$
+the two chosen points belong to different pairs of the
+matching of the cut, by the one-cycle condition. The matching
+tensor is not antisymmetric on these points. Assign them
+both $+$ and their partners both $-$ to see this. The raw
+relation is rational in $A$, giving nonvanishing at our
+parameter.
+
+After $n$ insertions from Section~\ref{five} the squared
+distance from $y_0$ becomes
+\[
+       \|p y-y_0\|^2+|\rho|^{2n}\|(I-p)y\|^2 .
+\]
+These give infinitely many distinct radii. On each sphere
+cap moves have dense orbit by Lemma~\ref{dense}. For $k=2$
+the complement is a line and just the pair twist with phase
+$A^8$ suffices. A polynomial vanishing on the cuts thus
+vanishes on each sphere, and restriction to any real ray
+from $y_0$ proves the assertion.
+
+\lead{Several knots.}
+Independent choices give density on the product, by fixing
+all but one variable at a time. In a reflected slot the
+normalized argument is $\bar y$. No choice of a new cut
+in a reflected copy is needed.
+
+\np{From the bracket to the product law}\label{productproof}
+Let $f$ be the raw exterior evaluated on the normalized
+arguments, with repetitions and conjugations as specified.
+It is a complex polynomial in real coordinates. On a fixed
+tuple the normalization factors have fixed absolute values.
+Writhe contributes only a phase.
+
+Suppose first that the output takes finitely many Jones
+polynomials. Then $|f|^2$ takes finitely many values on
+these cuts. The product of the differences from those
+values vanishes on the full affine product by
+Section~\ref{spheres}. One factor vanishes identically
+since the polynomial ring has no zero divisors. So $f$
+is bounded, hence constant by restriction to real lines.
+
+For any two tuples of cuts, possibly of different knots,
+their normalized evaluations are therefore identical.
+All evaluations here are rational in $A$, with conjugation
+given by $A\mapsto A^{-1}$. Transcendence makes this a
+rational identity. Compare to the chosen tuple of unknot
+cuts and undo normalization. Each ratio of cap brackets
+is the corresponding Jones polynomial times a signed
+monomial, using $t^{-1}$ in a reflected slot. Correcting
+the output writhe gives the formula of
+Theorem~\ref{product} up to a signed monomial in $A$.
+Value one and zero first derivative at $A=1$ fix that
+monomial to be one.
+
+\lead{An exact algebraic criterion.}
+Equivalently the exterior tensor, symmetrized within each
+group of copies of one input and one handedness, is a
+scalar times the tensor product of the cap rows. Indeed
+constancy on the normalized arguments lets us treat
+$y,\bar y$ as independent there. The change from real and
+imaginary coordinates to these two variables is invertible
+over $\CC$. Homogenize using the cap evaluations in each
+group and polarize by multilinearity. The converse is
+immediate. No antisymmetric part is measured by repeated
+identical inputs.
+
+A bound on span alone still allows infinitely many possible
+coefficient lists. We now handle that case by a single test.
+
+\np{One diagram that tests the full law}\label{testlaw}
+\begin{theorem}\label{onefull}
+Start with \emph{any} tuple of cuts. For every nonnegative
+integer $s$ and exterior crossing budget as specified below,
+one can prepare a single tuple of cuts of the same knots
+such that
+\[
+            \operatorname{span}_t V_{\rm test}\le s
+             \quad\Longrightarrow\quad
+          \text{the product law of Theorem~\ref{product}}.
+\]
+For fixed widths and numbers of occurrences the extra
+diagram size is linear in the budget and $s$.
+\end{theorem}
+
+For each independent input of width $k\ge2$, insert a stack
+of $c$ copies of the five-crossing tangle and $c'$ copies
+of its mirror at one chosen cap. Apply outside it the list
+of powered twists from Corollary~\ref{onecut}, or for $k=2$
+one full twist on a cap pair. Width one needs no change.
+Use independent power variables per input, shared in all
+copies. Reflect the entire change in reflected copies.
+
+Let $m$ count all slots and $M$ all physical twist boxes.
+Let $C$ bound every crossing in the output outside the
+stacks and power boxes, including the fixed cuts, markings,
+transports and conjugators. Upper bounds suffice throughout.
+Order the variables $c,c'$ and the twist powers over all
+inputs in any fixed order. Assign the $j$th variable the
+positive integer
+\[
+       (2D+1)(40m+1)^{j-1},\qquad
+       D=6C+48M+4m+4+4s.
+\]
+For a fixed list this is the claimed linear bound, with
+potentially very large constants.
+
+\panel{At $s=0$ the test output is a unit exactly when
+the product law holds, the fixed factor is a unit, and
+every input used is a unit. This follows by additivity
+of span. A single test on known unknot cuts thus suffices
+to certify preservation for every Jones unit.}
+
+\np{Separating the leading degrees}\label{readlaw}
+\begin{proof}[Proof of Theorems~\ref{onefull} and \ref{product}]
+Write $g^*(A)=g(A^{-1})$ for real Laurent coefficients.
+Let $P=V_{\rm test}(A^{-4})$ have $t$-span at most $s$.
+Compare the variable raw output times its star to
+$d^2PP^*$, holding $P$ fixed. Drop all monomial phases.
+Clear $d$ per stack and $A^h-1$ per twist in each half
+of the comparison, using $h=12$ for triples and $8$ for
+pairs, with starred denominators in the second half.
+
+A cleared stack is $e+\rho^c(\rho^*)^{c'}(dI-e)$, or
+its star. Thus each input contributes powers of
+$\rho^c(\rho^*)^{c'}$ and its star, with respective
+multiplicities $0\le a,b\le m$ across the two halves.
+Its leading degrees in $c,c'$ are $12a+4b,4a+12b$,
+which determine the two multiplicities. Each twist variable
+has a monomial with degree per turn in $[-12m,12m]$ by
+the two eigenvalues. Group identical power factors, with
+the fixed target in the zero group.
+
+All Laurent coefficients have support in $[-D,D]$.
+In each half a stack contributes $e$ or $dI-e$, costing
+at most one extra circle or two scalar degrees. A twist
+numerator costs at most $24$ by the formula in
+Section~\ref{digits}, since $A^6T$ adds at most six
+crossings. Thus each half costs $3C+2+2m+24M$.
+The fixed target costs at most $4+4s$ before denominators.
+At the prescribed powers distinct leading degrees of the
+power factors differ by more than $2D$ by radix uniqueness.
+A nonzero group of largest total degree could not cancel.
+Therefore all coefficients vanish.
+
+The identity holds for all powers. At our transcendental
+parameter the phase products cover an open set in closure
+as in Section~\ref{digits}, so the modulus is constant on
+every resulting sphere by analyticity. Taking $c'=0$ and
+varying $c$ gives the density of Section~\ref{spheres}.
+Section~\ref{productproof} now gives the law. Conversely the
+law bounds span on each tuple. If it fails, the tests with
+$s=n$ have span greater than $n$, proving both theorems.
+\end{proof}
+
+\np{Prescribing pieces before reconnection}\label{prescribe}
+The following strengthening uses one earlier result from
+this project. Theorems~\ref{global} and \ref{small} do not
+depend on it. Here even the exterior may be chosen after
+seeing the modified cuts.
+
+\begin{corollary}\label{pieces}
+Prescribe a list of $t\ge3$ exteriors from Lemma~\ref{two},
+with repetitions allowed. Every tuple of cuts can be changed,
+keeping the capped knots fixed, so that any nonsplitting
+reconnection gives a prime factor $J$ with the following
+property. Infinitely many distinct primes including $J$ have
+the same Jones polynomial and the same bigraded reduced
+Khovanov homology over $\mathbb F_2$. Each double branched
+cover contains the whole list of JSJ pieces up to reflection.
+Their bridge numbers lie in $[t+2,B]$ for some finite $B$.
+\end{corollary}
+
+\begin{proof}
+In each stack put the $t$ prescribed tangles and one more,
+the tangle $S_0$ of \cite[Theorem 9]{detours}, with its
+identity filling as $\mu$. That result supplies prime
+tangles $S_n$ with this same unknot closure and pairing.
+Against any fixed prime two-string tangle giving a knot,
+their closures are prime with the stated common invariants,
+and each type occurs only finitely often.
+
+Choose the stack lacking an outside disk and remove local
+knots as in Section~\ref{jsj}. Leave the $S_0$ ball empty.
+The opposite tangle has irreducible cover with incompressible
+boundary. Indeed the central product now has $t+2$ boundary
+tori before attaching the outside and the $t$ exteriors.
+Even rational filling is nonfiber and leaves $t+1$ tori.
+Thus the opposite tangle is prime. A separating disk lifts
+to compressions and a local knot gives a nontrivial closed
+summand by \cite{smith}.
+
+Attach $S_n$ at this site alone. Its cover is irreducible
+with incompressible boundary. As in Section~\ref{jsj} the
+$t$ hyperbolic pieces survive. Section~\ref{multiplicity}
+gives the lower bridge bound. Only two braid powers in
+$S_n$ vary, giving the upper bound.
+\end{proof}
+
+\np{Changing repeated copies together}\label{sync}
+Corollary~\ref{pieces} changes only one physical occurrence
+after finding the initial prime factor. One can in fact take
+all family members from synchronized outputs.
+
+Fix the exterior after the cuts have been prepared. Select
+the stack without the outside disk as in the proof.
+Use the cutting spheres of Sections~\ref{pilot}--\ref{pilotend}
+with this whole stack and its corresponding copies as the
+variable balls. The terminal piece containing the chosen
+stack gives a prime summand, with every prescribed hyperbolic
+piece. In the gluing argument attach the central products and
+the covers of the $S_n$ first, then the hyperbolic exteriors.
+This works for independent choices of indices, since the
+$S_n$ have the same pairings and incompressible boundaries
+upstairs.
+
+Vary the index $n$ simultaneously in every selected copy.
+The resulting prime summand has constant Jones polynomial
+and common reduced Khovanov homology. Indeed change one
+physical occurrence at a time in its fixed diagram, applying
+\cite[Theorem 9]{detours} at each change. Reflection is
+allowed by reflecting the whole comparison.
+
+\lead{Finite repetitions.}
+We use the last part of the proof of that theorem, which
+gives two finiteness statements separately. A fixed closed
+double branched cover of a knot as here allows only finitely
+many homeomorphism types on one side of an incompressible
+torus. A fixed homeomorphism type of the cover of $S_n$
+occurs at only finitely many indices. The seam at the
+chosen $S_n$ stays incompressible, even if redundant for
+JSJ. Hence a fixed prime type occurs only finitely often
+in the synchronized family.
+
+For fixed $F$ also vary one of the hyperbolic leaves in
+the selected stacks, keeping $n=0$ for the initial
+representatives. The proof of Proposition~\ref{quant}
+gives the same rate for these representatives. A common
+bridge bound works for all members of all the families
+since only braid cylinders vary. The crossing budget
+applies to representatives and the common homology is
+asserted within each family.
+
+\np{One challenge using only unknots}\label{challenge}
+\begin{corollary}\label{challengecor}
+For fixed markings, slots and a diagram budget we can
+prepare one tuple of cuts of unknots before choosing $F$.
+Its output is a unit exactly when $F$ preserves unity
+on \emph{all} cuts of \emph{all} tuples of units with the
+prescribed pairings. If $F$ does not split, the test output
+is nontrivial regardless of its polynomial.
+\end{corollary}
+
+\begin{proof}
+Apply Theorem~\ref{onefull} with $s=0$, starting from the
+descending diagrams of Section~\ref{law}. Add one final,
+fixed stack under each cap with at least two arcs in its
+input ball, outside all the variable boxes. Use three copies
+of a probe from Lemma~\ref{two}. Count the fixed crossings
+of the added stacks in $C$ before choosing the powers.
+
+The stacks preserve the closure and pairing. They act
+invertibly on the matching spaces at our transcendental
+parameter. Indeed at $\mathrm i$ each stack acts up to phase
+by a permutation, since its two arcs are through arcs.
+Thus its determinant is a nonzero Laurent polynomial.
+Each stack preserves the cap row up to a phase, by erasure
+after capping. Consequently it acts after normalization
+as an invertible affine transformation on the hyperplane
+of Section~\ref{spheres}. The proof of
+Section~\ref{readlaw} is unchanged. A unit gives the product
+law with unit prefactor, and the converse is immediate.
+Section~\ref{jsj} proves nontriviality for a nonsplitting
+exterior.
+\end{proof}
+
+\lead{Additional control.}
+We may use the stacks of Corollary~\ref{pieces} instead,
+since these too have through arcs. A successful nonsplitting
+test then exhibits a nontrivial unit with a prime factor
+belonging to the indicated infinite family, with geometric
+pieces specified before choosing the reconnection. Independently,
+Proposition~\ref{quant} now yields the exponential count of
+prime units from cuts of unknots.
+
+\np{What a composition would have to achieve}\label{scope}
+There are two distinct questions about a fixed reconnection.
+Is its output well defined as a knot when marked cuts are
+forgotten? Does it preserve Jones units when the output is
+allowed to depend on the cuts?
+
+\lead{An operation on knot types.}
+Theorem~\ref{global} answers the first question.
+Even finitely many possible values on one input tuple
+force the connected sum decomposition. After removing any
+fixed factors, no new prime can occur. For example, let $g$
+be Seifert genus and $b$ bridge number. By Schubert's
+sum formulas \cite{bridge,schubert}
+the ratio $g/(b-1)$ on a nontrivial connected sum is a
+weighted average of the ratios of the nontrivial summands,
+with weights $b-1$. Repeating and mirroring a single knot
+leaves this ratio unchanged.
+
+\lead{An operation on diagrams.}
+Theorem~\ref{product} forces a product formula for any
+rule preserving unity on every marked cut of one tuple of
+units. Even when the capped knots are unknots the underlying
+reconnection can be tested for geometric splitting.
+Corollary~\ref{challengecor} supplies a single diagram
+whose unity would already resolve detection negatively
+if the reconnection did not split.
+
+\lead{What remains open.}
+The results give no nonsplitting exterior that passes this
+test. Nor do they rule out such an exterior. A proof that
+a finite positive number of prime units is impossible would
+need a step from an arbitrary putative unit to some source
+of new primes. We have no such step.
+
+\panel{A construction tied to a particular choice of cut
+may escape both classifications. Its central task would
+be to prove that every putative counterexample admits
+a cut with the required property. Success on one arbitrary
+representative does not imply success on the prepared one.}
+
+\newpage
+\begingroup\small\linespread{1.14}\selectfont
+\begin{thebibliography}{99}
+\setlength{\itemsep}{5pt}
+\bibitem{pillow} T. Ohtsuki, R. Riley and M. Sakuma,
+\arx{0904.1856}{Epimorphisms between 2-bridge link groups},
+Section 3, especially Theorem 3.1.
+\bibitem{hyp} H. Akiyoshi, K. Ohshika, J. Parker, M. Sakuma and H. Yoshida,
+\arx{2001.09564}{Classification of non-free Kleinian groups generated
+by two parabolic transformations}, p.~3.
+\bibitem{gl} C. McA. Gordon and J. Luecke,
+\href{https://doi.org/10.1090/S0894-0347-1989-0965210-7}{Knots are
+determined by their complements}, J. Amer. Math. Soc. 2 (1989), 371--415.
+\bibitem{stacks} \repo{Detection_7/jones-moment-02/tangle.md}{Testing
+a fixed construction on different cuts of one knot}, project Note 02.
+\bibitem{bleiler} S. A. Bleiler,
+\href{https://msp.org/pjm/1982/100-2/pjm-v100-n2-p02-s.pdf}{Realizing
+concordant polynomials with prime knots}, Lemma 1.2.
+\bibitem{afw} M. Aschenbrenner, S. Friedl and H. Wilton,
+\href{https://www.maths.gla.ac.uk/~mpowell/Aschenbrenner-Friedl-Wilton-3-manifold-groups-final-version-031115.pdf}{3-Manifold Groups},
+Theorem 1.6.1 and Proposition 1.6.2.
+\bibitem{smith} M. Sakuma,
+\arx{2002.00564}{A survey of the impact of Thurston's work on knot theory},
+Theorem 4.8.
+\bibitem{bridge} J. Schultens, \arx{math/0111032}{Additivity of bridge
+number of knots}, Theorem 1.
+\bibitem{genus} M. Scharlemann and J. Schultens,
+\arx{math/9802101}{Comparing Heegaard and JSJ structures of orientable
+3-manifolds}, Corollary 6.6.
+\bibitem{lack} M. Lackenby, \arx{0805.4706}{The crossing number of
+composite knots}, Theorem 1.1.
+\bibitem{dun} M. J. Dunwoody,
+\href{https://www.math.unl.edu/~mbrittenham2/classwk/990s18/public/3-manifolds/dunwoody.1985.blms.-.an.equivariant.sphere.theorem.pdf}{An equivariant sphere theorem},
+Theorem 3.1.
+\bibitem{fill} \repo{Detection_4/02-filling.tex}{Twist rank and growth
+at fixed genus}, project Detection 4, Section 2.
+\bibitem{budney} R. Budney, \arx{math/0506523}{JSJ-decompositions
+of knot and link complements in the 3-sphere}, Sections 2--3.
+\bibitem{fps} D. Futer, J. S. Purcell and S. Schleimer,
+\arx{1907.13502}{Effective bilipschitz bounds on drilling and filling},
+Theorems 7.28--7.29.
+\bibitem{detours} \repo{Detection_8/jones-moment-07/detours.tex}{Project
+Note 07}, Theorem 9, the single tangle insertion.
+\bibitem{schubert} H. Schubert, \emph{Knoten und Vollringe},
+Acta Math. 90 (1953), Proposition 2.10, cited for genus in
+\href{https://webhomes.maths.ed.ac.uk/~v1ranick/papers/ozawa.pdf}{M. Ozawa,
+Additivity of free genus of knots}.
+\end{thebibliography}
+
+\lead{Project sources.}
+The project citations are research drafts at revision
+\texttt{9886e08}. Sections~\ref{insert}--\ref{splitend}
+adapt the disk argument from Sections 1--7 of the local
+Note 09, included in the source archive. The use of Note 07
+in Sections~\ref{prescribe}--\ref{scope} is separate from
+the main proofs.
+\endgroup
+\end{document}

@@ -1,0 +1,997 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[top=25mm,bottom=24mm,left=25mm,right=25mm,headheight=15pt,headsep=9mm,footskip=12mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,amssymb,mathpazo,microtype,fancyhdr,titlesec,booktabs,xcolor,tikz}
+\usepackage[colorlinks=true]{hyperref}
+\definecolor{ink}{HTML}{152E41}
+\definecolor{sea}{HTML}{00665B}
+\definecolor{mist}{HTML}{E5F2ED}
+\definecolor{slate}{HTML}{486276}
+\definecolor{rust}{HTML}{AA4B2D}
+\hypersetup{linkcolor=sea,urlcolor=sea,citecolor=sea,pdftitle={Detecting connected summands by finite counts},pdfsubject={Divisibility and full twists of knots}}
+\newcommand{\tagline}[1]{\textsf{\footnotesize\bfseries\color{sea}#1}}
+\newcommand{\lead}[1]{\par\medskip\noindent\textbf{\color{sea}#1}\enspace}
+\newcommand{\panel}[1]{\par\smallskip\noindent\begingroup\setlength{\fboxsep}{9pt}\colorbox{mist}{\parbox{\dimexpr\linewidth-18pt\relax}{#1}}\endgroup\par\smallskip}
+\newcommand{\UU}{\mathcal U}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\repo}[2]{\href{https://github.com/crypsis3301/Jones-Vassiliev-Polynomial/blob/9886e08473f894aaa4a4941c458e15037a510631/#1}{#2}}
+\newtheoremstyle{main}{7pt}{6pt}{\itshape}{}{\color{sea}\bfseries}{.}{.5em}{}
+\theoremstyle{main}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\titleformat{\section}{\Large\bfseries\color{ink}}{\color{sea}\thesection}{.6em}{}
+\titlespacing*{\section}{0pt}{15pt plus 3pt minus 2pt}{8pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\tagline{JONES POLYNOMIALS}}\fancyhead[R]{\small\sffamily\color{slate}Detecting connected summands}
+\fancyfoot[L]{\footnotesize\sffamily\color{slate}Research draft\quad/\quad Note 14B}
+\fancyfoot[R]{\bfseries\color{sea}\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\setlength{\parindent}{1.2em}
+\setlength{\emergencystretch}{1.5em}
+\setlength{\abovedisplayskip}{7pt}
+\setlength{\belowdisplayskip}{7pt}
+\linespread{1.31}
+\setlength{\parskip}{2pt}
+\raggedbottom
+\begin{document}\color{ink}
+\newcommand{\np}{\newpage\section}
+\newcommand{\arx}[2]{\href{https://arxiv.org/pdf/#1}{#2}}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Det}{\operatorname{det}}
+\newcommand{\lk}{\operatorname{lk}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Zh}{\widehat{\ZZ}}
+\newcommand{\oc}{\mathcal O}
+\newcommand{\rc}{\mathcal R}
+\newcommand{\GG}[1]{\widehat{G}_{#1}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\expc}{\operatorname{exp}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Frac}{\operatorname{Frac}}
+\newcommand{\Inn}{\operatorname{Inn}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\setlength{\topsep}{4pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\noindent\tagline{RESEARCH NOTE \quad 14B \quad / \quad KNOT DETECTION}
+\vspace{8mm}
+
+\noindent{\huge\bfseries\color{ink}Detecting connected summands\\[3pt]by finite counts\par}
+\vspace{4mm}
+\noindent{\large\color{slate}What can divisibility tell us about a knot?\par}
+\vspace{6mm}
+
+Fix a finite group and prescribe the image of a meridian. Count the
+representations of a knot group with that image. Connected sum multiplies
+these counts, so a summand always gives a divisor. Suppose we find a
+divisor this way in \emph{every} finite group. Can one complementary
+knot account for the divisibility in every test?
+
+\panel{The counts recover the prime summands with their multiplicities,
+up to taking the reversed mirror of any individual factor. Keeping the
+image of the longitude in each count recovers the oriented summands
+exactly. The quotients can be chosen independently in every test.}
+
+Here is one consequence for a proposed descent in the Jones problem.
+Start from a prime knot and try to produce a smaller nontrivial
+summand by full twists. Allow the disks, the number of steps and the
+complement of the desired summand to vary. There is a single positive
+integer, depending on the starting knot, such that this is impossible
+if every twist count is a multiple of that integer.
+
+The argument works for arbitrary knots. We prove the divisibility
+criteria first for marked profinite groups. Their interpretation as
+knot recognition uses the preprints of Biswas and Singh and of Xu.
+We specify this dependence separately. The question whether
+$V_K(t)=1$ forces $K$ to be the unknot remains open here.
+
+\np{Two divisibility tests}
+All knots are oriented tame knots in the oriented three-sphere.
+Equivalence preserves both orientations. Write $P\preceq K$ if
+$K\simeq P\# Q$ for some knot $Q$. By Schubert's prime decomposition
+theorem \cite{Sch}, this is multiset inclusion of oriented prime
+factors. The unknot $U$ has the empty multiset. Let $J^\dagger$ be
+the mirror of $J$ with its direction reversed.
+
+Write $G_J=\pi_1(S^3\setminus J)$. Base a positive meridian $\mu_J$
+and the preferred longitude $\lambda_J$ by a common path. The latter
+follows the orientation of $J$ once and has linking number zero with
+$J$. We suppress subscripts when the knot is clear. For a finite group
+$F$ and $x\in F$, put
+\begin{align*}
+ \mathcal H_J(F,x)&=\{f\in\Hom(G_J,F)\mid f(\mu)=x\},\\
+ N_J(F,x)&=\abs{\mathcal H_J(F,x)},&
+ E_J(F,x)&=\sum_{f\in\mathcal H_J(F,x)}[f(\lambda)]\in\ZZ[F].
+\end{align*}
+Here $[g]$ denotes a group-ring basis element. A change of path
+conjugates both marks together, so precomposition by an inner
+automorphism reindexes the maps. The Eisermann colouring polynomial
+$E_J$ \cite{Col} lies in the centre of $\ZZ[C_F(x)]$. Indeed the marks
+commute, and conjugating all values by any element of $C_F(x)$ permutes
+the maps. Augmentation, which sends every $[g]$ to one, gives $N_J$.
+The abelianization $G_J\to\ZZ$ sends $\mu$ to $1$ and $\lambda$ to
+$0$, so at least one map contributes $[1]$.
+
+\begin{theorem}[Knot formulation]\label{th:knot}
+Assume the geometric recognition results specified in
+Section~\ref{sec:recognition}. For all $P,K$ the following hold.
+\begin{enumerate}
+\item $N_P(F,x)\mid N_K(F,x)$ for every $F,x$ if and only if the
+prime multiset of $P$ is contained in that of $K$ after identifying
+$J$ with $J^\dagger$ independently at each occurrence.
+\item $E_K(F,x)\in E_P(F,x)\ZZ[F]$ for every $F,x$ if and only if
+$P\preceq K$.
+\end{enumerate}
+\end{theorem}
+
+The second hypothesis allows arbitrary integral coefficients, including
+negative ones. It asks for a right factor in each test, with no
+compatibility across groups. For a fixed test we can work in
+$\ZZ[B]$, where $B=C_F(x)$. If $E_K=E_PQ$, write $Q_B$ for the
+terms of $Q$ supported in $B$. Left multiplication by an element
+of $B$ keeps $F\setminus B$ disjoint from $B$. Thus
+\begin{equation}\label{eq:truncate}
+ E_K=E_PQ_B.
+\end{equation}
+This observation will allow us to apply characters of $B$ to a
+factorization in the full ring.
+
+\lead{The easy implications.}
+With compatible paths, van Kampen's theorem on the separating annulus
+gives
+\begin{equation}\label{eq:sum}
+ G_{I\#J}=G_I*_{\langle\mu\rangle}G_J,\qquad
+ \lambda_{I\#J}=\lambda_I\lambda_J .
+\end{equation}
+The two maps agree exactly where required by the amalgam. Their
+longitude images multiply, so $E_{I\#J}=E_I E_J$ and
+$N_{I\#J}=N_I N_J$ \cite[Proposition 2.5 and Corollary 2.6]{Col}.
+For $U$ the values are $[1]$ and $1$. Reflection together with
+reversal preserves the positive meridian and inverts the longitude,
+so $N_J=N_{J^\dagger}$. This proves sufficiency of both inclusions.
+
+\lead{A trefoil and its reversed mirror.}
+For the right-handed trefoil $T$, take $F=A_5$ and $x=(1\,2\,3\,4\,5)$.
+Write $z=[x]$ in the ring of the cyclic centralizer. Eisermann's
+calculation \cite[Example 1.3]{Col}, also in \cite[Section 10.2]{BS},
+gives
+\begin{equation}\label{eq:trefoil}
+ N_T=N_{T^\dagger}=6,\qquad E_T=1+5z^{-1},\qquad E_{T^\dagger}=1+5z .
+\end{equation}
+One can check the count in the presentation
+$\langle a,b\mid a^2=b^3\rangle$ with
+$\mu=ab^{-1}$ and $\lambda=a^2\mu^{-6}$. Write $a,b$ also for
+their images. Then $a=xb$, and $a^2=b^3$ centralizes $x$.
+If this common value is nonidentity, it generates $\langle x\rangle$,
+forcing both $a,b$ into that subgroup. The unique cyclic solution
+is $(x^3,x^2)$ and contributes $1$.
+
+Otherwise $a$ has order two and $b$ has order three. The involution
+$a$ has one fixed point, so conjugating by powers of $x$ we can place
+it at $5$. Of the three pairings of the remaining four symbols, only
+$(1\,2)(3\,4)$ makes $b=x^{-1}a$ a three-cycle. This gives five
+maps, all with $\lambda$ sent to $x^{-1}$.
+
+Now evaluate $z$ at $-5$ in the field $\mathbb F_{521}$. This respects
+$z^5=1$ since $5^5+1=6\cdot521$. The two longitude sums become $0$
+and $-24$ respectively. By \eqref{eq:truncate}, $E_T$ cannot divide
+\emph{any} positive power of $E_{T^\dagger}$ in $\ZZ[A_5]$.
+The numerical test misses this obstruction even if we use all finite
+groups.
+
+\section{Prime factors with marked groups}\label{sec:types}
+The proof separates two questions. Can finite counts force an
+inclusion of marked groups, one per prime? When do the marks
+determine the knots? To formulate the first question, let
+$\widehat G$ be the inverse limit of the finite quotients of $G$.
+Every map of $G$ to a finite group extends uniquely to a continuous
+map of $\widehat G$. All profinite isomorphisms below are continuous.
+
+For an individual prime $J$, use two isomorphism types
+\[
+ \oc(J)=(\GG J,\mu_J,\lambda_J),\qquad
+ \rc(J)=(\GG J,\mu_J,\overline{\langle\lambda_J\rangle}).
+\]
+We call these the \emph{ordered} and \emph{reduced} types, respectively.
+In either, the two marks are matched up to a \emph{single} simultaneous
+conjugation. After composing with an inner automorphism we may require
+exact agreement. In $\rc$ the longitude is specified only by its closed subgroup.
+The meridian is an exact element in both types.
+
+For a knot $K$ let $\mathcal M_{\oc}(K)$ and $\mathcal M_{\rc}(K)$
+be the multisets obtained by taking the corresponding type of each
+prime in its decomposition. The reduced multiset permits a different
+choice of longitude generator on each factor. Marking the cyclic
+subgroup generated by the \emph{product} of all the longitudes would
+impose a different condition.
+
+\begin{theorem}[Marked formulation]\label{th:marked}
+For all oriented tame knots $P,K$,
+\begin{align*}
+ \bigl(\forall F,x\quad N_P(F,x)\mid N_K(F,x)\bigr)
+  &\iff \mathcal M_{\rc}(P)\subseteq\mathcal M_{\rc}(K),\\
+ \bigl(\forall F,x\quad E_K(F,x)\in E_P(F,x)\ZZ[F]\bigr)
+  &\iff \mathcal M_{\oc}(P)\subseteq\mathcal M_{\oc}(K).
+\end{align*}
+Here inclusion counts multiplicities. These statements do not require
+Xu's 2026 theorem on lattices.
+\end{theorem}
+
+The backward implications follow from \eqref{eq:sum} by precomposing
+finite maps with marked isomorphisms. It remains to prove the forward
+implications.
+
+\lead{Why equality of counts will still be useful.}
+For a fixed map $f$ of a prime group into a finite group $H$, count
+the lifts of $f$ through a second finite group over $H$. Products of
+lift counts will again be counts, by \eqref{eq:sum}. An \emph{equality}
+of two such products for every test will identify the corresponding
+completed sums over $H$. We will read off how often a prime of a given
+type has nontrivial longitude image. This integer will serve as a
+degree on monomials built from lift counts.
+
+Taking repeated fibre products will then turn our original
+\emph{divisibilities} into divisibilities of exponential sums.
+An arithmetic lemma promotes these to polynomial divisibilities.
+The degrees just described let us count prime factors of the knots by
+looking at the polynomials.
+
+\section{What a meridian determines in a composite}
+We first record how to extract a marked isomorphism from equal counts.
+A map \emph{over $H$} commutes with the specified maps to $H$.
+
+\begin{lemma}\label{lem:counts}
+Let $G_1,G_2$ be finitely generated groups, each with a marked tuple
+of the same length and a homomorphism to a fixed finite group $H$.
+Suppose that for every finite group $A$ with a tuple and a map
+$A\to H$, the numbers of homomorphisms $G_i\to A$ over $H$ carrying
+the tuple to the prescribed tuple agree. Then the completions are
+isomorphic over $H$ with their tuples.
+\end{lemma}
+
+\begin{proof}
+The counts of surjections also agree. Induct on $\abs A$ and subtract
+the surjections onto each proper subgroup containing the tuple,
+with the map to $H$ restricted to that subgroup. Each map removed
+has a unique image subgroup.
+
+Take all finite quotients $G_1/M$ with $M$ contained in the kernel of
+$G_1\to H$, using the induced data. These quotients are cofinal,
+since we may intersect any finite-index normal subgroup with that
+kernel. Each receives a surjection from $G_2$ preserving the data.
+The set of choices is finite by finite generation. In the product of
+these finite nonempty sets, the closed conditions of compatibility
+have the finite intersection property. Indeed, intersect the finitely
+many relevant $M$'s and compose down from one surjection onto the
+resulting quotient. Compactness supplies compatible choices on all
+quotients, hence a map $\widehat G_2\to\widehat G_1$ over $H$
+matching the tuples. Its compact image projects onto each finite
+quotient in a cofinal family, so it is surjective.
+
+Interchanging the groups gives a surjection in the other direction.
+A surjective endomorphism of a topologically finitely generated
+profinite group is injective. For each index there are only finitely
+many open normal subgroups, as seen from the permutation actions on
+cosets. Taking inverse images permutes this finite set by surjectivity.
+The kernel therefore lies in every open normal subgroup. Apply this
+to the two compositions.
+\end{proof}
+
+Using $H=1$ and the tuple $(\mu,\lambda)$, we see that equality of
+all $E$'s is equivalent to isomorphism with the ordered marks.
+Indeed, the coefficient of $[g]$ counts maps with prescribed tuple
+$(x,g)$. Below we also need the lemma with just $\mu$ marked and with
+a possibly nontrivial map to $H$.
+
+\lead{Where to find individual longitudes.}
+A composite knot exterior has a canonical composing region, a circle
+times a disk with one open disk removed for each prime. The outer
+torus is the boundary of the knot exterior. Each inner torus attaches
+one prime exterior, which may itself contain several pieces. The
+circle factor is the common meridian. Based loops around the holes
+are the prime longitudes $\lambda_i$, oriented so their ordered
+product is the outer longitude \cite[Section 5.1]{BS}.
+
+The Jaco--Shalen--Johannson (JSJ) decomposition cuts along the
+canonical tori into Seifert and hyperbolic pieces. Its graph is a
+tree here, since each torus separates in $S^3$. The composing
+region is its root. The edges at the root lead to the individual
+prime exteriors. We need to recognize this root using the meridian
+alone.
+
+\begin{lemma}\label{lem:branch}
+Let $J=J_1\#\cdots\#J_s$ and $J'=J'_1\#\cdots\#J'_{s'}$ be prime
+decompositions with $s,s'\ge2$. Suppose
+$\Phi:\GG J\to\GG{J'}$ is an isomorphism carrying $\mu$ to $\mu'$.
+Then $s=s'$ and there is a permutation $\sigma$ with
+$\rc(J_i)=\rc(J'_{\sigma(i)})$ for each $i$. Moreover, with the
+paths just described,
+\begin{equation}\label{eq:longitude}
+ \Phi(\lambda_i)=h_i(\lambda'_{\sigma(i)})^{u_i}h_i^{-1},
+ \qquad h_i\in C_{\GG{J'}}(\mu'),\quad u_i\in\Zh^{\times}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+\emph{The centralizer.}
+For any knot group $G$ we have
+\begin{equation}\label{eq:centralizer}
+ C_{\widehat G}(\mu)=\overline{C_G(\mu)}.
+\end{equation}
+For the nontrivial inclusion take $z$ centralizing $\mu$ in the
+completion and a finite-index normal subgroup $M$ of $G$. Write
+$z=gn$ with $g\in G$ and $n\in\overline M$. For
+$B=\langle M,\mu\rangle$ we have
+\[
+ g^{-1}\mu g=n\mu n^{-1}\in G\cap\overline B=B.
+\]
+The equalities $\widehat B=\overline B$ and $G\cap\overline B=B$
+follow from finite index, by taking normal cores. Thus $g^{-1}\mu g$
+and $\mu$ are conjugate in $\widehat B$. The finite cover
+of the knot exterior with group $B$ is compact and orientable.
+Hamilton, Wilton and Zalesskii \cite[Theorem 1.3]{HWZ} give conjugacy
+separability, so $g^{-1}\mu g=b\mu b^{-1}$ for some $b\in B$.
+Since $B/M$ is generated by $\mu M$, right multiplication of $b$
+by a power of $\mu$ places $b$ in $M$ without changing this equality.
+Now $gb\in C_G(\mu)$ represents $z$ modulo $\overline M$.
+This proves \eqref{eq:centralizer}.
+
+By Eisermann \cite[Theorem 37]{Eis}, the intersection of the discrete
+centralizer with the commutator subgroup is freely generated by
+$\lambda_1,\ldots,\lambda_s$. The central meridian splits the
+abelianization on this centralizer. Thus
+\[
+ C_{G_J}(\mu)=\langle\mu\rangle\times
+       \langle\lambda_1,\ldots,\lambda_s\rangle
+\]
+is exactly the composing group. Its closure is carried onto the
+target composing group closure by $\Phi$.
+
+\emph{The root and its edges.}
+We use the profinite JSJ results in Xu \cite[Propositions 5.2 and
+5.4, Theorem 5.5]{XuJSJ}. The knot exteriors here are compact,
+orientable and irreducible with incompressible torus boundary, so
+the closed Sol exception does not arise. Efficiency identifies the
+completed piece and torus groups with their embedded closures.
+In the standard profinite tree the stabilizers of vertices and edges
+are conjugates of these groups. Its quotient is the finite JSJ graph.
+There is a $\Phi$-equivariant isomorphism of the underlying graphs
+of the two standard trees, hence a matching of stabilizers.
+
+Choose lifts of the roots with stabilizers the two completed
+centralizers above. The image of the source root is fixed by the
+target centralizer. In particular it is fixed by the closure of the
+\emph{target's own} exterior torus group, contained in that centralizer.
+By \cite[Lemma 6.6]{XuJSJ} this closure fixes exactly one vertex,
+the chosen target root. This proves root matching without a hypothesis
+on $\Phi(\lambda_J)$.
+
+The incident edge orbits now give $s=s'$ and a matching $\sigma$.
+Choose a lift of each edge at each chosen root with stabilizer the
+closure of $\langle\mu,\lambda_i\rangle$ or its target analogue.
+The image of a chosen edge is a translate of the corresponding
+target edge by some $h_i$ fixing the target root, since both start
+there. On the two completed tori, conjugating $\Phi$ by $h_i^{-1}$
+therefore gives a matrix in $\GL_2(\Zh)$. Its first column is
+$(1,0)^{\mathsf t}$ since $h_i$ commutes with $\mu'$. The second
+column has zero meridional coordinate by global abelianization,
+which kills each $\lambda_i$ and sends the meridian to $1\in\Zh$.
+Invertibility gives the unit $u_i$ in \eqref{eq:longitude}.
+
+\emph{The groups beyond the edges.}
+We still need an isomorphism of the prime groups with these boundary
+marks. The congruent graph data of \cite[Lemma 3.12 and Theorem
+5.5]{XuJSJ} are obtained from the same tree correspondence. They
+give vertex and edge isomorphisms for which the two maps from an
+edge group to a matched endpoint group agree up to conjugation
+\emph{in that endpoint group}. Use the edge representatives just
+chosen, so the edge map in the given bases is
+$\operatorname{diag}(1,u_i)$.
+
+Cut the edge and restrict the data to the finite subtree on the
+prime side, keeping all its internal edges. By
+\cite[Propositions 3.6, 3.11 and 5.2]{XuJSJ} the resulting isomorphism
+of profinite fundamental groups identifies the completions of the
+prime exterior groups, agreeing up to conjugation with each prescribed
+vertex map. At the endpoint of the cut edge, the congruence identity
+then identifies its exposed torus map, up to one further conjugation,
+with the edge map above. This proves equality of reduced types.
+
+This last construction gives an isomorphism on the branch. Formula
+\eqref{eq:longitude}, proved separately, concerns the original $\Phi$
+itself. We need both assertions.
+\end{proof}
+
+In particular, if $f=f'\Phi$ for maps to a finite group, then
+$f(\lambda_i)=1$ exactly when $f'(\lambda'_{\sigma(i)})=1$.
+Raising a finite-order element to a profinite unit preserves its order.
+
+\lead{How many ordered types can one reduced type contain?}
+For primes of the same reduced type we may normalize the marking
+isomorphism to send $\mu$ to $\mu'$ and $\lambda$ to
+$(\lambda')^u$ with $u\in\Zh^\times$. Here the closed longitude
+group is a copy of $\Zh$ by peripheral injectivity in the completion
+\cite[Section 2]{BS}. In fact
+\begin{equation}\label{eq:sign}
+ u\in\{1,-1\}.
+\end{equation}
+This is the prime case of \cite[Proposition 8.1]{BS}. We recall the
+inputs to distinguish it from the later recognition step.
+
+We now have a match of the entire exterior peripheral group of the
+prime. The isomorphism identifies its root piece with the same outer
+boundary action \cite[Lemma 4.3]{BS}. At a hyperbolic root,
+\cite[Theorem 7.2(1)]{XuJSJ} makes $\operatorname{diag}(1,u)$
+a profinite unit times a matrix in $\GL_2(\ZZ)$. The integral matrix
+must be diagonal with diagonal entries $\pm1$, proving \eqref{eq:sign}.
+At a Seifert root the regular fibre has coordinates $(c,1)$ with
+$c\ne0$, and the fibre closure is characteristic in the sense that
+these closures are matched \cite[Lemma 4.1 and Section 4]{BS}.
+Thus $(c,u)=v(c',1)$ for a unit $v$, so $c=c'u$.
+The two nonzero integers have identical valuations at every prime,
+hence $c=\pm c'$. Multiplication by $c'$ is injective on $\Zh$,
+giving \eqref{eq:sign} again. Consequently each reduced type consists
+of one ordered type or of two interchanged by $\dagger$.
+
+\section{Degrees from lift counts}\label{sec:lifts}
+Fix a finite group $H$ and $x\in H$. Make a list of the ordered
+prime types occurring in $P$ or $K$, adjoining their reversed
+mirrors and removing duplicates. Choose a representative prime $J$
+of each listed type. In the empty-list case $P=K=U$, so suppose
+the list is nonempty. A \emph{decoration} consists of a listed $J$
+and a map $f\in\mathcal H_J(H,x)$. The index $f$ below includes
+the choice of $J$. The set $\mathcal D$ of decorations is finite.
+
+A test over $H$ consists of a finite group $A$, an element $y\in A$
+and a homomorphism $p:A\to H$ with $p(y)=x$. We allow nonsurjective
+$p$. Write
+\[
+ b_f(A)=\#\{g\in\mathcal H_J(A,y)\mid pg=f\}.
+\]
+Call the test positive if all $b_f(A)$ are positive. The identity
+test $(H,x,\id)$ is positive. For a reduced type $R$ in the list,
+set
+\[
+ e_R(f)=
+ \begin{cases}
+ 1 & \rc(J)=R\ \text{and } f(\lambda_J)\ne1,\\
+ 0 & \text{otherwise}.
+ \end{cases}
+\]
+This records a property of the source and its map to $H$. To use
+it as a degree on lift counts, we must prove it is determined
+additively by those counts.
+
+\begin{lemma}\label{lem:relation}
+Let $m_f$ be integers. Suppose $\prod_f b_f(A)^{m_f}=1$ for every
+positive test. Then $\sum_f m_f e_R(f)=0$ for each reduced type $R$.
+\end{lemma}
+
+\begin{proof}
+Move the factors with negative powers to the other side. Multiply
+both sides by
+\[
+ \left(\prod_{f\in\mathcal D} b_f(A)\right)^2 .
+\]
+This single operation does two things. Both products now vanish
+on every omitted test, so equality holds on all tests. Each side
+also has at least two prime factors when read as a connected sum.
+
+Indeed, on each side form the sum of the indicated primes with
+repetitions. The decorations combine into a map to $H$ because
+their meridians agree. By \eqref{eq:sum} each product counts maps
+of its sum to $A$ over $H$ taking the meridian to $y$. If $p(y)\ne x$
+both counts are zero as well. Lemma~\ref{lem:counts} thus gives
+an isomorphism over $H$ carrying one meridian to the other.
+Lemma~\ref{lem:branch} matches the prime factors by reduced type,
+and \eqref{eq:longitude} ensures that matched longitude images in
+$H$ are either both trivial or both nontrivial. For each $R$ the
+totals of $e_R$ agree. Subtract the identical terms added on each
+side to obtain the claim.
+\end{proof}
+
+\lead{Ensuring centrality after projection.}
+We will eventually combine lift counts with the character of the
+longitude in $C=C_H(x)$. The map $C_A(y)\to C$ need not be
+surjective. Thus a central element upstairs could project to an
+element that is only central in the smaller image ring.
+
+For each positive test form a new one. Keep the group and mark
+$(A,y)$ in each of $\abs C$ copies, but replace $p$ in the copy
+indexed by $c$ by $\Inn(c)\circ p$, where
+$\Inn(c)(h)=chc^{-1}$. Take the fibre product over $H$. This is
+the subgroup of the ordinary product on which these maps have a
+common value. Mark the tuple with every entry $y$ and project to
+the common value. Its lift count is
+\begin{equation}\label{eq:sym}
+ b'_f(A)=\prod_{c\in C} b_{c^{-1}fc}(A).
+\end{equation}
+All conjugate decorations are present. Hence this count is positive
+and constant on the $C$-orbit of $f$. Any relation among the $b'_f$
+valid for all positive tests expands into one among the $b_f$.
+Since $e_R(c^{-1}fc)=e_R(f)$, Lemma~\ref{lem:relation} gives
+$\abs C\sum_f m_f e_R(f)=0$, hence again $\sum_f m_f e_R(f)=0$.
+
+\lead{Retaining finitely many tests.}
+For each positive test and each rational prime $\ell$ take the row
+\[
+ \bigl(v_\ell(b'_f(A))\bigr)_{f\in\mathcal D}\in\Q^{\mathcal D}.
+\]
+Choose a basis for the span of these rows from the rows themselves.
+Retain the symmetrized tests giving the chosen rows and include
+the symmetrized identity test. Denote these actual fibre products
+by $(A_i,y_i,p_i)$, $1\le i\le r$. Define
+\[
+ a_f=(b_f(A_1),\ldots,b_f(A_r)),\qquad
+ \Gamma=\langle a_f\mid f\in\mathcal D\rangle
+             \ \le\ \Q_{>0}^{\,r}
+\]
+with coordinatewise multiplication. An integral relation among
+the $a_f$ annihilates every chosen row, hence every valuation row.
+Unique factorization in $\Q_{>0}$ makes it a relation on all
+symmetrized tests. We have proved that, simultaneously for every $R$,
+there is a homomorphism
+\begin{equation}\label{eq:degree}
+ e_R:\Gamma\longrightarrow\ZZ,\qquad a_f\longmapsto e_R(f).
+\end{equation}
+The group $\Gamma$ is finitely generated and torsion-free abelian.
+Consequently its group ring over a field is a Laurent polynomial
+ring, and \eqref{eq:degree} assigns an integer degree to each monomial.
+
+\section{Characters and fibre products}\label{sec:characters}
+Let $\chi$ be an irreducible complex character of $C$, with
+$d=\chi(1)$. Take a cyclotomic field $L$ containing its values.
+For each representative prime set
+\begin{equation}\label{eq:W}
+ W_J=\sum_{f\in\mathcal H_J(H,x)}
+       \frac{\chi(f(\lambda_J))}{d}\,[a_f]\quad\in L[\Gamma].
+\end{equation}
+Extend $W$ to the knots under consideration by multiplying over
+their ordered prime types, with $W_U=1$. Replacing a prime by
+another representative of its ordered type preserves both the
+longitude images and the lift counts by precomposition.
+
+\lead{Why each polynomial is nonzero.}
+For the degree $e_{\rc(J)}$ of its \emph{own} reduced type, the
+degree-zero part of $W_J$ is exactly the sum over maps killing the
+longitude. Each has coefficient $1$ before like terms are gathered,
+and the abelian map supplies one such term. Thus $W_J\ne0$ for
+every $\chi$. A particular evaluation of $W_J$ might still vanish.
+The simultaneous gradings in \eqref{eq:degree} matter here even if
+we intend to measure just one type.
+
+For $n=(n_1,\ldots,n_r)\in\ZZ_{>0}^r$ write
+$a^n=\prod_i a_i^{n_i}$ and denote by $W(n)$ the specialization
+$[a]\mapsto a^n$. Form the fibre product $F_n$ over $H$ of $n_i$
+copies of each $A_i$, with the tuple $y_n$ of their marks and
+projection $p_n$ to $H$. Above a given $f$ we can choose each lift
+independently, giving $a_f^n$ choices. Therefore
+\begin{equation}\label{eq:project}
+ (p_n)_*E_J(F_n,y_n)=\sum_f a_f^n[f(\lambda_J)]\in\ZZ[C].
+\end{equation}
+This element is central in $\ZZ[C]$ by \eqref{eq:sym}. In a
+representation affording $\chi$, Schur's lemma makes its action
+scalar, with value $W_J(n)$ by taking traces. Multiplicativity
+gives the same scalar interpretation for $P$ and $K$.
+
+\begin{lemma}\label{lem:integral}
+Under the group-ring divisibility hypothesis of
+Theorem~\ref{th:marked}, for every such $\chi$ and every positive
+integer vector $n$ with $W_P(n)\ne0$,
+\[
+ d\,\frac{W_K(n)}{W_P(n)}\in\mathcal O_L ,
+\]
+where $\mathcal O_L$ is the ring of algebraic integers of $L$.
+Under the numerical hypothesis this holds for the trivial character.
+\end{lemma}
+
+\begin{proof}
+Apply \eqref{eq:truncate} to a quotient at $(F_n,y_n)$ and project
+the resulting equation under $p_n$. The quotient projects to some
+$Q_n\in\ZZ[C]$ because $C_{F_n}(y_n)$ maps into $C$. In the chosen
+representation $\rho$ the equation is
+\[
+ W_K(n)I_d=W_P(n)\rho(Q_n).
+\]
+The trace of $\rho(Q_n)$ is an integral linear combination of
+character values. These are sums of roots of unity, so the trace
+is an algebraic integer. For the trivial character $W_J(n)$ is
+just $N_J(F_n,y_n)$ by \eqref{eq:project} and multiplication.
+Numerical divisibility then gives the assertion directly.
+\end{proof}
+
+\section{Integral quotients of exponential sums}
+If a polynomial quotient had an infinite expansion in monomials of
+decreasing size, a sufficiently long product of its leading terms
+would tend to zero. A determinant will extract that product from
+values of the quotient. The integrality proved above will forbid it.
+
+\begin{lemma}\label{lem:arithmetic}
+Let $\Gamma\le\Q_{>0}^{\,r}$ be finitely generated, $r\ge1$, let
+$L$ be a number field and let $U,V\in L[\Gamma]$ be nonzero.
+Suppose a fixed positive integer $D$ satisfies
+\[
+ D\,U(n)/V(n)\in\mathcal O_L
+ \quad\text{for all } n\in\ZZ_{>0}^r\text{ with }V(n)\ne0 .
+\]
+Then $V$ divides $U$ in $L[\Gamma]$.
+\end{lemma}
+
+\begin{proof}
+Choose $w\in\RR_{>0}^{\,r}$ such that the height
+$h(a)=w\cdot(\log a_1,\ldots,\log a_r)$ is injective on $\Gamma$.
+Each tie of two distinct elements excludes a proper hyperplane,
+and there are only countably many. Write the unique highest term
+of $V$ as $v[b]$ and put
+\[
+ V=v[b](1-R),\qquad B=(v[b])^{-1}U.
+\]
+If $R=0$ we are done. Otherwise all terms of $R$ have height at
+most $-\delta$ for some $\delta>0$. In the formal expansion
+\begin{equation}\label{eq:series}
+ S=B\sum_{j\ge0}R^j
+\end{equation}
+only finitely many terms lie above any fixed height bound. Indeed
+the maximum height of $BR^j$ is at most $h_{\max}(B)-j\delta$,
+where $h_{\max}$ is the largest height in a finite support.
+We may collect coefficients and multiply by $V$ termwise to get
+$VS=U$. Finite support for $S$ would prove the lemma.
+
+Assume the combined support is infinite. List its nonzero terms
+$c_i[a_i]$ in strictly decreasing heights
+$h_i=h(a_i)\to-\infty$. Choose $k$ so that
+\begin{equation}\label{eq:sumheights}
+ h_1+\cdots+h_k<0 .
+\end{equation}
+Choose $q\in\ZZ_{>0}^r$ so that $\alpha_i=a_i^q$ for $1\le i\le k$
+are distinct. For instance $q=(1,M,\ldots,M^{r-1})$ works for
+large integral $M$, since each logarithmic tie is a nonzero
+polynomial equation in $M$.
+
+\lead{Evaluating the expansion.}
+Take $n=\lfloor tw\rfloor$ componentwise as $t\to+\infty$.
+For each fixed $a$ the ratio $a^n/\exp(th(a))$ stays between two
+positive constants. The same holds after any of the finitely many
+shifts $n+sq$, $0\le s\le2k-2$. In every complex embedding of $L$,
+$R(n+sq)=O(e^{-\delta t})$. Thus the denominators are eventually
+nonzero, and we claim that
+\begin{equation}\label{eq:approx}
+ \frac{U(n+sq)}{V(n+sq)}
+ =\sum_{i=1}^k c_i a_i^n\alpha_i^s
+        +O\bigl(e^{t h_{k+1}}\bigr).
+\end{equation}
+Indeed truncate \eqref{eq:series} just before a fixed power $m$
+with $h_{\max}(B)-m\delta<h_{k+1}$. The evaluated tail
+$BR^m/(1-R)$ has the required bound. In the finite truncation all
+terms of height above $h_{k+1}$ have their final coefficients,
+and every remaining term obeys the same bound. Under an embedding
+only the coefficients change, since the bases are positive rationals.
+
+\lead{Extracting the product.}
+Make a $k$ by $k$ Hankel matrix $Y_t$ from the left side of
+\eqref{eq:approx}, using $s=i+j$ at positions $0\le i,j<k$.
+Let $X_{ij}=\alpha_j^i$ for $0\le i<k$, $1\le j\le k$.
+This Vandermonde matrix is fixed and invertible. Equation
+\eqref{eq:approx} gives
+\[
+ Y_t=M_t+O(e^{t h_{k+1}}),\qquad
+ M_t=X\operatorname{diag}(c_1a_1^n,\ldots,c_ka_k^n)X^{\mathsf t}.
+\]
+In each embedding $\|M_t^{-1}\|=O(e^{-t h_k})$. Since
+$h_{k+1}<h_k$, we have $M_t^{-1}Y_t\to I$ and hence
+\[
+ \det Y_t=(1+o(1))(\det X)^2\prod_{i=1}^k c_i a_i^n .
+\]
+This is eventually nonzero and tends to zero by
+\eqref{eq:sumheights}. The conclusion holds in every embedding
+of $L$. But $\det(DY_t)=D^k\det Y_t$ is an algebraic integer
+by hypothesis. Its absolute field norm would be a positive integer
+tending to zero. This contradiction proves finite support.
+\end{proof}
+
+\section{Reading the multiplicities}
+Apply Lemmas~\ref{lem:integral} and \ref{lem:arithmetic} with
+$U=W_K$, $V=W_P$ and $D=d$. The nonvanishing in
+Section~\ref{sec:characters} gives
+\begin{equation}\label{eq:div}
+ W_P\mid W_K\quad\text{in }L[\Gamma]
+\end{equation}
+for every permitted choice of $H,x,\chi$. We now prove the two
+forward implications of Theorem~\ref{th:marked}.
+
+\lead{Counting a reduced type.}
+Assume numerical divisibility. Fix a reduced type $R$ occurring
+in $P$. Take a representative prime $T$ of that type. Its exterior
+has incompressible boundary, so its longitude is nontrivial in
+$G_T$. Residual finiteness, for instance from \cite[Theorem
+1.3]{HWZ}, gives a map to a finite group $H$ with nontrivial
+longitude image. Use its meridian image $x$ and the trivial
+character of $C_H(x)$.
+
+In the grading $e_R$, the polynomial $W_T$ has terms of degree
+one by this choice and of degree zero by abelianization. All
+coefficients are positive, so both degrees survive. The same
+holds for every representative of type $R$ by precomposition with
+a reduced isomorphism. Every other prime gives a polynomial of
+degree zero only.
+
+Define the width of a nonzero polynomial to be its largest degree
+minus its smallest in this grading. Width adds under multiplication,
+because the extreme homogeneous parts multiply in a domain. Thus
+the width of $W_P$ counts exactly the occurrences of $R$ in $P$,
+and likewise for $K$. Equation \eqref{eq:div} implies the required
+inequality of widths. Repeat for each $R$ in $P$.
+
+\lead{Separating two ordered types.}
+Now assume group-ring divisibility. Augmentation gives numerical
+divisibility and hence the preceding conclusion. This suffices
+whenever $R$ contains a single ordered type.
+
+Suppose the two ordered types in $R$ are distinct. Choose $T$ and
+$T^\dagger$ as their representatives. By Lemma~\ref{lem:counts}
+with the two marks and with trivial base group, some $H,x$ give
+\[
+ E_T(H,x)\ne E_{T^\dagger}(H,x).
+\]
+Both elements are central in $\C[C]$ for $C=C_H(x)$. Some
+irreducible character $\chi$ distinguishes their scalars, since
+the regular representation is faithful and decomposes into
+irreducibles. Use this choice throughout the construction of $W$.
+
+The reversed-mirror identification bijects the decorations, keeping
+all lift counts and inverting the longitude images. Thus $W_T$
+and $W_{T^\dagger}$ have the same nonzero degree-zero part in
+$e_R$. Their degree-one parts are coefficientwise complex conjugates,
+since $\chi(g^{-1})=\overline{\chi(g)}$. They differ, as is seen
+by sending every $[a_f]$ to one in \eqref{eq:W} and comparing the
+chosen scalars. Hence neither degree-one part vanishes.
+
+Choose a degree-one monomial $z$. Its powers split
+$e_R:\Gamma\to\ZZ$, giving an embedding
+\[
+ L[\Gamma]\ \lhook\joinrel\longrightarrow\
+ k[z,z^{-1}],\qquad k=\Frac\bigl(L[\ker e_R]\bigr).
+\]
+In this ring the two polynomials have the form
+\[
+ W_T=A+Bz,\qquad W_{T^\dagger}=A+B'z,\qquad
+ A,B,B'\in k^\times,\quad B\ne B'.
+\]
+These are nonassociate irreducibles. Indeed their roots in $k$
+are distinct and nonzero, so neither factor becomes a unit on
+inverting $z$. Every other prime type in the list contributes a
+nonzero constant in $k$. Divisibility \eqref{eq:div} now bounds
+the multiplicities of the two linear factors separately, as
+required. This proves Theorem~\ref{th:marked}.
+
+\section{From marked groups to knots}\label{sec:recognition}
+The geometric inputs for Theorem~\ref{th:knot} are the following
+results of Biswas and Singh \cite[Corollary 6.9 and Theorem D]{BS}.
+For oriented primes $I,J$ they give
+\begin{align*}
+ \oc(I)=\oc(J)&\iff I\simeq J,\\
+ \rc(I)=\rc(J)&\iff I\simeq J\ \text{or}\ I\simeq J^\dagger .
+\end{align*}
+The second statement follows from the first and \eqref{eq:sign}.
+Applying these identifications to the two multisets of
+Theorem~\ref{th:marked} proves Theorem~\ref{th:knot}.
+
+\lead{Where the stronger geometric input enters.}
+We use the recognition theorem as an external result. Its dependence
+on Xu's 2026 preprint is worth making explicit. For a hyperbolic
+piece, the interior group is a torsion-free nonuniform lattice in
+$\operatorname{PSL}_2(\C)$. Xu \cite[Definition 6.1 and Proposition
+16.3]{XuLat} asserts that the \emph{given} isomorphism of completions
+is induced by a discrete isomorphism up to inner conjugation.
+This controls the actions on all cusps at once. Mostow--Prasad
+rigidity realizes the discrete isomorphism, and self-normalization
+of the abelian cusp closures removes the ambiguity in each
+normalized boundary map \cite[Lemma 6.6]{BS}.
+
+At an interface with a maximal Seifert block, the two integral gluing
+matrices carry the hyperbolic boundary map to an integral map on
+the block side. If the exterior torus lies on the block, the ordered
+marks already prescribe the identity there. The simultaneous
+realization results \cite[Proposition 8.19 and Theorem 9.11]{XuJSJ}
+supply a common unit and a consistent choice of signs on the selected
+block boundaries. An integral unimodular boundary map on even one
+of them forces that unit to be a sign. Thus all prescribed boundary
+actions on the block can be realized together. As detailed in
+\cite[Proposition 6.5 and Theorem 6.8]{BS}, the maps glue after
+isotopies on collars. The ordered exterior basis then permits
+meridian filling preserving both orientations. This is the passage
+from marked groups to knots. The preceding multiplicity argument
+uses the profinite JSJ and peripheral results, independently of
+this passage.
+
+\section{Full twists and cofinal orders}\label{sec:twists}
+A disk for a knot $J$ is a smoothly embedded disk whose boundary misses $J$
+and whose interior meets it transversely in finitely many points.
+An $m$-fold full twist turns all the arcs in a product neighbourhood
+of the disk through $m$ full turns, with sign specifying the direction.
+The strands can have arbitrary orientations.
+
+For $n\ge1$ say that $P$ \emph{occurs at order $n$ from $K$}
+if a finite sequence of such twists with every count divisible
+by $n$ takes $K$ to $P\#Q$ for some oriented knot $Q$. We allow
+the empty sequence. The disks can change at every step. A set
+$S\subseteq\ZZ_{>0}$ is \emph{cofinal for divisibility} if for
+every $b\ge1$ some $n\in S$ is divisible by $b$.
+
+\begin{lemma}\label{lem:twist}
+For every finite group $F$, write $\expc F$ for the least common
+multiple of its element orders. If $\expc F\mid m$, then an
+$m$-fold full twist preserves $E_J(F,x)$ and $N_J(F,x)$ for all
+$x\in F$.
+\end{lemma}
+
+\begin{proof}
+Let $C$ be the boundary circle of the disk, oriented either way,
+and let $\ell=\lk(J,C)$. Drill out $C$ from the exterior of $J$.
+On its new boundary take the meridian $u$ and zero-framed longitude
+$v$ of $C$. On the original torus keep the meridian $\mu$ and
+the original preferred longitude $\lambda$ of $J$.
+
+Filling back kills $u$. Twisting and filling kills $uv^{\eps m}$
+for a sign $\eps$ fixed by the twist convention. Indeed the
+exterior of the unknotted circle $C$ is a solid torus with meridian
+$v$. A disk twist there fixes $v$ and adds one signed copy of $v$
+to its dual slope $u$. Pulling the filling back by the $m$ twists
+gives the stated slope. Thus the two filled groups are quotients
+of the drilled link group by the normal closures of these two
+respective words. Every map to $F$ kills $v^m$, so precisely the
+same maps of the drilled group factor through the two fillings.
+The knot meridian is still $\mu$.
+
+It remains to identify the \emph{preferred} longitude after
+filling. In first homology of the link exterior the meridians
+$[\mu],[u]$ form a basis. Linking with the components gives
+\[
+ [v]=\ell[\mu],\qquad [\lambda]=\ell[u].
+\]
+After the twisted filling,
+$[u]=-\eps m\ell[\mu]$, hence
+$[\lambda]=-\eps m\ell^2[\mu]$. The zero-linking slope following
+the knot once is therefore
+$\lambda\mu^{\eps m\ell^2}$. Its image in every map under
+consideration is the old longitude image because $\expc F\mid m$.
+This proves the equality of the longitude sums and their
+augmentations.
+\end{proof}
+
+\begin{corollary}\label{cor:cofinal}
+With the geometric inputs of Section~\ref{sec:recognition}, the
+following conditions are equivalent for every $P,K$.
+\begin{enumerate}
+\item $P\preceq K$.
+\item $P$ occurs from $K$ at every positive order.
+\item The orders at which $P$ occurs from $K$ are cofinal for
+divisibility.
+\end{enumerate}
+More generally, for any finite set $\mathcal A$ of oriented knots
+there is an integer $M=M(K,\mathcal A)\ge1$ such that, for all
+$n$ divisible by $M$, the knots in $\mathcal A$ occurring at order
+$n$ from $K$ are exactly its actual summands in $\mathcal A$.
+\end{corollary}
+
+\begin{proof}
+An actual summand occurs at every order by the empty sequence.
+If the orders are cofinal, fix $F,x$ and take an occurrence at a
+multiple of $\expc F$. Iterating Lemma~\ref{lem:twist} and applying
+\eqref{eq:sum} gives
+\[
+ E_K(F,x)=E_{P\# Q}(F,x)=E_P(F,x)E_Q(F,x).
+\]
+The complement $Q$ can depend on the order. Theorem~\ref{th:knot}
+gives $P\preceq K$.
+
+For every $P\in\mathcal A$ with $P\npreceq K$, take a witness
+$F_P,x_P$ to failure of group-ring divisibility. The least common
+multiple of the $\expc F_P$ works, with value $1$ for an empty list.
+Indeed an occurrence at a multiple of this integer would contradict
+the corresponding witness.
+\end{proof}
+
+Without geometric recognition, the same proof from cofinal occurrence
+still gives the two marked multiset inclusions of
+Theorem~\ref{th:marked}. For any failed inclusion one can find a
+witness by enumerating finite multiplication tables and elements.
+Given diagrams, the finite counts can be computed from Wirtinger
+presentations and peripheral words. Group-ring divisibility is an
+integer linear system in the coefficients of a right factor, decidable
+by Smith normal form. The proof gives no size bound for a witness.
+
+\lead{A bounded set of candidates.}
+There are finitely many oriented knot types of crossing number
+at most $D$, since there are finitely many diagrams of this size
+up to planar combinatorics. Thus the common integer in
+Corollary~\ref{cor:cofinal} can cover all these candidates. For a
+prime $K$ and $D<c(K)$, where $c$ is crossing number, even the
+numerical criterion excludes every nontrivial such candidate at
+all multiples of a suitable common integer. Indeed the only
+nonempty prime multiset allowed by that criterion consists of
+one copy of $K$ or $K^\dagger$, both with crossing number $c(K)$.
+
+For each \emph{fixed} $r\ge1$ the same numerical argument starting
+from the connected power $K^{\#r}$ excludes every candidate in a
+finite list with a prime factor outside $\{K,K^\dagger\}$. This
+includes every nontrivial prime of crossing number below $c(K)$. There is no need to
+assume crossing number is monotone under connected sum. In general
+the proof allows the common integer to depend on $r$.
+
+Return to \eqref{eq:trefoil}. Here the same finite witness works for
+every $r$, because evaluation at $-5$ modulo $521$ keeps every
+power of $E_{T^\dagger}$ nonzero while killing $E_T$. The nontrivial
+element orders of $A_5$ are $2,3,5$, so at every multiple of $30$
+no sequence from $(T^\dagger)^{\#r}$ can produce a summand $T$.
+This example uses only the explicit finite calculation and
+Lemma~\ref{lem:twist}.
+
+\lead{Scope for the Jones problem.}
+Suppose we seek to descend from a hypothetical nontrivial prime
+$K$ with normalized Jones polynomial $V_K(t)=1$ to a smaller
+nontrivial summand after disk twists. Even allowing that summand
+to vary among all smaller knots, the corollary rules out a
+construction that works on a set of orders cofinal for divisibility.
+For instance it rules out success along an unbounded subsequence
+of factorial orders. The set of primes, however, contains no
+multiple of $4$. The corollary leaves open what can be forced at
+one large prime order or at unbounded prime orders.
+
+The obstruction applies to every starting knot. We have no
+implication from $V_K=1$ alone to the required finite-group
+divisibilities or to a forced occurrence at a useful order.
+Consequently this argument supplies no further Jones-based
+exclusion of a knot. It settles neither unknot detection by
+the Jones polynomial nor finiteness of nontrivial prime
+exceptions.
+
+\begingroup
+\small
+\begin{thebibliography}{HWZ}
+\setlength{\itemsep}{4pt}
+\bibitem[BS]{BS}
+I.~Biswas and S.~Singh,
+\emph{Recognizing oriented knots from finite quotients with one
+marked element}.
+Preprint, \arx{2610.13260v1}{arXiv:2610.13260v1} (2026).
+\bibitem[E1]{Eis}
+M.~Eisermann,
+\href{https://pnp.mathematik.uni-stuttgart.de/igt/eiserm/publications/chartriv.pdf}{\emph{Homological characterization of the unknot}}.
+J.~Pure Appl. Algebra \textbf{177} (2003), 131--157.
+\bibitem[E2]{Col}
+M.~Eisermann,
+\href{https://doi.org/10.2140/pjm.2007.231.305}{\emph{Knot colouring
+polynomials}}. Pacific J.~Math. \textbf{231} (2007), 305--336.
+\bibitem[HWZ]{HWZ}
+E.~Hamilton, H.~Wilton and P.~Zalesskii,
+\emph{Separability of double cosets and conjugacy classes in
+$3$-manifold groups}.
+\arx{1109.2765v2}{arXiv:1109.2765v2} (2012).
+\bibitem[Sch]{Sch}
+H.~Schubert,
+\href{https://doi.org/10.1007/978-3-642-45813-2}{\emph{Die eindeutige
+Zerlegbarkeit eines Knotens in Primknoten}}.
+Sitzungsberichte der Heidelberger Akademie der Wissenschaften,
+Math.-Naturwiss. Klasse, 1949, no.~3.
+\bibitem[X1]{XuJSJ}
+X.~Xu, \emph{Profinite almost rigidity in $3$-manifolds}.
+\arx{2410.16002v4}{arXiv:2410.16002v4} (2025).
+\bibitem[X2]{XuLat}
+X.~Xu, \emph{Profinite rigidity in lattices of
+$\operatorname{PSL}(2,\C)$}.
+Preprint, \arx{2608.07350v1}{arXiv:2608.07350v1} (2026).
+\end{thebibliography}
+\endgroup
+\end{document}

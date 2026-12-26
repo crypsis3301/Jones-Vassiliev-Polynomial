@@ -1,0 +1,74 @@
+{
+  "round": 26,
+  "target": "target.md",
+  "baseline": "Jones-Vassiliev-Polynomial 9886e08473f894aaa4a4941c458e15037a510631 plus local I–VII. The two files present at the start are archived as opening.md and check_cuts.py, with digests in target.md. Local work only.",
+  "status": "Paper VIII, a global distribution breakthrough. Detection and finiteness remain open.",
+  "manuscript": "integral-factors.tex",
+  "source_sha256": "9b8e6377722604ba3ccfbe8397c27de41913248cd3734ef35c39bda482467ec5",
+  "pdf_sha256": "41acca404c2902a99cefec9cdcd9927c9fbe80064f5b443ad7b26d6badf83032",
+  "selection": {
+    "closest_attempt": "Note 17 §20, VII Theorems 3 and 12, opening.md",
+    "obstruction": "A zero in a finite residue field gives no actual complex root. One exact unit and all its powers can be exponentially rare.",
+    "new_input": "The torus braid partial closure has cap proportional to P_n. Modulo P_n the two turned boxes have proportional pairs (1,v) and (v,1), forcing equality of the two entries after stacking. A quarter turn annihilates the through coefficient and a second copy annihilates the cap. The outer collar allows recognition of the entire marker in a canonical subtree.",
+    "test": "Integral divisibility with order proportional to minimum crossing bound on prime and unrestricted counts, including the fixed filters. Separately, test for any crossing with a proper ideal in actual minimal diagrams.",
+    "decision": "Promote the global integral-factor theorem, its Mahler, root and coefficient consequences. Keep the deterministic crossing conjecture open."
+  },
+  "checked": [
+    {
+      "id": "VIII-L",
+      "claim": "Explicit universal divisor for an oriented two-string ball. A 35-crossing drawing works for n=5. Two markings preserve homology and the appropriate tests.",
+      "evidence": [
+        "integral-factors.tex",
+        "roots-audit.md",
+        "verify_factors.py",
+        "factors-check.txt"
+      ]
+    },
+    {
+      "id": "VIII-G",
+      "claim": "Canonical recognition, packing comparison, and positive linear multiplicity of the factor except on exponentially small fractions at the same cumulative crossing bound.",
+      "evidence": [
+        "tree-audit.md",
+        "referee.md",
+        "integral-factors.tex"
+      ]
+    },
+    {
+      "id": "VIII-S",
+      "claim": "Exponential Mahler measure, shared roots in any fixed disk meeting the unit circle, linearly many sign changes among exponentially large coefficients, suppressed linear end intervals.",
+      "evidence": [
+        "roots-audit.md",
+        "sign-audit.md",
+        "referee.md",
+        "integral-factors.tex"
+      ]
+    },
+    {
+      "id": "cuts",
+      "claim": "All retained qualifying DT diagrams have at least one finite-field hit. One diagram per qualifying type through 18 subject to tabulation and screens, selected prefix only at 19. The review independently reconstructs retained examples, not every screen rejection.",
+      "evidence": [
+        "census.md",
+        "census.tsv",
+        "census.cpp",
+        "census.py",
+        "census-audit.md"
+      ]
+    }
+  ],
+  "progress": {
+    "objects": "No new verified object exclusion relative to the fixed Note 14 comparison.",
+    "attainable_values": "No newly excluded single crossing number, genus or rank for exceptions.",
+    "asymptotics": "Exact integral divisors of linear order, exponential Mahler measure and strong coefficient oscillation with a uniform exponential exceptional gap at fixed choices. No improved absolute Jones-unit bound."
+  },
+  "obstructions": [
+    "No proof that a successful crossing occurs in some minimum diagram of every determinant-one prime of zero curvature.",
+    "Even a finite nonempty prime unit list and all connected powers fit the relative bound."
+  ],
+  "assignments": [
+    "The initial neutral exploration, arithmetic and geometric proposals arith.md, geo.md, geo-all.md and extensions to sign-audit.md beyond the manuscript have not been independently validated as theorems. They are not used in VIII."
+  ],
+  "pending_reviews": [],
+  "remaining_limits": "All reviews are model checks conditional on the relevant prior inputs. No external peer review, formal verification or priority claim. Constants are not numerical.",
+  "next_action": "To pursue detection, test simultaneous realizability of crossing complements under the full polynomial identity. The formal complement obstruction in arith.md needs a geometric argument. The new multiplicity theorem alone cannot force one occurrence in a single exceptional knot.",
+  "stop_reason": "The ordinary Jones polynomial generically has specified noncyclotomic integral factors of linear multiplicity even on prime types and in determinant-one populations. This goes beyond the previous finite-field statement and coefficient norm bound and meets the renewed breakthrough objective."
+}

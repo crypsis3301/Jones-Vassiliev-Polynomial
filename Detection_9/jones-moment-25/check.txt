@@ -1,0 +1,11 @@
+ 4 columns, minimum hits separating central feet = 4
+ 6 columns, minimum hits separating central feet = 4
+ 8 columns, minimum hits separating central feet = 4
+10 columns, minimum hits separating central feet = 4
+12 columns, minimum hits separating central feet = 4
+14 columns, minimum hits separating central feet = 4
+16 columns, minimum hits separating central feet = 4
+18 columns, minimum hits separating central feet = 4
+3 x 3 matrices over F3 with g^3=I and (g-I)^3=0 = 729
+lower bound for the weight gain in units of s = 1535/128
+terminal subset charges sum to one for q=0,...,100

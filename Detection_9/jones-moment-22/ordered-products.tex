@@ -1,0 +1,1241 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=28mm,right=28mm,top=27mm,bottom=27mm,headheight=15pt,headsep=8mm,footskip=12mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathpazo,microtype,etoolbox}
+\usepackage{xcolor,tikz,booktabs,enumitem,fancyhdr,titlesec,caption}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage[unicode,bookmarksnumbered]{hyperref}
+\definecolor{navy}{HTML}{142D43}
+\definecolor{teal}{HTML}{006963}
+\definecolor{ochre}{HTML}{A44516}
+\definecolor{grayblue}{HTML}{4F6472}
+\definecolor{pale}{HTML}{EDF5F4}
+\hypersetup{pdftitle={Counting prime knots by ordered sums and Jones tests},
+ pdfsubject={Growth at the critical radius and collisions at roots of unity},
+ colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\YY}{\mathcal Y}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\rot}{\operatorname{rot}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv\kern.1em#1}}
+\newtheoremstyle{result}{8pt}{6pt}{\itshape}{}{\bfseries\color{navy}}{.}{.5em}{}
+\theoremstyle{result}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\newcommand{\topic}[1]{\par\medskip\noindent\textbf{\color{navy}#1}\quad}
+\titleformat{\section}{\Large\bfseries\color{navy}}{\textcolor{teal}{\thesection}}{.65em}{}
+\titleformat{\subsection}{\large\bfseries\color{navy}}{\thesubsection}{.55em}{}
+\titlespacing*{\section}{0pt}{16pt plus 3pt minus 2pt}{7pt}
+\titlespacing*{\subsection}{0pt}{13pt plus 2pt minus 2pt}{5pt}
+\captionsetup{font=small,labelfont={bf,color=teal},labelsep=period,margin=2mm}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape\color{grayblue}Counting prime knots}
+\fancyhead[R]{\small\color{grayblue}\nouppercase{\leftmark}}
+\renewcommand{\sectionmark}[1]{\markboth{\thesection\quad #1}{}}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{.25pt}
+\setlength{\emergencystretch}{1.9em}
+\setlist{leftmargin=1.9em,topsep=4pt,itemsep=2pt,parsep=1pt}
+\AtBeginEnvironment{thebibliography}{\par\medskip\small\raggedright}
+\linespread{1.09}
+\raggedbottom
+\clubpenalty=8000
+\widowpenalty=8000
+\displaywidowpenalty=6000
+\newcommand{\I}{\textup{I}}
+\newcommand{\II}{\textup{II}}
+\newcommand{\TT}{\mathcal T}
+\newcommand{\mm}{\mathfrak m}
+\newcommand{\PSL}{\mathrm{PSL}}
+\newcommand{\PGL}{\mathrm{PGL}}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\pr}{\mathbb P}
+\newcommand{\laur}{\ZZ[t^{\pm1}]}
+\newcommand{\dbl}{\backslash}
+\newcommand{\III}{\textup{III}}
+\newcommand{\AAc}{\mathcal A}
+\newcommand{\sspan}{\operatorname{span}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\LL}{\mathcal L}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\color{navy}\fontsize{22}{26}\selectfont\bfseries
+Counting prime knots by ordered sums\\
+and Jones tests\par}
+\end{center}
+\vspace{1mm}
+\begin{abstract}
+Let $A_N$ count oriented nontrivial prime knot types of minimum
+crossing number at most $N$. We prove that $A_N^{1/N}$ has a
+limit $\lambda$ and that the series counting the types by crossing
+number converges at $1/\lambda$, with sum at most one. Both
+conclusions hold also for primes of determinant one passing
+any fixed finite list of the Jones tests specified below, with
+their own growth rate. We use a single tangle to encode an ordered
+word of prime summands in a prime knot. The number of extra
+crossings is independent of the word length. For the filtered
+population we obtain a quantitative estimate for the contribution
+of knots with trivial Jones polynomial in every tail of the
+convergent series of cumulative counts. At equal bounds, on intervals of increasing length starting
+at a density-one set of integers, we also prove decay of the
+unit share uniformly over varying tests. Finally, for every even $m\ge2$ and $N-m$ sufficiently large, at least
+$1.71^{N-m}$ prime types through $N$ share one nontrivial Jones
+polynomial congruent to one modulo $t^m-1$.
+\end{abstract}
+
+\section{Orders and crossing bounds}\label{sec:intro}
+A connected sum forgets the order of its summands. For counting
+purposes this is expensive. Given $a$ choices for each of $l$
+places, there are $a^l$ words, but only $\binom{a+l-1}{l}$
+multisets. We shall keep track of the order with an arc. Replacing
+two short strands at the ends of the arc by a tangle will turn
+the sum into a prime knot. The same tangle choices work for
+arbitrarily long words.
+
+Count oriented nontrivial prime knot types in the oriented
+three-sphere, once each. Write $c(K)$ for minimum crossing number,
+$V_K\in\laur$ for the ordinary Jones polynomial with
+$V_{\bigcirc}=1$, and $\det K=|V_K(-1)|$. Use either of the
+following populations $\AAc$.
+\begin{itemize}
+\item All oriented nontrivial prime types.
+\item The population $\PP(S)$ of such primes with determinant one
+and $V_K(a)=1$ for every $a$ in a fixed finite list $S$ of
+complex roots of unity or units of finite commutative rings with
+identity. The empty list imposes only determinant one.
+\end{itemize}
+Put $A_N=\#\{K\in\AAc:c(K)\le N\}$. Write $P_N(S)$ for $A_N$
+in the second case.
+
+\begin{theorem}[Growth and convergence]\label{thm:growth}
+For each of these populations,
+\[
+  1<\lambda_{\AAc}
+  =\lim_{N\to\infty} A_N^{1/N}
+  =\sup_{N\ge1} A_N^{1/N}<\infty ,
+  \qquad
+  \sum_{K\in\AAc}\lambda_{\AAc}^{-c(K)}\le1 .
+\]
+In particular $A_N=o(\lambda_{\AAc}^N)$.
+\end{theorem}
+
+The root limit concerns cumulative counts. An exact crossing
+level can have much smaller size in principle. Our proof uses
+neither additivity of crossing number nor a bound on
+$A_{N+1}/A_N$. For example, the theorem implies the bound
+$A_N\le\lambda_{\AAc}^N$ for \emph{every} $N$ even though the
+series has radius exactly $1/\lambda_{\AAc}$.
+
+\subsection{The share at the critical radius}
+A prime Jones unit is a nontrivial prime knot with $V_K=1$
+as a Laurent polynomial. Write $U_N$ for the number of prime
+Jones units through $N$. For $N$ sufficiently large write
+$L(N)=(\log\log N)^{1/4}$. Given a fixed list $S$, take
+$R=1/\lambda_{\PP(S)}$.
+
+\begin{theorem}[Tails of the cumulative counts]\label{thm:tail}
+There is $\epsilon>0$ depending on $S$ such that
+\begin{equation}\label{eq:moment}
+             \sum_{n\ \mathrm{large}} R^n U_n
+                                      e^{\epsilon L(n)}<\infty .
+\end{equation}
+For every sufficiently large $N$,
+\begin{equation}\label{eq:tail}
+        \frac{\sum_{n\ge N}R^n U_n}
+             {\sum_{n\ge N}R^n P_n(S)}
+                          \le e^{-\epsilon L(N)} .
+\end{equation}
+\end{theorem}
+
+Both tail sums converge and both tend to zero. A unit of crossing
+number $j$ receives weight $R^{\max(j,N)}/(1-R)$ in the numerator,
+and the identical rule applies to every type in the denominator.
+In particular, the two counts at $n$ use the same crossing bound.
+The ratio in \eqref{eq:tail} is a weighted average across many
+such bounds. Pointwise decay of $U_N/P_N(S)$ remains open.
+Theorem~\ref{thm:windows} below gives an equal-bound estimate
+on intervals of length $(\log\log N)^\delta$ for each
+$0<\delta<1/4$, from almost every starting point $N$.
+
+The earlier papers will be called \I, \II\ and \III\
+\cite{I,II,III}. Paper \III\ proved pointwise decay allowing
+a constant number of extra crossings in the denominator, with
+$28$ sufficient for $S=\varnothing$. Its geometric theorem counts
+inequivalent singles and pairs of arcs. Here we use those pairs
+to obtain many larger systems and sum over their sizes. This gives
+\eqref{eq:moment} and \eqref{eq:tail} even for a larger numerator
+specified in Section~\ref{sec:critical}.
+
+\subsection{How many tests can a single polynomial pass?}
+Evaluating at every $m$th root of unity is particularly restrictive
+when $m$ approaches the crossing bound. Indeed if $V_K\equiv1$
+modulo $t^m-1$ and $c(K)<m$, then $V_K=1$. The span is at most
+$c(K)$, so all its exponents are distinct modulo $m$. Hence
+$V_K$ is one monomial, and $V'_K(1)=0$ forces it to be constant.
+
+\begin{theorem}[One polynomial at many prime types]\label{thm:collision}
+Let $\rho$ be the unique root in $(0,1/\sqrt2)$ of
+\[
+                     2\rho^5=(1-2\rho^2)(1-\rho).
+\]
+For every $1<b<1/\rho=1.71667\ldots$ there exists $n_b$ such
+that for all even $m\ge2$ and $N\ge m+n_b$ there is a \emph{single}
+Laurent polynomial $W=W_{N,m}$ with
+\[
+                W\ne1,\qquad W\equiv1\pmod{t^m-1},
+\]
+realized by at least $b^{N-m}$ oriented prime knot types with
+$m\le c(K)\le N$. They all have determinant one.
+\end{theorem}
+
+Thus for the tests at all $r$th roots take
+$m=\operatorname{lcm}(2,r)$. In particular even orders can grow
+as any fixed fraction less than one of $N$ and still admit
+exponentially many false positives. For a general list $S$ take
+$m$ to be the least common multiple of two and the multiplicative
+orders of its arguments. An integral congruence suffices also
+over rings with zero divisors. In conjunction with
+Theorem~\ref{thm:growth}, this gives
+\[
+                 \inf_{S\ {\rm finite}}\lambda_{\PP(S)}
+                         \ \ge\ 1/\rho .
+\]
+We give the stronger integral congruence and the exact span in
+\eqref{eq:strong}. Although the polynomial is shared by many
+prime types, it must change as the order grows without bound.
+
+\section{Reading an ordered sum}\label{sec:order}
+
+The sums $K_1\#K_2\#K_3$ and $K_2\#K_1\#K_3$ give the same
+oriented knot. We shall run one arc through the sum. In the first
+picture it visits the exterior of $K_2$ in the middle, in the
+second at an end. We need both the visits and a way to recover
+the arc after turning the sum into a prime knot.
+
+A \emph{letter} consists of an oriented nontrivial prime knot $K$
+and a directed tether $b$ realized at a planar site in some minimum
+diagram. The site is a disk containing just two short crossingless
+caps of the diagram, with $b$ joining their interiors across the
+disk. Truncate $b$ in the knot exterior. We require that it cannot
+be homotoped into the boundary torus with both ends free there.
+We identify letters by orientation-preserving maps of oriented
+knot pairs taking one directed path class to the other, with this
+same freedom at the ends. The cost is $c(K)$.
+
+Every minimum diagram supplies a letter. Indeed, the crossing
+intervals and diagonals of \II~\cite[\S2]{II}, based by paths on the
+boundary torus, generate the knot group together with the peripheral
+subgroup. The remaining cells impose relations or have dimension
+three. If all these arcs were peripheral, the group would be abelian,
+hence cyclic by abelianization, whereas the boundary group $\ZZ^2$
+injects for a nontrivial knot. The displacement in \II\ makes the
+arcs planar sites and preserves their path classes.
+
+Fix the finite list $S$ of \I~\cite[\S5.2]{I} and its common even
+period $D$ for the crossing and writhe factor, omitting complex
+$-1$ and taking $D=2$ for the empty list. Fix a prime $p$ and
+a monic irreducible $g\ne t$ in $\F_p[t]$ of degree $e$. Put
+$k=\F_p[t]/(g)$, $\alpha=t\bmod g$ and $\mm=(p,\widetilde g)$
+in $\laur$, with any integral lift of $g$. Assume
+\[
+       r=\ord_{k^\times}(-\alpha)\ge7,\qquad r\nmid D .
+\]
+Use the two marked tangles of \III~\cite[\S5]{III} for these data
+and take a positive integer $C$ bounding both costs. Such data always exist,
+for instance by taking $\alpha$ primitive in a field of order
+$2^s$ with $2^s-1>\max(D,6)$. For $S=\varnothing$ one can use
+$p=2$, $g=t^3+t^2+1$ and $C=14$.
+
+\begin{theorem}\label{thm:order}
+There is a map from all ordered words
+$((K_1,b_1),\ldots,(K_\ell,b_\ell))$ of length $\ell\ge3$
+to oriented nontrivial prime knots $J$ such that
+\[
+ c(J)\le C+\sum_{i=1}^{\ell}c(K_i),\qquad
+ \det J=\prod_{i=1}^{\ell}\det K_i,\qquad V_J\in\mm .
+\]
+If the letters have determinant one, then
+$V_J(x)=\prod_i V_{K_i}(x)$ at every test $x\in S$.
+Each fixed $J$ has at most $2c(J)/e$ preimages, counting all
+lengths and costs together.
+\end{theorem}
+
+\subsection{One arc through all the summands}
+
+Fix a realization of each letter. Remove the site disk and draw
+its complementary disk as a rectangle with the initial cap on the
+left and the final cap on the right, preserving cyclic order. Both
+strings cross from side to side, since two returning strings would
+close to two components. At each side one end points in and one
+out. Assemble the rectangles from left to right. If necessary,
+turn the next box through $\pi$ about the horizontal axis in the
+projection plane. This exchanges upper and lower at both sides and
+reverses height, preserving ambient orientation. The turn extends
+over the caps and connector with their directions transported.
+Thus both joins to the preceding box respect orientation without
+a crossing. The permutation of strings determines which way the
+upper right end points. We impose no condition on that end.
+
+Close the row by the two outside caps and draw $a$ from the left
+cap to the right across the complementary disk. Figure~\ref{fig:ordered} shows three boxes. For a precise
+model, take $S^2\times[0,1]$ between two balls in $S^3$, using
+the equatorial cylinder and two end disks as projection sphere.
+The row runs along the interval near angle zero, with crossing
+heights in a normal collar. Run $a$ near the opposite angle,
+bending round at the ends. Each level sphere at a join meets the
+knot twice and $a$ once.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,line cap=round,
+   tile/.style={draw=teal,thick,fill=pale,minimum width=2.1cm,
+                minimum height=1.23cm,text=navy},
+   joint/.style={dashed,grayblue,line width=.8pt}]
+\foreach \x/\i in {0/1,3.55/2,7.10/3}
+ \node[tile] at (\x,0) {$K_{\i}$ cut open};
+\foreach \y in {-.32,.32}{
+ \foreach \x in {0,3.55}
+  \draw[navy,thick] (\x+1.05,\y)--(\x+2.5,\y);
+ \draw[navy,thick] (-1.05,\y)--(-1.49,\y);
+ \draw[navy,thick] (8.15,\y)--(8.59,\y);
+}
+\draw[navy,thick] (-1.49,.32) arc(90:270:.32);
+\draw[navy,thick] (8.59,.32) arc(90:-90:.32);
+\draw[ochre,very thick,rounded corners=9pt]
+ (-1.81,0)--(-2.32,0)--(-2.32,1.41)--(9.42,1.41)--(9.42,0)--(8.91,0);
+\draw[ochre,very thick,-{Stealth[length=2.5mm]}] (3.14,1.41)--(3.87,1.41);
+\node[above,ochre] at (3.55,1.46) {$a$};
+\foreach \x/\i in {1.775/1,5.325/2}{
+  \draw[joint] (\x,1.9)--(\x,-.74) node[below] {$A_{\i}$};
+  \fill[ochre] (\x,1.41) circle (2pt);}
+\end{tikzpicture}
+\caption{Place each letter in a box with its two caps
+removed. Each separating sphere meets the knot twice and the
+orange arc once. Removing a tube around the knot leaves the
+annulus $A_i$ on that sphere.}\label{fig:ordered}
+\end{figure}
+
+Cut there and close each new end with a trivial one-string ball.
+In its projection disk use a short cap between the two nearby
+points and extend the cut end of $a$ from the opposite angle to
+the cap midpoint. In the disk complementary to each rectangle we
+have recovered exactly the two caps and their directed connector
+up to planar isotopy. Indeed cutting along the caps leaves a disk
+between them in which the connector is unique up to isotopy with
+ends sliding on the caps. This works also with one original cap.
+Thus the closure is the oriented sum $K=\#_iK_i$, displayed with
+$\sum_i c(K_i)$ crossings.
+
+\topic{The tori met by the arc.}
+In the ordinary exterior $X$ of $K$ the joint spheres give annuli
+$A_j$ ending on $T=\partial X$. Thicken $T\cup\bigcup_j A_j$
+to a region $L$. Fiber the collar of $T$ by positive meridians
+and each thickened annulus by its circles. The two positive
+meridians agree along an annulus since both give $+1$ in
+$H_1(X)$. The circle parametrizations can therefore be matched by
+isotopy. The base starts as an annulus and acquires a band on its
+inner boundary for each $A_j$. Travelling along the knot crosses
+the joins in order and then in reverse, irrespective of the
+permutations inside the boxes. Hence the band ends are nested,
+and the oriented bands fit disjointly in the inner disk. The
+base is a disk with $\ell$ holes and the oriented circle bundle
+is trivial.
+
+The component $X_i$ beyond the $i$th inner torus $T_i$ is the
+whole exterior of $K_i$ up to collars. Indeed, before trimming
+the thickening it is the exterior of the strands in the slab.
+At each cut end the exterior added in capping is an annulus
+times an interval attached along the annulus of the cut, just a
+boundary collar. The fiber on $T_i$ is the positive meridian,
+as seen on the original strand tubes. With thin collars $a$
+meets $X_i$ in one segment whose directed class is $b_i$.
+The extensions to the new caps made above push into the boundary
+through the added collars after truncation.
+
+These $T_i$ are exactly the JSJ tori incident to the root, by the
+description of connected sums in
+\cite[Proposition~4.17, Theorem~4.18 and Corollary~4.19]{Budney}.
+Indeed this is the composing space gluing, with each whole prime
+exterior attached by its meridian. A prime child has no composing
+root, and at a cable or torus knot root the fiber is nonmeridional,
+so there is no Seifert amalgamation across these tori. Keeping
+only the cuts incident to the root gives an intrinsic star up to
+isotopy, even for repeated prime factors.
+
+\topic{Reading the visits.}
+Lift the truncated $a$ to the universal cover of $X$ and take
+the tree dual to the lifts of just the $T_i$. Its endpoint
+vertices are lifts of $L$. A homotopy with ends on $T$ keeps
+each lifted endpoint in its original vertex space, so the
+geodesic between these vertices is determined up to a common
+deck transformation.
+
+The lifted walk already follows that geodesic. At a child it
+enters and leaves by distinct boundary planes. Otherwise its
+segment could be moved into the common plane in the simply
+connected lifted child, contradicting nonperipherality. At $L$
+successive child edges project to different tori. There is thus
+no backtracking. Projecting the geodesic to the star reads all
+$\ell$ visits in order. At $X_i$ the ordered pair of planes,
+modulo the child's deck group, gives the double coset
+$P_i x_i P_i$ in $\pi_1(X_i)$, where $P_i=\pi_1(T_i)$. Indeed,
+translate the first plane to a fixed plane. Its stabilizer $P_i$
+acts on the possible second planes $x_iP_i$. This is exactly the
+directed path class with both ends free on $T_i$.
+
+An oriented pair map, after aligning the stars, preserves the
+positive outer meridian. This element generates the center of
+$\pi_1(L)=\ZZ\times F_\ell$, with $F_\ell$ free of rank $\ell$,
+so its sign is preserved on every child torus. Each child map
+extends over meridian filling, preserving the orientation of the
+core since its linking number with that meridian is $+1$.
+The maps therefore identify the oriented letters at corresponding
+visits. Permuting children cannot change their positions along
+the geodesic. Forgetting the direction of $a$ allows just one
+further reading, reversing the order and all tether directions
+together while keeping the knot orientations.
+
+\subsection{The branched cover of the open row}
+
+We shall replace the single site of $a$ by one marker. The
+common exterior argument of \I~\cite[\S6.1]{I} starts with a
+prime knot of determinant one. Here the closure is composite,
+and even an individual box might have solid torus cover.
+
+Give the strings branching order two and let $Y_i$ be the
+manifold double branched cover of the $i$th box. The box orbifold
+is irreducible. Its manifold cover excludes bad suborbifolds.
+By parity and orbifold Euler characteristic the spherical cases
+are spheres meeting the strings zero or two times. In the first
+case the inside ball is empty since all strands reach the boundary.
+In the second case it contains a trivial arc. Otherwise primeness
+of $K_i$ puts the complementary arc, on the side containing $b_i$,
+in a trivial one-string pair. Removing a tube of that arc leaves
+a product retracting onto the annulus on the tube, making $b_i$
+peripheral. Irreducibility passes to $Y_i$ by
+\cite[Theorem~3.23 and the following remark]{BMP}.
+
+If its single boundary torus compresses, $Y_i$ is a solid torus
+by irreducibility. Write $m_i$ for its meridian and $f$ for the
+filling slope of the two caps. The genus-one splitting gives
+\[
+ d_i=\Delta(f,m_i)=|H_1(\Sigma_2(K_i))|=\det K_i .
+\]
+This is finite and odd. Distance one would give $S^3$, impossible
+for a nontrivial knot by \cite[Theorem~4.8]{Sakuma}. Thus
+$d_i\ge3$ in every solid torus case.
+
+The wiring between the boxes has cover $F\times S^1$ for $F$
+a disk with $\ell$ holes along a diameter. This is the reflected
+product of \I~\cite[\S5.3]{I}, reflecting $F$ across the diameter
+and conjugating the circle. In a transverse slice the annulus
+covers a disk branched at two points. A loop enclosing the pair
+at one end of a box lifts to circles parallel to the annulus
+core. It bounds a separating disk in the cap tangle. Thus the
+actual planar gluing identifies the cap meridian $f$ with the
+fiber on every inner torus and on the outer torus.
+
+Attach the solid tori first, indexed by $B$. The fibration extends
+with cone orders $d_i$, giving a base with boundary and
+\[
+ \chi_{\rm orb}=1-\ell+\sum_{i\in B}1/d_i
+       \le 1-2\ell/3<0 .
+\]
+The base group is a free product of a free group and the cone
+groups. Mapping onto the product of the cone groups, killing
+the free part, gives torsion-free kernel by free product normal
+form. The resulting finite surface cover pulls the bundle back
+to a product with a circle. Its interior has universal cover
+$\RR^3$ and its boundary groups inject. Irreducibility descends
+by \cite[Proposition~1.6]{Hatcher}, and a boundary kernel element
+would have a power lifting to the cover. Gluing the remaining
+$Y_i$ along incompressible tori preserves irreducibility and
+boundary injection by \cite[\S1.2, (5)]{Hatcher} and amalgam
+normal form. The open row therefore has irreducible cover $Y$
+with one incompressible boundary torus. Its orbifold is likewise
+irreducible by the common universal cover criterion of
+\cite[Theorem~3.23 and remark]{BMP}.
+
+\subsection{Closing and recovering the row}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:order}]
+Turn both marked options of \III\ from the horizontal matching
+to the two caps. Either yields one knot $J$ oriented by the
+unchanged strings, at the stated cost. Its marker cover $W$ is
+Seifert over a disk with two coprime cone orders at least three,
+hence irreducible with incompressible boundary by the preceding
+surface cover argument. The old cover stays $Y$ since strand
+meridians normally generate in the ball and must map to one
+modulo two. The boundary surjects onto $H_1(W)=\ZZ$ with kernel
+generated by $f$. Eliminating this generator of $H_1(W)$ in
+Mayer--Vietoris gives
+\[
+ H_1(\Sigma_2(J))\cong H_1(Y)/\langle f\rangle
+                \cong H_1(\Sigma_2(K)).
+\]
+This proves the determinant formula. The marker preserves all
+old evaluations except possibly complex $-1$, and
+$V_L(-1)\equiv1\bmod4$ for every knot $L$ by \I~\cite[\S6.2]{I}.
+Thus at determinant one the latter value is also preserved.
+Use multiplicativity on $K$ to obtain the stated evaluations.
+The cover of $J$ is irreducible with an injected torus group.
+This excludes the unknot, and a nontrivial sum would give a
+reducing sphere by \cite[Theorem~4.8]{Sakuma}. Hence $J$ is
+prime and its order-two orbifold is irreducible.
+
+\topic{Keeping the marker as a terminal piece.}
+We detail why the proof of \I~\cite[\S6.3]{I} applies.
+Adjoin the seam pillow to a minimal toric splitting of the open
+row orbifold. The old cuts lift to injective tori and these and
+the seam torus still inject after gluing. A kernel element
+downstairs would have trivial covering character and lift to
+a kernel element upstairs. There is no product between successive
+cuts, since an old cut would already be parallel to another or
+to the row boundary, and the marker has just one boundary.
+These are the essentiality and nonparallelism checks of
+\cite[Theorem~3.3 and Corollaries~3.13, 3.20]{BMP}.
+
+The old component $Q$ upstairs next to the seam cannot be a
+solid torus by injectivity. In a torus product the involution
+would preserve both ends since the seam lift is connected and
+invariant. The Meeks--Scott product action argument of
+\I~\cite[\S6.3]{I} would give a product downstairs. Moreover
+$H_1(\Sigma_2(J);\F_2)=0$ by oddness, so every closed connected
+embedded surface separates. This is the homology needed here.
+It excludes Klein bottles, hence nonorientable Seifert bases
+upstairs by taking the preimage of an orientation-reversing loop.
+If $Q$ is Seifert, its base group is centerless by the free
+product description and the two exclusions just proved. Thus the
+regular fiber generates the center of $\pi_1(Q)$, specifying a
+unique slope. The same holds for $W$. Choose one of the two
+distinct marked fiber slopes avoiding that of $Q$ when required.
+The old $Q$ is independent of this choice.
+
+In a subsystem omitting the seam it remains essential in its
+enlarged piece. If that piece were Seifert, lift the fibration
+and cut first along the seam torus, then along the other omitted
+lifted cuts. At each step the torus injects, ruling out a cover
+by $S^2\times\RR$. An essential torus can be made vertical or
+horizontal by \cite[Proposition~2.16]{BMP}. Horizontality would
+give nonzero algebraic intersection with a regular fiber, contrary
+to separation. A boundary-parallel torus can be made vertical in
+a collar. Pulling back the fibration at each step relative to
+the boundary therefore gives fibrations on $W$ and $Q$ agreeing
+at the seam, impossible by construction. Retaining the seam and
+dropping old cuts would contradict old minimality. The marker is
+thus a terminal ball in the intrinsic minimal splitting.
+
+\topic{How many readings?}
+Fix a representative of this splitting and count its $q$ terminal
+balls of either marker type, forgetting the boundary marking and
+string orientations but preserving ambient orientation. Shrink
+in collars to make them disjoint, even on opposite sides of one
+pillow. By \III~\cite[\S6.1]{III} simultaneous bracket expansion
+gives $V_J\in\mm^q$, hence $g^q\mid V_J\bmod p$. This includes
+the required zero since $q\ge1$. The reduction is nonzero at
+one, and $g(0)\ne0$, so its Laurent span is at least $qe$.
+
+For any connected $n$-crossing knot diagram let $s_A,s_B$ count
+the extreme state circles. Capping the saddle cobordism between
+these states gives a connected closed surface, so
+$s_A+s_B-n\le2$. Changing one smoothing alters the circle count
+by at most one. Hence the bracket degrees lie between
+$-n-2(s_B-1)$ and $n+2(s_A-1)$. Writhe shifts the degrees and
+$t=A^{-4}$, giving Jones span at most $n$. Reduction cannot
+increase span, whence $qe\le c(J)$.
+
+For each valid choice of inserted ball, the boundary homology
+kernel recovers the cap meridian. As in \I~\cite[\S6.4]{I},
+a comparison of two such choices at the same piece lifts on the
+boundary, up to isotopy, to an affine map with half-lattice
+translation and linear part
+$\left(\begin{smallmatrix}\epsilon&0\\h&\epsilon\end{smallmatrix}\right)$
+in longitude and meridian coordinates, $\epsilon=\pm1$.
+It extends over the cap solid torus by
+$(z,w)\mapsto(\delta z^\epsilon,\delta' z^h w_\epsilon)$,
+where $\delta,\delta'=\pm1$, $w_1=w$ and $w_{-1}=\bar w$.
+This commutes with conjugation and preserves the core, which
+projects to the connector $a$. Absorb the isotopy in a collar.
+The unchanged strings fix the orientation of the restored knot.
+Thus each piece recovers one oriented sum with its undirected
+arc, giving at most two words by the visit calculation. The bound
+$2q\le2c(J)/e$ follows without fixing the input cost.
+\end{proof}
+
+
+\section{Counting words at the critical radius}\label{sec:critical}
+\subsection{One cost for the entire word}
+Fix the population $\AAc$ of Theorem~\ref{thm:growth}. In the
+unrestricted case use the empty list in the construction of
+Theorem~\ref{thm:order}. In the filtered case take its specified $S$.
+Fix the marker data and cost $C$ as in Section~\ref{sec:order}.
+
+Let $a_n$ count types at exactly $n$ crossings, and let $b_n$
+count letters with $K\in\AAc$ at that cost when we distinguish the directed path
+classes of Theorem~\ref{thm:order} available in minimum diagrams,
+up to oriented pair maps. There are finitely many such letters.
+In one connected projection a planar connector runs in one face,
+a disk with boundary occurrences recorded separately. Choosing
+its two edge occurrences and direction suffices up to homotopy,
+and there are finitely many combinatorial minimum diagrams per
+type. Every type supplies at least one. Set
+\[
+ F(z)=\sum_n a_n z^n,\qquad G(z)=\sum_n b_n z^n,\qquad
+                   B_N^*=\sum_{n\le N} b_n .
+\]
+Let $R$ be the radius of $F$. We have $0<R<1$ by the general
+exponential upper bound of \I, Section~2, and the exponential
+lower bound of \II, Lemma~12. Also
+$\sum_{n\ge0} A_n z^n=F(z)/(1-z)$ has the same radius.
+
+\begin{proof}[Proof of Theorem~\ref{thm:growth}]
+Let $w_n$ be the number of words of total cost $n$ and length
+at least three. Each gives a prime in $\AAc$, since in the filtered
+case the original evaluations and determinants multiply to one.
+By Theorem~\ref{thm:order},
+\[
+             w_n\le 2(n+C)A_{n+C}.
+\]
+Consequently for $0<x<R$ we have
+\[
+       \sum_{l\ge3}G(x)^l
+       =\sum_n w_n x^n
+       \le 2\sum_n(n+C)A_{n+C}x^n<\infty .
+\]
+For the last inequality compare with the series at any $x<y<R$.
+Thus $G(x)<1$. Monotone convergence gives
+\begin{equation}\label{eq:one}
+             F(R)\le G(R)\le1,\qquad
+             \sum_{n\ge0}R^n A_n\le\frac1{1-R}.
+\end{equation}
+
+Fix any integer $m\ge1$. For $l=\lfloor(N-C)/m\rfloor\ge3$,
+all words of length $l$ on the $B_m^*$ letters through $m$
+give outputs through $N$. Hence $(B_m^*)^l\le2N A_N$.
+Taking roots first at fixed $m$ gives
+\[
+   \liminf_{N\to\infty} A_N^{1/N}
+    \ \ge\ \sup_m (B_m^*)^{1/m}
+    \ \ge\ \sup_m A_m^{1/m}
+    \ \ge\ \limsup_{N\to\infty} A_N^{1/N}=R^{-1}.
+\]
+All are equal. Equation~\eqref{eq:one} gives the remaining claims.
+\end{proof}
+
+\subsection{Summing over the unknown old pieces}
+For the rest of this section fix $\AAc=\PP(S)$ and write
+$P_n=P_n(S)$. Use the marker of \III\ for a fixed eligible
+ideal $\mm=(p,\widetilde g)$, where $g$ is a monic irreducible
+of degree $e$ over $\F_p$ and the tilde denotes an integral lift.
+Define
+\[
+                 \nu(K)=\max\{h\ge0: V_K\in\mm^h\}.
+\]
+This is finite since $g^h$ must divide $V_K\bmod p$ in the
+Laurent polynomial ring and $V_K(1)=1$.
+
+Choose a minimum diagram and the simultaneous family of planar
+arcs of \II\ for each $K$. Recall that an arc is admissible
+if it lies in no ball meeting the knot in a single trivial arc,
+where the ball must contain the entire arc in its interior.
+Let $d_k(K)$ count the inequivalent $k$-element subsets
+of the admissible arcs. One oriented homeomorphism of the
+knot pair must match the entire unordered system. Write
+\[
+              d_0(K)=1,\qquad W_K(x)=\sum_{k\ge0}d_k(K)x^k,
+              \qquad M_K=d_1(K)+d_2(K).
+\]
+
+\begin{lemma}\label{lem:charge}
+For $0<u<1$, $0<z\le R$ and every $N\ge0$,
+\begin{equation}\label{eq:charge}
+ \sum_{n\ge N}z^n
+ \sum_{\substack{K\in\PP(S)\\c(K)\le n}}
+            (1-u)^{\nu(K)} W_K(uz^C)
+            \ \le\ \sum_{n\ge N}z^n P_n .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Use the simultaneous insertion and recovery argument of \III,
+Section~6.1. For each system of size $k$ choose its output $J$,
+at cost at most $c(K)+Ck$. Use $J=K$ if $k=0$. Regard an input
+counted at budget $n$ as producing an output at budget $n+Ck$.
+For a fixed output and output budget, let $t$ be the number of
+terminal pieces of the unmarked marker types in the intrinsic
+splitting. A valid subset of $k$ pieces determines the input,
+its system and the original budget. Each other qualifying piece
+survives in the input. After shrinking along product collars
+these give $t-k$ disjoint balls, and hence $t-k\le\nu(K)$ by
+\III, equation~(11). This holds also for $k=0$.
+
+The weight of any such preimage is therefore at most
+\[
+                    z^{n+Ck}u^k(1-u)^{t-k}.
+\]
+Sum over all subsets, including invalid ones for an upper bound.
+The binomial theorem gives exactly the output weight $z^{n+Ck}$,
+where $n+Ck$ is held fixed throughout this sum. Every output
+budget is at least $N$. Summing proves \eqref{eq:charge}.
+\end{proof}
+
+\subsection{From pairs to larger systems}
+\begin{lemma}\label{lem:union}
+There is an absolute $a>0$ such that for every $K$ and $0<x\le1$,
+\[
+                    W_K(x)\ge\exp\big(a x\sqrt{M_K}-O(1)\big)
+\]
+with an absolute constant in $O(1)$.
+\end{lemma}
+\begin{proof}
+Write $M=M_K$. Choose one representative of each of the $M$
+singleton and pair classes. For $1\le j\le M$ take the union of
+the representatives of any $j$ distinct classes. They may overlap.
+A union uses at most $2j$ arcs, so one class of unions displays
+at most $2j+\binom{2j}{2}=j(2j+1)$ classes of singles and pairs.
+Indeed the same homeomorphism restricts to each subsystem.
+Consequently
+\begin{equation}\label{eq:union}
+       \sum_{k=1}^{2j}d_k(K)
+           \ \ge\ \frac{\binom Mj}{\binom{j(2j+1)}j}.
+\end{equation}
+Take $j=\lfloor x\sqrt M/4\rfloor$. If $j\ge1$, then
+$j(2j+1)\le 3j^2\le M$. Multiplying \eqref{eq:union} by
+$x^{2j}$ and comparing factors gives
+\[
+              W_K(x)\ge\left(\frac{x^2 M}{3j^2}\right)^j
+                                \ge(16/3)^j .
+\]
+When $j=0$ use the constant term of $W_K$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:tail}]
+In fact the two estimates hold with $U_n$ replaced by
+\[
+      B_n=\#\{K\in\PP(S):c(K)\le n,\ \nu(K)\le\delta L(n)\}
+\]
+for some sufficiently small $\delta>0$ depending on $S$ and
+the chosen marker. By \III, Theorem~6, for $M\ge2$ at most
+$\exp(\exp(\exp(b_0M^2)))$ oriented prime types have $M_K\le M$,
+with $b_0$ absolute. Take $M=c_0\sqrt{\log\log n}$ with
+$0<b_0 c_0^2<1$. The logarithm of this exceptional count is
+at most $\exp((\log n)^{b_0 c_0^2})=n^{o(1)}$.
+Since $P_n$ is exponentially large, the exceptions are at most
+$e^{-\gamma n}P_n$ for some $\gamma>0$ and all large $n$.
+
+For the remaining inputs counted by $B_n$, take $u=1/2$ and
+$z=R$ in Lemma~\ref{lem:charge}. Lemma~\ref{lem:union} gives
+\[
+   2^{-\nu(K)}W_K(R^C/2)
+   \ \ge\ \exp\left(\left(\frac{aR^C\sqrt{c_0}}2-\delta\log 2\right)
+                                    L(n)-O(1)\right).
+\]
+Choose $\delta$ to make the coefficient positive. Thus for some
+$\epsilon>0$ and all sufficiently large $N$,
+\[
+  \sum_{n\ge N}R^n e^{2\epsilon L(n)} B_n
+    \le \sum_{n\ge N}R^n P_n+
+        \sum_{n\ge N}R^n e^{2\epsilon L(n)-\gamma n}P_n
+    \le 2\sum_{n\ge N}R^n P_n .
+\]
+The last sum is finite by \eqref{eq:one}. This proves
+\eqref{eq:moment} and, by monotonicity of $L$, \eqref{eq:tail}.
+Every unit has $\nu=0$.
+\end{proof}
+
+\begin{corollary}\label{cor:fixed}
+For every fixed positive integer $j$,
+\[
+                 \frac{U_N}{P_{N+2Cj}}
+                    \ll_{S,j}(\log\log N)^{-j/2}.
+\]
+In particular the denominator can be $P_{N+28j}(\varnothing)$
+for determinant one alone.
+\end{corollary}
+\begin{proof}
+For units the inserted pieces are exactly the qualifying pieces.
+Thus at a fixed $N$ the outputs through $N+2Cj$ recover the
+system even when its size $k\le 2j$ is unspecified. Away from
+the same exceptional set, \eqref{eq:union} gives at least a
+constant depending on $j$ times $(\log\log N)^{j/2}$ outputs
+per unit. Divide and use the exponential estimate on the
+exceptions. For the last assertion use \III, Lemma~10.
+\end{proof}
+
+\section{Intervals at equal crossing bounds}\label{sec:windows}
+An individual large value of $U_N/P_N$ can still be followed by
+a jump in the denominator. We can, however, control whole intervals
+for almost every starting point, even allowing the test list to
+vary on the interval. Write $\log_3 n=\log\log\log n$. For a test
+list $S$ put $m(S)=\operatorname{lcm}(2,\ord(a):a\in S)$, with
+$m(\varnothing)=2$.
+
+\begin{theorem}\label{thm:windows}
+Fix $0<\delta<1/4$ and put $w(n)=(\log\log n)^\delta$.
+Let $h(n)\ge2$ be any function with $h(n)=o(\log_3 n)$.
+There is a set of positive integers $N$ of natural density one
+such that for \emph{every} integer $N\le n\le N+w(N)$ and
+\emph{every} finite list $S$ with $m(S)\le h(n)$,
+\begin{equation}\label{eq:window}
+                   U_n/P_n(S)\le e^{-w(n)} .
+\end{equation}
+Use zero for empty ratios.
+\end{theorem}
+
+\begin{proof}
+We will use the supply of knots in Theorem~\ref{thm:collision},
+proved independently below. For an even integer $m$ write $Q_n(m)$
+for the number of determinant-one prime types through $n$ with
+$V_K\equiv1\bmod t^m-1$. Then $Q_n(m(S))\le P_n(S)$. At all
+$m$th roots, the construction of \I, Section~5.6, has marker
+cost $C_m=88m+9$, using $D=4m$. Its extra argument is a zero at
+which a unit is nonzero. For units, simultaneous recovery for
+admissible sites works exactly as in \II, Section~6.1. In
+particular the inserted subset is unique among all systems
+of any size. Integral congruence follows from the complex tests
+by monic division after clearing negative powers.
+
+Consider the integer interval $[X,2X)$ for large $X$, and let
+$H$ be the maximum of $h(n)$ for integers $X\le n\le3X$.
+Then $H=o(\log_3 X)$. Put
+\[
+  j=\lceil w(3X)\rceil,\qquad
+  s=2j(88\lceil H\rceil+9),\qquad
+  M=c_0\sqrt{\log\log X}
+\]
+with $c_0$ as in the proof of Theorem~\ref{thm:tail}.
+At any $X\le n\le3X$, outside at most
+$E_X=\exp(\exp(\exp(b_0 M^2)))$ types, \eqref{eq:union}
+gives at least $(M/(3j^2))^j$ systems of size through $2j$.
+For large $X$ this is at least $\exp(\eta j\log_3 X)$ with
+$\eta=(1/2-2\delta)/2>0$. Thus for \emph{every} even $m\le H$
+we have the same comparison
+\begin{equation}\label{eq:singlejump}
+          Q_{n+s}(m)
+           \ge e^{\eta j\log_3 X}(U_n-E_X).
+\end{equation}
+
+Call $n$ bad if \eqref{eq:window} fails for some allowed list.
+At a bad $n$, $U_n>e^{-j}Q_n(m)$ for some even $m\le H$.
+Theorem~\ref{thm:collision} bounds $Q_n(m)$ below exponentially
+in $X$ uniformly here. Since $\log E_X=X^{o(1)}$, we have
+$U_n>2E_X$ for all bad $n$. For two bad positions $n,n'$ in
+this interval with $n'\ge n+s$, apply \eqref{eq:singlejump}
+at $n$ with a witness $m'$ for the \emph{later} failure. Then
+\[
+  U_{n'}> e^{-j}Q_{n'}(m')
+       \ge \tfrac12 e^{\eta j\log_3 X-j}U_n .
+\]
+Thus a sequence of bad positions separated by at least $s$
+has length $O_\delta(X/(j\log_3 X))$, by the exponential upper
+bound on $U_{3X}$.
+
+Select the earliest bad position, skip the next $s-1$ integers
+and repeat. Each selected interval spoils at most $s+j$ starts
+$N\in[X,2X)$, since the window length is at most $j$. The total
+number spoiled is $O_\delta(X H/\log_3 X)=o(X)$. Summing the
+dyadic bounds proves natural density one. The use of a common
+numerator avoids any factor for the number of possible lists.
+\end{proof}
+
+\section{Many knots with one Jones polynomial}\label{sec:blank}
+We change the construction of Section~\ref{sec:order}. Each box
+now closes to the unknot, so an ordered list of the knot summands
+would give no information at all. We read the order directly
+from the strings joining the boxes. This will let us close the
+whole row with a single twist region of $m$ crossings.
+
+\subsection{The boxes and the closing twist}
+Use the conventions of \I, Sections~5.1 and 5.3. The horizontal
+and vertical matchings are $I$ and $e$. A fraction denotes a
+rational tangle, and $+$ means an actual horizontal juxtaposition
+of boxes. Let $\rot$ be a quarter turn and $[m]$ the integer
+tangle with $m$ half twists. The boundary slope $(a,b)$ denotes
+$a$ times the fiber plus $b$ times the section in the unturned
+row. Thus $I=(0,1)$ and $e=(1,0)$.
+
+Choose any coprime integers $1<p<q$. There is a unique solution
+\[
+                    aq-bp=1,\qquad 0<a<p,\quad 0<b<q .
+\]
+For each sign $s=\pm1$ make the box
+\begin{equation}\label{eq:letter}
+                Z(p,q,s)=\rot\big((sa/p)+(-sb/q)\big).
+\end{equation}
+The two choices are mirrors. Choose mirror diagrams for the
+two signs, using continued fractions. A word of $\ell\ge3$ boxes
+is \emph{balanced} here if the two signs occur equally often
+for each pair $(p,q)$. Let $F$ be their row in the given order.
+Take the numerator closure of
+\begin{equation}\label{eq:close}
+                           F+\rot([m])
+\end{equation}
+for even $m\ge2$. The numerator closure joins the upper ends
+to one another and the lower ends to one another.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,line width=.85pt,
+  box/.style={draw=teal,thick,fill=pale,minimum height=1.3cm,
+               minimum width=1.58cm,text=navy,inner sep=1pt},
+  ball/.style={circle,draw=teal,fill=pale,minimum size=6.5mm,inner sep=1pt}]
+\foreach \x/\i in {0/1,2.55/2,5.1/3,7.65/4}
+ \node[box] at (\x,0) {$Z_{\i}$};
+\foreach \y in {-.31,.31}{
+ \foreach \x in {0,2.55,5.1}
+   \draw[navy] (\x+.79,\y)--(\x+1.76,\y);
+ \draw[navy] (8.44,\y)--(9.43,\y);
+}
+\node[box,draw=ochre,fill=white,text=ochre] at (10.22,0) {$\rot([m])$};
+\draw[navy,rounded corners=8pt] (-.79,.31)--(-1.38,.31)--(-1.38,1.1)
+    --(11.6,1.1)--(11.6,.31)--(11.01,.31);
+\draw[navy,rounded corners=8pt] (-.79,-.31)--(-1.38,-.31)--(-1.38,-1.1)
+    --(11.6,-1.1)--(11.6,-.31)--(11.01,-.31);
+\begin{scope}[shift={(1.18,-2.12)}]
+\foreach \x in {0,2.55,5.1}{
+   \draw[navy] (\x,0) to[bend left=14] (\x+2.55,0);
+   \draw[navy] (\x,0) to[bend right=14] (\x+2.55,0);}
+\draw[ochre] (0,0) .. controls (-1.42,.86) and (-1.42,-.86) .. (0,0);
+\draw[ochre] (7.65,0) .. controls (9.07,.86) and (9.07,-.86) .. (7.65,0);
+\foreach \x/\i in {0/1,2.55/2,5.1/3,7.65/4}
+ \node[ball] at (\x,0) {\small $\i$};
+\end{scope}
+\end{tikzpicture}
+\caption{The top row shows the closure with four boxes. Below, each
+circle represents a boundary pillow of the central piece. The closing
+twist has vertical pairing, so its strands give a loop at either end.
+Removing loops and repeated edges leaves the order up to reversal.}
+\label{fig:row}
+\end{figure}
+
+\topic{The capped boxes.}
+Before turning, the double branched cover of a box is Seifert
+over a disk with cone orders $p,q$. In the reflected product of
+\I, Section~5.3, let $f$ be the circle fiber and $x_1,x_2$ the
+inner section circles. The outer section is $x_0=x_1+x_2$.
+Filling the two rational slots gives relations
+\[
+                     p x_1=-sa f,\qquad q x_2=sb f .
+\]
+The maximal minors $pq,aq,bp$ up to sign have gcd one. In a
+generator of the resulting infinite cyclic first homology,
+\[
+             (f,x_1,x_2,x_0)=(pq,-saq,sbp,-s).
+\]
+The boundary surjects and the kernel and fiber are
+$(s,pq)$ and $(1,0)$. After turning they are
+\begin{equation}\label{eq:slopes}
+                         (-spq,1),\qquad (0,1)
+\end{equation}
+up to sign. Closing by the two vertical caps fills the original
+unturned box along $I$. This kills first homology. The filling
+has distance one from the fiber, giving a Seifert fibration over
+the sphere with just the two cone points. Splitting the base
+between them gives two solid tori whose meridians have distance
+one, hence $S^3$. By the mod-two component formula and the Smith
+theorem as used in \I, the branch set is the unknot. In particular
+there are no closed components in a box and its two strings pass
+from left to right, possibly interchanging levels.
+
+\topic{The whole row.}
+The central product in the cover has fiber $f_0=e$ and section
+circles $x_i$ at the slots, now numbered from $1$ to $\ell$.
+Attaching the boxes imposes
+$x_i=s_i p_i q_i f_0$ by \eqref{eq:slopes}. The boundary
+surjections eliminate the homology generators of the attached
+pieces in Mayer--Vietoris. The result is infinite cyclic with
+generator $f_0$ and
+\[
+                  x_0=\sum_{i=1}^{\ell} x_i=0
+\]
+by balance. The horizontal filling has first homology $\ZZ$,
+so its branch set has two components by the mod-two formula.
+The row therefore has the straight through pairing. Its vertical
+closure is an unknot, being a sum of the capped unknots.
+
+The last slot in \eqref{eq:close} has vertical pairing, so the
+closure is a knot. To check the slope, include this slot as one
+more hole. Its filling kills $-f_0+m x_{\ell+1}$, and horizontal
+closure imposes $x_{\ell+1}=-x_0$. Thus the meridian has
+coefficients of absolute values $1,m$ on the fiber and outer
+section. It kills the remaining generator since $x_0=0$. Thus the
+knot has determinant one. The central piece now fibers over a
+sphere with $\ell$ holes and one cone of order $m$.
+
+\subsection{Primeness and recovery of the signed word}
+Each base has negative orbifold Euler characteristic, including
+$p=2,q=3$ and $m=2$. The finite surface covers used in
+Section~\ref{sec:order} prove irreducibility and boundary
+incompressibility upstairs. Hence the closed cover is irreducible
+and contains an injected torus group. The same lifting argument
+as in Section~\ref{sec:order} proves that our knot is prime
+and nontrivial.
+
+The $\ell$ boundaries of the boxes are the minimal toric splitting
+of the order-two orbifold. To see this, all the pieces are Seifert
+in the quotient by the reflection and equivariant filling model
+of \I, Section~5.3. The pillows inject by the covering character
+argument. There is no complementary product, since the center
+has $\ell\ge3$ boundaries and each leaf has one. Thus the pillows
+are pairwise nonparallel by the product criterion used in
+Section~\ref{sec:order}. The fibers on the two sides of each
+lifted seam have distance one by \eqref{eq:slopes}. If a seam were
+omitted it would remain essential, excluding atoroidality.
+A Seifert fibration would lift and force matching fiber slopes
+by the same vertical cutting argument as in
+Section~\ref{sec:order}. Here the fiber of each piece is again
+intrinsic as its center, since the base has centerless group.
+This proves minimality, so uniqueness applies
+\cite[Theorem~3.3]{BMP}.
+
+In the quotient the central piece is distinguished by its
+valence. The singular arcs in it join the neighboring pillows
+twice, with one additional loop at each end, by the vertical
+pairing of the last slot. This recovers the path of
+Figure~\ref{fig:row}. At each leaf the group of its double cover
+modulo the center is $C_p*C_q$. The two conjugacy classes of
+maximal finite subgroups recover $p,q$, since every finite subgroup
+fixes a vertex of the free product tree and the edge stabilizers
+are trivial.
+
+The sign is also intrinsic. Orient the torus as boundary of the
+leaf. The central and leaf fiber lines in that order give a basis
+whose orientation we prescribe, unique up to simultaneous negation.
+The model charts at all slots are translates and have the same
+orientation convention. The coordinate ratio of the homology
+kernel in this basis is $-s pq$ by \eqref{eq:slopes}, using
+the model orientation. Mirroring changes the inside of the box
+in this fixed chart. An orientation-preserving comparison lifts
+orientation-preservingly and respects both lines. Thus it preserves
+the sign. Each oriented knot type accounts for at most two words,
+even if we choose just one orientation per output.
+
+\subsection{The polynomial and its span}
+Use $t=A^{-4}$, $y=-t$ and $d=-A^2-A^{-2}$.
+In the relative bracket, $e^2=de$ and $[1]=AI+A^{-1}e$.
+Normalize the row by its own writhe with the orientations from
+the closure and write its bracket as $\alpha I+\beta e$.
+There is one incoming and one outgoing end on each side of
+each box. Indeed this holds at the left cap of the vertical
+closure and propagates through the row. The straight pairing
+makes these directions compatible with the actual closing slot.
+The orientations in each box therefore extend over its vertical
+caps, uniquely up to reversing both strands. This reversal
+preserves writhe. Thus $\alpha$ is the product of the normalized
+horizontal coefficients of the individual boxes, independent
+of their order. Vertical closure gives $\alpha+d\beta=1$.
+
+The strands in the closing twist are antiparallel since one end
+enters its top edge and one leaves. In our convention this gives
+writhe $-m$, as one sees by closing a positive box crossing with
+a turnback to obtain $-A^{-3}$. Before turning,
+$[m]=A^m(I+(y^m-1)e/d)$, so the normalized closing slot is
+$y^{-m}(e+(y^m-1)I/d)$. These computations may be made over
+the rational function field. Taking the numerator trace with
+$\tr(I)=d$ and $\tr(e)=1$ gives the exact formula
+\begin{equation}\label{eq:polynomial}
+ \begin{split}
+ V&=t^{-m}+(1-t^{-m})(\alpha+\beta/d)\\
+  &=1+(1-t^{-m})\frac{d^2-1}{d^2}(\alpha-1).
+ \end{split}
+\end{equation}
+
+\topic{One mirror pair.}
+For positive coprime $u,v$ let $L_E(u,v)$ be the sum of Euclidean
+quotients. A rational box of positive fraction $x=u/v$ has a
+diagram of this cost. Start at $1$ and use
+$x\mapsto x+1$ and $x\mapsto x/(1+x)$. Their inverses implement
+the subtractive Euclidean algorithm, and each step costs one
+crossing. Up to a signed monomial in $A$, write the bracket as
+$U(y)I+A^{-2}V_0(y)e$. The initial pair is $(1,1)$ and the
+two operations give, respectively,
+\[
+     (U,V_0)\longmapsto (U,U+yV_0),\qquad
+     (U,V_0)\longmapsto(U+yV_0,yV_0).
+\]
+The second operation conjugates a negative twist by a quarter
+turn. By induction, at cost $h$ we have $U(0)=1$, $V_0$ monic
+of degree $h-1$ and $\deg U\le h-1$. A proper fraction ends with
+the second move, so $U-V_0$ has constant term one and degree at
+most $h-2$.
+
+For the positive sign of \eqref{eq:letter}, denote the pairs for
+$a/p,b/q$ by $(u,v),(U,V_0)$ of costs $h,k$, and write $*$ for
+$y\mapsto y^{-1}$. Before the quarter turn the coefficient of
+$e$ is, up to a monomial,
+\begin{equation}\label{eq:factor}
+             v(U^*-V_0^*)-y^{-1}(u-v)V_0^* .
+\end{equation}
+Indeed the three contributions are $A^{-2}vU^*$,
+$A^2uV_0^*$ and $d vV_0^*$. The first term of
+\eqref{eq:factor} has top degree $h-1$ and bottom degree at
+least $2-k$. The second has bottom degree $-k$ and top degree at
+most $h-3$. The two extreme coefficients are therefore $1,-1$.
+Turning makes this the horizontal coefficient. Multiplication
+by the mirror cancels the writhe and all monomial factors,
+producing a reciprocal integral Laurent polynomial in $t$ with
+extreme degrees $\pm(h+k-1)$.
+
+Let $n$ be the total crossing cost of the $\ell$ boxes. Hence
+$\alpha$ has extreme exponents $\pm(n-\ell)/2$ and is reciprocal.
+At $t=-1$ we have $d=0$ and $\alpha=1$ from the vertical cap
+identity. Reciprocity gives $\alpha'(-1)=0$. Thus
+$d^2=(t+1)^2/t$ divides $\alpha-1$ integrally. At $t=1$,
+$V'(1)=0$ in \eqref{eq:polynomial} implies $\alpha(1)=1$,
+and reciprocity again gives a double root of $\alpha-1$.
+Since $d^2-1=(t^2+t+1)/t$, we have proved
+\begin{equation}\label{eq:strong}
+ \begin{gathered}
+ V\equiv1\pmod{(t^m-1)(t-1)^2(t^2+t+1)},\\
+ \sspan V=m+n-\ell,\qquad m+n-\ell\le c(K)\le m+n .
+ \end{gathered}
+\end{equation}
+Indeed the two outer exponents after subtracting one from $V$
+are $-m-(n-\ell)/2$ and $(n-\ell)/2$, strictly on either side
+of zero. This proves nontriviality of the polynomial. All
+permutations of the same balanced multiset give the same $V$.
+
+\topic{Example.}
+For $p=2,q=3$ each box costs five. Taking $j\ge2$ of each sign
+gives in \eqref{eq:polynomial}
+\[
+        \alpha=\big(3+t^3+t^{-3}-t-t^{-1}-t^4-t^{-4}\big)^j .
+\]
+Thus at least $\tfrac12\binom{2j}{j}$ prime types through $m+10j$
+share a polynomial of span $m+8j$, all with value one at the
+$m$th roots.
+
+\subsection{Counting permutations with prescribed cost}
+\begin{proof}[Proof of Theorem~\ref{thm:collision}]
+First count the signed boxes by the cost of their diagrams.
+For a proper fraction $u/v$ the Euclidean cost $L_E(u,v)$
+is unchanged on replacing $u$ by $v-u$, by subtraction. It is
+also unchanged on taking the inverse of $u$ modulo $v$. Indeed
+the continued fraction matrix for $v/u$ is a product of symmetric
+matrices $\left(\begin{smallmatrix}a&1\\1&0\end{smallmatrix}\right)$
+with positive digits $a$. Transposing reverses the digits, keeps
+the numerator $v$, and gives a denominator congruent to
+$\pm u^{-1}$ by the determinant. Combining a final digit one
+with its predecessor does not change the digit sum.
+
+Write $q=jp+w$, $j\ge1$, $0<w<p$, and $h=L_E(w,p)$.
+The two inverse congruences from $aq-bp=1$ give
+$L_E(a,p)=h$ and $L_E(b,q)=h+j$. There are $2^{h-2}$ pairs
+$(w,p)$ at cost $h\ge2$, by writing $p/w$ with positive digits
+ending in a digit at least two. Decrementing the last digit gives
+all compositions of $h-1$. Including the two signs, the series of
+boxes is
+\[
+                 B(z)=\sum_{h\ge2,\ j\ge1} 2^{h-1}z^{2h+j}
+                       =\frac{2z^5}{(1-2z^2)(1-z)}.
+\]
+It increases from zero to infinity on $(0,1/\sqrt2)$, so
+$B(\rho)=1$ specifies the root in the statement.
+
+Here is a count up to a subexponential factor in the remaining
+budget $L=N-m$. Put $\lambda_0=1/\rho$ and
+$\theta=\log(\sqrt2)/\log\lambda_0<1$. Index the signed boxes
+by $i$ with costs $c_i$. Give box $i$ weight $p_i=\rho^{c_i}$,
+so $\sum_i p_i=1$ and $\mu=\sum_i c_i p_i<\infty$. We construct
+a balanced multiset with counts $k_i$ close to $x p_i$.
+
+Increase $x$ to the first jump at which
+$\sum_i c_i\lfloor xp_i\rfloor$ exceeds $L$. Such an $x$ exists
+and $x\sim L/\mu$, by dominated convergence after division by $x$.
+Only finitely many terms contribute on bounded intervals. Take
+the counts just before the jump and add the jumping mirror pairs
+one pair at a time, stopping before a pair would exceed $L$. Every
+jumping cost is at most $H=\lfloor\log_{\lambda_0}x\rfloor$.
+Thus with $n=\sum_i c_i k_i$ and $\ell=\sum_i k_i$,
+\[
+             L-2H<n\le L,\qquad 0\le xp_i-k_i\le1 .
+\]
+Since $[z^k]B(z)=O((\sqrt2)^k)$, the number of letters of cost
+at most $H$ and the omitted mass $x\sum_{c_i>H}p_i$ are both
+$O(x^\theta)$. Hence $\ell=x-O(x^\theta)$, in particular
+$\ell\ge3$ for large $L$. The same estimate gives
+\[
+           \sum_i\log(1+k_i)
+               \ll\sum_{k\le H}(\sqrt2)^k(1+H-k)
+               =O(x^\theta).
+\]
+Stirling's formula and $k_i\le x\rho^{c_i}$ now yield
+\[
+ \begin{split}
+  \log\frac{\ell!}{\prod_i k_i!}
+    &\ge n\log\lambda_0+\ell\log(\ell/x)-O(x^\theta)\\
+    &\ge L\log\lambda_0-O(L^\theta).
+ \end{split}
+\]
+All these permutations give the same nontrivial polynomial by
+\eqref{eq:polynomial}--\eqref{eq:strong}. The count of oriented
+types loses at most a factor of two by the path argument.
+All bounds are independent of the even $m$. This proves the
+theorem, in fact with lower bound
+$\lambda_0^{N-m}\exp(-O((N-m)^\theta))$.
+\end{proof}
+
+\section{The remaining pointwise question}
+The critical radius gives a comparison with an explicit meaning
+for a large value of the unit share. Fix $S$ and use $P_N=P_N(S)$.
+If $U_N\ge\eta P_N$ with $\eta>0$ at arbitrarily large $N$,
+then at each such $N$ sufficiently large, \eqref{eq:tail} requires
+\[
+            \sum_{j\ge0}R^j\frac{P_{N+j}}{P_N}
+                        \ \ge\ \eta e^{\epsilon L(N)} .
+\]
+This follows by retaining just the first term of the numerator.
+Moreover, by \III, Theorem~1, for a fixed $s=s(S)$ we must have
+\[
+       \frac{U_N-U_{N-s}}{U_N}\longrightarrow1
+\]
+along that sequence. The same concentration holds with $s=28$
+for the empty list. Thus a large unit share would require both
+a concentration of units in a bounded number of levels and
+substantial subsequent mass in the weighted comparison.
+
+The growth limit controls $\log P_N$ up to $o(N)$, which does
+not bound its changes over $s$ levels. The common polynomials
+of Theorem~\ref{thm:collision} show how many prime types can pass
+a large collection of tests without being units. We have no
+pointwise estimate comparing all units through $N$ with all
+passing types through that same $N$. Finiteness of prime Jones
+units and detection of the unknot also remain open.
+
+\begin{thebibliography}{9}
+\bibitem{I} \emph{Seifert genus and the distribution of prime knots
+with trivial Jones polynomial}. Companion manuscript I.
+\bibitem{II} \emph{Divisibility of Jones values on prime knots.
+Pointwise and average bounds in all genera}. Companion manuscript II.
+\bibitem{III} \emph{A fixed crossing allowance for Jones units and
+prescribed zeros over finite fields}. Companion manuscript III.
+\bibitem{BMP}
+M.~Boileau, S.~Maillot and J.~Porti,
+\href{https://mat.uab.cat/~porti/main.pdf}{\emph{Three-Dimensional Orbifolds and Their Geometric Structures}},
+Panoramas et Synth\`eses \textbf{15}, Soci\'et\'e Math\'ematique
+de France, 2003. Numbering follows the linked version.
+\bibitem{Budney}
+R.~Budney,
+\href{https://arxiv.org/abs/math/0506523}{JSJ-decompositions of knot and link complements in $S^3$},
+\emph{Enseign. Math.} (2) \textbf{52} (2006), 319--359.
+\bibitem{Hatcher}
+A.~Hatcher,
+\href{https://pi.math.cornell.edu/~hatcher/3M/3M.pdf}{\emph{Notes on Basic 3-Manifold Topology}},
+Chapters 1--3.
+\bibitem{Sakuma}
+M.~Sakuma,
+\href{https://arxiv.org/abs/2002.00564v2}{A survey of the impact of Thurston's work on knot theory},
+in \emph{In the Tradition of Thurston}, K.~Ohshika and
+A.~Papadopoulos (eds.), Springer, 2020, 67--160.
+\end{thebibliography}
+\end{document}

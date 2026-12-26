@@ -1,0 +1,105 @@
+\section{How late can the first difference occur?}\label{sec:upper}
+Theorem~\ref{thm:rates} allows the agreement to grow with $N$.
+For an upper bound we can use the size of the Laurent coefficients.
+We no longer assume primeness or any evaluation tests.
+
+\begin{theorem}\label{thm:upper}
+Suppose $V_K\ne1$. Put $n=\sspan V_K$, $N=c(K)$ and
+$r=\ord_{t=1}(V_K-1)-1$. Then $1\le r\le n\le N$ and
+\begin{equation}\label{eq:factorial}
+       \exp\left(\frac{r^2}{2n+1}\right)
+       \ \le\ \sqrt{\frac{(n+r)!\,(n-r)!}{(n!)^2}}
+       \ \le\ \|V_K\|_1\ \le\ \theta^N,
+\end{equation}
+where $\theta$ is the positive root of $\theta^3=\theta^2+\theta+1$.
+In particular, for all sufficiently large $N$, agreement with the
+unknot through degree $\lfloor0.968N\rfloor$ forces $V_K=1$.
+\end{theorem}
+
+\begin{proof}
+The derivative removes the isolated constant term in $V_K-1$,
+which could lie outside the exponent interval of $V_K$.
+Take $tV'_K$ and divide by the largest absolute exponent of
+$V_K$. The latter is positive since $V_K(1)=1$ and $V_K\ne1$.
+Reverse $t$ if needed and shift the powers to place the chosen
+endpoint at zero. The resulting polynomial has degree at most
+$n$, coefficient vector $v$ on $0,\ldots,n$ with $|v_0|\ge1$,
+and $\|v\|_2\le\|V_K\|_1$. Its order at one is $r$.
+Hence $1\le r\le n$. The usual span bound gives $n\le N$
+\cite[\S2.3]{IV}.
+
+Apply $(t\,d/dt)^i$ at one for $0\le i<r$. It follows that $v$
+is orthogonal to the vectors of sampled polynomials of degree
+less than $r$. Let $\Pi$ be orthogonal projection onto that
+space. Cauchy--Schwarz gives
+\[
+           1\le|\langle v,(1-\Pi)e_0\rangle|
+                      \le\|v\|_2\,\|(1-\Pi)e_0\|_2.
+\]
+Here $e_0$ denotes the first coordinate vector. We compute the
+second norm using the Gram determinant
+\[
+             D_r(m)=\det\left(\sum_{i=0}^{m-1} i^{a+b}
+                              \right)_{0\le a,b<r},
+\]
+with the constant monomial equal to one. The squared norm is the
+ratio of the Gram determinant after adjoining $e_0$ to the
+original one. Expanding along this extra coordinate, or subtracting
+the first sample from each column using $e_0$, leaves the samples
+$1,\ldots,n$. Translating the variable by one changes the
+monomial basis by a triangular matrix of determinant one.
+Thus the ratio is $D_r(n)/D_r(n+1)$.
+
+Each matrix entry is a polynomial in $m$ of degree $a+b+1$,
+by summing powers. The determinant has degree at most $r^2$.
+For a negative integer $m$, the polynomial sum is the negative
+of the sum over $m,\ldots,-1$, by the first difference identity.
+Consequently at every integer $h$ with $|h|<r$ the matrix has
+rank at most $|h|$. Subtracting constant linear combinations of
+rows makes at least $r-|h|$ rows vanish there, giving that many
+factors of $m-h$. Their degrees sum to $r^2$, and $D_r(r)>0$
+by the Vandermonde determinant. Hence
+\[
+    D_r(m)=C_r\prod_{|h|<r}(m-h)^{r-|h|},\qquad
+    \frac{D_r(n)}{D_r(n+1)}=\frac{(n!)^2}{(n-r)!(n+r)!}.
+\]
+This proves the middle estimate. For the first one, sum
+$\log((n+i)/(n+1-i))\ge 2(2i-1)/(2n+1)$ for $1\le i\le r$
+and divide by two.
+
+For the last estimate take the checkerboard graph of a minimum
+diagram. Thistlethwaite's spanning tree expansion
+\cite[\S4]{Th} contributes one signed monomial per tree, so the
+tree count bounds $\|V_K\|_1$. We recall the short argument for
+the planar tree bound of Stoimenow \cite[Remark~1.10]{CKP}.
+A connected plane graph with $m>0$ edges or its dual has at
+least $(m+2)/2$ vertices by Euler's formula. Their tree counts
+are equal by complementary duality. In the graph with more
+vertices the average degree is less than four, so take a vertex
+with at most three incident nonloop edges. It has at least one
+since the graph has at least two vertices. Order these edges.
+Partition trees by the first such edge used. In class $i$
+delete the preceding edges and contract edge $i$. The resulting
+graph has $m-i$ edges. Induction from the one-vertex case bounds
+the sum by $\sum_{i=1}^3\theta^{m-i}=\theta^m$, counting absent
+classes as zero. Loops and parallel edges cause no change.
+
+For fixed $r$ the factorial ratio decreases with $n$, so we can
+replace $n$ by $N$ in that lower bound. Put
+\[
+  f(x)=\tfrac12\big((1+x)\log(1+x)+(1-x)\log(1-x)\big)
+                       \qquad(0\le x\le1)
+\]
+by continuity. Stirling's formula gives
+$f(r/N)\le\log\theta+O(\log(N+1)/N)$, uniformly up to $r=N$.
+The function increases strictly and $f(0.968)>\log\theta$.
+Thus even $r+1$ is below $0.968N$ for all sufficiently large
+$N$. This proves the last assertion.
+\end{proof}
+
+In particular knots with $\log\|V_K\|_1=o(N)$ and $V_K\ne1$
+must disagree in degree $o(N)$. A bounded coefficient norm
+gives $O(\sqrt N)$. For unrestricted norm there is still a gap
+between the logarithmic range of full growth and the linear
+bound forcing the polynomial identity. The latter implication
+does not identify the knot type.

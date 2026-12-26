@@ -1,0 +1,1370 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[top=25mm,bottom=24mm,left=25mm,right=25mm,headheight=15pt,headsep=9mm,footskip=12mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,amssymb,mathpazo,microtype,fancyhdr,titlesec,booktabs,xcolor,tikz}
+\usepackage[colorlinks=true]{hyperref}
+\definecolor{ink}{HTML}{152E41}
+\definecolor{sea}{HTML}{00665B}
+\definecolor{mist}{HTML}{E5F2ED}
+\definecolor{slate}{HTML}{486276}
+\definecolor{rust}{HTML}{AA4B2D}
+\hypersetup{linkcolor=sea,urlcolor=sea,citecolor=sea,pdftitle={Exponential growth at fixed braid index},pdfsubject={Colored Jones polynomials and Mahler measure}}
+\newcommand{\tagline}[1]{\textsf{\footnotesize\bfseries\color{sea}#1}}
+\newcommand{\lead}[1]{\par\medskip\noindent\textbf{\color{sea}#1}\enspace}
+\newcommand{\panel}[1]{\par\smallskip\noindent\begingroup\setlength{\fboxsep}{9pt}\colorbox{mist}{\parbox{\dimexpr\linewidth-18pt\relax}{#1}}\endgroup\par\smallskip}
+\newcommand{\UU}{\mathcal U}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\repo}[2]{\href{https://github.com/crypsis3301/Jones-Vassiliev-Polynomial/blob/9886e08473f894aaa4a4941c458e15037a510631/#1}{#2}}
+\newtheoremstyle{main}{7pt}{6pt}{\itshape}{}{\color{sea}\bfseries}{.}{.5em}{}
+\theoremstyle{main}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\titleformat{\section}{\Large\bfseries\color{ink}}{\color{sea}\thesection}{.6em}{}
+\titlespacing*{\section}{0pt}{15pt plus 3pt minus 2pt}{8pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\tagline{JONES POLYNOMIALS}}\fancyhead[R]{\small\sffamily\color{slate}Exponential growth}
+\fancyfoot[L]{\footnotesize\sffamily\color{slate}Research draft\quad/\quad Note 15A}
+\fancyfoot[R]{\bfseries\color{sea}\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\setlength{\parindent}{1.2em}
+\setlength{\emergencystretch}{1.5em}
+\setlength{\abovedisplayskip}{7pt}
+\setlength{\belowdisplayskip}{7pt}
+\linespread{1.31}
+\setlength{\parskip}{2pt}
+\raggedbottom
+\begin{document}\color{ink}
+\newcommand{\np}{\newpage\section}
+\newcommand{\arx}[2]{\href{https://arxiv.org/pdf/#1}{#2}}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Det}{\operatorname{det}}
+\newcommand{\lk}{\operatorname{lk}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\C}{\mathbb C}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\wri}{\operatorname{wr}}
+\newcommand{\st}{g_{\mathrm{st}}}
+\newcommand{\mm}{\mathfrak m}
+\newcommand{\field}{\mathbb K}
+\newcommand{\ring}{\mathcal O}
+\newcommand{\brun}{\mathcal B}
+\newcommand{\fh}[1]{\arx{1708.04998}{#1}}
+\newcommand{\fm}[1]{\href{https://euclid.nmu.edu/~joshthom/teaching/ma589/farbmarg.pdf}{#1}}
+\newcommand{\fww}[1]{\arx{math/0209150}{#1}}
+\noindent\tagline{RESEARCH NOTE \quad 15A \quad / \quad KNOT DETECTION}
+\vspace{6mm}
+
+\noindent{\huge\bfseries Exponential growth at fixed braid index\par}
+\smallskip
+\noindent{\Large\color{sea}Colored Jones polynomials and Mahler measure\par}
+\bigskip
+
+\noindent How many different colored Jones polynomials can one see
+with a fixed number of braid strands? We count values that are also
+large in Mahler measure. The count is exponential even when restricted
+to hyperbolic knots. A second result keeps the ordinary polynomial
+fixed, under a hypothesis on the generic braid representation.
+
+Write $J_j(K)$ for the reduced, zero-framed invariant in dimension
+$j$, with $J_1=1$, $J_2=V_K$ and $J_j(U)=1$ for the unknot.
+Allow $z$ to be a fixed root of the Jones variable.
+For a nonzero rational function put
+\[
+ \mm(f)=\log M(f)=\frac1{2\pi}\int_0^{2\pi}\log|f(e^{i\theta})|\,d\theta .
+\]
+Write $\st(K)=\lim_{r\to\infty} g_4(\#^r K)/r$ for stable smooth
+slice genus. It is bounded above by the Seifert genus.
+
+\begin{theorem}\label{th:all}
+Let $f(K)=\sum_{j=1}^d b_j(z)J_j(K)$ with $b_j\in\Q(z)$,
+$d\ge2$ and $b_d\ne0$. Fix any integer $m\ge 4$.
+For some $c>0$ and every sufficiently large $N$, at least $e^{cN}$
+distinct values of $f$ occur on hyperbolic knots $K\subset S^3$
+of braid index exactly $m$ with
+\[
+ \operatorname{cr}(K)\le N,\qquad \st(K)\ge cN,\qquad
+ \mm(f(K))\ge cN .
+\]
+\end{theorem}
+
+\begin{theorem}\label{th:fiber}
+Suppose the full generic fundamental representation of some braid
+group has nontrivial kernel. There is $m_0$ such that for every fixed
+$m\ge m_0$ and every $P$ realized as $V_K$ at braid index at most
+$m$, the conclusion of Theorem~\ref{th:all} holds for $f=J_3$
+with the additional requirement $V_K=P$.
+\end{theorem}
+
+\panel{\textbf{What finite tests miss.} In Theorem~\ref{th:all} one
+can prescribe all finite-type data through a fixed order, finitely many
+ordinary Jones jets at roots of unity, and all colors over a fixed
+finite quotient ring, as realized together by any one $m$-braid
+knot. See Theorem~\ref{th:tests}.}
+
+The constant can depend on the fixed data.
+We count distinct functions of $z$. Their measures may coincide.
+The kernel hypothesis is open. We obtain no Jones-trivial knot
+unconditionally.
+
+\np{What survives the closure of a braid?}\label{sec:setup}
+
+A braid acts by a matrix. Closing it takes a weighted trace, which
+can discard much of the information in that matrix. There are two
+questions. Does the chosen trace vary at all on the braids we can
+use? If it does, can we obtain many distinct traces and keep their
+logarithmic means large at the same time?
+
+Here is the common setting for both theorems. We use the Artin braid
+group $B_m$, its pure subgroup $P_m$, and the exponent sum
+$\wri:B_m\to\ZZ$. Choose a braid $\gamma$ with knot closure, so its
+permutation is an $m$-cycle. We shall vary the insertion $h$ in
+\[
+                   K_h=\widehat{h\gamma},\qquad
+ H\ \triangleleft\ B_m,\quad 1\ne H\subset P_m\cap\ker\wri,\quad h\in H.
+ \tag{1}\label{eq:scope}
+\]
+Both the permutation and the writhe of $h\gamma$ stay fixed.
+For Theorem~\ref{th:all} we take the largest allowed $H$.
+For Theorem~\ref{th:fiber} we use a kernel so that $V_{K_h}$ stays
+fixed as well.
+
+\lead{Quantum conventions.}
+Use a parameter $v$ with $q=v^4$ for the Jones variable, up to
+inversion. After a common power substitution we may take $v$ to be
+a positive integral power of $z$. Substitution of a nonzero integral
+power preserves $\mm$ by periodicity and is injective on rational
+functions. It also preserves the distinction between polynomials.
+We work over $\field=\Q(z)$ and write $F=\overline{\field}$ and
+$\ring=\ZZ[z^{\pm1}]$.
+
+Let $X_a$ be the generic simple module of highest weight $a$ for
+$U_{v^2}(\mathfrak{sl}_2)$, of dimension $a+1$. We use the usual
+ribbon convention with quantum dimensions positive at $v=1$.
+Its fusion, dimension and twist formulas are
+\[
+ X_a\otimes X_b=\bigoplus_{r=0}^{\min(a,b)}X_{a+b-2r},\qquad
+ [j]=\frac{v^{2j}-v^{-2j}}{v^2-v^{-2}},\qquad
+ \theta_a=v^{a(a+2)}.
+\]
+Thus $\dim_q X_a=[a+1]$. For the equivalent skein description
+and reduced normalization see
+\arx{math/0306345}{Masbaum, \S\S1 and 5}. In the bracket convention
+the dimension and twist each acquire a factor $(-1)^a$.
+In the reduced closure formula below these signs cancel since every
+output label has parity $ma$ and $\wri(\gamma)\equiv m-1\bmod 2$.
+
+Write
+\[
+ X_a^{\otimes m}=\bigoplus_j X_j\otimes W_{a,j},
+ \qquad R_{a,j}:B_m\longrightarrow\GL(W_{a,j})
+\]
+for the multiplicity decomposition and the induced representations,
+omitting zero spaces. One rational model for $W_{a,j}$ consists
+of the highest weight vectors, the kernel of the raising operator
+on the weight-$j$ space. The braidings and raising operator have
+entries in $\field$. Each $W_{a,j}$ is absolutely irreducible by the
+surjectivity of the generic braid algebra onto the quantum commutant
+(\arx{0806.3807}{Lehrer--Zhang, text following (1.1), for all highest
+weights}). Indeed the commutant on the displayed sum is the product
+of the $\End(W_{a,j})$. Surjectivity over the complex rational function
+field gives the required rank already over $\field$ by a nonzero
+minor, and persists over $F$.
+
+The square of the crossing on $X_{2r}\subset X_a\otimes X_a$
+acts by $\theta_{2r}/\theta_a^2$ by the ribbon identity.
+The crossing itself acts by
+\[
+          \lambda_{a,r}=(-1)^{a-r}v^{2r(r+1)-a(a+2)}
+             \qquad (0\le r\le a).
+ \tag{2}\label{eq:eigs}
+\]
+The sign is the flip at $v=1$, since the classical highest weight
+vector of the summand has $a-r$ alternating determinant factors in
+the polynomial model of two symmetric powers. In particular the
+exponents are distinct, even after any common positive power.
+
+Taking the quantum trace on each summand, removing the writhe
+and dividing by the unknot value gives
+\[
+ J_{a+1}(K_h)=\frac{\theta_a^{-\wri(\gamma)}}{[a+1]}
+   \sum_j [j+1]\,\tr\big(R_{a,j}(h) R_{a,j}(\gamma)\big).
+ \tag{3}\label{eq:trace}
+\]
+Consequently $f(K_h)=L(R(h))$ for the direct sum $R$ of the required
+multiplicity representations and a fixed $\field$-linear functional
+$L$ on matrices. The constant color uses the trivial representation.
+In particular we must check the effect of the \emph{whole} linear
+functional when a simple representation occurs more than once.
+
+\lead{Integral characteristic polynomials.}
+The fundamental crossing on $X_1\otimes X_1$ in a weight basis
+has the two outer entries $v$ and the middle block
+\[
+             v^{-1}
+             \begin{pmatrix}v^2-v^{-2}&1\\1&0\end{pmatrix}
+\]
+up to interchanging the two middle vectors. These are the
+fundamental $R$-matrix entries with the flip included. Both the
+matrix and its inverse have Laurent integral entries, and at
+$v=1$ we get the flip. A pure braid on any number of fundamental
+strands therefore has matrix over $\ring$ specializing to the identity.
+
+Cable each strand of $h$ by $a$ untwisted parallels. The action on
+$X_a^{\otimes m}$ is a restriction of this fundamental action, by
+naturality of the braiding along the inclusions
+$X_a\hookrightarrow X_1^{\otimes a}$. The cable of a pure braid
+is pure. Each eigenvalue on $W_{a,j}$ is therefore integral over
+$\ring$ and reduces to $1$ at every extension to $F$ of the
+valuation at $z=1$. The statement also holds for $a=0$.
+The characteristic coefficients lie in $\field$ and are integral
+over the integrally closed ring $\ring$, so they belong to $\ring$.
+For $D_0=\dim R$ we have proved
+\[
+ \det(XI-R(h))\in\ring[X],\qquad
+ \det(XI-R(h))\big|_{z=1}=(X-1)^{D_0}.
+ \tag{4}\label{eq:int}
+\]
+This argument avoids specializing a possibly singular choice of basis
+in any of the multiplicity spaces.
+
+\section{A matrix coefficient with large Mahler measure}\label{sec:matrix}
+
+We isolate the step where distinctness and size must be obtained
+on the same words. The argument uses only one variable. It allows
+arbitrary cancellations among the summands of a trace.
+
+Let $\mathcal D$ be a finite alphabet of matrices in $\GL_s(\field)$.
+A word is a concatenation of letters of $\mathcal D$, including the
+empty word. Write $R(w)$ for its product in the given order and
+$|w|$ for its length. Let $L$ be a $\field$-linear functional on
+matrices, extended by scalars to $F$, and put $f(w)=L(R(w))$.
+Here and below the span $A=\spn_F\{R(w)\}$ is a unital algebra.
+When $A$ is semisimple it is a product of full matrix algebras.
+Call a simple factor \emph{active} if $L$ is nonzero on the ideal
+supported on that factor.
+
+\begin{lemma}\label{lem:matrix}
+Assume the following conditions.
+\begin{enumerate}
+\item Every word has characteristic polynomial in $\ring[X]$ with
+specialization $(X-1)^s$ at $z=1$.
+\item The algebra $A$ is semisimple.
+\item For the projection $\rho$ onto some active factor
+$D=\End(U)$ we have $\det\rho(R(w))=1$ for all words.
+For some $\alpha>1$ and every sufficiently large $\ell$,
+\[
+        \#\{\rho(R(w)):|w|=\ell\}\ \ge\ \alpha^\ell .
+\]
+\end{enumerate}
+Then for some $a>0$ and every sufficiently large integer $n$,
+at least $\exp(an)$ distinct nonzero functions $f(w)$ occur with
+\[
+                   an\le |w|\le n,\qquad \mm(f(w))\ge an .
+\]
+\end{lemma}
+
+The proof will use words $xh^k w y$. A fixed word $h$ contributes
+an eigenvalue larger than one on an arc. The variable word $w$
+supplies exponentially many matrices. The short words $x,y$ have
+two jobs. They make the expanding eigenvalues visible to $L$ and
+allow recovery of the projected matrix of $w$ from finitely many
+scalar values. We prove the lemma in this and the next section.
+
+\lead{An expanding eigenvalue.}
+An automorphism of $F$ over $\field$ preserves $A$, permutes its
+simple factors and preserves activity, since both the word matrices
+and $L$ are rational over $\field$. The determinant and counting
+conditions persist on every conjugate of $D$. Algebraic functions
+below are evaluated using compatible local branches of a finite
+normal extension containing the functions in question. For each
+fixed finite collection we can do this outside finitely many points,
+using all embeddings when discussing conjugates.
+
+Suppose that for every word, all eigenvalues on $D$ and its
+conjugates have modulus at most one at every regular point of the
+unit circle. Consider
+\[
+                  t_w=\tr\big(\rho(R(w))\big).
+\]
+Every simple factor occurs on the faithful $A$-module $F^s$.
+Thus $t_w$ is a sum of a submultiset of the $s$ eigenvalues of
+$R(w)$. Every conjugate of $t_w$ is another such sum. Its monic
+minimal polynomial over $\field$ has degree at most $2^s$, and its
+coefficients lie in $\ring$ by integrality and normality.
+
+The exponents of $z$ in these coefficients have absolute value at
+most $C(|w|+1)$ for a fixed $C$. Indeed at $0$ and $\infty$ the
+pole orders of the entries of a product of a finite alphabet are
+at most linear in word length. This also bounds pole orders of
+the characteristic coefficients since $s$ is fixed. For a monic
+equation $x^s+\sum_{j<s} c_jx^j=0$, a pole of $x$ of order larger
+than $\max_{j<s}\{0,-\ord(c_j)/(s-j)\}$ would leave the leading
+term alone at the smallest valuation. This proves the same linear
+bound for the eigenvalues, using valuations normalized on $\field$.
+Taking subsums and elementary symmetric functions of bounded degree
+preserves the estimate.
+
+On the circle all conjugates of $t_w$ have modulus at most $s$.
+The Laurent polynomial coefficients of its minimal polynomial
+are consequently bounded there by a constant depending only on $s$,
+including at exceptional points by continuity. Parseval bounds the
+sum of the squares of their integer coefficients. Each of these
+Laurent polynomials has boundedly many nonzero coefficients of bounded
+size. Their positions range over an interval of length $O(\ell+1)$
+for $|w|\le\ell$. Thus only polynomially many minimal polynomials,
+and hence only polynomially many elements $t_w\in F$, are possible.
+
+Choose finitely many words $v$ whose projections span $D$.
+The traces $t_{wv}$ determine $\rho(R(w))$ by nondegeneracy of
+the ordinary matrix trace pairing. The number of possible tuples
+would be polynomial in $\ell$, contradicting the third hypothesis.
+After choosing a conjugate factor if necessary, we have a nonempty
+word $h$ and an eigenvalue in that factor with modulus greater than
+one throughout a regular open arc. Keep the notation $D,\rho$ for
+this choice and put $T=R(h)$.
+
+\lead{Why positive words are dense in an irreducible group.}
+Let $G$ be their Zariski closure in $\GL_s(F)$. Multiplication
+preserves $G$, by taking closures in each variable in succession.
+For a word matrix $W$, all its eigenvalues reduce to one at a
+valuation over $z=1$, by the first hypothesis. Products of integral
+powers of these eigenvalues also reduce to one. Consequently two
+distinct such products cannot have a root of unity as quotient.
+The valuation is trivial on nonzero algebraic constants and the
+residue characteristic is zero.
+
+For any regular function $\phi$ on $\GL_s$ the sequence
+$\phi(W^j)$, $j\in\ZZ$, has the form
+$\sum_i p_i(j)\mu_i^j$, with polynomials $p_i$ and distinct nonzero
+products $\mu_i$ of the indicated kind. This follows by Jordan
+form, including the inverse determinant among the coordinates of
+$\GL_s$. If the sequence vanishes at $j=0,b,2b,\ldots$ for a
+positive integer $b$, then every $p_i$ vanishes. Indeed the bases
+$\mu_i^b$ remain distinct. On the subsequence, a sufficiently high
+power of the forward shift minus one base annihilates its polynomial
+term and is invertible on each other polynomial term of bounded
+degree, after factoring off its exponential. Eliminating all but
+one base proves the assertion.
+
+Taking $b=1$ puts $W^{-1}$ in $G$. Inversion is regular on
+$\GL_s$, so $G$ is a group. Its identity component has finite
+index, hence contains some $W^b$. Applying the same argument to
+the equations of that component puts $W$ itself there. Density
+now gives connectedness. We use the standard fact that a connected
+algebraic group over an algebraically closed field is irreducible.
+Also $G$ spans $A$, since it contains all word matrices and the
+linear space $A$ is closed.
+
+\lead{A finite set of tests.}
+For each distinct eigenvalue $\lambda$ of $T$ let $P_\lambda$
+be its generalized spectral projector. It lies in $A$ by polynomial
+interpolation modulo the relatively prime powers of $X-\lambda$.
+Set
+\[
+ C_\lambda(u)=P_\lambda\sum_{j=0}^{s-1}
+      \binom{u}{j}(T/\lambda-I)^j,\qquad
+ T^k=\sum_\lambda \lambda^k C_\lambda(k)\quad(k\ge1).
+ \tag{5}\label{eq:spectral}
+\]
+Let $\Lambda$ consist of the eigenvalues present in at least one
+active factor. Other eigenvalues contribute zero to $L(XT^k ZY)$
+for all $X,Z,Y\in A$.
+
+Fix $Z\in G$ and $u\in F$. We want pairs $(X,Y)\in G^2$ such that
+\[
+       L\big(X C_\lambda(u) ZY\big)\ne0
+                     \quad\text{for every }\lambda\in\Lambda .
+ \tag{6}\label{eq:tests}
+\]
+For a single $\lambda$ this is a nonempty Zariski open condition.
+In an active factor containing $\lambda$, the restriction of
+$C_\lambda(u)$ to its generalized eigenspace is the identity plus
+a nilpotent, hence invertible there. Right multiplication by $Z$
+preserves nonvanishing in that factor. The two-sided ideal generated
+by $C_\lambda(u)Z$ therefore contains the whole factor. Since
+$G$ spans $A$, vanishing on all pairs from $G$ would contradict
+activity. Irreducibility of $G^2$ now gives a dense open subset
+satisfying all of \eqref{eq:tests}.
+
+Pairs of word matrices lying in that open set are dense in $G^2$.
+Their tensors $X\otimes Y$ span $A\otimes_F A$. Indeed a linear
+functional annihilating the tensors would vanish as a bilinear
+function on $G^2$, and hence on $A^2$. Choose a finite spanning
+list of such pairs. The list still satisfies \eqref{eq:tests}
+in an open neighborhood of $(Z,u)$ in $G\times\mathbb A^1$.
+By Zariski quasi-compactness we may fix finitely many lists
+covering all $(Z,u)$. Choose word representatives $(x,y)$ of
+their matrix pairs $(X,Y)$ once and for all.
+
+For $Z=R(w)$ and $u=k$, take any list valid there. For fixed $k$
+the tuple
+\[
+                     \big(f(xh^k w y)\big)_{(x,y)\text{ in the list}}
+ \tag{7}\label{eq:tuple}
+\]
+determines $\rho(R(w))$ among words using this list. Equality of two
+tuples gives
+\[
+              L\big(XT^k(R(w)-R(w'))Y\big)=0
+                        \qquad (X,Y\in A)
+\]
+by the tensor spanning property. A nonzero difference on $D$ stays
+nonzero there after multiplication by $T^k$. Its two-sided multiples
+would span an ideal containing $D$, again contradicting activity.
+This proves recovery. We next use the nonvanishing in
+\eqref{eq:tests} to bound every coordinate of the tuple.
+
+\section{From an annulus to the circle}\label{sec:circle}
+
+Two eigenvalues may have equal modulus along an entire arc of the
+circle. On an annulus this coincidence has area zero unless their
+ratio is constant. We first take the logarithm there and return
+to the circle by estimating the dependence of circular means on
+the radius.
+
+Take any sequence of integers $k\to\infty$ and words $w=w_k$
+with $\ell=|w|=o(k)$. Choose any valid list and any one pair
+from it at each step. By \eqref{eq:spectral} and \eqref{eq:tests},
+\[
+ \begin{aligned}
+ F_k(z)&=f(xh^k w y)=
+          \sum_{\lambda\in\Lambda} b_{\lambda,k}(z)\lambda(z)^k,\\
+ b_{\lambda,k}&=L\big(X C_\lambda(k)R(w)Y\big)\ne0 .
+ \end{aligned}
+ \tag{8}\label{eq:expansion}
+\]
+Here nonvanishing is as an algebraic function. A single finite
+normal extension of $\field$ contains all these coefficients,
+since only the eigenvalues of the fixed $T$ and its projectors
+need be adjoined.
+
+\lead{Logarithms of the coefficients.}
+Fix a closed annulus $\mathcal A=\{e^{-\eta}\le |z|\le e^\eta\}$
+with $\eta>0$. Write $dA$ for area and
+$\log^\pm r=\max(0,\pm\log r)$. We claim that
+\[
+   \int_{\mathcal A}\big|\log|b_{\lambda,k}(z)|\big|\,dA
+       = O\big(\ell+1+\log(k+1)\big)=o(k).
+ \tag{9}\label{eq:coeff}
+\]
+The bound holds for any measurable choice of branches. Branch points
+and isolated zeros and poles may be discarded in these integrals.
+
+Choose a fixed nonzero $H_0\in\ring$ clearing all matrix entries of
+the alphabet into $\ring$. The entries of $H_0^\ell R(w)$ have
+exponents of absolute value $O(\ell+1)$ and sum of absolute
+coefficients at most $\exp(O(\ell+1))$. Indeed multiplication of
+Laurent polynomials adds degree bounds and multiplies bounds on
+coefficient sums, and each matrix multiplication has fixed size.
+
+There is one further fixed $B\ne0$ in $\ring$ such that
+$b'=B H_0^\ell b_{\lambda,k}$ is a sum of boundedly many fixed
+integral algebraic functions times elements of $\ring$ with the
+same degree bounds and coefficient sums at most
+$\exp(O(\ell+1+\log(k+1)))$. To see this, expand $C_\lambda(k)$
+as a polynomial in $k$ of bounded degree. Apart from the entries
+of $R(w)$ there are only finitely many algebraic coefficients,
+since $X,Y$ range over fixed lists. Each becomes integral over
+$\ring$ on multiplication by a suitable nonzero element of $\ring$,
+by clearing denominators in a monic equation. Use a common multiple
+for $B$.
+
+All conjugates of each fixed integral function are bounded on
+$\mathcal A$ by its monic equation. Therefore $\log^+|\sigma b'|$
+is bounded by $O(\ell+1+\log(k+1))$ for every embedding $\sigma$.
+The field norm $P=\prod_\sigma\sigma b'$ is a nonzero element of
+$\ring$, by integrality, and its exponents have absolute value
+$O(\ell+1)$ by the pole estimates at $0$ and $\infty$.
+The extension degree here is fixed.
+
+For any nonzero $P\in\ring$ with exponents in $[-d,d]$, factor it as
+$P(z)=c z^r\prod_{i=1}^u(z-\xi_i)$, with $|c|\ge1$, $|r|\le d$
+and $u\le2d$. Then
+\[
+ \log^-|P(z)|\le d\eta+\sum_{i=1}^u\log^-|z-\xi_i|
+                       \qquad(z\in\mathcal A).
+\]
+For $p=1,2$ each summand has $p$-th power integral at most
+$2\pi\int_0^1 r|\log r|^p\,dr$ by translation. Thus
+$\|\log^-|P|\|_{L^p(\mathcal A)}=O(d)$.
+For the norm above we have, on any branch,
+\[
+ \log^-|\sigma b'|\le \log^-|P|+
+                       \sum_{\tau\ne\sigma}\log^+|\tau b'| .
+\]
+This proves the desired bound for $b'$. Dividing back by
+$B H_0^\ell$ costs $O(\ell+1)$ in $L^1$, proving \eqref{eq:coeff}.
+
+\lead{The largest modulus.}
+Set
+\[
+                     g(z)=\log\max_{\lambda\in\Lambda}|\lambda(z)|.
+\]
+Use compatible branches throughout. This is well-defined almost
+everywhere since the union of active spectra is invariant under
+Galois conjugation. The chosen active factor has determinant one,
+so $g\ge0$. By the expanding arc, there exist $\eta_0>0$,
+an interval $I$ of angles of positive length and $\delta>0$ with
+\[
+          g(e^{t+i\theta})\ge\delta
+             \qquad(|t|\le\eta_0,\ \theta\in I),
+ \tag{10}\label{eq:rectangle}
+\]
+where $\eta_0<\eta$.
+
+Distinct eigenvalues of $T$ have nonconstant ratio. A constant
+ratio of algebraic functions over $\Q(z)$ would be an algebraic
+constant and reduction at $z=1$ would make it one. Thus on any
+regular chart the equal-modulus locus of two distinct eigenvalues
+has area zero. For example, use local inversion of the ratio away
+from its isolated critical points. There is a unique largest
+modulus at almost every point of $\mathcal A$.
+
+From every subsequence, \eqref{eq:coeff} yields a further subsequence
+on which $k^{-1}\log|b_{\lambda,k}|$ tends to zero almost everywhere
+for every $\lambda$. At points of unique largest modulus the largest
+term in \eqref{eq:expansion} then dominates the sum of the remaining
+terms by an exponential factor. In particular $F_k$ cannot vanish
+identically for infinitely many $k$, by applying this argument
+to that subsequence. We obtain $k^{-1}\log|F_k|\to g$ in measure.
+
+For uniform integrability, clear $F_k$ by multiplying by a fixed
+denominator for $L$ and by $H_0$ to the full word length
+$|x|+k|h|+\ell+|y|=O(k)$. The numerator and denominator are
+Laurent integral, with exponents of absolute value $O(k)$ and
+coefficient sums at most $\exp(O(k))$. Their positive logarithms
+are $O(k)$ on the annulus. Their negative logarithms have $L^2$
+norm $O(k)$ by the root estimate above. Hence the normalized
+logarithms are bounded in $L^2$ on a set of finite area. Uniform
+integrability gives
+\[
+                 k^{-1}\log|F_k|\longrightarrow g
+                          \quad\text{in }L^1(\mathcal A,dA).
+ \tag{11}\label{eq:area}
+\]
+
+\lead{A uniform estimate on the circle.}
+Consider the functions
+\[
+ u_k(t)=\frac1{2\pi k}\int_0^{2\pi}
+                \log|F_k(e^{t+i\theta})|\,d\theta .
+\]
+They have a common Lipschitz constant $C$ for $|t|\le\eta$.
+In fact the circular mean for a factor $z-\xi$ is
+$\max(t,\log|\xi|)$ by Jensen's formula. The total number of
+linear factors and the absolute monomial shifts in numerator
+and denominator are $O(k)$, uniformly for $\ell\le k$.
+Zeros and poles on the circle itself give integrable singularities.
+
+For each fixed $0<\eps\le\eta_0$, the mean of $u_k$ on
+$[-\eps,\eps]$ converges to the corresponding mean of $g$ in
+$(t,\theta)$ coordinates by \eqref{eq:area}, since
+$dA=e^{2t}\,dt\,d\theta$. By \eqref{eq:rectangle} and $g\ge0$ the
+limit is at least $b=\delta |I|/(2\pi)>0$. Choose $C\eps<b/4$.
+It follows that
+\[
+             \liminf_{k\to\infty} k^{-1}\mm(F_k)
+                   =\liminf_{k\to\infty}u_k(0)\ge 3b/4 .
+\]
+The constants are independent of the sequence with $\ell=o(k)$,
+the valid lists and the chosen pairs. Hence there are
+$\eps_0>0$ and $k_0$ such that whenever $k\ge k_0$ and
+$\ell\le\eps_0 k$, every entry of every valid tuple
+\eqref{eq:tuple} is nonzero and has logarithmic measure at least
+$bk/2$. Otherwise for each $j$ one could choose a failing entry
+with $k\ge j$ and $\ell\le k/j$, contradicting the preceding
+sequential conclusion.
+
+\lead{Counting the values.}
+Take $\ell=\lfloor\eps_0k\rfloor$ and one word for each of at least
+$\alpha^\ell$ distinct projected matrices. Assign each word a valid
+list. If there are $r$ lists and their maximum size is $p$, some
+one list gives at least $\alpha^\ell/r$ distinct tuples by
+\eqref{eq:tuple}. Thus at least $(\alpha^\ell/r)^{1/p}$ distinct
+functions occur among their entries, all with the stated bound.
+For a fixed constant $C_0$ the lengths lie between $k|h|$ and
+$k(|h|+\eps_0)+C_0$. Taking
+$k=\lfloor(n-C_0)/(|h|+\eps_0)\rfloor$ and decreasing a common
+positive constant proves Lemma~\ref{lem:matrix}.\hfill$\square$
+
+\section{From a nonconstant trace to many matrices}\label{sec:many}
+
+Return to \eqref{eq:scope} and the representation $R$ in
+\S\ref{sec:setup}, now over $F$. Put $A=\spn_F R(H)$.
+We shall prove that if $L(R(h))$ varies on $H$, the hypotheses of
+Lemma~\ref{lem:matrix} can be met using an alphabet of the form
+$aS$, with a fixed finite $S\subset H$ and \emph{any} $a\in H$.
+This freedom to multiply on the left is what will make a uniform
+geometric construction possible.
+
+\lead{Restriction to a normal subgroup.}
+Each $W_{a,j}$ remains irreducible on every subgroup of finite index
+in $B_m$. Indeed such a subgroup contains a positive power of each
+Artin generator. The generator is diagonalizable by the fusion rule,
+and by \eqref{eq:eigs} the powered eigenvalues are still distinct.
+Interpolation expresses the generator as a polynomial in that
+power. Thus every invariant subspace for the subgroup is already
+invariant under $B_m$.
+
+The restriction of $W_{a,j}$ to $H$ is semisimple and isotypic.
+To see this, choose a nonzero $H$-submodule minimal by dimension.
+Its braid translates are simple $H$-modules by normality and
+together span $W_{a,j}$ by irreducibility. The sum of simple
+submodules is semisimple. Its finitely many isotypic components
+are permuted by $B_m$ and hence preserved individually by a subgroup
+of finite index. The preceding paragraph forces a single component.
+
+It follows that $A$ acts faithfully on a semisimple module.
+Its radical annihilates every simple summand and so vanishes.
+By the structure theorem for finite-dimensional semisimple algebras,
+$A$ is a product of full matrix algebras on the distinct simple
+$H$-types. Each such type $U$ has determinant one on $H$. Indeed
+in some $W_{a,j}$ the type occurs with multiplicity $b\ge1$
+and fills that space. The determinant on $W_{a,j}$ factors through
+the abelianization $\wri$ of $B_m$, whence
+$\det(h|_U)^b=1$ for $h\in H$. All its eigenvalues reduce to $1$
+by \eqref{eq:int}, ruling out any other root of unity as determinant.
+In particular a one-dimensional type is trivial.
+
+Assume $h\mapsto L(R(h))$ is nonconstant. It follows that $L$
+is active on some factor $D=\End(U)$ with $\dim U\ge2$, since
+the projection of every $R(h)$ to the trivial type is constant.
+Denote projection to $D$ by $\rho$.
+
+\lead{Free generators.}
+Choose finitely many elements of $H$ whose matrices span $A$.
+Their projections generate an irreducible subgroup
+$\Gamma\subset\GL(U)$. Each element $T$ of $\Gamma$ is the
+projection of $R(h)$ for some $h\in H$. Distinct eigenvalues of
+$T$ have no root-of-unity quotient by \eqref{eq:int}. Consequently
+$T$ is a polynomial in $T^b$ for every positive integer $b$.
+For completeness, at each eigenvalue $\lambda^b$ use the truncated
+power series inverse of $x\mapsto x^b$ taking $\lambda^b$ to
+$\lambda$. The derivative at $\lambda$ is nonzero. Prescribe the
+series modulo $(X-\lambda^b)^{\dim U}$ and combine them by the
+Chinese remainder theorem. Evaluation on the Jordan blocks gives
+the assertion even in the presence of nilpotents.
+
+Every subgroup of finite index in $\Gamma$ is therefore irreducible.
+If a solvable subgroup had finite index, its Zariski closure would
+be solvable, by the commutator identities. The identity component
+of the closure would preserve a line by the Lie--Kolchin theorem.
+Its intersection with the subgroup would still have finite index
+in $\Gamma$, contradicting irreducibility. The
+\href{https://doi.org/10.1016/0021-8693(72)90058-0}{Tits alternative}
+now gives two elements freely generating a free group of rank two.
+
+\lead{One common left factor.}
+Enlarge the finite spanning set to a set $S\subset H$ containing
+the identity and lifts of both free generators and their inverses.
+For any $a\in H$ the matrices of $aS$ still span $A$, since
+$R(a)$ is a unit of $A$. Also
+\[
+            \#\,\rho\big(R((aS)^\ell)\big)\ \ge\ (3/2)^\ell
+                              \qquad(\ell\ge0).
+ \tag{12}\label{eq:free}
+\]
+Indeed right multiplication by the four free letters makes each
+left coset of their subgroup a four-regular tree. Any finite set
+$B$ of vertices has at least $2|B|$ edges going outside it, since
+the induced forest contains at most $|B|$ undirected edges.
+At most four outgoing edges meet each new vertex. Including the
+identity letter therefore gives at least $3|B|/2$ vertices.
+Apply this to $B=\rho(R((aS)^\ell))\,\rho(R(a))$, whose cardinality
+is unchanged by the last multiplication, and induct.
+
+The alphabet of matrices of $aS$ now satisfies all three hypotheses
+of Lemma~\ref{lem:matrix}, by \eqref{eq:int}, semisimplicity and
+\eqref{eq:free}. We may regard the letters as braids, choosing one
+representative of each matrix if needed. A positive word in this
+alphabet can contain negative Artin crossings inside its letters.
+
+\section{One choice of braids for all words}\label{sec:geometry}
+
+Fix $m\ge4$, $H,\gamma$ as in \eqref{eq:scope}, and a finite nonempty
+$S\subset H$. We need an $a\in H$ such that every nonempty word
+in $aS$, followed by $\gamma$, has hyperbolic knot closure of exact
+braid index $m$. We will also arrange a lower bound on $\st$
+linear in the word length. The issue is uniformity over all
+products of these letters.
+
+\lead{Brunnian braids.}
+Regard $B_m$ as the mapping class group of a disk with $m$ punctures
+and fixed boundary. Capping the boundary with a once-marked disk
+gives a sphere with $m+1$ marked points, one called infinity.
+The kernel of capping is generated by the boundary twist
+$\Omega=\Delta^2$, the full twist generating the center.
+We use the capping and pure braid exact sequences, torsion-freeness
+and the Nielsen--Thurston classification as in
+\fm{Farb--Margalit, \emph{A Primer on Mapping Class Groups},
+Proposition~3.19 and Chapters~9 and 13}.
+
+A noncentral braid moves some essential closed curve on this sphere.
+Indeed suppose that it fixes each curve enclosing an adjacent pair
+in the standard chain of $m$ punctures. The side away from infinity
+is a twice-punctured disk, and its joining arc is unique up to
+isotopy. Thus the capped class commutes with all the corresponding
+half twists. Upstairs the commutators are central, and since their
+exponents vanish they are trivial. The half twists generate $B_m$,
+which proves the assertion. In particular we can take the moved
+curve to enclose a pair.
+
+Let $\brun_m$ consist of the pure braids becoming trivial on
+deletion of any one strand. Conjugation permutes the deletion
+tests, so $\brun_m$ is normal in $B_m$. It is nontrivial. The
+kernel of forgetting the last point in $P_m$ is free on the
+$m-1$ pushes of that point about the individual others.
+Take their left-nested commutator. At each stage a new free generator
+is commuted with a nonidentity word in the previous generators, so
+free reduction gives a nonidentity word. Deleting the moving point
+or any one of the points about which it was pushed kills the
+commutator.
+
+Every nonidentity element of $\brun_m$ is pseudo-Anosov after
+capping. If a positive power is central, deleting a strand makes
+that power trivial and the image of $\Omega$ is the full twist
+on $m-1$ strands. Thus the power is trivial already in $B_m$,
+contradicting torsion-freeness. If the capped class is reducible,
+a positive power preserves an essential curve enclosing between
+two and $m-1$ finite points. Represent that power by a map fixing
+the curve pointwise. Delete all but one of the inside points.
+The braid becomes trivial and the interior is now a once-marked
+disk, with trivial mapping class group relative to its boundary.
+The exterior class therefore belongs to the kernel of capping
+its inner boundary by this disk. It is a power of the boundary
+twist. Realize that twist on the inside instead. The original
+power now has support inside the curve. Deleting an exterior
+point kills this inside braid, which is impossible for a
+nontrivial inside braid. Indeed the extension of the inside
+pure braid group is injective, as one sees by straightening the
+subdisk and forgetting the remaining exterior strands. This again
+contradicts torsion-freeness.
+
+\lead{Intersection with $H$.}
+We recall two facts about the compactly supported measured
+laminations on the punctured sphere. For a pseudo-Anosov with
+attracting and repelling rays $[u],[v]$, a nonzero lamination
+has zero intersection with $u$ only on $[u]$, and similarly for
+$v$. This follows from minimality and unique ergodicity, as in
+\arx{1110.3601}{Liu--Papadopoulos--Su--Th\'eret, \S4 and
+Proposition~4.1}. Also, for any essential curve $b$, powers of its
+Dehn twist $T_b$ send both rays to $[b]$ in the limit. Indeed for
+any test curve $c$ and any measured lamination $w$,
+\[
+ \big|i(T_b^n w,c)-n\,i(w,b)i(b,c)\big|\le i(w,c)
+                      \qquad(n\ge1)
+\]
+by the single-twist case of
+\fm{Farb--Margalit, Proposition~3.4}, extended by homogeneity,
+density of weighted simple curves and continuity. Divide by $n$
+and use the intersection coordinates of measured laminations.
+Both invariant laminations intersect $b$ positively.
+
+We claim that $H\cap\brun_m\ne1$. Otherwise the two normal
+subgroups commute, because their commutators lie in the
+intersection. Each element of $H$ then fixes the attracting
+ray of every conjugate of a fixed nonidentity Brunnian braid,
+by uniqueness of the attracting ray. Conjugation by successive
+powers of $T_b$ shows that $H$ fixes $[b]$ for every essential
+curve $b$. Here twists lift to the disk since infinity is fixed.
+The half-twist argument above forces $H$ to be central, which
+contradicts $H\ne1$ and $\wri(H)=0$.
+
+\lead{Choosing invariant rays.}
+Write $>_D$ for the Dehornoy left order. By the unboundedness
+assertion of \arx{1402.2028}{Ito, Theorem~3}, the nontrivial
+normal subgroup $H\cap\brun_m$ contains $\alpha>_D\Omega$.
+The Brunnian argument supplies its pseudo-Anosov type. We shall
+use a conjugate $p$ of $\alpha$ whose attracting and repelling
+rays satisfy
+\[
+              x[u]\ne[v]\qquad(x\in E),\qquad
+                         E=S\cup S\gamma .
+ \tag{13}\label{eq:rays}
+\]
+Start with $\alpha$. Any $x$ violating \eqref{eq:rays} is noncentral,
+hence moves some essential curve $b$. Conjugate the current
+pseudo-Anosov by $T_b^n$. Since both new rays tend to $[b]$,
+all members of $E$ moving $b$ satisfy the inequality for large $n$.
+Members fixing $b$ commute with $T_b$ and retain any inequality
+already achieved. The number of failures decreases, proving
+\eqref{eq:rays} in finitely many steps. Normality keeps $p$ in $H$.
+
+\lead{Uniform expansion.}
+Choose representatives with $pu=\lambda u$ and
+$pv=\lambda^{-1}v$ for $\lambda>1$. Set
+\[
+                        B(w)=i(w,u)+i(w,v).
+\]
+This is positive for all nonzero measured laminations. By compactness
+of projective measured lamination space its section $B=1$ is
+compact. Choose a closed projective neighborhood $C$ of $[u]$
+with $[u]$ in its interior and $[v]\notin xC$ for every $x\in E$,
+using \eqref{eq:rays} and finiteness.
+
+For all large $k$ and each $x\in E$, $p^k x$ sends $C$ into its
+interior and increases $B$ by a factor greater than two on the cone
+over $C$. Indeed on the section $B(w)=1$ over $C$,
+\[
+ i(p^k xw,v)=\lambda^k i(xw,v),\qquad
+ i(p^k xw,u)=\lambda^{-k}i(xw,u).
+\]
+The first initial intersection has a positive minimum, while the
+second has a finite maximum. After normalizing the images to $B=1$
+their intersections with $u$ tend uniformly to zero. Compactness
+and the zero-intersection property give uniform convergence of the
+rays to $[u]$.
+
+On the complement of the interior of $C$, $i(w,u)$ has a positive
+minimum on $B=1$. Hence $B(p^{-k}w)\ge\lambda^k i(w,u)$ there.
+Each $x^{-1}$ loses at most a bounded factor, since $B(x^{-1}w)$
+is positive on the whole compact section. Thus the inverses
+$x^{-1}p^{-k}$ increase $B$ by a factor greater than two on that
+complement for large $k$. They preserve it by the strict forward
+inclusion. For every nonempty product of the $p^k x$, each
+nonzero lamination therefore grows exponentially under either
+forward or backward iteration of the product. This rules out
+finite order and any periodic essential curve with its unit
+transverse measure. The product is pseudo-Anosov.
+
+\lead{Braid index and hyperbolicity.}
+The order estimate survives the conjugations used in
+\eqref{eq:rays}. If $A>_D\Omega^r$ and $B>_D\Omega^s$, left
+invariance and centrality give
+\[
+                AB>_D A\Omega^s=\Omega^s A>_D\Omega^{r+s}.
+\]
+Each fixed braid is bounded below by a power of $\Omega$, for
+example by the Garside decomposition and positivity of positive
+words. Thus $p=g\alpha g^{-1}$ satisfies
+$p^k>_D\Omega^{k-C_g}$ for a fixed integer $C_g$. Fix an integer
+$L_0>\max(2,m-1)$ and increase $k$ once so that
+$p^kx>_D\Omega^{L_0}$ for all $x\in E$. Put $a=p^k$.
+For $s_i\in S$ and $t\ge1$ the braid
+\[
+            \eta=(as_1)\cdots(as_t)\gamma
+                   >_D\Omega^{L_0t}
+ \tag{14}\label{eq:eta}
+\]
+is one of the products just considered, absorbing $\gamma$ into
+the last letter. Its closure is a knot since $aS$ is pure.
+Its Dehornoy floor is at least $L_0t$, so the closure is hyperbolic
+by \href{https://msp.org/gt/2011/15-1/gt-v15-n1-p14-p.pdf}{Ito,
+\emph{Braid ordering and the geometry of closed braid},
+Theorem~1.3}.
+
+The same order estimate gives $\eta^r>_D\Omega^{L_0tr}$ for
+$r\ge1$. With the signed floor $\lfloor\beta\rfloor_D$ defined
+by $\Omega^j\le_D\beta<_D\Omega^{j+1}$, we obtain the fractional
+Dehn twist coefficient
+\[
+             \omega(\eta)=\lim_{r\to\infty}
+                    \frac{\lfloor\eta^r\rfloor_D}{r}\ge L_0t .
+\]
+For braids above $\Omega$ this signed floor agrees with the
+nonnegative floor in the hyperbolicity criterion. Since
+$\omega(\eta)>m-1$, the braid index of $\widehat\eta$ is exactly
+$m$ by \fh{Feller--Hubbard, \S2 and Theorem~1.1}.
+
+\lead{Stable smooth slice genus.}
+For $m\ge4$ define the homomorphism on the smooth knot concordance
+group
+\[
+  D_m(K)=\frac{\Upsilon_K(2/(m-1))}{2/(m-1)}
+                        -\frac{\Upsilon_K(2/m)}{2/m}.
+ \tag{15}\label{eq:D}
+\]
+Here $\Upsilon$ is the invariant of Ozsv\'ath--Stipsicz--Szab\'o.
+We use the properties recorded in
+\fh{Feller--Hubbard, Proposition~3.1}. Each evaluation is additive,
+$|\Upsilon_K(s)|\le s g_4(K)$ on $[0,1]$, and $\Upsilon_K$
+is piecewise linear with value zero at zero. Thus
+$|D_m(K)|\le2g_4(K)$ and, for each fixed knot, $D_m(K)=0$ for
+all sufficiently large $m$.
+
+For an $m$-braid $\eta$ with knot closure $K$, the homogenized
+invariant of the braid satisfies
+\[
+  \frac{\widetilde\Upsilon_\eta(s)}s
+       =-\frac{\wri(\eta)}2+\omega(\eta)(m-2/s)
+            \qquad (2/m\le s\le 2/(m-1))
+\]
+by \fh{Feller--Hubbard, Theorem~1.3}. It is obtained by closing
+powers of $\eta$ with bounded length corrections to make knots,
+and dividing their invariants by the power before taking the limit.
+The difference of the normalized values at the two endpoints,
+in the order in \eqref{eq:D}, is $\omega(\eta)$. By
+\fh{their Lemma~A.1(I)}, applied with slice genus bound $s g_4$,
+each normalized endpoint differs from the corresponding value
+of $\Upsilon_K(s)/s$ by at most $(m-1)/2$. Consequently
+\[
+             |D_m(K)-\omega(\eta)|\le m-1 .
+\]
+Applying the genus inequality to $\#^rK$ and using additivity,
+then taking the limit, gives for \eqref{eq:eta}
+\[
+       \st(K)\ \ge\ \tfrac12|D_m(K)|
+                   \ \ge\ \tfrac12(L_0t-m+1).
+ \tag{16}\label{eq:genus}
+\]
+The limit defining $\st$ exists by subadditivity.
+
+\section{How to distinguish the highest color}\label{sec:all}
+
+We have proved the following criterion.
+
+\begin{prop}\label{prop:growth}
+Let $m\ge4$ and let $H,\gamma$ satisfy \eqref{eq:scope}.
+For any fixed finite $\Q(z)$-linear combination $f$ of the $J_j$,
+suppose that $h\mapsto f(K_h)$ is nonconstant on $H$.
+Then the exponential count and all three bounds of
+Theorem~\ref{th:all} hold on the knots $K_h$ in this coset,
+with exact braid index $m$.
+\end{prop}
+
+\begin{proof}
+Take $S$ from \S\ref{sec:many} and the common factor $a$ from
+\S\ref{sec:geometry}. By \eqref{eq:trace} and
+Lemma~\ref{lem:matrix} the desired values and measure bounds hold
+with a word length budget $n$ in the alphabet $aS$. In particular
+the counted lengths $t$ lie between $a_0 n$ and $n$ for a constant
+$a_0>0$. Choose Artin words for the fixed finite set $aS$ of length
+at most $C_1\ge1$, and a word of length $C_2$ for $\gamma$.
+The ordinary closure diagram has at most $C_1t+C_2$ crossings.
+Set $n=\lfloor(N-C_2)/C_1\rfloor$. Since $t\ge a_0 n$,
+\eqref{eq:genus} gives the linear genus bound after decreasing a
+common positive constant. Hyperbolicity and exact braid index hold
+for every such word, and $n$ grows linearly in $N$.
+\end{proof}
+
+\lead{A summand distinguished by its crossing spectrum.}
+Let $a=d-1\ge1$. Set $s=2$ for even $m$ and $s=a$ for odd $m$,
+and let $W=W_{a,s}$. We record two features of $W$.
+
+First, the first crossing has \emph{all} $a+1$ eigenvalues
+in~\eqref{eq:eigs}. For even $m$, the last $m-2$ factors can fuse
+to $X_{2r}$ for $r>0$, or to $X_2$ for $r=0$, pairing off any
+remaining factors to the vacuum. Coupled with $X_{2r}$ on the
+first pair, this reaches $X_2$ in either case. For odd $m$ the
+last $m-2$ factors can fuse to $X_a$, and $X_{2r}\otimes X_a$
+contains $X_a$.
+
+Second, the full twist on the first three strands is nonscalar
+on $W$, even after taking any positive power. The triple can fuse
+to either $X_a$ or $X_{a+2}$, since the first pair can give $X_2$.
+For even $m$ the last $m-3$ factors can give $X_a$ and for odd
+$m\ge5$ they can give $X_2$. Both triple labels therefore reach
+the chosen output. The eigenvalue for label $j$ is
+$\theta_j/\theta_a^3$, with distinct exponents for the two labels.
+
+\begin{lemma}\label{lem:separate}
+Suppose $H,\gamma$ satisfy~\eqref{eq:scope} and $H$ acts
+nontrivially on $W$. Then $h\mapsto f(K_h)$ is nonconstant on $H$.
+\end{lemma}
+\begin{proof}
+By \S\ref{sec:many}, $W=U\otimes M$ for a simple $H$-module $U$
+and a multiplicity space $M$ on which $H$ acts trivially.
+Here $\dim U>1$ by the determinant argument. Because each braid
+$g$ normalizes $H$, conjugation by $g$ preserves the isomorphism
+class of $U$. Take an intertwiner $T_g$ on $U$ implementing this
+conjugation. By Schur's lemma, $g$ acts on $W$ by $T_g\otimes A_g$
+for some invertible $A_g$ on $M$. Both factors are unique up to
+reciprocal scalars. In particular the two projective actions are
+homomorphisms.
+
+For $g=\sigma_1$ both factors are diagonalizable. Restriction to
+the tensor product of one factor with an eigenline of the other
+shows this from diagonalizability on $W$. After dividing by
+$\lambda_{a,0}$ the full spectrum is
+\[
+              \{(-1)^r v^{4t_r}:0\le r\le a\},
+                 \qquad t_r=r(r+1)/2 .
+\]
+Take a pair of factor eigenvalues with product $\lambda_{a,0}$
+and divide each factor spectrum by the corresponding eigenvalue.
+Each normalized spectrum is a subset of the displayed set containing
+one. Their product is the entire set. Thus their exponent sets in
+units of four add to the set of triangular numbers shown.
+If both have a positive element, one must contain $1$ and the other
+some $t>0$. Then $t$ and $t+1$ would both be triangular, impossible.
+Since the displayed eigenvalues have distinct exponents, at least
+one factor is scalar.
+
+All generators are conjugate, so the same factor is scalar for
+every generator. It cannot be the $U$ factor, since $H$ acts
+irreducibly on $U$ of dimension greater than one. Thus $M$ is
+one-dimensional by braid irreducibility of $W$. This proves that
+$W$ stays irreducible on $H$.
+
+No other multiplicity space in~\eqref{eq:trace} for the colors of
+$f$ contains this $H$-type. If one did, isotypy would identify it
+with $W\otimes M'$ as an $H$-module, and $g$ would act by its
+matrix on $W$ tensored with some $A'_g$, by the same Schur argument.
+For a generator, each eigenvalue of $A'_g$ scales the entire
+spectrum on $W$ into that other spectrum. Lower colors have fewer
+than $a+1$ eigenvalues. In the same color this scaling must preserve
+the full finite set, so it is a root of unity and must be one by
+the distinct exponents. Diagonalizability gives $A'_g=I$. This
+would give identical simple braid modules for two different
+outputs, contrary to surjectivity onto the product of endomorphism
+algebras in \S\ref{sec:setup}.
+
+Finally add the trivial representation to $R$ if necessary.
+A linear functional constant on $R(H)$ is that constant times
+the trivial projection on its span. But on the separate simple
+factor $\End(W)$ the functional in~\eqref{eq:trace} is a nonzero
+scalar times $Y\mapsto\tr(YR_{a,s}(\gamma))$, which is nonzero
+by the trace pairing. This proves the lemma.
+\end{proof}
+
+\section{Keeping prescribed finite data}\label{sec:tests}
+In the next result a jet of order $D$ is the list of derivatives of
+orders $0$ through $D$. Finite-type invariants of order at most $D$
+are those whose alternating crossing difference at $D+1$ sites
+always vanishes.
+
+\begin{theorem}\label{th:tests}
+In Theorem~\ref{th:all} fix any $m$-braid $\gamma$ with knot
+closure $K_0$, an integer $D\ge0$, a finite set of roots of unity
+$\mathcal Z$, and an ideal $I$ with finite quotient in
+$\Lambda=\ZZ[q^{\pm1}]$. The counted knots can simultaneously
+be required to agree with $K_0$ on
+\begin{enumerate}
+\item every finite-type invariant through order $D$,
+\item the order-$D$ jets of $V$ at all points of $\mathcal Z$,
+\item $J_j$ modulo $I$ for \emph{all} dimensions $j$.
+\end{enumerate}
+The growth constant and the starting budget can depend on these
+data. The quotient condition allows the zero ring for a vacuous
+test.
+\end{theorem}
+
+\begin{proof}
+Use $q=v^4$ for these tests. For the inverse convention transport
+the roots and the ideal by inversion.
+Start with $H_0\subset P_m\cap\ker\wri$ consisting of the braids
+whose full fundamental matrices are identity at every $v$ with
+$v^4\in\mathcal Z$. This is normal in $B_m$. We first show that
+$H_0$ acts nontrivially on $W$ of Lemma~\ref{lem:separate}.
+
+Let $\delta=(\sigma_1\sigma_2)^3$ denote the full twist on the first
+three strands. Choose a common positive multiple $L$ of the orders
+of all specialized eigenvalues of the fundamental $\sigma_i^2$
+and $\delta$ at the indicated points. These are roots of unity
+by the twist formulas. If $v^4\ne-1$, the two fundamental crossing
+eigenvalues $v,-v^{-3}$ are distinct, hence $\sigma_i^{2L}$ acts
+as identity there. At $v^4=-1$ instead use the triple twist. In the
+fundamental tensor power the identity
+\[
+                   (\delta-v^{6}I)(\delta-v^{-6}I)=0
+\]
+holds for the matrices by triple labels $3,1$ and the ribbon
+identity. It specializes entrywise, and the two roots are distinct
+since $v^{12}=-1$. Thus $\delta^L$ acts as identity there.
+It follows that all commutators $[\delta^L,\sigma_i^{2L}]$ belong
+to $H_0$. On the generic $W$, $\delta^L$ is nonscalar, whereas
+the powers $\sigma_i^{2L}$ generate the full endomorphism algebra
+by interpolation and irreducibility. At least one commutator acts
+nontrivially on $W$.
+
+\lead{Increasing the order.}
+Use the derived series $H_{r+1}=[H_r,H_r]$. Each $H_r$ is normal
+in $B_m$ and acts nontrivially on $W$. Indeed whenever it acts
+nontrivially it acts isotypically with a simple constituent of
+dimension greater than one by \S\ref{sec:many}, so its image
+cannot be abelian. On the other hand at every specified $v_0$,
+its fundamental matrices are identity modulo $(v-v_0)^{2^r}$.
+This follows by induction since if matrices differ from identity
+to orders $s,t$, their commutator differs to order at least $s+t$.
+On closing against $\gamma$ the writhe correction is fixed, the
+unreduced trace is regular and division by $[2]=v^2+v^{-2}$ loses
+at most one order. The change $q=v^4$ is locally invertible.
+Take $2^r\ge D+2$ for the jets.
+
+The same commutator argument in the group ring $\ZZ[P_m]$ gives
+$h-1\in\mathcal I^{2^r}$ for $h\in H_r$, where $\mathcal I$ is
+the augmentation ideal. The pure braid group is generated by
+conjugates of squares of Artin generators, since imposing those
+squares gives the symmetric group. Subtracting the identity from
+such a conjugate or its inverse gives a single crossing difference
+up to braid factors. Expand a product of $2^r$ elements of
+$\mathcal I$ by telescoping each pure word minus one. Closing
+against $\gamma$ gives sums of alternating differences on $2^r$
+sites, always with knot resolutions since each switch preserves
+the permutation. Hence all the asserted finite-type data agree.
+
+\lead{All colors over a finite ring.}
+If the quotient is nonzero let $t$ be the order of $q$ in
+$(\Lambda/I)^\times$. Habiro's expansion
+(\arx{math/0508100}{Garoufalidis and L\^e, (11)--(12)}) writes
+$J_j$ as a $\Lambda$-linear combination, with knot-dependent
+coefficients independent of $j$, of the products
+\[
+      \prod_{i=1}^k(q^j+q^{-j}-q^i-q^{-i}),\qquad 0\le k<j .
+\]
+A common truncation is valid because extra products vanish.
+If $u\in\{1,\ldots,t\}$ represents $j\bmod t$, the factors agree
+modulo $I$ and all terms with $k\ge u$ vanish there due to the
+factor at $i=u$. It suffices to handle $1\le j\le t$.
+
+Fix such a $j$ and put $S=\ZZ[v^{\pm1}]$. Take the $S$-span $C_j$
+of the fundamental matrices of the untwisted $(j-1)$-parallels of
+$P_m$, using the trivial matrix in dimension one. This is a unital
+algebra finite as a module, by Noetherianity inside a finite matrix
+space. Since $S$ is free of rank four over $\Lambda$, $C_j/IC_j$
+is a finite ring. The kernel of the pure braid action by units in
+this ring has finite index, and is normal in $B_m$ by cable
+conjugation.
+
+There is no need to divide by a quantum dimension over the finite
+ring. Over the fraction field restrict a cable matrix to the
+invariant colored tensor space, compose with $\gamma$ in that
+color, and close with the reduced trace, correcting only the
+writhe of $\gamma$. This linear functional takes a generating
+matrix for a pure braid $p$ to
+\[
+               \theta_{j-1}^{\wri(p)}J_j(\widehat{p\gamma})\in S .
+\]
+It is therefore $S$-valued on $C_j$. On exponent-zero braids the
+monomial is one. Congruence to the identity in $C_j/IC_j$ now
+implies agreement with $K_0$ modulo $IS$ and hence modulo $I$,
+since $IS\cap\Lambda=I$.
+
+Intersect $H_r$ with the finitely many kernels just constructed.
+The intersection $H$ still acts nontrivially on $W$. A nonidentity
+image of an element of $H_r$ has infinite order by~\eqref{eq:int},
+since finite order would give diagonalizability and roots of unity
+all reducing to one. Some positive power lies in the intersection.
+Apply Lemma~\ref{lem:separate} and Proposition~\ref{prop:growth}.
+This also proves Theorem~\ref{th:all}.
+\end{proof}
+
+For example, take $m=4$ and $K_0$ the unknot. We may keep any
+finite list of its ordinary root jets while obtaining exponentially
+many third colors of exponentially large measure. This holds even
+with the other two tests imposed. The knots can change when the
+list grows. There is no assertion that one of them matches the
+unknot at every root.
+
+\section{A fundamental kernel must appear in color three}\label{sec:kernel}
+
+Write $H_s$ for the kernel of the full generic action of $B_s$
+on $X_1^{\otimes s}$. On the highest weight line a braid acts by
+$v^{\wri}$, and at $v=1$ its action on the tensor space permutes
+the tensor factors. The latter permutation representation of
+the symmetric group is faithful, as one sees on tensors with one
+distinguished factor. Thus
+\[
+                         H_s\subset P_s\cap\ker\wri .
+\]
+Idle-strand inclusions carry $H_s$ into $H_{s+1}$.
+A noncentral braid in a projective kernel would suffice for the
+hypothesis of Theorem~\ref{th:fiber}, since its commutator with
+a suitable braid is a nonidentity element of the linear kernel.
+
+The kernel condition is much stronger than equality of Jones
+polynomials of two closures. Its advantage is that we can cable
+an identity of operators.
+
+\begin{lemma}\label{lem:detect}
+If some $H_s$ is nontrivial, there exist $b\ge4$ and $u\in H_b$
+acting nontrivially on $X_2^{\otimes b}$.
+\end{lemma}
+
+\begin{proof}
+Suppose instead that $H_s$ acts trivially in color three at every
+width $s\ge4$. By adding idle strands and taking the intersection
+proved in \S\ref{sec:geometry}, choose a nonidentity Brunnian braid
+$\beta\in H_n$ with $n\ge4$.
+
+\lead{Doubling.}
+Let $\beta^{[d]}$ be its $d$-parallel, with no internal twists.
+In $\beta^{[2]}$ use
+\[
+                           X_1^{\otimes2}=X_0\oplus X_2
+\]
+on each original strand. Purity and naturality make the choices of
+summands independent. The all-$X_2$ summand acts trivially by the
+contrary assumption. A label $X_0$ deletes its strand, so on
+every other summand the action is trivial by the Brunnian condition.
+This gives $\beta^{[2]}\in H_{2n}$.
+
+If $\beta^{[d]}\in H_{dn}$ for $d\ge2$, the assumption says that
+$\beta$ acts identically with each strand carrying $X_2^{\otimes d}$.
+This tensor power contains every $X_0,X_2,\ldots,X_{2d}$ by fusion,
+starting with $X_2^{\otimes2}=X_0\oplus X_2\oplus X_4$.
+Naturality on independent inclusions and projections gives identity
+on every choice of these labels, hence on arbitrary direct sums
+of them with any multiplicities. Taking $X_1^{\otimes 2d}$ on
+each strand proves $\beta^{[2d]}\in H_{2dn}$. Induction through
+the powers of two proves identity for every tuple of even highest
+weights.
+
+\lead{Odd labels at odd level parameter.}
+To apply asymptotic faithfulness we need all labels. At a primitive
+$4r$-th root of the bracket variable, with $r$ odd, use the
+$SU(2)$ theory of level $r-2$ with labels $0,\ldots,r-2$.
+The even-label identities just proved specialize on the allowed
+inputs. Here is why taking the specialization is legitimate.
+Realize the generic operator by the fundamental cable and the
+Jones--Wenzl projectors on its inputs and outputs. The equality
+of operators on the projected space is equality of the corresponding
+sandwiched endomorphisms of the whole cable. Equivalently these
+are equal generic Temperley--Lieb diagrams, by the faithful
+diagram action on the fundamental tensor space
+(\arx{0806.3807}{Lehrer--Zhang, \S1.1}, generic quantum
+Schur--Weyl duality in dimension two). Indeed the braid image
+spans the commutant by Section 1. Both this commutant and the
+diagram algebra have Catalan dimension, counted respectively by
+pairs of fusion paths with common endpoint (concatenate one with
+the reverse of the other) and by noncrossing matchings.
+In the diagram basis one
+may specialize before passing to the quotient by negligible
+morphisms. The projector for label $j$ has denominators involving
+only quantum integers up through $j$, which are nonzero here for
+$j\le r-2$. No projector onto a forbidden intermediate label
+is required.
+
+By truncated fusion the label $T=X_{r-2}$ is invertible and
+$T\otimes X_j\simeq X_{r-2-j}$. Indeed the upper endpoint of
+the fusion interval for labels $a,b$ becomes
+$\min(a+b,2(r-2)-a-b)$, leaving only $r-2-j$ when $a=r-2$.
+Since $r-2$ is odd, each odd input may be written as an even input
+tensored with $T$. Replace all odd inputs this way and use a fixed
+shuffle to gather the extra $T$ strands at the right at both ends.
+We have conjugated the action into that of a pure braid which,
+after forgetting the extra strands, is $\beta$ on the even labels.
+It differs from the lift with idle extra strands by an element
+of the kernel of forgetting those strands.
+
+That kernel is generated by conjugates of pair twists involving
+at least one extra strand. Indeed forget one last strand at a
+time and use the free point-push generators at each stage, lifting
+the previous ones by idle strands. A pair twist is conjugate by
+a shuffle to a full twist on two adjacent inputs. If one is $T$
+and the other simple, their tensor product is simple, so this
+twist acts by a scalar. Thus the whole action on each fixed
+tuple of labels is scalar. In particular it is scalar on every
+sector obtained by specifying the output label at infinity.
+Framing choices at marked points can only change the scalars.
+
+\lead{A moved curve.}
+The braid $\beta$ is noncentral by its exponent. By the half-twist
+argument in \S\ref{sec:geometry} its capped class moves a curve
+$c$ enclosing a pair of points. Open the marked points to boundary
+circles. The curve is homologically essential there, since its
+class is the sum up to sign of two boundary classes and their
+only relation with the other boundary classes is the total sum.
+
+Use the proof of \fww{Freedman--Walker--Wang, Proposition~3.2,
+pp.~532--533, and \S5}. On this surface the state spaces with
+fixed boundary labels are precisely the corresponding quantum
+sectors above. The proof of that proposition separates the curve
+operators of $c$ and $\beta(c)$ for all sufficiently large $r$.
+Crucially, the operators are block diagonal for the boundary
+labels. The braid is pure, and covariance takes the operator of
+$c$ to that of $\beta(c)$ by conjugation. Scalars on the individual
+sectors commute with each of these operators, even if they differ
+between sectors. This contradicts separation along the unbounded
+odd values of $r$ and proves the lemma.
+\end{proof}
+
+\np{Variation in every ordinary Jones fiber}\label{sec:fiber}
+
+Assume the hypothesis of Theorem~\ref{th:fiber}. Take $b,u$ from
+Lemma~\ref{lem:detect} and fix any $m\ge m_0=2b$. Choose an arbitrary
+$m$-braid $\gamma$ closing to a knot. Put $H=H_m$. The ordinary
+polynomial on $K_h=\widehat{h\gamma}$ is independent of $h\in H$
+by the kernel property and $\wri(h)=0$.
+
+It remains to prove that $J_3$ varies. The key is the output
+$X_2$ for input $X_2$ on each strand. This is precisely the sector
+$W_{2,2}$ of Lemma~\ref{lem:separate} in both parities.
+
+Embed $u$ on the first $b$ strands. On $X_2^{\otimes b}$ it is
+detected in some output $X_j$ with $j$ even, $0\le j\le2b$.
+By fusion the remaining $m-b\ge b\ge4$ strands contain $X_j$ if
+$j>0$, and contain $X_2$ if $j=0$. In either case we can couple the
+two outputs to $X_2$, since $X_j\otimes X_j$ contains $X_2$ for
+$j>0$. This includes the original multiplicity space in $W_{2,2}$
+with its action of $u$ unchanged. Thus $H$ acts nontrivially on
+$W_{2,2}$.
+
+Lemma~\ref{lem:separate} and Proposition~\ref{prop:growth} give the
+conclusion in this coset. In fact we may also keep the tests of
+Theorem~\ref{th:tests} for the chosen closing braid. Take the
+derived subgroups of $H$ and intersect with the finite-index kernels
+there. The isotypy and infinite-order arguments in that proof keep
+the action on $W_{2,2}$ nontrivial. Every insertion still lies in
+$H_m$, so the ordinary polynomial is unchanged in full.
+
+For any $P$ as in Theorem~\ref{th:fiber}, stabilize its chosen
+representative to $m$ strands and use that braid for $\gamma$.
+The threshold $m_0$ is independent of $P$. The growth constant can
+depend on the closing braid and the prescribed data.
+\hfill$\square$
+
+\np{Concordance and the detection question}
+
+\begin{corollary}\label{cor:rank}
+Under the kernel hypothesis of Theorem~\ref{th:fiber}, every
+realized ordinary Jones fiber contains an infinite sequence of
+hyperbolic knots with pairwise different third colors and linearly
+independent smooth concordance classes.
+\end{corollary}
+
+\begin{proof}
+Fix a representative of the fiber. Inductively take $m$ large
+enough for Theorem~\ref{th:fiber}, for this representative to
+admit an $m$-braid presentation, and for $D_m$ of \eqref{eq:D}
+to vanish on all previously chosen knots. This is possible by
+linearity of each of their $\Upsilon$ functions near zero.
+For this width the construction gives $D_m(K)\ge L_0t-m+1>0$
+on the new examples. Choose one with a fresh third color by
+increasing the crossing budget. In a finite relation apply the
+homomorphism chosen at the last step. It kills all earlier
+classes and forces the last coefficient to vanish. Descending
+induction gives independence.
+\end{proof}
+
+Here the widths can increase. The exponential count at any one
+width concerns third-color polynomials, and makes no assertion
+that the corresponding concordance classes are all different.
+
+\lead{The fiber of the unknot.}
+Write $E(K)=\sum_i a_i^2$ when $V_K=\sum_i a_iq^i$. On a fixed
+fiber this number is constant. Theorem~\ref{th:fiber} would give
+$M(J_3(K))\ge e^{cN}$ on exponentially many distinct third
+colors, so eventually every one of them violates
+\[
+                            M(J_3(K))\le E(K).
+\]
+For $P=1$ these would be prime knots, since they are hyperbolic.
+Thus even the implication $V_K=1\Rightarrow J_3(K)=1$ would
+force faithfulness of the full generic fundamental representation
+at every width. So would finite rank of the subgroup of smooth
+concordance classes admitting a representative with $V=1$.
+It is a subgroup by connected sum and reverse mirror, and
+Corollary~\ref{cor:rank} would give it infinite rank under the
+kernel hypothesis.
+
+\arx{1402.2028}{Ito's kernel theorem} already gives hyperbolic
+knots of arbitrarily large genus with trivial invariant under
+the kernel hypothesis. The additional issue here is the behavior
+of a specified higher color under a crossing budget. Theorem~\ref{th:all}
+gives unconditional growth when the ordinary polynomial is free
+to vary. Theorem~\ref{th:fiber} requires an identity of braid
+operators. A single equality $V_K=1$ is a trace constraint and
+the argument gives no way to deduce that operator identity from it.
+Both the detection question and the universal measure inequality
+remain open.
+\end{document}

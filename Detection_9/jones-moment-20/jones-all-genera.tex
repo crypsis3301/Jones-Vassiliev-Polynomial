@@ -1,0 +1,1585 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=28mm,right=28mm,top=27mm,bottom=27mm,headheight=15pt,headsep=8mm,footskip=12mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathpazo,microtype,etoolbox}
+\usepackage{xcolor,tikz,booktabs,enumitem,fancyhdr,titlesec,caption}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage[unicode,bookmarksnumbered]{hyperref}
+\definecolor{navy}{HTML}{142D43}
+\definecolor{teal}{HTML}{006963}
+\definecolor{ochre}{HTML}{A44516}
+\definecolor{grayblue}{HTML}{4F6472}
+\definecolor{pale}{HTML}{EDF5F4}
+\hypersetup{pdftitle={Divisibility of Jones values on prime knots},
+ pdfsubject={Pointwise estimates with a crossing allowance and mean zero at the same crossing bound},
+ colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\YY}{\mathcal Y}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\rot}{\operatorname{rot}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv\kern.1em#1}}
+\newtheoremstyle{result}{8pt}{6pt}{\itshape}{}{\bfseries\color{navy}}{.}{.5em}{}
+\theoremstyle{result}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\newcommand{\topic}[1]{\par\medskip\noindent\textbf{\color{navy}#1}\quad}
+\titleformat{\section}{\Large\bfseries\color{navy}}{\textcolor{teal}{\thesection}}{.65em}{}
+\titleformat{\subsection}{\large\bfseries\color{navy}}{\thesubsection}{.55em}{}
+\titlespacing*{\section}{0pt}{16pt plus 3pt minus 2pt}{7pt}
+\titlespacing*{\subsection}{0pt}{13pt plus 2pt minus 2pt}{5pt}
+\captionsetup{font=small,labelfont={bf,color=teal},labelsep=period,margin=2mm}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape\color{grayblue}Divisibility of Jones values}
+\fancyhead[R]{\small\color{grayblue}\nouppercase{\leftmark}}
+\renewcommand{\sectionmark}[1]{\markboth{\thesection\quad #1}{}}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{.25pt}
+\setlength{\emergencystretch}{1.9em}
+\setlist{leftmargin=1.9em,topsep=4pt,itemsep=2pt,parsep=1pt}
+\AtBeginEnvironment{thebibliography}{\par\medskip\small\raggedright}
+\linespread{1.09}
+\raggedbottom
+\clubpenalty=8000
+\widowpenalty=8000
+\displaywidowpenalty=6000
+\begin{document}
+\thispagestyle{plain}
+\newcommand{\I}{\textup{I}}
+\newcommand{\TT}{\mathcal T}
+\newcommand{\hh}{\langle\mu\rangle}
+\begin{center}
+{\color{navy}\fontsize{22}{26}\selectfont\bfseries
+Divisibility of Jones values on prime knots\par}
+\vspace{5pt}
+{\large\color{teal}Pointwise and average bounds in all genera\par}
+\end{center}
+\begin{abstract}
+Count oriented prime knot types by minimum crossing number. Restrict
+to determinant one and prescribe the unknot value at any fixed
+finite list of roots of unity or units of finite rings. Let $P_N$
+count the surviving types through $N$ crossings and $U_N$ those
+with trivial Jones polynomial. We prove $U_N/P_{N+g(N)}\to0$ for
+every integer allowance $g(N)\to\infty$, however slowly. At equal
+crossing bounds the Cesàro mean of $U_N/P_N$ through $X$ is
+$O(1/\log\log\log X)$. Both results hold for a larger set defined
+by bounded valuation of a rational Jones value at suitable primes.
+For example, with only the determinant restriction we may count knots
+whose Jones value at $-2$ has numerator prime to eleven. The proof
+bounds the number of prime types with few inequivalent systems of
+marked arcs. Truncating the count of systems controls the number
+of crossings used to distinguish the knots.
+\end{abstract}
+
+\section{Which prime knots survive?}\label{sec:main}
+For a positive integer $N$, list the nontrivial prime knots of
+determinant one with minimum crossing number at most $N$. Evaluate the
+ordinary Jones polynomial at $-2$. The answer is a dyadic rational.
+Count a knot if its numerator is prime to eleven. We will see that
+this still leaves exponentially many knots. Their share tends to
+zero on averaging over $N$. There is also a pointwise comparison.
+Keep the count of these knots through $N$, but allow the full
+list an extra $\lceil\log\log N\rceil$ crossings. The ratio now
+tends to zero along the entire sequence. Any diverging allowance
+works, even if we allow a hundred factors of eleven.
+
+We count oriented knot types in the oriented three-sphere, once each.
+Write $c(K)$ for minimum crossing number and $V_K\in\ZZ[t^{\pm1}]$
+for the Jones polynomial with $V_{\bigcirc}=1$, in the convention of
+\cite{I}, hereafter \I. The integer $\det K$ is $|V_K(-1)|$.
+Since $-2\equiv1\bmod 3$ and $V_K(1)=1$, the value $V_K(-2)$ is
+nonzero. For an odd prime $m$ write $\nu_m(K)$ for the exponent of $m$
+in its numerator in lowest terms.
+
+Fix a finite list $S$ of complex roots of unity or units of finite
+commutative rings with identity, specifying the ring in each case. Set
+\[
+ \PP(S)=\{K\text{ prime}:\det K=1,\quad V_K(t)=1\ (t\in S)\}.
+\]
+Write $P_N=P_N(S)$ for its count through $N$, and $U_N$ for the number
+of prime knots through $N$ with $V_K=1$ identically. Each such
+\emph{Jones unit} belongs to $\PP(S)$ for every $S$. Define
+\[
+ B_N(m,h)=\#\{K\in\PP(S): c(K)\le N,\ \nu_m(K)<h\}.
+\]
+Take a ratio with empty denominator to be zero.
+
+\begin{theorem}[Pointwise and average bounds]\label{thm:mean}
+Fix $S$, possibly empty. For every positive integer sequence
+$g(N)\to\infty$ we have
+\begin{equation}\label{eq:point}
+       \lim_{N\to\infty}\frac{U_N}{P_{N+g(N)}}=0 .
+\end{equation}
+At equal crossing bounds we have
+\begin{equation}\label{eq:main}
+      \frac1X\sum_{N=1}^X\frac{U_N}{P_N}
+           = O_S\left(\frac{1}{\log\log\log X}\right)
+                       \qquad (X\longrightarrow\infty).
+\end{equation}
+There is an infinite set $\mathcal M_S$ of primes greater than three
+such that both estimates hold with $B_N(m,h)$ in place of $U_N$
+for each $m\in\mathcal M_S$ and each fixed integer $h\ge1$.
+The implied constant may then also depend on $m,h$.
+One can include $11$ in $\mathcal M_\varnothing$.
+For each such $m$, even $B_N(m,1)$ grows at least exponentially
+in $N$.
+\end{theorem}
+
+Every Jones unit contributes to $B_N(m,1)$ for each of these primes.
+Enlarging the denominator to all prime knots through the indicated
+bound preserves both estimates for $U_N$. The crossing allowance
+in \eqref{eq:point} need not be monotone. At equal bounds,
+\eqref{eq:main} implies that the budgets where the share exceeds
+a fixed positive threshold have natural density zero. Pointwise
+convergence with a fixed allowance, including zero, remains open,
+as does finiteness of prime Jones units.
+
+\begin{corollary}\label{cor:many}
+Choose $N$ uniformly from $1,\ldots,X$, then a type uniformly from
+$\PP(S)$ through $N$, skipping the finitely many empty budgets.
+For each fixed product $a$ of powers of primes in $\mathcal M_S$,
+the probability that $a$ divides the numerator of $V_K(-2)$ tends to
+one. The number of distinct prime divisors of this numerator tends
+to infinity in probability.
+\end{corollary}
+\begin{proof}
+Failure of a prescribed divisibility is a union of the finitely
+many events bounded in Theorem~\ref{thm:mean} for its prime powers. For the last
+assertion take a product of arbitrarily many distinct primes.
+\end{proof}
+
+\topic{The new step.}
+In \I, Theorem~1 gives mean zero for the contribution of units above
+any diverging Seifert genus threshold, and an upper mean strictly below
+one for all genera together. The difficulty with small genus is that
+many crossings can give equivalent places to insert a tangle.
+Our remedy is to keep several places marked at once. For example,
+two oriented arcs can each be carried to a second occurrence, yet
+their relative positions can prevent any one symmetry from doing
+both jobs. This matters especially for satellites with repeated
+companion pieces.
+
+Sections~\ref{sec:diagram}--\ref{sec:present} give the geometric
+argument. Three arcs locate a piece of the exterior. Lists of four control how
+many pieces can branch from it. A further collection fixes enough
+of the exterior to read its group presentation with a bounded
+alphabet. Section~\ref{sec:insert} uses the tangles of \I\ to count
+the marked systems on unmarked output knots. Section~\ref{sec:rate}
+shows how a crossing allowance or averaging pays for the extra
+crossings. Section~\ref{sec:rational} varies the evaluation point.
+
+\section{A finite family of arcs in a diagram}\label{sec:diagram}
+Let $K$ be a nontrivial prime knot with any fixed diagram.
+A \emph{tether} is a tame arc with distinct, transverse ends on $K$
+and interior disjoint from $K$. Call it \emph{admissible} if no
+embedded ball containing the entire arc in its interior meets $K$
+in a single properly embedded trivial arc. Write $X$ for the exterior
+of $K$ and $T$ for its boundary. A tether is peripheral when its
+truncation in $X$ is homotopic into $T$ with ends free on $T$.
+In a trivial one-string ball the complement of a thin tube around
+the string retracts onto the inner annulus of the tube. Thus every
+nonperipheral tether is admissible. Keeping the larger family will
+let us control peripheral winding as well.
+
+\subsection{The arcs and the disks}
+Place a vertical interval in each crossing gap. Open each corner
+of a complementary face to this interval and truncate beside $K$.
+In the resulting abstract disk the sides alternate between crossing
+intervals and paths on $T$. Use each occurrence separately if a side
+or corner repeats. Treat the paths on $T$ as vertices, triangulate
+the resulting polygon, and spread out the ends of the diagonals
+along the corresponding strands. Use distinct ends on both sides
+of a strand and keep monogons and bigons. We obtain disks with at
+most three sides off $T$. Let $Y\subset X$ be the union of $T$,
+the intervals, the diagonals and these disks.
+
+Here and below we use the model of \I, Section~4.1. For clarity,
+near a crossing with strands at heights $1,-1$, each sector uses
+the patch
+\[
+       (|x|,|y|,z)=(r(1-t),rt,1-2t),\qquad
+          0\le t\le1,\quad 0\le r\le r_0 .
+\]
+At $r=0$ all four sectors attach to the same interval. Away
+from crossings the faces are graphs of height functions and
+$T$ records the normal directions along $K$. Thus $X\setminus Y$
+consists of an upper and a lower open ball. Indeed every vertical
+line meets the untruncated complex in a point or a full crossing
+interval. Each side can be pushed vertically beyond the diagram
+and contracted in the polar ball. Equivalently, thickening the
+crossing intervals gives one-handles relative to $T$, thickening
+the original faces gives two-handles, and the two remaining balls
+give three-handles \cite[\S7]{Carter}. Inserting a diagonal splits
+a relation in two and adds a generator.
+
+To see the entire family as disjoint planar sites, move each
+crossing interval to $r>0$ small in one of its sectors, missing
+the diagonals. Its two feet move a short way along their strands.
+Each resulting arc has a narrow disk meeting the diagram in two
+caps at its ends. These disks can be made disjoint. We use the
+\emph{displaced} tethers when counting systems and the original
+intervals when reading the disks of $Y$. Their individual homotopy
+classes with free ends agree.
+
+Two systems are equivalent if a single orientation-preserving
+homeomorphism of the oriented knot pairs carries the first system
+to the second. For $k\ge1$ let $d_k$ count equivalence classes
+of unordered $k$-element subsets of the admissible tethers of
+this family. Write
+\[
+       D_l=\sum_{k=1}^l d_k,\qquad W_z=\sum_{k\ge1}d_kz^k
+                   \quad(z>0).
+\]
+The family is finite. For ordered lists of length at most $l$ in
+which we direct each tether and allow repetitions, denote the number
+of classes by $b_l$, including the empty list. Recording the support,
+then the choice of member and direction at each position, gives
+\begin{equation}\label{eq:lists}
+                      b_l\le 1+l(2l)^lD_l .
+\end{equation}
+
+\begin{theorem}[Finiteness of types]\label{thm:finite}
+For any sequence of finite bounds $M_1,M_2,\ldots$, only finitely
+many prime knot types admit a diagram and choices as above for
+which $d_k\le M_k$ for all $k$. In particular, for each fixed
+$z>0$, $W_z$ tends to infinity as $c(K)\to\infty$ through prime
+knots, uniformly in those choices.
+\end{theorem}
+
+Neither a determinant nor any Jones evaluation enters this theorem.
+It allows $k$ to depend on the bounds. The proof will first bound
+the number $J$ of JSJ pieces of $X$ using $D_4$ and then use
+$D_{\max(2,J)}$ to bound the number of knot types.
+
+\subsection{Which powers can occur?}\label{sec:basing}
+Set $G=\pi_1 X$, $P=\pi_1T=\langle\mu,\lambda\rangle\cong\ZZ^2$,
+where $\mu$ is the positive meridian and $\lambda$ the preferred
+longitude. Put $H=\hh$. A basepoint lies over a cut on $K$.
+Base each foot of a displaced arc by going forward on $T$ over
+the interval from the cut to that foot, using less than one turn
+and zero turns at the cut. The choice in the meridian direction
+is free. For a directed arc $e$, travel out to its first foot,
+traverse the truncated arc and return by the reverse basing of its
+second foot. The resulting $x_e\in G$ determines a label
+\[
+                             Hx_eH\in H\backslash G/H
+\]
+independent of all meridian choices. An arc is peripheral exactly
+when $x_e\in P$.
+
+If we choose the cut at the initial foot of a directed arc kept
+fixed, an equivalence respecting that arc acts on all labels at
+once. Indeed the oriented intervals from the cut go to the
+corresponding intervals. One can straighten the map near $K$ in
+a tubular neighborhood with the feet radial, or use the normal
+circle bundle. Transport of the basepoint in its meridian circle
+changes the action only by inner conjugation by a power of $\mu$.
+The based automorphism fixes $P$ pointwise, since both orientations
+are preserved and the preferred longitude has linking number zero.
+
+For an inadmissible arc the retraction in the trivial ball puts
+the path on a proper subinterval of $K$ after projection. Its
+signed longitudinal displacement in turns has absolute value
+less than one. The difference of the two basing displacements also
+has absolute value less than one. Their sum is integral, whence
+\begin{equation}\label{eq:three}
+                 x_e=\lambda^a\mu^b,\qquad a\in\{-1,0,1\}.
+\end{equation}
+This is the reason for excluding exactly the arcs lying in
+trivial one-string balls.
+
+Choose one direction for each generator. Continue the basings of
+the displaced feet back over the short displacements for reading
+$Y$. The resulting based elements are unchanged. The relative
+handles give a presentation of $G$ by $\mu,\lambda$ and the $x_e$,
+with the commutator of $\mu,\lambda$ and one relator per disk.
+Each disk uses at most three letters $x_e^{\pm1}$, with a factor
+$\lambda^a\mu^b$ between consecutive letters cyclically. Here
+$|a|\le3$. In fact a side on $T$ runs over a subinterval of a
+strand, giving absolute exponent at most one with the original
+basings. Continuing over a displacement can change this by at
+most one at each end. No bound on $b$ is needed.
+
+\section{Locating every piece}\label{sec:locate}
+Cut $X$ along its canonical JSJ tori. Since every torus separates
+in $S^3$, the graph of pieces is a tree. Root it at the piece
+meeting $T$ and add an outer leaf for $T$. By the JSJ description
+of knot exteriors \cite[Theorem~4.18]{Budney}, each piece is
+hyperbolic, a torus knot exterior, a cable space, or a composing
+space $S^1\times F$ with $F$ a disk with $r\ge2$ holes.
+A composing space has $r$ children. The root is not composing
+since $K$ is prime. Cable spaces have one child and torus knot
+exteriors have none.
+
+Write $\TT$ for the tree in the universal cover, with one outer leaf
+for each plane over $T$. For a lift $v$ of a piece $V$, its
+\emph{directions} are the incident planes. Each outer leaf determines
+the first direction from $v$ towards that leaf. A lifted disk of
+$Y$ with three sides off $T$ gives three outer leaves, one per
+torus side. Say the triangle is \emph{centered at $v$} if their
+directions at $v$ are distinct. Then $v$ is the median of the
+three leaves, where their three connecting paths meet. Its three
+arcs are nonperipheral. We will need more than the existence of
+such triangles. A particular signed sum on them must fail to be
+the coboundary of any finitely supported edge assignment.
+
+\subsection{A relative class carried by one piece}
+Write $A_v$ for the stabilizer of $v$, identified with $\pi_1 V$,
+and $\mathcal D$ for the directions there. An alternating function
+$f$ on triples from $\mathcal D$ is a cocycle if its alternating
+sum on every quadruple is zero. We use functions invariant under
+$A_v$. Label vertices of a lifted triangulation of $V$ on its
+boundary by their planes and label other vertices equivariantly
+by arbitrary directions. Evaluating $f$ on oriented triangles gives
+a relative cocycle on $(V,\partial V)$. Changing the interior
+labels does not change its class, by evaluating on the triangular
+sides of a triangulated prism between the two labelings.
+
+\begin{lemma}\label{lem:piece}
+Each $V$ has such a real cocycle giving a nonzero class in
+$H^2(V,\partial V;\RR)$. On a composing piece we can take cyclic
+order on the ideal boundary of the lifted base. Its value on the
+oriented section $F$ is $2r-2$.
+\end{lemma}
+\begin{proof}
+For Seifert pieces the bases are orientable with negative orbifold
+Euler characteristic. Replace boundary circles by cusps and use
+a complete finite-area hyperbolic metric on the base. Directions
+identify with the lifts of cusps, equivalently their ideal points,
+since boundary groups are full preimages of cusp stabilizers.
+Use $+1$ in positive cyclic order, $-1$ in the reverse order and
+zero at repetitions. This is a cocycle by inspecting four ordered
+points. Take a finite torsion-free surface cover of the base.
+For instance its orbifold group is a free product of cyclic groups
+and a free group, and the kernel of the map to the product of
+the finite factors is torsion free by the normal form. Over the
+compact truncated surface $F'$ the circle bundle has a section
+since $H^2(F';\ZZ)=0$. Push this section down as a relative cycle.
+An oriented ideal triangulation of $F'$ has $-2\chi(F')$ triangles,
+each contributing one. Truncating the corners gives the same
+evaluation since each cut-off side has a single label. This proves
+nonvanishing, and taking $F'=F$ gives the indicated value.
+
+For a hyperbolic piece choose $\chi\in H^1(\partial V;\RR)$
+outside the image of restriction. The image is isotropic for
+the nondegenerate boundary pairing, since cup products from $V$
+evaluate to zero on its whole boundary. On one plane per orbit
+choose a real height whose increments under the stabilizer give
+$\chi$ there. A linear function in horospherical coordinates
+suffices. Transfer it to each other plane by one choice of deck
+map, writing $u$ for all these heights. Then
+$c(g,D)=u(gx)-u(x)$ is constant for $x$ in plane $D$.
+
+The stabilizer of an unordered pair of different planes is
+trivial. The two parabolic fixed points have disjoint nonidentity
+stabilizers, and an interchange squares to a common stabilizer
+in a torsion-free group. Choose one value per orbit of pairs
+with one ordering and extend to an alternating real function by
+\[
+             q(gD,gE)=q(D,E)+c(g,D)-c(g,E).
+\]
+The increment identity for $c$ makes this consistent. Thus
+$f=\delta q$, the sum of $q$ around a triangle, is invariant.
+Represent each lifted interior vertex equivariantly by a point on
+its labeling plane. On a pair of representative points $x,y$,
+including actual boundary vertices, the cochain
+\[
+                   u(y)-u(x)+q(D_x,D_y)
+\]
+is invariant and restricts on the boundary to a representative
+of $\chi$. Its coboundary is $f$. Hence the relative class is the
+nonzero connecting image of $\chi$.
+\end{proof}
+
+\subsection{Why the diagram must see this class}
+The class could be lost if we simply add its contributions in the
+original exterior. For example, a companion can have winding number
+zero. Instead we keep one lift of the piece and work in a cover
+where its first homology survives.
+
+\begin{lemma}\label{lem:visible}
+In $M=\widetilde X/A_v$, let $Y_v$ be the full preimage of $Y$.
+Assign to each oriented disk of $Y_v$ the value of $f$ on the
+successive directions of its three outer leaves at $v$, using zero
+on bigons and monogons. This is a finite-support relative
+two-cochain which is not a coboundary of any finite-support
+relative one-cochain, relative to $\partial M$. In particular
+there is a diagram triangle centered at $v$.
+\end{lemma}
+\begin{proof}
+Use a common triangulation of $X$ compatible with $Y$ and the
+cutting tori. For example one can take the finite diagram and
+its displayed patches piecewise semialgebraic, triangulate, and
+use PL representatives of the tori after subdivision. In $M$ the
+piece at $v$ is a compact copy of $V$ whose inclusion induces an
+isomorphism on fundamental groups. Extending the relative class of
+Lemma~\ref{lem:piece} by zero gives a nonzero class in
+$H^2_c(M,\partial M;\RR)$. Indeed under Poincar\'e--Lefschetz
+duality this operation is the isomorphism $H_1(V;\RR)\to H_1(M;\RR)$.
+Restriction to $(Y_v,\partial M)$ remains injective in degree two
+since every component of $M\setminus Y_v$ has zero first homology.
+
+Here are chain details for these two uses of duality. For a
+subcomplex $A\supseteq\partial M$, finite-support cochains relative
+to $A$ give finite chains of complementary dimension on barycentric
+dual blocks of simplices outside $A$. The oriented facets give the
+coboundary incidence numbers up to the usual dimension sign.
+The union of these blocks retracts the complement, by deleting
+the barycentric coordinates in $A$ and renormalizing the others.
+The blocks for the interior simplices of $V$ are unchanged by
+extension. Taking $A=Y_v$ gives $H^2_c(M,Y_v;\RR)=0$, so the
+exact sequence of the triple gives the claimed injection.
+
+We explain why the disk formula represents this restriction.
+In $\widetilde X$ label vertices on cutting planes or exterior
+planes by those planes, and all other vertices equivariantly by a
+plane incident to their own piece. Project a plane to the direction
+at $v$ leading to it, taking an incident plane to itself. Evaluating
+$f$ gives the extension by zero because outside the piece at $v$
+all vertices of a simplex project to the same direction.
+On each subdivided off-torus edge of $Y$, give all interior
+vertices the plane of its chosen initial endpoint, equivariantly
+upstairs, and project again. This changes the restricted cochain
+by a prism coboundary.
+
+Finiteness of support matters here. For each of the finitely many
+simplex or prism types modulo $G$, connect its old and new plane
+labels in $\TT$ by their finite hull, viewing planes as edge
+midpoints. A nonzero triple requires $v$ in the translated hull.
+For a given vertex of the hull, all translations taking it to $v$
+are in one left $A_v$-orbit. Thus both the comparison cochain
+and the restricted cocycle have finite support modulo $A_v$.
+
+On an individual characteristic disk fix any direction $o$.
+The function $f(o,\cdot,\cdot)$ has coboundary $f$ on triples.
+Summing over the subdivision therefore leaves only the boundary.
+Each torus side has constant label and each off-torus side has
+at most one transition, giving exactly the stated disk value,
+with repeated incidences counted separately. If these values were
+the coboundary of a finite-support edge assignment, put each
+assigned value on one subedge and subtract that coboundary. The
+remaining simplicial cochain sums to zero on each disk and thus
+is exact relative to its boundary by $H^2(D^2,S^1;\RR)=\RR$.
+These last primitives are needed on only finitely many disks and
+vanish on their boundaries. This contradicts injectivity.
+\end{proof}
+
+\subsection{Reading a location from three tethers}
+An oriented tether specifies the geodesic in $\TT$ joining its
+endpoint planes, up to common deck translation. Changing its
+homotopy with ends free on $T$ leaves this description unchanged.
+A pair map can be isotoped to respect the JSJ splitting by
+uniqueness, and it transports the paths. The arcs may move during
+this isotopy, but their free-end homotopy classes are preserved
+during the adjustment.
+
+For a centered triangle let $d_{ij}$ be the distance between
+leaves $i$ and $j$. On the directed first side, from $1$ to $2$,
+the median is at distance
+\begin{equation}\label{eq:median}
+                       (d_{12}+d_{13}-d_{23})/2
+\end{equation}
+from the start. Thus the ordered, cyclically directed triple of
+arcs specifies the piece in the finite tree, up to the action of
+the pair map. It also specifies the entering and leaving directions
+on that side up to deck translation. No common positioning of the
+three lifted sides needs to be recovered. In particular the number
+of depths occupied by pieces is at most $b_3$.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[line cap=round,line join=round,
+  pathline/.style={line width=1.05pt,navy},
+  piece/.style={draw=navy,fill=white,circle,inner sep=2.1pt,thick},
+  leaf/.style={fill=teal,circle,inner sep=2.2pt}]
+\begin{scope}[xshift=-3.65cm]
+\coordinate (m) at (0,0);
+\draw[pathline] (-2,0) node[leaf,label=left:$1$]{} -- (m)
+   -- (1.9,0) node[leaf,label=right:$2$]{};
+\draw[pathline] (m)--(1,1.45) node[leaf,label=above:$3$]{};
+\draw[ochre,-{Stealth},line width=1.25pt] (-1.85,-.19)--(-.12,-.19);
+\draw[ochre,-{Stealth},line width=1.25pt] (.12,-.19)--(1.78,-.19);
+\node[piece,label={[yshift=-3pt]below:$v$}] at (m){};
+\node[grayblue,font=\small] at (0,-1.05) {A median in the lifted tree};
+\end{scope}
+\begin{scope}[xshift=3.6cm]
+\draw[pathline] (-2,0) node[leaf,label=left:$0$]{}--(0,0)--(2,0)
+    node[piece,label=right:$j$]{};
+\draw[pathline] (0,0)--(0,1.52) node[piece,label=above:$i$]{};
+\draw[teal,line width=1.3pt,-{Stealth}] (-1.83,.12)--(-.13,.12)--(-.13,1.34);
+\draw[ochre,line width=1.3pt,-{Stealth}] (.13,1.34)--(.13,.12)--(1.83,.12);
+\node[piece,label=below:$V$] at (0,0){};
+\node[grayblue,font=\small] at (0,-1.05) {Two visits in the quotient};
+\end{scope}
+\end{tikzpicture}
+\caption{At left, the three distances locate a turn at $v$.
+At right, a path takes the turns $0\to i$ and $i\to j$ at lifts
+of $V$. In the quotient the excursion through $i$ returns through
+$i$, so the two changes of potential at $i$ cancel.}
+\label{fig:turn}
+\end{figure}
+
+\topic{The action on a torus.}
+A pair symmetry fixing a cutting torus setwise preserves its two
+sides, since one contains the knot. Its action on torus homology
+is $I$ or $-I$. Indeed the two kernels of inclusion into the sides
+give complementary lines by Mayer--Vietoris in $S^3$. Each side
+has Euler characteristic zero and positive first Betti number,
+so both lines have rank one. Their primitive generators are fixed
+up to sign, and the signs agree by orientation. On $T$ the action
+is the identity.
+
+\topic{Hyperbolic branching.}
+Fix a directed side from a triangle centered at a hyperbolic piece
+$V$. To this same arc append the three sides of a centered triangle
+at each child in turn. If two resulting lists agree up to symmetry,
+the children correspond. After a deck correction the lifted first
+path is fixed pointwise, so a lift of $V$ and two of its incident
+planes are fixed. By Mostow--Prasad rigidity \cite{Prasad}, choose
+a lifted isometry realizing the actual vertex group automorphism,
+absorbing any inner discrepancy by a deck map. Its permutation of
+parabolic points agrees with the plane permutation since their
+stabilizers specify them. Put the two fixed points at $0,\infty$.
+On the translation lattice at infinity the action is $\pm I$ by
+the torus observation. This fixes the linear action on a real basis
+and the other fixed point removes any translation. Only the two
+maps $z\mapsto\pm z$ remain. Each determines the permutation of
+cusps. Hence if $t_V$ different four-entry list types occur, $V$
+has at most $2t_V$ children.
+
+\section{Branching in a composing space}\label{sec:branch}
+The base of a composing piece $V$ is a disk $F$ with $r$ holes.
+Permuting its holes allows far more symmetries than the preceding
+argument did. We measure $r$ by the value $L=2r-2$ of cyclic order
+on $F$. The key is to keep track of the change of an edge value
+when the boundary circles are permuted.
+
+\subsection{An edge value modulo the surface evaluation}
+Let $f$ be cyclic order as in Lemma~\ref{lem:piece}. Label the
+parent boundary of $V$ by $0$ and the children by $1,\ldots,r$.
+For a direction $d$ at $v$, write $[d]$ for its boundary label.
+There exists an $A_v$-invariant alternating function
+\[
+ q:\mathcal D^2\longrightarrow\RR/L\ZZ,\qquad
+                             \delta q=f\pmod L .
+\]
+Here is a construction. Triangulate the punctured sphere by $L$
+positive ideal triangles, starting with two on the three-punctured
+sphere and subdividing a triangle for each new puncture. Use
+geodesic representatives. Assign alternating values to oriented
+edges so that the sum around each triangle is one modulo $L$.
+Set the values off a dual spanning tree to zero and solve for
+the tree edges from the leaves inward. The last equation follows
+since the sum of all right sides is zero modulo $L$.
+
+Lift to the disk. Subtract $f(o,\cdot,\cdot)$ on edges for a
+fixed ideal vertex $o$. Every closed finite edge walk now has sum
+zero. It splits into backtracks and simple ideal polygons, each
+tiled by finitely many triangles since the polygon has finite area
+and each triangle has area $\pi$. The edge graph is connected,
+so integrate the differences to a vertex potential. Its differences
+on all pairs, plus $f(o,\cdot,\cdot)$, give the required extension.
+This extension is unique for the prescribed edges. Two extensions
+differ by a vertex coboundary which vanishes along a connected
+graph. Invariance follows by uniqueness.
+
+Two invariant primitives on all pairs differ by
+$\psi([e])-\psi([d])$ on $(d,e)$. Indeed their difference is first
+a vertex coboundary on the full simplex of directions. Each deck
+map changes the potential by a constant, giving a character of
+$A_v$ which vanishes on every direction stabilizer. These subgroups
+generate $A_v$, since they contain the fiber and project onto the
+boundary subgroups of a planar surface. The character vanishes.
+
+Transfer $q$ to all lifts of $V$ by deck maps. A symmetry preserving
+$V$ acts on cyclic order by a sign $\epsilon$, since it induces a
+base homeomorphism up to isotopy \cite{JWW}. Equivalently the
+lifted map on the punctured base preserves or reverses the circular
+order of the ends of lifted ideal arcs. Applying the preceding
+uniqueness up to potentials to the transported primitive gives
+\begin{equation}\label{eq:change}
+             q(\phi d,\phi e)=\epsilon q(d,e)+\psi([e])-\psi([d]).
+\end{equation}
+The same function $\psi$ works at all lifts by equivariance.
+
+\subsection{Two references for a turn}
+A turn at $v$ is the ordered pair of directions in which a directed
+path enters and leaves $v$. Call it active if it occurs at the
+median on a side of a triangle centered there, allowing both
+orientations. For each boundary label $i$ used by these turns
+choose a directed reference tether whose path exits some lift of
+$V$ through label $i$. A side of the triangle supplies one.
+Starting at the initial outer leaf of that reference, stop at
+the \emph{first} exit from a lift of $V$ with label $i$. Let $p_i$
+be the sum of $q$ on all turns over $V$ up to and including this
+exit. The sum is independent of the lift of the path.
+
+The first visit enters through $0$. Every intervening excursion
+returns through its exit label since the quotient is a tree
+(Figure~\ref{fig:turn}). Under transport of this particular
+reference, \eqref{eq:change} gives the new prefix sum
+$\epsilon p_i+\psi(i)-\psi(0)$. Put $p_i=0$ at unused labels and set
+\[
+                      q'(d,e)=q(d,e)+p_{[d]}-p_{[e]} .
+\]
+The coboundary is unchanged. Encode an active turn by the three
+directed sides with its side first, followed by the two chosen
+references for its entering and leaving labels. An equivalence of
+such five-entry lists transports the median and those labels by
+\eqref{eq:median}. On each reference it therefore takes the first
+specified exit to the first specified exit in the target list.
+The two prefix corrections cancel the potential in
+\eqref{eq:change}. Thus the two $q'$-values agree up to sign.
+This uses only the two chosen references in the list. There is
+no assumption that all the choices are equivariant.
+
+\subsection{Four entries suffice}
+The preceding five entries compare a whole value at once. We
+can compare its two terms separately. For the chosen side let
+$u_-$ be the sum of $q$ over visits to lifts of $V$ strictly before
+the distinguished turn $(d,e)$, and $u_+=u_-+q(d,e)$. With
+$i=[d]$, $j=[e]$ we have
+\begin{equation}\label{eq:diff}
+                 q'(d,e)=(p_i-u_-)-(p_j-u_+).
+\end{equation}
+The first difference is specified up to sign by the central triple
+and the single reference for $i$. Indeed $u_-$ changes by the same
+sign and potential correction as $p_i$, since the preceding visit
+ends with label $i$. With no preceding visit $i=0$ and the
+correction is zero. The second difference is likewise specified
+using only the reference for $j$. Keep the two kinds of difference
+separate. Write $s_V$ for the total number of their nonzero
+residues up to sign and choose real representatives
+$y_1,\ldots,y_{s_V}$.
+
+For each $A_v$-orbit of unordered active pairs choose one occurrence
+with an orientation and represent \eqref{eq:diff} by a signed
+sum of at most two columns, omitting zeros. Transport this same
+formal sum by $A_v$ and negate it for the reverse orientation.
+This rule applies even to residues of order two. No element of
+$A_v$ interchanges two directions, since its image in the
+torsion-free surface group would square to an element fixing two
+different cusps and hence be trivial. Thus these signed sums are
+invariant and alternating, and represent $q'$ on all active pairs
+even when the actual occurrences used different prefixes.
+
+Write one row per centered triangle of $Y_v$ from
+Lemma~\ref{lem:visible}. There are finitely many since $f$ is
+$\pm1$ on each. Summing the signed columns around their boundaries
+gives
+\begin{equation}\label{eq:matrix}
+         Ay+Lw=u,\qquad w\text{ integral},\qquad
+         u_i=\pm1,\qquad \|A_{i,*}\|_1\le6,
+\end{equation}
+where $A$ is integral and $u$ records cyclic order.
+If $w$ were in the real column space, we could solve $Az=u$.
+Use these signed $z$-values on active pairs and zero on all other
+pairs. This gives an alternating function on pairs of directions.
+Evaluate it on the endpoint directions of lifted off-torus edges.
+It has finite support on $Y_v$ since the path between any two
+different projected directions passes through $v$, and the finite
+hull argument of Lemma~\ref{lem:visible} applies. Its coboundary
+is $u$ on centered triangles and zero on the other disks by
+alternation. This contradicts that lemma.
+
+Take $k$ independent columns spanning the column space of $A$.
+Append $w$ and choose a nonsingular minor of size $k+1$. Replacing
+its last column by $u$ multiplies its determinant by $L$ by
+\eqref{eq:matrix}. The original determinant is a nonzero integer.
+Expansion down the new column and Hadamard's inequality on the
+remaining rows give
+\begin{equation}\label{eq:children}
+                   2r-2=L\le(k+1)6^k\le(s_V+1)6^{s_V}.
+\end{equation}
+
+\begin{proposition}\label{prop:size}
+For an absolute constant $a>0$ the number $J$ of pieces satisfies
+$J\le\exp(a(1+D_4))$.
+\end{proposition}
+\begin{proof}
+Choose at each occupied depth one vertex with the largest number
+of children. At a chosen composing piece each nonzero difference
+up to sign requires a distinct four-entry type within its kind.
+Such a type knows the depth from the first triple. Thus the sum
+of $s_V$ over the chosen composing vertices is at most $2b_4$. At a chosen
+hyperbolic vertex each of its $t_V$ types knows the child depth
+from the last triple. Hence their sum is at most $b_4$. Put these
+parameters equal to zero where inapplicable. The maximum number
+of children at a depth, increased to one if zero, is at most
+$\exp(O(1+s_V+t_V))$ by \eqref{eq:children} and the hyperbolic
+bound. The product of these maxima bounds the number of vertices
+at any depth. There are at most $b_3$ depths, so
+$J\le b_3\exp(O(b_3+3b_4))$. Apply \eqref{eq:lists}.
+\end{proof}
+\section{From marked arcs to a finite alphabet}\label{sec:present}
+
+Suppose that two diagram tethers are equivalent. The symmetry taking
+one to the other can move the paths used to read the presentation of
+$G$. In particular the two tethers can have different labels in
+$H\backslash G/H$. We shall mark a few more tethers, the \emph{anchors},
+and compare the two tethers with all the anchors held in place.
+
+\subsection{Choosing the anchors}
+
+Write $L_0$ for the leaf of the lifted tree $\TT$ stabilized by $P$.
+To a directed letter $x$ associate the segment
+\[
+                         [L_0,xL_0].
+\]
+Changing $x$ to $pxq$ with $p,q\in P$ translates the segment by $p$.
+Thus its walk in the quotient tree is independent even of the choice
+of cut on the knot.
+
+These walks cover every JSJ edge. Indeed, by generation of $G$ by
+$P$ and the diagram letters, we can get from $L_0$ to any translate
+of $L_0$ by concatenating translates of the segments and their
+reverses. For any lift of a JSJ edge, take its endpoint on the side
+away from $L_0$. The stabilizer of this vertex contains an element
+moving the edge, since the piece group is nonabelian and the edge
+group is abelian. This element takes $L_0$ to the opposite side of
+the edge. One of the segments in the concatenation must cross it.
+
+For each JSJ edge choose a tether whose walk crosses it, using
+a tether only once if it serves several edges. Each chosen tether is
+nonperipheral, since a peripheral letter gives a constant segment.
+For a single piece take any nonperipheral letter, which exists since
+$P$ alone cannot generate $G$. Thus we have
+\[
+                       1\le s\le\max(1,J-1)
+\]
+distinct anchors. Order and direct them, and put the cut at the
+initial foot of the first.
+
+Each time one of their segments passes through a lifted piece it
+makes a \emph{turn}, an ordered pair of distinct incident edges.
+The two edges can lie over the same boundary torus. On the boundary
+components of each piece downstairs draw a graph joining the two
+components of every turn in this piece. This graph is connected.
+Indeed, to reach any child edge, follow an anchor walk from the
+extra leaf until it first takes that edge. On the first visit to the
+piece it enters by the parent edge, with $T$ playing this role at
+the root. Each intervening excursion out of the piece returns by
+the very edge it took out, since the quotient is a tree. The turns
+therefore join the parent boundary to the prescribed child.
+
+\subsection{Turns in a composing space}
+
+The base of a composing space is a disk with $m\ge2$ holes. A
+symmetry can braid the holes while preserving every boundary
+component. To control this motion we use the paths between boundary
+circles given by the turns. The ends of each path are free to move
+on their respective circles. We retain the direction of each path.
+
+\begin{lemma}\label{lem:turns}
+An orientation-preserving homeomorphism of this base preserving
+each boundary component induces the trivial outer automorphism of
+its fundamental group if it preserves a family of relative path
+classes individually and their graph on the boundaries is connected.
+\end{lemma}
+
+\begin{proof}
+Choose paths to the boundary circles and directions giving free
+generators $x_1,\ldots,x_m$ with outer boundary $x_0=x_1\cdots x_m$.
+Put $X_i=\langle x_i\rangle$. A path from circle $i$ to circle $j$
+has class $X_i h X_j$ in the free group $F$, since the two endpoint
+motions contribute exactly the two boundary factors. Choose a
+representative $f$ of the induced outer automorphism fixing $x_0$, and
+write
+\[
+                  f(x_i)=w_i x_i w_i^{-1},\qquad w_0=1 .
+\]
+The $w_i$ describe the changes of paths to the boundary circles,
+up to right multiplication by $X_i$. Thus a fixed path class gives
+\begin{equation}\label{eq:turn}
+                  f(h)=w_i x_i^r h x_j^t w_j^{-1}
+                  \qquad(r,t\in\ZZ).
+\end{equation}
+Indeed the class read with the original paths is
+$X_i w_i^{-1} f(h) w_j X_j$.
+
+In $F_{\rm ab}$ put $e_i=[x_i]$, $c_i=[w_i]$, so that
+$e_0=\sum_{i=1}^m e_i$. As $f$ acts trivially here,
+\eqref{eq:turn} gives
+\[
+                     c_i-c_j\in\ZZ e_i+\ZZ e_j .
+\]
+There is also a symmetry between the coordinates of the $c_i$,
+\[
+                    c_i(j)=c_j(i)\qquad(1\le i<j\le m).
+\]
+In fact, reduce $f(x_0)=x_0$ modulo third commutators. The
+commutators are now central, giving $\prod_i[w_i,x_i]=1$.
+Map $x_i,x_j$ to $I+E_{12},I+E_{23}$ in the upper unitriangular
+integer matrices of size three, killing the other generators.
+The top right entry gives the claimed symmetry.
+
+Root a spanning tree of the graph at $0$. Along the path to $j$
+the differences above express $c_j$ modulo $\ZZ e_j$ as a multiple
+of $e_0$ plus a combination of the $e_i$ for strict nonroot
+ancestors $i$ of $j$. The coefficient of $e_0$ can be taken constant
+on each branch out of $0$, as only the first edge introduces it.
+Comparing coordinates across any two branches shows that this
+coefficient has a common value $a$. Conjugate $f$ by $x_0^{-a}$,
+retaining $w_0=1$. Only the ancestor coordinates can now occur
+off the diagonal. If $i$ is a strict nonroot ancestor of $j$, then
+$c_j(i)=c_i(j)=0$ as well. Adjust the $w_i$ on the right by powers
+of $x_i$ so that all $c_i$ vanish.
+
+For each tree edge, $e_i,e_j$ are independent, even at $0$ since
+$m\ge2$. Thus $r=t=0$ in \eqref{eq:turn} with these new choices.
+Multiplying the representatives $h$ along the tree path from $0$
+to $j$, taking inverses when needed, gives an element $h_j$ with
+\[
+                          f(h_j)=h_j w_j^{-1}.
+\]
+If all $w_i$ belong to the $k$th lower central subgroup of $F$,
+the generator formulas give the identity modulo the next subgroup.
+The equations for $h_j$ then put all $w_j$ in that next subgroup.
+Induction and residual nilpotence give $w_j=1$ for every $j$.
+
+To recall the last fact, expand $x_i$ as $1+Z_i$ in noncommuting
+formal power series. A commutator of elements equal to $1$ below
+degrees $a,b$ equals $1$ below degree $a+b$, by comparing the two
+products. Hence the intersection of the lower central subgroups
+expands to $1$. For a nonempty reduced syllable word
+$x_{i_1}^{a_1}\cdots x_{i_l}^{a_l}$ the coefficient of
+$Z_{i_1}\cdots Z_{i_l}$ is $\prod_j a_j\ne0$. Consecutive indices
+differ, so every syllable must contribute one letter. This proves
+faithfulness and finishes the proof.
+\end{proof}
+
+\subsection{Fixing the labels}
+
+\begin{lemma}\label{lem:anchorlabels}
+With the cut and the $s$ anchors chosen above, the number of
+different labels $Hx_eH$ among the generators of the diagram is at
+most
+\[
+         3+s+J!\,2^{J-1}\,2^{s+1}(s+1)!\,D_{s+1}.
+\]
+\end{lemma}
+
+\begin{proof}
+Restrict first to the subgroup of symmetries fixing the tree of
+pieces and acting with positive sign on every cutting torus. Its
+index is at most $J!\,2^{J-1}$. These data are independent of
+the isotopy used to straighten the splitting. Each rank-two cutting
+group fixes just its edge in $\TT$, since different incident edge
+groups intersect in rank at most one as detailed below. Hence the
+edge group is its own normalizer, and changing a lift leaves its
+homology action unchanged. Consider a symmetry in the restricted
+subgroup preserving the ordered directed anchors. The cut gives a based automorphism $\alpha$ of
+$G$ fixing $P$ pointwise and preserving every anchor label. Use
+the induced $\alpha$-equivariant map of $\TT$ fixing $L_0$, after
+arranging preservation of the JSJ family by isotopy
+\cite[Theorem~1.9]{Hatcher}. Following the basepoint during the
+isotopy retains the based action. A fixed edge has its stabilizer
+fixed pointwise, by the sign condition and abelianity of the torus
+group.
+
+\topic{Two incident lifts.}
+Suppose a lifted piece has two distinct fixed incident edges.
+At a hyperbolic piece the action on its stabilizer is the identity.
+Indeed Mostow--Prasad rigidity \cite{Prasad} realizes
+the actual automorphism by an isometry upstairs, absorbing inner
+automorphisms by deck transformations. The two cusp points are
+distinct. An isometry centralizing the two independent parabolic
+translations at the first point acts by a translation there, and
+fixing the second point makes it the identity.
+
+At a Seifert piece the quotient by the central regular fiber is
+the base orbifold group. Distinct incident lifts give distinct
+cusps of the universal cover of the base, since the fiber belongs
+to every boundary group. In the finite-area hyperbolic metric on
+the base interior the cusp groups are full point stabilizers with
+pairwise trivial intersections. Thus upstairs two boundary groups
+intersect precisely in the fiber. In either geometry the boundary
+groups are self-normalizing, since a normalizer must preserve the
+corresponding cusp point.
+
+The map on a Seifert piece is isotopic to a fiber-preserving map
+by \cite[Theorem~3.1 and the paragraph following it]{JWW}, as
+in \I. The boundary is nonempty and the base has negative orbifold
+Euler characteristic, excluding the exceptions. The map preserves the fiber
+direction by the boundary signs, hence also the base orientation.
+For a cable space or torus knot exterior the base action is inner.
+Replacing boundary circles by punctures gives a sphere with three
+distinguished points, counting the cone points. Each is fixed, as
+the two cone orders in the torus knot case are distinct. The map is
+isotopic to the identity on the marked sphere, which gives the same
+outer action after imposing the cone relations.
+
+For a composing space we obtain the same conclusion once all the
+anchor segments are fixed pointwise. Each fixed turn gives a fixed
+relative path class on the base. Indeed an ordered pair of incident
+lifts up to simultaneous deck translation records a path between
+the two boundary tori up to motion of its ends. Projecting to the
+base removes the fiber, already in both boundary groups. Turns at
+different lifts of the piece can be read together since changing
+the model lift changes the automorphism only by an inner one. The
+connected graph above now permits application of Lemma~\ref{lem:turns}.
+
+Whenever the base action is inner, its conjugating element preserves
+both fixed cusps and so is trivial. The remaining automorphism of the
+piece group multiplies elements by fiber powers. Their exponents give
+a homomorphism to $\ZZ$ factoring through the base, since the central
+fiber is fixed. On each boundary, an element projecting to a cusp
+generator goes to a conjugate of itself by the positive sign condition.
+The conjugator projects to an element centralizing that generator,
+hence lies in the abelian boundary group upstairs. Thus the exponent
+vanishes on the boundary generators. It vanishes also on the cone
+generators by finite order in the base. These generate the genus-zero
+base group together, so the action on the piece group is trivial.
+
+\topic{Starting at the root.}
+For the first anchor $x$ we know only that
+$\alpha(x)=\mu^a x\mu^b$. Replace $\alpha(g)$ by
+$\mu^{-a}\alpha(g)\mu^a$ for every $g$, a change invisible on
+every $H$-double coset. The new tree
+map fixes $L_0$ and $xL_0$, hence the entire segment between them.
+In particular it fixes two incident edges at the root lift.
+By primeness the root is hyperbolic, a cable space or the entire
+torus knot exterior \cite[Theorem~4.18]{Budney}. The preceding argument
+therefore gives the identity on the root group already. It fixes
+every incident edge there, since each is determined by its stabilizer.
+
+No nonzero power of $\mu$ fixes a second incident edge besides the
+one at $L_0$. In the hyperbolic case the two stabilizers intersect
+trivially. In the Seifert cases their intersection is the fiber
+group and the fiber on $T$ is a parallel of the knot, of nonzero
+longitude degree. Now write the new image of any anchor $y$ as
+$\mu^u y\mu^v$. The second edge of $[L_0,yL_0]$ goes to its
+$\mu^u$-translate, forcing $u=0$. Applying this to $y^{-1}$ gives
+$v=0$. All anchor segments are consequently fixed pointwise.
+The piece arguments now apply at every visited vertex.
+
+\topic{Generating the group.}
+Let $D$ be the connected union of the anchor segments and $B$ the
+subgroup generated by its vertex stabilizers. Every vertex in $BD$
+has stabilizer contained in $B$. Two vertices there over the same
+quotient vertex are $B$-equivalent. Indeed the path between them
+lies in $BD$, since $D$ meets its translate by each generator.
+Its projection is a closed walk in a tree. At a backtrack a member
+of the middle vertex stabilizer carries the outgoing edge to the
+incoming one. Apply it to the rest of the path and cancel the two
+edges. Induction on length proves the equivalence.
+
+By coverage, every incident edge type occurs at some representative
+in $D$. Transport to any equivalent vertex and use transitivity of
+its stabilizer on incident edges of that type. Thus $BD$ contains
+every edge incident to each of its vertices and equals $\TT$.
+All translates of $L_0$ are now $B$-equivalent, and $P\le B$, so
+$B=G$. Our adjusted automorphism is the identity on $B$, proving
+that the original symmetry fixes all $H$-double cosets.
+
+Append one further admissible diagram tether to the anchors,
+directed as in the presentation. There are at most
+$2^{s+1}(s+1)!\,D_{s+1}$ ordered directed types, as the entries
+are distinct. Each type splits into at most $J!\,2^{J-1}$ types
+under the restricted symmetries. Within each resulting type the
+last label is constant by what we just proved. The anchors themselves
+add at most $s$ labels and the excluded tethers at most three
+by \eqref{eq:three}.
+\end{proof}
+
+\subsection{Counting presentations}
+
+\begin{proposition}\label{prop:alphabet}
+For integers $L,M\ge2$, the number of oriented prime knot types
+admitting a diagram as above with $J\le L$ and
+$D_{\max(2,L)}\le M$ is at most
+\[
+             \exp\left(\big(M\exp(O(L\log L))\big)^{O(1)}\right).
+\]
+The constants are absolute.
+\end{proposition}
+
+\begin{proof}
+Impose $\mu^3=1$ and call the resulting group $\Gamma$. Each
+$H$-double coset gives at most nine elements of $\Gamma$. Since
+$s+1\le\max(2,L)$, Lemma~\ref{lem:anchorlabels} bounds the number
+of distinct elements represented by diagram generators, even after
+adjoining $\mu,\lambda$, by
+\[
+                         A=M\exp(O(L\log L)).
+\]
+Keep one diagram generator for each value among the diagram
+letters. We may impose the equalities of the others with these
+representatives as redundant relations and eliminate them. Keep
+$\mu,\lambda$ separately. In each face relation the at most three
+diagram letters now alternate with torus words whose longitude
+exponents have absolute value at most three. Reduce their meridian
+exponents modulo three. All relators, including the peripheral
+commutator and $\mu^3$, have absolutely bounded length. On a
+numbered alphabet of at most $A$ letters there are $A^{O(1)}$
+possible such words. Discarding repeated relations and counting
+all subsets gives at most $\exp(A^{O(1)})$ presentations.
+
+To see how much of $K$ this group remembers, let $\Sigma$ be the
+threefold cyclic cover of $S^3$ branched over $K$. Then
+\[
+                 \Gamma_{\rm ab}=\ZZ/3,\qquad
+                 \Gamma'=\pi_1(\Sigma).
+\]
+Indeed $G_{\rm ab}$ is infinite cyclic generated by the meridian.
+The kernel of reduction modulo three gives the cyclic cover of the
+exterior. Filling its boundary kills the lift of $\mu^3$, whose
+normal closure in the kernel equals its normal closure in $G$
+since $1,\mu,\mu^2$ are coset representatives. Conjugation by
+$\mu$ on this kernel descends to the deck action up to inner
+automorphism.
+
+The closed orientable manifold $\Sigma$ is irreducible by primeness of
+$K$ \cite[proof of Lemma~1(a), p.~4]{BP}. Its fundamental group
+determines its homeomorphism type by \cite[Theorem~2.2(1)]{AFW}
+once we handle lens spaces. Suppose $\Gamma'$ is finite cyclic of
+order $n>1$. On $H_1(\Sigma)=\Gamma'$ the deck generator acts by a unit
+$u$ modulo $n$. It preserves the nonsingular linking pairing by
+orientation preservation. A generator pairs with itself to a
+fraction of denominator $n$ in lowest terms, so $u^2=1$ modulo
+$n$. Also $u^3=1$, whence $u=1$. Thus $\Gamma'$ is central, making
+$\Gamma$ abelian since its quotient by $\Gamma'$ is cyclic. This
+contradicts $n>1$. The trivial fundamental group determines $S^3$
+by the Poincar\'e theorem.
+
+Finally Boileau and Paoluzzi \cite[Theorem~1(ii)]{BP} give at most
+two inequivalent prime knots with a given threefold cyclic branched
+cover. Their equivalence allows any homeomorphism of the sphere.
+Allowing for the orientations of the sphere and of the knot gives
+at most eight of our types per group. This proves the bound.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:finite}]
+The first four bounds give an upper bound $L\ge2$ on $J$ by
+Proposition~\ref{prop:size}. Now $D_L\le\sum_{k=1}^L M_k$ and
+Proposition~\ref{prop:alphabet} applies. A bound $W_z\le A$ gives
+$d_k\le Az^{-k}$ for every $k$. Thus for each $A$ all diagrams
+with that bound represent only finitely many prime types.
+\end{proof}
+
+\section{Counting insertions with a bounded valuation}\label{sec:insert}
+The geometry has given many ways to mark the input. To count
+knot types we must also read the markings from the output.
+A new issue arises when the value at the auxiliary argument is
+already zero in the finite field. It can then be impossible to
+tell a newly inserted tangle from one present in the original
+knot. Its valuation bounds the resulting multiplicity.
+
+\subsection{What we use from the insertion construction}
+For the moment take $t_0=-2$. Choose $m>3$ and the two marked
+two-string balls $H_0,H_1$ of \I, Lemma~7, with extra argument
+$t_*=t_0\bmod m$. Their costs in crossings are at most a constant
+$C$ depending only on the tests and the chosen construction.
+For $S=\varnothing$ we may take $m=11$, $C=18$.
+We recall the precise facts used here, so the role of the older
+proof is explicit.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item The standard two caps in a site give a trivial tangle $I$.
+The replacement has the same pairing, preserves the prescribed
+tests on determinant-one input under the gluing below, and has
+both relative Kauffman bracket coefficients zero at $t_*$.
+Here $A^{-4}=t_*$ in a field extension of $\F_m$,
+$d=-A^2-A^{-2}$, and $d^2\notin\{0,1\}$.
+\item The two double covers have infinite cyclic first homology.
+In either cover the kernel on the boundary specifies the meridian
+of the solid torus over $I$. The covers are Seifert fibered over a
+disk with two cone points. The two marked fiber slopes differ.
+\item The proof of \I, Proposition~8, removes disjoint site balls
+and uses the orbifold with branching index two along the remaining
+strands. It chooses at each boundary the replacement whose fiber
+slope avoids the adjacent Seifert fiber slope, if there is one.
+The resulting knot is nontrivial, prime and of determinant one.
+Every replacement ball is a terminal piece of the minimal toric
+splitting of the output orbifold. It has a single boundary, a
+sphere with four points of order two, called a pillow. This
+splitting is unique up to isotopy of the orbifold. Once the
+inserted pieces have been specified, the output determines the
+input and the whole system of tethers up to one equivalence.
+\end{enumerate}
+
+We justify carefully the scope of (iii). The hypothesis in \I\ that
+the tethers are nonperipheral enters only in proving irreducibility
+after removing the balls. A spherical suborbifold meeting the
+strand set twice bounds a trivial one-string ball in the original
+pair on at least one side by primeness. Each removed site ball
+lies on one side and contains its tether. Admissibility excludes
+any of them from the trivial side. A sphere missing the strands
+has a side disjoint from the knot and hence from all the site
+balls. This proves the same irreducibility for our systems.
+The remaining gluing and minimality arguments in \I, Sections
+6.1--6.3, use neither nonperipherality nor nonvanishing at $t_*$.
+
+In \I, Section~6.4, nonvanishing is used to recognize exactly
+which terminal pieces were inserted. We will supply a list of
+possibilities instead. For each valid choice the recovery argument
+there applies without change. More explicitly, a comparison of
+two outputs taking the chosen pieces to one another preserves
+the kernels on their boundary covers. Hence it identifies the
+meridians of the rational tangles to restore. The boundary map
+of each pillow is isotopic to the quotient of an affine map of
+the covering torus preserving that slope. In meridian-preserving
+coordinates the affine map extends over the solid torus preserving
+its core and commuting with the involution, as in \I, Section~6.4.
+The core descends to the tether. The boundary isotopies can be
+absorbed in disjoint collars. This gives one map of the restored
+pairs preserving the whole system. The exterior strands fix the
+orientation of the restored knot.
+
+\subsection{One factor for every old ball}
+We state the arithmetic in a form also usable at rational $t_0$
+with numerator and denominator prime to $m$. A ball will qualify
+if it has the unoriented string pair of $H_0$ or $H_1$ up to an
+orientation-preserving homeomorphism of balls, forgetting the
+marking on the boundary.
+
+\begin{lemma}\label{lem:power}
+If a knot $K$ contains $r\ge1$ disjoint qualifying balls, then
+$V_K(t_0)\in m^r\ZZ_{(m)}$, where $\ZZ_{(m)}$ allows denominators
+prime to $m$.
+\end{lemma}
+\begin{proof}
+Vanishing of both coefficients of the relative bracket is
+independent of the orientation-preserving marking. Indeed every
+external attachment gives zero for the model. In any other chart,
+the two crossingless closures therefore give zero as well.
+Their pairing matrix has determinant $\pm(d^2-1)$, nonzero in
+the residue field. Framing changes multiply by units.
+
+Let $\alpha$ be the residue-field choice of bracket parameter.
+Lift its monic minimal polynomial to a monic polynomial $F$ over
+$\ZZ/m^r$ of the same degree. In the finite free algebra
+$R=(\ZZ/m^r)[x]/(F)$, reduction modulo $m$ gives $\F_m(\alpha)$.
+Lift $\alpha$ to a unit $A$ satisfying $A^4=t_0^{-1}$ in $R$.
+Indeed a solution modulo $m^j$ can be corrected modulo $m^{j+1}$
+by subtracting $(A^4-t_0^{-1})/(4A^3)$, since the derivative
+is a unit. Start with the class of $x$.
+
+Each of the two coefficients in every ball now belongs to $mR$.
+Expand simultaneously in the two matchings in all $r$ balls.
+Every term of the resulting bracket is in $m^rR=0$.
+One may put the disjoint balls in disjoint diagram disks by an
+ambient isotopy before taking this expansion. The writhe
+normalization is a unit. Since $\ZZ/m^r$ injects into $R$, the
+asserted divisibility follows.
+\end{proof}
+
+For any fixed rational $t_0$ whose numerator and denominator are
+prime to $m$, write $\nu_m(K;t_0)$ for the $m$-adic valuation of
+$V_K(t_0)$, with valuation $+\infty$ at zero. Let $B_N(m,h;t_0)$
+count the types in $\PP(S)$ through $N$ with $\nu_m(K;t_0)<h$.
+At $t_0=-2$ these are our earlier $\nu_m(K)$ and $B_N(m,h)$.
+
+\begin{proposition}[Multiplicity]\label{prop:mult}
+Choose a minimum diagram and its family for each type. Suppose
+the markers of Section~\ref{sec:insert} satisfy (i)--(iii) at
+$t_*=t_0\bmod m$. Then for all integers $k,h\ge1$,
+\begin{equation}\label{eq:mult}
+ \sum_{\substack{K\in\PP(S),\ c(K)\le N\\ \nu_m(K;t_0)<h}} d_k(K)
+         \ \le\ \binom{k+h-1}{h-1}P_{N+Ck}.
+\end{equation}
+\end{proposition}
+\begin{proof}
+Take one system per class and insert the $k$ replacements chosen
+by (iii). The displayed diagram costs at most $c(K)+Ck$, hence
+so does the minimum crossing number of the output. Fix an oriented
+output and one representative of its minimal toric splitting.
+Transport each presentation to it by the uniqueness in (iii).
+
+Of the qualifying terminal pieces in this splitting, $k$ are the
+inserted ones. All other qualifying terminal pieces have disjoint
+interiors from them and from one another. They remain as balls
+in the restored input. If two pieces share a pillow, shrink the
+balls slightly in product collars, leaving their pair types
+unchanged. This also covers a single seam with a ball on either
+side. By Lemma~\ref{lem:power} there are at most $h-1$ other
+qualifying pieces. Thus there are at most $\binom{k+h-1}{k}$
+choices of which pieces to undo. Two presentations assigned
+the same subset give equivalent inputs with equivalent systems by
+the recovery in (iii). Summing over outputs proves the estimate.
+\end{proof}
+
+For $h=1$ the estimate counts an injection. For $h=2$ one old
+ball may look like a new one, so the loss is at most $k+1$.
+There is no need for outputs belonging to different $k$ to be
+distinct in \eqref{eq:mult}.
+
+\subsection{Exponential growth even with one further test}
+\begin{lemma}\label{lem:exp}
+For every fixed list $S'$ of the allowed kind there is a constant
+$\gamma>0$ such that $P_N(S')\ge e^{\gamma N}$ for all large $N$.
+\end{lemma}
+\begin{proof}
+Use the construction of \I, Section~5.5, also for an empty list.
+It chooses a common even twist period $D$, a prime $q\equiv1\bmod D$
+and a further prime $m'$ at which the marker vanishes at $-2$.
+There are arbitrarily large positive solutions $\ell$ of
+\[
+            p=\ell q^2+q+1\equiv0\pmod{\operatorname{lcm}
+                                  (D,\ord_{m'}(2))}.
+\]
+Choose two different solutions with $p_0,p_1>q$. Regard them as
+two colors. For each color there are still two fiber slopes, so
+the avoidance in (iii) can be performed after fixing the colors.
+All four choices preserve the tests $S'$ and vanish at the same
+extra argument. Let $C'$ bound their costs.
+
+Fix a seed in $\PP(S')$ taking the value one at this extra
+argument, supplied by \I, Lemma~9. It has a nonperipheral site by
+\I, Proposition~6. Draw $k$ parallel copies in its narrow strip,
+with their feet consecutive on each of two short strands. Read
+the feet on the first strand in the orientation of the knot and
+use a binary word of length $k$ as the colors in that order.
+All inserted pieces are recognized by zero relative bracket at
+the further argument. Any additional terminal ball with that
+property would occur in the seed and force zero there.
+The color of each piece is intrinsic. The double cover group
+modulo its center is $C_{p_i}*C_q$, a free product of cyclic
+groups, by the fiber calculation of \I, Section~6.3. Its largest
+finite element order is $p_i$ by the free product normal form.
+
+Consequently an output restores the seed and the colored arcs
+simultaneously. Read the cyclic string of colors at the $2k$ feet.
+The original word consists of $k$ consecutive entries starting
+at some foot. Hence any output accounts for at most $2k$ words.
+If the seed has crossing number $c_0$, we have proved
+\[
+                    P_{c_0+C'k}(S')\ge 2^k/(2k).
+\]
+Taking $k=\lfloor(N-c_0)/C'\rfloor$ proves the assertion.
+\end{proof}
+
+In particular, take $S'=S\cup\{t_*\}$, prescribing the value
+one at the very argument where we will test divisibility. Then
+$B_N(m,1)\ge P_N(S')$. This proves the exponential assertion
+of Theorem~\ref{thm:mean} and explains why this counting mechanism
+alone cannot prove finiteness of Jones units. The larger set to
+which it applies already has exponentially many members.
+
+\section{Two ways to count the extra crossings}\label{sec:rate}
+An insertion at $k$ sites can cost $Ck$ crossings. If we can
+spend $s$ extra crossings at budget $N$, we can count systems up
+to size $\lfloor s/C\rfloor$ without going beyond $N+s$. If both
+counts must stop at $N$, we will instead pay attention to how
+quickly the population grows immediately after $N$. One finite
+inequality gives both estimates.
+
+Write $\log_j$ for $j$ successive natural logarithms, used only
+for sufficiently large arguments.
+
+\begin{theorem}[Quantitative bounds]\label{thm:rate}
+Fix $S,t_0,m$ and markers as in Proposition~\ref{prop:mult}.
+The following estimates hold with constants depending only on
+these data and, in the second estimate, on $\delta$.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item For all sufficiently large integers $N,s$, uniformly in
+integers $h\ge1$,
+\begin{equation}\label{eq:shift}
+ \frac{B_N(m,h;t_0)}{P_{N+s}}
+     \ \ll\ \frac{h^4}{\min\{\log s,\log_2 N\}} .
+\end{equation}
+\item For $0<\delta<1/4$ and $h_X=\lfloor(\log_2 X)^\delta\rfloor$,
+\begin{equation}\label{eq:rate}
+        \frac1X\sum_{N\le X}\frac{B_N(m,h_X;t_0)}{P_N}
+                         \ \ll\ \frac1{\log_3 X}.
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+For instance, setting $s=\lceil\log N\rceil$ in
+\eqref{eq:shift} gives an upper bound $O(1/\log\log N)$ for
+fixed $h$. Any $s=g(N)\to\infty$ gives convergence to zero,
+since both entries of the minimum tend to infinity. The
+numerator always stops at $N$.
+
+\subsection{A finite comparison}
+\begin{proof}[Proof of Theorem~\ref{thm:rate}]
+Fix one minimum diagram with its family per knot. For an integer
+$M\ge2$ put
+\[
+      L=\left\lceil\exp(a(1+M))\right\rceil,\qquad
+      E_M=\{K:D_4\le M,\ D_L\le \exp(L^2)\},
+\]
+where we take $a$ from Proposition~\ref{prop:size}, increased if
+necessary so that $L\ge4$. The sets $E_M$ are taken over all
+prime types. Each type in $E_M$ has at most $L$ pieces.
+Proposition~\ref{prop:alphabet}, with second parameter
+$\lceil\exp(L^2)\rceil$, gives an absolute $b>0$ such that
+for all large $M$
+\begin{equation}\label{eq:count}
+        \#E_M\le \exp(\exp(O(L^2)))
+                    \le\exp(\exp(\exp(bM))).
+\end{equation}
+The bound concerns the number of exceptional types. We need no
+information on the largest crossing number they realize.
+
+For $R\ge1$ put $z=(2hR^C)^{-1}$ and use the truncated weight
+\[
+       W_{z,L}(K)=\sum_{k=1}^L z^k d_k(K),\qquad
+       Q_{N,L}(R)=\max_{1\le k\le L}\frac{P_{N+Ck}}{R^{Ck}} .
+\]
+Sum \eqref{eq:mult} with weights $z^k$ over $1\le k\le L$.
+For the inputs counted by $B_N(m,h;t_0)$ this yields
+\begin{align}
+ \sum_K W_{z,L}(K)
+  &\le Q_{N,L}(R)\sum_{k=1}^L
+                    \binom{k+h-1}{h-1}(2h)^{-k}\notag\\
+  &\le Q_{N,L}(R)\big((1-1/(2h))^{-h}-1\big)
+   \le Q_{N,L}(R). \label{eq:weight}
+\end{align}
+The last two steps use the binomial series and
+$(1-1/(2h))^h\ge1/2$ by Bernoulli's inequality.
+
+Every input outside $E_M$ has either $D_4>M$ or $D_L>\exp(L^2)$,
+so its weight is at least
+$\min\{Mz^4,\exp(L^2)z^L\}$. Thus
+\begin{equation}\label{eq:finite}
+ B_N(m,h;t_0)\le \#E_M+
+       \frac{Q_{N,L}(R)}{\min\{Mz^4,\exp(L^2)z^L\}} .
+\end{equation}
+In both applications $z^{-1}\le 2M^{1/4}$.
+Then $L^2-L\log(1/z)\ge L^2/2$ for large $M$, so the minimum
+in \eqref{eq:finite} equals $Mz^4$.
+
+\topic{Pointwise comparison.}
+Choose $c>0$ with $ac<1$ and $bc<1$, and put
+\[
+      Z=\min\{\log s,\log_2 N\},\qquad
+      M=\lfloor cZ\rfloor,\qquad R=1 .
+\]
+The first entry in $Z$ ensures that the insertions fit.
+Indeed $CL\le C(1+e^a s^{ac})\le s$ for all sufficiently
+large $s$. By monotonicity $Q_{N,L}(1)\le P_{N+s}$.
+The second entry controls the exceptional set. By \eqref{eq:count},
+\[
+ \log(1+\#E_M)\le \log 2+\exp((\log N)^{bc})=N^{o(1)}.
+\]
+Since $P_{N+s}\ge P_N\ge e^{\gamma N}$ for large $N$ by
+Lemma~\ref{lem:exp}, the exceptional fraction is at most
+$e^{-\gamma N/2}$. For $1\le h\le M^{1/4}$ use
+\eqref{eq:finite} with $z=1/(2h)$ to obtain
+\[
+    \frac{B_N(m,h;t_0)}{P_{N+s}}
+                  \le e^{-\gamma N/2}+\frac{16h^4}{M}.
+\]
+For larger $h$ the second term alone exceeds one. As $M\ge cZ/2$
+for large $Z$, this proves \eqref{eq:shift} uniformly in $h$.
+
+\topic{Comparison at equal bounds.}
+Take $\beta>0$ with $P_N\le e^{\beta N}$ by the plane tree count
+of \I, Section~2. For $R>e^\beta$ call $N$ regular if $P_N>0$ and
+\[
+                       P_{N+j}\le R^jP_N\qquad(j\ge1).
+\]
+Then $Q_{N,L}(R)\le P_N$. Among $N\le X$ the number of failures
+is at most
+\begin{equation}\label{eq:fail}
+                   O_S(1)+\frac{\beta X}{\log R-\beta}.
+\end{equation}
+Indeed the initial segment with $P_N=0$ is finite by
+Lemma~\ref{lem:exp}. For each remaining failure choose a witnessing
+interval $[N,N+j)$. Its end is at most $X/(1-\beta/\log R)$
+by the exponential bound. Select disjoint intervals greedily,
+taking the leftmost uncovered start each time. Their total length
+covers all failing starts and costs at least $\log R$ per unit
+length in the total increase of $\log P$. This proves
+\eqref{eq:fail}, the finite form of \I, Lemma~3.
+
+Now take $M=\lfloor c\log_2 X\rfloor$ with the same $c$. Then
+\[
+ \log(1+\#E_M)\le\log 2+\exp((\log X)^{bc})=X^{o(1)}.
+\]
+For $N\ge\sqrt X$, Lemma~\ref{lem:exp} therefore gives
+$\#E_M/P_N\le e^{-\gamma\sqrt X/2}$ for all large $X$.
+Take $h=h_X$ and choose $0<\eta<1/4-\delta$ and $R=M^{\eta/C}$.
+Then $z^{-1}=2h_X M^\eta=O(M^{\delta+\eta})\le2M^{1/4}$
+eventually. At regular budgets $N\ge\sqrt X$, \eqref{eq:finite}
+gives
+\[
+  \frac{B_N(m,h_X;t_0)}{P_N}
+       \le e^{-\gamma\sqrt X/2} + O(M^{4(\delta+\eta)-1}).
+\]
+The budgets below $\sqrt X$ contribute $O(X^{-1/2})$ to the
+average. The failures in \eqref{eq:fail} contribute
+$O(1/\log M)$. Since $\log M=\log_3 X+O(1)$ and the exponent
+$4(\delta+\eta)-1$ is negative, this proves \eqref{eq:rate}.
+\end{proof}
+
+\subsection{Where a large share could occur}
+The shift has a useful interpretation at a single crossing bound.
+For every $\varepsilon>0$ there is a fixed integer $s$ such that
+for all sufficiently large $N$,
+\begin{equation}\label{eq:strip}
+        \frac{U_{N-s}}{P_N}\le \varepsilon .
+\end{equation}
+Indeed choose the markers at $-2$ and use
+$U_{N-s}\le B_{N-s}(m,1)$ in \eqref{eq:shift}. First make
+$\log s$ sufficiently large, then take $\log_2(N-s)\ge\log s$.
+If $U_N/P_N\ge2\varepsilon$ at such a budget, at least half of
+the units counted through $N$ have minimum crossing number in
+$(N-s,N]$. The estimate leaves this last interval uncontrolled.
+In particular, it does not give the pointwise limit at equal bounds.
+
+\section{Which rational evaluations?}\label{sec:rational}
+The argument at $-2$ has an arithmetic extension. For example
+we can prescribe tests in $S$ once and ask for divisibility
+simultaneously at $-2$, $3$ and $2/3$, using separate sets of
+primes. The following result concerns each fixed finite collection
+of requirements.
+
+\begin{theorem}\label{thm:rat}
+For every fixed $S$ and every $t_0\in\mathbb Q\setminus\{0,1,-1\}$
+there are infinitely many primes $m>3$ avoiding the numerator and
+denominator of $t_0$ for which both \eqref{eq:shift} and
+\eqref{eq:rate} hold.
+For each such prime the count $B_N(m,1;t_0)$ grows at least
+exponentially. For every $K\in\PP(S)$, $V_K(t_0)\ne0$.
+\end{theorem}
+\begin{proof}
+Write $-t_0=a/b$ in lowest terms with $b>0$. At least one of
+$|a-b|,|a+b|$ exceeds one. Modulo a prime dividing that integer,
+$t_0$ is $1$ or $-1$ and is defined and invertible.
+Since $V_K(1)=1$ and $|V_K(-1)|=1$, the rational value is nonzero.
+
+First suppose $|a|>b$. Let $D$ be the even common twist period
+in \I, Section~5.2, for the old tests. It simultaneously kills
+the powers of the crossing operator and the normalization scalar
+at those tests, with the complex test at $-1$ handled by the
+determinant argument of \I. To avoid any prescribed finite list
+of old primes, take $D'$ a common multiple of $D$ and all their
+multiplicative group orders $m_{\rm old}-1$. Choose a prime
+$q>|a|+b$ with $q\equiv1\bmod D'$. For example enlarge $D'$
+by a multiple until $D'>|a|+b$ and take a prime divisor of
+$\Phi_{D'}(D')$. Such a prime is coprime to $D'$ by the constant
+term. Separability of $X^{D'}-1$ modulo $q$ gives order $D'$
+for $D'$ modulo $q$.
+
+Set
+\[
+ Q=a^2-ab+b^2,\qquad
+ F=Q a^{q-1}-b^{q+1},\qquad
+ G=\frac{F}{a-b}
+     =a^q+b^2\sum_{j=0}^{q-2}a^{q-2-j}b^j .
+\]
+Here $F>0$ since $q$ is odd, $|a|>b$ and $Q>b^2$.
+Fermat's theorem gives $G\equiv a\bmod q$, hence
+$|G|\equiv |a|\bmod q$. In particular $|G|$ is neither zero nor
+one modulo $q$. Every prime divisor of $G$ avoids $abQ$, as is
+seen by reducing $F$. It also avoids $a-b$, since
+$G\equiv q b^q\bmod (a-b)$ and $q>|a-b|$.
+Choose a prime $m\mid G$ with $m\not\equiv1\bmod q$.
+It exists by multiplying the residues of the factors of $|G|$.
+In $\F_m$ the element $y=a/b$ satisfies
+\begin{equation}\label{eq:mod}
+                 y^{-q}=y+y^{-1}-1,\qquad
+                 d^2=2-y-y^{-1}\notin\{0,1\}.
+\end{equation}
+Indeed $F=0$ gives the first equality, and the two excluded
+values would force $a-b=0$ or $Q=0$ in the field. The exclusions
+also rule out $m=2,3$. An old prime would have $y^{-q}=y^{-1}$
+by the choice of $D'$, forcing $y=1$. Thus $m$ is new.
+
+For clarity we verify exactly how this changes \I, Section~5.5.
+Because $q$ is coprime to $D$ and to $\ord_m(y)$ we can take
+$\ell>0$ arbitrarily large with
+\[
+          p=\ell q^2+q+1\equiv0
+                 \pmod{\operatorname{lcm}(D,\ord_m(y))}.
+\]
+In the notation of \I, juxtapose $\rot([p])$ and $\rot([-q])$,
+where $[j]$ is the integer twist tangle and $\rot$ a quarter turn.
+The two vanishing equations of \I, Section~5.3, are $y^p=1$ and
+the first equation of \eqref{eq:mod}. They kill the two bracket
+coordinates of this row at $t_*=t_0\bmod m$. Apply the corrections
+$U_q,U_{-\ell},U_{q^2}$ of \I, each a quarter turn followed by the
+indicated twists, and optionally its extra boundary twist of
+period $D$. These operations preserve zero. For the original tests
+$q\equiv1$, $p\equiv0$, $\ell\equiv-2\bmod D$, exactly as in \I.
+Thus after gluing, the corrected row and the trivial matching give
+the same normalized knot evaluations at the old tests. This uses
+writhe normalization for the reduced curl and the determinant-one
+argument of \I\ for the complex test at $-1$. The slope and
+homology calculations are independent
+of $y$ and give the same two choices of fiber slope. All inputs
+of Section~\ref{sec:insert} hold. We obtain the rate by
+Theorem~\ref{thm:rate}, and exponential growth by adjoining the
+test $t_*$ with value one in Lemma~\ref{lem:exp}.
+
+Finally if $|t_0|<1$, mirror every knot and invert every test
+argument in its own ring. This is a bijection to the new
+population with the same crossing bound and determinant. The
+identity $V_{\overline K}(t)=V_K(t^{-1})$ transfers the result
+at $1/t_0$ to the desired argument.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:mean}]
+Take $t_0=-2$ in Theorem~\ref{thm:rat} and, for the empty list,
+include the pair of eighteen-crossing markers of \I\ at $11$.
+For each fixed $h$, set $s=g(N)$ in \eqref{eq:shift}.
+The minimum in its denominator tends to infinity, giving the
+pointwise claim. Since $h\le h_X$ eventually, \eqref{eq:rate}
+gives the mean estimate at equal crossing bounds by inclusion. For units
+use $U_N\le B_N(m,1)$ in both estimates.
+\end{proof}
+
+The argument gives a limitation as well. Even after adjoining any
+finite selection of these tests with the value one, exponentially
+many prime types remain by Lemma~\ref{lem:exp}. A proof excluding
+all nontrivial Jones units, or even showing there are only finitely
+many prime ones, must exploit information beyond membership in any
+such fixed finite list. Our use of the full polynomial identity
+ends with the implication that every one of those tests is passed.
+
+\begin{thebibliography}{JWW}
+\bibitem[I]{I}
+\emph{Seifert genus and the distribution of prime knots with trivial
+Jones polynomial}. Companion manuscript, 24 pp.,
+distributed with this paper. References to numbered results use
+the version in which the insertion inequality is Theorem~2 and
+the recovery theorem is Proposition~8.
+
+\bibitem[AFW]{AFW}
+M.~Aschenbrenner, S.~Friedl and H.~Wilton,
+\href{https://arxiv.org/pdf/1205.0202}{\emph{3-manifold groups}},
+\arxiv{1205.0202}, Theorem~2.2.
+
+\bibitem[BP]{BP}
+M.~Boileau and L.~Paoluzzi,
+\href{https://arxiv.org/pdf/math/0702783}{On cyclic branched coverings of prime knots},
+\arxiv{math/0702783}, Theorem~1 and Lemma~1.
+
+\bibitem[B]{Budney}
+R.~Budney,
+\href{https://doi.org/10.5169/seals-2238}{JSJ-decompositions of knot and link complements in $S^3$},
+\emph{Enseign. Math.} (2) \textbf{52} (2006), 319--359.
+See also \arxiv{math/0506523}.
+
+\bibitem[C]{Carter}
+J.~S.~Carter,
+\href{https://doi.org/10.3390/sym4010225}{Classical knot theory},
+\emph{Symmetry} \textbf{4} (2012), 225--250.
+
+\bibitem[H]{Hatcher}
+A.~Hatcher,
+\href{https://pi.math.cornell.edu/~hatcher/3M/3M.pdf}{\emph{Notes on Basic 3-Manifold Topology}},
+Chapters 1--3.
+
+\bibitem[JWW]{JWW}
+B.~Jiang, S.~Wang and Y.-Q.~Wu,
+\href{https://doi.org/10.4310/CAG.2001.v9.n4.a6}{Homeomorphisms of $3$-manifolds and the realization of Nielsen number},
+\emph{Comm. Anal. Geom.} \textbf{9} (2001), 825--877.
+
+\bibitem[P]{Prasad}
+G.~Prasad,
+\href{https://doi.org/10.1007/BF01418789}{Strong rigidity of $\mathbb{Q}$-rank $1$ lattices},
+\emph{Invent. Math.} \textbf{21} (1973), 255--286.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,35 @@
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1.35cm,y=.80cm,>=Stealth,
+  every node/.style={font=\small},line cap=round]
+ \fill[pale] (-.46,1.81) rectangle (5.46,3.19);
+ \foreach \i in {0,...,5} {
+   \draw[grayblue,thick] (\i,.42)--(\i,4.58);
+   \node[above,grayblue] at (\i,4.53){\the\numexpr\i+1\relax};
+   \draw[teal,very thick] (\i,2)--(\i,3);
+ }
+ \foreach \j in {1,...,4} {
+   \node[right] at (5.82,\j){row \j};
+   \pgfmathtruncatemacro{\p}{mod(\j+1,2)}
+   \def\clr{ochre}
+   \ifnum\j=2 \def\clr{teal}\fi
+   \ifnum\j=3 \def\clr{teal}\fi
+   \foreach \i in {0,...,5} {\fill[\clr] (\i,\j) circle (1.8pt);}
+   \ifnum\p=0
+      \foreach \i in {0,2,4}{\draw[\clr,very thick] (\i,\j)--++(1,0);}
+   \else
+      \foreach \i in {1,3}{\draw[\clr,very thick] (\i,\j)--++(1,0);}
+      \draw[\clr,very thick] (-.46,\j)--(0,\j) (5,\j)--(5.46,\j);
+   \fi
+ }
+ \draw[grayblue,densely dashed] (-.46,.55)--(-.46,4.45)
+                               (5.46,.55)--(5.46,4.45);
+ \node[grayblue,left] at (-.61,1) {patch};
+ \node[grayblue,left] at (-.61,4) {outside};
+\end{tikzpicture}
+\caption{A collar cut open between columns 6 and 1.
+Identify the dashed lines. From column 1 follow row 3 to
+column 2, descend to row 2 and cross to column 3. Continuing
+gives the green cycle. Rows 1 and 4 protect it from a split.}
+\label{fig:frame}
+\end{figure}

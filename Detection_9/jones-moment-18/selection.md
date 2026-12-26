@@ -1,0 +1,7 @@
+# Round 18 decisions
+
+The [target](target.md) and comparison stay as in [Note 17](../jones-moment-17/target.md). The previous round was progress, with distinct model reviews, the sharp graph-cover result and the necessary norm condition for all cuts. Its directory checksums were rechecked and the Jones revision matches. The count of prime exceptions was not improved.
+
+* [Sections 19 and 20](../jones-moment-17/curvature17.tex) left open whether a norm failure could be forced somewhere in a nonunit. The new input is the stack of two rotated braid pairs with trivial cap, developed independently in the cuts and explorer assignments. This operation preserves the original knot and varies the second coordinate of the Gram calculation. [Note 10](../jones-moment-10/composition.tex) used preservation of the cap under stacking for substitution laws, without the norm conclusion. Develop and verify the joint test. The decision test is a proof for arbitrary marked tangles and an accounting of the remaining obstruction to detection.
+* A new higher-width test and a separate geometric investigation of the hyperbolic pieces are exploratory. Neither can be used as a forcing principle without a proof.
+* The goal was reactivated. Prior progress is baseline. The relevant quantity for a distribution statement here must include its population, in particular distinguishing cuts of one fixed closure from the earlier counting question. A converse alone would characterize units, and would leave the topological problem unsolved.

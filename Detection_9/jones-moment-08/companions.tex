@@ -1,0 +1,1178 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[top=25mm,bottom=24mm,left=25mm,right=25mm,headheight=15pt,headsep=9mm,footskip=12mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,amssymb,mathpazo,microtype,fancyhdr,titlesec,booktabs,xcolor,tikz}
+\usepackage[colorlinks=true]{hyperref}
+\definecolor{ink}{HTML}{152E41}
+\definecolor{sea}{HTML}{056961}
+\definecolor{mist}{HTML}{EBF4F2}
+\definecolor{slate}{HTML}{486276}
+\definecolor{rust}{HTML}{AA4B2D}
+\hypersetup{linkcolor=sea,urlcolor=sea,citecolor=sea,pdftitle={Jones units as companions of prime knots},pdfsubject={An annular pattern of wrapping three and degree one}}
+\newcommand{\tagline}[1]{\textsf{\footnotesize\bfseries\color{sea}#1}}
+\newcommand{\lead}[1]{\par\medskip\noindent\textbf{\color{sea}#1}\enspace}
+\newcommand{\panel}[1]{\par\smallskip\noindent\begingroup\setlength{\fboxsep}{9pt}\colorbox{mist}{\parbox{\dimexpr\linewidth-18pt\relax}{#1}}\endgroup\par\smallskip}
+\newcommand{\UU}{\mathcal U}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\repo}[2]{\href{https://github.com/crypsis3301/Jones-Vassiliev-Polynomial/blob/9886e08473f894aaa4a4941c458e15037a510631/#1}{#2}}
+\newtheoremstyle{main}{7pt}{6pt}{\itshape}{}{\color{sea}\bfseries}{.}{.5em}{}
+\theoremstyle{main}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\titleformat{\section}{\Large\bfseries\color{ink}}{\color{sea}\thesection}{.6em}{}
+\titlespacing*{\section}{0pt}{0pt}{10pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\tagline{JONES POLYNOMIALS}}\fancyhead[R]{\small\sffamily\color{slate}Prime satellite knots}
+\fancyfoot[L]{\footnotesize\sffamily\color{slate}Research draft\quad/\quad 25 December 2026}
+\fancyfoot[R]{\bfseries\color{sea}\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\setlength{\parindent}{1.2em}
+\setlength{\emergencystretch}{1.5em}
+\setlength{\abovedisplayskip}{7pt}
+\setlength{\belowdisplayskip}{7pt}
+\linespread{1.32}
+\setlength{\parskip}{2pt}
+\raggedbottom
+\begin{document}\color{ink}
+\newcommand{\np}{\newpage\section}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\wt}{\operatorname{wr}}
+\newcommand{\Hx}{\mathcal H}
+\newcommand{\RRR}{\mathcal R}
+\newcommand{\A}{\mathcal A}
+\newcommand{\FF}{\mathbb F}
+\newcommand{\arx}[2]{\href{https://arxiv.org/pdf/#1}{#2}}
+\noindent\tagline{RESEARCH NOTE \quad 08 \quad / \quad KNOT DETECTION}
+\par\medskip
+{\LARGE\bfseries Jones units as companions of prime knots\par}
+\smallskip
+{\large\color{slate}An annular knot of wrapping three and degree one\par}
+\bigskip
+
+\noindent
+Suppose a single nontrivial knot $K$ has ordinary Jones polynomial
+one. Its connected powers give infinitely many examples, yet they
+contribute only the original prime factors. Can one force a large
+number of \emph{prime} knot types from this one hypothesis?
+
+We obtain such primes at an explicit Jones polynomial $W\ne1$.
+An operation on arbitrary knots makes the transfer possible. It ties
+three strands around a companion. The topology requires all three,
+while the ordinary bracket of the pattern reduces to a multiple
+of just one core circle.
+
+\panel{\textbf{The construction.} There is a fixed pattern $P$ of
+winding one and wrapping three such that, for every knot $C$ and
+every integer $m$,
+\[
+                  V_{P_m(C)}=W\,V_C .
+\]
+Here $m$ counts meridional twists of the pattern. The output is a
+prime knot whenever $C$ is nontrivial. In that case the
+oriented output determines both $m$ and $C$. The multiplier has span
+$32$ and $W(-1)=293$.}
+
+For a converse we allow an entire finite collection of patterns
+and arbitrary twisting. We specify these patterns geometrically,
+without first computing their Jones invariants. Using $64$
+copies of $K$ as the companion makes a single successful output
+at $W$ enough to recover the identity $V_K=1$.
+
+For $P$ alone an Euler product recovers the number of prime
+units in each genus from counts at $W$ under local finiteness.
+No second unit filling or special tangle in $K$ is required. The resulting primes have determinant $293$ when $V_K=1$.
+
+A second count uses all knots at $W$ under two crossing bounds.
+If $D_N$ counts these knots and $S_N$ the primes among them,
+Theorem~\ref{exponent} proves
+\[
+ \lim_{N\to\infty}\frac{\log(D_N/S_N)}{\log N}
+   =\#\{\text{oriented prime units}\},
+\]
+allowing infinity. We do not determine the value of the limit.
+
+\np{A count at each genus}
+We count oriented knot types in $S^3$, distinguishing reversals
+and mirrors when distinct. Write $U$ for the unknot, $g$ for
+Seifert genus and $c$ for minimum crossing number. A \emph{unit}
+means $V_K(t)=1$, with $V_U=1$. Let $q$ be the number of
+nontrivial oriented prime units, possibly infinite.
+
+A pattern $Q$ is a knot in a standard unknotted solid torus.
+The absolute algebraic and minimum geometric intersection numbers
+with a meridian disk are its winding and wrapping numbers.
+Write $Q_m(C)$ for the satellite obtained by applying $m$ disk
+twists, then inserting the torus with its longitude sent to the
+preferred longitude of $C$.
+
+\lead{The test.}
+Let $\A$ consist of all patterns of winding one and wrapping three
+admitting an annular diagram with at most 60 crossings and a
+radial cut meeting it three times. This is a finite set up to
+isotopy, by cutting open to bounded diagrams in a disk with six
+marked endpoints. We include both choices of pattern orientation.
+The twists $m$ are unrestricted and outside
+this diagram budget. With $W$ given in Section~\ref{value}, count
+the oriented \emph{prime} types $R$ satisfying
+\begin{equation}\label{condition}
+ V_R=W,\qquad R=Q_m(K^{\#64}),\qquad
+ Q\in\A,\quad m\in\ZZ,\quad K\ne U .
+\end{equation}
+Here $K^{\#s}$ is the connected sum of $s$ copies of $K$.
+Each output is counted once, however many presentations it has.
+Let $F_G$ count these types at $g(R)=G$, and $E_N$ through
+$c(R)\le N$.
+
+\begin{theorem}\label{main}
+The possible inputs $K$ in \eqref{condition} are precisely all
+nontrivial units. The following alternatives hold.
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+Prime units & Exact genus $F_G$ & Crossing budget $E_N$\\
+\midrule
+$q=0$ & always zero & always zero\\
+$0<q<\infty$ & $\Theta(G^q)$ & $\Theta(N^{q+1})$\\
+$q=\infty$ & exceeds every power & exceeds every power\\
+\bottomrule
+\end{tabular}
+\end{center}
+The genus column still holds with $c(R)\le15G$ imposed.
+Growth statements hold for every sufficiently large integer
+budget, with a threshold depending on the power in the last row.
+\end{theorem}
+
+\np{What is transferred}
+Let $A_X$ and $B_N$ count \emph{all} nontrivial oriented units
+through genus $X$ and through $N$ crossings respectively. We allow
+infinite genus counts. Theorem~\ref{main} comes from comparisons
+of the following form, for absolute positive constants.
+\begin{align}
+ A_{(G-30)/64}&\ll F_G\ll A_{G/64},\label{genineq}\\
+ N B_{\lfloor N/3000\rfloor}&\ll E_N\ll
+            N B_{\lfloor 10^{14}N\rfloor}.\label{crossineq}
+\end{align}
+The different scales reflect the costs of cabling, connected sum
+and recovering a companion. No additivity of crossing number is
+assumed.
+
+For example, even an isolated prime unit forces at least a
+constant times $G$ prime knots at \emph{each} large genus $G$ with
+the same polynomial $W$. The copies of the original knot occur
+inside the companion. Varying the disk twist of the pattern fills
+out the remaining genus. For the explicit pattern, the oriented knot type
+recovers both choices. Section~\ref{euler} gives an exact Euler
+product without the power of 64.
+
+\lead{The broader construction.}
+There is also a conclusion independent of the unit question.
+
+\begin{theorem}\label{all}
+Let $J$ be any nontrivial knot and $k\ge1$ fixed. At each sufficiently
+large genus $G$ there are at least $c_{J,k}G^{k-1}$ distinct prime
+knots with polynomial $W^kV_J$ and crossing number at most
+$C_{J,k}G$, for some positive constants $c_{J,k},C_{J,k}$.
+For $W^k$ alone and every $k\ge1$, the lower bound can be
+taken to be $c_kG^{k-1}(1+B_{\lfloor G/2\rfloor})$ at a cost
+of at most $C_kG$ crossings.
+\end{theorem}
+
+The method uses three ingredients. The annular calculation gives
+the forward implication even without taking powers. A polynomial
+degree argument gives the converse for \emph{every} permitted
+pattern. Finally, the topology of satellite exteriors controls
+genus and multiplicity. In particular, the family in
+\eqref{condition} is a specified subset of the prime knots at
+$W$. A bound on the entire prime fiber would apply to the subset.
+The upper estimates here concern the specified subset.
+
+\np{The five-strand construction}
+Ren \cite{ren} gives a counterexample to the wrapping number
+conjecture with wrapping four and annular degree at most two.
+We use the one-cup calculation from that paper and the braid
+words of Bigelow \cite{bigelow} on five strands. Odd wrapping
+makes a loss of two degrees especially useful. At wrapping three
+it leaves only the ordinary core.
+
+Read braids from top to bottom. A signed integer $i$ means
+$\sigma_{|i|}^{\operatorname{sign}(i)}$, with a positive generator
+taking the left strand over the right. Set
+\[
+\begin{aligned}
+ x&=(-3,2,1,1,2,4,4,4,3,2),\\
+ y&=(-4,3,2,-1,-1,2,1,1,2,2,1,4,4,4,4,4),\\
+ u&=xy^{-1},\qquad T=(4,3,2,1,1,2,3,4),\qquad
+ B=uTu^{-1}.
+\end{aligned}
+\]
+The following closure of $B$ in the solid torus defines $P$.
+\begin{center}
+\begin{tikzpicture}[x=.89cm,y=.88cm,very thick]
+\foreach \i in {1,...,5}{
+\draw[ink] (\i,.64)--(\i,1.22) (\i,-.64)--(\i,-1.22);
+\node[font=\scriptsize,slate] at (\i,.35) {\i};}
+\draw[rust] (4,1.22) arc (180:0:.5);
+\draw[rust] (1,-1.22) arc (180:360:.5);
+\foreach \i in {1,...,3}{
+\draw[sea] (\i,1.22)--(\i,2.24);
+\draw[sea] (\i+2,-1.22)--(\i+2,-2.24);
+\node[sea,above,font=\small] at (\i,2.24) {$a_{\i}$};
+\node[sea,below,font=\small] at (\i+2,-2.24) {$a_{\i}$};}
+\draw[ink,fill=mist] (.56,-.64) rectangle (5.44,.64);
+\node[ink] at (3,0) {$B=uTu^{-1}$};
+\node[anchor=west,align=left,text width=6.8cm,font=\small,slate] at (6.14,0)
+{Join equal labels across the seam without crossings. The three return arcs go from bottom $3,4,5$ to top $1,2,3$. The short arcs join the last two positions at the top and the first two at the bottom.};
+\end{tikzpicture}
+\end{center}
+
+As $T$ is pure, so is $B$. Starting down strand 1 one visits
+$1,-2,-4,5,3$, with minus indicating upward travel. There is
+one component and its winding is one. The braid exponent sum
+is eight. For the oriented writhe the conjugating portions cancel.
+The strand occupying position five after $u$ is label 2. It
+crosses the other four twice each in $T$, giving $2(1-3)=-4$.
+The displayed diagram has 60 crossings.
+
+\np{One strand in the bracket, three in the torus}
+In the bracket use $t=A^{-4}$, give every contractible circle
+value $\delta=-A^2-A^{-2}$ and denote the core by $z$.
+The annular skein is $\ZZ[A^{\pm1}][z]$. Each essential state
+circle meets a meridian cut at least once. Hence the annular degree
+is at most the wrapping number. Its parity for a knot is that of
+the winding number.
+
+\begin{lemma}\label{ann}
+The bracket of the diagram of $P$ is $F(A)z$. Its blackboard
+two-parallel has nonzero coefficient of $z^6$. Consequently
+the geometric wrapping number of $P$ is three.
+\end{lemma}
+\begin{proof}
+For the possible $z^3$ term record only states with three
+through strands. At five positions write $v_i$ for the state
+with one pair at $i,i+1$ and the remaining three strands passing
+through in order. On this quotient a cup-cap $e_i$ sends $v_i$
+to $\delta v_i$, sends $v_{i\pm1}$ to $v_i$ and kills the other
+states. A braid letter of sign $s$ acts by
+$A^s I+A^{-s}e_i$. Multiplying down the word gives
+\[
+              B(v_4)=A^4v_4 .
+\]
+The lower cap joins positions 1 and 2, losing two through
+strands in this state. Hence the $z^3$ coefficient is zero.
+
+For the double, start with nested pairs $(7,10),(8,9)$ at ten
+positions and six through strands. Replace a letter at $i$ by
+the four indices $(2i,2i-1,2i+1,2i)$ of the same sign. Join
+bottom positions $(2,3)$ and then $(1,4)$ in the original numbering.
+The coefficient of the six-strand identity has highest term
+$-A^{120}$ and lowest term $-A^{-152}$. Section~\ref{cert}
+gives reproducible finite calculations for both assertions.
+
+If a meridian disk met $P$ once, both strands of its parallel
+could be arranged to meet that disk just once each, with the
+framing adjusted elsewhere. Its annular degree would be at most
+two. This contradicts the computed term. The displayed seam has
+three intersections, proving the lemma.
+\end{proof}
+
+\np{The multiplier}\label{value}
+In $S^3$ divide the bracket by $\delta$ and correct the writhe
+$w$ by $(-A^3)^{-w}$. On the unknotted solid torus the ordinary
+closure sends $z$ to $\delta$. By Lemma~\ref{ann} our multiplier is
+\[
+       W(t)=V_{P(U)}(t)=A^{12}F(A),\qquad t=A^{-4}.
+\]
+Here are all coefficients in increasing order of exponent.
+\begin{center}
+\small
+\begin{tabular}{r|rrrrrr}
+\toprule
+First $j$ & $[t^j]W$ & $j+1$ & $j+2$ & $j+3$ & $j+4$ & $j+5$\\
+\midrule
+$-19$ &1&$-6$&22&$-61$&138&$-269$\\
+$-13$ &463&$-715$&1001&$-1277$&1485&$-1564$\\
+$-7$ &1468&$-1180$&721&$-150$&$-448$&983\\
+$-1$ &$-1376$&1583&$-1597$&1449&$-1194$&895\\
+$5$ &$-608$&370&$-197$&88&$-29$&4\\
+$11$ &3&$-3$&1&&&\\
+\bottomrule
+\end{tabular}
+\end{center}
+In particular $W(1)=1$, $W'(1)=0$ and $W(-1)=293$.
+The normalized unit has value one at every argument, so this
+last evaluation distinguishes the output from the unit fiber.
+
+\begin{prop}\label{multiply}
+For every knot $C$ and $m\in\ZZ$ one has
+$V_{P_m(C)}=WV_C$. Moreover
+\[
+                 c(P_m(C))\le60+15c(C)+6|m|.
+\]
+\end{prop}
+\begin{proof}
+The disk twist acts on $z$ by a framing curl. Evaluating the
+remaining core in the tubular neighborhood of $C$ gives the
+bracket of $C$. Thus the normalized polynomials agree up to a
+signed monomial. Values and derivatives at one fix that monomial
+to be one.
+
+Cable a minimum diagram of $C$ along the three return strands.
+Each crossing costs nine. To give the longitude zero framing,
+correct the writhe by at most $c(C)$ full turns on three strands,
+each costing six crossings. Add the prescribed turns and the
+fixed pattern diagram.
+\end{proof}
+
+\np{Checking the finite calculation}\label{cert}
+Two algorithms give the same polynomial. The first keeps planar
+matchings and the second uses a two-dimensional tensor space.
+Neither requires finding an isotopy of the braid.
+
+\lead{Matchings.}
+In a through-strand quotient record each position by the index
+of its partner or a free mark. A cup-cap $e_i$ joins positions
+$i,i+1$ and reconnects their former partners. If the two positions
+were paired, charge a circle $\delta$. If only one position was
+free, the former partner of the other becomes free. Two free positions mean that
+the number passing through decreases, so discard this term.
+Apply $I+A^{-2s}e_i$ for each letter of sign $s$. This removes the
+scalar $A^8$ for $B$ and $A^{32}$ for its double. On $v_4$ the
+first result is $A^{-4}v_4$. For the double, evaluating the
+stripped coefficient at $A=2$ modulo $1\,000\,003$ gives $861674$.
+
+To recover $F$, apply the three-strand diagram to the two states
+with one cup and take the trace. On $e_1,e_2,e_1e_2,e_2e_1$
+the traces are $\delta,\delta,1,1$, exactly their coefficients
+of $z$ upon closing. The only missing basis element is the
+identity, whose coefficient vanishes by Lemma~\ref{ann}.
+
+\lead{Tensors.}
+Use basis $0,1$, interpreting strings of digits as tensor products.
+For a cup and cap use
+\[
+ U_0=10-A^{-2}01,\qquad
+ C_0(01)=1,\quad C_0(10)=-A^2,\quad C_0(00)=C_0(11)=0.
+\]
+The two coefficient matrices are inverses and $C_0 U_0=\delta$.
+Act by $A^s I+A^{-s}U_0 C_0$. Input $0^j$ isolates the identity
+coefficient on $j$ strands because every other planar matching
+has an input cap. This gives the stated extreme terms on six
+strands. Closing in the plane with three nested return pairs gives
+$W$ independently. The files \texttt{fresh.py} and
+\texttt{pattern\_check.py} implement these recurrences over the
+integers, with the additional modular check indicated above.
+
+\np{Why the output is prime}
+A local knot in a solid torus is a ball meeting the pattern in
+one knotted arc. A wrapping bound prevents an exterior decomposing
+sphere from crossing the companion torus essentially, but we
+must also rule out these local knots inside.
+
+\begin{lemma}\label{local}
+The pattern $P$ has no local knot.
+\end{lemma}
+\begin{proof}
+Let $D$ be the three-point meridian disk. Choose a local knot
+ball with sphere $S$ minimizing the number of intersection circles
+with $D$, transverse and away from punctures. If there is an
+intersection, take an innermost disk on $S$ with at most one
+puncture. Such a disk exists because there are two disjoint
+innermost disks, counting both sides for a single circle.
+Replacing the subdisk of $D$ with that boundary by the chosen disk
+cannot reduce the intersection number with $P$, by
+Lemma~\ref{ann}. The subdisk therefore has at most one puncture.
+
+Inside that subdisk take an intersection circle innermost on $D$,
+allowing its boundary. The disk $E$ it bounds there has interior
+disjoint from $S$ and at most one puncture. Surger $S$ along $E$.
+By parity the two spheres meet $P$ in zero and two points, or in
+two points each. If $E$ lies inside the original ball, a cut with
+no puncture retains the local knot on one side. A one-point cut
+expresses it as a connected sum, so a nontrivial summand survives.
+
+If $E$ lies outside, the union of the ball and a thickening of
+$E$ is a sphere times an interval. Its outer boundary towards the
+boundary of the solid torus bounds a ball containing the old ball,
+by irreducibility. It must meet $P$, since $P$ has positive winding
+and cannot lie in a ball. Its arc thus contains the original local
+summand. In every case we have fewer circles, a contradiction.
+
+When $S$ misses $D$ the local ball is in the cut-open solid torus.
+Here one arc is monotone and the other two have just one extremum
+each. Ignoring the other arcs, each of the latter has a spanning
+disk joining its two points level by level. No individual arc can
+contain a local knot.
+\end{proof}
+
+\np{Satellite exteriors and genus}
+Every $P_m$ is the image of $P$ by a solid-torus homeomorphism.
+For $C\ne U$ the companion torus is incompressible on both sides,
+by nontriviality of $C$ and positive wrapping. A decomposing sphere
+meeting it minimally has only essential intersection circles on
+the torus. Indeed an innermost disk there cuts off an unpunctured
+sphere cap by parity, and replacing the cap removes intersections.
+An innermost sphere disk with at most one puncture is then
+impossible by exterior incompressibility and wrapping three.
+The sphere would have to lie inside the companion torus, contrary
+to Lemma~\ref{local}. The output is nontrivial by its Jones span.
+This proves primeness as in \cite[Section 1]{sat}.
+
+\begin{lemma}\label{gen}
+For every $Q\in\A$ there is an integer-valued function $f_Q$
+such that for all $C\ne U$
+\[
+ g(Q_m(C))=g(C)+f_Q(m),\qquad
+ \big|f_Q(m)-|m|\big|\le30 .
+\]
+Each integer at least 30 occurs as $f_Q(m)$ for some $m\ge0$.
+\end{lemma}
+\begin{proof}
+Let $M$ be the exterior of $Q$ inside the torus, viewed as the
+exterior of $Q$ and its axis. In the two meridian coordinates on
+$H^1(M;\ZZ)$ write $u=(1,0)$ and $v=(0,1)$. A Seifert class on
+the satellite exterior restricts to a generator on the exterior
+of $C$ by winding one. Its restriction on $M$ takes value one
+on the pattern meridian. On the axis meridian, which represents
+the original solid-torus longitude, it takes value $\pm m$,
+since a preferred longitude is null homologous on the $C$ side.
+Fix the sign by the choice of twist direction.
+
+Write $x_M$ for the Thurston norm. Additivity across the
+incompressible torus gives
+\[
+ 2g(Q_m(C))-1=(2g(C)-1)+x_M(u+mv).
+\]
+Thus $f_Q(m)=x_M(u+mv)/2$. We justify additivity and bound
+this expression next.
+
+\np{An exact genus adjustment}
+For the additivity used above, recall that the Thurston norm
+minimizes the sum of negative Euler characteristics, ignoring
+positive terms, among oriented surfaces representing the dual
+class. On a knot exterior a generator has norm $2g-1$ for a
+nontrivial knot. Both knots here are nontrivial, since the
+satellite exterior contains an incompressible torus.
+
+A minimum genus Seifert surface can be cut along the gluing
+torus in curves essential on both, using incompressibility,
+irreducibility and the innermost disk argument. No resulting
+piece is a disk or sphere. Euler characteristics therefore give
+the lower bound by the sum of the two norms. Conversely, take
+minimizing surfaces on each side. Remove inessential boundary
+circles by capping on the torus and pair adjacent oppositely
+oriented parallels by annuli, pushing the additions into collars.
+These operations preserve the relative classes and cannot
+increase the norm cost. The boundary class on the gluing torus
+is primitive by winding one, so one curve remains on each
+side. Glue along these opposite curves. This gives the original
+class, as can also be seen from its value on a meridian, and
+proves equality.
+
+By Baker and Motegi \cite[Lemma 2.2]{bm}, $x_M(v)=2$. Here winding plus
+one and wrapping minus one coincide, giving matching bounds on
+the meridional norm. For $u$,
+apply the Seifert algorithm to the annular projection in the
+plane. If there are $s$ Seifert circles, $e$ of them essential in
+the annulus and $h$ crossings, the surface has Euler characteristic
+$s-h$. Take the disks at distinct heights with the axis passing
+once through each essential disk. The crossing bands miss the
+axis. Puncturing gives a representative of $u$ of cost at most
+$h-s+e\le60$.
+
+The triangle inequality now gives
+$|f_Q(m)-|m||\le30$ and $|f_Q(m+1)-f_Q(m)|\le1$.
+Since $f_Q$ is integral, starts at most at 30 and tends to infinity
+on the positive ray, it takes every integer value $s\ge30$.
+
+There is an exact description. Convexity of the norm makes
+the integer differences nondecreasing, so they pass from $-1$
+to $1$ with a possible run of zeros. If the minimum is $d_Q$
+on the integer interval $[a,b]$, then
+\[
+ f_Q(m)=d_Q+\operatorname{dist}(m,[a,b]),\qquad
+ 2(b-a)=x_M((b-a)v)\le 4d_Q.
+\]
+Thus $L_Q=b-a+1\le2d_Q+1\le61$. Each value above the minimum
+has exactly two preimages.
+\end{proof}
+
+\np{Recovering the twist from the root piece}\label{recover}
+Orient $P$ with winding $+1$. The embedding is orientation
+preserving and matches the oriented longitude after twisting.
+The output inherits the orientation of $P$.
+
+\begin{lemma}\label{recoverlemma}
+The map $(m,C)\mapsto P_m(C)$ is injective on integer twists
+and nontrivial oriented companions.
+\end{lemma}
+\begin{proof}
+Use the rooted tree of JSJ pieces of the exterior, with the knot
+boundary at the root \cite[Propositions 4.14--4.17 and
+Theorem 4.18]{bud}. A parent is obtained by inserting the child
+knots into a specified link. Begin with a temporary hyperbolic
+companion $F$, say the figure-eight. Its torus is essential by
+incompressibility and wrapping three. Indeed a product pattern
+exterior would make $P$ a core by meridional filling. The
+hyperbolic leaf cannot merge with an adjacent Seifert piece.
+The tree is therefore that of the fixed exterior $M$ of $P$ and
+its axis $a$, with the leaf $E(F)$ attached.
+
+Along the path to $F$ the absolute windings multiply to one.
+At a splice, a child meridian maps in homology to a parent
+meridian times the linking number of the two corresponding
+link components, up to sign. This follows by identifying the
+child meridian with the longitude of its insertion component.
+The total coefficient is the winding of $P$. Thus every path
+weight is a unit and no genuine cabling vertex occurs.
+
+The root has a child and cannot be a key-chain since $P_m(F)$
+is prime. It is hyperbolic. For fixed $m$, replacing $F$ by
+$C$ with the same peripheral convention computes $P_m(C)$.
+All path inputs stay nontrivial by the splice description.
+Only adjacent key-chains can merge, so the same hyperbolic
+root $X$ persists. Changing $m$ varies only the gluing at
+the axis in these fixed coordinates.
+
+An oriented equivalence of two outputs therefore induces an
+orientation preserving self-homeomorphism of $X$ preserving
+the pattern cusp and its meridian slope. The action on $H_1(X)$
+has finite order by hyperbolic rigidity and finiteness of the
+isometry group \cite[p.~24]{rigid}. The inclusion of the pattern
+torus into $M$ sends $\mu_P,\lambda_P$ to $\mu_P,\mu_a$ in
+meridian coordinates. Thus its first homology injects already
+into $H_1(X)$.
+
+\np{Recovering the oriented companion}
+Consequently the cusp action is a finite-order element of
+$\mathrm{SL}_2(\ZZ)$ preserving a primitive line. It is $\pm I$,
+since in a basis starting with that line it is triangular with
+equal diagonal entries and any nonzero shear gives infinite
+order. In the fixed cusp coordinates the preferred longitude
+of the output has slope
+\[
+                         \lambda_P-m\mu_P ,
+\]
+the kernel of the restriction of $u+mv$ from Lemma~\ref{gen}.
+The opposite convention changes both signs of $m$ in the
+comparison. Equality of longitude slopes gives equality of twists.
+
+Now fix this $m$ and the path to the temporary leaf. The
+decorating links and all off-path inputs in this iterated splice
+are fixed. We compare two replacements of the leaf. At each
+step assume the two oriented parents agree.
+
+\lead{Hyperbolic vertex.}
+The canonical decomposition determines the multiset of child
+exteriors with their ambient orientations, each equipped with
+the restriction of the parent's linking class. In fact the
+hyperbolic vertex retains every child torus, and cutting there
+recovers the entire child exteriors \cite[Proposition 4.17]{bud}.
+On each child the class is its meridional generator times the
+signed splice weight computed above, independent of the other
+knots. Cancel the identical off-path multiset. On the remaining
+child the weight is the same fixed $+1$ or $-1$ in both
+constructions. A homeomorphism of these nontrivial knot
+exteriors preserves the meridian slope by Gordon and Luecke
+\cite{gl}. The class fixes the meridian sign. Filling back
+therefore identifies the oriented child knots.
+
+\lead{Key-chain vertex.}
+This operation is oriented connected sum, with a fixed orientation
+convention for each child. Cancel the fixed summands by oriented
+prime decomposition. This also works if the variable child is
+composite and the adjoining key-chains have merged.
+
+These are all path vertices before the leaf. Repetition gives the
+same oriented $C$. The proof requires no marked torus in the
+output and allows coincident child types.
+\end{proof}
+
+\np{Two terms for a general pattern}
+Consider any pattern $Q$ of winding one with a three-point seam
+and $h$ crossings. Use $e_0=1$, $e_1=z$, $e_{i+1}=ze_i-e_{i-1}$
+in the annular bracket. There are just two possible terms,
+since
+\[
+ \langle Q\rangle=F_Q z+D_Q z^3
+      =(F_Q+2D_Q)e_1+D_Q e_3 .
+\]
+Let $X=V_K(A^{-4})$ and $Y=J_4(K;A^{-4})$, where $J_j$ is
+the reduced, zero-framed $\mathfrak{sl}_2$ colored Jones polynomial
+in dimension $j$. These Laurent polynomials equal one on $U$ and
+are multiplicative under connected sum \cite{colored}. In
+skein notation one evaluates $e_{j-1}$ on $K$ and divides by its
+unknot value. Cutting a strand colored by a simple object gives
+a scalar endomorphism, which explains multiplicativity. Concretely,
+$Y$ is the through coefficient of the zero-framed three-parallel
+of the cut knot. The three-strand Jones--Wenzl projector kills
+every other matching and closes to $e_3$. Thus $Y$ is Laurent
+even before using the general integrality theorem.
+
+\begin{lemma}\label{channels}
+For some Laurent polynomials $a,b$ in $A$ depending only on
+the diagram, with $a(-1)=1$, one has
+\[
+ V_{Q_m(K^{\#r})}(A^{-4})=aX^r+A^{12m} bY^r .
+\]
+The opposite twist convention reverses $m$. Each nonzero
+coefficient $a,b$ has exponent span at most $4h$.
+\end{lemma}
+\begin{proof}[Proof of the formula]
+At zero twist the factors are
+\[
+ a=(-A^3)^{-w}(F_Q+2D_Q),\qquad
+ b=(-A^3)^{-w}(\delta^2-2)D_Q,
+\]
+where $w$ is the writhe in the unknotted torus. Indeed the
+unknot values of $e_1,e_3$ are $\delta,\delta^3-2\delta$.
+The disk twist acts on $e_i$ by $(-1)^i A^{i(i+2)}$
+\cite[Section 2]{twist}. The framing changes by the square of
+the winding, here one, per turn. The normalization cancels the
+first multiplier and leaves $A^{12}$ on the second. At $A=-1$
+crossing changes and curls preserve the skein. A winding-one
+loop is freely homotopic to a core, giving $a(-1)=1$.
+Likewise $Y(-1)=1$, since crossing changes unknot $K$ and
+$e_3$ then evaluates to $(-2)^3-2(-2)=-4$.
+\end{proof}
+
+\np{The cost of the coefficients}
+\begin{proof}[Proof of the span assertion of Lemma~\ref{channels}]
+Let $S_A,S_B$ be the plane circle counts of the two extreme
+smoothings of the connected projection. Recall that
+$S_A+S_B\le h+2$. Indeed the cobordism of $h$ saddles from the
+all-$A$ state to the all-$B$ state, capped on both sides by
+disks, is a connected closed surface with Euler characteristic
+$S_A+S_B-h$.
+
+A state with $j$ choices of the $B$ smoothing and $e$ essential
+circles has at most
+\[
+        S_A+j-e,\qquad S_B+h-j-e
+\]
+contractible circles, by measuring the distance from the two
+extreme states. Its crossing coefficient is $A^{h-2j}$ and each
+contractible circle costs at most two exponents at either end.
+For $a$, use $e\ge1$. For $b$ one has $e=3$, allowing four
+extra exponents at each end for $\delta^2-2$. Thus, before the
+shared writhe shift, both coefficients lie in
+\[
+      [-h-2(S_B-1),\ h+2(S_A-1)]
+\]
+of length at most $4h$.
+\end{proof}
+
+\lead{Why a large framing does not spoil the bound.}
+The exponent $12m$ has no effect on the number of roots away
+from zero. We shall count these roots after taking a common
+factor out of the three terms of an equation. This avoids charging
+the twist to the diagram budget.
+
+We use the polynomial $abc$ inequality over $\mathbb C$. For
+coprime nonzero polynomials $L+M=N$, unless all are constant,
+their largest degree is at most the number of distinct roots of
+$LMN$ minus one. Indeed $L'M-LM'$ is nonzero, is the same up
+to sign for each pair, and vanishes at each root to at least its
+multiplicity minus one. Bound the degree of this Wronskian using
+the two polynomials of smaller degrees and rearrange. In particular
+the largest degree is bounded by the number of distinct
+\emph{nonzero} roots, also in the constant case.
+
+\np{A single successful satellite forces unity}
+\begin{prop}\label{reverse}
+If $Q\in\A$, $r\ge64$ and $V_{Q_m(K^{\#r})}=W$ for any one
+integer $m$, then $V_K=1$.
+\end{prop}
+\begin{proof}
+Use the notation of Lemma~\ref{channels}. Write $W_0=W(A^{-4})$,
+of span 128 in $A$. Since $a\ne0$, when $b=0$ the equation
+$aX^r=W_0$ gives $r\spn_A X\le128$. In particular the Jones
+span in $t$ is less than three.
+
+Suppose $b\ne0$. Write $d=\max(\spn_A X,\spn_A Y)$.
+Divide
+\[
+                    aX^r+A^{12m} bY^r=W_0
+\]
+by the common Laurent gcd of its three terms, then shift all by
+a common monomial so the smallest exponent present is zero.
+The resulting ordinary polynomials are pairwise coprime, since
+a common factor of any two divides the third. The gcd cost is at
+most 128 in span. Hence the maximum degree is at least $rd-128$.
+
+All nonzero roots belong to the union for $a,b,X,Y,W_0$.
+A nonzero Laurent polynomial has at most its span in distinct
+nonzero roots. By the preceding inequality,
+\[
+ rd-128\le240+240+2d+128,\qquad
+ d\le\frac{736}{r-2}\le\frac{736}{62}<12 .
+\]
+Again $\spn_t V_K\le2$.
+
+For $A=e^{\pi i/3}$ we have $t=e^{2\pi i/3}$ and
+$\delta=-A^3=A+A^{-1}=1$. Hence every state circle is worth one,
+the crossing factors sum to one and $V_K(t)=1$. Write $V_K$ using at most three consecutive
+exponents, padding by zeros. There is one slot for each residue
+modulo three. Evaluating at one and both primitive cube roots
+forces the residue-zero coefficient to equal one and the others
+to vanish, by inversion of this three-point Fourier transform.
+The derivative at one then forces the surviving exponent to
+be zero.
+\end{proof}
+
+The exponent 64 is convenient for the displayed inequalities.
+No minimality is asserted. Neither primeness of the output nor
+any prior restriction on $K$ was used in this converse.
+
+\np{Counting by genus}
+\begin{proof}[Proof of Theorem~\ref{main}, the inputs and exact genera]
+Proposition~\ref{reverse} shows that any successful $K$ is a
+nontrivial unit. Conversely, take any such $K$. Its power
+$C=K^{\#64}$ is nontrivial by genus additivity and $V_C=1$ by
+multiplicativity. Proposition~\ref{multiply} and the primeness
+argument therefore give prime outputs of value $W$ for all twists.
+
+For any $G\ge64g(K)+30$ choose one nonnegative $m$ realizing
+the genus difference $G-64g(K)$. Given the output, Lemma~\ref{recoverlemma}
+recovers $C$. Each $C$ determines $K$ by dividing all multiplicities
+in its oriented prime decomposition by 64. In the other direction
+there are only $d=|\A|$ pattern choices and at most 61 twists
+for given $K,G$. Consequently
+\[
+ A_{(G-30)/64}\ \le\ F_G\ \le\ 61d\,A_{G/64}.
+\]
+
+Each prime summand of a unit is a unit. Indeed the spans add
+and a Jones monomial of a knot is one by its value and derivative
+at one. For $0<q<\infty$ the count $A_X$ therefore counts all
+nonzero vectors of nonnegative integers $(a_i)_{i=1}^q$ with
+$\sum_i a_i g(K_i)\le X$, where the $K_i$ are the prime units.
+A box inside and a box outside give order $X^q$. When $q$ is
+infinite use any finite list for a lower bound.
+
+The lower bound still has the claimed order with a crossing
+cutoff. Take $c(K)\le G/128$. Then $64g(K)\le G/4$ and the
+chosen $m$ is at most $G+30$. The diagram costs at most
+\[
+       60+960G/128+6(G+30)\le15G \quad(G\ge160).
+\]
+A fixed list of $l$ prime units gives $\gg G^l$ such inputs by
+using the simplex of \emph{additive diagram costs}
+$\sum_i a_i c(K_i)\le G/128$. The upper bounds use all genus
+inputs, completing the genus column.
+\end{proof}
+
+\np{Counting by minimum crossing number}
+\begin{proof}[Proof of Theorem~\ref{main}, the crossing column]
+Take any nontrivial unit $K$ with $c(K)\le N/3000$. For every
+integer
+\[
+                    N/24\le G\le N/18
+\]
+one has $G-64g(K)\ge N/24-32N/3000\ge30$ for large $N$.
+Choose the twist for this difference. Each output has at most
+\[
+   60+960N/3000+6(N/18+30)<N
+\]
+crossings for all sufficiently large $N$. Distinct genera give
+disjoint sets. We have proved
+\[
+ E_N\ge
+ \big(\lfloor N/18\rfloor-\lceil N/24\rceil+1\big)
+ B_{\lfloor N/3000\rfloor}.
+\]
+
+Conversely, given any counted presentation of an output $R$
+through budget $N$, Lackenby's two crossing inequalities
+\cite[Theorems 1.1 and 1.2]{lack} imply
+\[
+  c(K)\le\frac{152}{64}c(K^{\#64})
+       \le \frac{152}{64}\,10^{13}N .
+\]
+They apply since the winding is nonzero, wrapping is greater
+than one and the companion is nontrivial. Sum the presentation
+bound $61d$ per input per genus up to $\lfloor N/2\rfloor$.
+This proves \eqref{crossineq}.
+
+If $0<q<\infty$ then $B_N=O(N^q)$ by the genus bound and
+$B_N\gg N^q$ by additive costs. The same simplex argument on
+each finite subset gives the asserted superpolynomial lower
+bound for $q=\infty$. If $q=0$ the converse excludes every
+presentation.
+\end{proof}
+
+\lead{A useful distinction.}
+A single nontrivial unit would give $\gg N^2$ primes at $W$.
+The route to this lower bound is available regardless of whether
+that unit has any other unit as a crossing-change neighbor.
+The statement would still hold if every nontrivial prime unit
+were isolated in that sense.
+
+\np{Iteration at a fixed polynomial}
+\begin{proof}[Proof of Theorem~\ref{all} for nontrivial starting knots]
+For each $s\ge30$ fix one nonnegative $m(s)$ giving $f_P(m(s))=s$.
+For a fixed $J\ne U$ write
+\[
+ G-g(J)=s_1+\dots+s_k,\qquad s_i\ge30 .
+\]
+Apply $P_{m(s_i)}$ in this order. The final genus is $G$, the
+polynomial is $W^kV_J$ and every stage is prime. For
+$G\ge g(J)+30k$ the number of ordered choices is
+\[
+                 \binom{G-g(J)-30k+k-1}{k-1}.
+\]
+Lemma~\ref{recoverlemma} recovers each preceding knot and
+twist in reverse order. All these histories yield distinct prime
+knots, even when we vary the initial nontrivial $J$.
+
+Write $c_i$ for the crossing number at stage $i$. Since
+$m(s_i)\le s_i+30$,
+\[
+ c_i\le15c_{i-1}+6s_i+240 .
+\]
+Thus the final crossing cost is $O_k(G)$ once $c(J)\le G$.
+This proves the first claim. Taking all nontrivial unit inputs
+of crossing number at most $G/2$ gives a lower bound
+$\gg_k G^{k-1}B_{\lfloor G/2\rfloor}$ at $W^k$, since
+$g(J)\le G/4$ in this count.
+\end{proof}
+
+\lead{Starting from the unknot.}
+We need a baseline independent of whether any nontrivial unit
+exists. On the unknotted torus the twists form a twist family
+in the sense of Baker and Taylor. By \cite[Theorem 5.3]{bt}
+and $x_M(v)=2$, the genus of $P_m(U)$ is $m+b$ for all
+sufficiently large positive $m$, for a fixed integer $b$.
+Choose the ray agreeing with that convention, reversing signs if
+necessary. This realizes every large first genus at linear cost.
+For $k\ge2$ primeness is needed only after the next insertion.
+
+\np{The first prime on the unknotted torus}\label{startU}
+\begin{lemma}\label{firstprime}
+For all sufficiently large $|m|$ the knot $P_m(U)$ is prime.
+\end{lemma}
+\begin{proof}
+Return to the tree for $P_m(F)$ with the temporary hyperbolic
+companion. Along the path to that companion the absolute
+winding numbers multiply to one. Indeed at a splice the linking
+number with the distinguished axis is multiplied by the linking
+number of the two path components in the decorating link, as one
+sees by taking meridional homology classes. The other children do
+not change this product. No cabling vertex can occur on this
+path, since its absolute winding is greater than one. The root
+cannot be a key-chain, since $P_m(F)$ is prime. It is therefore
+hyperbolic.
+
+If the vertex next to $F$ is a key-chain, replacing $F$ by $U$
+leaves at least one nontrivial summand there. The remaining
+splices to the root still have nontrivial inputs. The hyperbolic
+root gives a prime knot.
+
+Otherwise the piece of $M$ incident to the axis torus is
+hyperbolic. The unknot substitution fills this torus along
+$\mu_a\pm m\lambda_a$ in the fixed axis coordinates. These slopes
+are distinct. Hyperbolic Dehn filling \cite[Theorem 2.1]{slope}
+leaves that piece hyperbolic for all sufficiently large $|m|$.
+Any other boundary tori remain incompressible. Thus the other
+JSJ pieces are unchanged, with no new Seifert merger or product
+collar. The root is still hyperbolic, which rules out a composite
+knot or the unknot.
+\end{proof}
+
+\begin{proof}[Completion of Theorem~\ref{all}]
+Use a fixed choice of first knot $P_m(U)$ for each sufficiently
+large first genus $s_1$. For $k=1$ this gives a prime by
+Lemma~\ref{firstprime}. For $k\ge2$ distribute the remaining
+genus as before. Raising the fixed lower threshold on $s_1$
+does not change the order $G^{k-1}$, and the last $k-1$ reverse
+steps are unique. Take the maximum of this lower
+bound and the one from nontrivial units. It is at least half
+their sum, so no disjointness of the two constructions is needed.
+\end{proof}
+
+\np{An Euler product for actual prime knots}\label{euler}
+We now drop the power of 64 and use only the oriented pattern
+$P$. Let $T_G$ count the oriented prime types of genus $G$ with
+Jones polynomial $W$ admitting a presentation $P_m(C)$ for
+some $m\in\ZZ$ and some $C\ne U$. We specify neither a twist
+nor a companion as part of the counted knot. Let $\PP$ be the
+set of oriented prime units. Put
+\[
+ r_s=\#\{m\in\ZZ:f_P(m)=s\},\qquad
+ R_P(z)=\sum_{s\ge0} r_s z^s .
+\]
+Use $r_s=0$ for $s<0$. The variable $z$ here records genus.
+
+\begin{theorem}\label{product}
+With $d_P,L_P$ as in Section~9, one has
+$R_P(z)=z^{d_P}\big(L_P+2z/(1-z)\big)$.
+If there are finitely
+many prime units of each genus, then as formal power series
+\[
+ \boxed{\displaystyle
+ \sum_{G\ge0}T_G z^G=
+ R_P(z)\left(\prod_{p\in\PP}\frac1{1-z^{g(p)}}-1\right).}
+\]
+Together with $R_P$ these counts determine the number of prime
+units of every genus. If some genus supports infinitely many
+prime units then $T_G$ is infinite for every sufficiently large $G$.
+\end{theorem}
+\begin{proof}
+The formula for $R_P$ counts the interval of minimizers
+and the two twists for each larger surplus. One can obtain
+$d_P,L_P$ from the 121 genera $g(P_m(F))$ for $|m|\le60$
+and the figure-eight $F$. Subtract $g(F)=1$, take the minimum
+and count its occurrences. Indeed $|m|\le d_P+30$ at a minimum.
+We leave these two constants unevaluated.
+
+The Jones equation for $P_m(C)$ cancels the nonzero factor $W$
+and gives $V_C=1$. By primeness and Lemma~\ref{recoverlemma},
+\[
+                T_G=\sum_{\substack{C\ne U\\ V_C=1}} r_{G-g(C)}
+\]
+even with infinite counts. This gives the last assertion directly.
+In the locally finite case multiply series and use oriented
+prime decomposition, removing the empty product. Divide the left side by
+$z^{d_P}$ and then by the remaining invertible factor
+of $R_P$ over $\mathbb Q$. Add one back. After removing all factors of
+genus less than $n$, the coefficient of $z^n$ counts exactly
+the prime units of genus $n$.
+\end{proof}
+
+\np{The leading term when prime units are finite}
+\begin{corollary}\label{asym}
+If the prime units are $p_1,\dots,p_q$, with $0<q<\infty$,
+the sequence $T_G$ is eventually quasipolynomial and
+\[
+ T_G=\frac{2G^q}{q!\prod_{i=1}^q g(p_i)}+O(G^{q-1}).
+\]
+If $q=0$ the sequence vanishes identically. If $q=\infty$
+it eventually exceeds each fixed power of $G$.
+\end{corollary}
+\begin{proof}
+For finite positive $q$, write $d_i=g(p_i)$. The series in
+Theorem~\ref{product} is rational with poles at roots of unity.
+Partial fractions therefore give a polynomial on each residue
+class modulo $\operatorname{lcm}(d_1,\dots,d_q)$ beyond a finite
+prefix. To compute the leading term directly, the unit cubes
+based at the integer points $a_i\ge0$, $\sum d_i a_i\le G$,
+cover the corresponding real simplex and lie in the simplex
+with budget $G+\sum d_i$. Comparing volumes gives
+\[
+                   A_G=\frac{G^q}{q!\prod_i d_i}+O(G^{q-1}),
+\]
+where omitting the origin costs one. Only $O(G^{q-1})$ vectors
+have bounded nonnegative surplus $G-\sum d_i a_i$, by fixing
+all but one coordinate. All other vectors contribute exactly two,
+and the bounded surpluses have $r_s\le61$. This proves the
+formula. For infinitely many prime units restrict to an
+arbitrarily large finite list for a lower bound. For no prime
+units there are no nontrivial inputs.
+\end{proof}
+
+\lead{What the product measures.}
+A single prime unit of genus $d$, if it were the only oriented
+one, would give $2G/d+O(1)$ such prime knots at genus $G$.
+Even without any unit, Section~\ref{startU} gives primes with
+polynomial $W$ from the unknot. The restriction in $T_G$ to
+nontrivial companions matters. The leading coefficient concerns
+$T_G$ without a crossing cutoff. An upper bound for all primes
+at $W$ would also constrain $T_G$, but no such upper bound
+follows from this argument.
+
+\np{The prime proportion without a satellite test}\label{ratio}
+This last observation applies to any irreducible nonunit Jones
+polynomial realized by a knot. It uses a separate feature of $W$.
+
+\begin{lemma}\label{irr}
+The Laurent polynomial $W$ is irreducible over the integers.
+Every oriented knot at $W$ is uniquely a connected sum
+$J\#K$ of a prime $J$ at $W$ and a unit $K$, possibly $U$.
+\end{lemma}
+\begin{proof}
+Let $H=t^{19}W$, monic of degree 32 with constant term one.
+Reduce modulo 37. Starting with $x_0=t$, compute
+$x_{i+1}=x_i^{37}\bmod H$. Euclidean division gives
+\[
+ \gcd(H,x_{16}-t)=1,\qquad x_{32}=t .
+\]
+The script \texttt{factor.py} carries out both checks from the
+table in Section~\ref{value}. Over the field of 37 elements
+$t^{37^i}-t$ is squarefree and its roots are exactly the elements
+of the field of order $37^i$. Thus each irreducible factor has
+degree dividing 32 and none has degree dividing 16. All must
+have degree 32. Gauss's lemma and the nonzero constant imply
+Laurent irreducibility. The second claim follows by oriented
+prime decomposition and multiplicativity. The only knot Jones
+polynomial that is a Laurent unit is one, by its value and
+derivative at one.
+\end{proof}
+
+\lead{Two crossing bounds.}
+For each $N$ count \emph{all} oriented knot types $R$ satisfying
+\[
+ V_R=W,\qquad c(R)\le2N,\qquad
+ c(J')\le N\quad\text{for every prime summand }J'\text{ of }R .
+\]
+Write $D_N$ for their number and $S_N$ for the number among
+them which are prime. Thus $S_N$ counts exactly the primes at
+$W$ through $N$ crossings. Both counts are finite. They exhaust
+their respective sets as $N$ increases. The factorization of
+$P(U)$ already supplies a prime at $W$, so $S_N>0$ eventually.
+The first crossing bound allows room to add a unit to every
+counted prime. The second selects those primes independently
+of the crossing number of a composite.
+
+\np{An exponent for the number of prime units}
+\begin{theorem}\label{exponent}
+For all $N$ with $S_N>0$ we have
+\[
+  1+B_{\lfloor N/152\rfloor}
+     \ \le\ \frac{D_N}{S_N}\ \le\ 1+B_{304N}.
+\]
+Consequently the number of oriented prime units satisfies
+\[
+  \boxed{\displaystyle q=
+     \lim_{N\to\infty}\frac{\log(D_N/S_N)}{\log N}}
+\]
+in the extended nonnegative real numbers.
+\end{theorem}
+\begin{proof}
+Let $c_\Sigma(K)$ be the sum of the minimum crossing numbers
+of the prime summands, counted with multiplicities. It is zero
+for $U$. By juxtaposing diagrams and by Lackenby's inequality
+\cite[Theorem 1.2]{lack},
+\[
+              c(K)\le c_\Sigma(K)\le152c(K).
+\]
+For each of the $S_N$ primes $J$, take all units $K$ with
+$c_\Sigma(K)\le N$. Then $J\#K$ satisfies both crossing bounds.
+Lemma~\ref{irr} distinguishes all pairs, even for $K=U$.
+This proves the lower bound. In particular we have allowed for
+the possibility that a summand could have more crossings than
+the whole knot.
+
+Conversely split any counted knot $R=J\#K$ as in the lemma.
+Its prime $J$ is one of the $S_N$, and
+$c(K)\le c_\Sigma(K)\le c_\Sigma(R)\le304N$. This proves
+the upper bound. Section~16 gives $B_N=\Theta(N^q)$ for finite
+positive $q$, and growth exceeding every fixed power for
+infinite $q$. For $q=0$ the quotient is one. These alternatives
+give the limit.
+\end{proof}
+
+Thus one exception would force the prime proportion in this
+exhaustion to be $O(1/N)$. Infinitely many prime units would
+force it below every inverse power. This is an assertion about
+the two displayed crossing bounds together. It leaves open the
+proportion under a single cutoff on $c(R)$, and supplies no
+independent estimate of the limit.
+
+\np{A second product and the rank sum}\label{rank}
+The prime decomposition in Lemma~\ref{irr} yields a second
+Euler product. Here the variables record additive crossing cost
+$c_\Sigma$ and genus. There is no local finiteness assumption.
+\[
+ \sum_{V_R=W} x^{c_\Sigma(R)}z^{g(R)}
+ =
+ \left(\sum_{\substack{J\ {\rm prime}\\V_J=W}}
+ x^{c(J)}z^{g(J)}\right)
+ \prod_{p\in\PP}\frac1{1-x^{c(p)}z^{g(p)}} .
+\]
+Indeed both costs add under connected sum and the coefficient
+of each power of $x$ is a finite polynomial in $z$, since
+$c\le c_\Sigma$. The prime series on the right is nonzero,
+so division in $\mathbb Q(z)((x))$ recovers the product. After
+stripping the factors of lower crossing number, the coefficient
+of $x^n z^g$ counts the prime units of crossing number $n$ and
+genus $g$. This uses all types at $W$, including composites.
+
+\lead{A weighted prime proportion.}
+Fix $s>0$ and weight a knot by $h(K)^{-s}$, where $h$ is its
+total reduced Khovanov dimension over $\FF_2$. Require only that
+each prime summand have at most $N$ crossings. For $S_N>0$
+the weighted fraction of primes at $W$ is exactly
+\[
+ \frac{\sum_{J\ {\rm prime},\, V_J=W,\,c(J)\le N} h(J)^{-s}}
+      {\sum_{V_R=W,\,\max_{J'\mid R} c(J')\le N} h(R)^{-s}}
+   =\prod_{\substack{p\in\PP\\c(p)\le N}}\big(1-h(p)^{-s}\big)
+\]
+where $J'\mid R$ ranges over prime summands. In the reduced
+cube of resolutions the marked circle carries the label $X$
+in $\FF_2[X]/(X^2)$. Identify the pair of marked labels $X\otimes X$ with $X$
+on the joined circle. This basis identification respects the
+edge maps by $X\cdot1=X$, $X^2=0$ and $\Delta X=X\otimes X$.
+Each edge acts on one side, giving the tensor product of the
+reduced complexes. Thus $h$ multiplies by the field K\"unneth formula.
+Kronheimer and Mrowka \cite{km} and universal coefficients give
+$h(p)>1$, so the finitely many geometric series over arbitrary
+multiplicities converge. Lemma~\ref{irr} gives the displayed ratio.
+Its limit is positive exactly when $\sum_{p\in\PP} h(p)^{-s}$
+converges, by comparison of $-\log(1-y)$ with $y$ on
+$[0,2^{-s}]$. This identity leaves convergence undecided.
+
+\newpage
+\begingroup
+\small
+\renewcommand{\refname}{References and verification files}
+\begin{thebibliography}{99}
+\setlength{\itemsep}{5pt}
+\bibitem{rigid} M. Aschenbrenner, S. Friedl and H. Wilton.
+\arx{1205.0202}{3-manifold groups}. See the discussion of finite
+outer automorphism groups, p.~24.
+\bibitem{bm} K. L. Baker and K. Motegi.
+\arx{2404.05308}{The stable crossing number of a twist family
+of knots and the satellite crossing number conjecture}.
+\bibitem{bt} K. L. Baker and S. A. Taylor.
+\arx{1608.02443}{Dehn filling and the Thurston norm}.
+\bibitem{bigelow} S. Bigelow.
+\arx{math/9904100}{The Burau representation is not faithful for
+$n=5$}. See the words on p.~403.
+\bibitem{bud} R. Budney.
+\arx{math/0506523}{JSJ-decompositions of knot and link complements
+in the 3-sphere}. Especially Section~4.
+\bibitem{colored} S. Garoufalidis and T. T. Q. L\^e.
+\arx{math/0508100}{Asymptotics of the colored Jones function
+of a knot}.
+\bibitem{twist} P. M. Gilmer, G. Masbaum and P. van Wamelen.
+\href{https://ems.press/content/serial-article-files/43004}{Integral
+bases for TQFT modules and unimodular representations of mapping
+class groups}. See equations (1) and (2).
+\bibitem{gl} C. McA. Gordon and J. Luecke.
+\href{https://doi.org/10.1090/S0894-0347-1989-0965210-7}{Knots are
+determined by their complements}.
+\bibitem{km} P. B. Kronheimer and T. S. Mrowka.
+\arx{1005.4346}{Khovanov homology is an unknot-detector}.
+See Corollary~1.3 and Proposition~1.4.
+\bibitem{slope} M. Lackenby.
+\href{https://people.maths.ox.ac.uk/lackenby/charslope300617.pdf}{Every
+knot has characterising slopes}. Theorem~2.1 in the linked version.
+\bibitem{lack} M. Lackenby.
+\arx{1106.3095}{The crossing number of satellite knots}.
+\bibitem{ren} Q. Ren.
+\arx{2609.11084}{A counterexample to the wrapping number conjecture}.
+See Section~2.2 for the one-cup calculation and Remark~1.3
+for parallel copies.
+\bibitem{sat} Jones--Vassiliev project, Trial~16.
+\repo{Detection_6/jones-trial-16/satellite.md}{Proper satellites
+and growth of prime Jones units}. Version \texttt{9886e08}.
+\end{thebibliography}
+
+\lead{Computation.}
+Use Python 3.8 or later with the standard library. Run the three
+commands from the source directory.
+\begin{quote}
+\ttfamily python3 -IB fresh.py\\
+python3 -IB pattern\_check.py\\
+python3 -IB factor.py
+\end{quote}
+The transcript records the Laurent coefficients and the checks
+in Sections~\ref{cert} and~\ref{ratio}. These programs verify the
+finite skein and polynomial computations. The topological
+arguments are given in the text.
+\endgroup
+\end{document}

@@ -1,0 +1,21 @@
+# Audit of the color-three pilot
+
+I checked the local Experiment 14 versions of [braids.py](braids.py), the closing experiment of [modelreview.md](modelreview.md) and [verify.py](verify.py) against [the target](target.md). The proposed global estimate at color three is \(M(J_3(K))\le E(K)=\sum_i([q^i]V_K)^2\). I found no error in the braid certificates.
+
+## Framing and exact arithmetic
+
+Use \(x=A^2\), \(\delta=-x-x^{-1}\). The scaled positive and negative crossings are \(x^2 I+x e_i\) and \(x I+x^2 e_i\), respectively, with scale \(A^3\) in both cases. If the two ends already pair, \(e_i\) contributes \(\delta\), giving \(-1\) and \(-x^3\). Otherwise the two former partners pair and the new cap joins the selected ends. Alternating matching and closure edges counts the loops. Removing one loop in the ordinary case divides by the unknot bracket.
+
+The four cable crossings exchange adjacent pairs in blackboard framing. For negative crossings the two middle letters commute, so reversing the block gives the implemented inverse. In the annulus the color-three element is the two parallels minus the empty diagram. Thus with \(m\) **cabled** crossings the subtraction must be \(A^{3m}x^r=x^{3m/2+r}\), exactly as coded. The twist acts by a monomial on this difference. Only after subtraction may one discard framing in this way. The dimension is \(\delta^2-1=x^2+1+x^{-2}\). Decimating the single parity and dividing by \(1+q+q^2\) in ascending order therefore recovers the reduced polynomial up to a monomial, sign and possible variable inversion. The sum fixes the sign. The two quantities compared are invariant under all these changes.
+
+A state has at most \(m+r\) loops including closure. Before extracting coefficients every smoothing carries at least \(x^m\) and the closure scale supplies \(x^r\), so negative powers are absent. The total coefficient mass is bounded by \(2^{2m+r}+1\), including the possible vacuum subtraction. This is strictly below half the radix. Balanced digit recovery is exact even for a negative total.
+
+## Scope of the evidence
+
+For \(f(t)=P(t^2)+tQ(t^2)\), the transform \(P(q)^2-qQ(q)^2\) has the squared roots and leading coefficient of modulus \(|\operatorname{lc} f|^2\). Thus it squares Mahler measure. At step \(s\), the comparison bound is \(B=E^{2^s}\). Jensen and Parseval certify success when the sum of coefficient squares is at most \(B^2\). Conversely the elementary symmetric expansion gives \(|[q^i]f|\le\binom{\deg f}i M(f)\), so a strict excess over the corresponding multiple of \(B\) certifies failure. A timeout in the prescribed number of transforms is inconclusive.
+
+I reproduced the [record](braid-results.txt) by rerunning the full script with assertions enabled. It counts 4,880 cyclically reduced three-strand knot words through length eight and 270 seeded samples. Of these 5,032 passed directly and 118 after one squaring. Words may represent the same knot. Independently, the figure-eight recurrence agrees coefficient by coefficient with the braid calculation in colors two and three. I reproduced the eight squared norms in the review through color ten and the unmultiplied color-three value 27. The torus-knot calculation follows from the cited formula since the within-sum collision would require an integer equal to \((s\pm t)/(st)\), nonzero and strictly between −1 and 1. At color two the listed cross differences also cannot vanish.
+
+For a Jones unit the moment formula in [Note 14A](zeros.tex) at color two forces \(H_1(1)=0\), hence the color-three moment vanishes. The proposed bound would give measure one by integrality. Then all roots have modulus one and each contributes strictly positively to the moment. This forces a monomial, which the value and first derivative at one normalize to one. The stated growth implication uses Note 14A's earlier production result as an input. The pilot supplies neither the bound for arbitrary knots nor an unknot detection argument.
+
+I reran [verify.py](verify.py) with assertions enabled. All three groups passed. Its signed dictionary updates, reciprocal shift, twist congruences and longitude count agree with the displayed finite tests. In the trefoil check \(a=xb\) encodes the specified meridian and \(x^{-6}=x^4\). The numerical checks do not establish the general topological inputs.

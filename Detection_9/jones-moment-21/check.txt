@@ -1,0 +1,24 @@
+F8, y^3 + y^2 + 1 = 0, t = y, coefficients encoded by bits
+  slopes ((-1, 3), (3, 5)), channels (alpha,gamma) [(4, 4), (0, 1)], direct bracket zero
+  kernel (4, 15), box costs 3 + 4
+  meridian (0, -1), fiber (-15, -4), cost 14
+  meridian (0, 1), fiber (15, -11), cost 14
+  at A=y^5, direct coefficients (I,e) [(4, 2), (0, 1)]
+F11, t = -2
+  slopes ((-7, 10), (1, 3)), channels (alpha,gamma) [(0, 2), (6, 5)], direct bracket zero
+  kernel (-11, 30), box costs 6 + 3
+  meridian (0, -1), fiber (-30, 11), cost 17
+  meridian (0, -1), fiber (-30, -19), cost 17
+F13, y = 2, r = 12, D = 2, chronological word (2, 2, 'Ri', -2, 'R', -2, 'Ri', -2, 'R', 'Ri', -2, 'R', 2, 'Ri', 2, 'R')
+  adjusted g (rows) ((-23, -108), (36, 169)), j = 47, P = 1336284
+  slopes ((-1, 1336284), (-108, 169)), channels (alpha,gamma) [(0, 6), (3, 10)], direct bracket zero
+  kernel (-144318841, 225831996), box costs 1336284 + 16
+  meridian (0, 1), fiber (225831996, 7907), cost 1364924
+  meridian (0, 1), fiber (225831996, 451671899), cost 1364926
+F8, y = 2, r = 7, D = 2, chronological word ('Ri', -2, 'R', 'Ri', -2, 'R', -2, 'Ri', -2, 'R', 'Ri', -2, 'R', 2, 'Ri', 2, 'R', 'Ri', 2, 'R', 2)
+  adjusted g (rows) ((337, 98), (196, 57)), j = 209, P = 667870
+  slopes ((-1, 667870), (98, 57)), channels (alpha,gamma) [(0, 4), (5, 5)], direct bracket zero
+  kernel (65451203, 38068590), box costs 667870 + 18
+  meridian (0, 1), fiber (38068590, 11717), cost 671364
+  meridian (0, 1), fiber (38068590, 76148897), cost 671366
+All finite arithmetic checks passed.

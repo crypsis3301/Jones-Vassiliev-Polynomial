@@ -1,0 +1,19 @@
+All partial traces, closure identities, both divisibilities and determinant checks passed.
+n and maximum span in z of the two marked coefficients
+5 44
+7 58
+11 92
+13 106
+17 140
+19 154
+23 188
+25 202
+29 236
+31 250
+35 284
+37 298
+41 332
+43 346
+47 380
+49 394
+1.15096 < positive root of 1+t^2-t^6 < 1.15097

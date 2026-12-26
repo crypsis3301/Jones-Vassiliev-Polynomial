@@ -1,0 +1,320 @@
+\section{From pairs to based labels}\label{sec:labels}
+
+\begin{theorem}\label{thm:pairs}
+There is an absolute constant $b$ such that for $M\ge2$ at most
+\[
+                        \exp(\exp(\exp(bM^2)))
+\]
+oriented prime knot types admit a diagram and a displaced family
+with $D_2\le M$.
+\end{theorem}
+
+Cut the oriented knot at a point and identify it with $[0,1)$.
+Base the feet of a directed tether by following the knot forward
+on $T$ from the cut, using zero turns at the cut itself. Go out to
+the first foot, follow the truncated tether and return by the reverse
+basing of the second foot. Write $y$ both for the tether and for
+the element of $G$ so obtained. The meridional choices disappear
+in its \emph{label} $HyH$.
+
+A symmetry taking one tether to another can move the cut. Even one
+fixing the cut can change the paths through the individual pieces.
+We shall compare two tethers at a time, changing the first tether
+according to which piece we are studying. The following observation
+will allow us to do this twice. If a map commutes with a transitive
+group action and fixes one point, it fixes every translate of that
+point. We use this first for paths in a composing space and then
+for the ways of joining paths across the cutting tori.
+
+Call a symmetry \emph{pure} if it fixes the tree of pieces pointwise
+and acts trivially on the homology of each cutting torus. By \II,
+Lemma~8, the index of this subgroup is at most $J!\,2^{J-1}$. Put
+\[
+             I=J!\,2^{J-1},\qquad B=b_2,\qquad R=IB .
+\]
+Each full type of ordered directed pairs splits into at most $I$
+pure types, even when we count only pairs realized in the diagram.
+Indeed one can first split the entire orbit and then restrict to
+these pairs. We allow repetitions throughout.
+
+\begin{lemma}\label{lem:pairlabels}
+For a suitable cut the directed diagram generators have at most
+\begin{equation}\label{eq:pairlabels}
+                      3+4R^2\bigl(R(1+I)^B\bigr)^J
+\end{equation}
+different labels.
+\end{lemma}
+
+\subsection{Reading a label one piece at a time}
+
+Choose a point $q_e$ on each cutting torus $T_e$ and a point $p_v$
+in each piece $v$, using the basepoint over the cut at the root.
+For each incidence choose a path $s_{v,e}$ from $p_v$ to $q_e$.
+It embeds $E_e=\pi_1(T_e,q_e)$ in the piece group by
+$\iota_{v,e}(a)=s_{v,e}a s_{v,e}^{-1}$.
+
+The graph of groups expresses a based path from the root back
+to the root as a walk
+\[
+              v_0 \xrightarrow{e_1} v_1 \longrightarrow \cdots
+                  \xrightarrow{e_l} v_l
+\]
+with a group element $g_i$ at each visit to $v_i$. Between
+$g_{i-1}$ and $g_i$ travel along $s_{v_{i-1},e_i}s_{v_i,e_i}^{-1}$.
+At an immediate reversal, if the intervening letter belongs to the
+edge subgroup, move it across the torus and cancel the reversal.
+Repeat until no such cancellation is possible. The lifted walk now
+has no backtracking, so is geodesic in $\TT$. For a nonperipheral $y$
+it runs between the root lifts adjacent to $L_0$ and $yL_0$, where
+$L_0$ is the outer leaf stabilized by $P$.
+
+At each visit record the double coset of $g_i$ by the incoming and
+outgoing boundary subgroups, using $H$ at the two ends of the walk.
+With no passage across a cutting torus this records the label
+itself, including for a peripheral tether. At an interior visit the
+coset records the ordered pair of incident planes up to simultaneous
+translation by the piece group. We call it a \emph{turn}. Changing
+either basing on $T$ leaves every interior turn unchanged.
+
+To see exactly what these records omit, consider two reduced
+expressions for the same label. Besides multiplying at the two
+ends by elements of $H$, we can slide $a\in E_{e_i}$ across the
+$i$th passage by replacing
+\[
+ (g_{i-1},g_i)\longmapsto
+ \bigl(g_{i-1}\iota_{v_{i-1},e_i}(a),
+            \iota_{v_i,e_i}(a)^{-1}g_i\bigr).
+\]
+These are all the ambiguities. After aligning the initial $H$
+factor the two lifted walks have the same endpoints, since the
+final $H$ fixes the root lift. Uniqueness of the geodesic gives
+the same first edge. Thus the first letters differ on the right
+by its boundary subgroup. Slide the difference across and repeat
+until only the final $H$ factor remains.
+
+We also need the action of a pure symmetry $\phi$ on these records.
+Straighten it to preserve the splitting, following the basepoint
+during the isotopy as in \II, Lemma~8. Choose paths $\beta_v$ from
+$p_v$ to $\phi(p_v)$ in the pieces and $\delta_e$ from $q_e$ to
+$\phi(q_e)$ on the tori. Use a path on $T$ at the root. Put
+\[
+ f_v(g)=\beta_v\phi(g)\beta_v^{-1},\qquad
+ k_{v,e}=\beta_v\phi(s_{v,e})\delta_e^{-1}s_{v,e}^{-1}.
+\]
+The letter between $e$ and $e'$ becomes
+$k_{v,e}^{-1}f_v(g)k_{v,e'}$, using $k=1$ at an outer end.
+Indeed the two $\delta$ paths at a passage cancel. Purity gives
+$\delta_e\phi(a)\delta_e^{-1}=a$ for $a\in E_e$, so
+\begin{equation}\label{eq:pairconnect}
+       f_v(\iota_{v,e}(a))=k_{v,e}\iota_{v,e}(a)k_{v,e}^{-1}.
+\end{equation}
+Thus the new local cosets depend only on the old ones. The root
+map fixes $P$ pointwise since the knot and sphere are oriented.
+
+\subsection{Changing the reference tether}
+
+\begin{proof}[Proof of Lemma~\ref{lem:pairlabels}]
+Choose a directed nonperipheral generator $x$. One exists since
+$P$ and the diagram generators generate the nonabelian group $G$.
+Cut at its first foot. Partition the directed admissible generators
+$y$ by the pure type of $(x,y)$, giving at most $R$ parts. In one
+part the projected walk is fixed. We bound the number of possible
+vectors of local cosets at each piece, listing all visits in order.
+
+\topic{The root.}
+A pure equivalence fixing $x$ respects the forward basings up to
+meridian powers. Its based automorphism sends $x$ to $\mu^a x\mu^b$.
+Conjugating all images by $\mu^{-a}$ leaves every label unchanged
+and fixes $L_0$ and $xL_0$ in the tree. Their segment gives two
+distinct fixed incident edges at the root lift, even when the entire
+walk stays in the root. By the root argument of \II, Lemma~8, the
+adjusted map is the identity on the root group. Here primeness
+excludes a composing root. By \eqref{eq:pairconnect} each $k$ at
+the root centralizes its edge subgroup, hence belongs to it by
+self-normalization (\II, Lemma~8). It disappears in the local
+coset. This fixes the records at both ends and at every return
+to the root.
+
+\topic{Other pieces.}
+At a visited nonroot hyperbolic piece take any directed tether $w$ in the
+part. A pure symmetry fixing $w$ lifts, after a deck translation,
+to fix its directed segment. Indeed a change of basings multiplies
+$w$ on the two sides by elements of $P$, so only translates the
+segment. At the chosen visit two incident planes are fixed. By
+\II, Lemma~8, the lifted isometry centralizes the translations
+at one cusp and fixes a second cusp point, hence is the identity.
+The outer action on the piece group is therefore trivial. This
+fixes all turns there at once, since an inner change of the piece
+map translates both planes together. The pure type of $(w,y)$
+thus gives at most $R$ possible vectors. This comparison can move
+the cut, as every visit here is interior.
+
+In a cable space or a torus knot exterior the pure action on the
+base orbifold group is inner by the marked sphere argument of
+\II, Lemma~8. Projection to the base determines the entire turn,
+since the regular fiber belongs to both boundary groups. Hence
+there is only one vector at such a nonroot piece.
+
+\topic{A composing space.}
+Here the base is a disk with $r\ge2$ holes. Even a pure symmetry
+can braid its holes. We shall compare turns one degree at a time
+in the Magnus expansion of the base group.
+
+In the free base group $F$ take generators $x_1,\ldots,x_r$ with
+outer boundary $x_0=x_1\cdots x_r$ and put $X_i=\langle x_i\rangle$.
+Again the fiber drops out. A turn from boundary $i$ to boundary
+$j$ becomes $X_i h X_j$. With paths to the circles as in \II,
+Lemma~7, a pure symmetry acts by
+\[
+    X_i h X_j\longmapsto X_i w_i^{-1} f(h) w_j X_j,\qquad
+                      f(x_i)=w_i x_i w_i^{-1}.
+\]
+Here $f$ is the induced base automorphism and $w_i$ records the
+change of path to circle $i$. For an arbitrary symmetry preserving
+the piece, use the transported boundary indices on the right and
+allow inversion of their generators.
+
+Expand $x_i$ as $1+Z_i$ for $1\le i\le r$ in integral
+noncommuting power series. Let $F_d$ be the image through degree
+$d$, with $F_0=1$. The full expansion is faithful. Indeed, for
+a nonempty reduced syllable word $x_{i_1}^{a_1}\cdots x_{i_l}^{a_l}$
+the coefficient of $Z_{i_1}\cdots Z_{i_l}$ is $\prod_j a_j\ne0$,
+since adjacent indices differ and each syllable must contribute.
+Every automorphism descends to every $F_d$ by substitution of
+$f(x_i)-1$ for $Z_i$, using the inverse substitution for the inverse
+map. The kernel
+\[
+                         A_d=\ker(F_d\to F_{d-1})
+\]
+is central and torsion-free, since its multiplication adds homogeneous
+terms of degree $d$. A pure symmetry fixes $A_d$ pointwise, as its
+substitution has identity linear part.
+
+The images in these quotients separate turns. Suppose
+$h'=x_i^a h x_j^b$ in every $F_d$, allowing the powers to depend
+on $d$. For $i\ne j$ their values are forced at degree one by
+linear independence of the two boundary classes, including when
+one is the outer boundary. For $i=j$ degree one forces $s=a+b$,
+so we have
+\[
+                h'x_i^{-s}h^{-1}=x_i^a h x_i^{-a}h^{-1}.
+\]
+If $x_i$ commutes with $h$ take $a=0$. Otherwise consider the first
+degree $d$ detecting $x_i h x_i^{-1}h^{-1}$. In $F_d$ the right
+side is the $a$th power of this nontrivial element of $A_d$.
+This forces $a$ at that and every higher degree. Thus in each case
+fixed powers work to all degrees, and faithfulness gives equality
+of the original double cosets.
+
+Over a given double coset in $F_{d-1}$, multiplication by $A_d$ acts
+transitively on all double cosets in $F_d$ above it. Match two representatives
+below by boundary powers and lift these powers. The remaining
+difference belongs to $A_d$. Centrality makes this action well
+defined on double cosets. Pure maps commute with it by the turn
+formula. For a vector of turns take one copy of $A_d$ per visit.
+
+Within our part let $B_d$ count the \emph{full} types of pairs
+$(y,z)$ whose vectors here first differ at degree $d$. Any
+equivalence between pairs in the part must carry the common
+directed walk to itself position by position. It therefore preserves
+this piece and the boundary indices at every visit. Even if it
+permutes unused boundaries, its turn formula gives a bijection at
+each degree by the substitution argument. Thus the first degree of
+difference is a full pair invariant within the part, giving
+$\sum_{d\ge1} B_d\le B$.
+
+Fix a tether $y$ realizing a given vector at degree $d-1$. Among
+tethers $z$ over this vector there are at most $1+IB_d$ vectors at
+degree $d$. Count the vector of $y$ once. For every other vector
+use the pure type of $(y,z)$. A pure equivalence carrying $(y,z)$ to
+$(y,z')$ fixes the refined vector of $y$, hence the entire fiber
+by transitivity and commutation. This proves the bound. The diagram
+is finite, so some degree separates all realized vectors. The total
+number of vectors at this piece is at most
+\[
+                 \prod_{d\ge1}(1+IB_d)\le (1+I)^B .
+\]
+
+\topic{Joining the pieces.}
+Fix all the local cosets in our part. On the set of \emph{all}
+labels with these data let $\prod_{i=1}^l E_{e_i}$ act by inserting
+a loop at each passage, using separate coordinates for repetitions.
+Insert the loop on the right of the preceding letter. This commutes
+with slides at the same end by abelianity and at opposite ends by
+commutation of left and right multiplication. At a reversal these
+operations preserve the condition of lying outside the edge group.
+The action is transitive. Indeed, to obtain another expression
+with the same cosets, multiply each letter on both sides by the
+appropriate boundary elements. The two outer $H$ factors disappear
+and sliding each interior left factor back combines the factors
+at each passage. By \eqref{eq:pairconnect} a based pure symmetry
+preserving these data commutes with all insertions. In particular,
+one fixing a single label preserves its data and fixes every label
+with those data.
+
+Take $y$ realizing the fixed data and let $u\in[0,1)$ be its first
+foot. For any $z$ with the same data record the pure type of $(y,z)$
+and, for each foot of $z$, whether its coordinate is strictly less
+than $u$. Suppose $z'$ gives the same records. The equivalence taking
+$(y,z)$ to $(y,z')$ may move the original cut at $x$. Lift its map
+on the knot to the increasing map $f$ of the line fixing $u$ and
+satisfying $f(t+1)=f(t)+1$. This also fixes the actual coordinate
+of the other foot of $y$. For a foot $t<u$ of $z$ we have
+$f(t)\in(u-1,u)$, and its target coordinate lies in $[0,u)$ by
+the recorded bit. Hence $f(t)$ equals that target coordinate.
+For $t\ge u$ use $[u,u+1)$ and $[u,1)$ instead. This includes
+$u=0$ and repeated tethers.
+
+Choose a path on $T$ from the basepoint to its image whose projection
+lifts from $0$ to $f(0)$. In the normal circle bundle of \II, Section~2.2, the
+transported basing to each foot has longitudinal displacement
+$f(0)+(f(t)-f(0))=f(t)$. Thus it agrees with the prescribed
+target basing up to meridians. The same based map fixes $HyH$
+and takes $HzH$ to $Hz'H$. The insertion action forces these
+last two labels to agree.
+
+This leaves at most $4R$ labels per choice of local cosets.
+There are at most $R$ initial parts and at most $R(1+I)^B$
+vectors per piece in each part. Finally an inadmissible letter
+has the form $\lambda^a\mu^b$ with $|a|\le1$ by \II, equation~(4),
+adding at most three labels. This gives \eqref{eq:pairlabels}.
+\end{proof}
+
+\subsection{Counting the knot types}
+
+\begin{proof}[Proof of Theorem~\ref{thm:pairs}]
+We have $B\le1+32M$ and $J\le\exp(O(M^2))$ by
+Proposition~\ref{prop:tree}. Since $\log I=O(J\log(J+1))$,
+the logarithm of \eqref{eq:pairlabels} is at most
+\[
+       O\bigl(1+(J+1)\log R+JB\log(1+I)\bigr)
+                         \le \exp(O(M^2)).
+\]
+Impose $\mu^3=1$ on $G$ to obtain $\Gamma$. Each label gives at
+most nine elements. We may therefore present $\Gamma$ on at most
+$A=\exp(\exp(O(M^2)))$ letters, keeping $\mu,\lambda$ and one
+diagram letter for each distinct value in $\Gamma$. Indeed we
+can add the redundant equalities and eliminate the other letters.
+By \II, Section~2.2, each disk relation uses at most three diagram
+letters alternating with peripheral words of absolute longitude
+exponent at most three. Reduce the meridian powers modulo three.
+All relations now have absolutely bounded length, including the
+peripheral commutator and $\mu^3$. Counting subsets of the
+$A^{O(1)}$ possible words on numbered generators gives at most
+$\exp(A^{O(1)})$ presentations.
+
+By the proof of \II, Proposition~9, each such group gives at most
+eight oriented prime types. Recall that $\Gamma_{\rm ab}=\ZZ/3$
+and $\Gamma'$ is the fundamental group of the threefold cyclic
+branched cover, since filling the cyclic exterior cover kills
+the lift of $\mu^3$. The cover is irreducible by primeness.
+The lens space ambiguity cannot arise. On a nontrivial finite
+cyclic $\Gamma'$ the deck generator would act by a unit whose
+square is one by the linking pairing and whose cube is one by
+the covering order. This makes $\Gamma'$ central and $\Gamma$
+abelian, a contradiction. Thus the group determines the cover
+by the three-manifold results in that proof. Boileau and Paoluzzi's
+bound of two prime knots per cover gives eight after allowing both
+orientations of the sphere and of the knot. Multiplying the
+presentation count by eight proves the theorem.
+\end{proof}

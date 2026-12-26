@@ -1,0 +1,116 @@
+{
+  "target": "target.md",
+  "round": 19,
+  "baseline": "Jones-Vassiliev-Polynomial 9886e08473f894aaa4a4941c458e15037a510631 and local prototype Notes 08–18. Fixed comparison from Note 14, with later restrictions retained. Local only.",
+  "status": "A milestone in counting genuine prime types. Ordinary Jones unknot detection and the possibility of finitely many but at least one oriented prime exception both remain open.",
+  "selection": {
+    "record": "selection.md",
+    "closest_attempt": "Notes 04 and 08 for insertions and Note 18 for distinguishing competitors of one filling.",
+    "obstruction": "Earlier diagram counts lose control over equivalence of the sites and of the original knot after insertions. Preserving the Jones polynomial under general compositions is unproved.",
+    "new_input": "A symmetry-invariant function on the exterior group detects the longitude. Short triangle relations give many inequivalent tethers. A tangle vanishes at a fresh argument and its branched cover records the original filling slope.",
+    "evidence": [
+      "genus.md",
+      "arcverify.md",
+      "zero.md",
+      "markreview.md",
+      "paperend.md"
+    ],
+    "test": "Recover input and full system from each output prime type with additive cost, then prove estimates with numerator and denominator at the same crossing budget.",
+    "decision": "Passed for fixed tests and also for test lists of slowly growing common exponent. Preserve the separate obstruction for crossing exteriors."
+  },
+  "manuscript": "markers19.tex",
+  "paper": "markers19.pdf",
+  "reproduction": [
+    "verify19.py",
+    "verify19.txt",
+    "triple19.py",
+    "triple19.txt"
+  ],
+  "checked": [
+    {
+      "id": "M19-1",
+      "claim": "Each diagram of a nontrivial oriented knot has at least ceil(log_6(4g-2)) inequivalent nonperipheral tethers with simultaneous placements at bounded cost per insertion. Here g is actual Seifert genus.",
+      "evidence": [
+        "genus.md",
+        "genusreview.md",
+        "arcverify.md",
+        "paperaudit.md"
+      ]
+    },
+    {
+      "id": "M19-2",
+      "claim": "Given fixed tests S, every prime survivor with determinant one and nonzero fresh evaluation yields distinct prime survivors with zero fresh evaluation, indexed injectively by input and nonempty multisets of the sites. The cost per copy can be taken to be 18 for the empty list.",
+      "evidence": [
+        "zero.md",
+        "zeroreview.md",
+        "markreview.md",
+        "paperend.md",
+        "cost.md",
+        "costreview.md",
+        "verify19.py"
+      ]
+    },
+    {
+      "id": "M19-3",
+      "claim": "For cumulative counts through minimum crossing number, the upper Cesàro mean of the all-genus unit fraction is strictly below one. The fraction restricted in the numerator by any diverging actual genus cutoff has mean zero. A positive genus moment is bounded outside any given positive upper density of budgets, with exponent chosen accordingly.",
+      "evidence": [
+        "density.md",
+        "paperaudit.md",
+        "paperend.md",
+        "markers19.tex"
+      ]
+    },
+    {
+      "id": "M19-4",
+      "claim": "Cost 22D+9 per copy for an even crossing period D with a suitable new finite field evaluation. Theorem 6 allows the maximum over folded tests with r up to h(N)=o(log log G(N)).",
+      "evidence": [
+        "linear.md",
+        "movingreview.md",
+        "finalchecks.md",
+        "verify19.txt"
+      ]
+    },
+    {
+      "id": "M19-5",
+      "claim": "Positive upper mean share would persist at one fixed genus among units with a single simultaneous exponential bound on the number of all inequivalent planar tether systems by additional cost.",
+      "evidence": [
+        "markers19.tex",
+        "finalchecks.md"
+      ]
+    },
+    {
+      "id": "M19-6",
+      "claim": "In a stack of unit-capped tangles with two or more nonmonomial normalized through coefficients there is exactly one rational unit slope. The actual-crossing application assumes failure of the specified exponential lower growth with bounded bridge number.",
+      "evidence": [
+        "cross.md",
+        "crossreview.md",
+        "pairreview.md",
+        "triple19.txt"
+      ]
+    }
+  ],
+  "other": [
+    "The parallel gluing and even-winding congruences in cover.md and coverreview.md are separate. The proof about invariant seams now treats two fixed Seifert vertices with at most one cone each and uses earlier geometric inputs."
+  ],
+  "not_used": [
+    "explore.md is preliminary.",
+    "mark.md gives a different construction.",
+    "moving.md contains an earlier, weaker cost estimate.",
+    "Optional variants in the arc reviews are not needed for the base-six estimate."
+  ],
+  "progress": {
+    "objects": "No new strict separation against the complete inherited comparison. Carry it forward unchanged.",
+    "attainable_values": "No crossing number or reduced mod-two Khovanov rank excluded for actual prime units.",
+    "asymptotics": "Theorems 1 and 6, Corollaries 5 and 7. Upper bounds for fractions of distinct oriented prime types by minimum crossing number, with no genus cutoff in the denominator. The earlier conditional counts of diagrams or of competing fillings of one input do not give this comparison."
+  },
+  "obstructions": [
+    "The site lower bound is constant at bounded genus. Even positive share could concentrate there without contradicting Theorem 1.",
+    "A sparse infinite set or a finite set remains compatible with a zero mean fraction.",
+    "The two-factor uniqueness result obstructs a composition that would require a second slope."
+  ],
+  "pending_reviews": [],
+  "assignments": "Fresh discovery and review contexts, separate manuscript checks and arithmetic reproduction. README.md and finalchecks.md give details.",
+  "remaining_limits": "No formal verification, external peer review, priority claim or publication.",
+  "next_action": "Test Corollary 7 by counting pairs and larger systems with one tether held fixed in diagrams close to minimal. Check whether bounded configurations force bounded presentations of knot exteriors. Investigate repeated twists and satellite symmetries and seek a use of the unit condition where repetition survives.",
+  "stop_reason": "The renewed milestone is the passage from counts of diagrams or separate neighborhoods to same-budget estimates for actual prime types, together with the growing test range and an explicit restriction on any positive-share population. The original conjecture and finiteness question remain open."
+}

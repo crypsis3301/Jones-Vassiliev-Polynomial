@@ -1,0 +1,159 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[left=24mm,right=24mm,top=23mm,bottom=23mm,headheight=22pt,headsep=8mm,footskip=11mm]{geometry}
+\usepackage{amsmath,amssymb,mathpazo,microtype,xcolor,fancyhdr}
+\usepackage[unicode]{hyperref}
+\definecolor{ink}{HTML}{132E45}
+\definecolor{sea}{HTML}{006762}
+\definecolor{grayblue}{HTML}{496070}
+\definecolor{wash}{HTML}{EDF5F3}
+\hypersetup{pdftitle={The Jones polynomial and unknot detection},
+ pdfsubject={Exponential rarity, Taylor agreement, and a criterion for complete detection},
+ colorlinks=true,filecolor=sea,urlcolor=sea,linkcolor=sea}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\color{grayblue}\textsc{Knot distribution}\enspace / \enspace Research note}
+\fancyhead[R]{\footnotesize\color{sea}Papers IV--VII}
+\fancyfoot[L]{\footnotesize\color{grayblue}Jones unknot detection}
+\fancyfoot[R]{\footnotesize\color{grayblue}\thepage\enspace / \enspace 2}
+\renewcommand{\headrulewidth}{.3pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{sea}\leaders\hrule height .3pt\hfill}}
+\linespread{1.06}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.5pt}
+\setlength{\emergencystretch}{1.5em}
+\newcommand{\heading}[1]{\par\addvspace{9pt}{\large\bfseries\color{ink}#1\par}\nobreak}
+\newcommand{\paper}[3]{\href[page=#2]{file:#1.pdf}{#3}}
+\newcommand{\pv}[2]{\paper{jones-moment-23/exponential-gap}{#1}{#2}}
+\newcommand{\pvi}[2]{\paper{jones-moment-24/jones-jets}{#1}{#2}}
+\newcommand{\pvii}[2]{\paper{jones-moment-25/all-knots}{#1}{#2}}
+\newcommand{\piv}[2]{\paper{jones-moment-22/ordered-products}{#1}{#2}}
+\newcommand{\norm}[1]{\lVert #1\rVert_1}
+\newcommand{\ratebox}[1]{\par\begingroup\setlength{\fboxsep}{8pt}%
+  \colorbox{wash}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\centering\color{ink}%
+  \(\displaystyle #1\)}}\par\endgroup}
+\newcommand{\order}{\operatorname{ord}_{t=1}}
+\begin{document}
+{\fontsize{22}{26}\selectfont\color{ink}\bfseries
+The Jones polynomial and unknot detection\par}
+\smallskip
+Does $V_K(t)\equiv1$ force $K$ to be the unknot? The question remains open.
+The recent drafts bound the proportion of possible counterexamples among
+\emph{all knot types}, including the connected sums that even one exception
+would produce.
+
+\heading{Exponential rarity at the same crossing bound}
+Count oriented, nontrivial knot types in the oriented three-sphere once each.
+Let $c(K)$ be the minimum crossing number and normalize $V_{\bigcirc}=1$.
+Since $\det K=|V_K(-1)|$, every counterexample belongs to the comparison set
+\[
+ \mathcal A_N=\{K:c(K)\le N,\ \det K=1\},\qquad
+ A_N=|\mathcal A_N|,\qquad
+ U_N=\#\{K\in\mathcal A_N:V_K\equiv1\}.
+\]
+By \pvii{1}{VII, Theorems 1--2, p.~1}, there are constants $\Lambda>1$ and
+$b>0$ such that
+\ratebox{\lim_{N\to\infty}A_N^{1/N}=\Lambda,\qquad
+           \frac{U_N}{A_N}\le e^{-bN}\quad\text{for all sufficiently large }N.}
+Thus $\limsup_{N\to\infty}U_N^{1/N}<\Lambda$. In fact, for some $a>0$ the
+same fraction bound holds when the numerator counts every $K\in\mathcal A_N$
+with $\norm{V_K}<e^{aN}$, where $\norm{V_K}=\sum_j|[t^j]V_K|$.
+
+The estimate holds separately for primes
+(\pv{1}{V, Theorem 1, p.~1}). Extending it to composites requires care.
+A minimum diagram can hide its summands. The construction in
+\pvii{3}{VII, \S3, pp.~3--10} keeps small factors in the drawing and cancels
+them by prime decomposition only when recovering the inputs. It requires
+no additivity of crossing number. Both counts are cumulative through $N$.
+
+\heading{Even after further tests}
+The bounds also hold among all nontrivial knots, or after imposing on
+$\mathcal A_N$ any fixed finite list of tests $V_K(z)=1$ at complex roots of
+unity or units of finite commutative rings. Constants may depend on the list.
+
+For a concrete example with determinant one and no further tests, put $g(t)=t^3+t^2+1$ over $\mathbb F_2$.
+By \pvii{2}{VII, Theorem 3, p.~2}, outside an exponentially small fraction
+of $\mathcal A_N$, the reduction of $V_K$ modulo two is divisible by
+$g^{\lfloor\tau N\rfloor}$ for some $\tau>0$. At a root of $g$ in
+$\mathbb F_8$ these knots evaluate to zero. Every counterexample evaluates
+to one. Requiring the value one at this root strictly lowers the growth rate.
+
+\heading{Where the divisibility comes from}
+The proof uses two specific tangles, each formed by two arcs in a ball.
+For either tangle both relative bracket coefficients vanish at the
+corresponding bracket parameter. Each disjoint occurrence contributes a
+factor of $g$ modulo two. A knot with $V_K\equiv1$ can contain neither tangle.
+
+By \pvii{19}{VII, Theorem 12, p.~19}, for some $\delta>0$ all but an
+exponentially small fraction of $\mathcal A_N$ contain at least $\delta N$
+disjoint balls of these types. They need not be visible in a minimum diagram.
+
+\vfill
+{\color{sea}\hrule height .45pt}
+\smallskip
+{\small\color{grayblue}
+\textbf{Companion research drafts}\hfill\textit{The links open the accompanying PDFs.}\par
+\setlength{\parskip}{1.5pt}
+\piv{1}{IV.\enspace Counting prime knots by ordered sums and Jones tests}\par
+\pv{1}{V.\enspace Exponential rarity of prime knots with trivial Jones polynomial}\par
+\pvi{1}{VI.\enspace Prime knots with prescribed Jones coefficients}\par
+\pvii{1}{VII.\enspace Growth and Jones detection among all knot types}\par}
+\newpage
+
+{\fontsize{19}{23}\selectfont\bfseries\color{ink}How much agreement is enough?\par}
+\smallskip
+For a fixed even $m\ge2$, at least $1.71^{N-m}$ distinct determinant-one
+primes through $N$ crossings share a single polynomial $W\ne1$ satisfying
+$W\equiv1\pmod{t^m-1}$ for all sufficiently large $N$
+(\piv{2}{IV, Theorem 3, p.~2}). The polynomial may depend on $N$ and $m$.
+Thus every $m$th root of unity can give the unknot value on all these primes.
+
+\heading{Taylor coefficients at one}
+Write $V_K(1+x)=1+\sum_{j\ge2}a_j(K)x^j$. Let $d(K)$ be the first $j$
+with $a_j(K)\ne0$, and put $d(K)=\infty$ when $V_K\equiv1$.
+For some $\gamma>0$ and uniformly over integers $2\le d\le\gamma\log N$,
+\[
+ \#\{K\in\mathcal A_N:d(K)=d\}=\exp\!\big(N\log\Lambda+o(N)\big).
+\]
+A single polynomial for each $N,d$ already realizes this full exponential
+rate. If we keep only knots agreeing with the unknot through degree
+$\lfloor\gamma\log N\rfloor-1$, the fraction with $V_K\equiv1$ is still
+exponentially small. See \pvi{1}{VI, Theorem 1} and
+\pvi{2}{Corollary 2, pp.~1--2} for primes and
+\pvii{2}{VII, Theorem 4, p.~2} for all types.
+
+For an individual knot there is a uniform cutoff. By
+\pvi{11}{VI, Theorem 6, p.~11},
+\[
+           V_K\ne1\quad\Longrightarrow\quad d(K)<0.968\,c(K)+2 .
+\]
+The sharper factorial estimate in \pvi{13}{VI, Table 1, p.~13} gives a
+useful example. If $c(K)\le1000$, vanishing of $a_2,\ldots,a_{968}$
+forces $V_K\equiv1$. With $\norm{V_K}\le10$, agreement through degree
+$68$ suffices. These tests certify the polynomial identity. The knot type of an exact
+match remains undetermined.
+
+\heading{What is needed for complete detection}
+Suppose a nontrivial knot has polynomial one. Each prime factor has
+polynomial one, since $V$ multiplies under connected sum and the only
+Laurent unit satisfying $V(1)=1$ and $V'(1)=0$ is $1$. Choose one
+such prime $P$. Its connected powers $P^{\# r}$ are distinct by unique
+prime decomposition, and $c(P^{\# r})\le r\,c(P)$. Consequently
+\[
+ U_N\ge\left\lfloor\frac{N}{c(P)}\right\rfloor,\qquad
+ \liminf_{N\to\infty}\frac{U_N}{N}\ge\frac{1}{c(P)}>0 .
+\]
+More generally, exactly $s>0$ prime exceptions would give $U_N=\Theta(N^s)$.
+Infinitely many would give growth faster than every fixed power, by taking
+arbitrarily large finite sets of primes (\pvii{22}{VII, p.~22}). Thus even a
+polynomial upper bound would settle finiteness of the prime exceptions.
+
+Detection gives $U_N=0$ for every $N$. Together with the single-prime
+lower bound, this gives an exact criterion.
+\ratebox{\text{The Jones polynomial detects the unknot}\qquad\Longleftrightarrow\qquad
+ \liminf_{N\to\infty}\frac{U_N}{N}=0.}
+It would suffice to prove $U_{N_j}=o(N_j)$ along a single sequence
+$N_j\to\infty$. The present estimate divides by
+$A_N=\exp(N\log\Lambda+o(N))$. Even linear growth of $U_N$ gives an
+exponentially small fraction, so the estimate still allows all the powers
+of a single exceptional prime.
+\end{document}

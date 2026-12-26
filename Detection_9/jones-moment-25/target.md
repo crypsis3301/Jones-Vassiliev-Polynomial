@@ -1,0 +1,9 @@
+# Round 25. Can one Jones unit force many?
+
+Does V_K=1 for an oriented knot in the oriented three-sphere force the unknot? If there is a counterexample, investigate how many oriented prime counterexamples it forces, through minimum crossing number N. Seek a breakthrough over Papers I–VI on these questions and on the global distribution of prime units U_N among determinant-one primes P_N. Include finite-list populations P_N(S) as in IV. Preserve all genera and knot types. No assumption of a second successful filling or a vanishing colored obstruction. Keep object exclusions distinct from rate improvements. The comparison of Note 14 with later checked restrictions is unchanged.
+
+The fixed baseline is Jones-Vassiliev-Polynomial 9886e08473f894aaa4a4941c458e15037a510631 and the local prototype through Round 24. Papers I–IV in ../prime-jones-distribution and ../jones-moment-20,21,22 have manifest digests 49b943b6433f0b59650f5ce5da2e50b48685a53a7828656a96cb22bdf71c9a38, e637324ed9a22b95ec083846becc6db0f2990f6ca9d68fb10d2e89db16c189d1, c6cc40e3e73004980e18e5f31f5b857005f0a35f6361f22ca9ae984ed88fb6ff and 55034226e52a0db295a7bb8640bc955f26de5e5134315bab88d6f5e209e077be. Local only.
+
+Paper V in ../jones-moment-23 has manifest digest 4089b7324d4e7eef70ba42a4c011b626a8b414ad53c69c558c68ef87157081a0 and source digest 2f9538121103eb6ffb1a4bbd0bd96b1f1942c05fe6bea38f4f00e29d27f4c2ac. Keep the object comparison fixed. Distinguish a new absolute implication about hypothetical units from an improvement of the uniformity in the comparison populations.
+
+Paper VI in ../jones-moment-24 has manifest digest 3abea259a527ab88f121e7dcc66dd2e6c1dc002e9ca91f70cc8ae123e84b5731. No additivity or monotonicity of minimum crossing number is assumed. Also track the number of all nontrivial units including composite powers through actual minimum crossing bound compared with counts of all knot types and of all determinant-one types.

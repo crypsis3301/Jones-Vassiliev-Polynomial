@@ -1,0 +1,835 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[top=25mm,bottom=24mm,left=25mm,right=25mm,headheight=15pt,headsep=9mm,footskip=12mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,amssymb,mathpazo,microtype,fancyhdr,titlesec,booktabs,xcolor,tikz}
+\usepackage[colorlinks=true]{hyperref}
+\definecolor{ink}{HTML}{152E41}
+\definecolor{sea}{HTML}{00665B}
+\definecolor{mist}{HTML}{E5F2ED}
+\definecolor{slate}{HTML}{486276}
+\definecolor{rust}{HTML}{AA4B2D}
+\hypersetup{linkcolor=sea,urlcolor=sea,citecolor=sea,pdftitle={Mahler measure under connected sums},pdfsubject={Mixed products of Jones polynomials}}
+\newcommand{\tagline}[1]{\textsf{\footnotesize\bfseries\color{sea}#1}}
+\newcommand{\lead}[1]{\par\medskip\noindent\textbf{\color{sea}#1}\enspace}
+\newcommand{\panel}[1]{\par\smallskip\noindent\begingroup\setlength{\fboxsep}{9pt}\colorbox{mist}{\parbox{\dimexpr\linewidth-18pt\relax}{#1}}\endgroup\par\smallskip}
+\newcommand{\UU}{\mathcal U}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\repo}[2]{\href{https://github.com/crypsis3301/Jones-Vassiliev-Polynomial/blob/9886e08473f894aaa4a4941c458e15037a510631/#1}{#2}}
+\newtheoremstyle{main}{7pt}{6pt}{\itshape}{}{\color{sea}\bfseries}{.}{.5em}{}
+\theoremstyle{main}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\titleformat{\section}{\Large\bfseries\color{ink}}{\color{sea}\thesection}{.6em}{}
+\titlespacing*{\section}{0pt}{15pt plus 3pt minus 2pt}{8pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\tagline{JONES POLYNOMIALS}}\fancyhead[R]{\small\sffamily\color{slate}Mixed connected sums}
+\fancyfoot[L]{\footnotesize\sffamily\color{slate}Research draft\quad/\quad Note 15C}
+\fancyfoot[R]{\bfseries\color{sea}\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\setlength{\parindent}{1.2em}
+\setlength{\emergencystretch}{1.5em}
+\setlength{\abovedisplayskip}{7pt}
+\setlength{\belowdisplayskip}{7pt}
+\linespread{1.31}
+\setlength{\parskip}{2pt}
+\raggedbottom
+\begin{document}\color{ink}
+\newcommand{\np}{\newpage\section}
+\newcommand{\arx}[2]{\href{https://arxiv.org/pdf/#1}{#2}}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Det}{\operatorname{det}}
+\newcommand{\lk}{\operatorname{lk}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\C}{\mathbb C}
+\newcommand{\TT}{\mathbb T}
+\newcommand{\GG}{\mathcal G}
+\newcommand{\file}[1]{\texttt{#1}}
+\newcommand{\satellite}{\href{satellite15.pdf}{Note 15B}}
+\clubpenalty=5000\widowpenalty=5000\displaywidowpenalty=5000
+\noindent\tagline{RESEARCH NOTE \quad 15C \quad / \quad KNOT DETECTION}
+\vspace{7mm}
+
+\noindent{\huge\bfseries Mahler measure under connected sums\par}
+\smallskip
+\noindent{\Large\color{sea}One weight for many Jones polynomials\par}
+\bigskip
+
+\noindent Write $J_r(K)$ for the reduced, zero-framed Jones polynomial
+in dimension $r$ of an oriented classical knot in $S^3$. Thus $J_1=1$,
+$J_2=V$ and $J_r(U)=1$ for the unknot. On the circle $\TT$ take
+$q=e^{i\theta}$ and $d\mu=d\theta/(2\pi)$. Our two quantities are
+\[
+ M(F)=\exp\int_{\TT}\log|F|\,d\mu,\qquad
+ E(K)=\int_{\TT}|V_K|^2\,d\mu=\sum_j a_j^2,\quad V_K=\sum_j a_jq^j .
+\]
+Can the ordinary Jones coefficients control the third color for
+every knot? The proposed bound is
+\begin{equation}\tag{Q}\label{Q}
+                          M(J_3(K))\le E(K).
+\end{equation}
+The left side multiplies under connected sum. On the right, take
+the knots \file{K8n1} and \file{K14n21627} from the table below.
+Their energies are $3$ and $7$, yet the sum has energy only $15$.
+Even a proof of \eqref{Q} for each prime would leave a problem.
+
+\panel{\textbf{Two results for arbitrary numbers of summands.}
+For $n\ge1$ nontrivial torus knots of any types,
+\[
+                  M(J_3(K))\le 30^{n/4}<E(K)
+\]
+for their sum $K$. Separately, for a sum of $n\ge1$ entries from a
+table of $10\,207$ knots we prove $M(J_3(K))<E(K)$, with
+\[
+ \log\!\big(E(K)/M(J_3(K))\big)\ge 0.35n-0.63\qquad(n\ge2).
+\]
+Both results allow repetition and mirrors.}
+
+\medskip
+Each class admits its own probability density. Integrating the
+logarithms against it lets us add the bounds for different summands
+at a cost paid just once. We also characterize the weaker inequality
+obtained if we allow an arbitrary common probability measure.
+The universal question and unknot detection remain open.
+
+\np{Why a bound for the third color matters}\label{sec:units}
+The original question asks whether $V_K=1$ implies $K=U$.
+Call $K$ a \emph{unit} if $V_K=1$. For a unit the right side of
+\eqref{Q} is one. An integral Laurent polynomial $F\ne0$ has
+$M(F)\ge1$. Indeed after removing a power of $q$, write
+$F=a\prod_j(q-z_j)$ with $z_j\ne0$. Jensen's formula gives
+\[
+                     M(F)=|a|\prod_j\max(1,|z_j|).
+\]
+If $M(F)=1$, then $|a|=1$ and $|z_j|\le1$. The nonzero integral
+constant term forces every $|z_j|=1$.
+
+\begin{prop}\label{prop:unit}
+Suppose $M(J_3(K))\le1$ for every unit. Then for every knot $K$ we have
+\[
+             V_K=1\quad\Longleftrightarrow\quad J_3(K)=1
+             \quad\Longleftrightarrow\quad
+                       J_r(K)=1\ \text{for all }r\ge1.
+\]
+In particular the conclusion follows from a universal proof of \eqref{Q}.
+\end{prop}
+\begin{proof}
+We recall the argument of \satellite.
+Put $X_j=q^j+q^{-j}$. By Habiro's expansion in the normalization of
+\arx{math/0508100\#page=9}{Garoufalidis and L\^e, (11)--(12)},
+there are $H_k\in\ZZ[q^{\pm1}]$ depending on $K$, with $H_0=1$, such that
+\begin{equation}\label{hab}
+ J_r(K)=\sum_{k=0}^{r-1}H_k\prod_{j=1}^k(X_r-X_j).
+\end{equation}
+In particular $J_r(K;1)=1$. For a unit, \eqref{hab} at $r=2$
+forces $H_1=0$. Since $X_j(e^h)=2+j^2h^2+O(h^4)$, this gives
+$J_3(K;e^h)=1+O(h^4)$.
+
+By hypothesis every nonzero root $z$ of $J_3(K)$ lies on the
+circle. None equals one. Each contributes
+\[
+ \left.\frac{d^2}{dh^2}\log(e^h-z)\right|_{h=0}
+      =-\frac{z}{(1-z)^2}=\frac1{|1-z|^2}>0
+\]
+to the second logarithmic derivative. A monomial contributes zero.
+The expansion forces this derivative to vanish, so there are no such
+roots. The value and first derivative at $h=0$ give $J_3(K)=1$.
+
+We have obtained the implication $V=1\Rightarrow J_3=1$ for
+\emph{all} knots. This quantifier lets us apply it to cables.
+Start with any $K$ satisfying $J_3(K)=1$. Let $C_{\epsilon,p}K$ be
+the cable of winding $p\ge2$ and meridional coefficient $\epsilon=\pm1$
+in the zero framing. Use $D_j=[j]J_j$ for $j>0$,
+$[j]=(q^{j/2}-q^{-j/2})/(q^{1/2}-q^{-1/2})$, and $D_{-j}=-D_j$.
+The formula of \arx{1501.01574\#page=11}{Kalfagianni and Tran, (3)}
+is
+\[
+ D_r(C_{\epsilon,p}K)=q^{\epsilon p(r^2-1)/4}
+  \sum_{k=-(r-1)/2}^{(r-1)/2} q^{-\epsilon k(pk+1)}D_{2pk+1}(K),
+\]
+where the step is one. For even $p\ge2$ suppose the colors $p-1,p+1$
+of $K$ are one. At $r=2$ just these dimensions occur up to sign,
+so both cables have the ordinary value of $C_{\epsilon,p}U=U$.
+Their third colors are therefore one.
+
+At $r=3$ subtract the unknot formula and cancel the common prefactor.
+The $k=0$ term disappears. For the two signs we obtain
+\[
+ \begin{pmatrix}
+ q^{-(p+1)}&-q^{-(p-1)}\\
+ q^{p+1}&-q^{p-1}
+ \end{pmatrix}
+ \binom{D_{2p+1}(K)-[2p+1]}{D_{2p-1}(K)-[2p-1]}=0 .
+\]
+The determinant $q^2-q^{-2}$ is nonzero. Thus the colors $2p-1,2p+1$
+are one. Starting at $p=2$ and increasing by two covers every odd
+dimension, since after each step we have all odd colors through $2p+1$.
+
+For fixed $r$ and odd $s>r$, truncate \eqref{hab} at $s-1$ for
+both colors. The extra terms at $r$ contain $X_r-X_r$. Hence
+$X_s-X_r$ divides $1-J_r(K)$ in the Laurent ring. Its span
+(largest exponent minus smallest) is $2s$. Spans of nonzero
+polynomials add under multiplication, so $1-J_r(K)=0$. This proves
+the proposition since the last test includes $r=2$.
+\end{proof}
+
+This leaves the possibility of a nontrivial knot with all colors one.
+The product estimates below give no general exclusion of such a knot.
+
+\section{A single density for a product}\label{sec:weight}
+At generic $q$ a zero-framed long knot acts by a scalar on the simple
+object of dimension $r$. Closing and dividing by its quantum dimension
+identifies this scalar with $J_r$. Composing long knots therefore
+multiplies $J_r$, including $V$. See also
+\arx{0807.2679\#page=5}{van der Veen, \S2, Figure 2}.
+Multiplying a real Laurent polynomial by $\pm q^j$ or inverting $q$
+preserves its modulus on $\TT$. In particular we can take mirrors
+independently in all estimates.
+
+For $K$ and its mirrors alone, Jensen's inequality gives
+$\int |V_K|^{2n}\,d\mu\ge E(K)^n$. This was the repeated-sum
+observation of Note 14 (\file{mahoverview.md}). To see the change for mixed sums, take the
+two knots on the first page. Their ordinary polynomials up to the
+allowed operations are
+\[
+  1+q^2-q^5,\qquad -1+q+q^4-q^5+q^9-q^{10}+q^{11}.
+\]
+Multiplying gives the ascending coefficient list
+\[
+ (-1,1,-1,1,1,0,0,-1,0,0,0,2,-1,1,-1,1,-1).
+\]
+Its squared sum is $15<3\cdot7$. Our lower bound will come from an
+average for which all the factors can be treated independently.
+
+\begin{lemma}\label{lem:density}
+Let $f\ge0$ be a bounded density with $\int f\,d\mu=1$. Write
+\[
+ I_f(F)=\int f\log|F|^2\,d\mu,\qquad
+ D(f)=\int f\log f\,d\mu,\qquad 0\log0=0.
+\]
+For $P=K_1\#\cdots\#K_n$,
+\begin{equation}\label{weight}
+ \log E(P)\ \ge\ \sum_{i=1}^n I_f(V_{K_i})-D(f).
+\end{equation}
+Consequently if each $I_f(V_{K_i})-\log M(J_3(K_i))\ge\eta$,
+then $\log(E(P)/M(J_3(P)))\ge n\eta-D(f)$.
+\end{lemma}
+\begin{proof}
+Integrate $\prod_i |V_{K_i}|^2/f$ against $f\,d\mu$ on $\{f>0\}$.
+The result is at most $E(P)$. Apply concavity of $\log$ to obtain
+\eqref{weight}. All polynomial logarithms are integrable against a
+bounded density since zeros give logarithmic singularities. The last
+claim follows by additivity of $\log M$.
+\end{proof}
+
+To compute such averages we will use, for $|u|\le1$ and $k\ge1$,
+\begin{equation}\label{fourier}
+ \int\cos(k\theta)\log|1-uq|^2\,d\mu=-\frac{\Re(u^k)}{k},
+ \qquad \int\log|1-uq|^2\,d\mu=0 .
+\end{equation}
+For $|u|<1$ expand the logarithm. For $|u|=1$ take radial limits.
+After translating the angle, $|1-\rho e^{i\theta}|^2=
+(1-\rho)^2+4\rho\sin^2(\theta/2)$. For $1/2\le\rho<1$ the
+logarithms are dominated by a constant plus
+$2|\log|\sin(\theta/2)||$, which is integrable.
+
+\section{Mixed sums of torus knots}\label{sec:torus}
+Every nontrivial torus knot is $T(a,b)$ or its mirror for coprime
+integers $2\le a<b$. Put
+\[
+              p=(a-1)(b-1),\qquad c=a+b,\qquad L=2\log(4/3).
+\]
+\begin{theorem}\label{thm:torus}
+If $P$ is the sum of $n\ge1$ nontrivial torus knots with either
+handedness and arbitrary parameters, then
+\[
+ M(J_3(P))\le30^{n/4}<E(P),\qquad
+ \log E(P)\ge n\left(1-2\left(\frac{\sinh L}{L}-1\right)\log2\right)
+                        -(1-\log2).
+\]
+\end{theorem}
+
+We need two short numerators. Write $\doteq$ for equality up to
+a signed monomial and possible inversion of $q$. By Morton's formula
+as given in
+\href{https://guests.mpim-bonn.mpg.de/stavros/publications/printed/the_jones_slopes_of_a_knot.pdf\#page=23}{Garoufalidis, (26)},
+\begin{align*}
+ V_{T(a,b)}&\doteq\frac{A(q)}{1-q^2},
+ & A(q)&=1-q^{a+1}-q^{b+1}+q^c,\\
+ J_3(T(a,b))&\doteq\frac{B(q)}{1-q^3},
+ & B(q)&=1-q-q^p+q^{p+2a-1}+q^{p+2b-1}-q^{p+2c}.
+\end{align*}
+Indeed the indices in that formula are $1,2$ for our dimensions
+$2,3$. At index $1$ the two summands give numerator $A$ after a
+shift. At index $2$ the three summands give, over $1-q^3$,
+\[
+ C(q)=1-q^{2a+1}-q^{2b+1}+q^{2c}+q^{ab+c}-q^{ab+c+1}
+\]
+up to a monomial. Here $B(q)=-q^{ab+c+1}C(q^{-1})$.
+
+\lead{The common denominator suggests the weight.}
+A uniform average of $\log|1-q^2|^2$ is zero. Its $\cos(2\theta)$
+moment is $-1$ by \eqref{fourier} in the variable $q^2$. Thus
+\[
+              f=1+\cos(2\theta)=|1+q^2|^2/2
+\]
+is a probability density giving $I_f(1-q^2)=-1$. The same calculation
+with a plus sign gives $I_f(1+q^2)=1$, hence $D(f)=1-\log2$.
+Dividing by the ordinary denominator gains one in $I_f(V)$.
+To see how much the numerator can cost us, use its two missing
+coefficients.
+
+\begin{lemma}\label{lem:toruslower}
+For every allowed $a,b$,
+\[
+ I_f(A)\ \ge\ -2\left(\frac{\sinh L}{L}-1\right)\log2 .
+\]
+\end{lemma}
+\begin{proof}
+Write $A=\prod_j(1-u_jq)$. The zero coefficients of $q,q^2$
+give $\sum_j u_j^2=0$ by Newton's identities. Also $|u_j|<4/3$,
+since a root with $|q|\le3/4$ would give
+\[
+                 1\le(3/4)^3+(3/4)^4+(3/4)^5=999/1024 .
+\]
+For $|u_j|>1$ write $u_j=e^{t_j+i\phi_j}$ and replace $u_j$ by
+$1/\bar u_j$ in the cosine moment. Indeed on the circle
+$|1-u_jq|=|u_j|\,|1-q/\bar u_j|$, and the constant affects only
+the mean. The sum $-\frac12\Re\sum_j u_j^2$ before these replacements
+is zero. Each replacement adds
+$\frac12(e^{2t_j}-e^{-2t_j})\cos(2\phi_j)$ to this sum. Thus
+\[
+ I_f(A)=2\log M(A)+
+         \sum_{|u_j|>1}\sinh(2t_j)\cos(2\phi_j).
+\]
+Now $\sum_{|u_j|>1}t_j=\log M(A)\le\log2$, since $M(A)^2\le
+\int|A|^2\,d\mu=4$ by Jensen and Parseval. For $0<2t_j<L$,
+$\sinh(2t_j)\le 2t_j\sinh(L)/L$ by the positive power series for
+$\sinh(x)/x$. Substitution gives the lower bound.
+\end{proof}
+
+Since $I_f(V)=I_f(A)+1$, Lemma~\ref{lem:density} proves the energy
+estimate in Theorem~\ref{thm:torus}. The six terms of $B$ give
+$M(J_3)\le\sqrt6$ immediately, as in Note 14. For a better estimate
+we use the same operation that will certify individual table entries.
+
+\lead{Squaring the roots.}
+For a polynomial $F(q)=F_0(q^2)+qF_1(q^2)$ set
+\[
+ \GG F(q)=F_0(q)^2-qF_1(q)^2,\qquad
+ (\GG F)(q^2)=F(q)F(-q).
+\]
+This is the Graeffe transform. Since both $q\mapsto q^2$ and
+$q\mapsto-q$ preserve normalized circle measure,
+$M(\GG F)=M(F)^2$. Write $\|F\|_2^2=\int|F|^2\,d\mu$.
+For every integer $i\ge0$,
+\begin{equation}\label{graeffe}
+                   M(F)^{2^{i+1}}\le \|\GG^i F\|_2^2.
+\end{equation}
+
+\begin{lemma}\label{lem:torusupper}
+For every allowed $a,b$ one has $M(J_3(T(a,b)))^4\le30$.
+\end{lemma}
+\begin{proof}
+The denominator $1-q^3$ has measure one. Since $p$ is even,
+squaring the two parts of $B$ gives
+\begin{align*}
+ \GG B={}&1+q^p+2q^{p/2+a}+2q^{p/2+b}+2q^{p+c}+q^{p+2c}\\
+         &-q-2q^{p/2}-2q^{p/2+c}-q^{p+2a-1}-q^{p+2b-1}-2q^{p+c-1}.
+\end{align*}
+The twelve terms before combining have squared sum $30$.
+Combining opposite signs can only lower the squared sum once
+terms of the same sign have been grouped.
+
+Among the six terms with positive sign, the two highest
+degrees exceed all four others. The only possible coincidences require $p=2a$ or $p=2b$,
+equivalently $(a-1)(b-3)=2$ or $(a-3)(b-1)=2$.
+The first gives $(2,5),(3,4)$ and the second gives no pair.
+Among negative terms, $1\le p/2$ and
+\[
+ p+2a-1<p+c-1<p+2b-1,\qquad p/2<p/2+c\le p+c-1 .
+\]
+Thus a repeated degree requires $p=2$, giving $(2,3)$, or
+$p/2+c=p+2a-1$, giving $(a-3)(b+1)=-2$, impossible.
+For $(2,5)$ and $(3,4)$ substitution gives squared sum $30$ in
+each case. For $(2,3)$ the first three squared sums are
+$38,1494,211318$. For example, the ascending list for $\GG^3 B$ is
+\[
+ (1,-15,105,-246,150,-149,268,-143,44,-24,8,0,1).
+\]
+Use \eqref{graeffe} at $i=3$ for this last pair, since
+$211318<30^4$, and at $i=1$ otherwise.
+\end{proof}
+
+\begin{proof}[Completion of Theorem~\ref{thm:torus}]
+The upper estimate multiplies. For $n\ge5$ the energy estimate
+already suffices, since
+\[
+ 1-2\left(\frac{\sinh L}{L}-1\right)\log2
+       >0.922>\frac{\log30}{4}+\frac{1-\log2}{5}.
+\]
+For exact checks, $\sinh L=175/288$, $L>0.57536$,
+$0.693147<\log2<0.693148$ and $\log30<3.402$. The logarithm bounds
+follow by using $t=1/7,1/3,1/31$, respectively, in
+\begin{equation}\label{series}
+ \log\frac{1+t}{1-t}
+ =2\sum_{j=0}^{10}\frac{t^{2j+1}}{2j+1}+R(t),\qquad
+ 0\le R(t)\le\frac{2t^{23}}{23(1-t^2)}\quad(0\le t<1),
+\end{equation}
+and writing $\log30=5\log2-\log(16/15)$.
+
+For $n<5$ use the ordinary quotients $A/(1-q^2)$, choosing
+each handedness freely because $E$ is unchanged. Expand the
+product at zero. Its coefficients in degrees $0,2,4$ are
+\[
+                     1,\qquad n,\qquad \binom{n+1}{2}-m,
+\]
+where $m\le n$ counts the pairs with one parameter equal to $3$.
+Indeed all nonconstant numerator terms have degree at least three,
+and degree four occurs exactly for this parameter. Thus for
+$n=2,3,4$ the energy is at least $1+n^2+\binom n2^2$, giving
+$6,19,53$, respectively. Each exceeds $30^{n/4}$. For $n=1$
+the first two displayed coefficients give $E\ge2$, and
+$E\equiv V(1)=1\bmod 2$ since the coefficients are integral.
+Hence $E\ge3>30^{1/4}$.
+\end{proof}
+
+\section{Products from a finite table}\label{sec:table}
+For the second class we used
+\href{https://knotinfo.org/homelinks/database_download.php}{KnotInfo's
+planar diagrams through 16 crossings}. KnotInfo generated these
+diagrams with SnapPy from the Dowker--Thistlethwaite codes at Knot Atlas.
+The archive \file{PD.zip} contains the file \file{PD\_3-16.txt}.
+For each of its $1\,701\,935$ diagram rows compute $E$ and retain
+precisely the rows with $E\le175$.
+
+Let $\mathcal A$ be the resulting list. For each retained row we
+store both polynomials in \file{extended.jsonl}.
+Section~\ref{sec:replay} identifies the exact files.
+
+\begin{center}
+\small
+\begin{tabular}{lrrrrrrr}
+\toprule
+Crossings &3&4&5&6&7&8&9\\
+Rows retained &1&1&2&3&7&19&23\\
+\midrule
+Crossings &10&11&12&13&14&15&16\\
+Rows retained &43&86&227&668&1\,342&2\,814&4\,971\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+These are $10\,207$ distinct names and $9\,671$ distinct ordered
+pairs of lists before identifying reversals. The result for products
+uses precisely these rows. Interpreting the source as the complete
+prime-knot census through 16 crossings relies on KnotInfo's
+enumeration.
+
+\begin{theorem}\label{thm:table}
+For every $n\ge1$, let $P$ be a sum of $n$ members of $\mathcal A$,
+allowing repetitions and mirrors. Then
+\[
+ M(J_3(P))< E(P),\qquad
+ \log\frac{E(P)}{M(J_3(P))}\ge0.35n-0.63\quad(n\ge2).
+\]
+\end{theorem}
+
+There is no bound on the total crossing number in the theorem.
+Theorem~\ref{thm:torus} allows arbitrary torus parameters.
+Theorem~\ref{thm:table} allows arbitrary mixtures within $\mathcal A$.
+Neither argument covers arbitrary mixtures from the union.
+
+\lead{From the planar diagram to the two polynomials.}
+Here are details of the finite computation. Use the bracket variable
+$A$, $x=A^2$, circle value $d=-x-x^{-1}$ and empty bracket one.
+Then $x^2=q^{-1}$ in the convention $q=A^{-4}$. With $D$ a knot
+diagram and $D^2$ its blackboard two-parallel, we use, up to
+framing monomials and choice of mirror,
+\begin{equation}\label{bracket}
+            V=\frac{\langle D\rangle}{d},\qquad
+            J_3=\frac{\langle D^2\rangle-1}{d^2-1}.
+\end{equation}
+For the second formula the annular Chebyshev polynomial of degree
+two is $z^2-1$, by
+\href{https://users.math.msu.edu/users/kalfagia/KaLee.pdf\#page=7}
+{Kalfagianni and Lee, (5)--(6)}. Thus we subtract the empty diagram
+\emph{before} dividing by the value on the unknot. A change of
+framing multiplies each colored value by a signed monomial.
+The divisors in \eqref{bracket} are associates of $1+x^2$ and
+$1+x^2+x^4$, respectively.
+
+At a crossing with cyclic labels $(a,b,c,d')$ the two smoothings
+pair $ab,cd'$ or $bc,d'a$. Use respective weights $A^{-1},A$,
+allowing a global mirror. After processing some crossings, a smoothing
+consists of closed circles and paths pairing the exposed edge ends.
+Store the pairing and the total weight for it, each closed circle
+already contributing $d$. When joining two ends of the same path,
+erase the path and multiply by $d$. Otherwise pair their other ends,
+using a previously unseen end as its own other end. This splices the
+paths. Adding the weights with the same resulting pairing implements
+the bracket expansion by induction. At the end only the empty pairing
+remains. Reordering crossings to keep few exposed edges changes no sum.
+
+The first pass, \file{energy.cpp}, scales both crossing weights by
+$A$, giving $1,x$. It divides by $1+x^2$ and sums the squares of the
+quotient coefficients. Only one parity of $x$ occurs after a shift,
+so the result is exactly $E$. The second pass, \file{table.py},
+recomputes this polynomial on every retained row, checks the energy
+and evaluates the two-parallel. To specify the latter, double the
+four labels in local cyclic order into pairs
+$(a,b),(c,d'),(e,f),(g,h)$, reversing the order of the two copies of
+each edge at its opposite endpoint. With four fresh internal labels
+$j,k,l,m$, the four crossings of the grid are
+\[
+           (a,j,k,h),\quad (b,c,l,j),\quad
+           (l,d',e,m),\quad(k,m,f,g).
+\]
+Following opposite positions pairs $a$ to $f$, $b$ to $e$, $c$ to
+$h$ and $d'$ to $g$. The first and third positions give the underpass
+at every small crossing. Thus both copies of the underpassing strand
+run under both copies of the other.
+
+\lead{Exact arithmetic in the two passes.}
+In a connected projection with $m$ crossings each smoothing increases
+the number of connected components by at most one. Thus a full state
+has at most $m+1$ circles, also bounding circles already closed in
+a partial state. This applies to the doubled projection since the
+four-crossing grid is connected. The sum of absolute coefficients
+before division is at most $2^m2^{m+1}=2^{2m+1}$, by summing the
+bounds for all states. The same bound holds at intermediate steps.
+
+In the first pass $m\le16$. Exponents relative to position $17$
+lie in $[-(m+1),2m+1]$ and the program checks the array bounds
+on the updates. After removing one circle each state contributes
+a shifted signed binomial row of order at most $m$. Its squared
+norm is at most $\binom{2m}m$. By the triangle inequality,
+\[
+            E\le 4^m\binom{2m}m
+                  \le 2\,581\,620\,617\,316\,925\,440<2^{63}.
+\]
+The quotient coefficients are bounded in absolute sum by $2^{2m}$.
+Long division subtracts a quotient coefficient from an original
+coefficient two positions higher. Together these bounds justify
+signed 64-bit arithmetic including partial sums of squares.
+
+The second pass uses arbitrary-precision integers. For $m$ crossings
+in the diagram currently being evaluated, substitute the base
+$X=2^{2m+5}$ for $x$, start with the shift $x^{m+1}$ and scale
+each crossing by $A^3$, giving weights $x,x^2$. The initial shift
+makes every division by $X$ for a loop exact. For a doubled diagram
+$4\mid m$, and subtracting one in \eqref{bracket} now means subtracting
+$X^{m+1+3m/2}$. The coefficient bound $2^{2m+1}+1<X/2$ makes
+balanced digit extraction unambiguous. The program checks parity,
+exact division and absolute value one at $1$. Removing the starting
+power and choosing the sign to give value one yields the stored
+lists, in ascending order in $x^2$.
+
+Each output row contains the knot name, $E$, a Graeffe step for the
+individual inequality, and the ordinary and third-color lists.
+The product verification below recomputes the step from the lists.
+
+\section{A certificate for every product of table entries}
+Write $c_j=\cos(j\theta)$. For the rest of the table argument use
+\begin{equation}\label{density}
+ \begin{split}
+ H&=2(8-5c_1+5c_2-2c_4-c_5-2c_6+c_7-2c_9),\\
+ f&=H^2/384=\sum_{k=-18}^{18}f_kq^k .
+ \end{split}
+\end{equation}
+The constant coefficient of $H^2$ is $384$, so this is a probability
+density with $f_{-k}=f_k\in\RR$ and $|f_k|\le1$. We will prove
+\begin{align}
+ D(f)&<0.63,\label{entropy}\\
+ I_f(V_K)-\log M(J_3(K))&\ge0.35\quad(K\in\mathcal A),\label{gap}\\
+ M(J_3(K))&<E(K)\quad(K\in\mathcal A).\label{single}
+\end{align}
+The first two suffice from $n=2$ on. At $n=1$ the bound
+$0.35-0.63$ is negative, which explains the third check.
+
+\lead{Entropy.}
+The fourth derivative of $\log y$ is negative for $y>0$.
+Taylor expansion at two gives the global upper bound
+\[
+       \log y\le\log2-\frac{11}6+\frac32 y-\frac38 y^2+\frac1{24}y^3 .
+\]
+Multiply by $y$, extending to zero, and integrate at $y=f$.
+By taking the constant terms of the powers in \eqref{density},
+\[
+ \int (f,f^2,f^3,f^4)\,d\mu=
+ \left(1,\frac{39877}{18432},\frac{18120577}{3145728},
+                      \frac{44502248449}{2717908992}\right).
+\]
+Using $\log2<0.693148$ from \eqref{series}, we obtain
+\[
+        D(f)\le\frac{639160425760681}{1019215872000000}<0.63 .
+\]
+
+\lead{The ordinary polynomial.}
+For a real polynomial $F=a\prod_j(q-z_j)$ put
+$w(z)=z/\max(1,|z|^2)$. Then
+\begin{align}
+ I_f(F)&=2\log|a|+\sum_j \Psi(z_j),\label{root}\\
+ \Psi(z)&=\log\max(1,|z|^2)
+                -2\sum_{k=1}^{18}\frac{f_k}{k}\Re\!\big(w(z)^k\big).
+ \nonumber
+\end{align}
+Indeed for $|z|\le1$, $|q-z|=|1-\bar z q|$. For $|z|>1$,
+$|q-z|=|z|\,|1-q/z|$. Apply \eqref{fourier} in each case,
+using $\Re(\bar u^k)=\Re(u^k)$.
+
+To use only finitely many digits of each root, we need a bound
+valid across the circle. The first term of $\Psi$ is $2$-Lipschitz
+since the radial derivative where defined has modulus at most two.
+The map $w$ is $1$-Lipschitz. On the disk it is the identity, and for
+two exterior points it divides their distance by the product of their
+moduli. For a mixed pair, split the segment at the circle.
+The $k$th power map on the closed disk has Lipschitz constant $k$
+by factoring a difference of powers. Summing in \eqref{root} gives
+\begin{equation}\label{lip}
+                  |\Psi(z)-\Psi(v)|\le38|z-v|.
+\end{equation}
+
+Here is the integer computation in \file{mixedverify.py}. Let
+$S=10^{10}$, $R=10^4$, and $r=R/S=10^{-6}$. The script first
+proposes centers $(a+ib)/S$ with integral $a,b$ using a floating-point
+root finder. To certify a center for $F=\sum_{\ell=0}^d p_\ell q^\ell$
+of degree $d$, expand
+\[
+   S^d F\big((a+ib+RX)/S\big)=\sum_{j=0}^d b_j X^j,\qquad
+   b_j=R^j\sum_{\ell=j}^d
+   p_\ell\binom{\ell}j(a+ib)^{\ell-j}S^{d-\ell}.
+\]
+The $b_j$ are Gaussian integers. Test
+\[
+       \max(|\Re b_1|,|\Im b_1|)
+          >\sum_{j\ne1}(|\Re b_j|+|\Im b_j|).
+\]
+On $|X|=1$ the linear term then dominates the sum of all other terms.
+Rouch\'e's theorem gives exactly one root in the disk of radius $r$.
+Require $d$ centers and pairwise distances strictly greater than
+$2r$, tested by squared distances. This accounts for the full degree.
+If the disks fail, a polynomial gcd with the derivative proposes a
+split. The program verifies the two smaller integral factors by
+multiplication before recursing. Applying \eqref{root} to each factor
+counts repeated roots with their multiplicities.
+
+For a rational $x\ge1$ in a logarithm, write $x=2^j y$ with
+$1\le y<2$. Use $0.693147j$ and the eleven terms of
+\eqref{series} at $t=(y-1)/(y+1)$ for a lower bound on $\log x$.
+At the centers all the other terms of \eqref{root} are rational.
+Multiply by $S$ and round each term down, including the negative
+terms. For each center subtract $38R$ by \eqref{lip}. Including
+the leading coefficient of each factor gives an integer $l$
+satisfying $l/S\le I_f(V_K)$. Either order of an ordinary coefficient
+list gives the same integral by invariance of the modulus.
+No precision assumption on the proposed centers enters the bound.
+
+\lead{The third color.}
+For a row with stored polynomials $V,J$ recompute $e=\|V\|_2^2$
+and check the stored energy. At step $i\ge0$ let
+\[
+          m_i=\|\GG^i J\|_2^2,\qquad t_i=2^{i+1},\qquad
+          b_i=1+\lfloor\log_2 m_i\rfloor .
+\]
+Here $m_i$ is a positive integer, and $b_i$ is its binary length.
+By \eqref{graeffe},
+\[
+     M(J)^{t_i}\le m_i,\qquad
+     \log M(J)\le\frac{\log m_i}{t_i}
+                     < \frac{0.693148\,b_i}{t_i}.
+\]
+Thus the two exact comparisons to make are
+\begin{equation}\label{checks}
+          m_i\le e^{t_i},\qquad
+          0.693148\,b_i\le (l/S-0.35)t_i .
+\end{equation}
+The first proves the individual estimate and the second proves
+\eqref{gap}. Once the first succeeds we keep its conclusion even if
+we use a later step for the second.
+
+To see strictness in \eqref{single}, every row has $e\ge3$.
+Equality in the first comparison could give $M(J)=e$ only if
+$\GG^i J$ had constant modulus, by equality in Jensen.
+A polynomial with two distinct extreme degrees has a nonzero
+outermost Fourier coefficient in its squared modulus, the product
+of its extreme coefficients. The transform preserves both extreme
+degrees, as seen by multiplying $J(q)J(-q)$. Thus equality would
+force $J$ to be a monomial. Then $|J(1)|=1$ gives $M(J)=1<e$.
+
+\begin{center}
+\small
+\begin{tabular}{lrrrrrrrr}
+\toprule
+Step $i$ &0&1&2&3&4&5&6&7\\
+\midrule
+First comparison &2\,866&6\,187&1\,153&1&0&0&0&0\\
+Both certified &162&4\,520&5\,504&9&2&7&1&2\\
+\bottomrule
+\end{tabular}
+\end{center}
+Each row of this display counts the $10\,207$ inputs by first
+success of the indicated test. For example, for the two knots on
+the first page the verification gives
+\[
+\begin{array}{lrrr}
+ \toprule
+     &l&i& b_i\\
+ \midrule
+ \file{K8n1}      &9\,056\,176\,272&5&50\\
+ \file{K14n21627} &19\,425\,714\,948&3&36\\
+ \bottomrule
+\end{array}
+\]
+at the steps where both conclusions are available. Subtracting
+$0.693148\, b_i/t_i$ from $l/S$ gives more than $0.35$ in each case.
+Their product therefore passes the bound despite the decrease from
+$21$ to $15$ in the energy comparison.
+
+\begin{proof}[Completion of Theorem~\ref{thm:table}]
+The single-row comparisons prove \eqref{single}. For $n\ge2$
+apply Lemma~\ref{lem:density} with \eqref{entropy} and \eqref{gap}.
+The resulting lower bound $0.35n-0.63$ is already positive at $n=2$.
+\end{proof}
+
+\section{Reproducing the finite computation}\label{sec:replay}
+The source member, the two stages of diagram computation, the
+stored rows and the certificate verifier are identified by the
+following SHA-256 digests. The digest of the extracted member
+also identifies the input if the archive is repacked.
+
+\begingroup\footnotesize\linespread{1.08}\selectfont
+\begin{verbatim}
+PD.zip
+984fea5f1276b4c51e39bc4e70e7d1638a8666503b0e57b5afc26e6f9840e8fb
+PD_3-16.txt
+96a8cc9fb3d90410e95796f0812f859a807d42a88d48eb3e01d6e24b4f75d0a4
+energy.cpp
+f8fc5b0a56f986731dd62a093650e3a189186fe1adfebafbc72d8852cfadca5f
+table.py
+8f6aa5cb8fa8f4418992f80cb31de3eec764f21c9f60cfb2e1a18f04168b39e4
+extended.jsonl
+23f6893468d309db2de06e23793b208a4deac9cfd483ff5ea27519679418559d
+mixedverify.py
+1573ba5bcde9eecaf780f72b43d9cf00cf0aeec980be74b625cf82109bb1e84f
+\end{verbatim}
+\endgroup
+
+In the directory containing these programs, set \file{PD\_ZIP} to
+the path of the archive. The following Bash commands use a C++17
+compiler with OpenMP and Python 3.10 or later with assertions enabled.
+The worker count can be changed.
+
+\begingroup\footnotesize\linespread{1.08}\selectfont
+\begin{verbatim}
+set -eo pipefail
+tmp=$(mktemp -d)
+g++ -O3 -std=c++17 -fopenmp energy.cpp -o "$tmp/energy"
+unzip -p "$PD_ZIP" PD_3-16.txt |
+  OMP_NUM_THREADS=8 "$tmp/energy" 175 > "$tmp/hits"
+python3 -I table.py 8 < "$tmp/hits" > "$tmp/out"
+cmp "$tmp/out" extended.jsonl
+python3 -I mixedverify.py "$tmp/out" 8
+\end{verbatim}
+\endgroup
+
+The first pass returns $10\,207$ hits from $1\,701\,935$ diagrams.
+The comparison checks the regenerated file byte for byte.
+To check just the polynomial product theorem from its coefficient
+lists, run \file{python3 -I mixedverify.py extended.jsonl 8}.
+The verifier checks the entropy bound and reports the second line of
+the step counts. The first line can be read from the third field
+of the regenerated rows.
+
+\section{What a common measure can decide}\label{sec:measure}
+The densities used in the two proofs gave a strictly positive
+contribution per factor. Suppose we only ask for a nonnegative
+contribution and allow the measure to concentrate on sets of
+circle measure zero. The following equivalence describes exactly
+the resulting loss. For a knot $K$ set
+\[
+ g_K(q)=\log|V_K(q)|^2-\log M(J_3(K)),\qquad
+ s(K)=\#\{j:[q^j]V_K\ne0\}.
+\]
+At a zero take $g_K=-\infty$. It is bounded above, so its integral
+against any probability measure is defined, possibly as $-\infty$.
+
+\begin{theorem}\label{thm:general}
+For any collection $\mathcal B$ of knots, the following are equivalent.
+Here a product $P$ means a nonempty finite connected sum from
+$\mathcal B$ with repetitions allowed.
+\begin{enumerate}
+ \item There exists a Borel probability measure $\nu$ on $\TT$ with
+       $\int g_K\,d\nu\ge0$ for every $K\in\mathcal B$.
+ \item Every product $P$ satisfies
+       $M(J_3(P))\le\|V_P\|_\infty^2$, where the norm is the
+       maximum modulus on $\TT$.
+ \item Every product $P$ satisfies $M(J_3(P))\le s(P) E(P)$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Under condition 1 integrate $g_P=\sum_i g_{K_i}$ and bound its
+average by its maximum to get condition 2. For condition 3 apply
+Cauchy--Schwarz to the $s(P)$ nonzero coefficients of $V_P$.
+Conversely, apply condition 3 to the $m$-fold sum $P^{\#m}$. Then
+\[
+ M(J_3(P))^m
+    \le (1+m\,\spn V_P)\|V_P\|_\infty^{2m}
+\]
+because $V_P^m$ has span $m\,\spn V_P$ and its squared integral
+is at most its squared supremum. Taking $m$th roots and letting
+$m$ tend to infinity gives condition 2.
+
+It remains to construct a single measure from condition 2. For
+a positive integer $N$ let $g_{K,N}=\max(g_K,-N)$, continuous even
+at the zeros. Take any finite list $h_1,\ldots,h_d$ of these
+truncations. We claim
+\[
+          \max_{q\in\TT}\sum_{j=1}^d \lambda_jh_j(q)\ge0
+                    \qquad (\lambda_1,\ldots,\lambda_d\ge0).
+\]
+For nonnegative integers, a nonzero list of multiplicities gives a
+product whose $g_P$ has nonnegative maximum by condition 2.
+Truncating only increases the sum. The zero list is immediate.
+Clearing denominators proves the claim for rationals, and uniform
+convergence of finite combinations of the bounded $h_j$ gives the
+real case.
+
+Take the compact convex hull of the vectors
+$(h_1(q),\ldots,h_d(q))$ in $\RR^d$. If it missed the closed positive
+orthant, strict separation would give a linear functional with
+maximum on the hull strictly below its infimum on that orthant.
+Its coefficients would have to be nonnegative, or the infimum
+would be $-\infty$. But then the infimum is zero, contradicting
+the claim. A convex combination in the intersection gives a finitely
+supported probability measure satisfying all $d$ inequalities.
+
+Each integral constraint on a continuous truncation is closed in
+the weak topology on probability measures on $\TT$. This space is
+compact, so the finite intersection property gives one $\nu$ satisfying
+all the truncated inequalities. For each $K$, subtract $g_{K,N}$
+from a fixed nonnegative upper bound and use monotone convergence
+as $N\to\infty$. This proves condition 1.
+\end{proof}
+
+Failure of the common-measure condition would produce a finite $P$
+with $\rho=M(J_3(P))/\|V_P\|_\infty^2>1$. Its powers would violate
+\eqref{Q} exponentially, since
+\[
+       \frac{M(J_3(P^{\#m}))}{E(P^{\#m})}\ge \rho^m .
+\]
+In the other direction, a common measure for \emph{all} knots would
+give $M(J_3(K))\le1$ on every unit because $s(K)=E(K)=1$ there.
+Thus even the relaxed estimate would suffice for
+Proposition~\ref{prop:unit}. Removing the factor $s(P)$ for general
+products requires further control. For the two classes above, the explicit
+densities and the checks for short products give that control.
+The existence of a common measure for all knots remains open.
+
+\end{document}

@@ -1,0 +1,1770 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[top=25mm,bottom=24mm,left=25mm,right=25mm,headheight=15pt,headsep=9mm,footskip=12mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,amssymb,mathpazo,microtype,fancyhdr,titlesec,booktabs,xcolor,tikz}
+\usepackage[colorlinks=true]{hyperref}
+\definecolor{ink}{HTML}{152E41}
+\definecolor{sea}{HTML}{00665B}
+\definecolor{mist}{HTML}{E5F2ED}
+\definecolor{slate}{HTML}{486276}
+\definecolor{rust}{HTML}{AA4B2D}
+\hypersetup{linkcolor=sea,urlcolor=sea,citecolor=sea,pdftitle={Prime knots and finite tests},pdfsubject={Simultaneous approximation in a short crossing interval}}
+\newcommand{\tagline}[1]{\textsf{\footnotesize\bfseries\color{sea}#1}}
+\newcommand{\lead}[1]{\par\medskip\noindent\textbf{\color{sea}#1}\enspace}
+\newcommand{\panel}[1]{\par\smallskip\noindent\begingroup\setlength{\fboxsep}{9pt}\colorbox{mist}{\parbox{\dimexpr\linewidth-18pt\relax}{#1}}\endgroup\par\smallskip}
+\newcommand{\UU}{\mathcal U}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\repo}[2]{\href{https://github.com/crypsis3301/Jones-Vassiliev-Polynomial/blob/9886e08473f894aaa4a4941c458e15037a510631/#1}{#2}}
+\newtheoremstyle{main}{7pt}{6pt}{\itshape}{}{\color{sea}\bfseries}{.}{.5em}{}
+\theoremstyle{main}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\titleformat{\section}{\Large\bfseries\color{ink}}{\color{sea}\thesection}{.6em}{}
+\titlespacing*{\section}{0pt}{0pt}{10pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\tagline{JONES POLYNOMIALS}}\fancyhead[R]{\small\sffamily\color{slate}Prime knots and finite tests}
+\fancyfoot[L]{\footnotesize\sffamily\color{slate}Research draft\quad/\quad 25 December 2026}
+\fancyfoot[R]{\bfseries\color{sea}\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\setlength{\parindent}{1.2em}
+\setlength{\emergencystretch}{1.5em}
+\setlength{\abovedisplayskip}{7pt}
+\setlength{\belowdisplayskip}{7pt}
+\linespread{1.32}
+\setlength{\parskip}{2pt}
+\raggedbottom
+\begin{document}\color{ink}
+\newcommand{\np}{\newpage\section}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\wt}{\operatorname{wr}}
+\newcommand{\Hx}{\mathcal H}
+\newcommand{\RRR}{\mathcal R}
+\newcommand{\A}{\mathcal A}
+\newcommand{\FF}{\mathbb F}
+\newcommand{\arx}[2]{\href{https://arxiv.org/pdf/#1}{#2}}
+\newcommand{\ZZZ}{\mathcal Z}
+\newcommand{\rk}{\mathsf{I}}
+
+\newcommand{\CC}{\mathbb C}
+\newcommand{\cat}{\operatorname{Cat}}
+\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\id}{\operatorname{Id}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\B}{\mathcal B}
+\newcommand{\Sph}{\mathbb S}
+\newcommand{\spant}{\operatorname{span}_t}
+\newcommand{\eps}{\varepsilon}
+\noindent\tagline{RESEARCH NOTE \quad 11 \quad / \quad KNOT DETECTION}
+\par\medskip
+\noindent{\LARGE\bfseries How closely can prime knots imitate\\[2pt]a given knot?\par}
+\medskip
+\noindent{\large\color{slate}Jones evaluations, finite type invariants and finite groups\par}
+\bigskip
+
+Take the unknot and a large crossing budget $N$. Compare its
+Jones polynomial with those of prime knots near that budget.
+Allow any satellite operation before testing, use every root
+of unity up to a given order, and check every finite type
+invariant up to a given degree. Also ask whether any of a
+list of finite groups sees a nonabelian image of the knot
+group. How much uncertainty can remain?
+
+\panel{For every sufficiently large $N$, exponentially many
+prime knots in an interval of \textbf{constant width} above
+$N$ pass all these tests simultaneously. The root orders
+and group sizes grow as $N^{1/3}$. The finite type degrees
+grow as $N^{0.694\ldots}$. Yet the full Jones polynomials
+have span $3N/4+O(1)$.}
+
+We can take any knot as the target, even a composite knot.
+The approximating knots may be required to be ribbon
+concordant from it. One construction gives the same
+Seifert form on specified surfaces and even gives a single
+map accounting for all the finite group tests.
+
+The construction combines two kinds of commutators. One
+is erased by any of many evaluations. The other raises
+the degree at which a finite type invariant can notice
+the change. A two-strand calculation in every color
+locates the resulting knots within a bounded error in
+\emph{minimum} crossing number.
+
+The original question concerns exact equality $V_K=1$.
+Every approximating knot here eventually fails that equality.
+Whether the Jones polynomial detects the unknot, and whether
+there are only finitely many prime exceptions, remain open.
+
+\np{Simultaneous approximation}\label{main}
+Work with oriented tame knots in $S^3$. Write $c(J)$ for
+minimum crossing number, $X_J$ for the compact exterior
+and $V_J(t)$ for the ordinary Jones polynomial, $V_U=1$.
+Let
+\[
+ \varphi=(1+\sqrt5)/2,\qquad \alpha=\log_2\varphi,\qquad
+ h=\lfloor N^{1/3}/100\rfloor,\quad d_N=\lfloor N^\alpha/1000\rfloor .
+\]
+Patterns are knots in a solid torus. Satellites use the
+preferred longitude. The core pattern is allowed.
+
+\begin{theorem}\label{mainthm}
+For every knot $K$ there is a constant $B_K$ such that for
+all sufficiently large integers $N$ at least $\exp(0.08N)$
+distinct prime knots $J$ satisfy
+\[
+ N<c(J)\le N+B_K,\qquad
+       \big|\spant V_J-3N/4\big|\le B_K .
+\]
+Each has genus, bridge number and unknotting number at most
+$B_K$. All the following hold for each $J$.
+\begin{enumerate}
+\item For every pattern $Q$, $V_{Q(J)}(\zeta)=V_{Q(K)}(\zeta)$
+at every root of unity of order at most $h$.
+\item For every $Q$, the knots $Q(J),Q(K)$ agree on every
+finite type invariant of degree at most $d_N$, with values
+in any abelian group.
+\item A peripheral-preserving degree-one map $X_J\to X_K$
+induces a surjection on groups and by pullback a bijection
+on homomorphisms to every finite group of exponent at most
+$h$. This includes every group of order at most $h$.
+\item Suitable Seifert surfaces of $J$ and $K$ have the
+same Seifert matrix.
+\end{enumerate}
+With $\exp(0.038N)$ in place of $\exp(0.08N)$ we may
+add a ribbon concordance from $K$ to $J$.
+\end{theorem}
+
+The counts remain valid after identifying mirrors and
+orientation reversals. Theorem~\ref{rankthm} also gives exponential growth of
+reduced Khovanov rank with the same counts.
+
+\np{What a descent test sees}\label{descent}
+Consider replacing part of the diagram of a nontrivial knot
+by something shorter. A proposed descent for Jones detection
+has to preserve $V=1$ and keep the shorter knot nontrivial.
+For example a nonabelian representation which extends over
+the replacement can certify nontriviality. Theorem~\ref{mainthm}
+gives a way of testing the information used in such an
+argument.
+
+\begin{corollary}\label{unk}
+In the ribbon version with $K=U$, all the $J$ are nontrivial
+prime ribbon knots with Alexander polynomial one. Every
+nonabelian finite image of $\pi_1 X_J$ has exponent greater
+than $h$. For any positive integer $r$ and finite group $G$
+with $\exp(G)\le h$, the $r$-fold cyclic branched cover of
+$J$ has no nontrivial homomorphism to $G$.
+\end{corollary}
+
+Here $\exp(G)$ is the exponent of a group. The statement
+about covers follows in Section~\ref{cover}. There is no bound on $r$. In particular,
+access to all these finite quotients and the Jones and
+finite type tests together still permits exponentially many
+distinct prime nonunits at each large budget.
+
+\lead{Earlier constructions.}
+Stoimenow \cite{stoimenow} constructs rational knots with
+specified finite type agreement. Kalfagianni
+\cite{kalfagianni} arranges colored Jones evaluations at
+prescribed roots. Our starting point in this project was
+the counting question of \cite{trial26}. At order and Taylor depth
+$\lfloor(\log_2 N)/18\rfloor$ its lower count was
+$\exp(\Omega(\sqrt N))$ in a doubling interval. The new
+count is on prime knots and the width stays bounded.
+
+\lead{Where to find the proofs.}
+Sections~\ref{plan}--\ref{count} prove Theorem~\ref{mainthm}.
+Sections~\ref{rank}--\ref{jensen} bound the rank and
+coefficient mass. Sections~\ref{powers}--\ref{coding} treat
+long braid powers. Theorem~\ref{sixteen} restricts exact
+Jones units obtained by varying a four-point gluing. The approximation theorem needs neither
+of these restrictions.
+
+
+\np{The construction in three steps}\label{plan}
+\lead{First choose a companion.}
+A four-strand plat is closed by caps above and below.
+Our top and bottom matchings differ, so an empty braid
+gives the unknot. Into this presentation insert
+\[
+                  T=g W g^{-1},\qquad W=[U_1,V_1].
+\]
+We read products from the bottom up, with the rightmost
+factor at the bottom. One branch $U_1$ of the commutator
+will vanish in each root test and each finite group test.
+The second branch $V_1$ lies deep in the lower central
+series. Its disappearance in a different set of tests
+explains why we can impose the two depths independently.
+
+The word $g$ is arbitrary apart from a short prefix and
+suffix. Its cancellation against $g^{-1}$ in the tests
+conceals a long initial segment of the continued fraction
+of the actual knot $C$. This gives the exponential count.
+All these companions have the same minimum crossing number
+$c$ and a zero-writhe diagram with $c+2$ crossings.
+
+\lead{Next choose the pattern.}
+For the target $K$ build a fixed winding-zero pattern $P$
+with $P(U)=K$. We can arrange that $P(H)$ is prime for
+every nontrivial companion $H$. Use $H=C$ or, for the
+ribbon version, $H=C\#(-C)$ where $-C$ is the reversed
+mirror. The two strands passing through the companion
+travel in opposite directions.
+
+\lead{Finally charge the crossings.}
+Doubling the strands costs four crossings per companion
+crossing. To prove that this is accurate to within a
+constant we take the color index $j$ proportional to the
+crossing number of $H$. We need to see the contribution of
+all $2j$ strands. Its survival in every color will follow
+from the \emph{first derivative of a single ordinary
+two-string bracket coefficient}.
+
+\np{A word for the root and group tests}\label{leaves}
+Use the first three strands, leaving the fourth stationary.
+Write $R=\sigma_1$, $L=\sigma_2^{-1}$ and $[u,v]=uvu^{-1}v^{-1}$.
+A run is a maximal power of one letter. Let $k$ be the
+least power of two strictly greater than $h$. We may
+assume $k\ge4$.
+
+Take a complete binary tree with leaves numbered $1,\ldots,k$.
+A node prescribed a letter $X\in\{L,R\}$ and sign $a=\pm1$
+will produce a pure braid. Write $Y$ for the other letter.
+\begin{itemize}
+\item At height one, for leaf labels $i,j$, use
+\[
+                    X^{4a}[Y^{8ia},X^{8ja}]X^{-4a}.
+\]
+\item At greater height, use $X^{4a}[U',V']X^{-4a}$,
+where $U',V'$ are the two children, both prescribed $Y$,
+with signs $a,-a$ in this order.
+\end{itemize}
+At the top prescribe $X=R$ and $a=1$. Call the result $U_1$.
+
+Removing the power belonging to any one leaf from all its
+occurrences, including inverses, makes its immediate
+commutator trivial. This propagates up the tree.
+
+\lead{The cost of erasure.}
+The word starts with $R^4$ and ends with a negative power
+of $R$. At every node the first and last runs use the
+prescribed letter, with the prescribed sign first and its
+opposite last. This holds at height one. At higher nodes
+the three internal joins of the commutator merge runs of
+like sign, and the outer powers use a different letter.
+Every run has magnitude at least four.
+
+Each leaf occurs $k$ times. At depth $d$ from the root
+there are $2^d$ nodes, each repeated $2^d$ times. The total
+letter count is therefore at most
+\[
+                 4k^2(k+1)+8(k^2-1)/3 .
+\]
+
+\np{A word for high finite type degree}\label{deep}
+In the free group on $x,y$ start with $a_0=x,b_0=y$ and
+use the recursion of Elkasapy \cite{elk}
+\[
+           (a_{i+1},b_{i+1})=(a_i b_i,a_i^{-1}b_i^{-1}).
+\]
+We include the short argument for this initial pair. Each
+pair fails to commute. Indeed the second new word is the
+inverse of the first conjugated by $a_i^{-1}$. If they
+commuted, $a_i$ would preserve the translation axis of
+$a_i b_i$ in the free Cayley tree. Elements preserving that
+axis act on it by translations, since this action is free
+without inversions. They commute, contradicting the previous
+step.
+
+Both lengths are at most $2^i$. In any group where the
+starting letters are evaluated let $I$ be the augmentation
+ideal of its integral group ring. For $u-1\in I^p$ and
+$v-1\in I^q$ we have
+\[
+ [u,v]-1=\big((u-1)(v-1)-(v-1)(u-1)\big)u^{-1}v^{-1}
+       \in I^{p+q}.
+\]
+Since $a_{i+2}=[a_i,b_i]=[a_{i+1},b_i]$, both entries at
+stage $i$ differ from one by elements of $I^{F_{i+1}}$,
+where $F_1=F_2=1$ are the first Fibonacci numbers.
+
+Set $n=\lfloor\log_2(N/4096)\rfloor$. For large $N$ we have
+$F_{n+1}>d_N$, by the Fibonacci formula and
+$\varphi^{-12}/\sqrt5>1/1000$.
+In the freely reduced $a_n$ substitute $R^4,L^4$ for $x,y$.
+It uses both letters by nontriviality and zero abelianization.
+Conjugate by $L^b$, choosing $b$ among $4,8,12$ so that
+neither end run disappears. At most two choices are forbidden.
+The result starts and ends on $L$. Conjugate it by $R^{-4}$
+to obtain $V_1$. Its cost is at most $4\cdot2^n+32$.
+
+
+\np{Conjugating the commutator}\label{words}
+Set $W=[U_1,V_1]$ and denote its reduced letter count by
+$w$. Since $U_1$ starts positive and ends negative on $R$,
+and $V_1$ starts negative and ends positive on $R$, the
+three seams of the commutator join powers of like sign.
+Its initial and final runs are both $R^4$. Every run
+has magnitude at least four. We have
+\[
+ w\le 2\big(4k^2(k+1)+8k^2/3+4\cdot2^n+32\big)<N/100
+\]
+for large $N$, by $k\le2h$. Let $s$ count the sign
+changes between runs of $W$, plus one. Thus $s\le w$.
+
+Choose
+\[
+      g=LRRR\,u\,LLLL,\qquad |g|=m\ge8,
+\]
+where $u$ is any word of $m-8$ positive letters $L,R$.
+Here positive means no inverse symbols in this alphabet.
+Write $T=gWg^{-1}$. Use top caps $(12)(34)$ and bottom
+caps $(14)(23)$ on four ordered points.
+
+\begin{center}
+\begin{tikzpicture}[x=1.15cm,y=.76cm,line width=1.1pt]
+\foreach \x in {0,1,2,3}{\draw (\x,1.6)--(\x,-1.6);}
+\draw[sea] (0,1.6) arc (180:0:.5 and .55) (2,1.6) arc (180:0:.5 and .55);
+\draw[sea] (1,-1.6) arc (180:360:.5 and .5) (0,-1.6) arc (180:360:1.5 and 1);
+\foreach \yy/\letter in {1/g,0/W,-1/{g^{-1}}}{
+\draw[fill=mist] (-.25,\yy-.36) rectangle (2.25,\yy+.36);
+\node at (1,\yy){$\letter$};}
+\node[text width=7cm,anchor=west] at (3.8,0)
+{\small Follow the strands upwards. Erasing $W$ leaves
+inverse braids and the two different cap systems, which
+together trace one circle. The fourth strand is fixed.};
+\end{tikzpicture}
+\end{center}
+
+All leaf powers and all commutator nodes are pure braids.
+The signed crossing counts for each pair of labeled strands
+add on pure braids, so they vanish on $W$.
+Conjugation permutes the pairs. Hence the diagram of the
+closure $C$ of $T$ has writhe zero for its knot orientation.
+These same pair counts vanish when the strands are replaced
+by parallel bundles, with any fixed choices of directions.
+
+\np{An exact shortening of the word}\label{short}
+\begin{lemma}\label{rewrite}
+There is an identity in the three-strand braid group
+\[
+        T=P_+ L^{-2},\qquad |P_+|=2m-1+w-s ,
+\]
+where $P_+$ is positive in $L,R$, begins with $g$ and ends
+in $R$. The closure diagram of $P_+$ has writhe $2$.
+\end{lemma}
+
+\begin{proof}
+Write $g=L^{a_1}R^{a_2}\cdots L^{a_r}$ where $a_1=1$,
+$a_2\ge3$, $a_r\ge4$ and $r$ is odd. First remove the
+last $L^{-1}$ from $T$. The signed run list left is
+\[
+     a_1,\ldots,a_r,\quad\text{runs of } W,\quad
+                           -a_r,\ldots,-a_2 .
+\]
+It has $s$ sign changes. Both neighbors of each change
+have magnitude at least four.
+
+Let $D=\sigma_1\sigma_2\sigma_1$ and
+$\epsilon_R=1,\epsilon_L=-1$. For opposite letters $X,Y$
+the braid relation gives
+\[
+             XY^{-1}=Y D^{\epsilon_X},\qquad
+             D X D^{-1}=Y^{-1}.
+\]
+At the first sign change use the first identity and pass
+the power of $D$ to the far right. It interchanges the
+letters of the suffix and reverses their signs. Continue
+from the left. Each original sign change is treated once,
+shortening by one apart from the final $D$ power. The
+endpoint size condition prevents any run from disappearing.
+
+A transition out of an original run $X^b$ contributes
+$\operatorname{sgn}(b)\epsilon_X$ to the exponent of $D$.
+This weight agrees on either side of the transition and
+negates under word inversion. There are no changes at the
+three commutator seams, so the changes inside $W$ cancel
+in pairs. The final transition out of $R^4$ contributes one.
+
+We now have a positive word ending in $L^{a_2}$ followed by
+$D$. Use $LD=RL^{-1}$ and restore the removed $L^{-1}$.
+Neither operation touches the prefix $g$. At the bottom,
+$L^{-2}$ gives two curls of sign $-1$ by the cap $23$.
+Removing them leaves writhe $2$.
+\end{proof}
+
+\np{Recovering the chosen prefix}\label{decode}
+The diagram for $P_+$ is alternating. At the upper end of
+a crossing the active odd position passes over and the
+even one under, and at the lower end these roles reverse.
+The top pair $12$ and bottom pair $23$ join opposite roles.
+Strand four connects the top position three to the bottom
+position one, again matching the alternating rule.
+
+\lead{Its crossing number.}
+Use $t=A^{-4}$ and circle value $d=-A^2-A^{-2}$. In the
+two-string bracket take the ordered basis
+$(A^{-2}(12)(34),(14)(23))$. With $q=-A^4$, the two
+crossings act up to monomial scalars by
+\[
+       R_q=\begin{pmatrix}q^{-1}&1\\0&1\end{pmatrix},
+       \qquad L_q=\begin{pmatrix}1&0\\1&q\end{pmatrix}.
+\]
+These follow by the two smoothings of $\sigma_i=A I+A^{-1}e_i$.
+The initial column is $(0,1)^t$. The closing row with
+one loop divided out is $(q^{-1}-1,1)$. Removing the
+outermost $L$ and innermost $R$ gives the row $(q^{-1},q)$
+and column $(1,1)^t$. All coefficients are now nonnegative.
+Each further $R$ read from the right lowers the minimum
+exponent by one in the first coordinate. Each $L$ raises
+the maximum by one in the second. The row extends both
+extremes by one. Thus $\spant V_C=|P_+|$, giving
+$c(C)=2m-1+w-s$ by the crossing bound
+in Section~\ref{degrees}. The diagram is reduced.
+
+\lead{Distinctness.}
+At $q=1$ the matrices are the two shears on the torus
+covering the four-point sphere, since each half twist lifts
+to a Dehn twist. The top and bottom meridians have columns $(1,0)^t$ and
+$(0,1)^t$.
+The resulting column $(x,y)^t$ has $0<x<y$ with $y$ odd.
+Euclidean subtraction reads $L$ when $y>x$ and $R$ when
+$x>y$, ending at $(1,1)$ with the final $R$ known. This
+recovers $g$. By the classification of two-bridge knots
+\cite{rational}, the residues $\pm x^{\pm1}$ modulo $y$
+give at most four words per type, allowing reflection.
+
+
+\np{What disappears after cabling}\label{finite}
+Take any fixed knot pattern $Q$ and place it on $C$. Cut
+$Q$ at a transverse meridian disk meeting it $b$ times.
+Run the $b$ strands in parallel around the diagram of $T$,
+putting the remaining fixed tangle on the idle fourth arc.
+As the writhe is zero this is the required framing. For
+$Q(U)$ do the same with the empty braid. The writhes of
+the two satellite diagrams agree. In the variable braid
+each original pair contributes zero signed count even
+after direction choices on its copies. The caps and fixed
+parts are unchanged.
+
+\begin{lemma}\label{vass}
+The knots $Q(C)$ and $Q(U)$ agree on every finite type
+invariant through degree $d_N$.
+\end{lemma}
+
+\begin{proof}
+Recall that an invariant has degree less than $k'$ if the
+alternating sum over all crossing choices at any $k'$
+marked crossings is zero. Extend its evaluation additively
+over formal integer combinations of knots.
+
+In the group ring of the pure braid group on the parallel
+strands, the cabled $V_1$ differs from one by an element of
+$I^{F_{n+1}}$. Indeed the calculation of Section~\ref{deep}
+applies directly to the images of $R^4,L^4$ on bundles,
+and conjugation preserves the powers of the ideal. The
+commutator $W$ and conjugation by $g$ retain this property.
+Conjugation by a nonpure braid causes no problem since the
+pure group is normal.
+
+A pure braid minus one is a sum of single crossing
+differences. Imposing $\sigma_i=\sigma_i^{-1}$ gives the
+symmetric group, so one can trivialize a pure braid by
+crossing changes and braid relations. A product of $k'$
+such differences closes to an alternating sum with $k'$
+marked crossings in separate boxes. All choices have the
+same permutation and hence give knots. Use $k'=F_{n+1}$
+to conclude. No division in the coefficient group is used.
+\end{proof}
+
+The statement is uniform in the satellite pattern. Its
+width and its complexity can grow arbitrarily with $N$.
+
+\np{Why the root test allows all widths}\label{roots}
+\begin{lemma}\label{rootslem}
+For a root $\zeta$ of exact order $3\le j\le k$ one has
+$V_{Q(C)}(\zeta)=V_{Q(U)}(\zeta)$ for every knot pattern $Q$.
+\end{lemma}
+
+\begin{proof}
+Take $A^{-4}=\zeta$. Work in planar bracket diagrams over
+$\CC$ and discard morphisms evaluating to zero in every
+closed pairing. This is a tensor ideal since every surrounding
+diagram can be included in the pairing. The circle value
+$d$ is nonzero, so this also preserves ordinary evaluations
+with one circle divided out.
+
+We recall the short projector argument. Write $d_0=1$,
+$d_1=d$, $d_{r+1}=d\,d_r-d_{r-1}$. Then
+\[
+     d_r=(-1)^r\frac{A^{2r+2}-A^{-2r-2}}{A^2-A^{-2}},
+\]
+so the first zero is $d_{j-1}$. The Jones--Wenzl projectors
+$P_r$ through $r=j-1$ are defined recursively. With $P_0,P_1$
+identities, $H=P_r\otimes I$ and the last turnback $e_r$,
+\[
+     P_{r+1}=H-\frac{d_{r-1}}{d_r}H e_r H .
+\]
+They kill all turnbacks and closing the last strand of
+$P_r$ gives $(d_r/d_{r-1}) P_{r-1}$. Indeed factor $H e_r H$
+through $P_{r-1}$ by inserting a cup on the right and its
+reflected cap. In reverse order the two maps give the
+last-strand closure of $P_r$. Thus the subtracted term
+projects onto a copy of $P_{r-1}$ and removes the last
+turnback. The other turnbacks vanish by induction. Closing
+the new strand gives $(d-d_{r-1}/d_r)P_r$, as claimed.
+
+The trace of $P_{j-1}$ is zero and its remaining planar
+pairings contain turnbacks. Thus it disappears in the
+quotient. Induction by tensoring one strand at a time now
+splits every width into copies of $P_0,\ldots,P_{j-2}$.
+
+\np{Erasing the selected leaf}\label{erase}
+Let $\Theta_b$ denote twisting an entire ribbon carrying
+$b$ strands. This includes a full braid twist and one curl
+on each strand. It commutes through framed tangles by
+isotopy. On the summand $P_r$ the scalar is
+\[
+           (-A^3)^r A^{r(r-1)}=(-1)^r A^{r(r+2)} ,
+\]
+since each turnback term in a crossing vanishes. As
+$A^{4j}=1$, the power $\Theta_b^{4j}$ is the identity in
+the quotient at every width.
+
+A double crossing of two bundles is the twist of their
+union with the internal twists removed,
+\[
+         \Theta_{b+c}(\Theta_b^{-1}\otimes\Theta_c^{-1}).
+\]
+The factors commute. Thus the cabled leaf with label $j$,
+which makes $4j$ double crossings or their inverses, becomes
+the identity. By Section~\ref{leaves} this erases $U_1$
+and hence $W$. Conjugation does not affect the identity.
+The fixed closure gives the same value, and the writhes
+agree by Section~\ref{finite}.
+\end{proof}
+
+\lead{Orders one and two.}
+The first is automatic. At $-1$ the determinant can
+distinguish $C$ from $U$. In fact Section~\ref{decode}
+computed $|V_C(-1)|=y$. This is why we will pass the two
+strands of our pattern along the companion in opposite
+directions. Its Seifert matrix will be unchanged. The same
+is true after composing it with any outer pattern since
+winding numbers multiply. Equality of determinants then
+gives equality of signed values at $-1$, since every knot
+satisfies
+\[
+                       V(-1)\equiv1\pmod4
+\]
+by $V(1)=1$ and $V'(1)=0$.
+
+The finite type and order $\ge3$ root comparisons also
+hold on reflection and reversal, by the same proofs. A long diagram for
+$C\#(-C)$ contains the two variable portions in separate
+balls. Replacing them in succession proves the same
+conclusions for that companion.
+
+
+\np{Finite groups and the choice of a pattern}\label{stack}
+Give the punctured disk of a braid meridians oriented
+consistently in the disk. A half twist acts on the two
+images in a group $G$ by the Hurwitz move
+\[
+            (x,y)\longmapsto (xyx^{-1},x)
+\]
+or its inverse. Its square is conjugation of the pair by
+$xy$. If $G$ has exponent $e\le h$, then the leaf with
+label $e$ acts trivially on every tuple. Thus so does $T$.
+The cap relations are exactly those for the empty plat,
+since the images on the upper punctured disk are determined
+by those on the lower one. Every homomorphism from
+$\pi_1 X_C$ to $G$ therefore has cyclic image generated by
+a meridian. The conclusion holds for $H=C\#(-C)$ as well,
+since the factors share a meridian.
+
+\lead{Opening the target.}
+For each nontrivial prime factor $K_i$ of $K$, take two
+noncommuting Wirtinger meridians. Such a pair exists as
+these meridians generate the nonabelian knot group. A ball
+consisting of a neighborhood of the base point with two
+thin fingers along their basing paths above the diagram
+cuts out two trivial caps. The complementary ball contains
+two arcs running from one cap to the other.
+
+There is no local knot in this tangle. Otherwise a ball
+inside it carrying that local knot would carry the entire
+prime summand. In the opposite ball a single trivial arc
+would remain. Both based loops lie in its complement, with
+cyclic group, a contradiction.
+
+Place one cap above and one below. Order the ends within
+each cap so the arcs run straight through in their endpoint
+permutation, the left one directed downwards. A half twist
+at a cap permits this choice. Stack the resulting tangles
+and add $\ell$ copies of the tangle $S$ on the next page.
+Use only the latter copies if $K=U$.
+
+\np{Two conditions on five crossings}\label{five}
+\begin{center}
+\begin{tikzpicture}[x=.92cm,y=.8cm,line width=1.1pt]
+\foreach \x/\power in {0/{2},2.45/{-3}} {
+\draw[ink] (\x,1.1)--(\x,-1.1) (\x+1,1.1)--(\x+1,-1.1);
+\draw[fill=mist] (\x-.25,-.62) rectangle (\x+1.25,.62);
+\node at (\x+.5,0) {$\sigma^{\power}$};}
+\draw[sea] (1,1.1) arc(180:0:.725 and .48);
+\draw[sea] (1,-1.1) arc(180:360:.725 and .48);
+\node[text width=6.8cm,align=left,anchor=west] at (4.4,0)
+{\small The tangle $S$. Join the two inner ends at top
+and bottom. The outer ends run straight through in the
+endpoint permutation.};
+\end{tikzpicture}
+\end{center}
+Capping $S$ gives the ordinary braid closure of $\sigma^{-1}$,
+by turning the second box around to read the return path.
+Thus capping the stack gives $K$, by completing the joining
+disks to connected sum spheres. Rotate the stack a quarter
+turn to $E$. Its annular closure by through strands is our
+pattern $P$, of winding zero with $P(U)=K$.
+
+Write the bracket before rotation as
+$a e/d+b(I-e/d)$, where $e$ is the cup-cap. The eigenvalues
+$a,b$ multiply under stacking. The first is the reduced
+cap evaluation. For $S$ the two box brackets are
+\[
+ A^2 I+(1-A^{-4})e,\qquad
+ A^{-3}I+(A^{-1}-A^3+A^7)e .
+\]
+Horizontal joining takes $I,I$ to $dI$, mixed pairs to $I$
+and $e,e$ to $e$. Thus for $S$ we obtain
+\[
+ a=-A^{-3},\qquad b=A^9-A^5-A^{-7},\qquad
+ \rho=b/a=A^{-4}+A^8-A^{12}.
+\]
+For the stack, the coefficient of $I$ after rotation is
+$f=(a-b)/d$. We require
+\[
+            f(1)=0,\qquad f'(1)\ne0,\qquad
+            f(A_*)\ne0,\quad A_*=\exp(\pi i/4).
+\]
+At $1$ each summand has $a=b=\pm1$ by the swap calculation
+below. At $A_*$ we have $d=0$, so $a=b$ by polynomiality,
+nonzero by the knot determinant. At both points $\rho=1$,
+with $\rho'(1)=-8$ and $A_*\rho'(A_*)=24$. Thus at most one
+$\ell$ at each point gives $(b/a)'=0$. Choose among $3,4,5$
+avoiding both. The simple zero of $d$ at $A_*$ proves the
+last condition. Fixed framing curls preserve all three.
+
+\np{Why the resulting knot is prime}\label{prime}
+A two-string tangle without local knots is rational or
+prime. A separating disk would split off two trivial arcs.
+The double branched cover of a rational tangle is a solid
+torus. For a prime tangle it is irreducible with
+incompressible boundary \cite{bleiler}.
+
+The unknot cap closure of $S$ rules out local knots.
+If $S$ were rational, its meridian would have distance one
+from the cap slope since the filling gives $S^3$. All such
+slopes arise from the trivial through tangle by half twists
+at the top, lifting to Dehn twists. Rational tangle
+classification \cite{rational,pillow} would make $b$ a
+monomial, contrary to Section~\ref{five}.
+
+In the double cover of the stack each joining disk lifts
+to an annulus. A neighborhood of these annuli with boundary
+collars is a circle times a disk with one hole per summand.
+Indeed the annulus cores are parallel on each intermediate
+boundary torus, in the cap slope. Joining the collars along
+these annuli joins their annular bases along intervals.
+Fill in the rational slots first. Their meridians are
+transverse to the fiber, since cap fillings are double
+covers of knots, with finite first homology. Thus the
+fibration extends, possibly with exceptional fibers.
+At least three inner tori and the outer torus remain, so
+this Seifert manifold is irreducible with incompressible
+boundary. Gluing in the prime slots preserves both properties.
+Write $Y$ for the cover with the rotated marking.
+
+The two parallel arcs of long $H$ have unknot cap closure
+by the strip joining them. There are no local knots. Each
+arc alone closes along the boundary to $H$, so this tangle
+is nonrational when $H\ne U$. Gluing its cover to $Y$ gives
+an irreducible manifold containing an incompressible torus.
+Thus $J=P(H)$ is nontrivial and prime. Indeed a nontrivial
+connected sum would lift to a nontrivial connected sum by
+the Smith conjecture \cite{smith}.
+
+
+\np{A calculation on parallel strands}\label{spin}
+Choose fixed curls for the preferred framing of $P(U)$.
+Since the companion is inserted with its preferred framing,
+these work for every $P(H)$. Let $f_j$ be the identity
+coefficient of the blackboard $j$-parallel of $E$, with
+$2j$ strands at the cut.
+
+\begin{lemma}\label{matching}
+For every $j\ge1$ we have
+\[
+       f_j(A)=j! f'(1)^j (A-1)^j+O((A-1)^{j+1}).
+\]
+\end{lemma}
+\begin{proof}
+Use a two-dimensional space with labels $+,-$. Read
+diagrams upwards with cup and cap
+\[
+  |{+}{-}\rangle-A^2|{-}{+}\rangle,\qquad
+  -A^{-2}\langle{+}{-}|+\langle{-}{+}|.
+\]
+Direct contraction gives both straightening identities and
+the loop $d$. Use $A I+A^{-1}e$ and $A^{-1}I+A e$ for
+crossings. The all-plus to all-plus entry selects precisely
+the identity coefficient since each other planar matching
+has a bottom cap.
+
+At $A=1$ crossings swap labels. Along a straight through
+arc there are an even number of bends, each reversing the label
+and changing the weight by a sign if both labels are flipped.
+Thus a tangle of two straight through arcs acts by a signed
+identity, as used in Section~\ref{five}.
+
+At a crossing one term follows the two physical strands,
+swapping labels with weight one at $A=1$. The only other
+possibility has different labels continuing vertically,
+changing the label on \emph{both} physical strands. This
+costs $A-A^{-3}$ on input $+-$ at one kind of crossing
+or $A^{-1}-A^3$ on input $-+$ at the other. Call this
+choice a defect.
+
+Each of the $2j$ returning arcs has an odd number of bends, so
+with both ends labeled $+$ it needs at least one incidence
+with a defect. Hence order at least $j$ is necessary.
+At order $j$ each arc has exactly one incidence.
+
+\np{Why the first possible order survives}\label{colors}
+Count $+$ as $1$ and $-$ as $-1$. Sum outgoing minus
+incoming weights in the upward direction at all crossings
+along one arc. Bends contribute zero. A bottom arc therefore
+needs total change $-2$ and a top arc $+2$. Each defect
+conserves the joint weight. This pairs the bottom arcs
+bijectively with the top ones.
+
+For any such pairing, crossings between different pairs
+are swaps at $A=1$ with weight one regardless of labels.
+Deleting all other pairs gives precisely the one-defect
+calculation on a single bottom and a single top arc.
+These are small parallel displacements of the original two
+arcs, with the same framing. Shrinking the displacements
+and closing up unused endpoint positions gives $E$.
+Conversely any independent choices on the pairs assemble
+uniquely. Each of the $j!$ bijections therefore contributes
+$f'(1)^j$, including its sign.
+\end{proof}
+
+\lead{Passing to colors.}
+In the annulus let $z$ be the core, $e_0=1$, $e_1=z$,
+$e_{i+1}=ze_i-e_{i-1}$. These are the annular closures
+of the generic projectors by the same splitting as in
+Section~\ref{roots}. Let $E_i(H)$ be their unreduced
+brackets on the zero-framed knot $H$. Thus $E_1=dV$.
+Expansion of the colored pattern gives
+\[
+   E_j(J)=\sum_{\substack{0\le i\le2j\\i\ {\rm even}}}
+             p_{j,i} E_i(H),\qquad p_{j,2j}=f_j\ne0.
+\]
+Indeed only the identity pairing can close with $2j$
+essential circles. Lower parallels use fewer strands, and
+the Chebyshev change of basis is monic. The coefficient
+at $j=1$ excludes a pattern in a ball. By parity the
+wrapping number is exactly two.
+
+Fix $B\ge1$ so each $p_{j,i}$ has $A$-support in $[-Bj^2,Bj^2]$.
+The parallel diagrams have $O_K(j^2)$ crossings and state
+circles. The changes of basis have integer coefficients.
+
+\np{The two extremes of an adequate diagram}\label{degrees}
+Consider a connected diagram with $n=n_++n_-$ crossings,
+writhe $w_D=n_+-n_-$ and uniform state circle counts $s_A,s_B$.
+For each $i\ge0$ the extreme degrees satisfy
+\[
+ \begin{aligned}
+ \max\deg_A E_i &\le 2n_-i^2+2(s_A-w_D)i,\\
+ -\min\deg_A E_i &\le 2n_+i^2+2(s_B+w_D)i.
+ \end{aligned}
+\]
+Indeed the $r$-parallel has $nr^2$ crossings and $rs_A,rs_B$
+uniform circles by smoothing each crossing grid. For the
+bracket of that diagram the bounds are $nr^2+2rs_A$ and
+$nr^2+2rs_B$. A change from a uniform smoothing loses two
+in the crossing exponent and gains at most one circle.
+Use $r\le i$ in the Chebyshev expansion, then apply the
+common framing correction
+$((-1)^i A^{i(i+2)})^{-w_D}$.
+Moreover $s_A+s_B\le n+2$ by the Euler characteristic of
+the connected surface with one saddle per crossing capped
+by these circles. In particular
+\[
+         \spn_A E_i\le 2ni^2+2(n+2)i,\qquad
+         \spant V\le n .
+\]
+For a reduced alternating diagram all these bounds are
+equalities. The state circles correspond to the two colors
+of faces, and adequacy ensures survival of both extremes
+also in the parallels \cite{adequate}.
+
+\lead{Applying the formulas to $H$.}
+Put $c=c(H)$. We have a reduced alternating diagram of
+$H=C$ with writhe two and a zero-writhe diagram with $c+2$
+crossings. For $H=C\#(-C)$ join a reduced alternating diagram
+to its reversed mirror, matching the alternating ends.
+This is reduced alternating of writhe zero and has
+$c=2c(C)$. In both cases $n_+,n_-\ge c/3$ for large $c$.
+In particular $E_2(H)$ has span $12c+8$, and both extremes
+escape every fixed interval in opposite directions.
+
+\np{Crossing number to bounded error}\label{charge}
+Use the expansion in Section~\ref{colors} first with $j=1$.
+The term $p_{1,0}$ is fixed. The nonzero $p_{1,2}$ shifts
+either extreme of $E_2(H)$ by a bounded amount. Thus
+\[
+             \spant V_J=3c+O_K(1).
+\]
+Obtaining the crossing number of $J$ to bounded error
+requires more than this ordinary span estimate.
+
+Let $D(i)$ be either the maximum degree or the negative
+of the minimum degree of $E_i(H)$. For $j\ge2$ and
+$0\le i\le 2j-2$, Section~\ref{degrees} gives
+\[
+ \begin{aligned}
+ D(2j)-D(i)&\ge(2j-i)\big((2c/3)(2j+i)-2c\big)\\
+           &\ge 2cj/3 .
+ \end{aligned}
+\]
+Take $j=\lfloor c/(6B)\rfloor$. Then $2cj/3>2Bj^2$ for
+large $c$. Even allowing the full range of each coefficient
+$p_{j,i}$, both extremes belong solely to $p_{j,2j}E_{2j}(H)$.
+By additivity of span under products, with $n=c(J)$,
+\[
+  2nj^2+2(n+2)j\ \ge\ \spn_A E_j(J)\
+        \ge\ 8cj^2+4(c+2)j .
+\]
+In particular $n\ge4c-(2c-2)/(j+1)$. Drawing the two parallel
+copies in the zero-writhe presentation of $H$ costs four
+crossings per crossing of that presentation, plus the fixed
+diagram for $E$. This proves
+\[
+                      c(J)=4c+O_K(1).
+\]
+
+\panel{The error is independent of the choices in the
+word $g$ and of the two test depths. All dependence on
+the target enters through a single fixed pattern.}
+
+
+\np{The map and all cyclic covers}\label{cover}
+The satellite of any knot by a winding-zero pattern has
+a surface carried by the solid torus. Start with a surface
+in $S^3$ and tube away successive opposite intersections
+with the complementary axis. Zero framing preserves linking
+numbers of disjoint cycles in the torus. Indeed the difference
+of the two linking pairings descends to homology and vanishes
+on parallel cores. Thus the Seifert matrix on this surface
+is fixed. This proves the claim about determinants in
+Section~\ref{erase} even for $Q\circ P$.
+
+Map $X_H$ to $X_U=S^1\times D^2$ by the given peripheral
+identification on its boundary. The circle coordinate
+extends by abelianization, with a collar adjustment, and
+the disk coordinate by contraction. The boundary degree
+gives relative degree one. Glue by the identity on the
+pattern exterior to get $X_J\to X_K$. This preserves the
+meridian and the preferred longitude, determined by null
+homology. The boundary surjects onto $\pi_1 X_U$. Thus the
+whole map is onto on groups by van Kampen. By Section~\ref{stack}
+every representation of $\pi_1 X_H$ to a group under test
+factors uniquely through this abelianization. The same
+pushout gives the bijection on homomorphisms.
+
+\begin{corollary}
+For every $r\ge1$ the induced maps on $r$-fold cyclic
+covers of exteriors and on their branched fillings give the
+same bijections, even after a further pattern $Q$.
+\end{corollary}
+\begin{proof}
+In the cyclic quotient the companion meridian has image
+zero by winding zero. Hence $r$ disjoint copies of the
+companion exterior attach to one connected lift of the
+pattern exterior, which contains a satellite meridian.
+Each attaches along one torus. Apply the same pushout to
+each edge of this tree. Filling imposes the same relation
+on the common piece, killing the lifted $r$th meridian
+power. Finally $Q\circ P$ still has winding zero.
+\end{proof}
+
+\np{Uniform bounds and ribbon concordance}\label{ribbon}
+The surface in Section~\ref{cover} bounds the genus
+uniformly. In the solid torus the pattern is null-homotopic.
+A generic homotopy to an unknot in a ball gives finitely
+many crossing changes, bounding the unknotting number as
+well. Two close parallels of a bridge presentation away
+from a monotone interval, with framing adjustments made
+monotonically and the fixed tangle inserted there, give
+$b(J)\le2b(H)+O_K(1)$. Our two-bridge inputs and their
+connected doubles have bounded bridge number.
+
+\lead{Making a ribbon annulus.}
+In the second family $H=C\#(-C)$ has a ribbon disk.
+Represent $C$ by a proper long arc in the unit three-ball,
+radial near the ends and through the origin once, in
+generic radial position elsewhere. Over each point $x$ of
+the arc take
+\[
+               -\sqrt{1-|x|^2}\le t\le\sqrt{1-|x|^2}.
+\]
+In the four-ball this disk has the two copies of the arc
+on opposite hemispheres as its doubled boundary. For the
+squared radius $|x|^2+t^2$, interior critical points occur
+only at $t=0$ and have index zero or one. Cut off a small
+standard disk about the origin to get a ribbon concordance
+from $U$ to $H$.
+
+Choose a thin monotone strip up the annulus along a rising
+gradient line avoiding the stable sets of saddles. Trivialize
+the normal bundle in preferred framing below. It then has
+preferred framing above by preservation of linking of
+disjoint concordances. Use a tubular neighborhood level
+on the strip. On the complementary rectangle take two
+sufficiently close parallel copies. Morse stability keeps
+the indices zero and one. Insert $E$ level by level on the
+strip with product collars at the joining edges. This is
+an annulus, being the single pattern circle swept along the
+framed annulus. The only critical points are on the parallel
+copies. Its ends are $K$ and $J$. This proves the required
+ribbon concordance.
+
+\np{Counting in every short interval}\label{count}
+The two-bridge companion $C$ is hyperbolic. Indeed the
+first four letters $LRRR$ and the remaining positive word
+with both letters give $1<x<y-1$ in Section~\ref{decode}.
+This excludes the torus cases \cite{hyp,pillow}.
+
+The exterior of the pattern and its axis has incompressible
+boundary, since the link is nonsplit by wrapping two and
+neither component bounds a disk disjoint from the other.
+The JSJ decomposition \cite{afw} of $X_J$ thus includes
+the fixed multiset of hyperbolic pieces from the pattern.
+The added hyperbolic pieces are $X_C$ alone or $X_C$ and
+its mirror. In the double case a composing piece, a pair
+of pants times a circle, joins them to the pattern.
+Only adjacent Seifert pieces can merge. Cancel the fixed
+multiset and use complement determination \cite{gl}. The
+input is recovered up to mirror and reversal.
+
+\begin{proof}[Completion of Theorem~\ref{mainthm}]
+Write $a=1$ or $2$ for the number of summands in $H$.
+For a fixed sufficiently large $L_K$, choose the least
+$m\ge8$ such that
+\[
+              4a(2m-1+w-s)-L_K>N.
+\]
+This puts $N<c(J)\le N+2L_K+8a$ by Section~\ref{charge},
+and $\spant V_J=3N/4+O_K(1)$. Indeed $w<N/100$ and
+$0\le s\le w$, so the chosen $m$ tends to infinity. It is
+at least $.119N$ or $.057N$, respectively. Sections~\ref{decode}
+and \ref{prime} give at least $2^{m-8}/4$ prime types by
+the recovery just proved. Both required rates follow
+with strict slack.
+
+Apply Sections~\ref{finite}--\ref{erase} to the composite
+pattern $Q\circ P$. Its preferred longitude agrees with
+the iterated one by preservation of linking under zero
+framing. The remaining assertions follow from
+Sections~\ref{cover} and \ref{ribbon}. Enlarge $B_K$ once
+to cover all the fixed bounds.
+\end{proof}
+
+
+\np{Large rank despite agreement}\label{rank}
+Let $r(J)=\dim_{\FF_2}\widetilde{Kh}(J;\FF_2)$, summed over
+all gradings. The following strengthening is independent
+of the later restrictions on exact units.
+
+\begin{theorem}\label{rankthm}
+In Theorem~\ref{mainthm} one can also require $r(J)>\exp(.16N)$
+in the first family and $r(J)>\exp(.157N)$ in the ribbon
+family. The same lower counts hold.
+\end{theorem}
+
+The knot determinant is fixed, so the usual lower bound
+$r(J)\ge\det J$ by itself gives no growth. A different
+determinant enters by filling the two pieces of the double
+branched cover separately.
+
+Let $B=H\#H^r$, with superscript $r$ here denoting reversal.
+Write $L_E$ for the two-component link formed by capping the
+two top and the two bottom ends of $E$ in its rotated
+position. Put $D_E=\det L_E$. The reduced cap bracket on
+$fI+be$ is $f+db$. Therefore
+\[
+          D_E=|f(A_*)|>0
+\]
+by Section~\ref{five} and the determinant evaluation \cite{det}. For
+$K=U$ this gives $6\ell$. The two closures are shown below.
+\begin{center}
+\begin{tikzpicture}[x=.93cm,y=.78cm,line width=1pt]
+\foreach \offset in {0,6.4}{
+\begin{scope}[xshift=\offset cm]
+\draw[fill=mist] (-1,-.56) rectangle (1,.56);
+\node at (0,0) {$E$};
+\draw[sea] (-.58,.56)--(-.58,1) (.58,.56)--(.58,1)
+            (-.58,-.56)--(-.58,-1) (.58,-.56)--(.58,-1);
+\end{scope}}
+\draw[sea] (-.58,1) arc (180:0:.58 and .38)
+           (-.58,-1) arc (180:360:.58 and .38);
+\node at (0,-1.92) {\small Cap closure $L_E$};
+\begin{scope}[xshift=6.4cm]
+\draw[sea,rounded corners=4pt] (-.58,1)--(-.58,1.4)--(-1.55,1.4)--(-1.55,-1.4)--(-.58,-1.4)--(-.58,-1)
+(.58,1)--(.58,1.4)--(1.55,1.4)--(1.55,-1.4)--(.58,-1.4)--(.58,-1);
+\node at (0,-1.92) {\small Through closure $K$};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+
+\begin{lemma}\label{floer}
+For these alternating companions,
+\[
+ r(J)\ \ge\ \det J+
+      \frac{D_E}{2}\big(\det B-|\sigma(B)|-1\big),
+\]
+where $\sigma$ is the ordinary signature.
+\end{lemma}
+
+\begin{proof}
+The parallel tangle has cover $X_B$. Indeed a tubular
+neighborhood $D^2\times I$ of the long arc contains both
+branch arcs as $\{\pm a\}\times I$. Its cover is an annulus
+times $I$. The exterior has trivial two-sheeted cover since
+the strip between the branch arcs misses it. Thus two copies
+of $X_H$ are joined along a thickened meridional annulus,
+the connected sum exterior. Circles enclosing the top pair
+lift to meridians, so the cap slope is the meridian $\mu$
+of $B$.
+
+\np{A filling with nonzero denominator}\label{pinch}
+In $\Sigma_2(J)=X_B\cup Y$ let $\lambda$ denote the preferred
+longitude of $B$. Both pieces are rational homology solid
+tori since their union is a rational homology sphere. Let
+$p\mu+q\lambda$ be the primitive rational longitude of $Y$,
+of order $n$ in $H_1(Y;\ZZ)$. Write $t_0$ for the size of the
+torsion subgroup of this homology. Its free quotient receives
+the boundary with index $n$. Indeed the cokernel of the
+boundary map is $H_1(Y,\partial Y)$ of size $t_0$ by duality,
+and the boundary hits torsion of order $n$. Consequently
+\[
+         D_E=nt_0|q|,\qquad \det J=nt_0|p|.
+\]
+The first fills $Y$ along $\mu$. The second kills $\lambda$
+after eliminating the free meridian of $X_B$ by Mayer--Vietoris.
+Here we use the order of first homology of a double branched
+cover \cite{oslink}. In particular $p q\ne0$.
+
+The pinching inequality of Hanselman, Rasmussen and Watson
+\cite[Theorem 7.15]{hrw} now gives, over $\FF_2$,
+\[
+  \dim\widehat{HF}(\Sigma_2(J))
+       \ge nt_0\dim\widehat{HF}(S^3_{p/q}(B)).
+\]
+The spectral sequence of Ozsv\'ath and Szab\'o \cite{oslink}
+bounds the left side above by $r(J)$, since mirror duality
+preserves total dimension.
+
+The alternating knot $B$ is Floer thin with total knot
+Floer rank $\det B$ and $2|\tau(B)|=|\sigma(B)|$
+\cite{osalt}. Its thin complex consists of one staircase
+contributing $|\sigma(B)|+1$ generators and squares of four
+generators. In the immersed curves of its exterior each
+square gives one simple figure eight around adjacent lifts
+of the puncture in the meridional direction
+\cite[Theorem 4 and Fig.~4]{pet}, \cite[Proposition 18]{curves}.
+Thus the number of these curves with multiplicity is
+\[
+                 e_B=(\det B-|\sigma(B)|-1)/4 .
+\]
+
+\np{How many large determinants occur?}\label{rate}
+In the surgery pairing, the distinguished component has
+homology class $\pm\lambda$ and contributes at least $|p|$
+by algebraic intersection. Each figure eight contributes
+at least $2|q|$ \cite[Fig.~4 and Proposition 15]{han}.
+Indeed in the plane a lift winds around both points of a
+pair differing by $\mu$. The parallel lifts of the filling
+line separate them by $|q|$ lines. The closed lift must
+visit both sides of each and cross it at least twice.
+The pairing counts geometric intersections for these
+nonparallel classes \cite{hrw}. Thus surgery rank is at
+least $|p|+2|q|e_B$, proving the lemma.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{rankthm}]
+Let $a$ be as in Section~\ref{count}. Then $\det B=y^{2a}$
+and $|\sigma(B)|\le2a c(C)=O_K(N)$. In Lemma~\ref{rewrite}
+the positive word has the form
+\[
+                   P_+=LRRR\,u\,D_0\,u^*\,LLR
+\]
+where $u^*$ reverses $u$ and exchanges $L,R$. Indeed the
+final transition consumes the first inverse letter of the
+four-letter buffer, turning the remaining suffix into
+$R^3 u^* L^3$ before the last $LD$ replacement. This works
+even if runs merge. With $M$ the shear matrix of $u$,
+$M_0$ that of the intervening positive word $D_0$ and $S$
+the sum of entries of $M$, transposition gives
+\[
+    y=(1,4) M M_0 M^{\mathsf T}(1,3)^{\mathsf T}\ge S^2/2 ,
+\]
+since $M_0\ge I$ entrywise and the sum of squares of the
+column sums is at least $S^2/2$.
+
+The vector $M(1,1)^{\mathsf T}$ determines $u$ by subtraction.
+At most $O(2^{.998m})$ words have $S<2^{.499m}$. Discard
+them. The rest have $\log r(J)\ge1.996\,a m\log 2-O_K(1)$
+by Lemma~\ref{floer}. Use $m\ge.119N$ or $.057N$ respectively.
+The discarded proportion tends to zero exponentially.
+\end{proof}
+
+\np{What the ordinary polynomial still records}\label{jensen}
+There is also a lower bound that needs no Floer input.
+For an integer Laurent polynomial $F$ put
+$\|F\|_1=\sum_i|[t^i]F|$.
+
+\begin{prop}
+All knots in the construction satisfy
+\[
+         \log\|V_J-V_K\|_1=\Omega_K(N^{2\alpha-1}).
+\]
+\end{prop}
+\begin{proof}
+Shift the difference by a power of $t$ to get a polynomial
+$Q$ of degree $L$ with $Q(0)\ne0$. Its nonvanishing follows
+from the span estimate. The ordinary diagram estimates,
+including the writhe correction, give $L=O_K(N)$.
+
+The polynomial has a zero of order at least $D=d_N+1$
+at $1$. Indeed the Jones skein relation expresses a crossing
+difference as a linear combination of a smoothing and a
+crossing with both coefficients vanishing at one. Iterating
+at distinct crossings gives the finite type degree bound
+for each Taylor coefficient, using the square root branch
+equal to one there. Apply Theorem~\ref{mainthm}.
+In particular $D\le L$.
+
+Taylor's integral remainder for $\theta\mapsto Q(e^{i\theta})$
+and $D!\ge(D/e)^D$ give
+\[
+ |Q(e^{i\theta})|\le\|Q\|_1
+           \min\{1,(eL|\theta|/D)^D\}.
+\]
+The mean log modulus on the circle is at least
+$\log|Q(0)|\ge0$ by Jensen's formula. Integrating on
+$|\theta|\le D/(eL)$ and using the trivial bound elsewhere
+yields $\log\|Q\|_1\ge D^2/(\pi e L)$.
+\end{proof}
+
+The graded Euler characteristic therefore already forces
+growth of reduced Khovanov rank. Lemma~\ref{floer} gives
+exponential growth on the retained sets without estimating
+the amount of cancellation in the Euler characteristic.
+Thus a sublinear bound for $\log r$ on actual Jones
+units cannot follow from just these simultaneous tests, even
+on prime ribbon knots. No nontrivial unit has been produced.
+
+
+\np{A test on every diagram}\label{powers}
+We now relate the approximation result to the project's
+earlier comparison class $C_2$ \cite{trials}. This part
+uses the power estimate of Trial 26. Write $X$ for a
+crossing bound. In any diagram isolate a pure $n$-strand
+braid power $\beta^s$, of base word length $\ell$, with
+$h_0$ crossings outside it. Define
+\[
+ \begin{gathered}
+  d=1+\cat_n,\quad Q=\binom d2,\quad p=6\ell,\quad
+  C=6h_0+Qp,\quad b=\binom{d-1}2,\\
+  B_0=(d-1)!\,[4C+b(8(d-1)C+2+4Qp)] .
+ \end{gathered}
+\]
+Here $\cat_n=\binom{2n}n/(n+1)$. Test F2 for determinant-one
+knots requires that if $|s|>B_0$, replacing $s$ by any
+integer still gives determinant one.
+
+\begin{prop}\label{rare}
+For all large $X$, at most $\exp(.014X)$ oriented
+determinant-one knot types with $c\le X$ fail F2.
+\end{prop}
+\begin{proof}
+Take a violating diagram, without limiting its total size.
+Width one is impossible. In width two write $\beta=\sigma^{2a}$,
+$a\ne0$. With $\delta=-A^2-A^{-2}$, the two projector terms
+of $\delta V_u$ at replacement exponent $u$ have form
+\[
+       (\delta E(I)-E(e))x^u+E(e)y^u
+\]
+up to a fixed monomial. Here $E$ closes in the exterior
+with one loop divided out and the normalized monomials
+$x,y$ differ in degree by $8|a|$. Both terms must survive.
+A single term makes all $V_u$ monomial translates of $V_0$.
+
+The closures start with at most two components, so both
+coefficients have radius at most $3h_0+4$ by smoothing.
+The threshold $|s|>240h_0+864\ell+4$ separates the
+translates. Hence $4X\ge8|as|-6h_0-12$, giving
+$h_0<(4X+12)/1914$ and $|a|,|s|=O(X)$.
+
+\np{The cost of a violating presentation}\label{coding}
+For $n\ge3$, $d\ge6$. Let $M$ count the distinct nonzero
+roots of $V(A^{-4})$. The Wronskian estimate of Trial 26
+\cite{trials}, also detailed in the accompanying proof
+of Proposition~\ref{rare}, gives
+\[
+ \frac{|s|}{(d-1)(d-2)}
+ \le 4C+b(2dC+2+4Qp)+(d-2)M .
+\]
+Subtract the threshold, retaining the factorial in the
+coefficient of $C$. Then
+\[
+ 4X\ge M>\frac{(d-3)!(d-1)(6d-8)}{2}C\ge420C.
+\]
+Thus $d=O(\log X)$, $|s|=X^{O(1)}$, $h_0+Q\ell<X/630$.
+The braid costs at most $(2n)^\ell\le e^{Q\ell}$ choices.
+
+Collapse the boundary of the exterior disk to a marked
+vertex. The result is a connected spherical map with
+$e=2h_0+n$ edges. Up to polynomial factors, there are at
+most $16^e$ choices. Record a rooted plane spanning tree
+with $t$ edges, a noncrossing pairing of the remaining
+ends and their interleaving with the contour. These cost
+at most $4^t,4^{e-t},4^e$ respectively. A single vertex
+uses just the pairing. Reopen at the marked vertex with
+a chosen first end and direction, and record $2^{h_0}$
+overpass choices. All remaining integer marks cost polynomial
+factors. The log cost is at most
+$h_0\log512+n\log16+O(\log X)$ plus the braid. In width
+two the braid uses only $a,s$. Both cases give the claim.
+\end{proof}
+
+For $K=U$ the retained sets satisfy the earlier root and
+Taylor tests and $a_2=0$. Since $\Delta_J=1$, each nonzero
+winding companion has Alexander polynomial one by the
+satellite formula. Its cyclic branched covers have trivial
+first homology, implying test F1 of \cite{trials}. Deleting
+all F2 failures still leaves both stated counts in $C_2$.
+
+
+\np{Exact units from one four-point cut}\label{exact}
+We turn to a different question. A \emph{unit} means an
+actual knot with $V=1$, including $U$. Cut a knot along
+a sphere meeting it four times. Allow every new identification
+of the two boundary spheres matching their four points.
+
+Write $\PP$ for the following assertion. For each $k\ge2$
+there is a rank $R_k$ and a constant $c_k>0$ such that
+for all sufficiently large $N$ there are at least $c_kN^k$
+unoriented prime units of crossing number at most $N$ with
+$r=R_k$. In addition, for some $\eta>0$ there are at least
+$\exp(\eta N)$ prime units through every sufficiently large
+$N$ at a single rank allowed to depend on $N$, and
+$\sum_{J\ {\rm prime\ unit}} r(J)^{-s}$ diverges for
+every $s>0$. Mirrors count separately when distinct.
+
+\begin{theorem}\label{sixteen}
+Unless $\PP$ holds, every fixed pair of two-string tangles
+in balls yields at most sixteen unoriented unit knot types,
+hence at most thirty-two oriented types, over all boundary
+identifications reversing the sphere orientation. If both
+four-punctured boundaries are incompressible, the same
+sixteen bounds the number of relative mapping classes.
+\end{theorem}
+
+We use the earlier project result \cite[Theorem 1 and
+Corollary 2]{detours} with target the unknot.
+If two distinct integer full twists at a single antiparallel
+two-strand disk give units and the crossing circle bounds
+no disk in the knot exterior, those results imply $\PP$.
+The present argument uses this implication only when a
+whole direction of twists is free. In the case of two
+nonconstant directions our bound on markings is unconditional.
+
+\begin{proof}
+Suppose some gluing gives a unit. In the double branched
+cover the common torus separates an integral homology sphere
+since the determinant is one. By Mayer--Vietoris its integral
+first homology maps isomorphically onto the sum of the two
+piece homologies. Each has rank at least one by Euler
+characteristic. Thus both are infinite cyclic and their
+boundary kernels are primitive lines at distance one.
+This distance is necessary in every successful gluing.
+
+\np{Two independent twists}\label{grid}
+Absorb a reflection in the reference gluing. Mark the
+longitude lines of the two tangles independently as the
+two planar matchings $P,Q$, forming a basis on the covering
+torus. A relative slope matrix can be taken with lower
+right entry one by the distance condition. Thus it has form
+\[
+          \begin{pmatrix}1&a\\0&1\end{pmatrix}
+          \begin{pmatrix}1&0\\b&1\end{pmatrix}.
+\]
+The two shears are powers of half twists about the paired
+ends for $P,Q$, respectively. Such half twists lift to Dehn
+twists in the annulus covering a twice-marked disk.
+
+There are four choices over a slope matrix, coming from
+half-period translations of the pillowcase. Indeed the
+translations fix slopes and give all images of one marked
+point. A slope-kernel map fixing that point fixes the other
+three by the partitions modulo two. Isotope it to preserve
+an essential separating circle by the slope classification
+\cite{pillow}. Cutting along it and fixing the rim makes
+each disk map a pure two-strand braid. Their union is a
+power of the separating twist, forced to be trivial by its
+action on a transverse slope.
+
+Absorb the translation into the first tangle and move the
+first shear to that side by inverse transport. For each
+of four label choices we may now twist the sides separately,
+reversing signs of integer coordinates as needed.
+
+Capping a tangle by its longitude gives a double branched
+cover with infinite first homology. The zero determinant
+forces the link to have two components, since knot
+determinants are odd. Hence the actual pairing of its two
+arcs is precisely its longitude pairing. Both twists
+preserve those pairings. Their union always gives a knot.
+Also each twisted pair of ends belongs to the same arc,
+so its orientations are opposite.
+
+\np{A polynomial in the two twists}\label{twopoly}
+Here use $q=-A^{-4}$ and $\delta=-A^2-A^{-2}$. Reduced
+bracket pairings of $P,Q$ have diagonal $\delta$ and
+off-diagonal one. For tangles $T,S$ put
+\[
+ \begin{aligned}
+ f&=\langle T,P\rangle/\delta,& f+x&=\langle T,Q\rangle,\\
+ g&=\langle S,Q\rangle/\delta,& g+y&=\langle S,P\rangle .
+ \end{aligned}
+\]
+Strip a common power of $A$ on each side. These are integral
+Laurent polynomials in $q$. Indeed the two closures differ
+in exponent class by two modulo four by smoothing, and the
+longitude closure vanishes at $q=1$, allowing division by
+$\delta=-A^2(1-q)$. At $q=-1$ crossings at $A=1$ act by
+swaps. Each tangle is its matching up to sign, by the
+bend rule of Section~\ref{spin}. Thus $x(-1)=y(-1)=0$ and
+$f(-1),g(-1)=\pm1$.
+
+Decompose $T$ as
+\[
+            fP+\frac{x}{\delta-\delta^{-1}}(Q-P/\delta)
+\]
+and similarly for $S$ with $P,Q$ exchanged. After dividing
+each antiparallel twist by its curl on the first term,
+the other term gains a factor $q$ with the chosen twist
+sign. The complementary vectors with transverse pairing
+one pair to $(\delta^{-2}-1)/(\delta-\delta^{-1})^2$.
+Thus up to the remaining writhe and fixed shifts we have
+\[
+ F_{a,b}=fg+xgq^a+fyq^b+hxyq^{a+b},\qquad
+ h=\frac{q}{1-q+q^2}.
+\]
+Every unit requires $F_{a,b}=\epsilon q^k$ for some integer
+$k$, with $\epsilon=(f+x)(1)(g+y)(1)=\pm1$.
+Each integral factor in this product is itself a sign.
+We may restrict to label choices having a unit.
+
+\np{Free directions and arithmetic}\label{free}
+Within each parity of both indices all successful points
+have identical $F$. The outside writhe is fixed up to
+reversing the whole knot and the variable curls have been
+removed. If $x=0$ or $y=0$, that direction is free, and
+any remaining nonfree index is unique per parity by the
+formula. Every step by two on a free axis preserves unity.
+Unless $\PP$ holds each such step is nugatory by
+\cite{detours}, hence preserves knot type. This gives at
+most four types per label. With both boundaries incompressible
+the essential separating circle on the punctured sphere
+injects on fundamental groups by van Kampen, excluding
+these steps under the same assumption.
+
+Assume henceforth $xy\ne0$. Define
+\[
+ X=\frac{x(1)}{(f+x)(1)},\qquad Y=\frac{y(1)}{(g+y)(1)},
+ \qquad Z=x/f,\qquad W=y/g.
+\]
+Let $\lambda,\mu$ be the derivatives at $u=0$ of
+$Z(-e^u),W(-e^u)$. We claim $4\mid X,Y$.
+
+For the first side the transverse closures with twists
+zero and one give knots. Up to global reversal one string
+reverses its orientation. Apart from the twist the writhe
+change is $\pm4\ell$, where $\ell$ is the linking number
+in the longitude closure, by summing mixed crossings.
+Their normalized Jones derivatives at one vanish. Using
+$A=e^{-u/4}$, the logarithmic derivatives of $f+x$ and
+$f+xq$ differ by $\pm3\ell$, hence $2\lambda=\pm3\ell$.
+
+The longitude closure has determinant zero. At $t^{1/2}=i$
+the Jones skein and unlink values give the Conway polynomial
+at $-2i$ up to sign convention. For two components this
+is the evaluation of $\ell z+z^3p(z^2)$ with integral $p$,
+by skein reduction and the mixed crossing formula. Thus
+$4\mid\ell$. Hence $\lambda$ and $x'(-1)$ are even, giving
+$x(1)\equiv2x'(-1)\equiv0\bmod4$. The other side is identical.
+
+\np{Four points per label}\label{ellipse}
+Take logarithmic derivatives of $F=\epsilon q^k$ at
+$q=e^u$ and $q=-e^u$. With $s=(-1)^a,t=(-1)^b$ this gives
+\[
+           k=k_++Xa+Yb=k_-+s\lambda+t\mu ,
+\]
+where $k_\pm$ are fixed since $h(e^u)=1-u^2+O(u^4)$.
+
+Two distinct points of equal exponent differ in both
+coordinates. Indeed subtraction gives
+\[
+ x(g+hyq^{b'})(q^a-q^{a'})
+ +y(f+hxq^a)(q^b-q^{b'})=0 ,
+\]
+with both parentheses after $x,y$ nonzero at one. Thus
+$x,y$ have the same order there. If just one of $X,Y$
+vanishes there are at most four exponents, each used once.
+
+If both vanish, only one exponent occurs. Write $r>0$
+for their common order in case of repetition. Degree $r+1$
+in $q-1$ puts all points on a line of direction $(u,v)$
+with $Au+Bv=0$, where $A,B$ are the nonzero leading
+coefficients of $xg,fy$. Three points force the quadratic
+coefficient along this line at order $r+2$ to vanish.
+Expanding the powers gives $Au^2+Bv^2=0$, since $xy$
+has higher order than $r$. Hence $u=v$. The fixed-value
+equation on this diagonal is quadratic in a single varying
+power of $q$, with nonzero leading term from $hxy$.
+Three points are impossible.
+
+Take $XY\ne0$. Put $C=X(X-1)>0,D=Y(Y-1)>0$. Write
+$\xi=a+b_1,\eta=b+b_2$, using logarithmic derivatives
+$b_1,b_2$ at zero of $Z(e^u),W(e^u)$, regular and nonzero
+in value since $X,Y$ are nonzero multiples of four.
+We obtain constants $R^2,L_1,L_2,L_3$ with
+\[
+ \begin{aligned}
+ C\xi^2+D\eta^2&=R^2,\\
+ C(2X-1)\xi^3+D(2Y-1)\eta^3+L_1\xi+L_2\eta+L_3&=0 .
+ \end{aligned}
+\]
+
+
+\np{If five markings succeeded}\label{chords}
+To verify the ellipse and cubic, set $p=Zq^a,v=Wq^b$
+at $q=e^u$. Factor $F$ as
+\[
+ fg(1+p)(1+v)
+ \left(1+(h-1)\frac{p}{1+p}\frac{v}{1+v}\right).
+\]
+In logarithmic orders two and three the last factor
+contributes a constant and an affine function, respectively.
+The first three derivatives of $\log(1+Z(1)e^w)$ at zero
+are $X,-C,C(2X-1)$, with $w=\xi u+O(u^2)$ and higher
+coefficients fixed. Similarly for $v$. The second and
+third logarithmic derivatives of a monomial vanish,
+proving the equations. For fixed $k$ the first derivative
+gives a line, hence at most two points on the ellipse.
+If $\lambda\mu=0$ there are at most two exponents.
+
+Suppose at least five points remain. Some sign pair repeats.
+At $q=-e^u$ the second logarithmic derivative imposes a
+line of coefficients $s\lambda,t\mu$. For the repeated
+pair these must be proportional to $X,Y$. Absorb that pair
+of signs into the two series at $-e^u$ and relabel it
+$(+,+)$. The new series have expansions
+\[
+       \alpha Xu(1+\beta u+O(u^2)),\quad
+       \alpha Yu(1+\gamma u+O(u^2))
+\]
+with common nonzero rational $\alpha$. From here set
+$A=b_1-\beta,B=b_2-\gamma$. The first derivatives and
+the second at $-e^u$ give fixed $l,d$ with
+\[
+ \begin{aligned}
+ X\xi+Y\eta&=l+\alpha(sX+tY),\\
+ sX(\xi-A)+tY(\eta-B)&=d+\tfrac43 st\alpha XY.
+ \end{aligned}
+\]
+The mixed coefficient comes from $h(-1)-1=-4/3$.
+Each mixed sign permits at most one point by independence.
+Hence $(-,-)$ occurs. Using both equal signs gives
+$l=XA+YB$ and $d=\alpha(X+Y-4XY/3)$.
+
+\np{The sixth intersection}\label{sixth}
+The possible mixed points are
+\[
+ (A,B)\pm\frac{\alpha}{3}(U,-V),\qquad U=3-4Y,\quad V=3-4X.
+\]
+For a pair of sign $s=t=\sigma$ let $(m,n)$ be its midpoint
+and $(p,r)$ its difference. We have $Xp+Yr=0$, hence
+$(X-1)m=(Y-1)n$ by the ellipse. Subtract the two series
+$F/(fg)$ at $q=-e^u$, equal since the exponents agree.
+Degree three gives
+\[
+ 0=\sigma\alpha Xp(m-A)+\sigma\alpha Yr(n-B)
+                        -\tfrac{\alpha^2}{3}XY(p+r).
+\]
+Thus $(m-A)-(n-B)=\sigma\alpha(Y-X)/3$.
+
+Assume $X\ne Y$. Write $P=XY,S=X+Y,\Delta=X-Y$.
+If both equal signs repeat, their midpoints are
+$(Y-1,X-1)(l+\sigma\alpha S)/(2P-S)$. Subtracting the
+two midpoint differences gives $S/(2P-S)=1/3$. This would
+force $1/X+1/Y=1/2$, impossible for unequal nonzero multiples
+of four. Hence there is a positive pair, one negative point
+and both mixed points.
+
+On the ellipse put
+\[
+ z=\sqrt C\,\xi+i\sqrt D\,\eta,\qquad
+ c=(2X-1)/\sqrt C+i(2Y-1)/\sqrt D .
+\]
+Substitute $\bar z=R^2/z$ into the cubic in Section~\ref{ellipse}
+and multiply by $8z^3$. The leading coefficient is $c$,
+the degree-five coefficient vanishes, and the constant is
+$\bar c R^6$. The five known roots have modulus $R>0$.
+The product forces the sixth to have this modulus too, and
+the sum vanishes.
+
+A chord with complex normal $N\ne0$ has endpoint product
+$R^2N/\bar N$ by reflection across the normal through
+the center. This includes a diameter or a repeated endpoint
+using the tangent.
+
+\np{A nonsingular system}\label{matrix}
+For the positive and mixed pairs use the normals
+\[
+       N_1=X/\sqrt C+iY/\sqrt D,\qquad
+       N_2=\sqrt D\,V+i\sqrt C\,U .
+\]
+By the sum of the roots,
+$N_3=\sqrt C(m+A)+i\sqrt D(n+B)$ is minus the midpoint
+of the remaining two roots. If nonzero it is a normal.
+The product of the six roots gives
+$\operatorname{Im}(cN_1N_2N_3)=0$, also true when $N_3=0$.
+
+Expanding this last equation after clearing $(X-1)(Y-1)$
+gives $a_*(m+A)+b_*(n+B)=0$, where
+\[
+ \begin{aligned}
+ G&=(X-1)(Y-1)(4P-S),\\
+ a_*&=GV-\Delta CU,\qquad b_*=-GU-\Delta DV .
+ \end{aligned}
+\]
+Combine it with the midpoint relations for the two chords,
+the first derivative for the positive pair and its midpoint
+difference. The resulting matrix kills $(m,n,A,B,\alpha/3)^t$,
+\[
+ M=\begin{pmatrix}
+ X-1&1-Y&0&0&0\\
+ 0&0&CU&-DV&0\\
+ X&Y&-X&-Y&-3S\\
+ 1&-1&-1&1&\Delta\\
+ a_*&b_*&a_*&b_*&0
+ \end{pmatrix}.
+\]
+Direct expansion gives
+\[
+ \frac{\det M}{-2\Delta^2P(X-1)(Y-1)}
+      =48P^2-110PS+43S^2+18P-21S .
+\]
+The accompanying program \texttt{sx11\_check.py} also
+checks this identity by integral polynomial arithmetic.
+For $w=S/P$ in $[-1/2,1/2]$, $48-110w+43w^2\ge15/4$.
+The absolute value of $(18-21w)/P$ is less than two since
+$|P|\ge16$. Thus $M$ is nonsingular, contrary to $\alpha\ne0$.
+
+\np{The symmetric case}\label{symmetric}
+It remains to consider $X=Y$. The repeated pair has
+$a+b=a'+b'$. Subtraction now gives $W=q^{a'-b}Z$.
+Shift every second index by the same integer $a'-b$
+from this pair, so we may use $W=Z$.
+This bijection preserves repetition in a parity. The
+two signs of the repeated pair now agree by proportionality
+of the lines, since the derivatives agree. Use the same
+sign adjustment on both axes. We have $A=B$, $b_1=b_2$
+and $L_1=L_2$ by symmetry.
+
+Write $v=(\xi+\eta)/2$, $w=(\xi-\eta)/2$. There are three
+distinct values of $v$, namely $A,A\pm\alpha$. Substitute
+$w^2=R^2/(2C)-v^2$ into the cubic using
+$\xi^3+\eta^3=2v^3+6vw^2$. The result has leading coefficient
+$-4C(2X-1)$ and no quadratic term. Its three roots sum to
+zero, forcing $A=0$.
+
+The mixed point gives $w^2=\alpha^2(3-4X)^2/9$. Thus the
+half-difference $p$ at an equal-sign point satisfies
+\[
+                 (3p/\alpha)^2=(3-4X)^2-9.
+\]
+All shifts are rational, so the square root of this integer
+is integral. Two squares differing by nine have larger
+absolute root at most five by factoring the difference.
+But $|3-4X|\ge13$. This excludes the last configuration.
+There are at most four points per label and four labels,
+completing the proof of Theorem~\ref{sixteen}.
+\end{proof}
+
+\lead{Up to Conway mutation.}
+In fact at most four unoriented classes remain modulo mutation under the
+same alternative. Take the translations on the left of the
+slope matrix. They are the three half turns of the four ends
+and the identity. At a fixed matrix these change the knot
+by mutation. A half turn fixes the two planar pairings and
+their raw coefficients, by rotating the bracket expansion
+in the ball. This holds also for turns about an axis in the diagram
+plane, which reflect the projection and switch over and
+under together. Thus one grid suffices for all four translations. In the free case choose any one translation
+for the whole grid. Mutation preserves unity since the
+bracket changes at most by a framing factor and a knot Jones
+monomial is one. Apply the same parity bound there.
+
+\panel{The count controls all reattachments at one cut.
+It gives no uniform bound on the number of pairs of pieces
+occurring in all prime units. No unit has been assumed
+to admit a second successful marking.}
+
+
+\np{A concrete target for descent}\label{next}
+Suppose a nontrivial unit exists. Choose one of least
+crossing number $c$. We make no assumption about its
+primality. Connected sum multiplicativity forces each factor
+to be a unit, but crossing number need not be assumed
+monotone under taking summands.
+
+Here is a way to test a proposed replacement in a diagram
+of this unit. Choose an odd integer $m\ge3$. Suppose the
+replacement preserves Jones values at the $m$th roots
+and a nonabelian meridian coloring, meaning a representation
+of the knot group with nonabelian image. The resulting knot
+$L$ must satisfy
+\[
+                  c(L)\ \ge\ \min(m,c).
+\]
+Indeed if $c(L)<m$, its Jones span is less than $m$.
+Reducing exponents modulo $m$ is injective on the support.
+The root values determine the reduced polynomial by Fourier
+inversion, giving the constant one. Thus $V_L$ is a
+monomial, equal to one since $V_L'(1)=0$. The coloring
+rules out the unknot, so $c(L)\ge c$.
+
+For example a block of $4m$ full twists on any number of
+strands is invisible at these roots by the ribbon twist
+calculation, including the writhe correction. At a disk
+whose meridians have product $g$ in a representation, the
+same change acts by conjugation by $g^{\pm4m}$. If that
+power centralizes the affected colors, they extend through
+the change. This gives explicit tests at a proposed site.
+
+\lead{The missing step.}
+One must use the full input identity to produce a change
+with both properties and with $c(L)<\min(m,c)$. No
+existence argument for such a change is known here. The
+approximation theorem measures the ambiguity of finite
+tests. The gluing theorem limits changes at one cut. They
+suggest examining compatibility across several intersecting
+cuts of the \emph{same} diagram. A useful inference would
+have to exploit that shared diagram, since the two tangle
+coefficients at one cut can vary with the rest of the knot.
+
+\newpage
+\begingroup
+\small
+\begin{thebibliography}{99}
+\bibitem{stoimenow} A.~Stoimenow,
+\href{https://stoimenov.net/stoimeno/homepage/papers/rtan.pdf}{Vassiliev
+invariants and rational knots of unknotting number one}.
+\bibitem{kalfagianni} E.~Kalfagianni,
+\href{https://users.math.msu.edu/users/kalfagia/RTW4.pdf}{A note on
+quantum 3-manifold invariants and hyperbolic volume}.
+\bibitem{elk} A.~Elkasapy,
+\arx{1610.09725}{A new construction for the shortest non-trivial
+element in the lower central series}, Section 2.
+\bibitem{rational} L.~H.~Kauffman and S.~Lambropoulou,
+\arx{math/0212011}{On the classification of rational knots}.
+\bibitem{pillow} T.~Ohtsuki, R.~Riley and M.~Sakuma,
+\arx{0904.1856}{Epimorphisms between 2-bridge link groups},
+Section 3.
+\bibitem{hyp} H.~Akiyoshi, K.~Ohshika, J.~Parker, M.~Sakuma and H.~Yoshida,
+\arx{2001.09564}{Classification of non-free Kleinian groups generated
+by two parabolic transformations}, p.~3.
+\bibitem{gl} C.~McA.~Gordon and J.~Luecke,
+\href{https://doi.org/10.1090/S0894-0347-1989-0965210-7}{Knots are
+determined by their complements}, JAMS 2 (1989), 371--415.
+\bibitem{bleiler} S.~A.~Bleiler,
+\href{https://msp.org/pjm/1982/100-2/pjm-v100-n2-p02-s.pdf}{Realizing
+concordant polynomials with prime knots}, Lemma 1.2.
+\bibitem{afw} M.~Aschenbrenner, S.~Friedl and H.~Wilton,
+\href{https://www.maths.gla.ac.uk/~mpowell/Aschenbrenner-Friedl-Wilton-3-manifold-groups-final-version-031115.pdf}{3-Manifold Groups},
+Theorem 1.6.1 and Proposition 1.6.2.
+\bibitem{smith} M.~Sakuma,
+\arx{2002.00564}{A survey of the impact of Thurston's work on knot theory},
+Theorem 4.8.
+\bibitem{adequate} E.~Kalfagianni,
+\arx{1601.03307}{A Jones slopes characterization of adequate knots},
+Theorem 3.2.
+\bibitem{det} O.~Dasbach, D.~Futer, E.~Kalfagianni, X.-S.~Lin and
+N.~Stoltzfus, \arx{math/0611025}{Alternating sum formulae for the
+determinant and other link invariants}, Section 3.
+\newpage
+\noindent\tagline{REFERENCES \quad / \quad FLOER THEORY AND PROJECT PAPERS}
+\par\bigskip
+\bibitem{osalt} P.~Ozsv\'ath and Z.~Szab\'o,
+\arx{math/0209149}{Heegaard Floer homology and alternating knots},
+Theorem 1.3.
+\bibitem{oslink} P.~Ozsv\'ath and Z.~Szab\'o,
+\arx{math/0309170}{On the Heegaard Floer homology of branched
+double-covers}, Theorem 1.1 and Section 3.
+\bibitem{pet} I.~Petkova,
+\arx{0911.2679}{Cables of thin knots and bordered Heegaard Floer
+homology}, Theorem 4 and Figure 4.
+\bibitem{hrw} J.~Hanselman, J.~Rasmussen and L.~Watson,
+\arx{1604.03466}{Bordered Floer homology for manifolds with torus
+boundary via immersed curves}, Theorems 1.2 and 7.15.
+\bibitem{curves} J.~Hanselman, J.~Rasmussen and L.~Watson,
+\arx{1810.10355}{Heegaard Floer homology for manifolds with torus
+boundary, properties and examples}, Proposition 18.
+\bibitem{han} J.~Hanselman,
+\arx{1906.06773}{Heegaard Floer homology and cosmetic surgeries
+in $S^3$}, Figure 4 and Proposition 15.
+\bibitem{trial26} \repo{Detection_7/jones-trial-26/growing.md}{Trial 26,
+growing root and Taylor tests}.
+\bibitem{trials} Project files in Detection 7,
+\repo{Detection_7/jones-trial-25/BASELINE.md}{initial comparison},
+\repo{Detection_7/jones-trial-25/01/VERDICT.md}{satellite restriction},
+\repo{Detection_7/jones-trial-25/02/forward.md}{power restriction}
+and \repo{Detection_7/jones-trial-26/asymptotics.md}{Wronskian estimate}.
+\bibitem{detours} Project Note 07,
+\repo{Detection_8/jones-moment-07/detours.tex}{Fixed ranks in Jones
+polynomial fibers}, Theorem 1.
+\end{thebibliography}
+\endgroup
+\medskip
+\lead{Status.}
+This is a research draft. The last three references are
+project manuscripts. The approximation and rank theorems
+are proved independently of their results. The local
+archive contains the proof checks, a separate counting
+argument, and scripts for the finite calculations. The
+general assertions use mathematical proofs, with no
+inference from a sample of braids or tangles.
+\end{document}

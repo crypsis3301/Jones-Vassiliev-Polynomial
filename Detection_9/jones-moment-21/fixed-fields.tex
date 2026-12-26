@@ -1,0 +1,1299 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=28mm,right=28mm,top=27mm,bottom=27mm,headheight=15pt,headsep=8mm,footskip=12mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathpazo,microtype,etoolbox}
+\usepackage{xcolor,tikz,booktabs,enumitem,fancyhdr,titlesec,caption}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage[unicode,bookmarksnumbered]{hyperref}
+\definecolor{navy}{HTML}{142D43}
+\definecolor{teal}{HTML}{006963}
+\definecolor{ochre}{HTML}{A44516}
+\definecolor{grayblue}{HTML}{4F6472}
+\definecolor{pale}{HTML}{EDF5F4}
+\hypersetup{pdftitle={A fixed crossing allowance for Jones units and prescribed zeros over finite fields},
+ pdfsubject={Pair configurations in knot diagrams and prescribed finite-field zeros},
+ colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\YY}{\mathcal Y}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\rot}{\operatorname{rot}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv\kern.1em#1}}
+\newtheoremstyle{result}{8pt}{6pt}{\itshape}{}{\bfseries\color{navy}}{.}{.5em}{}
+\theoremstyle{result}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\newcommand{\topic}[1]{\par\medskip\noindent\textbf{\color{navy}#1}\quad}
+\titleformat{\section}{\Large\bfseries\color{navy}}{\textcolor{teal}{\thesection}}{.65em}{}
+\titleformat{\subsection}{\large\bfseries\color{navy}}{\thesubsection}{.55em}{}
+\titlespacing*{\section}{0pt}{16pt plus 3pt minus 2pt}{7pt}
+\titlespacing*{\subsection}{0pt}{13pt plus 2pt minus 2pt}{5pt}
+\captionsetup{font=small,labelfont={bf,color=teal},labelsep=period,margin=2mm}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape\color{grayblue}Prescribed zeros of Jones polynomials}
+\fancyhead[R]{\small\color{grayblue}\nouppercase{\leftmark}}
+\renewcommand{\sectionmark}[1]{\markboth{\thesection\quad #1}{}}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{.25pt}
+\setlength{\emergencystretch}{1.9em}
+\setlist{leftmargin=1.9em,topsep=4pt,itemsep=2pt,parsep=1pt}
+\AtBeginEnvironment{thebibliography}{\par\medskip\small\raggedright}
+\linespread{1.09}
+\raggedbottom
+\clubpenalty=8000
+\widowpenalty=8000
+\displaywidowpenalty=6000
+\newcommand{\I}{\textup{I}}
+\newcommand{\II}{\textup{II}}
+\newcommand{\TT}{\mathcal T}
+\newcommand{\mm}{\mathfrak m}
+\newcommand{\PSL}{\mathrm{PSL}}
+\newcommand{\PGL}{\mathrm{PGL}}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\pr}{\mathbb P}
+\newcommand{\laur}{\ZZ[t^{\pm1}]}
+\newcommand{\dbl}{\backslash}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\color{navy}\fontsize{21}{25}\selectfont\bfseries
+A fixed crossing allowance for Jones units\\
+and prescribed zeros over finite fields\par}
+\end{center}
+\vspace{2pt}
+\begin{abstract}
+Among oriented prime knots of determinant one, let $P_N$ count
+types of minimum crossing number at most $N$, and let $U_N$ count
+those with trivial Jones polynomial. We prove
+$U_N/P_{N+28}=O(1/\sqrt{\log\log N})$. For every fixed finite
+list of ordinary Jones tests of the kinds specified below, the
+corresponding estimate holds with a constant crossing allowance
+depending on the list. The geometric input is that boundedly many
+inequivalent single arcs and pairs in one diagram permit only
+finitely many prime knot types. We also construct tangles that force
+the Jones polynomial to vanish to prescribed order over finite fields.
+Fix a rational argument other than $0,1,-1$. Outside a finite
+set of primes, take any fixed product of prime powers. The mean
+share of knots for which this product divides the numerator of the
+Jones value tends to one as we average over crossing bounds.
+\end{abstract}
+
+\section{Two counting questions}\label{sec:intro}
+Choose a prime knot uniformly from the determinant-one types
+through $N$ crossings. What is the chance that it has the Jones
+polynomial of the unknot? If we set aside the last $28$ crossing
+levels in the numerator, the chance tends to zero as $N$ grows.
+This holds at every sufficiently large bound, without averaging.
+
+We count oriented nontrivial prime knot types in the oriented
+three-sphere once each.
+Write $c(K)$ for minimum crossing number and
+$V_K\in\laur$ for the ordinary Jones polynomial in the convention
+of \cite{I}, with $V_{\bigcirc}=1$. Let $S$ be any fixed finite
+list of complex roots of unity or units in finite commutative
+rings with identity. Each ring argument comes with its ring. Set
+\[
+ \PP(S)=\{K\text{ prime}: |V_K(-1)|=1,\ V_K(a)=1\ (a\in S)\}.
+\]
+Write $P_N=P_N(S)$ for the number of these knots with $c(K)\le N$.
+Let $U_N$ count all nontrivial prime knots through $N$ with $V_K=1$
+identically. We call them prime Jones units. The determinant is
+$|V_K(-1)|$, so every such unit belongs to every $\PP(S)$.
+Use zero for a ratio with empty denominator. Write $\log_j$ for
+$j$ successive natural logarithms at sufficiently large arguments.
+
+\begin{theorem}[Fixed crossing allowance]\label{thm:unit}
+For every $S$ there is an integer $s=s(S)$ such that
+\[
+                \frac{U_N}{P_{N+s}(S)}
+                       \ll_S\frac1{\sqrt{\log_2 N}} .
+\]
+For $S=\varnothing$ one can take $s=28$. Thus
+$U_{N-28}/P_N(\varnothing)\to0$ pointwise. This also holds on
+enlarging the denominator to all prime knots.
+\end{theorem}
+
+The two earlier papers will be called \I\ and \II\
+\cite{I,II}. Paper \II\ proved convergence for every allowance
+tending to infinity and mean zero at equal bounds. The distinction
+is visible at an individual budget. Theorem~\ref{thm:unit} gives
+\begin{equation}\label{eq:strip}
+ \frac{U_N}{P_N}
+   =\frac{U_N-U_{N-s}}{P_N}+O_S\big((\log_2 N)^{-1/2}\big).
+\end{equation}
+Indeed apply the theorem at $N-s$. If the share stays above some
+$\varepsilon>0$ along any sequence $N\to\infty$, the fraction of
+all units through $N$ lying in the last $s$ crossing levels then
+tends to one along that sequence. Pointwise convergence at equal crossing bounds remains open.
+
+\subsection{Prescribing zeros}
+The second question concerns the value at $-2$. When $S$ is
+empty, for instance, \II\ shows that almost all the knots in the
+mean have numerator divisible by $11$. Which primes can take the
+place of $11$? We answer this for all but a finite list, and we
+can prescribe a polynomial factor over a finite field as well.
+
+Choose a common even period $D\ge2$ for the crossing operator and
+the writhe normalization at the tests in $S$, as in \I, Section~5.2.
+The complex test at $-1$ is handled by the determinant and is omitted
+when taking this period. Use $D=2$ for the empty list.
+Let $\mm$ be a maximal ideal of $\laur$ with finite residue field
+$k$ and put
+\[
+       a=t\bmod\mm,\qquad Q=|k|,\qquad r=\ord_{k^\times}(-a).
+\]
+We shall use the condition
+\begin{equation}\label{eq:order}
+                           r\ge7,\qquad r\nmid D .
+\end{equation}
+For example, for a monic irreducible polynomial $f\in\F_p[t]$ other than
+$t$, take $\mm=(p,\widetilde f)$ with any integral lift of $f$.
+Test \eqref{eq:order} on the negative of a root of $f$.
+The condition $V_K\in\mm^h$ implies $f^h\mid V_K\bmod p$, with
+negative powers of $t$ cleared if necessary. Let $B_N(\mm,h)$
+count the knots of $\PP(S)$ through $N$ for which
+$V_K\notin\mm^h$.
+
+\begin{theorem}[Prescribed finite-field zeros]\label{thm:field}
+For every $\mm$ satisfying \eqref{eq:order} there is a positive
+integer $C_{\mm}$, depending also on $S$, for which
+\begin{equation}\label{eq:field}
+ \frac{B_N(\mm,h)}{P_{N+2C_{\mm}}}
+                  \ll_S\frac{h^2}{\sqrt{\log_2 N}}
+                  \qquad (h\ge1).
+\end{equation}
+At equal bounds, for $0<\delta<1/4$ and
+$h_X=\lfloor(\log_2 X)^\delta\rfloor$,
+\begin{equation}\label{eq:mean}
+ \frac1X\sum_{N\le X}\frac{B_N(\mm,h_X)}{P_N}
+                    \ll_{S,\mm,\delta}\frac1{\log_3 X}.
+\end{equation}
+One can impose any fixed finite collection of these conditions
+simultaneously, counting failures of at least one of them. Use
+the largest allowance and allow the constants to depend on the
+collection.
+\end{theorem}
+
+\begin{corollary}\label{cor:rat}
+Fix $u\in\mathbb Q\setminus\{0,1,-1\}$. Outside a finite set
+of primes depending on $S,u$, both conclusions hold for the count
+of knots whose $V_K(u)$ has numerator indivisible by $p^h$ in lowest
+terms. In particular, for any fixed product of powers of such
+primes, the mean share for which the product divides the numerator
+tends to one.
+\end{corollary}
+\begin{proof}
+Exclude primes dividing the numerator or denominator of $u$
+and those dividing the nonzero numerators of $(-u)^j-1$ for
+$j=1,\ldots,6$ and $j=D$. Then $\mm=(p,t-\widetilde a)$ with
+$a=u\bmod p$ satisfies \eqref{eq:order}. Evaluation at $u$ takes
+$\mm^h$ into $p^h\ZZ_{(p)}$, since the denominators in this local
+ring are prime to $p$. Thus failure of divisibility implies failure
+of ideal membership. Use Theorem~\ref{thm:field} and add the
+bounds for the finitely many primes in the product.
+\end{proof}
+
+For each fixed characteristic, \eqref{eq:order} excludes only
+finitely many irreducible factors. In particular one may prescribe
+arbitrary fixed powers of every factor in a finite collection of
+sufficiently high degrees, even in characteristic two. The final
+section allows the size of the residue fields to grow with $X$.
+
+\topic{Strategy.}
+A marker is a replacement for two short strands near an arc of
+the diagram. It can be recognized in the output and the entire
+arc system restored. Each replacement costs crossings, so we
+need many inequivalent systems of \emph{bounded size}. Sections
+\ref{sec:tree}--\ref{sec:labels} show that systems of one or two
+arcs suffice. Sections~\ref{sec:mark}--\ref{sec:row} construct
+the replacements. We use the same word of turns and twists in
+two different actions. It must do something prescribed to a bracket
+vector while satisfying congruences in its action on a filling
+slope. Section~\ref{sec:count} combines these two parts.
+
+\section{Locating pieces with two arcs}\label{sec:tree}
+\subsection{What the diagram supplies}
+Use an arbitrary diagram of a nontrivial prime knot $K$.
+We recall the construction of \II, Sections~2--4, specifying the
+facts used from that paper. Write $X$ for the exterior, $T=\partial X$,
+$G=\pi_1X$, $P=\pi_1T=\langle\mu,\lambda\rangle$ for the peripheral
+group with its meridian and preferred longitude, and $H=\langle\mu\rangle$.
+An embedded tame arc with distinct transverse ends on $K$ and
+interior disjoint from $K$ is a \emph{tether}. It is admissible
+when there is no ball containing it in its interior and meeting $K$
+in a single trivial properly embedded arc. Every nonperipheral
+tether is admissible, since in such a ball the truncated tether
+can be homotoped into the boundary of the exterior.
+
+Use one vertical interval at each crossing. The truncated regions
+have sides alternating between these intervals and paths on $T$.
+Contract the latter for triangulation, separate the ends of the
+diagonals along the arcs of the knot and leave bigons and monogons
+unchanged. Displace each crossing interval slightly into one sector.
+This gives a simultaneous family of tethers displayed at disjoint
+planar sites, with no extra crossings. The original edges of the
+disks and the displaced arcs agree up to homotopy with ends free
+on $T$.
+
+Let $d_k$ be the number of classes of $k$-element subsets of the
+admissible members of this family. A single orientation-preserving
+homeomorphism of the oriented knot pair must match the two
+unordered systems. Put $D_l=\sum_{k=1}^l d_k$. Denote by $b_l$ the
+number of ordered directed list types of length at most $l$, with
+repetitions and the empty list allowed. Recording the underlying
+system, the slots and the directions gives
+\[
+                       b_l\le 1+l(2l)^lD_l .
+\]
+
+Cut $X$ along the JSJ tori. The finite tree of pieces has root at
+the piece meeting $T$. Add a leaf for $T$. In the lifted tree
+$\TT$ the corresponding outer leaves are the planes above $T$.
+A directed tether gives a geodesic between two outer leaves up to
+deck translation. For a lifted triangle its three leaves come
+from the three sides on $T$. The triangle is centered at the
+median of its leaves if they are distinct. Its three directed sides
+are then nonperipheral. A turn at a piece is the ordered pair of
+directions in which a path enters and leaves it.
+
+By \II, Lemma~5, every piece lift is the center of some lifted
+triangle. This visibility result uses a nonzero compactly supported
+relative class in the cover corresponding to the piece group.
+The assignment of that class to the triangles also gives the
+determinant estimate recalled below. We will use a different way
+to locate a center, to leave room for another tether in the comparison.
+
+\subsection{Recovering the common initial path}
+\begin{lemma}\label{lem:median}
+Over all triangles centered at lifts of nonroot pieces, the set
+$\mathcal N$ of distances from an outer leaf of the triangle to
+its center has cardinality at most $7b_2$.
+\end{lemma}
+\begin{proof}
+Choose the corner with this leaf. Direct its two incident sides
+$y,z$ outwards from the corner, in that order. Base their displaced
+feet from a point of $T$ over the initial foot of $y$, following
+the positive direction of $K$ for less than one turn, with zero
+turns at the cut. Return along the displacement to each original
+foot when reading the triangle. This gives the same based letters
+$x_y,x_z$ as the displaced arcs. Let $B_y,B_z$ be the extended
+initial basings and $c$ the side on $T$ joining those feet.
+Write
+\[
+                    B_y c B_z^{-1}=\lambda^a\mu^b .
+\]
+Here $|a|\le3$ by \II, Section~2.2. Direct basings would give
+absolute longitude exponent at most one since the strand side
+runs along a subinterval. Each of the two corrections for moving
+a foot past the cut costs at most one. Meridian choices do not
+affect $a$.
+
+Let $L_0$ denote the outer leaf at the basepoint and $R_0$ its
+adjacent root lift. The two paths, lifted together from the corner,
+are
+\begin{equation}\label{eq:out}
+  [L_0,x_yL_0],\qquad [L_0,\lambda^a\mu^b x_zL_0].
+\end{equation}
+Their last common vertex is the median. As the center projects
+to a nonroot piece, the paths agree on the edge immediately
+after $L_0R_0$. No nonzero power of $\mu$ fixes this second edge.
+Indeed at a hyperbolic root two different incident stabilizers
+intersect trivially. At a Seifert root they intersect in the fiber,
+of nonzero longitude degree on $T$. Primeness excludes a composing
+root, as in \II, Lemma~8. Consequently for fixed $a$ there is at
+most one $b$ making the second edges agree.
+
+Suppose a pair equivalence matches the directed displaced sides
+of two occurrences with the same $a$. It matches the cuts, so
+forward basings correspond up to meridians. Transport the basepoint
+on the cut meridian and track it through the isotopy straightening
+the JSJ tori. Each $x_e$ maps to $\mu^{u_e} x'_e\mu^{v_e}$ for
+the target coordinates. Postcompose the lift by $\mu^{-u_y}$.
+It now identifies the first paths, and the second path in
+\eqref{eq:out} has exponent $b+u_z-u_y$ in the target. Since the
+second edges still agree, uniqueness makes this the target exponent.
+Thus the two paths are transported together. This works also for
+a repeated side, using its indicated direction at each occurrence.
+No transport of a face disk was assumed. The distance is determined
+by the pair type and one of seven integers, proving the claim.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,line cap=round]
+\coordinate (L) at (0,0);
+\coordinate (V) at (5.4,0);
+\coordinate (Y) at (8.1,1.05);
+\coordinate (Z) at (8.1,-1.05);
+\draw[very thick,teal] (L)--(V)--(Y);
+\draw[very thick,ochre] (V)--(Z);
+\foreach \i in {0,1.25,2.55,4.15,5.4}
+  \fill[navy] (\i,0) circle (2pt);
+\fill[navy] (Y) circle (2pt) node[right] {$x_y L_0$};
+\fill[navy] (Z) circle (2pt) node[right] {$\lambda^a\mu^b x_z L_0$};
+\draw[grayblue,{Bar}-{Bar}] (0,-.68)--node[fill=white] {$n$} (5.4,-.68);
+\node[above] at (L) {$L_0$};
+\node[above] at (1.25,0) {$R_0$};
+\node[above left] at (V) {median};
+\draw[ochre,thick,-{Stealth}] (2.9,.85) node[above] {\small shared second edge} -- (1.95,.11);
+\end{tikzpicture}
+\caption{The corner fixes the relative lift of the two paths.
+Once its distance $n$ is recorded, the marked turn can be found
+on the upper path alone. A second comparison can use a different
+tether in place of $z$.}\label{fig:corner}
+\end{figure}
+
+\subsection{One position and one reference}
+\begin{proposition}\label{prop:tree}
+The number $J$ of pieces of $X$ satisfies
+$J\le\exp(O(1+D_2^2))$ with an absolute constant.
+\end{proposition}
+\begin{proof}
+The proof of Lemma~\ref{lem:median} also determines the depth
+of the projected median from the pair type and $a$. By visibility
+there are at most $1+7b_2$ levels, allowing the root separately.
+Depth in the quotient tree may be much smaller than $n$.
+
+For any directed side $y$ as in Figure~\ref{fig:corner} use the
+data
+\[
+                ((y,w),n),\qquad n\in\mathcal N ,
+\]
+where the ordered directed pair is taken up to equivalence and
+$w$ is any admissible reference tether of the displaced family. There are at most
+$B_*=b_2|\mathcal N|\le7b_2^2$ possibilities. A comparison identifies
+the turn at position $n$ up to deck translation, even if the
+projected path visits the same piece many times. Choose a piece
+$V$ of maximum child count at each depth.
+
+\topic{Hyperbolic pieces.}
+Choose $w$ passing through $V$, using a centered triangle.
+For each child take a side $y$ centered at that child, with the
+corresponding $n$. The data determine the child depth and thus
+the chosen parent. Any comparison fixes $w$ with direction.
+After changing the lift by a deck map we may fix a lift of its
+directed path pointwise. This fixes two distinct incident directions
+at one visit to $V$. By the rigidity argument of \II, Section~3,
+the two cusp points may be placed at $\infty,0$. The lifted
+isometry acts on the translation lattice at the first by $\pm I$
+and fixes the second, leaving only $z\mapsto\pm z$. These determine
+the permutation of the cusps. Thus a fixed source child has at
+most two images with these data. If $t_V$ counts the data used,
+there are at most $2t_V$ children and $\sum_V t_V\le B_*$.
+
+\topic{Composing pieces.}
+Such a $V$ is nonroot. It has base a disk with $r\ge2$ holes.
+Label the parent boundary by $0$ and the children by
+$1,\ldots,r$. Recall from \II, Section~4, the alternating function
+$q$ on ordered direction pairs with values in $\RR/(2r-2)\ZZ$.
+Its sum round any triple is the cyclic order on the punctured
+base. It is invariant under the piece group and transported to
+all lifts by deck maps. Under a symmetry preserving $V$, its
+value on a turn from label $i$ to label $j$ changes to
+\[
+                   \epsilon q+\psi(j)-\psi(i)
+\]
+with one sign and one function $\psi$ for all lifts.
+
+Use turns at the medians of centered triangles, in either direction.
+For each label $i$ used choose a directed reference $w_i$ exiting
+over $V$ by $i$. A directed side supplies one. Let $p_i$ be the
+sum of $q$ over visits to lifts of $V$ through its first such exit
+on $w_i$. Put $p_i=0$ for unused labels. On a side $y$ mark the
+turn at $n$ with labels $i,j$, and let $u_-,u_+$ be the sums
+strictly before and through this turn, respectively. Consider
+the two differences and their respective data
+\[
+\begin{array}{c@{\qquad}c}
+ p_i-u_- & ((y,w_i),n)\\
+ p_j-u_+ & ((y,w_j),n).
+\end{array}
+\]
+Each comparison preserves the chosen $V$ by depth. It matches
+the indicated label and hence the first exit with that label on
+the corresponding reference. The first visit enters by $0$.
+Each intervening excursion returns through the label by which
+it left, since the quotient is a tree. The potential terms for
+$p_i,u_-$ therefore both telescope to $\psi(i)-\psi(0)$, also
+when the prefix is empty and $i=0$. Those for $p_j,u_+$ both
+give $\psi(j)-\psi(0)$. Each difference is determined up to sign.
+Counting their nonzero residues up to sign separately by kind
+gives numbers $s_V$ with $\sum_V s_V\le2B_*$.
+
+For clarity, the determinant argument of \II, Section~4, applies
+with independent signs. The corrected primitive
+$q+p_i-p_j=(p_i-u_-)-(p_j-u_+)$ has the same coboundary as $q$.
+Choose one signed expression in the $s_V$ residues for each
+orbit of unordered active turns with one orientation, negating it
+on reversal. No surface deck element interchanges distinct cusp
+lifts. This gives an alternating formal assignment even for
+residues of order two. The centered triangle equations now have
+the form
+\[
+                  A z+(2r-2)w=u ,
+\]
+where $A,w$ are integral, the rows of $A$ have $\ell^1$ norm
+at most six and the entries of $u$ are $\pm1$. By the relative
+class in the visibility proof, $A z'=u$ has no real solution.
+Indeed a solution on active turns, extended by zero on other
+turns, would give a compactly supported primitive in the piece
+cover, as in \II. Thus $w$ increases the rank $k$ of $A$.
+In a nonsingular minor on $k$ independent columns and $w$,
+replacing $w$ by $u$ multiplies the determinant by $2r-2$.
+Expansion and Hadamard's inequality give
+\[
+                       2r-2\le(k+1)6^k\le(s_V+1)6^{s_V}.
+\]
+
+The remaining pieces have at most one child. Each level size is
+bounded by the product of the chosen child counts, increasing
+zeros to one. Taking logarithms and using the two sum bounds gives
+$J\le(1+7b_2)\exp(O(1+b_2+B_*))$. The list bound proves the result.
+\end{proof}
+
+\section{From pairs to based labels}\label{sec:labels}
+
+\begin{theorem}\label{thm:pairs}
+There is an absolute constant $b$ such that for $M\ge2$ at most
+\[
+                        \exp(\exp(\exp(bM^2)))
+\]
+oriented prime knot types admit a diagram and a displaced family
+with $D_2\le M$.
+\end{theorem}
+
+Cut the oriented knot at a point and identify it with $[0,1)$.
+Base the feet of a directed tether by following the knot forward
+on $T$ from the cut, using zero turns at the cut itself. Go out to
+the first foot, follow the truncated tether and return by the reverse
+basing of the second foot. Write $y$ both for the tether and for
+the element of $G$ so obtained. The meridional choices disappear
+in its \emph{label} $HyH$.
+
+A symmetry taking one tether to another can move the cut. Even one
+fixing the cut can change the paths through the individual pieces.
+We shall compare two tethers at a time, changing the first tether
+according to which piece we are studying. The following observation
+will allow us to do this twice. If a map commutes with a transitive
+group action and fixes one point, it fixes every translate of that
+point. We use this first for paths in a composing space and then
+for the ways of joining paths across the cutting tori.
+
+Call a symmetry \emph{pure} if it fixes the tree of pieces pointwise
+and acts trivially on the homology of each cutting torus. By \II,
+Lemma~8, the index of this subgroup is at most $J!\,2^{J-1}$. Put
+\[
+             I=J!\,2^{J-1},\qquad B=b_2,\qquad R=IB .
+\]
+Each full type of ordered directed pairs splits into at most $I$
+pure types, even when we count only pairs realized in the diagram.
+Indeed one can first split the entire orbit and then restrict to
+these pairs. We allow repetitions throughout.
+
+\begin{lemma}\label{lem:pairlabels}
+For a suitable cut the directed diagram generators have at most
+\begin{equation}\label{eq:pairlabels}
+                      3+4R^2\bigl(R(1+I)^B\bigr)^J
+\end{equation}
+different labels.
+\end{lemma}
+
+\subsection{Reading a label one piece at a time}
+
+Choose a point $q_e$ on each cutting torus $T_e$ and a point $p_v$
+in each piece $v$, using the basepoint over the cut at the root.
+For each incidence choose a path $s_{v,e}$ from $p_v$ to $q_e$.
+It embeds $E_e=\pi_1(T_e,q_e)$ in the piece group by
+$\iota_{v,e}(a)=s_{v,e}a s_{v,e}^{-1}$.
+
+The graph of groups expresses a based path from the root back
+to the root as a walk
+\[
+              v_0 \xrightarrow{e_1} v_1 \longrightarrow \cdots
+                  \xrightarrow{e_l} v_l
+\]
+with a group element $g_i$ at each visit to $v_i$. Between
+$g_{i-1}$ and $g_i$ travel along $s_{v_{i-1},e_i}s_{v_i,e_i}^{-1}$.
+At an immediate reversal, if the intervening letter belongs to the
+edge subgroup, move it across the torus and cancel the reversal.
+Repeat until no such cancellation is possible. The lifted walk now
+has no backtracking, so is geodesic in $\TT$. For a nonperipheral $y$
+it runs between the root lifts adjacent to $L_0$ and $yL_0$, where
+$L_0$ is the outer leaf stabilized by $P$.
+
+At each visit record the double coset of $g_i$ by the incoming and
+outgoing boundary subgroups, using $H$ at the two ends of the walk.
+With no passage across a cutting torus this records the label
+itself, including for a peripheral tether. At an interior visit the
+coset records the ordered pair of incident planes up to simultaneous
+translation by the piece group. We call it a \emph{turn}. Changing
+either basing on $T$ leaves every interior turn unchanged.
+
+To see exactly what these records omit, consider two reduced
+expressions for the same label. Besides multiplying at the two
+ends by elements of $H$, we can slide $a\in E_{e_i}$ across the
+$i$th passage by replacing
+\[
+ (g_{i-1},g_i)\longmapsto
+ \bigl(g_{i-1}\iota_{v_{i-1},e_i}(a),
+            \iota_{v_i,e_i}(a)^{-1}g_i\bigr).
+\]
+These are all the ambiguities. After aligning the initial $H$
+factor the two lifted walks have the same endpoints, since the
+final $H$ fixes the root lift. Uniqueness of the geodesic gives
+the same first edge. Thus the first letters differ on the right
+by its boundary subgroup. Slide the difference across and repeat
+until only the final $H$ factor remains.
+
+We also need the action of a pure symmetry $\phi$ on these records.
+Straighten it to preserve the splitting, following the basepoint
+during the isotopy as in \II, Lemma~8. Choose paths $\beta_v$ from
+$p_v$ to $\phi(p_v)$ in the pieces and $\delta_e$ from $q_e$ to
+$\phi(q_e)$ on the tori. Use a path on $T$ at the root. Put
+\[
+ f_v(g)=\beta_v\phi(g)\beta_v^{-1},\qquad
+ k_{v,e}=\beta_v\phi(s_{v,e})\delta_e^{-1}s_{v,e}^{-1}.
+\]
+The letter between $e$ and $e'$ becomes
+$k_{v,e}^{-1}f_v(g)k_{v,e'}$, using $k=1$ at an outer end.
+Indeed the two $\delta$ paths at a passage cancel. Purity gives
+$\delta_e\phi(a)\delta_e^{-1}=a$ for $a\in E_e$, so
+\begin{equation}\label{eq:pairconnect}
+       f_v(\iota_{v,e}(a))=k_{v,e}\iota_{v,e}(a)k_{v,e}^{-1}.
+\end{equation}
+Thus the new local cosets depend only on the old ones. The root
+map fixes $P$ pointwise since the knot and sphere are oriented.
+
+\subsection{Changing the reference tether}
+
+\begin{proof}[Proof of Lemma~\ref{lem:pairlabels}]
+Choose a directed nonperipheral generator $x$. One exists since
+$P$ and the diagram generators generate the nonabelian group $G$.
+Cut at its first foot. Partition the directed admissible generators
+$y$ by the pure type of $(x,y)$, giving at most $R$ parts. In one
+part the projected walk is fixed. We bound the number of possible
+vectors of local cosets at each piece, listing all visits in order.
+
+\topic{The root.}
+A pure equivalence fixing $x$ respects the forward basings up to
+meridian powers. Its based automorphism sends $x$ to $\mu^a x\mu^b$.
+Conjugating all images by $\mu^{-a}$ leaves every label unchanged
+and fixes $L_0$ and $xL_0$ in the tree. Their segment gives two
+distinct fixed incident edges at the root lift, even when the entire
+walk stays in the root. By the root argument of \II, Lemma~8, the
+adjusted map is the identity on the root group. Here primeness
+excludes a composing root. By \eqref{eq:pairconnect} each $k$ at
+the root centralizes its edge subgroup, hence belongs to it by
+self-normalization (\II, Lemma~8). It disappears in the local
+coset. This fixes the records at both ends and at every return
+to the root.
+
+\topic{Other pieces.}
+At a visited nonroot hyperbolic piece take any directed tether $w$ in the
+part. A pure symmetry fixing $w$ lifts, after a deck translation,
+to fix its directed segment. Indeed a change of basings multiplies
+$w$ on the two sides by elements of $P$, so only translates the
+segment. At the chosen visit two incident planes are fixed. By
+\II, Lemma~8, the lifted isometry centralizes the translations
+at one cusp and fixes a second cusp point, hence is the identity.
+The outer action on the piece group is therefore trivial. This
+fixes all turns there at once, since an inner change of the piece
+map translates both planes together. The pure type of $(w,y)$
+thus gives at most $R$ possible vectors. This comparison can move
+the cut, as every visit here is interior.
+
+In a cable space or a torus knot exterior the pure action on the
+base orbifold group is inner by the marked sphere argument of
+\II, Lemma~8. Projection to the base determines the entire turn,
+since the regular fiber belongs to both boundary groups. Hence
+there is only one vector at such a nonroot piece.
+
+\topic{A composing space.}
+Here the base is a disk with $r\ge2$ holes. Even a pure symmetry
+can braid its holes. We shall compare turns one degree at a time
+in the Magnus expansion of the base group.
+
+Choose the incidence paths here from the outset to project to
+the standard paths of \II, Lemma~7. In the free base group $F$
+take generators $x_1,\ldots,x_r$ with
+outer boundary $x_0=x_1\cdots x_r$ and put $X_i=\langle x_i\rangle$.
+Again the fiber drops out. A turn from boundary $i$ to boundary
+$j$ becomes $X_i h X_j$. A pure symmetry acts by
+\[
+    X_i h X_j\longmapsto X_i w_i^{-1} f(h) w_j X_j,\qquad
+                      f(x_i)=w_i x_i w_i^{-1}.
+\]
+Here $f$ is the induced base automorphism and $w_i$ records the
+change of path to circle $i$. For an arbitrary symmetry preserving
+the piece, use the transported boundary indices on the right and
+allow inversion of their generators.
+
+Expand $x_i$ as $1+Z_i$ for $1\le i\le r$ in integral
+noncommuting power series. Let $F_d$ be the image through degree
+$d$, with $F_0=1$. The full expansion is faithful. Indeed, for
+a nonempty reduced syllable word $x_{i_1}^{a_1}\cdots x_{i_l}^{a_l}$
+the coefficient of $Z_{i_1}\cdots Z_{i_l}$ is $\prod_j a_j\ne0$,
+since adjacent indices differ and each syllable must contribute.
+Every automorphism descends to every $F_d$ by substitution of
+$f(x_i)-1$ for $Z_i$, using the inverse substitution for the inverse
+map. The kernel
+\[
+                         A_d=\ker(F_d\to F_{d-1})
+\]
+is central and torsion-free, since its multiplication adds homogeneous
+terms of degree $d$. A pure symmetry fixes $A_d$ pointwise, as its
+substitution has identity linear part.
+
+The images in these quotients separate turns. Suppose
+$h'=x_i^a h x_j^b$ in every $F_d$, allowing the powers to depend
+on $d$. For $i\ne j$ their values are forced at degree one by
+linear independence of the two boundary classes, including when
+one is the outer boundary. For $i=j$ degree one forces $s=a+b$,
+so we have
+\[
+                h'x_i^{-s}h^{-1}=x_i^a h x_i^{-a}h^{-1}.
+\]
+If $x_i$ commutes with $h$ take $a=0$. Otherwise consider the first
+degree $d$ detecting $x_i h x_i^{-1}h^{-1}$. In $F_d$ the right
+side is the $a$th power of this nontrivial element of $A_d$.
+This forces $a$ at that and every higher degree. Thus in each case
+fixed powers work to all degrees, and faithfulness gives equality
+of the original double cosets.
+
+Over a given double coset in $F_{d-1}$, multiplication by $A_d$ acts
+transitively on all double cosets in $F_d$ above it. Match two representatives
+below by boundary powers and lift these powers. The remaining
+difference belongs to $A_d$. Centrality makes this action well
+defined on double cosets. Pure maps commute with it by the turn
+formula. For a vector of turns take one copy of $A_d$ per visit.
+
+Within our part let $B_d$ count the \emph{full} types of pairs
+$(y,z)$ whose vectors here first differ at degree $d$. Any
+equivalence between pairs in the part must carry the common
+directed walk to itself position by position. It therefore preserves
+this piece and the boundary indices at every visit. Even if it
+permutes unused boundaries, its turn formula gives a bijection at
+each degree by the substitution argument. Thus the first degree of
+difference is a full pair invariant within the part, giving
+$\sum_{d\ge1} B_d\le B$.
+
+Fix a tether $y$ realizing a given vector at degree $d-1$. Among
+tethers $z$ over this vector there are at most $1+IB_d$ vectors at
+degree $d$. Count the vector of $y$ once. For every other vector
+use the pure type of $(y,z)$. A pure equivalence carrying $(y,z)$ to
+$(y,z')$ fixes the refined vector of $y$, hence the entire fiber
+by transitivity and commutation. This proves the bound. The diagram
+is finite, so some degree separates all realized vectors. The total
+number of vectors at this piece is at most
+\[
+                 \prod_{d\ge1}(1+IB_d)\le (1+I)^B .
+\]
+
+\topic{Joining the pieces.}
+Fix all the local cosets in our part. On the set of \emph{all}
+labels with these data let $\prod_{i=1}^l E_{e_i}$ act by inserting
+a loop at each passage, using separate coordinates for repetitions.
+Insert the loop on the right of the preceding letter. This commutes
+with slides at the same end by abelianity and at opposite ends by
+commutation of left and right multiplication. At a reversal these
+operations preserve the condition of lying outside the edge group.
+The action is transitive. Indeed, to obtain another expression
+with the same cosets, multiply each letter on both sides by the
+appropriate boundary elements. The two outer $H$ factors disappear
+and sliding each interior left factor back combines the factors
+at each passage. By \eqref{eq:pairconnect} a based pure symmetry
+preserving these data commutes with all insertions. In particular,
+one fixing a single label preserves its data and fixes every label
+with those data.
+
+Take $y$ realizing the fixed data and let $u\in[0,1)$ be its first
+foot. For any $z$ with the same data record the pure type of $(y,z)$
+and, for each foot of $z$, whether its coordinate is strictly less
+than $u$. Suppose $z'$ gives the same records. The equivalence taking
+$(y,z)$ to $(y,z')$ may move the original cut at $x$. Lift its map
+on the knot to the increasing map $f$ of the line fixing $u$ and
+satisfying $f(t+1)=f(t)+1$. This also fixes the actual coordinate
+of the other foot of $y$. For a foot $t<u$ of $z$ we have
+$f(t)\in(u-1,u)$, and its target coordinate lies in $[0,u)$ by
+the recorded bit. Hence $f(t)$ equals that target coordinate.
+For $t\ge u$ use $[u,u+1)$ and $[u,1)$ instead. This includes
+$u=0$ and repeated tethers.
+
+Choose a path on $T$ from the basepoint to its image whose projection
+lifts from $0$ to $f(0)$. In the normal circle bundle of \II, Section~2.2, the
+transported basing to each foot has longitudinal displacement
+$f(0)+(f(t)-f(0))=f(t)$. Thus it agrees with the prescribed
+target basing up to meridians. To see this for a homeomorphism
+without prescribed behavior in the tubes, take radial feet in
+both pairs and a sufficiently thin source tube. By continuity
+the images of the basing paths project within a quarter turn
+of the corresponding paths on the knot. Lifting the common start
+near $f(0)$ forces the terminal lifts to equal $f(t)$ at the radial
+feet. Radial collars identify the truncations. Thus the same
+based map fixes $HyH$
+and takes $HzH$ to $Hz'H$. The insertion action forces these
+last two labels to agree.
+
+This leaves at most $4R$ labels per choice of local cosets.
+There are at most $R$ initial parts and at most $R(1+I)^B$
+vectors per piece in each part. Finally an inadmissible letter
+has the form $\lambda^a\mu^b$ with $|a|\le1$ by \II, equation~(4),
+adding at most three labels. This gives \eqref{eq:pairlabels}.
+\end{proof}
+
+\subsection{Counting the knot types}
+
+\begin{proof}[Proof of Theorem~\ref{thm:pairs}]
+We have $B\le1+32M$ and $J\le\exp(O(M^2))$ by
+Proposition~\ref{prop:tree}. Since $\log I=O(J\log(J+1))$,
+the logarithm of \eqref{eq:pairlabels} is at most
+\[
+       O\bigl(1+(J+1)\log R+JB\log(1+I)\bigr)
+                         \le \exp(O(M^2)).
+\]
+Impose $\mu^3=1$ on $G$ to obtain $\Gamma$. Each label gives at
+most nine elements. We may therefore present $\Gamma$ on at most
+$A=\exp(\exp(O(M^2)))$ letters, keeping $\mu,\lambda$ and one
+diagram letter for each distinct value in $\Gamma$. Indeed we
+can add the redundant equalities and eliminate the other letters.
+By \II, Section~2.2, each disk relation uses at most three diagram
+letters alternating with peripheral words of absolute longitude
+exponent at most three. Reduce the meridian powers modulo three.
+All relations now have absolutely bounded length, including the
+peripheral commutator and $\mu^3$. Counting subsets of the
+$A^{O(1)}$ possible words on numbered generators gives at most
+$\exp(A^{O(1)})$ presentations.
+
+By the proof of \II, Proposition~9, each such group gives at most
+eight oriented prime types. Recall that $\Gamma_{\rm ab}=\ZZ/3$
+and $\Gamma'$ is the fundamental group of the threefold cyclic
+branched cover, since filling the cyclic exterior cover kills
+the lift of $\mu^3$. The cover is irreducible by primeness.
+The lens space ambiguity cannot arise. On a nontrivial finite
+cyclic $\Gamma'$ the deck generator would act by a unit whose
+square is one by the linking pairing and whose cube is one by
+the covering order. This makes $\Gamma'$ central and $\Gamma$
+abelian, a contradiction. Thus the group determines the cover
+by the three-manifold results in that proof. Boileau and Paoluzzi's
+bound of two prime knots per cover gives eight after allowing both
+orientations of the sphere and of the knot. Multiplying the
+presentation count by eight proves the theorem.
+\end{proof}
+
+\section{Two actions of turns and twists}\label{sec:mark}
+\subsection{The two coordinates of a row}
+Use the horizontal matching $I$, the vertical matching $e$, and the
+horizontal juxtaposition $+$ of \I, Section~5. A rational tangle
+of fraction $a'/b'$ has meridian $(a',b')$ up to sign in the
+boundary of the double branched cover. Thus $I$ has column $(0,1)$
+and $e$ has $(1,0)$. Appending one half twist and taking a quarter
+turn act by
+\[
+ T=\begin{pmatrix}1&1\\0&1\end{pmatrix},\qquad
+ R=\begin{pmatrix}0&-1\\1&0\end{pmatrix}.
+\]
+Write $L(s)=RT^{-s}R^{-1}$, a lower shear, and $U_j=T^jR$.
+The integer tangle $[j]$ is $T^j(I)$. We use the free group $F$
+on $T,R$, with the rightmost letter acting first. Write $\sigma$
+for this integral matrix action. The cost of a word is the number
+of signed twists, counting turns as free.
+
+For the second action take a maximal ideal $\mm$ as in
+\eqref{eq:order} and write $y=-a$. Use the rings
+\[
+ \Lambda=\laur,\qquad
+ \mathcal R=\Lambda[A]/(A^4-t^{-1}),\qquad
+ E=\mathcal R/\mm\mathcal R=k[A]/(A^4-a^{-1}).
+\]
+The last two are free of rank four over their respective coefficient
+rings. We retain the entire algebra $E$, including any nilpotents.
+With $d=-A^2-A^{-2}$ the relative bracket has
+$e^2=de$ and $[1]=AI+A^{-1}e$. In $E$ we have
+\[
+                   u=d^2=2-y-y^{-1}\ne0,1 ,
+\]
+since the excluded values imply $y=1$ or $y^2-y+1=0$, respectively.
+Hence $d$ is a unit. In the basis $I,e/d$ write coordinates
+$(\xi,\eta)$ as a column. The two functions $\xi,\xi+\eta$
+multiply separately under juxtaposition because $e/d$ is idempotent.
+The twist multiplies them by $A,Ay$, respectively, and the turn
+swaps the original basis vectors $I,e$. Thus up to the units $A$
+and $1/d$ the respective matrices are
+\begin{equation}\label{eq:proj}
+ B=\begin{pmatrix}1&0\\y-1&y\end{pmatrix},
+ \qquad J_0=\begin{pmatrix}0&1\\u&0\end{pmatrix}.
+\end{equation}
+These matrices have entries in $k$. Write $\rho:F\to\PGL_2(k)$
+for the projective representation. The line of $I$ is $[1:0]$.
+Obtaining the line $[1:-1]$ in a box will kill its second
+multiplicative coordinate.
+
+\subsection{Prescribing a line while fixing a congruence}
+Let $N_D$ be the normal closure of $T^D$ in $F$ and let
+$K_r=\ker(\sigma\bmod r)$. The first condition lets us erase
+twists at the old arguments. The second will allow an integral
+correction of the boundary slope.
+
+\begin{lemma}\label{lem:word}
+There is a word $g\in N_D\cap K_r$ taking $[1:0]$ to $[1:-1]$
+under $\rho$. For some absolute $\alpha>1$ its cost and the
+maximum absolute entry of $\sigma(g)$ are at most
+\begin{equation}\label{eq:cost}
+                     \exp\big(O_D((\log Q)^\alpha)\big).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Put $H_*=\rho(F)$ and let $p$ be the characteristic. The eigenlines
+of $B$ are $E_0=[0:1]$ and $E_1=[1:-1]$. Their images by $J_0$
+are $[1:0]$ and $[-1:u]$, both outside this pair. Since $B$ has
+projective order $r\ge7$, its square fixes just those eigenlines
+even over the algebraic closure. Thus $H_*$ preserves neither a
+point nor an unordered pair of points.
+
+By the finite subgroup classification
+\cite[Theorems C and 6.1]{Faber}, after conjugation over the
+algebraic closure $H_*$ is $\PSL_2(q)$ or $\PGL_2(q)$ for a power
+$q$ of $p$. Indeed the cyclic, dihedral and semi-elementary cases
+preserve a point or pair here, and $A_4,S_4,A_5$ have no element
+of order $r$. Frobenius over $\F_q$ preserves or exchanges the
+two eigenlines, so $y^q=y^{\pm1}$. Thus $r$ divides $q-1$ or $q+1$
+and $q\ge7$, since $6$ is no prime power.
+
+The normal subgroup $G_*=\PSL_2(q)$ is nonabelian simple
+\cite[Theorem~3.5]{Conrad}, hence perfect. Its centralizer in $H_*$
+is trivial. Indeed for each rational point it contains a unipotent
+element fixing only that point, so a centralizing transformation
+fixes all rational points. Taking commutators with $G_*$ shows
+that each nontrivial normal subgroup of $H_*$ contains $G_*$.
+In particular $\rho(N_D)$ does, by $r\nmid D$.
+
+\topic{The congruence kernel.}
+We claim $\rho(K_r)\ne1$. Reduction of $\sigma$ modulo $r$ is
+onto $\SL_2(\ZZ/r)$. Over each prime power a unit in the first
+column gives a pivot after a possible interchange. Shears clear
+the column and row, and for $ab=1$ the identity
+\[
+                    T^a L(-b) T^a R=\operatorname{diag}(a,b)
+\]
+gives the diagonal. The turns themselves are products of shears,
+and the Chinese remainder theorem gives shears in each factor
+separately. By reduction modulo each prime $\ell\mid r$, the
+only possible nonabelian simple factors are $\PSL_2(\ell)$
+for $\ell\ge5$. Indeed the successive congruence kernels are
+abelian, the center is abelian, and for $2,3$ the projective
+actions on at most four points are solvable.
+
+If $\rho(K_r)=1$, this product would have a quotient $H_*$
+with composition factor $G_*$. For odd $q$ each such prime
+$\ell$ is smaller than $q$ since it divides one of $q\pm1$,
+both even. Thus $\ell(\ell^2-1)/2<q(q^2-1)/2$. For even $q$,
+\[
+    \ell(\ell^2-1)/2\le(q+1)q(q+2)/2<q(q^2-1)=|G_*| .
+\]
+This proves the claim. In particular the image of $[K_r,N_D]$
+is $G_*$ by perfectness and the abelian quotient $H_*/G_*$.
+
+\topic{The orbit.}
+In the conjugated coordinates $G_*$ is transitive on rational
+points and separately on the nonrational quadratic points. For
+the first assertion extend a vector to a determinant-one basis.
+For the second, an affine transformation over $\F_q$ takes any
+nonrational quadratic point to any other. In the stabilizer of
+such a point $z$ the matrices acting on the column $(z,1)$ by
+multiplication by elements of $\F_{q^2}^{\times}$ have determinants
+given by the norm. This norm is onto since the multiplicative group
+is cyclic, so one may adjust to determinant one. The two eigenlines
+of $B$ have the same rationality type. As $[1:0]=J_0 E_0$,
+there is an element of $G_*$ sending $[1:0]$ to $E_1$.
+
+\topic{Cost of a lift.}
+First find $f\in K_r$ with $\rho(f)\ne1$, cost and integral
+matrix norm polynomial in $Q$. If some unit $a_0\bmod r$
+satisfies $a_0^2\ne\pm1\bmod r$, take representatives $a_0,b_0$
+between $1$ and $r$ inverse modulo $r$. Set
+\[
+     w=T^{a_0}L(-b_0)T^{a_0}R,\qquad f=wTw^{-1}T^{-a_0^2}.
+\]
+The diagonal identity gives $f\in K_r$. The eigenvalue ratios
+of $B$ and $B^{a_0^2}$ differ even up to inversion. Thus $\rho(f)\ne1$.
+There are boundedly many shears of exponents $O(Q^2)$, giving
+both bounds. Otherwise every unit has fourth power one, so
+$r\mid240$. In fact each odd prime divisor satisfies $\ell-1\mid4$,
+its square is excluded by $1+\ell$, and $32$ is excluded by
+$3^4$. Here $K_r$ has bounded index. Choose shortest coset
+representatives and use the Schreier generators, of bounded
+length. One has nontrivial image by the claim.
+
+For any element of $H_*$ its normal closure is generated by
+conjugates with conjugating words of length $O(\log Q)$ in the
+four signed letters. Indeed increasing the cutoff by one either
+doubles the subgroup size at least or leaves a subgroup stable
+under all generators, and $|H_*|<Q^3$. Applied to $T^D$, this
+gives one such conjugate $n$ whose image fails to commute with
+$\rho(f)$, by triviality of the centralizer. The nontrivial image
+of $[f,n]$ lies in $G_*$ and its normal closure equals $G_*$.
+Applying the same argument again, its short conjugates and their
+inverses generate $G_*$, with lifts in $K_r\cap N_D$ having
+cost and matrix norm $Q^{O_D(1)}$. A product of $O(\log Q)$
+unit letters has polynomial norm.
+
+The diameter theorem of Pyber and Szab\'o \cite[Theorem~2]{PS}
+bounds the diameter in this symmetric generating set by
+$O((\log Q)^c)$ with an absolute $c>0$, since $G_*$ has Lie
+rank one. Lift a product of this many generators giving the
+element from the orbit argument. Costs add and matrix norms
+multiply up to an absolute factor per step. This proves
+\eqref{eq:cost} with $\alpha=1+c$.
+\end{proof}
+
+\section{Restoring the meridian}\label{sec:row}
+\begin{proposition}\label{prop:marker}
+For each $\mm$ satisfying \eqref{eq:order} there are two tangles
+$H_0,H_1$ of cost at most $C_{\mm}$ as in \eqref{eq:cost}.
+They have the following properties.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item They have the pairing of $I$ and no closed component.
+In a knot, replacing $I$ by either preserves the normalized
+evaluations in $S$ except possibly the complex test $-1$.
+\item Both relative bracket coefficients vanish in $E$.
+\item Each double branched cover is Seifert fibered over a disk
+with two cone points of coprime orders at least three. The
+involution preserves the fibration. First homology is infinite
+cyclic, the boundary maps onto it with kernel generated by
+$(0,1)$, and the two marked fiber slopes differ.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+Take $g$ from Lemma~\ref{lem:word}. Write
+\[
+                \sigma(g)=\begin{pmatrix}b&v\\c&q\end{pmatrix},
+                \qquad M_0=\operatorname{lcm}(D,r).
+\]
+This matrix is the identity modulo $M_0$ by the two word conditions.
+We may arrange $v\ne0$ and $q\ge3$. If $v=0$, first left multiply
+by $T^{Dr}$. With $v$ now nonzero, left multiply as needed by
+$L(sDr)$, since the latter changes
+$q$ by $sDrv$. We may take $|s|\le |q|+4$ using the earlier
+entry. These operations preserve both word conditions and the
+projective bracket action, and retain the form of \eqref{eq:cost}.
+
+Choose an integer $j$ with $|c|+10<j\le |c|+10+M_0$ and
+$j\equiv-1\bmod M_0$. Put
+\[
+                 P=1+jq^2-cq\equiv0\pmod{M_0}.
+\]
+Then $P>10$, $\gcd(P,q)=\gcd(v,q)=1$. Use the actual row
+of two rational boxes
+\[
+                           R([P])+g(I)
+                           =(-1/P)+(v/q).
+\]
+The first coordinate of $R([P])$ vanishes by $y^P=1$ and
+\eqref{eq:proj}. The sum of coordinates of $g(I)$ vanishes by
+Lemma~\ref{lem:word}. Both coefficients of the row therefore
+vanish in $E$, and all boundary operations preserve this.
+
+\topic{The cover.}
+Use the reflected pair of pants times a circle of \I, Section~5.3.
+For section circles $x_0=x_1+x_2$ and fiber $f$, a box of fraction
+$a'/b'$ kills $b'x_i+a'f$. The two fillings preserve the fibration
+with multiplicities $P,q$, since these are the distances to the
+fiber. The involution extends by conjugation in the filling
+coordinates, preserving the circle orbits, exactly as in \I.
+The relations are $Px_1=f$ and $q x_2=-vf$. The minors
+$Pq,Pv,q$ up to sign have gcd one. Thus first homology is infinite
+cyclic and in a generator we have
+\[
+                 x_1=q,\qquad x_2=-Pv,\qquad f=Pq .
+\]
+Since $\gcd(Pv-q,Pq)=1$, the boundary maps onto this group.
+The kernel column and fiber are $(Pv-q,Pq)$ and $(1,0)$.
+Apply $g^{-1}$ to the whole row, then $L(j)$, then $T^{q^2}$.
+Using $bq-cv=1$, the kernel becomes
+\begin{equation}\label{eq:fix}
+ (Pv-q,Pq)\xrightarrow{g^{-1}}(-q^2,P+cq)
+       \xrightarrow{L(j)}(-q^2,1)\xrightarrow{T^{q^2}}(0,1).
+\end{equation}
+Take this tangle and its image under $L(D)$. The latter shear
+fixes $(0,1)$ and moves the fiber since the absolute first coordinate
+of the fiber is still $Pq$. All added costs are polynomial in $Q$
+and the bound in \eqref{eq:cost}, retaining that bound with an
+adjusted constant.
+
+Filling along $e$ now gives trivial first homology and along
+$I$ gives $\ZZ$. The mod-two homology formula of \I, Section~5.1,
+gives one and two link components, respectively. Thus there is no
+closed component and the pairing must be $I$.
+
+\topic{The old arguments.}
+Here we use $g\in N_D$ at the level of words. In a product of
+conjugates of $T^{\pm D}$ delete the central twist blocks and
+cancel the inverse operations. Free insertions and cancellations
+are isotopies. Each deletion preserves the bracket by periodicity.
+The strands are paired as before because $D$ is even. In the
+oriented closure the writhe changes by a multiple of $D$, so
+normalization is preserved too. This applies to both occurrences
+$g,g^{-1}$, and works over the finite rings of the old tests
+without dividing by $d$.
+
+Reducing the other exponents modulo $D$ leaves the row $e+I=e$
+and the operations $L(-1),T$, since $q\equiv1\bmod D$. The
+optional shear disappears. The resulting rational tangle has
+slope $(1,0)\mapsto(1,-1)\mapsto(0,-1)$, hence is $I$ by
+rational tangle classification as used in \I, Section~5.1.
+This proves (i). The separate test at $-1$ will follow from
+determinant one after gluing.
+\end{proof}
+
+\subsection{Small replacements for the empty list}
+\begin{lemma}\label{lem:small}
+With $S=\varnothing$ one may take $C_{\mm}=14$ for
+$\mm=(2,t^3+t^2+1)$, and $C_{\mm}=17$ for $\mm=(11,t+2)$.
+\end{lemma}
+\begin{proof}
+In the first case $k=\F_8$, $y^3+y^2+1=0$, and $a=y$.
+The cubic has no root in $\F_2$. We have $r=7$ and $u=y^2$.
+Use the row
+\[
+                           (-1/3)+(3/5).
+\]
+Take $R([3])$ for the first box and apply $U_1,U_{-1},U_0$
+in that order to $[-2]$ for the second. The fractions for the
+latter are $-2,3/2,-5/3,3/5$. Formula~\eqref{eq:proj} gives
+$(y^2,y^2)$ for the first box, up to a unit. For the second
+it gives
+\[
+     (1,y)\xrightarrow{U_1}(y,1+y)
+     \xrightarrow{U_{-1}}(1+y,0)\xrightarrow{U_0}(0,1).
+\]
+This time the sum of coordinates vanishes in the first box
+and the first coordinate in the second. Thus the bracket row
+is zero in the entire algebra $E$.
+
+The same homology calculation with $P=3,q=5,v=3$ gives kernel
+$(4,15)$, fiber $(1,0)$. Only coprimality and the cone orders
+enter this calculation. A step $U_i$ sends $(a',b')$ to
+$(ia'-b',a')$. Here are two corrections, read in time order.
+\[
+\begin{array}{@{}lccr@{}}
+\toprule
+\text{Operations from the row}&\text{Kernel}&\text{Fiber}&
+\text{Total cost}\\ \midrule
+ U_3,U_{-1},U_3 &(0,-1)&(-15,-4)&14\\
+ U_3,U_{-1},U_2,U_{-1}&(0,1)&(15,-11)&14\\
+\bottomrule
+\end{array}
+\]
+Each cost includes $3+4$ crossings for the boxes. The slopes
+are different, and the two closure tests give the required pairing.
+
+For the second case use the row $(-7/10)+(1/3)$ of \I,
+Section~5.4. Its cost is nine, its kernel is $(-11,30)$ and
+the bracket vectors are proportional to $(0,2),(6,5)$ in
+the basis of \eqref{eq:proj}. Their product vanishes over $E$.
+The steps $U_{-2},U_1,U_{-2},U_1$ bring the kernel to $(-1,2)$
+and the fiber to $(11,8)$. End with $U_{-2}$ or with
+$U_{-1},U_1$. Both give kernel $(0,-1)$, with fibers $(-30,11)$
+and $(-30,-19)$, respectively. This costs $9+6+2=17$.
+\end{proof}
+
+The two examples give upper bounds on the required crossings.
+We have no minimality result for either one.
+
+\section{Counting knots}\label{sec:count}
+\subsection{Recognizing an insertion}
+A ball qualifies if, up to an orientation-preserving homeomorphism
+and forgetting the boundary marking, it contains the unoriented
+string pair of either marker for $\mm$. If a knot $K$ contains
+$l$ disjoint qualifying balls, then
+\begin{equation}\label{eq:ideal}
+                             V_K\in\mm^l .
+\end{equation}
+Indeed every external attachment to a model ball gives bracket zero
+in $E$. Thus after any new marking the two crossingless closures
+also vanish. Their pairing matrix has determinant $\pm(d^2-1)$,
+a unit in $E$, and changes of framing contribute units. It follows
+that both coordinates in the ordinary basis $I,e$ are in
+$\mm\mathcal R$ for every qualifying ball. Put the balls in disjoint
+diagram disks and expand simultaneously. Every term contains $l$
+such factors. Writhe normalization is a unit, and
+$\mm^l\mathcal R\cap\Lambda=\mm^l$ by freeness. This proof works
+unchanged in characteristic two because vanishing was checked in
+the full reduction of $\mathcal R$.
+
+Choose one minimum diagram and one displaced family for each knot
+type. With $C=C_{\mm}$ we claim that for $k,h\ge1$
+\begin{equation}\label{eq:count}
+ \sum_{\substack{K\in\PP(S),\ c(K)\le N\\ V_K\notin\mm^h}} d_k(K)
+                 \le \binom{k+h-1}{k} P_{N+Ck}.
+\end{equation}
+We give the reduction to the topological insertion theorem of
+\I, Proposition~8, in the form of \II, Section~6.1.
+For each system replace the $k$ site balls by the markers,
+choosing at each seam the fiber slope avoiding the adjacent
+Seifert fiber slope whenever required. The two choices suffice
+by Proposition~\ref{prop:marker}. In the common exterior a sphere
+meeting the strands twice bounds a trivial one-string ball on at
+least one side in the original knot by primeness. No removed site
+can be on that side, since its tether was admissible. This is
+the use of admissibility in \II. The gluing and minimality argument
+then gives a nontrivial prime knot of determinant one in which
+all new balls are terminal pieces of the minimal toric splitting
+of the orbifold with branching order two along the knot.
+The old evaluations persist, including the complex test $-1$
+since $V_K(-1)\equiv1\bmod4$ for knots as recalled in \I.
+The diagram costs at most $N+Ck$ crossings.
+
+Fix one representative of this splitting in each output, using
+uniqueness up to isotopy. Given a valid subset of inserted pieces,
+the kernel on each boundary cover recovers the meridian of $I$.
+The affine extension of \I, Section~6.4, over the solid torus
+preserves the core, which descends to the tether. Extensions and
+collar isotopies at the different sites are simultaneous, so the
+input and its entire system are recovered up to one equivalence.
+Every other qualifying terminal piece persists as a ball in the
+restored input. Shrinking slightly in product collars makes them
+disjoint, including when two pieces meet along one pillow.
+By \eqref{eq:ideal} at most $h-1$ such pieces can remain. Hence
+there are at most $\binom{k+h-1}{k}$ choices of the inserted subset
+for a given output. This proves \eqref{eq:count}.
+
+\subsection{Two insertions suffice}
+\begin{proof}[Proof of Theorem~\ref{thm:field}, pointwise part]
+For constants $\gamma_S,\beta>0$ and all large $N$ we have
+\begin{equation}\label{eq:growth}
+                  e^{\gamma_S N}\le P_N\le e^{\beta N}
+\end{equation}
+by \II, Lemma~12, and \I, Section~2. Sum \eqref{eq:count}
+for $k=1,2$. Except for the types with $D_2\le M$, each failing
+input contributes more than $M$. Theorem~\ref{thm:pairs} gives
+\[
+ \frac{B_N(\mm,h)}{P_{N+2C}}
+ \le \frac{\exp(\exp(\exp(bM^2)))}{P_N}
+                  + \frac{h+\binom{h+1}{2}}{M}.
+\]
+Take $M=\lfloor c_0\sqrt{\log_2 N}\rfloor$ with $0<bc_0^2<1$.
+The logarithm of the triple exponential is at most
+$\exp((\log N)^{bc_0^2})=N^{o(1)}$. The lower bound in
+\eqref{eq:growth} absorbs it, proving \eqref{eq:field} uniformly
+in $h$ and $\mm$. In particular the constants in the estimate
+do not depend on the size of the additional field.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:unit}]
+A Jones unit fails membership in every $\mm$.
+For a given $D$ there are eligible ideals, for example by
+choosing an irreducible of sufficiently large degree in
+characteristic two. Apply \eqref{eq:field} with $h=1$ and
+$s=2C_{\mm}$. For the empty list use Lemma~\ref{lem:small}
+to obtain $s=28$.
+\end{proof}
+
+\subsection{Simultaneous conditions at equal crossing bounds}
+\begin{theorem}\label{thm:moving}
+Let $\alpha$ be as in Lemma~\ref{lem:word}. Fix $0<\rho_0<1$
+and $0<\delta<1/4$. There is a constant $\kappa>0$ such that
+for
+\[
+     Y_X=\exp\big(\kappa(\log_4 X)^{1/\alpha}\big),\qquad
+     h_X=\lfloor(\log_2 X)^\delta\rfloor ,
+\]
+the mean share of knots in $\PP(S)$ failing $V_K\in\mm^{h_X}$
+for at least one ideal satisfying \eqref{eq:order} with $Q\le Y_X$
+is $O_{S,\delta,\rho_0}((\log_3 X)^{\rho_0-1})$. As in
+\eqref{eq:mean}, we average uniformly over $1\le N\le X$, and
+within each nonempty budget uniformly over the knot types
+through $N$.
+\end{theorem}
+
+\begin{proof}[Proof of Theorem~\ref{thm:moving} and completion of
+Theorem~\ref{thm:field}]
+Take either a fixed finite nonempty collection of eligible
+ideals or the collection of Theorem~\ref{thm:moving}. Let $C_X$
+be the maximum cost. It is constant in the first case. In the
+second, by \eqref{eq:cost} with $\kappa$ sufficiently small,
+\[
+         C_X\le\exp\big(O_D(\kappa^\alpha\log_4 X)\big)
+                  \le(\log_3 X)^{\rho_0}.
+\]
+There are at most $O(Y_X^2)$ ideals in the second case. For
+each prime power up to $Y_X$ every such ideal is the kernel of
+one of the evaluations into that field, of which there are at
+most its cardinality. Thus the number of conditions in either
+case is $(\log_2 X)^{o(1)}$.
+
+Discard $N<\sqrt X$ and take $j=2C_X$. Fix
+$0<\eta<1/2-2\delta$. Call a remaining budget exceptional if
+\[
+                   P_{N+j}>(\log_2 X)^\eta P_N .
+\]
+Summing $\log P_{N+j}-\log P_N$ over the remaining budgets
+telescopes to at most $j\beta(X+j)$ by \eqref{eq:growth}.
+Thus the exceptional share is $O_{S,\delta}(C_X/\log_3 X)$,
+taking $\eta$ midway in its permitted range. Elsewhere
+\eqref{eq:field} and monotonicity give for each ideal
+\[
+                 \frac{B_N(\mm,h_X)}{P_N}
+                 \ll_S(\log_2 X)^{2\delta+\eta-1/2}.
+\]
+Summing this over the collection gives $o(1/\log_3 X)$. On
+the discarded and exceptional budgets use the bound one for
+the union. This proves both assertions. For a fixed collection
+the pointwise version follows directly by adding
+\eqref{eq:field} with the largest allowance.
+\end{proof}
+
+\subsection{What the fixed allowance changes}
+The distinction between the limits can be tested on abstract
+counts. For $2^m\le N<2^{m+1}$ put $A_N=2^{2^m}$ and
+$B_N=2^N$. Then $A_N/B_{N+g(N)}\le2^{-g(N)}$ for every
+nonnegative allowance, and the mean of $A_N/B_N$ is
+$O((\log X)/X)$ through $X$. Yet $A_{2^m}/B_{2^m+s}=2^{-s}$
+for each fixed $s$. This shows why the two limits of \II\
+alone did not imply Theorem~\ref{thm:unit}.
+
+Conversely take
+\[
+        B_N=2^N\!\!\prod_{2^i<N,\ i\ge1} i,\qquad A_N=B_{2^m}
+                  \quad(2^m\le N<2^{m+1}).
+\]
+These nondecreasing sequences still have exponential upper and
+lower bounds. The extra product has
+logarithm $O(\log N\log_2 N)$. We have $A_N/B_{N+1}\le1/m$
+for $m\ge1$, while $A_N/B_N=1$ at every power of two.
+Both examples are numerical sequences only. To pass to equal
+bounds on actual knots, \eqref{eq:strip} isolates the number of
+units in the last $s$ levels. A bound
+$P_{N+s}/P_N=o(\sqrt{\log_2 N})$ would also suffice. We have
+proved neither of these controls.
+
+Finally, for each fixed eligible $\mm$ even the knots failing
+$V_K\in\mm$ are exponentially numerous. Append the test $a$
+in $k$ to $S$ and apply \eqref{eq:growth} to that fixed list.
+All the resulting knots have residue one. The distribution
+theorems therefore leave open both finiteness of prime Jones
+units and detection of the unknot.
+
+\begin{thebibliography}{9}
+\bibitem{I} \emph{Seifert genus and the distribution of prime knots
+with trivial Jones polynomial}. Companion manuscript I.
+\bibitem{II} \emph{Divisibility of Jones values on prime knots.
+Pointwise and average bounds in all genera}. Companion manuscript II.
+\bibitem{Conrad} K. Conrad, \emph{Simplicity of $\PSL_n(F)$},
+\href{https://kconrad.math.uconn.edu/blurbs/grouptheory/PSLnsimple.pdf}{expository note}.
+\bibitem{Faber} X. Faber, \emph{Finite $p$-irregular subgroups of
+$\PGL_2(k)$}, \arxiv{1112.1999}.
+\bibitem{PS} L. Pyber and E. Szab\'o,
+\emph{Growth in finite simple groups of Lie type},
+\arxiv{1005.1858}.
+\end{thebibliography}
+\end{document}

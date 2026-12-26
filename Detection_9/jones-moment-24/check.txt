@@ -1,0 +1,13 @@
+TL2 Laurent: layer on both basis elements and beta recurrence to k=10
+TL3 Laurent: twist expansion, W^2, quadratic relation and Z^2 at t=-1
+TL5 closure table: 1 4 2 8 2 2
+All 100 pair sums and the three braid derivatives passed
+M=2, n=1,2, j=2..10: both signs, leading terms and valuations through degree 10
+Trefoil input, k=5: log coefficients cleared, nonzero digit counts 18 17 63 56
+Gram ratios for 1 <= r <= n <= 12 and the 0.968 comparison passed
+N | first possible disagreement no later than (norm <= 10, <= 100, <= 1.84^N)
+50 16 22 49
+100 22 31 98
+500 48 68 485
+1000 68 96 968
+5000 152 215 4838

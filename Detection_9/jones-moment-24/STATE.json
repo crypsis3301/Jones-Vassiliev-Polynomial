@@ -1,0 +1,74 @@
+{
+  "round": 24,
+  "target": "target.md",
+  "baseline": "Jones-Vassiliev-Polynomial 9886e08473f894aaa4a4941c458e15037a510631 plus verified manifests of I–V. Local only.",
+  "status": "Logarithmic first disagreement at full exponential rate and uniform linear cutoff for polynomial identity established in the research draft. Detection of the unknot and finiteness of prime exceptions unresolved.",
+  "manuscript": "jones-jets.tex",
+  "paper": "jones-jets.pdf",
+  "source_sha256": "7210167473553d0900d2f2a6860d83bcc08f0eaa03c8321c19ddf356a5a86f1b",
+  "pdf_sha256": "95c7a0e3f1cc7b825dc71ba91b35bd27ee52e0203dc4bf24e89faa63078c7e3b",
+  "selection": {
+    "record": "selection.md",
+    "closest_attempt": "Note 11 Theorem 1 and Jensen estimate, IV Theorem 4, V Theorems 1 and 11",
+    "obstruction": "A full-rate common polynomial had uncontrolled Taylor coefficients. The closing tangle forces a finite-field zero. Independent long-order congruences alone can leave a large initial repetition cost.",
+    "new_input": "An extra order per layer, exact five-strand signed corrections and higher coefficient divisibility in the iterated commutator. Gram projection for the opposite endpoint.",
+    "test": "Full population rate for prescribed first disagreement at growing order. Explicit finite upper threshold on any nonzero Jones difference.",
+    "decision": "Both results in VI. No exact-unit construction or exclusion from these methods."
+  },
+  "checked": [
+    {
+      "id": "VI-J",
+      "claim": "Lemma 3. Ordered prime closure with a single fixed Taylor factor through degree k for both twists, C+4k total added crossings and at most 2c(J) readings.",
+      "evidence": [
+        "closure-audit.md",
+        "referee.md"
+      ]
+    },
+    {
+      "id": "VI-C",
+      "claim": "Lemma 4 and Proposition 5. Signed corrections in all degrees with bounded higher coefficients and controlled integral denominators. Exponential dependence on k in the correction cost.",
+      "evidence": [
+        "braid-audit.md",
+        "high-audit.md",
+        "referee.md",
+        "check.py",
+        "check.txt"
+      ]
+    },
+    {
+      "id": "VI-F",
+      "claim": "Theorem 1 and Corollary 2. Uniform full exponential growth through logarithmic degree at specified first difference. Exponential suppression of prime units even within growing exact Taylor agreement.",
+      "evidence": [
+        "referee.md"
+      ]
+    },
+    {
+      "id": "VI-U",
+      "claim": "Theorem 6. All-knot upper bound for first disagreement, Gram determinant, norm and crossing certificates.",
+      "evidence": [
+        "upper-audit.md",
+        "check.py",
+        "check.txt"
+      ]
+    }
+  ],
+  "progress": {
+    "objects": "No new exclusion of an individual hypothetical unit. Note 14 comparison unchanged.",
+    "attainable_values": "Every degree in the logarithmic interval occurs as a first difference with full growth. No crossing number or rank newly excluded for genuine units.",
+    "asymptotics": "Strictly more constrained denominator than in V for the exponential suppression bound. Every eligible degree has full exponential multiplicity, uniformly over targets of sublinear cost with the required evaluations. No exact-level share or numerical gamma is obtained."
+  },
+  "assignments": [
+    "Local proposals finite.md, amp.md remain unpromoted. A compactness approach to moving finite rings in pressure.md with separate review rates-audit.md is supplementary. The main proof uses neither.",
+    "An initial version in local adapter.md was replaced by a two-option proof using IV and a common scalar. balance.md uses a different Taylor variable and treats fixed order. The full manuscript supersedes both.",
+    "The independent integrated review concerned Sections 1–5. Updated target wording and separate upper-bound argument are identified in README.md. Numerical checks in check.py and transcript check.txt."
+  ],
+  "obstructions": [
+    "The closure forces a residual zero and cannot produce a genuine prime unit.",
+    "A finite positive set of prime units or infinitely many of smaller upper rate remain compatible with these estimates. Connected sums alone give composite powers.",
+    "Order zero of the polynomial difference is distinct from the case of identical polynomials. The upper estimate assumes a nonzero difference."
+  ],
+  "pending_reviews": [],
+  "remaining_limits": "Independent model checks conditional on cited inputs. No external peer review, formal verification, priority study, publication or Git edits.",
+  "next_action": "For detection, test whether one genuine prime Jones unit can ever remove the forced marker zero while keeping low norm and subexponential loss of distinct inputs. A construction preserving only more Taylor coefficients would remain compatible with VI. For the rate transition compare balanced commutators from Note 11 with the full-rate alphabet in VI.",
+  "stop_reason": "A new pair of distribution and order results was established and independently checked in the draft, beyond the fixed-polynomial gap of V. This meets the renewed research breakthrough objective."
+}

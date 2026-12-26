@@ -1,0 +1,7 @@
+# Independent opening at 1684ecf
+
+I read only target.md and the frontier-math-research skill. The question is whether a prime Jones unit exists, how many there could be, and whether their reciprocal reduced mod-two Khovanov ranks are summable.
+
+I am testing propagation from a hypothetical unit K. Its ribbon double K # mirror(K) has Jones value 1. Given a band presentation whose band deletion gives the split unlink of two components, the skein recurrence makes every integer full twist of that band a unit. More generally two such bands with matching partial closures should allow opposite twists in a Kanenobu-type family. The point would be to turn a composite unit into infinitely many prime units, preferably with ranks controlled by a linear mapping-cone bound. The first danger is that the canonical ribbon presentation requires several bands and deleting one leaves nontrivial knots. The second danger is nugatory twisting.
+
+A related formulation allows cutting K into a two-string tangle T with one closure equal to K. In the two-dimensional bracket skein its cap channel is known. A network of copies of T with value the product of the known closures for all T would propagate any unit. The topological test is whether this network is capable of producing prime knots. A connected-sum construction gives no information. I will check how much of this approach has already been tried before proceeding.

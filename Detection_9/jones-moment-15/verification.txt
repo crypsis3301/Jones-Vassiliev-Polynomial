@@ -1,0 +1,17 @@
+/tmp/jones15db/PD.zip: OK
+131072 diagrams
+262144 diagrams
+393216 diagrams
+524288 diagrams
+655360 diagrams
+786432 diagrams
+917504 diagrams
+1048576 diagrams
+1179648 diagrams
+1310720 diagrams
+1441792 diagrams
+1572864 diagrams
+10207 diagrams with E <= 175 of 1701935 total
+Byte comparison of extended.jsonl passed
+Entropy upper bound 639160425760681/1019215872000000
+Checked 10207 rows. Counts by last Graeffe step [(0, 162), (1, 4520), (2, 5504), (3, 9), (4, 2), (5, 7), (6, 1), (7, 2)]

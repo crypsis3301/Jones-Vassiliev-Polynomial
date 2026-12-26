@@ -1,0 +1,90 @@
+{
+  "target": "target.md",
+  "round": 15,
+  "baseline": "Jones-Vassiliev-Polynomial at 9886e08473f894aaa4a4941c458e15037a510631 and local Notes 08–14",
+  "status": "Completed research milestone. No proof or disproof of Jones unknot detection, prime finiteness, (Q), or the all-knot supremum estimate.",
+  "papers": [
+    [
+      "matrices15.tex",
+      "matrices15.pdf"
+    ],
+    [
+      "satellite15.tex",
+      "satellite15.pdf"
+    ],
+    [
+      "products15.tex",
+      "products15.pdf"
+    ]
+  ],
+  "checked": [
+    {
+      "claim": "15A Theorems 1, 6, Lemmas 3 and 5 and Proposition 4. Arbitrary fixed rational combination with top dimension at least 2, every fixed m >= 4. Simultaneously prescribed finite-type data, ordinary root jets and all colors over any fixed finite quotient.",
+      "reviews": [
+        "bridgeaudit.md",
+        "refereeA.md",
+        "jetaudit.md",
+        "cycloaudit.md",
+        "refereeA2.md"
+      ]
+    },
+    {
+      "claim": "15A Theorem 2, Lemma 7 and Corollary 8. Conditional on a nontrivial full generic kernel. The final section 9 uses W_{2,2} for both parities.",
+      "reviews": [
+        "bridgeaudit.md",
+        "refereeA.md",
+        "refereeA2.md",
+        "jetaudit.md"
+      ]
+    },
+    {
+      "claim": "15B Lemma 1, Theorems 2–5 and Corollary 6. Finite recovery, count and exact equivalences. The unit test uses the full V.",
+      "reviews": [
+        "generalaudit.md",
+        "boundaudit.md",
+        "refereeB.md"
+      ]
+    },
+    {
+      "claim": "15B Theorems 7–9 and Corollary 10. Growth on prime ribbon knots via 15A, the first odd discrepancy and conditional rigidity of satellite patterns and loopless tangles.",
+      "reviews": [
+        "generalaudit.md",
+        "boundaudit.md",
+        "refereeB.md"
+      ]
+    },
+    {
+      "claim": "15C Theorems 3, 6 and 7. Torus sums, table sums and common measure criterion. Use the trefoil endpoint correction in products15.tex.",
+      "reviews": [
+        "mixedaudit.md",
+        "refereeC.md",
+        "verification.txt"
+      ]
+    }
+  ],
+  "progress": {
+    "objects": "No strict exclusion of actual nontrivial units relative to Note 14, Note 13, Note 05 or prior C2. The braid construction supplies actual hyperbolic knots meeting arbitrarily prescribed fixed tests. It does not show exact ordinary unity.",
+    "attainable_values": "Distinct colored Jones functions and their large measures occur at once under the three kinds of fixed tests. Probe knots prime ribbon genus one, Delta=1, u<=8 recover any color of any knot. Composition uses J3=1 on one input.",
+    "asymptotics": "Exponential growth at each m >= 4 with linear stable slice genus. Under any nontrivial third-color unit, lower exponential rate log(2)/4 for prime ribbon ordinary units with genus one, Delta=1, bounded bridge and unknotting. Doubles the ribbon lower rate from Trial 16, matches the unrestricted prime rate of Trial 24. No absolute upper count for prime units."
+  },
+  "assignments": [
+    "Braid exploration and development in bridge.md and bridgegrowth.md, manuscript and successive independent reviews of kernel, growth, triangular spectrum and congruences",
+    "Companion and tangle development in bounded.md, growth.md, genus.md and readout.md, checked in boundaudit.md, generalaudit.md and refereeB.md",
+    "Connected sums, raw data and weighted calculations in mixed.md, exact independent filter, doubled diagrams and certificate review, separate final manuscript referee",
+    "Strategic check in next.md led to the finite-test strengthening of 15A"
+  ],
+  "superseded": [
+    "trefoil-original.txt and trace-original.txt contain the earlier proof for m >= 4d-3 and the weight alternative to section 9.",
+    "The broader auxiliary ideas in bridgesim.md and the specific pair example in next.md are exploratory and are not used as results."
+  ],
+  "obstructions": [
+    "No transfer from an ordinary trace identity for one knot to an operator identity or third-color unity.",
+    "No uniformity as test precision increases. The finite ring in 15A cannot be the Laurent ring modulo a coefficient modulus alone.",
+    "No joint density for arbitrary knots established. 15C covers each collection separately. The entire colored tower is not assumed to detect."
+  ],
+  "verification": "Independent model reviews only. Prior results and primary literature cited in the papers. Full replay using the digest in 15C confirmed all 1,701,935 input records, 10,207 retained rows byte-for-byte and integer certificates. Table completeness uses the external census.",
+  "pending_reviews": [],
+  "remaining_limits": "No token budget specified for goal. Local artifacts only.",
+  "next_action": "Test Note 15C Theorem 7 on all knots. Seek a single lower estimate of the ordinary log modulus under one measure, or a certified finite product with M(J3)>max |V|^2. Look for measures using broad regions near peaks, test on disjoint peaks and high-cancellation braids. A violation disproves that route only. Even the weaker unit-only sublinear growth would be sufficient to lift to all colors.",
+  "stop_reason": "Research milestone reached with new quantitative global growth and recovery results and a finite-test obstruction. Full detection, prime finiteness and the proposed inequality are open."
+}

@@ -1,0 +1,100 @@
+{
+  "target": "target.md",
+  "round": 12,
+  "baseline": "9886e08473f894aaa4a4941c458e15037a510631",
+  "inputs": "Adjacent Jones–Vassiliev checkout at this revision plus local Notes 08–11. No Git actions or publication.",
+  "status": "Completed research round. Detection and prime finiteness open. Local draft with independent model reviews.",
+  "manuscript": "descent.tex",
+  "paper": "descent.pdf",
+  "verification": "verification.txt",
+  "checked": [
+    {
+      "id": "M12-1",
+      "claim": "At fixed input determinant and bounded output knot cost, a nonlocal crossing replacement forces linear bounds on both smoothing determinants, irrespective of tangle size. The rational bound only needs output determinant and Jones span.",
+      "proof": "Theorem 1, Corollary 3 and Sections 1–9",
+      "reviews": [
+        "geometry-review.md",
+        "limit-review.md"
+      ]
+    },
+    {
+      "id": "M12-2",
+      "claim": "Every knot has prime projections with simultaneous exponential growth of all smoothing and switch determinants. Unrestricted replacement giving any bounded output requires the original crossing with local knots on these late diagrams.",
+      "proof": "Theorem 2 and Sections 10–15",
+      "reviews": [
+        "joint-review.md",
+        "braid-review.md"
+      ]
+    },
+    {
+      "id": "M12-3",
+      "claim": "Through n/30 crossings, unit outputs on these diagrams force exact relative bracket agreement and unity of the input.",
+      "proof": "Proposition 6. The correction to the framing factor in Section 16 is incorporated.",
+      "reviews": [
+        "joint-review.md",
+        "terminal-review.md"
+      ]
+    },
+    {
+      "id": "M12-4",
+      "claim": "Cheaper same-pairing rational unit filling implies strict descent. A unit switch at least crossing cost forces distinct prime endpoints.",
+      "proof": "Theorem 7 and Sections 18–20",
+      "reviews": [
+        "transport-review.md",
+        "path-review.md"
+      ]
+    },
+    {
+      "id": "M12-5",
+      "claim": "Length at most the sum of the two endpoint radii minus one on directed paths. A least crossing unit with maximal positive-degree diagonal permits no outgoing switch.",
+      "proof": "Theorem 8 and Corollary 9",
+      "reviews": [
+        "path-review.md",
+        "minimum-review.md",
+        "terminal-review.md"
+      ]
+    },
+    {
+      "id": "M12-6",
+      "claim": "Minimum of c−3z₊ on prime units with positive cohomological degree. A qualifying move forces at least three extra crossings. Excludes all corresponding disk configurations in Sections 26–27 on that prime.",
+      "proof": "Theorem 10, including the 5C−6 reachable cost bound and the all-face test",
+      "reviews": [
+        "terminal-review.md",
+        "farey-review.md"
+      ]
+    },
+    {
+      "id": "M12-7",
+      "claim": "A fixed template at each determinant blocks every cheaper one-crossing or six-ended adjacent-pair test on the same drawing, with an explicit determinant-one template.",
+      "proof": "Theorem 11, Sections 28–37. Replaces exploratory preimage test with separate constant and empty-preimage cases.",
+      "reviews": [
+        "barrier-review.md",
+        "fixed-review.md"
+      ]
+    }
+  ],
+  "progress": {
+    "objects": "Zero verified forward progress on strict global object exclusion in the Trial 26 C2 plus Note 05 comparison. The restrictions on an extremal knot are selection results.",
+    "attainable_values": "Unknown for the exact unit class. No reduction of the attainable rank set established.",
+    "asymptotics": "New all-site growth, output escape and path-length bounds. No improvement claimed for the global number or density of units or primes."
+  },
+  "obstructions": [
+    "Presentations of the same knot can evade every one-site nonlocal bounded target. These presentations are not minimal.",
+    "Eligible negative switches imply the two successful crossings. Their existence is not known from a single unit.",
+    "Three extra crossings give a non-strict inequality for the current potential. The formal progression in strategy.md has no knot realization here."
+  ],
+  "assignments": [
+    "joint.md",
+    "transport.md",
+    "adverse.md",
+    "local.md",
+    "minimum.md",
+    "strategy.md"
+  ],
+  "pending_reviews": [],
+  "unpromoted": "Additional strategy sketches and formal example. Consult the reviews for the exact scope of each supporting file.",
+  "remaining_limits": null,
+  "planner": "plan-notes.md",
+  "next_action": "Use the simultaneous all-face and rational-disk restrictions on an H-minimizing prime and test for a decrease even if the knot smoothing is nontrivial. Distinguish existence of a move from termination.",
+  "stop_reason": "The new globally decreasing integer allowing two extra crossings and the unlimited-insertion obstruction supply a methodological breakthrough. The existence problem remains open."
+}

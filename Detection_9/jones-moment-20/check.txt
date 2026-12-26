@@ -1,0 +1,29 @@
+t   -2 mirrored 0 D 2 q 5 m 47 cone orders 506 1656
+t   -2 mirrored 0 D 4 q 5 m 47 cone orders 1656 3956
+t   -2 mirrored 0 D 6 q 7 m 191 cone orders 2850 30780
+t    2 mirrored 0 D 2 q 5 m 37 cone orders 756 1656
+t    2 mirrored 0 D 4 q 5 m 37 cone orders 756 1656
+t    2 mirrored 0 D 6 q 7 m 149 cone orders 8436 30192
+t   -3 mirrored 0 D 2 q 5 m 283 cone orders 2256 9306
+t   -3 mirrored 0 D 4 q 5 m 283 cone orders 2256 16356
+t   -3 mirrored 0 D 6 q 7 m 2551 cone orders 10200 135150
+t    3 mirrored 0 D 2 q 5 m 263 cone orders 3406 9956
+t    3 mirrored 0 D 4 q 5 m 263 cone orders 9956 23056
+t    3 mirrored 0 D 6 q 7 m 23 cone orders 792 4026
+t -5/3 mirrored 0 D 2 q 11 m 73 cone orders 7272 15984
+t -5/3 mirrored 0 D 4 q 13 m 151 cone orders 15900 66600
+t -5/3 mirrored 0 D 6 q 13 m 151 cone orders 15900 41250
+t  5/3 mirrored 0 D 2 q 11 m 97 cone orders 10176 21792
+t  5/3 mirrored 0 D 4 q 13 m 11 cone orders 2380 5760
+t  5/3 mirrored 0 D 6 q 13 m 11 cone orders 690 5760
+t -2/3 mirrored 1 D 2 q 7 m 37 cone orders 792 2556
+t -2/3 mirrored 1 D 4 q 13 m 3703703 cone orders 748147804 1999999080
+t -2/3 mirrored 1 D 6 q 7 m 37 cone orders 792 2556
+t  2/3 mirrored 1 D 2 q 7 m 2719 cone orders 29898 163080
+t  2/3 mirrored 1 D 4 q 13 m 2016199 cone orders 512114292 1193589216
+t  2/3 mirrored 1 D 6 q 7 m 2719 cone orders 29898 163080
+t  1/2 mirrored 1 D 2 q 5 m 37 cone orders 756 1656
+t  1/2 mirrored 1 D 4 q 5 m 37 cone orders 756 1656
+t  1/2 mirrored 1 D 6 q 7 m 149 cone orders 8436 30192
+Multiplicity and weighted sum checked for 1 <= h,k <= 64.
+All finite checks passed.

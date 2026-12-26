@@ -1,0 +1,19 @@
+# Review of the additions to Paper V
+
+I checked §§6–7 and the two §2 figures in [exponential-gap.tex](exponential-gap.tex), taking the earlier counting theorem of V and the cited results of I–IV as inputs. The deductions check out, including the clarified choice of maximizing collections.
+
+**Figures.** In Figure 1 the paths from \(A\) last agree at \(v\) and the path to \(B\) takes the ordered turn \((d,e)\), as required by III §2.2. In Figure 2 the respective start lists are \(1,3,3,6,7,8\) and \(2,4,5,7\). Pairing consecutive entries from the indicated cut reproduces all five corners, with 3 shared on one side and 7 shared across sides. Both rendered captions agree with the drawings.
+
+**Weight and rank.** For \(k\ge3\), the exterior in I §6.1 has at least three boundary tori, excluding both exceptional manifolds there. IV §2.3 supplies the mod-two separation argument. III §6.1 recovers a system from each valid subset, and the \(q-k\) surviving balls give the factor \(2^{-q}\) after including \(2^{-k}\). At \(n>N/2\), removing \(O(n^2)\) terms and charging \(2^{-\tau N}\) leaves at least \(e^{\delta N/4}/2\) for \(\tau=\delta/(4\log 2)\), before the common \(R^N\) factor.
+
+For the standard reduced grading put \(q=-A^{-2}\). A state with \(h\) B-smoothings and \(s\) circles contributes
+\[
+(-1)^{h-n_-}q^{h+n_+-2n_-}(q+q^{-1})^{s-1}
+\]
+to the graded Euler characteristic, exactly its normalized bracket weight at \(t=q^2\). Graded dimensions are unchanged on reducing the free chain groups modulo two. Taking absolute values after passing to homology gives \(\|V_K\|_1\le D_2(K)\). The cubic has no root over \(\mathbb F_2\), hence residue size eight and root order seven. The six conjugates give \(8^{\nu/6}=2^{\nu/2}\). For lists excluding this choice the general prime \(\ell>D\) works. I checked this calculation directly. The page citation to Khovanov was unavailable locally.
+
+**Marker balls.** III §6.1 applies with arbitrary boundary markings preserving ambient orientation. Thus \(q-k\le m(K)\le\nu(K)\), so the same weighting proves linear abundance. A trivial one-string ball containing a marker would close to an unknot whose polynomial lies in the proper ideal. This exclusion supplies precisely the two-intersection sphere step of I §6.1. Zero-intersection spheres have an empty side since every ball meets the knot. The common cover is connected by strand monodromy, irreducible, and boundary-injective for three or more balls. Each marker cover also has injective boundary by I §6.2 and III §5. Amalgamation preserves injection. The connected region between any two tori contains the third marker cover, so its boundary torus is null homologous there. In a product its projection would have nonzero degree by injectivity on \(\mathbb Z^2\), a contradiction. This proves nonparallelism without requiring the recovered balls to be JSJ pieces.
+
+**Fibers.** IV Theorem 4 allows one fixed letter per type and at most \(2N\) readings per output. Horizontal turns and the three vertical turns exchanging neighboring boxes preserve endpoint pairings and both bracket coefficients. The possible normalization factor is trivial by the value and derivative at 1. The multiset, marker, reading and crossing-level losses together are at most \(4N^2(l+1)^{A_m}\), subexponential for fixed \(m\). Taking the lower limit first, then \(m\to\infty\), proves the claimed limit. For a fixed polynomial only the threshold in \(N\) depends on the polynomial, so the common rate bound survives the supremum.
+
+The closing paragraph now uses the maximizing collections of the theorem. A single fixed \(m\) only supplies rate \(A_m^{1/m}\). At the uniform new budget \(M=N+o(N)\), the image has size at most \(A_M e^{-bM}\le\exp((\log\lambda-b)N+o(N))\). Dividing the stated input size by this gives a fiber of size at least \(\exp(bN-o(N))\). This conditional obstruction leaves Jones detection open.

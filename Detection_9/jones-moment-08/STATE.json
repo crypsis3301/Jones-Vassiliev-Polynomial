@@ -1,0 +1,83 @@
+{
+  "target": "target.md",
+  "round": "moment-08",
+  "baseline": "9886e08473f894aaa4a4941c458e15037a510631",
+  "status": "Distribution and satellite construction milestone. Detection, prime-unit finiteness and convergence of the prime reciprocal rank sum remain open.",
+  "manuscript": "companions.tex",
+  "paper": "companions.pdf",
+  "verification": "verification.txt",
+  "checked": [
+    {
+      "id": "M08-P",
+      "scope": "All oriented knots and integer twists",
+      "claim": "A winding-one wrapping-three local-knot-free pattern has bracket degree one and multiplies the Jones polynomial by the same fixed W for all twists. Every nontrivial companion yields a prime. The oriented output determines the nontrivial companion and twist.",
+      "proof": "Sections 3–11, especially Lemmas 3, 5, 7 and Proposition 4",
+      "reviews": [
+        "pattern-review.md",
+        "strength-review.md",
+        "final-review.md",
+        "euler-review.md"
+      ]
+    },
+    {
+      "id": "M08-T",
+      "scope": "The finite pattern set and the powers in condition (1)",
+      "claim": "Every unit occurs and one successful output forces a unit. The exact genus and bounded crossing counts have the exponents of Theorem 1.",
+      "proof": "Sections 12–16, Proposition 9 and Theorem 1",
+      "reviews": [
+        "algebra-review.md",
+        "top-review.md",
+        "final-review.md"
+      ]
+    },
+    {
+      "id": "M08-I",
+      "scope": "Every starting knot, including U",
+      "claim": "At fixed positive k and large exact genus G, at least order G^(k-1) primes at W^k V_J with linear crossing cost. The bound at W^k includes an additional contribution from all nontrivial units.",
+      "proof": "Sections 17–18 and Theorem 2",
+      "reviews": [
+        "strength-review.md",
+        "final-review.md"
+      ]
+    },
+    {
+      "id": "M08-E",
+      "scope": "Fixed P, all nontrivial companions, no connected power required",
+      "claim": "The genus product for actual oriented prime types recovers the prime-unit genus counts under local finiteness. The nonlocally finite case gives infinitely many prime outputs per sufficiently large genus. Convexity gives the uniform twist bound 61.",
+      "proof": "Sections 9, 19–20, Theorem 11 and Corollary 12",
+      "reviews": [
+        "euler-review.md",
+        "final-review.md"
+      ]
+    },
+    {
+      "id": "M08-R",
+      "scope": "Whole W fiber with the two specified crossing cutoffs",
+      "claim": "The logarithmic exponent of the reciprocal prime proportion is the number of oriented prime units, including infinity. Separate exact identities use additive cost and weighted ranks.",
+      "proof": "Sections 21–23, Lemma 13 and Theorem 14",
+      "reviews": [
+        "ratio-review.md"
+      ]
+    }
+  ],
+  "progress": {
+    "objects": "No new exclusion of an individual unit relative to Trial 26 C2 or the graded and torsion tests.",
+    "attainable_values": "An explicit prime-producing injection on every nontrivial companion multiplies ordinary Jones values by an irreducible nonunit. No second unit filling is needed.",
+    "asymptotics": "Linear growth per large genus at W from even one nontrivial unit, exact leading term in the fixed-pattern count and a separate limit for the number of prime units."
+  },
+  "obstructions": [
+    "W has determinant 293. Connected sums and iteration do not cancel it.",
+    "The two-cutoff prime proportion requires an independent asymptotic estimate to decide detection or finiteness. Relative estimates on the fixed-pattern subset are insufficient."
+  ],
+  "checks": "Independent model reviews and reproducible exact computations. Not a peer review or formal proof. Earlier notes in this directory are superseded by companions.tex where constants differ.",
+  "assignments": [
+    "Five-strand discovery and tensor verification",
+    "Topology, colored polynomial and genus audits",
+    "Joint injectivity and Euler product review",
+    "Irreducibility and two-cutoff ratio review"
+  ],
+  "pending_reviews": [],
+  "ancillary": "Separate local explorations on finite tests and a low-rank obstruction are outside this release. No manuscript claim relies on them.",
+  "next_action": "Seek an estimate for the two-cutoff ratio independent of decomposing the unit population. Another target is a multiplier one construction, which cannot follow from iterating P.",
+  "stop_reason": "The requested breakthrough threshold was met by the explicit pattern and distribution theorems. Local milestone only, with no publication or claim of ordinary unknot detection."
+}

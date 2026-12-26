@@ -1,0 +1,5 @@
+E-closure, up to signed monomial [-1, 3, -6, 7, -7, 3, 3, -8, 15, -15, 13, -6, -1, 6, -9, 8, -6, 3, -1]
+Determinant 1, curvature 0, Jones span 18
+Positive interval certificates 1 289133/32768 1 4343/32768 4343/32768 1
+Numerator in characteristic two, exponents 0 6 12 14 15 16 17 18 20 26 32
+Simple fifth cyclotomic factor. No rational filling with Jones polynomial one.

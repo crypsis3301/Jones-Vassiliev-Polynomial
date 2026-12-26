@@ -1,0 +1,1729 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=28mm,right=28mm,top=27mm,bottom=27mm,headheight=15pt,headsep=8mm,footskip=12mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathpazo,microtype,etoolbox}
+\usepackage{xcolor,tikz,booktabs,enumitem,fancyhdr,titlesec,caption}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage[unicode,bookmarksnumbered]{hyperref}
+\definecolor{navy}{HTML}{142D43}
+\definecolor{teal}{HTML}{006963}
+\definecolor{ochre}{HTML}{A44516}
+\definecolor{grayblue}{HTML}{4F6472}
+\definecolor{pale}{HTML}{EDF5F4}
+\hypersetup{pdftitle={Growth and Jones detection among all knot types},
+ pdfsubject={Prime and composite knots through minimum crossing number},
+ colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\YY}{\mathcal Y}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\rot}{\operatorname{rot}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv\kern.1em#1}}
+\newtheoremstyle{result}{8pt}{6pt}{\itshape}{}{\bfseries\color{navy}}{.}{.5em}{}
+\theoremstyle{result}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\newcommand{\topic}[1]{\par\medskip\noindent\textbf{\color{navy}#1}\quad}
+\titleformat{\section}{\Large\bfseries\color{navy}}{\textcolor{teal}{\thesection}}{.65em}{}
+\titleformat{\subsection}{\large\bfseries\color{navy}}{\thesubsection}{.55em}{}
+\titlespacing*{\section}{0pt}{16pt plus 3pt minus 2pt}{7pt}
+\titlespacing*{\subsection}{0pt}{13pt plus 2pt minus 2pt}{5pt}
+\captionsetup{font=small,labelfont={bf,color=teal},labelsep=period,margin=2mm}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape\color{grayblue}Counting all knot types}
+\fancyhead[R]{\small\color{grayblue}\nouppercase{\leftmark}}
+\renewcommand{\sectionmark}[1]{\markboth{\thesection\quad #1}{}}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{.25pt}
+\setlength{\emergencystretch}{1.9em}
+\setlist{leftmargin=1.9em,topsep=4pt,itemsep=2pt,parsep=1pt}
+\AtBeginEnvironment{thebibliography}{\par\medskip\small\raggedright}
+\linespread{1.09}
+\raggedbottom
+\clubpenalty=8000
+\widowpenalty=8000
+\displaywidowpenalty=6000
+\newcommand{\I}{\textup{I}}
+\newcommand{\II}{\textup{II}}
+\newcommand{\TT}{\mathcal T}
+\newcommand{\mm}{\mathfrak m}
+\newcommand{\PSL}{\mathrm{PSL}}
+\newcommand{\PGL}{\mathrm{PGL}}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\pr}{\mathbb P}
+\newcommand{\laur}{\ZZ[t^{\pm1}]}
+\newcommand{\dbl}{\backslash}
+\newcommand{\III}{\textup{III}}
+\newcommand{\AAc}{\mathcal A}
+\newcommand{\sspan}{\operatorname{span}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\IV}{\textup{IV}}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\diag}{\mathcal D_K}
+\newcommand{\val}{\nu_{\mm}}
+\newcommand{\V}{\textup{V}}
+\newcommand{\VI}{\textup{VI}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\mer}{\langle\mu\rangle}
+\newcommand{\Dd}{\mathcal D}
+\newcommand{\nk}{\lVert V_K\rVert_1}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\color{navy}\fontsize{22}{26}\selectfont\bfseries
+Growth and Jones detection\\
+among all knot types\par}
+\vspace{2mm}
+{\color{grayblue}\small Research draft \enspace $\cdot$ \enspace Knot distribution VII}
+\end{center}
+\begin{abstract}
+Count nontrivial oriented knots, including composites, through
+minimum crossing number $N$. We prove existence of their exponential
+growth rate and an exponentially small upper bound on the fraction
+with Jones polynomial one. Both statements hold also at determinant
+one, with any fixed finite list of the additional tests specified
+below. The exponential bound persists if the comparison knots must
+also agree with the unknot in the Taylor expansion at one through
+degree $\lfloor\gamma\log N\rfloor-1$, for some $\gamma>0$.
+The difficulty is that a minimum drawing need not display its
+summands. We place arcs along the boundaries of small regions
+of the projection. This lets us keep small summands in the drawing
+while arranging the others in order. A bound on simplicial volume
+then lets us recover the group we need from a quotient of the group
+of the entire diagram.
+\end{abstract}
+
+\section{What a single exception would imply}\label{sec:results}
+
+If $V_P=1$ for a nontrivial prime $P$, all the knots
+$P,P\#P,P\#P\#P,\ldots$ have Jones polynomial one. They are
+distinct by prime decomposition, and at least $\lfloor N/c(P)\rfloor$
+of them have crossing number at most $N$. Conversely every
+nontrivial knot with $V_K=1$ has such a prime summand. Indeed
+$V$ is multiplicative and the only Laurent unit possible on a
+knot is $1$, since $V_K(1)=1$ and $V'_K(1)=0$.
+
+The estimates in Papers \I--\VI~\cite{I,II,III,IV,V,VI} count
+prime types. We now count the entire sequence above, along with
+all possible mixtures of prime exceptions. We use actual minimum
+crossing numbers throughout. Even to count two summands $P,Q$,
+one cannot simply replace $c(P\# Q)$ by $c(P)+c(Q)$.
+
+Let $\AAc$ consist of all nontrivial oriented knot types in
+the oriented three-sphere, or of all such types with
+$\det K=|V_K(-1)|=1$ and $V_K(s)=1$ for $s\in S$. Here $S$ is
+any fixed finite list of complex roots of unity and units of
+finite commutative rings with identity, possibly empty.
+Write $A_N$ for the count in $\AAc$ through $N$ crossings and
+$A_N^{\le r}$ for the count with at most $r$ prime factors,
+including multiplicities. Write $\lambda_{\rm p}>1$ for the
+growth rate of the primes in the same population, given by
+\IV~\cite[Theorem~1]{IV}. Define $\nk=\sum_j|[t^j]V_K|$.
+
+\begin{theorem}\label{thm:rates}
+The following limits exist and satisfy
+\[
+ 1<\lambda_{\rm p}\le\Lambda=\lim_{N\to\infty} A_N^{1/N}<\infty,
+ \qquad
+ \lim_{\delta\downarrow0}\limsup_{N\to\infty}
+       (A_N^{\le\lfloor\delta N\rfloor})^{1/N}=\lambda_{\rm p}.
+\]
+For any $1\le r_N=o(N)$ the $N$th roots of $A_N^{\le r_N}$
+converge to $\lambda_{\rm p}$. If $\Lambda>\lambda_{\rm p}$,
+there are $\epsilon,b>0$ and a finite set of primes such that,
+apart from a fraction at most $e^{-bN}$ for all large $N$,
+every counted knot has at least $\epsilon N$ copies of some
+member of that set.
+\end{theorem}
+
+\begin{theorem}\label{thm:gap}
+There are $a,b>0$ such that for all sufficiently large $N$,
+\[
+ \frac{\#\{K\in\AAc:c(K)\le N,\ \nk<e^{aN}\}}{A_N}
+       \le e^{-bN}.
+\]
+In particular, if $U_N$ counts all nontrivial knots through $N$
+with $V_K=1$, then $\limsup U_N^{1/N}<\Lambda$.
+\end{theorem}
+
+For a precise divisibility version, let $D$ be the even period
+of \III~\cite[\S1]{III} for the crossing operator and writhe
+normalization on $S$, omitting complex $-1$. Use $D=2$ in the
+absence of tests. Let $\mm=(p,\widetilde g)\subset\laur$ with
+$p$ prime and $g\ne t$ monic irreducible over $\F_p$, lifted
+integrally. For $\alpha=t\bmod g$ require
+\[
+           \ord(-\alpha)\ge7,\qquad \ord(-\alpha)\nmid D
+\]
+in the multiplicative group of the residue field. Call this
+ideal eligible. Put $\val(K)=\max\{j:V_K\in\mm^j\}$.
+The maximum is finite since $V_K\bmod p$ is nonzero at one and
+must be divisible by $g^j$.
+
+\begin{theorem}\label{thm:ideal}
+For each eligible $\mm$ there are $\tau,b>0$ such that
+\[
+ \#\{K\in\AAc:c(K)\le N,\ \val(K)<\tau N\}
+                   \le A_N e^{-bN}
+\]
+for all large $N$. In particular, adding the test at $\alpha$
+to a determinant-one population strictly lowers its growth rate.
+\end{theorem}
+
+For example take $\mm=(2,t^3+t^2+1)$ for all knots or for
+determinant one. The additional test is in the field of eight
+elements. Passing it forces $\val=0$, giving the last assertion
+by Theorem~\ref{thm:rates}.
+
+\begin{theorem}\label{thm:jets}
+For some $\gamma>0$ and every integer $2\le d\le\gamma\log N$,
+the number of types through $N$ in $\AAc$ whose first nonconstant
+Taylor term at one has degree $d$ is $\exp(N\log\Lambda+o(N))$,
+uniformly in $d$. One common Jones polynomial suffices for each
+$N,d$. In Theorem~\ref{thm:gap} one may restrict both counts to
+knots agreeing with the unknot through degree
+$\lfloor\gamma\log N\rfloor-1$, with possibly smaller $b$.
+\end{theorem}
+
+The bound concerns each sufficiently large \emph{cumulative}
+crossing allowance. It leaves room for the linear count at the
+start of this section and even for exponential growth at a smaller
+rate. We do not prove equality of the two rates in
+Theorem~\ref{thm:rates}, finiteness of prime exceptions, or
+detection of the unknot.
+
+\section{Marking and ordering}\label{sec:tools}
+We recall the inputs from the prime case and specify where the
+crossing costs are incurred. All arcs and surfaces are tame.
+A tether is an arc with distinct ends transverse to the knot
+and interior disjoint from it. At a planar site it joins two
+short crossingless caps in an otherwise empty disk. A system
+has distinct feet and disjoint tethers. A split uses a sphere
+disjoint from them meeting the knot twice, and caps both sides
+by trivial one-string balls. A part is positive if it has a
+tether or a nontrivial underlying knot. We call a positive part
+indecomposable if no split leaves two positive parts.
+
+\topic{Insertion.}
+Use the two markers for $\mm$ from \III~\cite[Proposition~9]{III}.
+They replace the caps, preserve their pairing, and cost at most
+a fixed $C$ crossings per site. They preserve determinant and the
+given tests on knots of determinant one. Away from complex $-1$
+preservation of the tests works in any surrounding diagram.
+For determinant one the sign at $-1$ is fixed by $V_K(-1)\equiv1
+\pmod4$. In any ambient knot, $q$ disjoint balls of either marker
+type, with arbitrary boundary markings and string orientations,
+force $V_K\in\mm^q$ by simultaneous bracket expansion
+\cite[\S6.1]{III}.
+
+Here and below a canonical seam is a four-point boundary sphere
+occurring in a minimal toric splitting of the orbifold with the
+knot of branching order two. In a positive indecomposable part
+with at least three sites, replace all the sites. Exactly the
+argument of \V~\cite[\S6]{V} gives a nontrivial prime with all
+inserted balls terminal at canonical seams. To check the sphere
+hypothesis there, a sphere meeting the knot twice away from the
+sites must have a trivial one-string side with no site by
+indecomposability. A sphere missing the knot and sites has an
+empty side by connectedness. The common exterior orbifold is
+therefore irreducible, and so is its connected manifold double
+cover \cite[Theorem~3.23]{BMP}. At least three boundary tori
+exclude a solid torus and a torus product. The boundaries inject.
+Each marker cover is Seifert over a disk with two cone points of
+coprime orders at least three. Its first homology is infinite
+cyclic with the boundary map onto and the same kernel as for
+the caps. The covering gluing, torus injection and slope choice
+of \I~\cite[\S6]{I} and \V~\cite[\S6]{V} now apply. In particular
+the two distinct marker fiber slopes allow a mismatch next to
+any Seifert piece. These steps require no primeness or determinant
+condition on the underlying capped input.
+
+The minimal system is unique up to isotopy
+\cite[Theorem~3.3]{BMP}. Specifying a valid subset of its
+terminal marker balls recovers the oriented input with its
+unordered tethers by filling along the homology kernels
+\cite[\S6.4]{I}. Other terminal balls remain after shrinking
+in collars. The number $q$ of terminal marker balls multiplied
+by $\deg g$ is at most the span of $V_K\bmod p$, hence at most
+$c(K)$. This estimate adds over prime factors since the Laurent
+spans of nonzero products over a field add.
+
+\topic{Ordered rows.}
+For a prime letter use a site with directed tether nonperipheral
+in the exterior, meaning that it cannot move by homotopy into
+the boundary with ends free there. By \IV~\cite[Theorem~4]{IV}
+one can join a row of at least three such boxes at total cost
+the sum of their displayed costs plus $C$. The two caps of each
+box are removed. Both strings go across it. Closing with outside
+caps gives the connected sum, and replacing those caps by one
+chosen marker gives a prime. The determinant is the product and
+the tests are preserved on the product as above. The end marker
+is terminal at a canonical seam. Restoring it gives a tether
+visiting the summands in order, read on the tree of the composing
+piece. The two directions of the tether and the possible terminal
+balls give at most $2c(J)$ readings of an output prime $J$.
+The proof in \cite[\S2]{IV} uses a minimum diagram to supply
+a site at cost $c(K)$ but uses only nonperipherality, the two
+caps and primeness for the topology. We will pay for the drawings
+we actually use.
+
+\section{Frames in a diagram}\label{sec:frame}
+
+Suppose a minimum diagram represents $P\#Q$ with $P$ prime.
+Can we use $P$ in an ordered row without first finding separate
+diagrams of $P$ and $Q$? Suppose we can open a site on $P$ in the
+given diagram, leaving $Q$ attached away from the site. We can draw the row with
+$Q$ in place. If we know $Q$, we can cancel it by prime decomposition
+when reading the row. We need no estimate for the cost of removing
+$Q$ from the picture.
+
+We shall arrange such sites by changing the knot at a controlled
+number of places. The changes take place around the boundaries of
+small patches of the diagram. Their first purpose is to confine the
+spheres along which we shall cut. Their second is to make the prime
+summands of large crossing number accessible in the drawing.
+
+\subsection{Splitting a knot with tethers}
+
+For a disjoint system of splitting spheres the dual graph is a tree.
+Induction on the cuts gives one capped knot at each vertex, and their oriented
+sum is the original knot. Give a capped part weight equal to its
+number of tethers plus the number of prime summands of its knot,
+with multiplicity. This weight is additive. Require every part to
+have positive weight. Then each sphere used alone also gives two
+positive parts, and the initial weight bounds the number of parts.
+
+A further positive split, if available on a capped part, can
+always be lifted to a new sphere in the original system. In each
+capping ball choose an interior point of its string off the proposed
+sphere. Shrink the ball to a small string ball about this point by
+an ambient isotopy preserving the knot setwise. Use the trivial
+ball pair and a short outer collar free of feet, disjoint for the
+different balls. Pull the proposed sphere back by the final map.
+It now misses all the original caps and gives the same split.
+Thus maximality under adjoining spheres suffices.
+
+\subsection{Four rows around a patch}
+
+Take a minimum diagram of $K$ with $n=c(K)\le N$ crossings and fix
+a large integer $L$. First cut visibly along circles meeting the
+diagram twice and separating nonempty crossing sets, until no such
+circle remains. Closing in the plane gives diagrams of total cost $n$.
+Set aside those with at most $L$ crossings. Each remaining shadow
+is a connected four-valent plane multigraph of edge connectivity
+at least four. Indeed every edge cut is even. A two-edge cut would
+be a bond, giving a further visible circle by plane duality.
+
+Divide these shadows into connected patches of at most $L$ vertices.
+On each component of order $s>L$ apply the planar separator theorem
+to the underlying simple graph \cite{LT}. Isolate the $O(\sqrt s)$
+separator vertices, removing at most four edges per vertex, and
+continue on components of order at most $2s/3$. Charging
+$O(1/\sqrt s)$ to each of the $s$ vertices costs $O(1/\sqrt L)$
+per vertex over its whole chain, by geometric summation as in
+\V~\cite[\S5]{V}. Restore all edges internal to a final patch.
+The total number $b$ of edges between patches is $O(n/\sqrt L)$.
+
+Take disjoint small regular neighborhoods of the patches on the
+projection sphere. Each removed edge has just an end stub in each
+of its two neighborhoods. Fill empty complementary disks with no
+incident stubs. Each remaining boundary circle meets an even number
+$d\ge4$ of strands. Indeed each incident edge runs to another
+patch and crosses this circle only once, so the circle gives a
+nonempty edge cut. Connectivity excludes a side with vertices but
+no stubs. The sum of the $d$'s is $2b$, and at most $4L$ stubs
+belong to any one patch.
+
+In a flat collar of such a circle draw the strands as columns in
+cyclic order, away from crossings and changes of height. Number
+four rows from the patch outwards. In rows 1 and 3 join the pairs
+$(1,2),(3,4),\ldots,(d-1,d)$ by short tethers. In rows 2 and 4
+join $(2,3),(4,5),\ldots,(d,1)$, cyclically. These $2d$ tethers form a
+\emph{frame}, with disjoint planar site disks. Two consecutive rows
+and the intervening column intervals form a single planar cycle
+going once around the collar. Follow the cycle $\mathcal C$ of rows 2 and 3
+in Figure~\ref{fig:frame}. It separates rows 1 and 4.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1.35cm,y=.80cm,>=Stealth,
+  every node/.style={font=\small},line cap=round]
+ \fill[pale] (-.46,1.81) rectangle (5.46,3.19);
+ \foreach \i in {0,...,5} {
+   \draw[grayblue,thick] (\i,.42)--(\i,4.58);
+   \node[above,grayblue] at (\i,4.53){\the\numexpr\i+1\relax};
+   \draw[teal,very thick] (\i,2)--(\i,3);
+ }
+ \foreach \j in {1,...,4} {
+   \node[right] at (5.82,\j){row \j};
+   \pgfmathtruncatemacro{\p}{mod(\j+1,2)}
+   \def\clr{ochre}
+   \ifnum\j=2 \def\clr{teal}\fi
+   \ifnum\j=3 \def\clr{teal}\fi
+   \foreach \i in {0,...,5} {\fill[\clr] (\i,\j) circle (1.8pt);}
+   \ifnum\p=0
+      \foreach \i in {0,2,4}{\draw[\clr,very thick] (\i,\j)--++(1,0);}
+   \else
+      \foreach \i in {1,3}{\draw[\clr,very thick] (\i,\j)--++(1,0);}
+      \draw[\clr,very thick] (-.46,\j)--(0,\j) (5,\j)--(5.46,\j);
+   \fi
+ }
+ \draw[grayblue,densely dashed] (-.46,.55)--(-.46,4.45)
+                               (5.46,.55)--(5.46,4.45);
+ \node[grayblue,left] at (-.61,1) {patch};
+ \node[grayblue,left] at (-.61,4) {outside};
+\end{tikzpicture}
+\caption{A collar cut open between columns 6 and 1.
+Identify the dashed lines. From column 1 follow row 3 to
+column 2, descend to row 2 and cross to column 3. Continuing
+gives the green cycle. Rows 1 and 4 protect it from a split.}
+\label{fig:frame}
+\end{figure}
+
+
+\begin{lemma}\label{lem:frames}
+In the framed diagrams there is a positive system of splitting
+spheres with indecomposable capped parts. Each sphere lies strictly
+inside a patch region bounded by spheres through the cycles $\mathcal C$.
+At fixed $L$ the patch regions with their chosen systems have
+finitely many marked models. Parts containing no central cycle have only
+finitely many possible knot types. Each part containing a central cycle
+has at least four tethers.
+\end{lemma}
+
+\begin{proof}
+If a splitting sphere separates two tethers of row 2, it must cut both the
+cycle of rows 1 and 2 and that of rows 2 and 3 at least twice.
+Their shared tethers and feet are forbidden, so the intervals
+available for the two cuts are disjoint. This would require four
+hits on the knot. Row 3 is protected in the same way. Separating
+the two intact rows would cost $d$ hits. Thus both rows lie on one
+side. Any hit on $\mathcal C$ would force both hits into one column interval,
+since its two ends lie on that side. The arc cut off on the other
+side has no feet and belongs to the planar unknot $\mathcal C$. It is trivial
+by prime decomposition of the unknot. This would give weight zero
+on that side, impossible even for a sphere of a larger positive
+system. All such spheres therefore miss every central cycle.
+
+\topic{Separating the regions.}
+Extend each $\mathcal C$ vertically through the height collar of the projection
+sphere. Cap above and below by disjoint systems of disks in the two
+outside balls, pushing nested disks to different depths. The resulting
+interface spheres meet the marked graph precisely along the cycles.
+They divide $S^3$ into regions corresponding to the patches and the
+complementary regions of the plane picture.
+
+We can move a positive system off all interfaces. Its transverse
+intersections are circles in the open disks on either side of the
+cycles. Choose an innermost circle on one such disk, bounding a
+disk $E$ there. Each disk on the splitting sphere cut out by this
+circle meets the knot evenly, by closing with $E$. One of them,
+$E'$, misses the entire marked graph. Since that graph is connected,
+$E\cup E'$ bounds a ball away from it. The rest of the splitting
+sphere and all other splitting spheres lie outside the ball, since
+each meets the graph and misses the interior of $E$. Push $E'$
+across the ball to just past $E$, decreasing the total intersection
+count. This also clears a new sphere while keeping previously
+localized splitting spheres fixed.
+
+\topic{Between patches.}
+In a complementary region contract the far side of each boundary
+cycle to a vertex in the projection. These far sides partition the
+original crossing vertices into nonempty sets. The edges of the
+new graph are the crossingless segments between boundary cycles,
+possibly passing feet of row 4. Every cut of this graph lifts to
+a cut of the same size, since edges between patches have only their
+end stubs in the neighborhoods. Thus the graph is connected with
+edge connectivity at least four.
+
+A sphere in this region separating boundary cycles would have to
+cut at least four segments. If all cycles lie on one side, the two
+hits are on one segment by parity. No row-4 tether lies on the
+other side, since each joins two different segments. The segment
+lies on a simple cycle of the contracted graph since it is no
+bridge. This includes a cycle of two parallel edges. At each
+visited vertex join the two ends by an arc of its central cycle. The resulting
+closed curve has simple crossingless projection. Again the sphere
+cuts off a trivial arc of weight zero.
+
+\topic{Inside patches.}
+There are finitely many planar models for a patch up to its cycles,
+including orientations, crossing data, labeled boundaries, orders
+of stubs and the prescribed collars. Indeed we can include the
+subdivided boundary circles in the plane graph and list the cyclic
+orders at its vertices, using the bounds $L$ and $4L$. Above the
+height collar, cutting a ball along proper disjoint disks gives
+balls. The ball over each region is bounded by the planar region
+and one disk per boundary circle. The same holds below. Thus planar
+identifications extend across the disks and over the balls, giving
+the three-dimensional models.
+
+In each realized patch model choose once a disjoint system of
+splitting spheres strictly inside, of maximum size subject to the
+following test. Each resulting region must meet an original
+boundary, contain a tether, or give a nontrivial knot upon capping
+its splitting boundaries. We need the last test only away from the
+original boundaries, where the region gives a whole capped part.
+Contact with an original boundary supplies the tethers of its
+entire cycle. Thus the test ensures positive parts in any
+realization. The weight bound in one realization
+bounds the possible sizes, and the empty system is allowed.
+
+Unite these chosen systems. Each part is positive. A further
+positive split would lift off the caps and could be moved off the
+interfaces. It cannot lie between patches. Inside a patch it would
+enlarge the chosen system while passing the local test, since any
+region away from the original boundaries is a whole part. This
+proves indecomposability. A part crossing an interface contains
+its cycle, which contributes $d\ge4$ tethers. Every other part
+lies in one of the finitely many patch models.
+\end{proof}
+
+\subsection{Replacing sites and drawing selected cuts}
+
+Fix an eligible $\mm$, using the empty list of tests in the
+unrestricted case, and put $e=\deg g$. We may choose such an ideal
+by taking $\alpha$ primitive in a field of order $2^s$ with
+$2^s-1>\max(D,6)$. To \emph{convert} a part containing a central
+cycle, replace all its sites by the markers of Section~\ref{sec:tools},
+with slopes chosen there. We may skip any collection of whole parts.
+Parts without central cycles and the small visible diagrams set
+aside earlier stay unchanged.
+
+Each converted part satisfies the two sphere tests by
+indecomposability and has at least four sites. Its common exterior
+cover is fixed before choosing slopes, since the underlying
+three-sphere with balls removed is simply connected and the
+strand meridians normally generate the complement group. Thus
+each conversion gives a nontrivial prime with terminal marker
+balls and injective lifted seam tori, even if the old capped
+knot was trivial or composite. The site balls can be made thin
+enough to miss the chosen splitting systems, as detailed below.
+Cutting and capping therefore commute with replacement.
+
+Write $K'$ for the oriented sum after conversion. Drawing the
+replacements in the original visible diagrams gives, for $k$
+individual site replacements,
+\begin{equation}\label{eq:framecost}
+ k\le4b\le c_0 N/\sqrt L,\qquad
+ c(K')\le n+Ck\le N(1+D_0/\sqrt L),
+\end{equation}
+with $c_0,D_0$ independent of $L,N$. We have $\det K'=\det K$
+and $K'\in\AAc$ if $K\in\AAc$. The evaluations are required on
+the product, so its individual factors need not pass the list.
+
+\topic{Recovering the input.}
+For each $K'$ fix an indexing of its prime occurrences and count
+the $q$ terminal balls of either marker type across these primes.
+A valid subset of inserted balls determines the old capped knots
+in the affected factors by the simultaneous kernel extensions of
+Section~\ref{sec:tools}. Together with the unaffected factors
+they give $K$, even if some restorations are trivial. Indexing equal
+copies once suffices, since every input can be represented by some
+subset in this indexing. Multiplying the bracket divisibilities
+over the prime factors gives
+\[
+ q\le\val(K'),\qquad
+ qe\le\sspan(V_{K'}\bmod p)\le c(K').
+\]
+Here $g(0)\ne0$ and the reduction is nonzero at $t=1$.
+In particular $q\le aN$ for a fixed $a$. For large $L$ the
+number of possible inputs through $N$ per image is at most
+\begin{equation}\label{eq:frameloss}
+ \sum_{0\le j\le c_0N/\sqrt L}\binom{\lceil aN\rceil}{j}
+ \le \exp\{\beta(L)N+o_L(N)\},\qquad
+ \beta(L)=O\big((1+\log L)/\sqrt L\big).
+\end{equation}
+Indeed the coefficients increase through this range and
+$\binom{h}{j}\le(\exp(1)h/j)^j$ for $j>0$. The little-oh is
+for $N\to\infty$ with $L$ fixed.
+
+\begin{lemma}\label{lem:redraw}
+Select any $u$ spheres from the systems of Lemma~\ref{lem:frames}.
+Cut the knots represented by the modified visible diagrams along
+just these spheres and cap. The resulting blocks have diagrams displaying the marker
+boxes, of total cost at most
+\begin{equation}\label{eq:redraw}
+                         n+Ck+C_Lu .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+In each fixed patch model first take a parallel copy of each
+interface a little towards the patch, disjoint from the full
+chosen sphere system by compactness. Near the projection use a
+vertical collar over a smoothed inward offset of the zigzag
+$\mathcal C$. The inward continuations of the columns leave at
+row 2, the outward ones at row 3. Thus the offset crosses each
+column once between rows 1 and 2 and misses all tethers.
+Now take the site balls thin enough to miss both the copies
+and the splitting spheres. Any row-1 boxes lie in the truncated
+patch, and the three other rows stay outside it.
+
+Redraw only patches containing a selected sphere. There are
+finitely many truncated models at fixed $L$, even including the
+selected subcollection and, at each interior site, the choice
+of either marker or no replacement. Cutting and capping gives
+three-spheres with balls removed. Regard the marker balls as
+additional holes. Each boundary has a specified equator, upper
+and lower disks and ordered strand ends. After aligning the labels,
+maps respecting these data agree up to isotopy relative to the
+ends. Isotope first on each equatorial interval, then on each
+disk relative to the equator. Thus the exterior of the patch
+cannot impose unbounded twisting at the joins.
+
+Here is a relative projection for each fixed piece. In the
+suspension model of $S^3$ put the missing balls about distinct
+points of the equatorial sphere as small round balls. Correct
+the boundary parametrizations in collars using isotopy of
+orientation-preserving sphere maps, moving the strands with them.
+Extend the ends by equatorial
+radii to the centers. Keeping these radii fixed, move the exterior
+strands off the suspension points and the vertical fibers of the
+centers by general position. Their projections now have positive
+distance from the centers by compactness. Shrink each ball
+concentrically, exposing only a product collar of radial strands.
+For sufficiently small radii no other strands project into the
+new disks. Project generically relative to the short radial ends
+and fill the marker holes with the prescribed box diagrams.
+
+In each capped three-sphere the remaining interface copies are
+disjoint separating spheres, with a tree as dual graph. Hence
+gluing the punctured diagram spheres along matching equators
+gives a sphere, with the intended boundary identifications and
+no crossings at the joins. The unselected splitting spheres are
+carried along in space and need no planar display. All unchanged
+regions keep their old drawings. At most $u$ patches change,
+each at bounded additional cost by finiteness of the models.
+\end{proof}
+
+\subsection{Putting the large summands in order}
+
+Convert every part containing a central cycle. Call a prime occurrence
+in $K'$ \emph{large} if its crossing number exceeds $H$, and
+\emph{small} otherwise. For $H$ sufficiently large in terms of $L$,
+every large occurrence is a converted part. Indeed the other parts,
+including the small visible diagrams, have only finitely many possible
+prime constituents.
+
+\begin{proposition}\label{prop:prepare}
+Let $K\in\AAc$ and $c(K)\le N$. For fixed $L$ and $H$ as above,
+write $t$ for the number of large occurrences in $K'$ and $R$
+for the sum of the small ones, possibly the unknot. We can
+draw $t$ blocks, each with one large prime accessible at a site,
+and separate diagrams containing only small factors, at total cost at most
+$N(1+D_0/\sqrt L+D_L/H)$. Choose any order of the blocks.
+We may include fixed extra prime letters in prescribed positions,
+each in $\AAc$ with a directed nonperipheral tether at a planar
+site. If the resulting length is at least three, one end
+marker gives a drawing of $B=J\#R\in\AAc$, with $J$ the marked
+prime row on the large primes and extra letters. Its crossing
+count $n'$ satisfies
+\begin{equation}\label{eq:prepare}
+ n'\le N(1+D_0/\sqrt L+D_L/H)+C_*,
+ \qquad k\le c_0 N/\sqrt L .
+\end{equation}
+Here $C_*$ pays for the fixed extra diagrams and one end marker,
+and $k$ counts only the initial site replacements. Given $B$ and
+the multiset for $R$, at most $2c(B)/e$ readings suffice to recover
+the ordered large prime types. The blocks from several inputs can
+also be joined in one row, paying their combined cost and $C_*$
+once.
+\end{proposition}
+
+\begin{proof}
+For a connected sum of primes $P_i$ we use Lackenby's inequality
+\cite[Theorem~1.1]{Lack}
+\begin{equation}\label{eq:lackframe}
+                     \sum_i c(P_i)\le152\,c(\#_iP_i).
+\end{equation}
+Thus $t\le152c(K')/H=O(N/H)$. In a tree of parts containing
+$t_i>0$ large vertices, separate them by $t_i-1$ cuts. Cut the
+edge at a leaf of their minimal spanning subtree, detaching just
+one large vertex with its side branches, and repeat. Trees with
+no such vertices need no cuts. Equations~\eqref{eq:framecost}
+and~\eqref{eq:redraw} give the joint cost claimed, with $D_L$
+independent of $H,N$.
+
+\topic{A site on the large prime.}
+In each large block choose adjacent ends just inside a displayed
+marker of its distinguished prime $P$. Join them by a short directed
+tether in the end collar. This gives a planar site with its whole
+ball inside the marker. On capping off the other summands the
+tether is nonperipheral in $P$. To see this, push it to the
+four-point seam and base the two meridians along it. They are
+distinct already in the abelianization of the seam orbifold group,
+\[
+                 (\ZZ/2)^4/\langle(1,1,1,1)\rangle ,
+\]
+where they are different basis vectors modulo the relation.
+The seam orbifold group injects into the order-two knot orbifold
+group. Indeed a kernel loop
+has trivial covering character and lifts to a kernel loop on
+the injected torus. A peripheral path would transport one meridian
+to the other along the boundary torus and hence identify them,
+even after imposing order two. This contradicts their distinction.
+
+In the tree of the block the unselected spheres incident to $P$
+cut off disjoint branch balls containing all other summands.
+They miss the site ball and therefore lie inside the complementary
+box after the site is opened. They survive all box joins and the
+end replacement. Capping them off commutes with these operations.
+We can thus choose the end marker on the capped row and use it in
+the actual drawing, leaving every branch in place. Join the separate
+diagrams of small factors by ordinary connected sum. This gives exactly
+$J\#R$, and proves the cost assertion also for multiple inputs.
+
+\topic{Reading the capped row.}
+We detail why the proof of \IV~\cite[\S2]{IV} applies to these
+capped boxes although its letters were defined using minimum
+diagrams. Each box closes by two caps to a nontrivial prime with
+a directed nonperipheral connector. Its interior tangle admits a
+diagram with these markings by the relative projection above.
+Both strings run across the box, since two returning strings would
+close to two components. If needed turn a box through $\pi$ about
+its horizontal axis, reversing vertical order and height together.
+This preserves ambient orientation and permits oriented joins
+without crossings. Cutting again and capping recovers the connector
+up to isotopy in the disk between the caps.
+
+For the cover calculation, a local knotted string in a capped
+prime's open box would leave the connector in a trivial one-string
+complement by primeness, making it peripheral. Hence the box cover
+is irreducible as in \IV~\cite[\S2.2]{IV}. If it is a solid torus,
+the distance from its meridian to the cap filling slope equals
+the odd determinant of the prime. Distance one would give the
+three-sphere as double branched cover, forcing the unknot. Thus
+the distance is at least three. For $\ell\ge3$ boxes the wiring
+cover is the product of a circle with a disk with $\ell$ holes.
+The cap slope is its fiber. Each solid torus attachment therefore
+adds at most $1/3$ to the base orbifold Euler characteristic,
+leaving it at most $1-2\ell/3<0$. The remaining boundary groups inject.
+Gluing the other boxes gives the irreducible open row cover with
+incompressible boundary required for the end marker. The slope
+choice of \IV~\cite[\S2.3]{IV} now gives the prime $J$ and a
+terminal end ball.
+
+Restoring a valid end ball recovers the oriented sum and an
+undirected connector. In the tree dual to the lifts of the child
+tori of its composing piece, the connector enters and leaves each
+child by distinct boundary planes, since otherwise its segment
+could be homotoped into that plane in the simply connected lifted
+child, contradicting nonperipherality. Successive
+visits use different child tori. Thus its lifted walk has no
+backtracking. The geodesic between its endpoint vertices reads
+the visits in order, with the positive meridional fiber fixing the
+orientations as in \IV~\cite[\S2.1]{IV}. Repeated types create no
+extra permutations. There are at most two readings per terminal
+marker ball. Cancel the known multiset of $R$ by prime decomposition
+to obtain $J$, even if $J$ itself occurs in $R$. For its $q(J)$
+terminal balls of the two types we have
+\[
+  q(J)e\le\sspan(V_J\bmod p)
+         \le\sspan(V_B\bmod p)\le c(B).
+\]
+Delete the prescribed extra positions in each reading. This gives
+the claimed bound without removing any summand from the drawing.
+
+Finally, determinants multiply and the evaluations away from complex
+$-1$ are preserved on the product. In the tested population each
+prime factor has determinant one by positivity and multiplicativity,
+so the value at $-1$ is also one. This proves membership in $\AAc$.
+\end{proof}
+
+\subsection{Two growth rates}
+
+\begin{proof}[Proof of Theorem~\ref{thm:rates}]
+Put $\Lambda=\limsup_N A_N^{1/N}$. It is at least
+$\lambda_{\rm p}>1$ by \IV~\cite[Theorem~1]{IV} and finite by
+the exponential bound for plane diagrams. Indeed a contour of a
+rooted spanning tree of an $n$-crossing shadow records the tree by
+up and down steps, interspersed with the ends of the other edges.
+These ends pair without crossings in the complementary disk, so
+parentheses record the pairing. This uses $O(n)$ bits even after
+adding the crossing data and orientation.
+
+Take a subsequence realizing this upper
+rate. Fix $L$ large and take $H=\lfloor\sqrt{\log N}\rfloor$,
+eventually large enough for Proposition~\ref{prop:prepare}.
+Keep distinct images $K'$ of the inputs through $N$. There are
+at most $\exp(O(H))$ possible small prime types, each of multiplicity
+$O(N)$ by~\eqref{eq:lackframe}. Hence the logarithm of the number
+of small multisets is at most $\exp(O(H))O(\log N)=o(N)$.
+The large count $t$ has only $O(N)$ possible values. Keep a most
+frequent choice of the multiset and $t$ together. By~\eqref{eq:frameloss}
+the number $M$ of retained images satisfies
+\[
+                  \log M\ge\log A_N-\beta(L)N-o_L(N).
+\]
+For sufficiently large fixed $L$ this grows at least linearly
+along the subsequence. In particular $t>0$, since fixing the
+small multiset alone would specify the knot if $t=0$. Order the
+large occurrences once per image. Even their unordered multisets
+distinguish the images.
+
+Keep $N$ fixed and put
+$b_N=\lceil N(1+D_0/\sqrt L+D_L/H)\rceil$.
+For a word of $m$ images use one row of $mt\ge3$ boxes, with no
+extra letters. The residual multiset is known, namely $m$ copies
+of the fixed one. Each reading breaks into consecutive groups of
+$t$, recovering the word. Proposition~\ref{prop:prepare} gives
+\[
+                    A_{mb_N+C}\ge \frac{e M^m}{2(mb_N+C)} .
+\]
+For $m=\lfloor(X-C)/b_N\rfloor$ monotonicity of the cumulative
+count gives $\liminf_X X^{-1}\log A_X\ge b_N^{-1}\log M$.
+Let $N$ tend to infinity along the subsequence at fixed $L$.
+The lower bound becomes at least
+$(\log\Lambda-\beta(L))/(1+D_0/\sqrt L)$. Letting $L$ tend to
+infinity proves the first limit.
+
+\topic{Few summands.}
+For inputs with at most $r$ prime summands, skip conversion of
+every part whose underlying knot is trivial. At most $r$ parts
+have nontrivial underlying knots before conversion, including
+the small visible pieces, by additivity of prime multiplicity.
+Separate all these vertices in their trees with at most $r$ cuts.
+All other parts attached to them are now trivial as knots.
+Thus~\eqref{eq:redraw} gives individual drawings of each converted
+prime. Each remaining nontrivial block represents one of finitely
+many knots at fixed $L$. Draw its prime factors separately at
+minimum cost, paying at most a further bounded amount per block
+by finiteness. The new sum $K'$ has between one and $r$ prime
+occurrences and their total minimum cost is at most
+\[
+                    N(1+D_0/\sqrt L)+D'_Lr .
+\]
+
+Take $r=\lfloor\delta N\rfloor$. Keep distinct images as
+in~\eqref{eq:frameloss} and fix their positive prime count at a
+further factor loss of at most $r$. Order each list of primes.
+We can now use minimum diagrams of \emph{all} these letters as
+in \IV. For $m\ge3$ a word of $m$ lists yields a single prime in $\AAc$ at
+cost at most $m$ times the displayed bound plus $C$. As before,
+the number of readings is linear in this cost. Letting $m$ grow
+at fixed $N$, the logarithm of the number of retained lists is
+at most the displayed bound times $\log\lambda_{\rm p}$. Hence
+\[
+ \limsup_{N\to\infty}\frac1N\log A_N^{\le\lfloor\delta N\rfloor}
+ \le \beta(L)+(1+D_0/\sqrt L+D'_L\delta)\log\lambda_{\rm p}.
+\]
+Take $\delta\downarrow0$ first, then $L\to\infty$. Primes give
+the matching lower bound. The same squeeze applies to every
+$1\le r_N=o(N)$ by inclusion.
+
+If $\Lambda>\lambda_{\rm p}$, choose $\delta>0$ so that the
+upper rate for at most $\lfloor\delta N\rfloor$ summands is
+strictly below $\Lambda$. These knots form an exponentially small
+fraction by the first limit. Among the others fewer than
+$\delta N/2$ summands can have crossing number above $304/\delta$
+by~\eqref{eq:lackframe}. Thus at least $\delta N/2$ summands
+belong to a fixed finite set. Some member therefore
+occurs at least $\epsilon N$ times for a fixed $\epsilon>0$,
+with the member allowed to depend on the knot.
+\end{proof}
+
+
+\section{A prime distinguished by its cover}\label{sec:cover}
+
+The drawing supplied by the frame argument can still have small
+summands. For example, suppose it represents $B=J\#D\#D$.
+Our short presentation will describe a quotient between the groups
+associated to $B$ and $J$. It could lose only part of the information
+coming from the two copies of $D$. We will recognize the rest
+algebraically, even when no generators are labeled as coming from $D$.
+
+Write $X_K$ for the exterior, $\mu$ for a positive meridian
+and $\Sigma_d(K)$ for the $d$-fold cyclic branched cover. Put
+\[
+ G_K=\pi_1X_K,\qquad \Gamma(K)=G_K/\langle\!\langle\mu^3\rangle\!\rangle,
+ \qquad \Delta(K)=[\Gamma(K),\Gamma(K)]=\pi_1\Sigma_3(K).
+\]
+The last equality and the bound of eight oriented prime types for
+a fixed $\Gamma$ are in \II~\cite[\S5.4]{II}. The first Betti number
+of $\Delta(K)$ is zero. Indeed $\Gamma(K)$ splits over $C_3$ by the meridian.
+The coinvariants of $H_1(\Delta(K);\F_3)$ under that action
+vanish since $\Gamma(K)_{\rm ab}=C_3$. The operator $g-1$ for
+the deck generator satisfies $(g-1)^3=0$ over $\F_3$.
+Surjectivity of this nilpotent operator forces the space to
+vanish, giving the assertion since the cover is compact.
+
+\begin{lemma}\label{lem:recover}
+Fix $H$. Suppose $B=J\#R$ with $J$ prime and each prime of $R$
+of crossing number at most $H$, allowing $R$ trivial. There is a
+positive threshold $T_H$ such that if $\|\Sigma_3(J)\|>T_H$ in simplicial
+volume, then $c(J)>H$ and every intermediate group
+\[
+          \Gamma(B)\twoheadrightarrow Q
+                    \twoheadrightarrow\Gamma(J)
+\]
+determines $\Gamma(J)$ from its abstract isomorphism class and $H$.
+The composite here is the usual projection sending the residual
+groups to the cyclic meridian.
+\end{lemma}
+
+\begin{proof}
+For each prime $D'$ through $H$ take
+$E_{D'}=\Delta(D')*\ZZ$. This finitely presented group has
+first Betti number one. Choose $T_H$ larger than all the volumes
+of the corresponding threefold covers and all the numbers
+$\pi\ell(E_{D'})/v_3$ in Agol and Liu's presentation length bound
+\cite[Theorem~4.1]{AL}. Here $v_3$ is the regular ideal tetrahedron
+volume. The cover of $J$ is closed orientable and irreducible by
+primeness as in \cite[\S5.4]{II}. Its positive simplicial volume
+implies infinite fundamental group, hence it is aspherical.
+
+Every homomorphism $\Delta(D')\to\Delta(J)$ is trivial.
+Indeed the image is finitely generated with first Betti number
+zero. If it has infinite index, take a compact connected core in
+the corresponding noncompact cover by the compact core theorem
+\cite{Scott}. Its boundary consists of spheres, since half the
+first Betti number of the boundary is at most that of the core.
+Each sphere bounds a ball by irreducibility of the cover.
+For nontrivial image no ball can contain the core, by injection.
+Filling on the outside would give a closed submanifold of full
+dimension in a connected noncompact manifold, impossible.
+In the finite-index case the closed covering manifold receives
+a surjection on fundamental groups from $E_{D'}$ by killing the
+free generator. Its simplicial volume is at least that of the base,
+contrary to \cite[Theorem~4.1]{AL}.
+
+In $Q$ kill the normal closure of the images of all maps
+$\Delta(D')\to[Q,Q]$ over this finite list of sources.
+These images die in $\Gamma(J)$ by the preceding paragraph.
+They include the actual residual commutator groups. By the
+meridional amalgam for connected sum, these normally generate
+the kernel of the projection before passage to $Q$. The quotient
+is therefore $\Gamma(J)$. In the example of two copies of $D$
+we need neither their positions nor a decision as to whether their
+images coincide. This argument counts possible groups and requires
+no algorithm for recognizing them.
+\end{proof}
+
+\subsection{Adding volume at fixed cost}
+
+\begin{lemma}\label{lem:filler}
+For each $h\ge1$ there is a prime letter $W_h$ of displayed cost
+at most $16h+D$ with determinant one, passing $S$, such that a
+capped prime row $J$ of length at least three in \IV\ containing it satisfies
+$\|\Sigma_3(J)\|\ge6h$ for either end marker.
+\end{lemma}
+
+\begin{proof}
+Take the zero-framed annulus about $C_h=\#^h4_1$, a sum of
+figure-eight knots, inside its tubular solid torus $V$.
+Use the blackboard annulus in the writhe-zero sum drawing.
+At a straight stretch, draw the two edges horizontally. Remove
+two short vertically aligned intervals. Insert a vertical
+two-braid of $D$ equal half twists, joining upper left to lower
+left and upper right to lower right. The two strands just above
+the first crossing, joined by a short horizontal tether, give
+the site inside $V$. Doubling each old crossing costs four and
+the braid costs $D$. Call this knot $W_h$.
+
+With zero twists the knot bounds the strip cut from the annulus.
+The period $D$ preserves the pairing and every test apart from
+the separately treated complex $-1$, by \cite[\S5.2]{I}. For
+the determinant, attach a band with those twists to the removed
+intervals on one side of the annular patch. Its long edges give
+the braid. This orientable genus-one surface has basis the
+annulus core and the band center closed across the patch.
+The first self-linking vanishes by the framing. Push the core
+to the side away from the band. It misses a disk bounded by the
+second curve on the band side, so one off-diagonal entry is zero.
+The curves intersect once, giving $\pm1$ for the other entry.
+The symmetrized Seifert matrix therefore has determinant $-1$.
+This also gives $V_{W_h}(-1)=1$ as before. The winding in $V$ is zero.
+
+Unwrap $V$ as $\RR\times D^2$, flattening the annulus to a strip
+using the zero framing. Index the braid blocks by the integers as in Figure~\ref{fig:band}.
+A lift $\widetilde W_i$ travels from block $i$ to $i+1$ on the upper edge and back
+on the lower edge, joined by strands at these two blocks.
+Two successive lifts have precisely $D$ mutual crossings, all
+of the same sign, at their shared block. Their linking number
+has absolute value $D/2$. A meridian disk missing $W_h$ would cut
+$V$ into a ball with $W_h$ inside. Distinct lifts would then be
+separated in disjoint balls. Thus there is no such disk.
+
+Consequently $\partial V$ injects on fundamental groups on the
+pattern side by the loop theorem, and also on the companion side
+because $C_h$ is nontrivial. Both groups embed in the exterior
+group. This rules out the unknot, so genus one gives primeness
+by genus additivity. Close the tether on the knot tube by following
+the upper edge around the annulus. Its longitudinal degree in $V$
+is $\pm1$, whereas all peripheral loops on the knot tube have
+degree zero. Injection of the pattern group proves nonperipherality.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1.06cm,y=1cm,>=Stealth,line cap=round,
+ strand/.style={line width=1.2pt},over/.style={strand,preaction={draw=white,line width=4pt}},font=\small]
+ \foreach \i/\l/\r/\lab in {0/grayblue/teal/i,4/teal/ochre/i+1,8/ochre/grayblue/i+2}{
+   \begin{scope}[shift={(\i,0)}]
+   \draw[strand,\r] (.34,1.05)--(.34,.68)--(-.34,0);
+   \draw[strand,\l] (.34,0)--(-.34,-.68)--(-.34,-1.05);
+   \draw[over,\l] (-.34,1.05)--(-.34,.68)--(.34,0);
+   \draw[over,\r] (-.34,0)--(.34,-.68)--(.34,-1.05);
+   \node[below,grayblue] at (0,-1.13){$\lab$};
+   \end{scope}
+ }
+ \foreach \i/\c/\name in {0/teal/i,4/ochre/i+1}{
+ \begin{scope}[shift={(\i,0)}]
+   \draw[strand,\c] (.34,1.05)--(3.66,1.05) (3.66,-1.05)--(.34,-1.05);
+   \draw[strand,\c,->] (1.7,1.05)--(2.35,1.05);
+   \draw[strand,\c,->] (2.35,-1.05)--(1.7,-1.05);
+   \node[\c] at (2,0){$\widetilde W_{\name}$};
+ \end{scope}}
+ \foreach \y in {-1.05,1.05} {\draw[strand,grayblue] (-1.12,\y)--(-.34,\y) (8.34,\y)--(9.12,\y);}
+ \draw[navy,densely dashed,thick] (3.66,.88)--(4.34,.88);
+ \node[above,navy] at (4,1.11) {tether};
+\end{tikzpicture}
+\caption{Two lifts in the unwrapped solid torus when $D=2$.
+Follow $\widetilde W_i$ along its top edge. It meets $\widetilde W_{i+1}$ twice in
+projection, both times with the same crossing sign. Each outside
+gray strand belongs to a further lift.}
+\label{fig:band}
+\end{figure}
+
+\topic{Persistence in the row.}
+For a winding-zero knot $P$ in $V$ the cyclic branched cover of
+degree $d\ge2$ restricts to $d$ copies of the companion exterior,
+since the linking character vanishes on its meridian.
+The deck group freely permutes the $d$ tori above $\partial V$.
+If they fail to inject on the solid torus side, the equivariant
+loop theorem \cite[Theorem~3.19]{BMP} gives an equivariant
+compression disk. Its translates are disjoint because the torus
+containing its boundary has trivial stabilizer. It projects to an embedded
+meridian disk missing the knot. Conversely any such disk lifts to
+a compression. When the tori inject on the solid torus side they
+also inject after attaching the companion exteriors.
+
+Apply this at $d=2$ to $W_h$. The tori inject in $\Sigma_2(W_h)$,
+hence already in the double cover of the box complementary to
+the site ball. This box cover has incompressible boundary by
+\IV~\cite[\S2.2]{IV}, using primeness, nonperipherality and
+determinant one. It injects into $\Sigma_2(J)$ by that same
+open-row argument. Indeed the solid torus boxes attach first
+to the central piece, leaving its other boundaries injective,
+and all remaining gluings are along incompressible tori.
+From the point of view of the chosen box the rest of the
+row replaces the tangle in its site ball by one with the same
+matching. Indeed all other boxes have two through strings and the
+end tangle pairs the two ends at each side. Thus $J$ still has winding zero in $V$.
+The injection in $\Sigma_2(J)$ rules out a disjoint meridian
+disk downstairs. The preceding argument now gives injection
+in $\Sigma_3(J)$.
+
+Cut along these three tori. Each copy of the companion exterior
+contributes $h$ figure-eight exteriors, by cutting off the
+composing space when $h>1$. Simplicial volume adds under these
+cuts \cite[\S4]{Gromov}, and each such exterior has relative
+volume two \cite[proof of Proposition~5.14]{FFM}. This proves
+the bound.
+\end{proof}
+
+Choose $6h>T_H$ and use three fixed copies of $W_h$ in a row,
+so even an empty list of large factors is allowed. The cost
+depends on $H$, and the three positions are known on reading.
+Thus the threshold in Lemma~\ref{lem:recover} can be imposed
+with a bounded additive cost for each fixed $H$.
+
+\section{Reading one summand from a whole diagram}\label{sec:project}
+
+Suppose $B=J\# R$ satisfies Lemma~\ref{lem:recover}, including
+its volume bound. Take any diagram of $B$ with $n$ crossings.
+The constants in the next estimate must be independent of $H$,
+even though the point at which it applies may depend on $H$.
+
+\topic{The projection.}
+Let $p:X_B\to X_J$ replace every residual knotted arc by a
+trivial arc. On each arc exterior prescribe the boundary map
+agreeing on the attaching annulus and carrying the strand annulus
+in positive order, with the twist chosen to preserve zero linking.
+It extends to a map into the trivial arc exterior, a solid torus.
+Indeed after retraction to a circle the class extends by
+abelianization, and a collar gives back the prescribed boundary
+map. The outer boundary has degree one and preserves the meridian
+$\mu$ and longitude $\lambda$. Thus $p$ has degree one. Its
+epimorphism on groups kills precisely the normal closure of
+the commutators of the residual summand groups. This kernel is
+intrinsic. The rooted composing star identifies the prime children
+up to conjugacy and permutation, and $J$ is the unique one
+larger than $H$.
+
+\topic{The choices to count.}
+Use the simultaneous family of \II~\cite[\S2]{II}. At each crossing
+place an interval between the two strands. In each truncated
+face regard the sides on the knot tube as corners and triangulate
+the resulting polygon. Keep bigons and monogons. Spread diagonal
+ends along strands and displace crossing intervals slightly into
+sectors. This realizes at most $5n$ disjoint planar sites.
+The original intervals and diagonals, based on the boundary torus,
+give the diagram letters for the fundamental group presentation.
+The subdivided disks give its relations relative to that torus.
+
+Take a first directed tether nonperipheral after projection.
+One exists since the peripheral group and the projected letters
+generate the nonabelian group $G_J$. Cut the oriented knot parameter
+circle at its initial foot. Base each directed tether along the
+positive intervals from this cut to its feet, using less than
+one turn, and project. Its label is
+\[
+                  U y U,\qquad U=\mer,\qquad y\in G_J,
+\]
+independent of meridional choices. Use this one cut throughout.
+Call the tether active if
+$y\notin\{\lambda^a\mu^b:|a|\le1,\ b\in\ZZ\}$.
+Reversal makes the same test. In particular every projected
+nonperipheral tether is active.
+
+Choose any subset of the active tethers. Split maximally as in
+Section~\ref{sec:frame}. All chosen tethers belong to the one
+part containing $J$. Indeed, on the side of any splitting sphere
+away from $J$ the knotted arc group projects to the cyclic
+meridian, using a basing on that side. A tether in the ball
+therefore agrees after projection, up to meridians, with the
+strand interval between its feet. Its signed longitudinal
+displacement and the difference of the two basings each have
+absolute value less than one. Their sum is an integer of absolute
+value at most one, even when the interval contains the cut.
+All the other parts are unmarked primes.
+
+Choose one maximal splitting per subset. Record just the oriented
+part containing $J$ with the unordered system of tethers, up
+to orientation-preserving pair homeomorphism. Let $d_k$ count
+these records for subsets of size $k$ and put
+\[
+                 W(x)=\sum_{k\ge0}d_k x^k,\qquad d_0=1.
+\]
+
+
+\begin{proposition}\label{prop:short}
+For every $0<x<1$ and $\eta>0$ there is $\delta>0$ independent
+of $H$ such that for each fixed $H$, at most $\exp(\eta n)$
+oriented types $B$ as above admit an $n$-crossing drawing and
+choices with $\log W(x)\le\delta n$, for all sufficiently large $n$.
+\end{proposition}
+
+\begin{proof}
+We transfer the counting proof of \V~\cite[\S\S2--5]{V}
+to the projected labels. The diagram and the tree used in that
+proof now belong to different exteriors. We give the comparison,
+the transfer of the cohomological obstruction and the changes
+in the presentation argument explicitly.
+
+\subsection{Comparisons with a common cut}
+
+Retain the first tether in each comparison and flag its start.
+All retained feet have the same cyclic order after capping.
+Indeed the removed intervals contain none of them. Capping
+carries the forward basings to the corresponding intervals up to
+meridians. Following with projection of any remaining residual
+groups gives the original quotient. Thus a single pair map matching
+retained systems and the cut induces a common based comparison of
+all retained labels by \cite[\S2.2]{II}.
+
+More precisely use the group $\mathcal G$ of automorphisms of $G_J$
+induced by oriented pair maps with basepoint transport on the
+boundary, allowing conjugation by any element of
+$P=\langle\mu,\lambda\rangle$. The comparison belongs to this group.
+When the recorded part is composite, straighten the composing star.
+The unique large child is preserved. Its positive meridian is the
+common fiber, so the child map extends over filling by
+\cite[\S2.1]{IV}. Paths to the child in the composing space
+project into $P$, generated there by the meridian and the surviving
+child longitude. Basepoint movement in the straightening is also
+peripheral. This proves the assertion, with the prime case immediate.
+In particular longitudinal conjugations are part of the action.
+
+Use the lifted JSJ tree of $X_J$ with an outer leaf for each lift
+of the boundary torus, as in \cite[\S2]{V}. The action of
+$\mathcal G$ fixes the leaf $L_0=P$ and is well-defined.
+After straightening and basepoint transport it is the equivariant
+tree action of the induced automorphism. Each nonabelian piece
+stabilizer fixes just its vertex since edge groups are abelian,
+and outer leaves are the cosets $G_J/P$. This gives uniqueness.
+The directed walk projected from $[L_0,yL_0]$ and its turns
+modulo common deck translation are intrinsic to the label.
+
+\subsection{Why the projected diagram sees every piece}
+
+At a vertex lift $v$ with stabilizer $A_v$ take the cover
+$M=\widetilde X_J/A_v$ and the compactly supported relative
+class $c\in H^2_c(M,\partial M;\RR)$ used in
+\II~\cite[Lemmas~4--5]{II}. It comes by extension from the
+piece at $v$ and is nonzero by duality, since the piece induces
+an isomorphism on first homology. Consider the pullback
+\[
+                 f:N=X_B\times_{X_J}M\longrightarrow M.
+\]
+It is connected on the source by surjectivity of $p_*$. The map
+is proper since the inverse image of a compact $E$ is closed
+in $X_B\times E$. It has degree one because the preimages and
+local degrees at an interior regular point match those downstairs.
+Using locally finite fundamental classes gives
+\[
+ f_*(f^*c\frown[N,\partial N])=c\frown[M,\partial M]\ne0 .
+\]
+The pullback class remains nonzero on the lifted diagram
+complex, including the boundary. Indeed its complement consists
+of open balls by \cite[\S2.1]{II}. Relative dual blocks give
+vanishing of the compactly supported degree-two cohomology
+relative to that complex, as in \cite[Lemma~5]{II}.
+
+Here is the disk calculation. Make $p$ simplicial as a map of
+pairs with the diagram complex and the target cutting tori
+subcomplexes on the respective sides. In the regular cover for
+$\ker p_*$ pull back the plane labels of \cite[Lemma~5]{II}
+equivariantly from $\widetilde X_J$. Each exterior boundary plane
+has a single target plane label. On each off-torus side give
+the interior vertices the label of its chosen initial endpoint,
+using the prism between assignments. For each simplex or prism
+type downstairs the target plane labels have finite hull in
+the tree. A nonzero triple at $v$ requires the translated hull
+to contain $v$. For a specified vertex of the hull there is at
+most one such translation modulo left $A_v$. Hence the cochains
+and changes by prisms have finite support in $N$.
+
+Let $f_v$ be the alternating direction cocycle of
+\cite[Lemma~4]{II}. The primitive $f_v(o,\cdot,\cdot)$ for
+one fixed direction $o$ reduces the sum on each disk to its
+boundary. This leaves its value on the three endpoint directions,
+zero on a bigon or monogon. As in \cite[Lemma~5]{II}, if the disk
+values were a coboundary of finite support, subtract it on one
+subedge per letter and use relative disk primitives on the
+finitely many remaining disks. This contradicts nonvanishing.
+Thus every vertex lift is the median of the endpoint leaves of
+some projected diagram triangle. At a composing lift $f_v$ is
+cyclic order. No stabilizer-invariant alternating function on
+the turns of these centered triangles can have the prescribed
+triangle sums. Extending it by zero to other pairs and evaluating
+on the endpoint directions of each edge would supply such a
+finite-support primitive, since off-center terms cancel.
+
+\subsection{Counting pieces with the projected labels}
+
+We check the precise inputs to the orbit count in
+\cite[\S\S2--4]{V}. All sides of a centered triangle are active.
+For two sides $y,z$ directed from a common corner, the initial
+leaf is $L_0$ and the other leaves can be written
+\[
+                     yL_0,\quad \lambda^a\mu^b zL_0 .
+\]
+Here $|a|\le3$ by \cite[\S2.2]{II} with our fixed cut,
+including displacement back to the diagram. At a nonroot center
+the paths share the edge after the root. No nonzero meridian
+power fixes it, by the noncomposing root calculation in
+\cite[\S2.2]{III}. Thus $b$ is unique for fixed representatives
+and $a$. Under left meridional changes by $\mu^u,\mu^w$,
+translate by $\mu^{-u}$ and the exponent becomes $b+w-u$,
+necessarily the correct one. The pair of labels and $a$ therefore
+determine the ordered tripod modulo deck translation.
+
+For the records of \cite[\S2.2]{V} use four directed based labels
+and the integer $a$. Two labels specify the corner. For each
+boundary label of the turn at the composing piece add the first
+directed tether in parameter order whose projected walk exits
+there, using its first such exit. These are the two reference
+entries. Under $\mathcal G$ take stabilizers of specified directed
+labels individually. With $h$ of these fixed, let $N_s$ count
+orbits represented by sets of $s$ available records, or by sets
+of $s$ nonroot pieces. Then for $C_x$ sufficiently large
+\[
+             \sum_s e^{-C_xs}N_s\le W(x)e^{C_x(h+1)}.
+\]
+Indeed take geometric witnesses for all entries, a centered
+pair per chosen piece, and include the first tether. Their union
+uses at most $1+h+4s$ tethers. On the recorded part flag the
+cut, the fixed starts and the starts of chosen corners separately
+on the two sides of the strand. On each side, before displacement
+the corner intervals have disjoint interiors. Thus cyclic pairing
+of the starts, allowing shared feet, needs only a phase, unary
+multiplicities, order in each pair and the bounded integers.
+All flags cost $O(1+h+s)$ bits. The fixed starts occur in their
+one prescribed order. Each required first exit is still the first
+among retained starts because that witness was included. Consequently
+matching flags gives one comparison of all the records. No order
+on the set of abstract double cosets is assumed. Bounding the
+number of systems by $x^{-1-h-4s}W(x)$ and summing proves the estimate.
+
+These are the two geometric inputs and the encoding bound of
+\cite[\S2]{V}. For clarity, the omitted-boundary argument of
+\cite[\S3]{V} uses the ordered turns, their reference walks and
+the cyclic-order obstruction above. A stabilizer of a record fixes
+its ordered triple and every child touched by its walks. It
+therefore preserves the sign at that triple, and the values
+computed by omitting each untouched child transform as there.
+The reference paths cancel around each centered triangle. Hence
+both the orbit splitting and the frequency-vector argument apply.
+The recursion of \cite[\S4]{V} uses these orbit bounds, the
+encoding estimate and the actions on the tree of $J$ alone.
+In particular, fixing a centered pair costs two fixed labels,
+fixing a record costs at most four, and the hyperbolic cusp
+permutation bound is unchanged under peripheral conjugation.
+It follows, as in \cite[Proposition~5]{V}, that the number $j$
+of pieces of $X_J$ satisfies
+\[
+                      j\le C'_x(1+\log W(x)).
+\]
+
+\subsection{A presentation with some residual information}
+
+Choose directed tethers, called anchors, whose projected walks
+cover all edges between pieces, including also our first tether.
+At most $j$ suffice. Indeed the projected generators together
+with $P$ generate $G_J$. For any cutting edge an element fixing
+the far vertex moves the edge, so a product of generators must
+send $L_0$ across it. The concatenated generator walks give
+coverage, as in \cite[\S5.1]{II}.
+
+An element of $\mathcal G$ fixing these directed labels acts
+trivially on all the labels. We recall the based argument of
+\cite[\S5]{V}. Each projected walk fixes its visited vertices
+in the quotient. For an individual anchor, a deck correction
+fixes its lifted segment. Signs on torus homology propagate
+from the positive outer sign. At a hyperbolic turn the lifted
+rigidity isometry centralizes the incoming cusp translations
+and fixes a second cusp, hence is the identity. At a Seifert
+turn a common fiber forces the two signs to agree. Now conjugate
+once by a meridian power to fix the first segment. The
+noncomposing root argument of \cite[\S5.3]{II} fixes the root
+group and incident edges. In the image $\mu^u y\mu^w$ of any
+other anchor the second edge forces $u=0$, and the inverse
+forces $w=0$. Thus all the segments are fixed together. At
+each visited piece the turns connect its boundary components
+by the parent-to-child walks. The composing-piece argument and
+generation by the visited stabilizers in \cite[\S\S5.2--5.3]{II}
+give the identity after that single correction. Undoing it
+preserves every meridional double coset.
+
+Start with the diagram presentation of $\Gamma(B)$. Each
+subdivided disk contributes at most three signed letters
+alternating with $\lambda^a\mu^b$, $|a|\le3$, $0\le b<3$.
+Include $[\lambda,\mu]$ and $\mu^3$ as relators. Use the
+bounded-degree plane incidence graph of \cite[\S5]{V}, with
+vertices for crossings, diagonal ends and midpoints, and disk
+centers joined to the letters of their disks. At scale $M$
+cut it into patches of at most $M$ vertices as in
+Section~\ref{sec:frame}, with $O(1+n/\sqrt M)$ cut edges.
+Cut the parameter circle at cut shadow edges and at the
+first anchor. This gives $O(1+n/\sqrt M)$ runs. As in
+\cite[\S5]{V}, set aside disks touching cut incidences or
+half-diagonals, straddling parameter cuts at a corner, or
+incident to the letter at the anchor cut. There are
+$O(1+n/\sqrt M)$ exceptions, since the corner intervals
+on either side have disjoint interiors. The remaining disks
+are internal to patches with both starts of each corner
+in the same run.
+
+Substitute for each inactive generator its projected word
+$\lambda^a\mu^b$, $|a|\le1$, $0\le b<3$. In each patch
+identify active generators with the same image in $\Gamma(J)$.
+These are additional relations on $\Gamma(B)$, all valid after
+projection. The resulting presentation describes precisely an
+intermediate quotient $Q$ of Lemma~\ref{lem:recover}.
+
+For each internal disk with at least two active sides choose
+two adjacent active occurrences directed from the shared
+corner and order their starts in their run. Let $a_i$ count
+distinct such ordered pairs of projected labels in run $i$.
+A pair permits only boundedly many relator words within the
+patch. Each label gives at most nine values in $\Gamma(J)$.
+After choosing values, positions, signs and peripheral factors,
+the third value is forced and has at most one active local
+name for a given sign. The same calculation bounds the number
+of words per patch with at most one active occurrence.
+
+For any $q$ runs with $a_i>0$ choose one pair independently in
+each. Unite their witnesses with the $s\le j$ anchors. Flag the
+anchor starts and selected starts with unary multiplicities,
+costing $O(s+q)$ bits. The anchors occur in their prescribed
+order and the selected starts pair consecutively in the order
+of the chosen runs. Equal records with equal flags therefore
+match each anchor and then all selected labels by the based
+argument. Since the systems have size at most $s+2q$,
+\[
+              \sum_{i\ {\rm chosen}}\log a_i
+                        \le \log W(x)+O_x(s+q).
+\]
+Taking just runs with $a_i$ above a sufficiently large fixed
+threshold leaves $O_x(s+\log W(x))$ such runs. Each has
+$O(M)$ pairs. The others contribute only a bounded number
+per run. After removing duplicate internal words the total
+number of words and local names, including exceptions, is
+$O_x(1+n/\sqrt M+M(1+\log W(x)))$.
+
+Contracting a spanning tree per patch gives a plane multigraph
+with the cut edges as edges. Its rooted spanning tree, the
+extra ends in contour order and their noncrossing matching
+cost $O(1+n/\sqrt M)$ bits. The matched ports of cut incidences
+link local names or substitutions to the appropriate disk
+words. There are $O(M)$ local entries per patch, so this
+encoding of \cite[\S5]{V} costs in all
+\[
+           O_x\big((1+n/\sqrt M+M(1+\log W(x)))\log(2M)\big)
+                        \quad\text{bits}.
+\]
+Choose $M$ large and then $\delta$ small to bring this below
+$\eta n/(2\log 2)$ for large $n$ when $\log W(x)\le\delta n$.
+Neither choice depends on $H$. Lemma~\ref{lem:recover} recovers
+$\Gamma(J)$, allowing at most eight oriented prime types. At
+fixed $H$ there are only polynomially many residual multisets
+by \eqref{eq:lackframe}. Counting strings gives the proposition.
+\end{proof}
+
+\section{Counting disjoint markers}\label{sec:packing}
+
+In preparing $B$ we inserted a few marker balls. It would be
+unsafe to assume that this caused only a small change of
+$\val$. Instead, let $m(K)$ be the maximum number of disjoint
+closed balls of the two marker types in $K$, ignoring boundary
+markings and string orientations, preserving ambient orientation.
+We have $m(K)\le\val(K)$ by Section~\ref{sec:tools}. Throughout
+this section and the next choose the general pair constructed
+in \III~\cite[\S5]{III} for the fixed eligible ideal, without
+using optional smaller examples.
+
+\begin{lemma}\label{lem:pack}
+The function $m$ is additive under connected sum. If a prime
+$P$ is obtained from $A$ by inserting $u\ge1$ such markers
+as terminal balls at canonical seams, then
+\[
+                          m(P)\le m(A)+\max\{u,2\} .
+\]
+\end{lemma}
+
+\begin{proof}
+One inequality for additivity follows by placing the sum away
+from the balls of maximizing systems. There are available open
+intervals on the knot since the balls are disjoint and each
+meets the knot in two proper arcs. For the reverse inequality,
+take a maximizing system in the sum and split maximally along
+spheres missing the balls. Use the positive weight argument
+of Section~\ref{sec:frame}, counting balls in place of tethers.
+Each part with a marker has nontrivial knot by divisibility.
+Remove the marker interiors from such a part and take its
+double branched cover. The same sphere tests as in
+Section~\ref{sec:tools} give irreducibility. With at least
+two boundary tori all are incompressible, since a compression
+would give a solid torus. Gluing back the marker covers
+therefore gives an irreducible manifold, even if the exterior
+is a torus product.
+
+With just one ball the only further case is a solid torus
+exterior cover. We are filling the marker cover. The two cone
+orders in the construction of \cite[\S5]{III} are $P_0,q_0$
+with $D\mid P_0$, and the regular fiber represents $P_0q_0$
+times a generator in infinite cyclic homology, up to sign.
+Filling on this slope would give even order first homology,
+impossible in a double cover branched over a knot. On every
+other slope the Seifert fibration extends. The closed manifold
+is irreducible by \cite[Proposition~1.12]{Hatcher}, since each
+exception there has nonzero mod-two first homology. Thus in
+all cases the capped part is a prime knot. Indeed a nontrivial
+sum would split its double cover into nontrivial summands by
+the branched cover characterization of the unknot used in
+\cite[\S2.2]{IV}. Summing the packings in these prime parts
+proves additivity.
+
+For the second assertion assume $m(P)\ge3$. The boundaries of
+a maximizing packing lift to pairwise nonparallel incompressible
+tori by \V~\cite[Corollary~10 and its proof]{V}. Their pillows
+are essential by the covering character argument in
+Section~\ref{sec:frame}. Cut along them. Keep each packing
+ball whole, since its orbifold is Seifert fibered. Apply the
+toric splitting theorem to the remainder. Together the cuts are
+essential and nonparallel, by injection and the no-product test
+of \cite[\S6.3]{I}. Indeed a product between consecutive cuts
+would either make an interior cut boundary parallel or give a
+product between two packing boundaries. Pass to a minimal
+sufficient subfamily. By uniqueness \cite[Theorem~3.3]{BMP},
+an ambient pair isotopy now puts all the prescribed canonical
+seams off the packing interiors, allowing boundary coincidences.
+
+For each inserted ball discard the packing ball at its boundary
+if present, or any inside. At most one is lost. An interior
+packing torus upstairs is incompressible in the inserted cover.
+It must be boundary parallel there. In the Seifert space over
+a disk with two cone points a closed essential torus would be
+vertical or horizontal \cite[Proposition~2.16]{BMP}. A horizontal
+one cannot cover a base with boundary, and a vertical one
+either bounds a solid torus or is boundary parallel.
+Two packing tori parallel to the same seam would contradict
+nonparallelism. All remaining balls are on the exterior side
+of every seam and survive after shrinking in collars and
+restoring the original fillings. This gives $m(P)\le m(A)+u$
+in this case, and $m(P)\le2$ gives the other case.
+\end{proof}
+
+In each initial conversion at least four marker balls are
+inserted. By additivity and the sharper estimate just proved
+when $m(P)\ge3$, the sum $K'$ after conversion satisfies
+$m(K')\le m(K)+k$. Now apply the lemma once to the capped row,
+leaving all residual summands attached. For the prepared diagram
+with three fixed extra letters,
+\begin{equation}\label{eq:packcost}
+                   m(B)\le m(K)+k+3m(W_h)+2 .
+\end{equation}
+
+\section{An exponential gap for the whole population}\label{sec:strict}
+
+\begin{theorem}\label{thm:many}
+For the fixed general pair of Section~\ref{sec:packing} there are
+$\tau,b>0$ such that for every sufficiently large $N$,
+\[
+              \#\{K\in\AAc:c(K)\le N,\ m(K)<\tau N\}
+                             \le A_N e^{-bN}.
+\]
+\end{theorem}
+
+\begin{proof}
+Write $\ell=\log\Lambda$ and set $x=(2\Lambda)^{-C}/2$, using
+the cost $C$ of the two markers. Take any collection of distinct
+prepared types $B$ in $\AAc$, with one drawing of length $n_B$
+and one set of choices per type. Write $W_B^*$ for the counting
+polynomial of Section~\ref{sec:project} with sizes zero, one and
+two omitted. For $(2\Lambda)^{-1}\le y<1/\Lambda$ we claim that
+\begin{equation}\label{eq:weight}
+      \sum_B y^{n_B}2^{-m(B)} W_B^*(x)
+                        \le\sum_{T\in\AAc} y^{c(T)}<\infty .
+\end{equation}
+The series on the right converges by Theorem~\ref{thm:rates}.
+We make no assertion here at its radius of convergence.
+
+For a record of size $k'\ge3$ choose a representative in the
+drawing. All selected tethers belong to its recorded indecomposable
+part. Insert canonical markers there by Section~\ref{sec:tools},
+leaving the unmarked parts attached. The recorded part becomes
+one prime, and the whole output $T$ belongs to $\AAc$ with
+$c(T)\le n_B+Ck'$. Index its prime occurrences arbitrarily.
+Over all of them let $q$ count terminal balls of the two marker
+types. A valid subset of $k'$ determines $B$ and the record,
+since the restored tethers are all in the same restored part.
+The remaining $q-k'$ balls survive simultaneously in $B$.
+Indeed shrink in collars and take sums away from the balls.
+Thus $m(B)\ge q-k'$. The weight of this input record is at most
+\[
+      y^{n_B+Ck'}\,2^{-m(B)-k'}\le y^{c(T)}2^{-q}.
+\]
+There are at most $2^q$ subsets in total. This proves
+\eqref{eq:weight}, including repetitions of identical prime types.
+
+Apply Proposition~\ref{prop:short} with $\eta=\ell/4$ and this
+$x$. Decrease its $\delta$ to at most $\min(1,\ell/4)$ and put
+$s=\delta/32$, $\tau=s/\log2$. Choose $L$ large and then $H$
+large, both fixed, so that
+\[
+ \beta(L)<s,\quad c_0\log(2)/\sqrt L<s,\qquad
+ \epsilon\ell<s,\quad \epsilon=D_0/\sqrt L+D_L/H .
+\]
+This order of choice is why the independence from $H$ matters.
+Now choose the fixed letters of Lemma~\ref{lem:filler} for this
+$H$ and put $y=\exp(-\ell-s)$.
+
+Prepare the types counted on the left of Theorem~\ref{thm:many}
+by Proposition~\ref{prop:prepare}. By \eqref{eq:prepare} and
+\eqref{eq:packcost} they give diagrams with
+\[
+             n_B\le(1+\epsilon)N+O_H(1),\qquad
+             m(B)\log 2\le 2sN+O_H(1).
+\]
+Keep one input per distinct $B$. The loss factor is at most
+$\exp(\beta(L)N+o_{L,H}(N))$. Indeed the residual multiset has
+only polynomially many choices at fixed $H$, the row has
+$O_H(N)$ readings, and \eqref{eq:frameloss} bounds the cost
+of restoring the frame sites.
+
+There are at most $\exp(\ell N/2+o(N))$ images with $n_B\le N/2$.
+Among the others those with $\log W_B(x)\le\delta n_B$ number
+at most $\exp((1+\epsilon)\eta N+o_{L,H}(N))$ by summing
+Proposition~\ref{prop:short} over the possible drawing lengths.
+For all remaining images $W_B^*(x)\ge\exp(\delta N/2)/2$
+eventually, since the first three terms cost $O(n_B^2)$.
+The logarithm of each corresponding term in \eqref{eq:weight}
+is at least
+\[
+          \big[-(\ell+s)(1+\epsilon)-2s+16s\big]N-O_H(1)
+                    \ \ge\ (-\ell+11s)N-O_H(1).
+\]
+The right side of \eqref{eq:weight} is a fixed finite number.
+This bounds the count of remaining images by
+$O_H(\exp((\ell-11s)N))$. Including the loss factor and using
+$A_N=\exp(\ell N+o(N))$ proves the theorem, for example with
+$b=8s$.
+\end{proof}
+
+\begin{proof}[Proof of Theorems~\ref{thm:ideal} and~\ref{thm:gap}]
+The first follows from $m(K)\le\val(K)$. For the second take
+a prime $r>\max(D,6)$, a primitive $r$th root $\zeta$ and one
+irreducible factor $g$ of $\Phi_r$ modulo two. The corresponding
+ideal is eligible since $-\alpha$ has order $r$. Also
+$V_K(\zeta)\ne0$, since $\Phi_r(1)=r$ cannot divide $V_K(1)$.
+In $\ZZ[\zeta]$ the image ideal is a maximal ideal with residue
+field of size $2^{\deg g}$. Each step in its powers has index at
+least two, by localization at that ideal. Thus the index of the
+principal ideal of $V_K(\zeta)$ satisfies
+\[
+          2^{\val(K)}\le
+          \left|\prod_{i=1}^{r-1}V_K(\zeta^i)\right|
+                     \le \nk^{r-1}.
+\]
+Use $a=\tau\log(2)/(r-1)$ for this ideal.
+\end{proof}
+
+\section{Agreement near one}\label{sec:jets}
+
+\begin{proof}[Proof of Theorem~\ref{thm:jets}]
+The rate proof of Section~\ref{sec:frame} gives, for every $\xi>0$,
+a finite alphabet of $M>1$ distinct images $K'$ with a common
+residual multiset and the same positive number $t_0$ of large
+prime letters. Each has one chosen ordered list of these letters
+and a joint drawing allowance $b_0$ for its blocks and residuals
+before the row is closed, with
+\[
+                      (\log M)/b_0>\log\Lambda-\xi .
+\]
+Indeed take $L$ and then a large index of the subsequence in
+that proof. The alphabet consists of whole knots, so it passes
+the population tests on products, even when its individual
+prime letters fail them.
+
+Take $k=d$. We use the closing tangle, correction and signed
+degree-$k$ knot of \VI~\cite[Lemmas~3--4 and Proposition~5]{VI}.
+We recall the inputs to specify how they act in the presence of
+residuals. Let $D_1$ be the even integer denoted by $D$ in the
+correction argument of \VI, and put $R_*=D_1^{10(k+1)}$.
+Use a most frequent multiset among words of length $l$ on this
+alphabet. There are at least
+\[
+                    T_l=M^l/(l+1)^M
+\]
+words with that multiset. Concatenate $R_*$ independently chosen
+ones. Let $Z$ be the Jones product of one word, including its
+residual factors. Close the ordered large letters of the entire
+concatenation by the tangle of \cite[Lemma~3]{VI}. It costs at
+most $C_1+4k$ extra crossings, preserves the determinant and
+the tests on the product, and gives, through degree $k$ at one,
+\[
+                              V_{L_k}\, Z^{R_*}.
+\]
+Here $L_k$ is the auxiliary knot of that lemma. Indeed the
+nonperipheral site and cover calculation of
+Proposition~\ref{prop:prepare} give exactly the open row used
+there. The change of closing tangle takes place outside the
+boxes and commutes with capping off the residuals. The algebraic
+congruence on the capped row can therefore be multiplied by the
+Jones polynomials of the actual residuals.
+
+Take ordinary connected sum with $R_*-1$ copies of $L_k$ and
+with the correction knots of \cite[Proposition~5]{VI} for
+$(ZV_{L_k})^{R_*}$. For $l\le N$ the correction cost alone is
+at most $C_{\rm alph} F_0^k\sqrt N$ with $F_0$ independent of
+the alphabet. The proof there uses only a finite alphabet of
+knot polynomials analytic at one, their integral series after
+$t=(1+u)^{-4}$ and their zero first derivatives. Thus it
+applies to the entire $K'$ letters. The product is now one
+through degree $k$. Take a further sum with one signed
+$Q_{k,1}$ of \cite[Lemma~4]{VI}. It has its first nonzero
+difference at degree $k$ and costs at most $C_2^k$. All these
+auxiliary knots have determinant one and pass $S$.
+
+Both $R_*$ and the total allowance beyond $b_0 l R_*$
+are bounded by $\Delta_N=C'_{\rm alph} F^k\sqrt N$ for some
+$F>1$ depending only on the tests. Choose $\gamma>0$ with
+$\gamma\log F<1/4$ and set
+\[
+                l=\left\lfloor\frac{N-\Delta_N}{b_0 R_*}
+                         \right\rfloor .
+\]
+For each fixed alphabet, uniformly in the stated range,
+$l\to\infty$, $l\le N$, $b_0lR_*/N\to1$ and
+$R_*M\log(l+1)=o(N)$. The row therefore has at least three
+large letters eventually.
+
+All the extra summands and the residual multiset are known.
+Cancel them by prime decomposition when reading an output.
+The remaining prime has crossing number at most $152N$ by
+\eqref{eq:lackframe}. Its at most $304N$ readings by
+\cite[Lemma~3]{VI} split into lists of length $t_0$,
+recovering the words. At least half the concatenations use
+one closing option. Their capped rows have one Jones polynomial
+by the box interchanges of \cite[Theorem~11]{V} as in
+\cite[\S5]{VI}. Here each large box is fixed for its alphabet
+position across copies, and the multiset of boxes is fixed.
+Multiplying by the known residual and auxiliary factors preserves
+this equality. Thus at least $T_l^{R_*}/(608N)$ types have the
+same polynomial. The lower logarithmic rate is at least
+$(\log M)/b_0$, uniformly in $k$. Let $\xi\downarrow0$.
+
+Taking $d=\lfloor\gamma\log N\rfloor$ supplies the new
+denominator at full rate. The numerator before restriction is
+already at most $A_N e^{-bN}$ by Theorem~\ref{thm:gap}. Decreasing
+$b$ proves the stated fraction.
+\end{proof}
+
+\topic{The remaining distinction.}
+A single prime exception would force at least linear growth
+of $U_N$. In fact if there were exactly $s>0$ prime exceptions,
+we would have $U_N=\Theta(N^s)$. To see this, write their
+crossing numbers as $c_1,\ldots,c_s$. Nonzero multiplicity
+vectors with $\sum_i m_i c_i\le N$ give distinct examples,
+and every example satisfies $\sum_i m_i c_i\le152N$. Both
+counts have order $N^s$. Infinitely many prime exceptions
+would give growth faster than every fixed power by taking
+arbitrarily large finite lists. All these lower bounds are
+consistent with the strict exponential gap. For
+detection it would suffice even to prove
+$\liminf_{N\to\infty}U_N/N=0$, by the bound from the first
+paragraph. Theorem~\ref{thm:gap} controls a different ratio.
+
+\begin{thebibliography}{99}
+\bibitem{I} \emph{Seifert genus and the distribution of prime knots
+with trivial Jones polynomial}. Companion manuscript I.
+\bibitem{II} \emph{Divisibility of Jones values on prime knots.
+Pointwise and average bounds in all genera}. Companion manuscript II.
+\bibitem{III} \emph{A fixed crossing allowance for Jones units and
+prescribed zeros over finite fields}. Companion manuscript III.
+\bibitem{IV} \emph{Counting prime knots by ordered sums and Jones tests}.
+Companion manuscript IV.
+\bibitem{V} \emph{Exponential rarity of prime knots with trivial Jones
+polynomial}. Companion manuscript V.
+\bibitem{VI} \emph{Prime knots with prescribed Jones coefficients}.
+Companion manuscript VI.
+\bibitem{AL} I.~Agol and Y.~Liu,
+\href{https://arxiv.org/pdf/1006.5262}{Presentation length and Simon's conjecture},
+Theorem~4.1.
+\bibitem{BMP} M.~Boileau, S.~Maillot and J.~Porti,
+\href{https://mat.uab.cat/~porti/main.pdf}{\emph{Three-Dimensional Orbifolds
+and Their Geometric Structures}}, Panoramas et Synth\`eses \textbf{15}
+(2003). Numbering follows the linked version.
+\bibitem{FFM} S.~Francaviglia, R.~Frigerio and B.~Martelli,
+\href{https://www.dm.unibo.it/~francavi/lavori/ip.pdf}{Stable complexity
+and simplicial volume of manifolds}, Proposition~5.14.
+\bibitem{Gromov} M.~Gromov,
+\href{https://people.math.harvard.edu/~ctm/home/text/others/gromov/vol_bounded_cohom/vol_bounded_cohom.pdf}{Volume and bounded cohomology},
+\S4, corollary to the cutting-off theorem.
+\bibitem{Hatcher} A.~Hatcher,
+\href{https://pi.math.cornell.edu/~hatcher/3M/3M.pdf}{Notes on Basic
+3-Manifold Topology}, Proposition~1.12 in the linked version.
+\bibitem{Lack} M.~Lackenby,
+\href{https://arxiv.org/pdf/0805.4706}{The crossing number of
+composite knots}, Theorem~1.1.
+\bibitem{LT} R.~J. Lipton and R.~E. Tarjan,
+\href{https://doi.org/10.1137/0136016}{A separator theorem for planar graphs},
+\emph{SIAM J. Appl. Math.} \textbf{36} (1979), 177--189.
+\bibitem{Scott} G.~P. Scott,
+\href{https://doi.org/10.1112/jlms/s2-7.2.246}{Compact submanifolds of
+3-manifolds}, \emph{J. London Math. Soc.} (2) \textbf{7} (1973), 246--250.
+\end{thebibliography}
+\end{document}

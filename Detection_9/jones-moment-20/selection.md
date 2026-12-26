@@ -1,0 +1,7 @@
+# Resumption
+
+The preceding goal turn completed the distribution paper, with all hashes checked again on resumption. It was progress. The new task is to pursue the three research objectives. The first unresolved step in the site bound is at bounded actual genus. Corollary 11 now allows whole systems up to simultaneous equivalence, including presentations across all diagrams. The fixed-comparison and type-count targets are in target.md. We aim to contradict a positive upper mean share, or prove a sharper necessary restriction on it, reserving finiteness and detection as the ultimate objectives.
+
+* Test whether based pairs and triples of tethers control the number of labels needed to describe a knot exterior. Distinguish limits due to symmetries, boundary winding, and monotone twists. Compare Proposition 6 which only estimates one type of edge through the longitude. Use the entire Jones identity if bounded configuration counts allow indefinitely many repetitions.
+* Compare many single insertions with many markings of the same system. Prior bounded bridge or genus experiments alone cannot rule out exponential growth (Notes 09 and 15). Test whether repeated arc types can instead be encoded with subexponential multiplicity in a minimum diagram.
+* An independent explorer considers the unrestricted density question. No small knot, low genus or diagram-only result suffices for the main target.

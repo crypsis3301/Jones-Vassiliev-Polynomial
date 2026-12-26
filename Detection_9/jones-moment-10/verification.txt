@@ -1,0 +1,7 @@
+python3 -IB ex10_inversion.py
+Cost up to 30 words 19942 unoriented exteriors 9817
+Radius 0.6679607074962346 rate 0.4035259282889421
+python3 -IB ex10_bracket.py
+mirror False coefficients {'I': {-7: -1, 5: -1, 9: 1}, 'e': {-5: -1, -1: 2, 3: -2, 7: 1}} capped {-5: 1, -1: 1}
+mirror True coefficients {'I': {-9: 1, -5: -1, 7: -1}, 'e': {-7: 1, -3: -2, 1: 2, 5: -1}} capped {1: 1, 5: 1}
+All bracket states checked for both hands, stack digit pairs through m=40.

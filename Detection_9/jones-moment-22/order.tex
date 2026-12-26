@@ -1,0 +1,327 @@
+\section{Reading an ordered sum}\label{sec:order}
+
+The sums $K_1\#K_2\#K_3$ and $K_2\#K_1\#K_3$ give the same
+oriented knot. We shall run one arc through the sum. In the first
+picture it visits the exterior of $K_2$ in the middle, in the
+second at an end. We need both the visits and a way to recover
+the arc after turning the sum into a prime knot.
+
+A \emph{letter} consists of an oriented nontrivial prime knot $K$
+and a directed tether $b$ realized at a planar site in some minimum
+diagram. The site is a disk containing just two short crossingless
+caps of the diagram, with $b$ joining their interiors across the
+disk. Truncate $b$ in the knot exterior. We require that it cannot
+be homotoped into the boundary torus with both ends free there.
+We identify letters by orientation-preserving maps of oriented
+knot pairs taking one directed path class to the other, with this
+same freedom at the ends. The cost is $c(K)$.
+
+Every minimum diagram supplies a letter. Indeed, the crossing
+intervals and diagonals of \II~\cite[\S2]{II}, based by paths on the
+boundary torus, generate the knot group together with the peripheral
+subgroup. The remaining cells impose relations or have dimension
+three. If all these arcs were peripheral, the group would be abelian,
+hence cyclic by abelianization, whereas the boundary group $\ZZ^2$
+injects for a nontrivial knot. The displacement in \II\ makes the
+arcs planar sites and preserves their path classes.
+
+Fix the finite list $S$ of \I~\cite[\S5.2]{I} and its common even
+period $D$ for the crossing and writhe factor, omitting complex
+$-1$ and taking $D=2$ for the empty list. Fix a prime $p$ and
+a monic irreducible $g\ne t$ in $\F_p[t]$ of degree $e$. Put
+$k=\F_p[t]/(g)$, $\alpha=t\bmod g$ and $\mm=(p,\widetilde g)$
+in $\laur$, with any integral lift of $g$. Assume
+\[
+       r=\ord_{k^\times}(-\alpha)\ge7,\qquad r\nmid D .
+\]
+Use the two marked tangles of \III~\cite[\S5]{III} for these data
+and let $C$ bound either crossing cost. Such data always exist,
+for instance by taking $\alpha$ primitive in a field of order
+$2^s$ with $2^s-1>\max(D,6)$. For $S=\varnothing$ one can use
+$p=2$, $g=t^3+t^2+1$ and $C=14$.
+
+\begin{theorem}\label{thm:order}
+There is a map from all ordered words
+$((K_1,b_1),\ldots,(K_\ell,b_\ell))$ of length $\ell\ge3$
+to oriented nontrivial prime knots $J$ such that
+\[
+ c(J)\le C+\sum_{i=1}^{\ell}c(K_i),\qquad
+ \det J=\prod_{i=1}^{\ell}\det K_i,\qquad V_J\in\mm .
+\]
+If the letters have determinant one, then
+$V_J(x)=\prod_i V_{K_i}(x)$ at every test $x\in S$.
+Each fixed $J$ has at most $2c(J)/e$ preimages, counting all
+lengths and costs together.
+\end{theorem}
+
+\subsection{One arc through all the summands}
+
+Fix a realization of each letter. Remove the site disk and draw
+its complementary disk as a rectangle with the initial cap on the
+left and the final cap on the right, preserving cyclic order. Both
+strings cross from side to side, since two returning strings would
+close to two components. At each side one end points in and one
+out. Assemble the rectangles from left to right. If necessary,
+turn the next box through $\pi$ about the horizontal axis in the
+projection plane. This exchanges upper and lower at both sides and
+reverses height, preserving ambient orientation. The turn extends
+over the caps and connector with their directions transported.
+Thus both joins to the preceding box respect orientation without
+a crossing. The permutation of strings determines which way the
+upper right end points. We impose no condition on that end.
+
+Close the row by the two outside caps and draw $a$ from the left
+cap to the right across the complementary disk. For a precise
+model, take $S^2\times[0,1]$ between two balls in $S^3$, using
+the equatorial cylinder and two end disks as projection sphere.
+The row runs along the interval near angle zero, with crossing
+heights in a normal collar. Run $a$ near the opposite angle,
+bending round at the ends. Each level sphere at a join meets the
+knot twice and $a$ once.
+
+Cut there and close each new end with a trivial one-string ball.
+In its projection disk use a short cap between the two nearby
+points and extend the cut end of $a$ from the opposite angle to
+the cap midpoint. In the disk complementary to each rectangle we
+have recovered exactly the two caps and their directed connector
+up to planar isotopy. Indeed cutting along the caps leaves a disk
+between them in which the connector is unique up to isotopy with
+ends sliding on the caps. This works also with one original cap.
+Thus the closure is the oriented sum $K=\#_iK_i$, displayed with
+$\sum_i c(K_i)$ crossings.
+
+\topic{The tori met by the arc.}
+In the ordinary exterior $X$ of $K$ the joint spheres give annuli
+$A_j$ ending on $T=\partial X$. Thicken $T\cup\bigcup_j A_j$
+to a region $L$. Fiber the collar of $T$ by positive meridians
+and each thickened annulus by its circles. The two positive
+meridians agree along an annulus since both give $+1$ in
+$H_1(X)$. The circle parametrizations can therefore be matched by
+isotopy. The base starts as an annulus and acquires a band on its
+inner boundary for each $A_j$. Travelling along the knot crosses
+the joins in order and then in reverse, irrespective of the
+permutations inside the boxes. Hence the band ends are nested,
+and the oriented bands fit disjointly in the inner disk. The
+base is a disk with $\ell$ holes and the oriented circle bundle
+is trivial.
+
+The component $X_i$ beyond the $i$th inner torus $T_i$ is the
+whole exterior of $K_i$ up to collars. Indeed, before trimming
+the thickening it is the exterior of the strands in the slab.
+At each cut end the exterior added in capping is an annulus
+times an interval attached along the annulus of the cut, just a
+boundary collar. The fiber on $T_i$ is the positive meridian,
+as seen on the original strand tubes. With thin collars $a$
+meets $X_i$ in one segment whose directed class is $b_i$.
+The extensions to the new caps made above push into the boundary
+through the added collars after truncation.
+
+These $T_i$ are exactly the JSJ tori incident to the root, by the
+description of connected sums in
+\cite[Proposition~4.17, Theorem~4.18 and Corollary~4.19]{Budney}.
+Indeed this is the composing space gluing, with each whole prime
+exterior attached by its meridian. A prime child has no composing
+root, and at a cable or torus knot root the fiber is nonmeridional,
+so there is no Seifert amalgamation across these tori. Keeping
+only the cuts incident to the root gives an intrinsic star up to
+isotopy, even for repeated prime factors.
+
+\topic{Reading the visits.}
+Lift the truncated $a$ to the universal cover of $X$ and take
+the tree dual to the lifts of just the $T_i$. Its endpoint
+vertices are lifts of $L$. A homotopy with ends on $T$ keeps
+each lifted endpoint in its original vertex space, so the
+geodesic between these vertices is determined up to a common
+deck transformation.
+
+The lifted walk already follows that geodesic. At a child it
+enters and leaves by distinct boundary planes. Otherwise its
+segment could be moved into the common plane in the simply
+connected lifted child, contradicting nonperipherality. At $L$
+successive child edges project to different tori. There is thus
+no backtracking. Projecting the geodesic to the star reads all
+$\ell$ visits in order. At $X_i$ the ordered pair of planes,
+modulo the child's deck group, gives the double coset
+$P_i x_i P_i$ in $\pi_1(X_i)$, where $P_i=\pi_1(T_i)$. Indeed,
+translate the first plane to a fixed plane. Its stabilizer $P_i$
+acts on the possible second planes $x_iP_i$. This is exactly the
+directed path class with both ends free on $T_i$.
+
+An oriented pair map, after aligning the stars, preserves the
+positive outer meridian. This element generates the center of
+$\pi_1(L)=\ZZ\times F_\ell$, with $F_\ell$ free of rank $\ell$,
+so its sign is preserved on every child torus. Each child map
+extends over meridian filling, preserving the orientation of the
+core since its linking number with that meridian is $+1$.
+The maps therefore identify the oriented letters at corresponding
+visits. Permuting children cannot change their positions along
+the geodesic. Forgetting the direction of $a$ allows just one
+further reading, reversing the order and all tether directions
+together while keeping the knot orientations.
+
+\subsection{The branched cover of the open row}
+
+We shall replace the single site of $a$ by one marker. The
+common exterior argument of \I~\cite[\S6.1]{I} starts with a
+prime knot of determinant one. Here the closure is composite,
+and even an individual box might have solid torus cover.
+
+Give the strings branching order two and let $Y_i$ be the
+manifold double branched cover of the $i$th box. The box orbifold
+is irreducible. Its manifold cover excludes bad suborbifolds.
+By parity and orbifold Euler characteristic the spherical cases
+are spheres meeting the strings zero or two times. In the first
+case the inside ball is empty since all strands reach the boundary.
+In the second case it contains a trivial arc. Otherwise primeness
+of $K_i$ puts the complementary arc, on the side containing $b_i$,
+in a trivial one-string pair. Removing a tube of that arc leaves
+a product retracting onto the annulus on the tube, making $b_i$
+peripheral. Irreducibility passes to $Y_i$ by
+\cite[Theorem~3.23 and the following remark]{BMP}.
+
+If its single boundary torus compresses, $Y_i$ is a solid torus
+by irreducibility. Write $m_i$ for its meridian and $f$ for the
+filling slope of the two caps. The genus-one splitting gives
+\[
+ d_i=\Delta(f,m_i)=|H_1(\Sigma_2(K_i))|=\det K_i .
+\]
+This is finite and odd. Distance one would give $S^3$, impossible
+for a nontrivial knot by \cite[Theorem~4.8]{Sakuma}. Thus
+$d_i\ge3$ in every solid torus case.
+
+The wiring between the boxes has cover $F\times S^1$ for $F$
+a disk with $\ell$ holes along a diameter. This is the reflected
+product of \I~\cite[\S5.3]{I}, reflecting $F$ across the diameter
+and conjugating the circle. In a transverse slice the annulus
+covers a disk branched at two points. A loop enclosing the pair
+at one end of a box lifts to circles parallel to the annulus
+core. It bounds a separating disk in the cap tangle. Thus the
+actual planar gluing identifies the cap meridian $f$ with the
+fiber on every inner torus and on the outer torus.
+
+Attach the solid tori first, indexed by $B$. The fibration extends
+with cone orders $d_i$, giving a base with boundary and
+\[
+ \chi_{\rm orb}=1-\ell+\sum_{i\in B}1/d_i
+       \le 1-2\ell/3<0 .
+\]
+The base group is a free product of a free group and the cone
+groups. Mapping onto the product of the cone groups, killing
+the free part, gives torsion-free kernel by free product normal
+form. The resulting finite surface cover pulls the bundle back
+to a product with a circle. Its interior has universal cover
+$\RR^3$ and its boundary groups inject. Irreducibility descends
+by \cite[Proposition~1.6]{Hatcher}, and a boundary kernel element
+would have a power lifting to the cover. Gluing the remaining
+$Y_i$ along incompressible tori preserves irreducibility and
+boundary injection by \cite[\S1.2, (5)]{Hatcher} and amalgam
+normal form. The open row therefore has irreducible cover $Y$
+with one incompressible boundary torus. Its orbifold is likewise
+irreducible by the common universal cover criterion of
+\cite[Theorem~3.23 and remark]{BMP}.
+
+\subsection{Closing and recovering the row}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:order}]
+Turn both marked options of \III\ from the horizontal matching
+to the two caps. Either yields one knot $J$ oriented by the
+unchanged strings, at the stated cost. Its marker cover $W$ is
+Seifert over a disk with two coprime cone orders at least three,
+hence irreducible with incompressible boundary by the preceding
+surface cover argument. The old cover stays $Y$ since strand
+meridians normally generate in the ball and must map to one
+modulo two. The boundary surjects onto $H_1(W)=\ZZ$ with kernel
+generated by $f$. Eliminating this generator of $H_1(W)$ in
+Mayer--Vietoris gives
+\[
+ H_1(\Sigma_2(J))\cong H_1(Y)/\langle f\rangle
+                \cong H_1(\Sigma_2(K)).
+\]
+This proves the determinant formula. The marker preserves all
+old evaluations except possibly complex $-1$, and
+$V_L(-1)\equiv1\bmod4$ for every knot $L$ by \I~\cite[\S6.2]{I}.
+Thus at determinant one the latter value is also preserved.
+Use multiplicativity on $K$ to obtain the stated evaluations.
+The cover of $J$ is irreducible with an injected torus group.
+This excludes the unknot, and a nontrivial sum would give a
+reducing sphere by \cite[Theorem~4.8]{Sakuma}. Hence $J$ is
+prime and its order-two orbifold is irreducible.
+
+\topic{Keeping the marker as a terminal piece.}
+We detail why the proof of \I~\cite[\S6.3]{I} applies.
+Adjoin the seam pillow to a minimal toric splitting of the open
+row orbifold. The old cuts lift to injective tori and these and
+the seam torus still inject after gluing. A kernel element
+downstairs would have trivial covering character and lift to
+a kernel element upstairs. There is no product between successive
+cuts, since an old cut would already be parallel to another or
+to the row boundary, and the marker has just one boundary.
+These are the essentiality and nonparallelism checks of
+\cite[Theorem~3.3 and Corollaries~3.13, 3.20]{BMP}.
+
+The old component $Q$ upstairs next to the seam cannot be a
+solid torus by injectivity. In a torus product the involution
+would preserve both ends since the seam lift is connected and
+invariant. The Meeks--Scott product action argument of
+\I~\cite[\S6.3]{I} would give a product downstairs. Moreover
+$H_1(\Sigma_2(J);\F_2)=0$ by oddness, so every closed connected
+embedded surface separates. This is the homology needed here.
+It excludes Klein bottles, hence nonorientable Seifert bases
+upstairs by taking the preimage of an orientation-reversing loop.
+If $Q$ is Seifert, its base group is centerless by the free
+product description and the two exclusions just proved. Thus the
+regular fiber generates the center of $\pi_1(Q)$, specifying a
+unique slope. The same holds for $W$. Choose one of the two
+distinct marked fiber slopes avoiding that of $Q$ when required.
+The old $Q$ is independent of this choice.
+
+In a subsystem omitting the seam it remains essential in its
+enlarged piece. If that piece were Seifert, lift the fibration
+and cut first along the seam torus, then along the other omitted
+lifted cuts. At each step the torus injects, ruling out a cover
+by $S^2\times\RR$. An essential torus can be made vertical or
+horizontal by \cite[Proposition~2.16]{BMP}. Horizontality would
+give nonzero algebraic intersection with a regular fiber, contrary
+to separation. A boundary-parallel torus can be made vertical in
+a collar. Pulling back the fibration at each step relative to
+the boundary therefore gives fibrations on $W$ and $Q$ agreeing
+at the seam, impossible by construction. Retaining the seam and
+dropping old cuts would contradict old minimality. The marker is
+thus a terminal ball in the intrinsic minimal splitting.
+
+\topic{How many readings?}
+Fix a representative of this splitting and count its $q$ terminal
+balls of either marker type, forgetting the boundary marking and
+string orientations but preserving ambient orientation. Shrink
+in collars to make them disjoint, even on opposite sides of one
+pillow. By \III~\cite[\S6.1]{III} simultaneous bracket expansion
+gives $V_J\in\mm^q$, hence $g^q\mid V_J\bmod p$. This includes
+the required zero since $q\ge1$. The reduction is nonzero at
+one, and $g(0)\ne0$, so its Laurent span is at least $qe$.
+
+For any connected $n$-crossing knot diagram let $s_A,s_B$ count
+the extreme state circles. Capping the saddle cobordism between
+these states gives a connected closed surface, so
+$s_A+s_B-n\le2$. Changing one smoothing alters the circle count
+by at most one. Hence the bracket degrees lie between
+$-n-2(s_B-1)$ and $n+2(s_A-1)$. Writhe shifts the degrees and
+$t=A^{-4}$, giving Jones span at most $n$. Reduction cannot
+increase span, whence $qe\le c(J)$.
+
+For each valid choice of inserted ball, the boundary homology
+kernel recovers the cap meridian. As in \I~\cite[\S6.4]{I},
+a comparison of two such choices at the same piece lifts on the
+boundary, up to isotopy, to an affine map with half-lattice
+translation and linear part
+$\left(\begin{smallmatrix}\epsilon&0\\h&\epsilon\end{smallmatrix}\right)$
+in longitude and meridian coordinates, $\epsilon=\pm1$.
+It extends over the cap solid torus by
+$(z,w)\mapsto(\delta z^\epsilon,\delta' z^h w_\epsilon)$,
+where $\delta,\delta'=\pm1$, $w_1=w$ and $w_{-1}=\bar w$.
+This commutes with conjugation and preserves the core, which
+projects to the connector $a$. Absorb the isotopy in a collar.
+The unchanged strings fix the orientation of the restored knot.
+Thus each piece recovers one oriented sum with its undirected
+arc, giving at most two words by the visit calculation. The bound
+$2q\le2c(J)/e$ follows without fixing the input cost.
+\end{proof}

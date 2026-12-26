@@ -1,0 +1,520 @@
+\section{Frames in a diagram}\label{sec:frame}
+
+Suppose a minimum diagram represents $P\#Q$ with $P$ prime.
+Can we use $P$ in an ordered row without first finding separate
+diagrams of $P$ and $Q$? Suppose we can open a site on $P$ in the
+given diagram, leaving $Q$ attached away from the site. We can draw the row with
+$Q$ in place. If we know $Q$, we can cancel it by prime decomposition
+when reading the row. We need no estimate for the cost of removing
+$Q$ from the picture.
+
+We shall arrange such sites by changing the knot at a controlled
+number of places. The changes take place around the boundaries of
+small patches of the diagram. Their first purpose is to confine the
+spheres along which we shall cut. Their second is to make the prime
+summands of large crossing number accessible in the drawing.
+
+\subsection{Splitting a knot with tethers}
+
+For a disjoint system of splitting spheres the dual graph is a tree.
+Induction on the cuts gives one capped knot at each vertex, and their oriented
+sum is the original knot. Give a capped part weight equal to its
+number of tethers plus the number of prime summands of its knot,
+with multiplicity. This weight is additive. Require every part to
+have positive weight. Then each sphere used alone also gives two
+positive parts, and the initial weight bounds the number of parts.
+
+A further positive split, if available on a capped part, can
+always be lifted to a new sphere in the original system. In each
+capping ball choose an interior point of its string off the proposed
+sphere. Shrink the ball to a small string ball about this point by
+an ambient isotopy preserving the knot setwise. Use the trivial
+ball pair and a short outer collar free of feet, disjoint for the
+different balls. Pull the proposed sphere back by the final map.
+It now misses all the original caps and gives the same split.
+Thus maximality under adjoining spheres suffices.
+
+\subsection{Four rows around a patch}
+
+Take a minimum diagram of $K$ with $n=c(K)\le N$ crossings and fix
+a large integer $L$. First cut visibly along circles meeting the
+diagram twice and separating nonempty crossing sets, until no such
+circle remains. Closing in the plane gives diagrams of total cost $n$.
+Set aside those with at most $L$ crossings. Each remaining shadow
+is a connected four-valent plane multigraph of edge connectivity
+at least four. Indeed every edge cut is even. A two-edge cut would
+be a bond, giving a further visible circle by plane duality.
+
+Divide these shadows into connected patches of at most $L$ vertices.
+On each component of order $s>L$ apply the planar separator theorem
+to the underlying simple graph \cite{LT}. Isolate the $O(\sqrt s)$
+separator vertices, removing at most four edges per vertex, and
+continue on components of order at most $2s/3$. Charging
+$O(1/\sqrt s)$ to each of the $s$ vertices costs $O(1/\sqrt L)$
+per vertex over its whole chain, by geometric summation as in
+\V~\cite[\S5]{V}. Restore all edges internal to a final patch.
+The total number $b$ of edges between patches is $O(n/\sqrt L)$.
+
+Take disjoint small regular neighborhoods of the patches on the
+projection sphere. Each removed edge has just an end stub in each
+of its two neighborhoods. Fill empty complementary disks with no
+incident stubs. Each remaining boundary circle meets an even number
+$d\ge4$ of strands. Indeed each incident edge runs to another
+patch and crosses this circle only once, so the circle gives a
+nonempty edge cut. Connectivity excludes a side with vertices but
+no stubs. The sum of the $d$'s is $2b$, and at most $4L$ stubs
+belong to any one patch.
+
+In a flat collar of such a circle draw the strands as columns in
+cyclic order, away from crossings and changes of height. Number
+four rows from the patch outwards. In rows 1 and 3 join the pairs
+$(1,2),(3,4),\ldots,(d-1,d)$ by short tethers. In rows 2 and 4
+join $(2,3),(4,5),\ldots,(d,1)$, cyclically. These $2d$ tethers form a
+\emph{frame}, with disjoint planar site disks. Two consecutive rows
+and the intervening column intervals form a single planar cycle
+going once around the collar. Follow the cycle $\mathcal C$ of rows 2 and 3
+in Figure~\ref{fig:frame}. It separates rows 1 and 4.
+
+% FRAMEFIGURE
+
+\begin{lemma}\label{lem:frames}
+In the framed diagrams there is a positive system of splitting
+spheres with indecomposable capped parts. Each sphere lies strictly
+inside a patch region bounded by spheres through the cycles $\mathcal C$.
+At fixed $L$ the patch regions with their chosen systems have
+finitely many marked models. Parts containing no central cycle have only
+finitely many possible knot types. Each part containing a central cycle
+has at least four tethers.
+\end{lemma}
+
+\begin{proof}
+If a splitting sphere separates two tethers of row 2, it must cut both the
+cycle of rows 1 and 2 and that of rows 2 and 3 at least twice.
+Their shared tethers and feet are forbidden, so the intervals
+available for the two cuts are disjoint. This would require four
+hits on the knot. Row 3 is protected in the same way. Separating
+the two intact rows would cost $d$ hits. Thus both rows lie on one
+side. Any hit on $\mathcal C$ would force both hits into one column interval,
+since its two ends lie on that side. The arc cut off on the other
+side has no feet and belongs to the planar unknot $\mathcal C$. It is trivial
+by prime decomposition of the unknot. This would give weight zero
+on that side, impossible even for a sphere of a larger positive
+system. All such spheres therefore miss every central cycle.
+
+\topic{Separating the regions.}
+Extend each $\mathcal C$ vertically through the height collar of the projection
+sphere. Cap above and below by disjoint systems of disks in the two
+outside balls, pushing nested disks to different depths. The resulting
+interface spheres meet the marked graph precisely along the cycles.
+They divide $S^3$ into regions corresponding to the patches and the
+complementary regions of the plane picture.
+
+We can move a positive system off all interfaces. Its transverse
+intersections are circles in the open disks on either side of the
+cycles. Choose an innermost circle on one such disk, bounding a
+disk $E$ there. Each disk on the splitting sphere cut out by this
+circle meets the knot evenly, by closing with $E$. One of them,
+$E'$, misses the entire marked graph. Since that graph is connected,
+$E\cup E'$ bounds a ball away from it. The rest of the splitting
+sphere and all other splitting spheres lie outside the ball, since
+each meets the graph and misses the interior of $E$. Push $E'$
+across the ball to just past $E$, decreasing the total intersection
+count. This also clears a new sphere while keeping previously
+localized splitting spheres fixed.
+
+\topic{Between patches.}
+In a complementary region contract the far side of each boundary
+cycle to a vertex in the projection. These far sides partition the
+original crossing vertices into nonempty sets. The edges of the
+new graph are the crossingless segments between boundary cycles,
+possibly passing feet of row 4. Every cut of this graph lifts to
+a cut of the same size, since edges between patches have only their
+end stubs in the neighborhoods. Thus the graph is connected with
+edge connectivity at least four.
+
+A sphere in this region separating boundary cycles would have to
+cut at least four segments. If all cycles lie on one side, the two
+hits are on one segment by parity. No row-4 tether lies on the
+other side, since each joins two different segments. The segment
+lies on a simple cycle of the contracted graph since it is no
+bridge. This includes a cycle of two parallel edges. At each
+visited vertex join the two ends by an arc of its central cycle. The resulting
+closed curve has simple crossingless projection. Again the sphere
+cuts off a trivial arc of weight zero.
+
+\topic{Inside patches.}
+There are finitely many planar models for a patch up to its cycles,
+including orientations, crossing data, labeled boundaries, orders
+of stubs and the prescribed collars. Indeed we can include the
+subdivided boundary circles in the plane graph and list the cyclic
+orders at its vertices, using the bounds $L$ and $4L$. Above the
+height collar, cutting a ball along proper disjoint disks gives
+balls. The ball over each region is bounded by the planar region
+and one disk per boundary circle. The same holds below. Thus planar
+identifications extend across the disks and over the balls, giving
+the three-dimensional models.
+
+In each realized patch model choose once a disjoint system of
+splitting spheres strictly inside, of maximum size subject to the
+following test. Each resulting region must meet an original
+boundary, contain a tether, or give a nontrivial knot upon capping
+its splitting boundaries. We need the last test only away from the
+original boundaries, where the region gives a whole capped part.
+Contact with an original boundary supplies the tethers of its
+entire cycle. Thus the test ensures positive parts in any
+realization. The weight bound in one realization
+bounds the possible sizes, and the empty system is allowed.
+
+Unite these chosen systems. Each part is positive. A further
+positive split would lift off the caps and could be moved off the
+interfaces. It cannot lie between patches. Inside a patch it would
+enlarge the chosen system while passing the local test, since any
+region away from the original boundaries is a whole part. This
+proves indecomposability. A part crossing an interface contains
+its cycle, which contributes $d\ge4$ tethers. Every other part
+lies in one of the finitely many patch models.
+\end{proof}
+
+\subsection{Replacing sites and drawing selected cuts}
+
+Fix an eligible $\mm$, using the empty list of tests in the
+unrestricted case, and put $e=\deg g$. We may choose such an ideal
+by taking $\alpha$ primitive in a field of order $2^s$ with
+$2^s-1>\max(D,6)$. To \emph{convert} a part containing a central
+cycle, replace all its sites by the markers of Section~\ref{sec:tools},
+with slopes chosen there. We may skip any collection of whole parts.
+Parts without central cycles and the small visible diagrams set
+aside earlier stay unchanged.
+
+Each converted part satisfies the two sphere tests by
+indecomposability and has at least four sites. Its common exterior
+cover is fixed before choosing slopes, since the underlying
+three-sphere with balls removed is simply connected and the
+strand meridians normally generate the complement group. Thus
+each conversion gives a nontrivial prime with terminal marker
+balls and injective lifted seam tori, even if the old capped
+knot was trivial or composite. The site balls can be made thin
+enough to miss the chosen splitting systems, as detailed below.
+Cutting and capping therefore commute with replacement.
+
+Write $K'$ for the oriented sum after conversion. Drawing the
+replacements in the original visible diagrams gives, for $k$
+individual site replacements,
+\begin{equation}\label{eq:framecost}
+ k\le4b\le c_0 N/\sqrt L,\qquad
+ c(K')\le n+Ck\le N(1+D_0/\sqrt L),
+\end{equation}
+with $c_0,D_0$ independent of $L,N$. We have $\det K'=\det K$
+and $K'\in\AAc$ if $K\in\AAc$. The evaluations are required on
+the product, so its individual factors need not pass the list.
+
+\topic{Recovering the input.}
+For each $K'$ fix an indexing of its prime occurrences and count
+the $q$ terminal balls of either marker type across these primes.
+A valid subset of inserted balls determines the old capped knots
+in the affected factors by the simultaneous kernel extensions of
+Section~\ref{sec:tools}. Together with the unaffected factors
+they give $K$, even if some restorations are trivial. Indexing equal
+copies once suffices, since every input can be represented by some
+subset in this indexing. Multiplying the bracket divisibilities
+over the prime factors gives
+\[
+ q\le\val(K'),\qquad
+ qe\le\sspan(V_{K'}\bmod p)\le c(K').
+\]
+Here $g(0)\ne0$ and the reduction is nonzero at $t=1$.
+In particular $q\le aN$ for a fixed $a$. For large $L$ the
+number of possible inputs through $N$ per image is at most
+\begin{equation}\label{eq:frameloss}
+ \sum_{0\le j\le c_0N/\sqrt L}\binom{\lceil aN\rceil}{j}
+ \le \exp\{\beta(L)N+o_L(N)\},\qquad
+ \beta(L)=O\big((1+\log L)/\sqrt L\big).
+\end{equation}
+Indeed the coefficients increase through this range and
+$\binom{h}{j}\le(\exp(1)h/j)^j$ for $j>0$. The little-oh is
+for $N\to\infty$ with $L$ fixed.
+
+\begin{lemma}\label{lem:redraw}
+Select any $u$ spheres from the systems of Lemma~\ref{lem:frames}.
+Cut the knots represented by the modified visible diagrams along
+just these spheres and cap. The resulting blocks have diagrams displaying the marker
+boxes, of total cost at most
+\begin{equation}\label{eq:redraw}
+                         n+Ck+C_Lu .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+In each fixed patch model first take a parallel copy of each
+interface a little towards the patch, disjoint from the full
+chosen sphere system by compactness. Near the projection use a
+vertical collar over a smoothed inward offset of the zigzag
+$\mathcal C$. The inward continuations of the columns leave at
+row 2, the outward ones at row 3. Thus the offset crosses each
+column once between rows 1 and 2 and misses all tethers.
+Now take the site balls thin enough to miss both the copies
+and the splitting spheres. Any row-1 boxes lie in the truncated
+patch, and the three other rows stay outside it.
+
+Redraw only patches containing a selected sphere. There are
+finitely many truncated models at fixed $L$, even including the
+selected subcollection and, at each interior site, the choice
+of either marker or no replacement. Cutting and capping gives
+three-spheres with balls removed. Regard the marker balls as
+additional holes. Each boundary has a specified equator, upper
+and lower disks and ordered strand ends. After aligning the labels,
+maps respecting these data agree up to isotopy relative to the
+ends. Isotope first on each equatorial interval, then on each
+disk relative to the equator. Thus the exterior of the patch
+cannot impose unbounded twisting at the joins.
+
+Here is a relative projection for each fixed piece. In the
+suspension model of $S^3$ put the missing balls about distinct
+points of the equatorial sphere as small round balls. Correct
+the boundary parametrizations in collars using isotopy of
+orientation-preserving sphere maps, moving the strands with them.
+Extend the ends by equatorial
+radii to the centers. Keeping these radii fixed, move the exterior
+strands off the suspension points and the vertical fibers of the
+centers by general position. Their projections now have positive
+distance from the centers by compactness. Shrink each ball
+concentrically, exposing only a product collar of radial strands.
+For sufficiently small radii no other strands project into the
+new disks. Project generically relative to the short radial ends
+and fill the marker holes with the prescribed box diagrams.
+
+In each capped three-sphere the remaining interface copies are
+disjoint separating spheres, with a tree as dual graph. Hence
+gluing the punctured diagram spheres along matching equators
+gives a sphere, with the intended boundary identifications and
+no crossings at the joins. The unselected splitting spheres are
+carried along in space and need no planar display. All unchanged
+regions keep their old drawings. At most $u$ patches change,
+each at bounded additional cost by finiteness of the models.
+\end{proof}
+
+\subsection{Putting the large summands in order}
+
+Convert every part containing a central cycle. Call a prime occurrence
+in $K'$ \emph{large} if its crossing number exceeds $H$, and
+\emph{small} otherwise. For $H$ sufficiently large in terms of $L$,
+every large occurrence is a converted part. Indeed the other parts,
+including the small visible diagrams, have only finitely many possible
+prime constituents.
+
+\begin{proposition}\label{prop:prepare}
+Let $K\in\AAc$ and $c(K)\le N$. For fixed $L$ and $H$ as above,
+write $t$ for the number of large occurrences in $K'$ and $R$
+for the sum of the small ones, possibly the unknot. We can
+draw $t$ blocks, each with one large prime accessible at a site,
+and separate diagrams containing only small factors, at total cost at most
+$N(1+D_0/\sqrt L+D_L/H)$. Choose any order of the blocks.
+We may include fixed extra prime letters in prescribed positions,
+each in $\AAc$ with a directed nonperipheral tether at a planar
+site. If the resulting length is at least three, one end
+marker gives a drawing of $B=J\#R\in\AAc$, with $J$ the marked
+prime row on the large primes and extra letters. Its crossing
+count $n'$ satisfies
+\begin{equation}\label{eq:prepare}
+ n'\le N(1+D_0/\sqrt L+D_L/H)+C_*,
+ \qquad k\le c_0 N/\sqrt L .
+\end{equation}
+Here $C_*$ pays for the fixed extra diagrams and one end marker,
+and $k$ counts only the initial site replacements. Given $B$ and
+the multiset for $R$, at most $2c(B)/e$ readings suffice to recover
+the ordered large prime types. The blocks from several inputs can
+also be joined in one row, paying their combined cost and $C_*$
+once.
+\end{proposition}
+
+\begin{proof}
+For a connected sum of primes $P_i$ we use Lackenby's inequality
+\cite[Theorem~1.1]{Lack}
+\begin{equation}\label{eq:lackframe}
+                     \sum_i c(P_i)\le152\,c(\#_iP_i).
+\end{equation}
+Thus $t\le152c(K')/H=O(N/H)$. In a tree of parts containing
+$t_i>0$ large vertices, separate them by $t_i-1$ cuts. Cut the
+edge at a leaf of their minimal spanning subtree, detaching just
+one large vertex with its side branches, and repeat. Trees with
+no such vertices need no cuts. Equations~\eqref{eq:framecost}
+and~\eqref{eq:redraw} give the joint cost claimed, with $D_L$
+independent of $H,N$.
+
+\topic{A site on the large prime.}
+In each large block choose adjacent ends just inside a displayed
+marker of its distinguished prime $P$. Join them by a short directed
+tether in the end collar. This gives a planar site with its whole
+ball inside the marker. On capping off the other summands the
+tether is nonperipheral in $P$. To see this, push it to the
+four-point seam and base the two meridians along it. They are
+distinct already in the abelianization of the seam orbifold group,
+\[
+                 (\ZZ/2)^4/\langle(1,1,1,1)\rangle ,
+\]
+where they are different basis vectors modulo the relation.
+The seam orbifold group injects into the order-two knot orbifold
+group. Indeed a kernel loop
+has trivial covering character and lifts to a kernel loop on
+the injected torus. A peripheral path would transport one meridian
+to the other along the boundary torus and hence identify them,
+even after imposing order two. This contradicts their distinction.
+
+In the tree of the block the unselected spheres incident to $P$
+cut off disjoint branch balls containing all other summands.
+They miss the site ball and therefore lie inside the complementary
+box after the site is opened. They survive all box joins and the
+end replacement. Capping them off commutes with these operations.
+We can thus choose the end marker on the capped row and use it in
+the actual drawing, leaving every branch in place. Join the separate
+diagrams of small factors by ordinary connected sum. This gives exactly
+$J\#R$, and proves the cost assertion also for multiple inputs.
+
+\topic{Reading the capped row.}
+We detail why the proof of \IV~\cite[\S2]{IV} applies to these
+capped boxes although its letters were defined using minimum
+diagrams. Each box closes by two caps to a nontrivial prime with
+a directed nonperipheral connector. Its interior tangle admits a
+diagram with these markings by the relative projection above.
+Both strings run across the box, since two returning strings would
+close to two components. If needed turn a box through $\pi$ about
+its horizontal axis, reversing vertical order and height together.
+This preserves ambient orientation and permits oriented joins
+without crossings. Cutting again and capping recovers the connector
+up to isotopy in the disk between the caps.
+
+For the cover calculation, a local knotted string in a capped
+prime's open box would leave the connector in a trivial one-string
+complement by primeness, making it peripheral. Hence the box cover
+is irreducible as in \IV~\cite[\S2.2]{IV}. If it is a solid torus,
+the distance from its meridian to the cap filling slope equals
+the odd determinant of the prime. Distance one would give the
+three-sphere as double branched cover, forcing the unknot. Thus
+the distance is at least three. For $\ell\ge3$ boxes the wiring
+cover is the product of a circle with a disk with $\ell$ holes.
+The cap slope is its fiber. Each solid torus attachment therefore
+adds at most $1/3$ to the base orbifold Euler characteristic,
+leaving it at most $1-2\ell/3<0$. The remaining boundary groups inject.
+Gluing the other boxes gives the irreducible open row cover with
+incompressible boundary required for the end marker. The slope
+choice of \IV~\cite[\S2.3]{IV} now gives the prime $J$ and a
+terminal end ball.
+
+Restoring a valid end ball recovers the oriented sum and an
+undirected connector. In the tree dual to the lifts of the child
+tori of its composing piece, the connector enters and leaves each
+child by distinct boundary planes, since otherwise its segment
+could be homotoped into that plane in the simply connected lifted
+child, contradicting nonperipherality. Successive
+visits use different child tori. Thus its lifted walk has no
+backtracking. The geodesic between its endpoint vertices reads
+the visits in order, with the positive meridional fiber fixing the
+orientations as in \IV~\cite[\S2.1]{IV}. Repeated types create no
+extra permutations. There are at most two readings per terminal
+marker ball. Cancel the known multiset of $R$ by prime decomposition
+to obtain $J$, even if $J$ itself occurs in $R$. For its $q(J)$
+terminal balls of the two types we have
+\[
+  q(J)e\le\sspan(V_J\bmod p)
+         \le\sspan(V_B\bmod p)\le c(B).
+\]
+Delete the prescribed extra positions in each reading. This gives
+the claimed bound without removing any summand from the drawing.
+
+Finally, determinants multiply and the evaluations away from complex
+$-1$ are preserved on the product. In the tested population each
+prime factor has determinant one by positivity and multiplicativity,
+so the value at $-1$ is also one. This proves membership in $\AAc$.
+\end{proof}
+
+\subsection{Two growth rates}
+
+\begin{proof}[Proof of Theorem~\ref{thm:rates}]
+Put $\Lambda=\limsup_N A_N^{1/N}$. It is at least
+$\lambda_{\rm p}>1$ by \IV~\cite[Theorem~1]{IV} and finite by
+the exponential bound for plane diagrams. Indeed a contour of a
+rooted spanning tree of an $n$-crossing shadow records the tree by
+up and down steps, interspersed with the ends of the other edges.
+These ends pair without crossings in the complementary disk, so
+parentheses record the pairing. This uses $O(n)$ bits even after
+adding the crossing data and orientation.
+
+Take a subsequence realizing this upper
+rate. Fix $L$ large and take $H=\lfloor\sqrt{\log N}\rfloor$,
+eventually large enough for Proposition~\ref{prop:prepare}.
+Keep distinct images $K'$ of the inputs through $N$. There are
+at most $\exp(O(H))$ possible small prime types, each of multiplicity
+$O(N)$ by~\eqref{eq:lackframe}. Hence the logarithm of the number
+of small multisets is at most $\exp(O(H))O(\log N)=o(N)$.
+The large count $t$ has only $O(N)$ possible values. Keep a most
+frequent choice of the multiset and $t$ together. By~\eqref{eq:frameloss}
+the number $M$ of retained images satisfies
+\[
+                  \log M\ge\log A_N-\beta(L)N-o_L(N).
+\]
+For sufficiently large fixed $L$ this grows at least linearly
+along the subsequence. In particular $t>0$, since fixing the
+small multiset alone would specify the knot if $t=0$. Order the
+large occurrences once per image. Even their unordered multisets
+distinguish the images.
+
+Keep $N$ fixed and put
+$b_N=\lceil N(1+D_0/\sqrt L+D_L/H)\rceil$.
+For a word of $m$ images use one row of $mt\ge3$ boxes, with no
+extra letters. The residual multiset is known, namely $m$ copies
+of the fixed one. Each reading breaks into consecutive groups of
+$t$, recovering the word. Proposition~\ref{prop:prepare} gives
+\[
+                    A_{mb_N+C}\ge \frac{e M^m}{2(mb_N+C)} .
+\]
+For $m=\lfloor(X-C)/b_N\rfloor$ monotonicity of the cumulative
+count gives $\liminf_X X^{-1}\log A_X\ge b_N^{-1}\log M$.
+Let $N$ tend to infinity along the subsequence at fixed $L$.
+The lower bound becomes at least
+$(\log\Lambda-\beta(L))/(1+D_0/\sqrt L)$. Letting $L$ tend to
+infinity proves the first limit.
+
+\topic{Few summands.}
+For inputs with at most $r$ prime summands, skip conversion of
+every part whose underlying knot is trivial. At most $r$ parts
+have nontrivial underlying knots before conversion, including
+the small visible pieces, by additivity of prime multiplicity.
+Separate all these vertices in their trees with at most $r$ cuts.
+All other parts attached to them are now trivial as knots.
+Thus~\eqref{eq:redraw} gives individual drawings of each converted
+prime. Each remaining nontrivial block represents one of finitely
+many knots at fixed $L$. Draw its prime factors separately at
+minimum cost, paying at most a further bounded amount per block
+by finiteness. The new sum $K'$ has between one and $r$ prime
+occurrences and their total minimum cost is at most
+\[
+                    N(1+D_0/\sqrt L)+D'_Lr .
+\]
+
+Take $r=\lfloor\delta N\rfloor$. Keep distinct images as
+in~\eqref{eq:frameloss} and fix their positive prime count at a
+further factor loss of at most $r$. Order each list of primes.
+We can now use minimum diagrams of \emph{all} these letters as
+in \IV. For $m\ge3$ a word of $m$ lists yields a single prime in $\AAc$ at
+cost at most $m$ times the displayed bound plus $C$. As before,
+the number of readings is linear in this cost. Letting $m$ grow
+at fixed $N$, the logarithm of the number of retained lists is
+at most the displayed bound times $\log\lambda_{\rm p}$. Hence
+\[
+ \limsup_{N\to\infty}\frac1N\log A_N^{\le\lfloor\delta N\rfloor}
+ \le \beta(L)+(1+D_0/\sqrt L+D'_L\delta)\log\lambda_{\rm p}.
+\]
+Take $\delta\downarrow0$ first, then $L\to\infty$. Primes give
+the matching lower bound. The same squeeze applies to every
+$1\le r_N=o(N)$ by inclusion.
+
+If $\Lambda>\lambda_{\rm p}$, choose $\delta>0$ so that the
+upper rate for at most $\lfloor\delta N\rfloor$ summands is
+strictly below $\Lambda$. These knots form an exponentially small
+fraction by the first limit. Among the others fewer than
+$\delta N/2$ summands can have crossing number above $304/\delta$
+by~\eqref{eq:lackframe}. Thus at least $\delta N/2$ summands
+belong to a fixed finite set. Some member therefore
+occurs at least $\epsilon N$ times for a fixed $\epsilon>0$,
+with the member allowed to depend on the knot.
+\end{proof}

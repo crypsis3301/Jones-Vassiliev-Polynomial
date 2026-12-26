@@ -1,0 +1,922 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[top=25mm,bottom=24mm,left=31mm,right=31mm,headheight=15pt,headsep=9mm,footskip=12mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,amssymb,mathpazo,microtype,fancyhdr,titlesec,booktabs,xcolor,tikz}
+\usepackage[colorlinks=true]{hyperref}
+\definecolor{ink}{HTML}{152E41}
+\definecolor{sea}{HTML}{00665B}
+\definecolor{mist}{HTML}{E5F2ED}
+\definecolor{slate}{HTML}{486276}
+\definecolor{rust}{HTML}{AA4B2D}
+\hypersetup{linkcolor=sea,urlcolor=sea,citecolor=sea,pdftitle={Zeros of the colored Jones polynomial},pdfsubject={A linear lower bound away from the unit circle}}
+\newcommand{\tagline}[1]{\textsf{\footnotesize\bfseries\color{sea}#1}}
+\newcommand{\lead}[1]{\par\medskip\noindent\textbf{\color{sea}#1}\enspace}
+\newcommand{\panel}[1]{\par\smallskip\noindent\begingroup\setlength{\fboxsep}{9pt}\colorbox{mist}{\parbox{\dimexpr\linewidth-18pt\relax}{#1}}\endgroup\par\smallskip}
+\newcommand{\UU}{\mathcal U}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\repo}[2]{\href{https://github.com/crypsis3301/Jones-Vassiliev-Polynomial/blob/9886e08473f894aaa4a4941c458e15037a510631/#1}{#2}}
+\newtheoremstyle{main}{7pt}{6pt}{\itshape}{}{\color{sea}\bfseries}{.}{.5em}{}
+\theoremstyle{main}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\titleformat{\section}{\Large\bfseries\color{ink}}{\color{sea}\thesection}{.6em}{}
+\titlespacing*{\section}{0pt}{0pt}{10pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\tagline{JONES POLYNOMIALS}}\fancyhead[R]{\small\sffamily\color{slate}Zeros in high colors}
+\fancyfoot[L]{\footnotesize\sffamily\color{slate}Research draft\quad/\quad Note 14A}
+\fancyfoot[R]{\bfseries\color{sea}\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\setlength{\parindent}{1.2em}
+\setlength{\emergencystretch}{1.5em}
+\setlength{\abovedisplayskip}{10pt}
+\setlength{\belowdisplayskip}{10pt}
+\linespread{1.42}
+\setlength{\parskip}{3pt}
+\raggedbottom
+\begin{document}\color{ink}
+\newcommand{\np}{\newpage\section}
+\newcommand{\arx}[2]{\href{https://arxiv.org/pdf/#1}{#2}}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Det}{\operatorname{det}}
+\newcommand{\lk}{\operatorname{lk}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\C}{\mathbb C}
+\newcommand{\gl}{\arx{math/0508100}{Garoufalidis and L\^e}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\wt}{\mathcal W}
+\noindent\tagline{RESEARCH NOTE \quad 14A \quad / \quad KNOT DETECTION}
+\vspace{7mm}
+
+\noindent{\huge\bfseries Zeros of the colored Jones polynomial\par}
+\smallskip
+\noindent{\Large\color{sea}A linear lower bound away from the unit circle\par}
+\bigskip
+
+\noindent Consider the reduced, zero-framed Jones polynomials $J_n(q)$ of
+a knot $K\subset S^3$, indexed by dimension. Thus $J_1=1$,
+$J_2=V_K$ and $J_n(U)=1$ for the unknot. Already in color $n$ one
+knows the values at an entire grid of points,
+\[
+               J_n(\zeta)=1\qquad(\zeta^{n+1}=1).
+\]
+A polynomial could take all these values by being constant.
+What must its zeros do if the sequence is nonconstant?
+
+\panel{\textbf{Theorem A.} Either $J_n=1$ for every $n$, or there
+are $c>0$ and $n_0$, depending on $K$, such that for \emph{every}
+$n\ge n_0$ at least $cn$ zeros $\alpha$ of $J_n$ satisfy
+\[
+                    \big|\log|\alpha|\big|\ \ge\ c/n.
+\]
+Count all nonzero roots with their multiplicities. In the second case
+the multiplicative Mahler measures satisfy $\liminf_n M(J_n)>1$.}
+
+\medskip
+The key is to average the logarithms of the grid values with extra
+weight near $1$. Each root on the circle contributes at most
+$-1$ plus an error. The error grows near $1$, precisely where a second calculation,
+using the Taylor coefficient of order two, controls the sum of the errors.
+
+We also prove a restriction on extracting connected summands by
+twists of arbitrarily large order. Its proof uses a weighted count of
+zeros that is additive under connected sum. Neither theorem assumes
+that the ordinary or colored Jones polynomials detect the unknot.
+
+\np{What can happen to the degree?}
+Write $d_n=\spn J_n$ for top exponent minus bottom exponent, and
+$X_j=q^j+q^{-j}$. We call the expansion \emph{finite} if some
+$F\in\ZZ[q^{\pm1}][T]$ satisfies $J_n=F(q,X_n)$ for every $n$.
+The reason for this language is Habiro's integral expansion
+\begin{equation}\label{hab}
+ J_n=\sum_{k=0}^{n-1}H_k(q)\prod_{j=1}^k(X_n-X_j),
+ \qquad H_k\in\ZZ[q^{\pm1}],\quad H_0=1 .
+\end{equation}
+The monic products in $T$ form a basis. Evaluation at the consecutive
+nodes determines the coefficients successively, so finiteness is
+exactly termination. The factor $X_n-X_1$ gives the grid on page one.
+It also gives $J_n(1)=1$ and $J'_n(1)=0$.
+
+\begin{theorem}\label{growth}
+In the finite case $\Delta_K=1$ and $F(1,T)=1$. If $a=\deg_T F>0$,
+then $d_n=2an+O(1)$ and the coefficient one-norm is bounded.
+If $a=0$, every $J_n=1$.
+
+Otherwise $d_n\asymp_K n^2$. More precisely, take any eventual
+quasipolynomial period $b$ for the spans. Sort the coefficients of
+$n^2$ on the $b$ classes as $s_1\le\cdots\le s_b$. Then
+\[
+                         s_i\ge i/b\qquad(1\le i\le b).
+\]
+\end{theorem}
+We will use three inputs from \gl, \emph{Asymptotics of the colored
+Jones function of a knot}. Section 3.2 gives \eqref{hab}. Theorem 4.2
+bounds the exponent magnitudes of $H_k$ by $O_K(k^2)$ and its
+one-norm by $C_K^k$. Thus the exponents of $J_n$ are $O_K(n^2)$ in
+magnitude and $\log\|J_n\|_1=O_K(n)$, since each factor costs at most
+four. Theorem 1.3 gives, uniformly on a small closed disk at zero,
+\begin{equation}\label{mmr}
+             J_n(e^{z/n})\ \longrightarrow\ 1/\Delta_K(e^z),
+\end{equation}
+where the Alexander polynomial is symmetric with $\Delta_K(1)=1$.
+
+\np{Using a sparse set of colors}
+Suppose a set of colors has lower natural density $\rho>0$ and
+$\limsup d_n/n^2<\rho$ along that set. We prove finiteness.
+It is the span that is small, so first interpolate
+$L_n(q)=J_n(q)J_n(q^{-1})$. Its extreme degrees are exactly $\pm d_n$.
+
+List the colors as $n_0<n_1<\cdots$. For $G=L$ or $J$ the divided
+difference
+\[
+ D_k(G)=\sum_{i=0}^k
+ \frac{G_{n_i}}{\prod_{0\le j\le k,\ j\ne i}(X_{n_i}-X_{n_j})}
+\]
+is an integral Laurent polynomial. Indeed truncate \eqref{hab} at the
+largest node. This gives a common polynomial in $T$ at all the nodes.
+For $L$ multiply by the polynomial with $q$ inverted, keeping $T$
+fixed. Take the remainder modulo the monic product of $T-X_{n_i}$
+over the nodes. Its coefficient of $T^k$ is $D_k(G)$ by interpolation.
+
+The extreme degrees of the $i$th denominator are opposite, with top
+\[
+                         i n_i+\sum_{j=i+1}^k n_j.
+\]
+Since $\liminf i/n_i\ge\rho$, already $i n_i>d_{n_i}$ for all large $i$.
+For the remaining finitely many $i$ the sum tends to infinity with $k$.
+Thus for large $k$ each term of $D_k(L)$ vanishes at both zero and
+infinity. A Laurent polynomial doing so is zero.
+
+In Newton interpolation $D_k$ multiplies the monic product of the
+previous $k$ node factors. Hence one polynomial now gives $L_n$ on
+the whole set. It gives $L_n$ on \emph{all} colors. Indeed each Taylor
+coefficient at $q=e^v$ about $v=0$ is polynomial in $n$ on both sides.
+Only $k\le m/2$ contributes to order $m$ in \eqref{hab}, since each
+factor vanishes to order two or higher. The extra terms for small $n$
+vanish identically. Polynomial identity in $n$ and then uniqueness
+of the Taylor expansion prove the assertion.
+
+\np{Returning to the unsymmetrized polynomial}
+We now have $d_n=O(n)$ everywhere. More is true. The constant
+coefficient of the polynomial expression for $L_n$ after substituting
+$T=X_n$ is bounded independently of $n$, since substitution cannot
+increase the one-norm beyond a fixed sum of binomial bounds. Write
+$J_n=q^{a_n}\sum_{j=0}^{d_n}c_jq^j$. Integrality gives
+\[
+     \sum_j|c_j|\le\sum_j c_j^2=[q^0]L_n=O(1).
+\]
+The two normalizations at $1$ imply
+$a_n=-\sum_j j c_j$. Consequently both extreme exponents of $J_n$
+are $O(n)$ in absolute value. Repeat the divided difference argument
+for $J$ on all positive integers. Its denominators again dominate both
+extremes, so $J_n=F(q,X_n)$ as asserted.
+
+Taking the limit \eqref{mmr} in this identity gives
+\[
+              F(1,t+t^{-1})\,\Delta_K(t)=1
+\]
+first near $t=1$ and then in the Laurent ring. Symmetry and
+normalization force both factors to be one. The extreme $q^{\pm an}$
+terms from the leading $T$ coefficient separate from all lower
+powers for large $n$. This proves the finite case of
+Theorem~\ref{growth}, including the bounded mass by expansion.
+For $a=0$ use $J_1=1$.
+
+\lead{Why the other case is quadratic.}
+By \arx{math/0309214}{Garoufalidis and L\^e, Theorem 1} and
+\arx{1005.4580}{Garoufalidis, Theorem 1.1(a)}, the extreme degrees
+are eventually quadratic quasipolynomials. Apply the degree theorem
+at zero and after inversion to the nonzero unreduced sequence, in a
+common root variable if needed. Subtract the extreme degrees of the
+quantum dimension and rescale exponents to $q$. With a common
+period $b$, the union of the $i$ classes of smallest span coefficients
+has density $i/b$. If $s_i<i/b$, the preceding argument gives
+finiteness. This proves Theorem~\ref{growth}. \hfill$\square$
+
+\np{Two ways to count distance from the circle}
+For a Laurent polynomial $J$ shift its bottom exponent to zero and
+write $a,b$ for the leading and constant coefficients. For each root
+put $h=|\log|\alpha||$. The Mahler measure
+$M(J)=|a|\prod_\alpha\max(1,|\alpha|)$ satisfies
+\[
+ \sum_\alpha h=2\log M(J)-\log|ab|\le 2\log M(J)
+                      \le 2\log\|J\|_1
+\]
+for integral coefficients, by the product of the roots and Jensen's
+formula. Thus the assertion about $M$ follows from the root count.
+For $J_n$ the sum is $O_K(n)$.
+
+\lead{Finite expansion.}
+Suppose $F$ has positive $T$-degree. On a small closed neighborhood
+of $q=1$ we have $|F(q,T)|\ge 1/2$ for every $|T|\le 2e$, since
+$F(1,T)=1$. No zero with $h\le 1/n$ can have argument in a sufficiently
+small fixed arc about zero for large $n$, since $|X_n|\le 2e$ there.
+
+A positive fraction of the roots have arguments in this arc.
+Here is a direct proof. The coefficient mass is uniformly bounded
+and both endpoints have modulus at least one. The root moduli are
+uniformly bounded by Cauchy's root bound. For any fixed $k>0$,
+Newton's identities bound $\sum_\alpha \alpha^k$ independently of
+$n$, using only the first $k$ leading coefficient ratios. Replacing
+each $\alpha$ by $\alpha/|\alpha|$ changes this sum by
+$O_k(\sum h)=O_k(1)$. After division by $d_n\to\infty$ the nonzero
+Fourier coefficients of the angular probability measures therefore
+tend to zero, also for negative $k$ by conjugation. Approximation by
+trigonometric polynomials gives the uniform limiting distribution.
+Since $d_n\asymp n$, this proves Theorem A in the finite case.
+
+For later use this argument applies to any integral $F$ of positive
+$T$-degree with $F(1,T)=1$. No knot is needed.
+
+\np{A moment at one and the grid of exact values}
+The quadratic case requires control closer to $1$. For each root
+$\alpha$ of $J_n$ define
+\[
+ y=\frac{-\alpha}{(1-\alpha)^2},\qquad
+ \beta=\begin{cases}\alpha&|\alpha|\le1,\\ \alpha^{-1}&|\alpha|>1,\end{cases}
+ \qquad u=|1-\beta|,\quad \beta=r e^{i\theta}.
+\]
+Inverting $\alpha$ leaves $y$ unchanged. Factoring at $q=1$ gives
+\begin{equation}\label{sym}
+     L_n(q)=\prod_\alpha \big(1+y(q+q^{-1}-2)\big).
+\end{equation}
+By \eqref{mmr}, applied at $z$ and $-z$, there is a constant
+$\kappa_K>0$ such that
+\begin{equation}\label{mom}
+       u\ge \kappa_K/n,\qquad
+       \sum_\alpha y=2(n^2-1)H_1(1)=O_K(n^2).
+\end{equation}
+Indeed a disk at $z=0$ is free of zeros, so use $z=n\log\beta$
+when $\beta$ is near one. The equality follows by comparing the
+terms of order two at $q=e^v$ in \eqref{hab} and \eqref{sym}.
+The sum is exactly zero if $V_K=1$ by color two, or if $\Delta_K=1$
+by \eqref{mmr} and Cauchy's formula after scaling.
+
+Put $m=n+1$, $t_j=2\pi j/m$ and $x(t)=2-2\cos t$. Taking logarithms
+of absolute values at the grid in \eqref{sym} gives
+\[
+   \sum_\alpha S_m(\alpha)=0,\qquad
+   S_m(\alpha)=\frac1m\sum_{j=1}^{m-1}
+             \frac{\log|1-x(t_j)y|}{1-\cos t_j}.
+\]
+Each logarithm is finite. Why these weights? Dividing the cosine
+difference $1-\cos kt$ by $1-\cos t$ turns it into the square
+modulus of a geometric sum. Its average has an exact formula.
+
+\np{The contribution of one root}
+\begin{lemma}\label{poisson}
+With an absolute constant $C$ one has
+\[
+ S_m(\alpha)\ \le\ -1+\frac{1-r^2}{u^2}+\frac{C}{m u^2}.
+\]
+\end{lemma}
+\begin{proof}
+The numerator in the definition of $S_m$ equals
+\[
+ f_r(t)=\log\frac{|1-r e^{i(\theta+t)}|\,|1-r e^{i(\theta-t)}|}
+                         {|1-r e^{i\theta}|^2}.
+\]
+To use absolutely convergent series put $\rho=\min(r,e^{-1/m})$.
+Then $f_r(t)\le f_\rho(t)+C/(m^2u^2)$. Indeed
+$|1-r e^{iv}|^2/r=x(v)+(1-r)^2/r$. When we decrease $r$ to $\rho$
+the last summand increases by at most $C/m^2$. Only the denominator
+can cost us in an upper bound, and its original scaled value is
+$u^2/r$. The inequality follows from $\log(1+x)\le x$. Since
+$m^{-1}\sum_{j=1}^{m-1}(1-\cos t_j)^{-1}=O(m)$ by the sine bound,
+the cost after averaging is $O(1/(mu^2))$.
+
+For $k\ge1$ write $\ell=k\bmod m$, $0\le\ell<m$. Then
+\[
+ \frac1m\sum_{j=1}^{m-1}\frac{1-\cos kt_j}{1-\cos t_j}
+       =\ell-\ell^2/m.
+\]
+Indeed the grid average of $|\sum_{a=0}^{\ell-1}e^{iat}|^2$
+including zero is $\ell$ by orthogonality. Remove the value $\ell^2$
+at zero. Thus for $z=\rho e^{i\theta}$ the logarithm series gives
+\[
+ \frac1m\sum_{j=1}^{m-1}\frac{f_\rho(t_j)}{1-\cos t_j}
+      =2\Re\sum_{k\ge1} b_k z^k,
+ \qquad b_k=\frac{\ell(m-\ell)}{mk}.
+\]
+We next estimate the cost of replacing $b_k$ by one.
+
+\newpage
+\noindent\tagline{THE CONTRIBUTION OF ONE ROOT \quad / \quad CONTINUED}
+\medskip
+
+Set $b_0=1$. Then $b_k=B(k/m)$, where
+\[
+ B(0)=1,\qquad B(s)=\{s\}(1-\{s\})/s\quad(s>0)
+\]
+and braces denote fractional part. This function is continuous,
+equals $1-s$ on $[0,1]$, and has uniformly bounded first and second
+derivatives between successive integers, up to one-sided limits.
+It follows that $b_k-2b_{k-1}+b_{k-2}$ is $O(m^{-2})$ for $k\ge2$
+except when $m\mid k-1$, where it is $O(m^{-1})$.
+Multiplying the series twice by $1-z$ therefore gives
+\[
+ \left|(1-z)^2\sum_{k\ge0}(b_k-1)z^k\right|
+ \le \frac1m+\frac{C}{m^2(1-\rho)}
+                 +\frac{C}{m}\sum_{j\ge1}\rho^{jm}
+ \le \frac{C'}m .
+\]
+Here the first term comes from $b_1-1$. Since $\rho\le r$ and
+$\rho/r\ge e^{-1/m}$, the identity
+$|1-z|^2=(1-\rho)^2+\rho x(\theta)$ gives $|1-z|\gg u$.
+The geometric series now contributes
+\[
+             2\Re\sum_{k\ge1}z^k=-1+\frac{1-\rho^2}{|1-z|^2}.
+\]
+Finally $1-\rho^2\le1-r^2+2/m$ and $|1-z|^2\ge e^{-1/m}u^2$.
+This proves the stated estimate, including the coefficient one
+in the middle term.
+\end{proof}
+
+\lead{What remains after summing.}
+The middle term vanishes on the circle. The last term can be large
+there because $u$ can be as small as a constant times $1/n$. But
+on the circle $u^{-2}=y$ is positive, and the sum of the complex
+numbers $y$ is known. We use this also for a narrow annulus.
+
+\np{A lower bound using only roots off the circle}
+For $\eta>0$ define an additive weight on polynomials by summing
+over the roots with $h\ge\eta/n$,
+\[
+   \wt_{n,\eta}(J)=\sum_{h\ge\eta/n}\frac{1-r^2}{u^2}.
+\]
+We will also use $\wt_{n,0}$, where roots on the circle contribute
+zero. Suppose the off-circle roots of $J_n$ satisfy $u\ge\kappa/n$.
+We can always use $\kappa_K$ from \eqref{mom}, but it is useful
+to allow a different bound. Choose $0<\eta\le\min(1,\kappa/2)$.
+
+\begin{prop}\label{weight}
+For an absolute $C$ and a constant $C_\eta$ depending only on $\eta$,
+\[
+    d_n\le C_\eta\wt_{n,\eta}(J_n)
+                   +\frac Cn\left|\sum_\alpha y\right|.
+\]
+\end{prop}
+\begin{proof}
+Directly from $y=-\beta/(1-\beta)^2$ we get
+\[
+      1-\Re y/|y|=\frac{(1-r)^2(1+\cos\theta)}{u^2}.
+\]
+For $h<\eta/n$ the right side is at most $1/2$, also when $h=0$.
+Thus $\Re y\ge |y|/2\gg u^{-2}$ on this set. Consequently
+\[
+ \sum_{h<\eta/n}u^{-2}
+     \ll \left|\sum_\alpha y\right|+\sum_{h\ge\eta/n}u^{-2}.
+\]
+Sum Lemma~\ref{poisson} and use $\sum S_m=0$. On the first set
+$1-r^2\le2/n$, and on the second $1-r^2\ge 1-e^{-2\eta/n}
+\gg\eta/n$. The displayed inequality therefore absorbs the errors
+into the two stated terms.
+\end{proof}
+For a Jones unit the second term in this bound vanishes identically.
+The estimate requires no sign condition on the Alexander coefficient.
+
+\np{How close to one are the escaping roots?}
+Suppose now $d_n\asymp n^2$. Fix $\eta$ as in Proposition~\ref{weight}
+using $\kappa_K$. By \eqref{mom} the error is $O_K(n)$, so
+$\wt_{n,\eta}(J_n)\gg_K n^2$. Each contributing root has weight
+\[
+              \frac{1-r^2}{u^2}\le \frac{2}{u}\le 2n/\kappa_K .
+\]
+This proves the required linear count and completes the proof of
+Theorem A. \hfill$\square$
+
+\begin{corollary}\label{local}
+In the quadratic case there exist $a,A>0$ such that at least $an$
+roots for every sufficiently large $n$ satisfy
+\[
+ h\ge a/n,\qquad |1-\alpha|\le
+                   A\sqrt{\log M(J_n)}/n \ \ll_K n^{-1/2}.
+\]
+In particular, on any subsequence with $M(J_n)\le B$, the radius
+can be taken to be $O_{K,B}(1/n)$.
+\end{corollary}
+\begin{proof}
+Set $v=B\sqrt{\log M(J_n)}/n$. The weight of roots with $u>v$ is
+at most
+\[
+             \frac{2}{v^2}\sum h\le 4n^2/B^2 .
+\]
+Choose $B$ so large that at least half the lower bound remains.
+The same per-root estimate yields the count. Since $v=O_K(n^{-1/2})$,
+the inequality $u\le v$ gives $|1-\alpha|\le2v$ for large $n$,
+also for an inverted root.
+\end{proof}
+
+An independent argument at the end of this note gives the radius
+$O_K(1/n)$ whenever $\Delta_K\ne1$, without a Mahler measure
+hypothesis. To use the bound in a construction we first need the
+complementary estimate on the \emph{total} available weight.
+
+\np{An upper bound from the disk}
+\begin{lemma}\label{upper}
+For every fixed knot $K$, $\wt_{n,0}(J_n(K))=O_K(n^2)$.
+\end{lemma}
+\begin{proof}
+Let $Q$ be $J_n$ shifted to bottom degree zero.
+Put $s=e^{-\delta/n}$ for a fixed sufficiently small $\delta>0$.
+By \eqref{mmr}, $|J_n(s)|$ is bounded away from zero for large $n$.
+Shifting costs $O_K(n)$ in the logarithm, by the quadratic degree
+bound. Therefore
+\[
+ \log\max_{|q|=1}|Q(q)|-\log|Q(s)|\le C_K n .
+\]
+Divide $Q$ by the Blaschke factors
+$(q-\alpha)/(1-\bar\alpha q)$ of its interior roots. They have
+modulus one on the boundary. The maximum principle gives
+\[
+ \sum_{|\alpha|<1}\log\left|\frac{1-s\bar\alpha}{s-\alpha}\right|
+                 \le C_K n .
+\]
+Each summand is at least
+\[
+ \frac{(1-s^2)(1-|\alpha|^2)}{2|1-s\bar\alpha|^2}
+          \gg_K \frac{1-|\alpha|^2}{n|1-\alpha|^2}.
+\]
+The first bound uses $-\log(1-x)\ge x$ on the squared modulus ratio.
+The second uses $1-s\asymp1/n$ and
+$|1-s\bar\alpha|\le |1-\alpha|+1-s\ll_K |1-\alpha|$ by \eqref{mom}.
+This handles the interior. Apply the same argument to $q^{d_n}Q(q^{-1})$,
+now using \eqref{mmr} at $+\delta$, to count the exterior roots.
+\end{proof}
+
+Thus for any infinite expansion the full weight has order exactly
+$n^2$. The reason for using this weight in addition to the number of
+zeros is that it has the \emph{same} upper and lower orders. A linear
+lower bound on the count alone would leave room for a number of
+such contributions growing with $n$.
+
+\np{Summands obtained by large twists}
+A full twist on a disk meeting a knot transversely turns all the strands
+together once, with either sign. Say $P$ \emph{occurs from $K$ at order
+$m$} if some finite sequence of disk twists, each count a multiple
+of $m$, takes $K$ to $P\mathbin{\#}Q_m$. The disks, their numbers of
+strands, and the complement $Q_m$ can vary with $m$. This includes
+an actual summand by the empty sequence.
+
+\begin{theorem}\label{occurs}
+Suppose a fixed $P$ occurs from $K$ at unbounded positive orders.
+\begin{enumerate}
+\item For each $n$, every noncyclotomic irreducible factor of $J_n(P)$
+divides $J_n(K)$ with at least the same multiplicity.
+\item If $K$ has finite expansion then so does $P$ and
+$F_P\mid F_K$ in $\ZZ[q^{\pm1}][T]$. In particular from the unknot
+one can obtain this way only knots with every $J_n=1$.
+\item There is a constant $B_K$ such that in any decomposition
+$P=P_1\#\cdots\#P_s$ at most $B_K$ of the factors have infinite
+expansion or $J_3(P_i)\ne1$.
+\end{enumerate}
+\end{theorem}
+
+Here unbounded orders could, for example, consist entirely of primes.
+No divisibility relation among them is needed. The last assertion
+bounds the number of factors present \emph{together} in a fixed product.
+It gives no bound on the number of different products attainable
+separately. This distinction is essential for questions about counting
+exceptional primes.
+
+We prove the assertions in order. First an equality at each suitable
+root of unity gives polynomial divisibility after discarding
+cyclotomic factors. In the second and third assertions we use only
+the resulting inclusion of off-circle zeros with multiplicity.
+
+\np{From disk twists to polynomial factors}
+Fix $n$ and a primitive $m$th root $\zeta$ with $m>n+1$.
+In the Kauffman bracket convention $q=A^{-4}$, take the solid torus
+complementary to the twisting axis. Decorate the zero-framed knot by
+the Chebyshev polynomial $e_{n-1}$, with $e_0=1$, $e_1$ the core and
+$e_{j+1}=e_1 e_j-e_{j-1}$. Smoothing and the monic change of basis
+give an integral Laurent combination of $e_j$. Modulo two homology
+forces $j\equiv w(n-1)\pmod 2$, where $w$ is signed winding.
+
+The meridional twist acts on $e_j$ by $\theta_j=(-1)^j A^{j(j+2)}$
+by \href{https://ems.press/content/serial-article-files/43004\#page=4}
+{Gilmer, Masbaum and van Wamelen, \S2, (1)--(2)}. Correct the
+framing change by $\theta_{n-1}^{-w^2}$, since the linking of the
+knot and its push-off changes by the product of the windings. The
+sign cancels. The exponent $j(j+2)-w^2(n^2-1)$ is divisible by
+four. Indeed even labels give zero and odd labels give three modulo
+four for $j(j+2)$, and $w^2$ is zero or one accordingly when $n$
+is even. For odd $n$ both terms vanish modulo four.
+Thus raising each corrected eigenvalue to the $m$th power gives one
+when $A^{-4}=\zeta$. The unknot dimension in color $n$ is nonzero
+there, so reducing and using connected sum gives
+\[
+              J_n(K;\zeta)=J_n(P;\zeta)J_n(Q_m;\zeta).
+\]
+
+If a noncyclotomic irreducible $g$ has excess multiplicity on the
+right in $J_n(P)$, cancel the power common to $J_n(K)$ and $J_n(P)$.
+After clearing monomials, $g(\zeta)$ divides $b(\zeta)$ in
+$\ZZ[\zeta]$ for a fixed polynomial $b$ coprime to $g$. Here $b$
+comes from $K$. The cancellation is valid since $g(\zeta)\ne0$.
+The next step uses that $g$ and $b$ are fixed while $m$ grows.
+
+\np{Why a fixed factor cannot disappear}
+The nonzero integer $D=\Res(g,b)$ belongs to the ideal $(g,b)$ in
+$\ZZ[q]$. In fact a sharper index argument is available. The ring
+$\ZZ[\zeta]/(g(\zeta))$ has order equal to the absolute field norm
+of $g(\zeta)$, by the determinant of multiplication. Since $b$ maps
+to zero, this ring is an additive quotient of the cokernel of the
+Sylvester map
+\[
+  (u,v)\longmapsto ug+vb,\qquad
+      \deg u<\deg b,\quad \deg v<\deg g .
+\]
+To see surjectivity, it is enough to generate the additive group by
+the powers of $\zeta$ of degree below $\deg g+\deg b$. One has to be
+careful here because $g$ need not be monic.
+
+Write $d=\deg g$, $e=\deg b$. The images of
+$1,\zeta,\ldots,\zeta^{d+e-1}$ generate a subgroup of order dividing
+$|D|$. In the entire quotient, the leading coefficients of $g,b$ need
+not be units. However $g$ is primitive, so for each prime $p$ the
+relation $\bar g$ in the quotient modulo $p$ is a nonzero polynomial
+over $\mathbb F_p$ of degree at most $d$. The same list spans there
+by polynomial division, including when $\bar g$ is a nonzero constant.
+Hence the subgroup is the whole finite group, since a nonzero finite
+abelian quotient would have a nonzero reduction at some prime.
+
+On the other hand write $R(k)=|\Res(g,q^k-1)|$. Factoring over the
+roots of $g$, inverting exterior ones as before, gives
+\[
+        \log R(k)=k\log M(g)+\sum_\beta\log|1-\beta^k|
+                 =k\log M(g)+O_g(\log(2k)).
+\]
+For $|\beta|<1$ the error is bounded. On the circle use the standard
+lower bound for a nonzero linear form in logarithms, as detailed
+on the next page.
+
+\np{What happens to the cyclotomic factors?}
+For an algebraic $\beta$ on the circle that is not a root of unity,
+the multiplicative estimate of Matveev in
+\href{https://www.numdam.org/item/10.5802/jtnb.642.pdf\#page=17}
+{Bugeaud, Luca, Mignotte and Siksek, \S8.2, Theorem 3}
+applies to one number with exponent $k$. The degree, logarithm
+and height are fixed, giving $\log|1-\beta^k|\ge-C_\beta\log(2k)$.
+The upper bound is $\log 2$. No root of $g$ is a root of unity.
+By M\"obius inversion the log absolute norm of $g(\zeta)$ equals
+\[
+ \sum_{k\mid m}\mu(m/k)\log R(k)
+ =\varphi(m)\log M(g)+O_g(2^{\omega(m)}\log(2m)).
+\]
+Here $\omega$ counts distinct prime factors,
+$2^{\omega(m)}=m^{o(1)}$ by the factorial lower bound for their
+product, and $\varphi(m)\ge m/2^{\omega(m)}$. Kronecker's theorem
+gives $M(g)>1$. The norm is unbounded, contradicting the fixed index
+bound. This proves part 1 of Theorem~\ref{occurs}.
+
+For cyclotomic factors this fails. At every prime order $m>3$,
+$\Phi_6(\zeta)=(1+\zeta^3)/(1+\zeta)$ has absolute norm one by
+Galois conjugacy. Even testing every such prime would miss this
+factor by norms alone. Yet $q^{-1}\Phi_6(q)$ has value one and
+derivative zero at one.
+
+\lead{When $K$ has finite expansion.}
+The functions $J_n(K;e^{z/n})$ are bounded by $C e^{C|z|}$
+from the bounded mass and linear degrees, and equal one at zero.
+Jensen's formula at twice the radius gives $O_K(1+S)$ zeros in
+$|z|\le S$. Thus $J_n(K)$ has just $O_{K,A}(\sqrt n)$ zeros in
+$|1-q|\le A/\sqrt n$, by taking principal logarithms. If $P$ had
+infinite expansion, Corollary~\ref{local} would put linearly many
+off-circle roots in that disk for a fixed $A$. All must be roots of
+$J_n(K)$ by part 1. This contradiction shows that $P$ has finite
+expansion too. We can now recover even the cyclotomic factors by
+varying the color.
+
+\np{Divisibility and a uniform bound on factors}
+Cancel a greatest common divisor of $F_P$ and $F_K$, leaving coprime
+polynomials $A$ and $B$, respectively. All factors evaluate to units
+at $T=X_1$ because the original evaluations are one. Normalize the
+common divisor there to one, so $A(q,X_1)=B(q,X_1)=1$.
+Since $F_P(1,T)=F_K(1,T)=1$, we also have $A(1,T)=B(1,T)=1$.
+
+After specialization at $X_n$ the off-circle roots on the $A$ side
+are still included with multiplicities on the $B$ side. If $\deg_T A>0$
+there are linearly many by the finite case on page five.
+But $\Res_T(A,B)$ is a nonzero Laurent polynomial in $q$, in the
+ideal of $A,B$ by the Sylvester identity. After specialization it
+vanishes at each common root to at least the minimum multiplicity.
+This bounds the count independently of $n$. Thus $A$ is independent
+of $T$, hence one. Part 2 follows. This also bounds the number of
+possible \emph{colored sequences} in this case by the finite number
+of normalized divisors of $F_K$.
+
+\lead{For arbitrary $K$.}
+Apply Proposition~\ref{weight} to $P$. Off-circle roots are inherited
+from $K$, so use $\kappa=\kappa_K$ and a single $\eta$ for every $P$.
+The upper bound of Lemma~\ref{upper} and \eqref{mom} give
+\[
+ d_n(P)\le C_\eta\wt_{n,0}(J_n(K))+O_P(n)
+                     \le C_K n^2+O_P(n).
+\]
+Take the limit after division by $n^2$ on each residue class of a
+common period for the $P_i$, then average over classes. The error
+depending on $P$ disappears. Spans add, and Theorem~\ref{growth}
+makes each infinite expansion contribute at least $1/2$ on average.
+There are at most $2C_K$ such factors.
+
+\np{Implications for ordinary Jones units}
+For a remaining factor $P_i$ we have $\Delta_{P_i}=1$.
+So $\sum y=0$ for $J_3(P_i)$ by \eqref{mom}. If all its roots lie
+on the circle, positivity of $y$ leaves no roots at all. Its value and
+derivative at $1$ then force $J_3(P_i)=1$. Each other such factor
+costs at least one off-circle root of $J_3(K)$, counted with
+multiplicity. This completes part 3 of Theorem~\ref{occurs}.
+\hfill$\square$
+
+\lead{An earlier construction.}
+Let $p(N)$ count nontrivial prime knots with $V=1$ through $N$
+crossings, even identifying reversals and mirrors. We use the
+following implication from
+\repo{Detection_7/jones-trial-24/mixed.md}{Trial 24, case 2} and
+\repo{Detection_6/jones-trial-16/satellite.md}{Trial 16, \S\S3--4},
+\begin{equation}\label{production}
+ \exists P\ne U,\ J_3(P)=1
+       \quad\Longrightarrow\quad
+ \liminf_{N\to\infty}\frac{\log(1+p(N))}{N}\ge\frac{\log 2}{4}.
+\end{equation}
+The untwisted Whitehead pattern sees only colors one and three.
+The hypothetical $P$ therefore gives a nontrivial Whitehead double
+with ordinary polynomial one. A clasp change unknots it. The two
+values force the winding-zero, wrapping-two pattern at the crossing
+circle to give units for every companion. Trial 16 counts the outputs
+using pairs of two-bridge knots. Its lower rate already holds with
+Alexander polynomial one and bounded genus, bridge number and
+unknotting number. This is a consequence of the extra hypothesis on
+$J_3$ and supplies no such hypothesis for a general Jones unit.
+
+Thus unless the exponential lower bound in \eqref{production} holds,
+the number of \emph{all nontrivial} factors in Theorem~\ref{occurs}
+is bounded in terms of $K$ alone. For $K=U$ the bound is zero by
+part 2. Neither assertion prescribes a twist producing a new unit.
+
+\np{What a finite set of exceptions would imply}
+For any knot the following conditions are equivalent by Theorem A
+and integrality.
+\begin{itemize}
+\item Every $J_n$ is one.
+\item Along some $n_j\to\infty$, $J_{n_j}$ has $o(n_j)$ off-circle roots.
+\item $\liminf_{n\to\infty}M(J_n)=1$.
+\end{itemize}
+In particular, finding \emph{one nontrivial knot} satisfying the
+second or third condition would force \eqref{production}'s exponential
+conclusion, even without first computing its ordinary polynomial.
+
+\begin{corollary}
+Suppose the set of nontrivial prime Jones units is finite and
+nonempty. There exist $c>0$ and $n_0$ such that simultaneously for
+every nontrivial Jones unit $K$ with $s$ prime factors counted with
+multiplicity, and every $n\ge n_0$,
+\[
+ \#\{\alpha:J_n(K;\alpha)=0,\ |\log|\alpha||\ge c/n\}
+           \ge c s n,\qquad \log M(J_n(K))\ge c^2s/2 .
+\]
+\end{corollary}
+\begin{proof}
+Every prime factor of a unit is a unit. Indeed its ordinary polynomial
+is a Laurent unit by multiplication, hence one by normalization.
+No nontrivial prime has all colors one in view of \eqref{production}.
+Apply Theorem A to the finite list, including orientation and mirror
+choices, take the smallest constant and largest threshold, and use
+multiplicativity in each color. The radial sum gives the second bound.
+\end{proof}
+
+This is a necessary condition. We have no upper estimate for these
+zeros deduced from $V_K=1$ that contradicts it. In particular the
+order-two cancellation in \eqref{mom} persists under connected powers.
+For a finer location result we turn to a different input, the poles
+of the function in \eqref{mmr}.
+
+\input{analytic.inc}
+
+\np{A test of what the color identities can force}
+There is a reason to seek further input from knot topology. Fix any
+integer $b\ge2$. Consider the \emph{formal} sequence
+\[
+ D_n(q)=1+\sum_{k=b}^{n-1}(q-1)^k\prod_{j=1}^k(X_n-X_j).
+\]
+It has integral Habiro coefficients, $D_1=\cdots=D_b=1$ and the
+same grid and moment identities used above. For $n>b$ its span is
+$(2n+1)(n-1)$, since the last term alone supplies both extremes.
+Its coefficient mass is at most $1+\sum_{k=b}^{n-1}8^k$.
+
+The sequence is also $q$-holonomic. Write $v^2=q$,
+$\{a\}=v^a-v^{-a}$ and $\{a\}_k=\prod_{i=0}^{k-1}\{a-i\}$.
+Then
+\[
+ \prod_{j=1}^k (X_n-X_j)=\{n+k\}_k\{n-1\}_k
+\]
+because $\{n+j\}\{n-j\}=X_n-X_j$. The second falling factorial
+vanishes for $k\ge n$. Both are $q$-holonomic by
+\arx{math/0309214}{Garoufalidis and L\^e, \S\S2.2--2.3}. Use
+their product and finite sum rules, since $(q-1)^k$ satisfies a
+first-order recurrence and we can shift the index by $b$.
+
+
+In the formal loop identity replace $q$ by $e^w$ and $q^n$ by $t$.
+The factor $(e^w-1)^k$ means only $k\le m$ can contribute to order
+$m$ in $w$. Thus the loop coefficients are Laurent polynomials of
+degree radius at most $m$ and the leading one is one, consistent
+with $\Delta=1$. On setting $t=e^{nw}$ the terms with $k\ge n$
+vanish exactly.
+
+One might hope that a long stretch of trivial colors together with
+these identities keeps the Mahler measure small. In this model even
+a disk of radius proportional to $1/n$ around $1$ misses the part
+responsible for its growth.
+
+\np{An obstruction to deducing an upper bound}
+For $|z|\le(\log n)/2$ and $q=e^{z/n}$ we have $|q-1|\ll(\log n)/n$
+and $|X_n-X_j|\le4\sqrt n$ for $j<n$. A geometric series gives
+\[
+ \sup_{|z|\le(\log n)/2}|D_n(e^{z/n})-1|
+                =O_b\big((\log n/\sqrt n)^b\big).
+\]
+Thus we have compact-uniform convergence to one even on the entire
+scaled plane. For every folded root, $u\gg(\log n)/n$. Otherwise
+$z=\pm n\log\beta$, with the sign chosen for the original root,
+would give a zero in the displayed disk by $|\log\beta|\le2u$
+near one.
+
+The calculation of Proposition~\ref{weight} used only the grid
+values, normalization, the moment and the lower bound on $u$.
+They all hold here with $\sum y=0$. Hence for some fixed $\eta>0$,
+\[
+  n^2\ll\wt_{n,\eta}(D_n)
+   \le \min\left\{
+       \frac{2\,\#\{\alpha:h\ge\eta/n\}}{\min_\alpha u},
+       \frac{4\log M(D_n)}{(\min_\alpha u)^2}\right\}.
+\]
+In particular there are $\gg n\log n$ such roots and
+$\log M(D_n)\gg(\log n)^2$.
+The model can be made trivial through any \emph{fixed} color by
+choosing $b$ before letting $n$ grow.
+
+\panel{This is an obstruction for formal sequences. We have no knot
+realizing these polynomials. Any proof of a small upper bound for
+actual Jones units must use information beyond the identities and
+bounds verified for this model. In particular, the grid alone does
+not furnish the missing estimate.}
+
+\np{The full order of growth in the formal model}
+In fact $\log M(D_n)\asymp n$. Even restricting to roots
+\emph{outside} the circle, there are $\gg n^2$ roots with
+$\log|\alpha|$ between two fixed positive multiples of $1/n$.
+Here and below $b$ is fixed.
+
+First take the sector $|\arg q|\le 1/40$.
+If $|\log|q||\le1/n$ there, then $|q-1|\le 1/30$ for all large $n$.
+Throughout this range $|X_n-X_j|\le4e$ for $j<n$.
+The geometric bound
+\[
+             |D_n(q)-1|\le \sum_{k\ge b}(4e/30)^k<1
+\]
+excludes every zero in that part of the sector.
+
+The sector nonetheless contains $\gg n^2$ roots. To check this
+directly put $F(t)=\log|D_n(e^{it})|$ with normalized circular
+measure. Its positive part has integral $O(n)$ by the mass bound and
+its mean is nonnegative by Jensen. Thus $\|F\|_1=O(n)$. With
+$\theta_\alpha=\arg\alpha$, the Fourier coefficient for $k>0$ is
+\[
+   \widehat F(k)=-\frac1{2k}\sum_\alpha
+                         e^{-kh_\alpha} e^{-ik\theta_\alpha}.
+\]
+Indeed factor out the larger modulus in each root factor and use
+the logarithm series. On the circle take radial limits in $L^1$,
+by domination near zero by $C+|\log|t||$ after rotating.
+Removing $e^{-kh_\alpha}$ costs at most $k\sum h_\alpha=O_k(n)$
+in the sum. Since the degree span is of order $n^2$, the angular
+probability measures converge to uniform measure by trigonometric
+approximation.
+
+Each root in the sector has $h>1/n$. Hence
+$2\log M(D_n)\ge\sum h\gg n$. The mass gives the matching upper
+bound. We finish by locating exterior roots on the stated scale.
+
+\np{A bound on the radial tail}
+For $L\ge1$ put $r=e^{-L/n}$. Since $D_n$ has leading coefficient
+one, the reciprocal polynomial $A_n(z)=z^{n^2-1}D_n(1/z)$ has
+constant coefficient one. Jensen's formula with normalized angular
+measure gives
+\[
+ \sum_{\alpha}(\log|\alpha|-L/n)_+
+      =\int\log|A_n(r e^{it})|\,\frac{dt}{2\pi}.
+\]
+Here $x_+=\max(x,0)$. In $A_n$ the summand of index $k$ becomes
+\[
+ z^{(n+1)(n-1-k)}(1-z)^k
+           \prod_{j=1}^k(1-z^{n-j})(1-z^{n+j}).
+\]
+This includes the initial term with $k=0$. The product is bounded
+by $\exp(\sum_{\ell\ge1}r^\ell)\le e^{n/L}$. Thus
+\[
+  |A_n(z)|\le n e^{n/L}
+            \max\bigl(|1-z|,r^{n+1}\bigr)^{n-1}\qquad (|z|=r).
+\]
+The circular mean of $\log|1-z|$ is zero. Replacing it by the log
+of the maximum adds $O(e^{-L})$ for $n\ge 2L$. Indeed for
+$|t|\le\pi$ we have $|1-r e^{it}|\gg |t|$, so integrate
+$\log_+(C e^{-L}/|t|)$, where $\log_+ x=\max(0,\log x)$.
+The sum in the first display is thus at most
+$\log n+n/L+O(n e^{-L})$.
+
+Now $\sum(\log|\alpha|)_+=\log M(D_n)\ge c n$.
+Fix $L$ large so roots with $\log|\alpha|>2L/n$ account for at most
+$cn/2$ for large $n$, since each contributes at least half its
+logarithm to the tail. Roots with $0<\log|\alpha|<\delta/n$ account
+for at most $3\delta n$ by the span. Choose $\delta<c/12$.
+The remaining roots each supply at most $2L/n$, proving the claimed
+quadratic count. The conclusion concerns the formal model alone.
+\hfill$\square$
+
+\np{An experiment with the actual two-parallel}
+Write $V_K(q)=\sum_j a_j q^j$. Is the following inequality true for
+\emph{every} classical knot?
+\[
+              M(J_3(K))\ \le\ E(K),\qquad E(K)=\sum_j a_j^2 .
+              \tag{Q}
+\]
+The question compares the logarithmic mean of a cable with a
+quantity measured on the original knot. For the zero-framed
+two-parallel $C_2(K)$, the unnormalized bracket with empty value
+one gives
+\[
+       \langle C_2(K)\rangle-1=(q+1+q^{-1})J_3(K).
+\]
+This is the Chebyshev identity $e_2=e_1^2-1$. The factor on the
+right has Mahler measure one. Thus (Q) asks for an estimate after
+the trivial summand of the parallel has been removed.
+
+\panel{\textbf{Conditional consequence.} If (Q) holds then either
+the ordinary Jones polynomial detects the unknot or the exponential
+prime-unit lower bound in \eqref{production} holds. In particular
+there cannot be a finite positive number of prime exceptions.}
+
+\begin{proof}
+A unit has $E(K)=1$, forcing $M(J_3)=1$ by integrality. The radial
+sum on page five leaves every root on the circle. But \eqref{mom}
+is zero already by the ordinary unit condition. Every possible
+root contributes positively to this moment. There can be none,
+so normalization gives $J_3=1$. Now apply \eqref{production}.
+\end{proof}
+In the formal model with $b=2$ one has $D_2=1$ and $D_3$ of
+positive span with zero moment. The same argument proves
+$M(D_3)>1$, violating (Q). Thus the test distinguishes the proposed
+estimate from the formal identities in this paper. No general
+proof of (Q) or of the premise needed for \eqref{production}
+follows from the experiment.
+
+\np{Exact checks on braid presentations}
+An upper bound can be certified without numerically locating roots.
+For a polynomial $f$ split $f(x)=g(x^2)+xh(x^2)$ and put
+$Tf(x)=g(x)^2-xh(x)^2$. Then
+\[
+       (Tf)(x^2)=f(x)f(-x),\qquad M(Tf)=M(f)^2 .
+\]
+Strip monomials and apply Jensen and Parseval. At any step $k$ the
+integer comparison
+\[
+               \|T^k J_3\|_2^2\le E(K)^{2^{k+1}}
+\]
+suffices for (Q).
+
+The accompanying \texttt{braids.py} computes the bracket in the basis
+of planar pairings. For a crossing of adjacent strands it uses
+$A I+A^{-1}e_i$ or its inverse, where $e_i$ joins the two adjacent
+endpoints on either side. Each closed loop gives $-A^2-A^{-2}$.
+For the two-parallel each crossing becomes four of the same sign.
+After subtracting the empty term one divides by the third-color
+dimension. A framing correction on the decorated strand changes
+only a monomial factor. It can be omitted for the present comparison.
+
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+Knot closures tested & $k=0$ suffices & First pass at $k=1$\\
+\midrule
+Three strands & 4,921 & 109\\
+Four strands & 111 & 9\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The list includes all cyclically reduced three-strand words of even
+length two through eight with one-component closure, then 150
+three-strand and 120 four-strand sampled words of lengths ten through
+twenty-one, with the same restrictions on cancellation and closure.
+The script fixes the sampling seed. All 5,150 presentations passed.
+Repeated knot types are allowed. The computation checks individual
+inequalities and gives no estimate for untested knots.
+\end{document}

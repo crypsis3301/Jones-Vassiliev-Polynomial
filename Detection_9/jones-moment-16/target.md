@@ -1,0 +1,5 @@
+# Jones detection and the number of exceptions
+
+For every oriented classical knot $K$ in $S^3$, does the normalized ordinary Jones polynomial $V_K=1$ imply $K=U$? The secondary target is whether only finitely many nontrivial prime exceptions can exist. Keep the scope global. No extra local move, family or coloring assumption is available. Track minimum crossing number, total reduced mod-two Khovanov rank and the count of oriented prime exceptions through $N$ crossings.
+
+The frozen baseline is Jones-Vassiliev-Polynomial 9886e08473f894aaa4a4941c458e15037a510631 plus local Notes 08–15. Strict object exclusions must use the comparison class in [Note 14](../jones-moment-14/target.md), unchanged in [Note 15](../jones-moment-15/target.md). This is Trial 26 C2 with the additional rank, width and signature tests specified in [Note 13](../jones-moment-13/levels.tex), and its Theorem 12 mixed three-point disk condition on every connected summand. A claim about a lost value must cover all realizations. Keep new mechanisms, limitations and conditional results separate from actual exclusions and growth bounds.

@@ -1,0 +1,73 @@
+{
+  "target": "target.md",
+  "round": 9,
+  "baseline": "9886e08473f894aaa4a4941c458e15037a510631",
+  "status": "Local research milestone. Sharp single-companion reconstruction and a general test for fixed cut constructions. Detection, prime-unit finiteness and the unrestricted reciprocal rank sum remain open.",
+  "manuscript": "closures.tex",
+  "paper": "closures.pdf",
+  "verification": "verification.txt",
+  "checked": [
+    {
+      "id": "M09-T",
+      "claim": "One closure recognizes any specified system of trivial caps. Unit closure forces local unit factors unless infinitely many prime units share a rank dividing that of the test. Multiple arbitrary cuts may be prepared before choosing the exterior.",
+      "proof": "Theorem 1 and Corollary 4, sections 1–7, using Note 07 Theorem 9.",
+      "reviews": [
+        "many-review.md",
+        "strong-review.md",
+        "text-review.md"
+      ]
+    },
+    {
+      "id": "M09-G",
+      "claim": "Any substitution of wrapping greater than one forces this wrapping inequality on known unknot cuts. A core test passing under these conditions already gives a nontrivial unit from two explicit diagrams.",
+      "proof": "Theorems 5–6 and Corollary 12, sections 8–11 and 28.",
+      "reviews": [
+        "strong-review.md",
+        "text-review.md",
+        "final-review.md"
+      ]
+    },
+    {
+      "id": "M09-S",
+      "claim": "No all-nonzero stack of the specified block with arbitrary gap braids gives a unit on any companion. Wrapping three and annular degree one for knot outputs.",
+      "proof": "Theorem 7, sections 12–17. Exact algebra_test.py and cone.py.",
+      "reviews": [
+        "cone-review.md",
+        "text-review.md"
+      ]
+    },
+    {
+      "id": "M09-R",
+      "claim": "For every annular diagram budget D, one companion of minimum possible crossing number max(3,D+1) recovers the complete normalized bracket for every knot pattern within budget.",
+      "proof": "Theorem 8, sections 18–23. Algorithm in decode.py.",
+      "reviews": [
+        "companion-review.md",
+        "optimal-review.md"
+      ]
+    },
+    {
+      "id": "M09-U",
+      "claim": "Single adequate companion with 3D<4c+2s−2 tests the unit bracket. For positive wrapping r this forces exponential prime-unit growth at rate at least log(2)/r². Adequacy and ordinary Jones span >D suffice for core testing.",
+      "proof": "Theorem 9, Corollary 10, Proposition 11, sections 24–27. Multiplicity from Trial 16.",
+      "reviews": [
+        "adequate-review.md",
+        "core-review.md",
+        "final-review.md"
+      ]
+    }
+  ],
+  "progress": {
+    "objects": "Unconditional obstructions to specified constructions and nonzero-winding presentations in the stated range. No strict change to the full background candidate set established.",
+    "attainable_values": "No loss of a value of an unrestricted unit invariant established. The span threshold for detecting the ball bracket is sufficient, not known optimal.",
+    "asymptotics": "Conditional prime count from one adequate companion equality, no new bound on the unrestricted population."
+  },
+  "obstructions": [
+    "The unknot test defeats the idea that arbitrary fixed cap-based substitutions could hide the required wrapping until they see a nontrivial unit.",
+    "A general unit need not be a satellite of positive wrapping on an adequate companion. Neither a special cut nor another unit filling is supplied by multiplicativity."
+  ],
+  "pending_reviews": [],
+  "assignments": [],
+  "remaining_limits": "No explicit token or time budget. Local work only.",
+  "next_action": "Study a marked cut chosen from an arbitrary minimal nontrivial unit. Look for a way of inserting the known probe without changing the Jones polynomial while keeping the complementary tangle essential. Reject any proposal that also applies to locally tied unknot cuts, by testing it against Sections 7 and 28. No such insertion is proved.",
+  "stop_reason": "Methodological breakthrough judged by a sharp universal reconstruction result and an explicit obstruction to the fixed construction. No solution of the original detection or prime-number questions. Model reviews and exact calculations, no formal or human verification."
+}

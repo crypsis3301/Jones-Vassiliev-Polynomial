@@ -1,0 +1,70 @@
+It remains to prove that $J_3$ varies. A nonidentity matrix in
+color three need not be detected by one particular closure.
+We will use the permutation of $\gamma$ to rule out cancellation
+between all the possible outputs.
+
+Suppress the first index and write
+\[
+            X_2^{\otimes m}=\bigoplus_{j=0,2,\ldots,2m}
+                        X_j\otimes W_j,\qquad R=\bigoplus_j R_j .
+\]
+By \S\ref{sec:many} the $H$-action on each $W_j$ is isotypic, and
+$A=\spn_F R(H)$ is semisimple. On $W_{2m}$ the action is trivial
+by the exponent on the highest weight line. On $W_0$ the action
+is nontrivial. To see this, embed $u$ on the first $b$ strands.
+On $X_2^{\otimes b}$ it is detected in some output $X_j$ with
+$j$ even and $0\le j\le2b$. The remaining $m-b\ge b\ge4$ strands
+contain a copy of $X_j^*\simeq X_j$ by fusion. Pairing the two
+copies into $X_0$ includes the original multiplicity space in
+$W_0$, with its action of $u$ unchanged.
+
+Let $e\in A$ be the central idempotent zero on the trivial type
+and identity on all other simple types. By isotypy it acts on
+each $W_j$ as either zero or identity. Ignore the fixed nonzero
+normalization in \eqref{eq:trace} and set
+\[
+             L_\gamma(Y)=\sum_j [j+1]\,\tr(Y_j R_j(\gamma))
+                      \qquad(Y\in A).
+\]
+If $L_\gamma$ were constant on $R(H)$, it would equal that
+constant times the projection to the trivial factor on all of $A$
+by linearity and spanning. In particular $L_\gamma(e)$ would vanish.
+
+To compute $L_\gamma(e)$ at $v=1$, first keep exactly the sectors
+on which $e$ is identity. This avoids specializing $e$ itself.
+Each $\tr R_j(\gamma)$ is the difference of the traces of $\gamma$
+on weight $j$ and weight $j+2$ in the full tensor space, by
+multiplicity one of weights in each $X_i$. These weight traces
+are regular at $v=1$. For example the projector onto $X_2$ in
+$X_1^{\otimes2}$ is regular there by the two distinct crossing
+eigenvalues at $1$, so one can take the traces on the projected
+cable. At $v=1$ we have the permutation of factors given by
+the $m$-cycle of $\gamma$.
+
+With an auxiliary weight variable $y$, the only basis strings
+fixed by this cycle are the three constant strings. Thus the
+specialized weight trace is
+\[
+ \begin{aligned}
+        y^{2m}+1+y^{-2m}
+              &=\chi_{2m}(y)-\chi_{2m-2}(y)+\chi_0(y),\\
+        \chi_j(y)&=y^j+y^{j-2}+\cdots+y^{-j}.
+ \end{aligned}
+\]
+The coefficients in this character expansion are exactly the
+specialized multiplicity traces. The top output is discarded by
+$e$, and output zero is retained. Output $2m-2$ may or may not
+be retained. Since $[j+1]$ specializes to $j+1$, we obtain
+\[
+                  L_\gamma(e)\big|_{v=1}\in\{1,\,1-(2m-1)\}.
+\]
+Both alternatives are nonzero. The trace varies for every
+$\gamma$ with knot closure, as required.
+
+Now take $P$ as in Theorem~\ref{th:fiber} and stabilize a braid
+representative of a knot realizing $P$ to exactly $m$ strands.
+Use it as $\gamma$ in Proposition~\ref{prop:growth} with $f=J_3$.
+This proves Theorem~\ref{th:fiber}, in fact for the coset of
+any specified closing braid of that width. The threshold $m_0$
+is independent of $P$. The growth constant can depend on $\gamma$,
+which we may fix once for each $(m,P)$.\hfill$\square$

@@ -1,0 +1,104 @@
+{
+  "target": "target.md",
+  "round": 20,
+  "baseline": "Jones-Vassiliev-Polynomial 9886e08473f894aaa4a4941c458e15037a510631 and local Notes 08–19. Paper I is ../prime-jones-distribution/prime-jones-distribution.tex, SHA-256 d2c75831e19b0259d6f40d3def600ac8578ac4bbe79bb6d45506d206286884b4. The inherited comparison of Note 14 plus later restrictions is unchanged.",
+  "status": "Pointwise decay with every diverging crossing allowance and a sharper all-genus mean bound at equal crossing budgets are established in the revised draft. Equal-budget pointwise convergence, finiteness of prime exceptions and detection remain open.",
+  "manuscript": "jones-all-genera.tex",
+  "paper": "jones-all-genera.pdf",
+  "selection": {
+    "record": "selection.md",
+    "closest_attempt": "Paper I, Theorem 1 and Corollary 11",
+    "obstruction": "A population of bounded genus and bounded configuration counts could still have positive upper mean.",
+    "new_input": "Use relative cohomology on a cover associated to each JSJ piece, simultaneous directed tethers, control of peripheral basings and the order-three group. Count the old terminal balls by the valuation in addition to the new ones.",
+    "test": "Uniform finiteness with one bound for each system size, then control of multiplicity for the same crossing cutoff through cumulative counts.",
+    "decision": "Pass for every fixed finite test list. Greater valuation and rational evaluation conclusions included."
+  },
+  "checked": [
+    {
+      "id": "M20-1",
+      "claim": "J <= exp(O(1+D_4)). The four entries bound the tree. Further anchors may be needed for the group.",
+      "evidence": [
+        "jones-all-genera.tex",
+        "explore.md",
+        "treecheck.md",
+        "based.md",
+        "quant-review.md",
+        "rational-review.md",
+        "manuscript-review.md"
+      ]
+    },
+    {
+      "id": "M20-2",
+      "claim": "Theorem 3. Uniform bounds by system size force only finitely many oriented prime types, even with free choices of diagram. Use admissible tethers and the third-power relation in the final proof.",
+      "evidence": [
+        "jones-all-genera.tex",
+        "tether.md",
+        "rigid-review.md",
+        "manuscript-review.md"
+      ]
+    },
+    {
+      "id": "M20-3",
+      "claim": "Proposition 11 and Lemma 12. For each k and valuation less than h, multiplicity is at most binom(k+h-1,k). Every fixed-test population has exponential lower growth, including after any additional allowed finite tests for the value one.",
+      "evidence": [
+        "jones-all-genera.tex",
+        "distribution.md",
+        "dist-review.md",
+        "last-review.md"
+      ]
+    },
+    {
+      "id": "M20-4",
+      "claim": "Theorems 1 and 13(ii). The equal-budget all-genus mean is O(1/log^(3) X) even for valuation threshold floor((log^(2) X)^delta), 0<delta<1/4. Logs are iterated. Cumulative minimum crossing budgets have equal weights and 0/0=0.",
+      "evidence": [
+        "jones-all-genera.tex",
+        "quant-review.md",
+        "manuscript-review.md",
+        "last-review.md",
+        "pointwise-review.md"
+      ]
+    },
+    {
+      "id": "M20-5",
+      "claim": "Theorem 14 and Corollary 2. For every fixed rational argument except 0 and ±1 infinitely many primes give this divisibility statement. Any fixed finite set of the resulting prime-power requirements holds with probability tending to one under the stated budget then type sampling.",
+      "evidence": [
+        "jones-all-genera.tex",
+        "rational-review.md",
+        "last-review.md",
+        "check.py",
+        "check.txt",
+        "pointwise-review.md"
+      ]
+    },
+    {
+      "id": "M20-6",
+      "claim": "Theorems 1 and 13(i). For every positive integer sequence g(N) tending to infinity, U_N/P_{N+g(N)}(S) tends to zero pointwise. At each supported evaluation the bounded-valuation numerator through N, relative to the population through N+s, is O(h^4/min(log s,log log N)) for large N,s and all integer h>=1. Section 7.2 shows the resulting concentration at the last crossing levels on budgets of large share.",
+      "evidence": [
+        "jones-all-genera.tex",
+        "pointwise-review.md"
+      ]
+    }
+  ],
+  "progress": {
+    "objects": "No new strict exclusion from the full inherited comparison. Preserve the comparison and previous proved restrictions.",
+    "attainable_values": "No additional crossing number or reduced mod-two Khovanov rank excluded for prime Jones units. The new finiteness theorem concerns systems in actual diagrams.",
+    "asymptotics": "The revised result compares all prime units through N to the fixed-test population through N+s with no averaging for every diverging s. For the original equal-budget mean the rate improves from a fourth to a third iterated logarithm in the denominator. The larger bounded-valuation numerator has an exponential lower growth bound even for h=1."
+  },
+  "obstructions": [
+    "The proof uses the identity V=1 only through finite evaluations. Adding finitely many allowed tests with value one still leaves exponentially many prime types.",
+    "The pointwise proof requires an unbounded allowance to pay for systems of increasing size. It does not settle any fixed allowance, including zero. No uniformity in the test list S is claimed."
+  ],
+  "assignments": [
+    "Fresh geometric discovery and development in explore.md, based.md and tether.md. Independent checks in treecheck.md and rigid-review.md.",
+    "The counting proof in distribution.md was developed and checked in dist-review.md, quant-review.md and rational-review.md.",
+    "The group-presentation section was separately prepared in presentation.tex before integration. The complete manuscript was read in fresh contexts in manuscript-review.md and last-review.md. Both refer to SHA-256 prefix 9f7210612c4c before clarifying straightening and normalization, removing a theorem sublabel and adjusting layout. The integrated manuscript supersedes all preliminary drafts.",
+    "Local pointwise revision requested after the distribution milestone. Independent estimate check followed by pointwise-review.md covering the integrated new proof. Earlier reviews concern the pre-revision statements. The review used a995ace1, followed by bibliography layout and wording edits only. Current TeX digest begins c2e00814."
+  ],
+  "not_used": [
+    "The smaller fixed-cost claims of triples.md, the possible three-entry variant, variable test lists and refinements of the endpoint are outside this paper."
+  ],
+  "pending_reviews": [],
+  "remaining_limits": "Review by model agents, without formal verification, human peer review, priority check or publication.",
+  "next_action": "For distribution, investigate a uniform fixed bound on the required size of arc systems. Distinguish a fixed positive crossing allowance from the equal-budget pointwise limit. For detection seek a consequence requiring the full identity.",
+  "stop_reason": "The requested revision incorporates the shifted pointwise theorem, its quantitative and rational versions, and the improved equal-budget mean estimate. No publication or commit."
+}

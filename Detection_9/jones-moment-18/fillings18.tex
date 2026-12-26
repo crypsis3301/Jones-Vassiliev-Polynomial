@@ -1,0 +1,967 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[top=25mm,bottom=24mm,left=25mm,right=25mm,headheight=15pt,headsep=9mm,footskip=12mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,amssymb,mathpazo,microtype,fancyhdr,titlesec,booktabs,xcolor,tikz}
+\usepackage[colorlinks=true]{hyperref}
+\definecolor{ink}{HTML}{152E41}
+\definecolor{sea}{HTML}{00665B}
+\definecolor{mist}{HTML}{E5F2ED}
+\definecolor{slate}{HTML}{486276}
+\definecolor{rust}{HTML}{AA4B2D}
+\hypersetup{linkcolor=sea,urlcolor=sea,citecolor=sea,pdftitle={One small filling and all its competitors},pdfsubject={Ordinary Jones polynomials and rational tangle fillings}}
+\newcommand{\tagline}[1]{\textsf{\footnotesize\bfseries\color{sea}#1}}
+\newcommand{\lead}[1]{\par\medskip\noindent\textbf{\color{sea}#1}\enspace}
+\newcommand{\panel}[1]{\par\smallskip\noindent\begingroup\setlength{\fboxsep}{9pt}\colorbox{mist}{\parbox{\dimexpr\linewidth-18pt\relax}{#1}}\endgroup\par\smallskip}
+\newcommand{\UU}{\mathcal U}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\repo}[2]{\href{https://github.com/crypsis3301/Jones-Vassiliev-Polynomial/blob/9886e08473f894aaa4a4941c458e15037a510631/#1}{#2}}
+\newtheoremstyle{main}{7pt}{6pt}{\itshape}{}{\color{sea}\bfseries}{.}{.5em}{}
+\theoremstyle{main}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\titleformat{\section}{\Large\bfseries\color{ink}}{\color{sea}\thesection}{.6em}{}
+\titlespacing*{\section}{0pt}{15pt plus 3pt minus 2pt}{8pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\tagline{JONES POLYNOMIALS}}\fancyhead[R]{\small\sffamily\color{slate}Rational fillings}
+\fancyfoot[L]{\footnotesize\sffamily\color{slate}Research draft\quad/\quad Note 18}
+\fancyfoot[R]{\bfseries\color{sea}\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\setlength{\parindent}{1.2em}
+\setlength{\emergencystretch}{1.5em}
+\setlength{\abovedisplayskip}{7pt}
+\setlength{\belowdisplayskip}{7pt}
+\linespread{1.23}
+\setlength{\parskip}{2pt}
+\raggedbottom
+\begin{document}\color{ink}
+\newcommand{\np}{\newpage\section}
+\newcommand{\arx}[2]{\href{https://arxiv.org/pdf/#1}{#2}}
+
+\newcommand{\jj}{\mathcal J}
+\newcommand{\vol}{\mathcal V}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\Kh}{\widetilde{\mathrm{Kh}}}
+\newcommand{\ff}{\mathbb F}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\Nn}{\mathcal N}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\TT}{\mathbb T}
+\newcommand{\ci}{\mathrm i}
+\noindent\tagline{RESEARCH NOTE \quad 18 \qquad KNOTS IN THE THREE-SPHERE}
+
+\medskip
+\noindent{\LARGE\bfseries One small filling and all its competitors\par}
+
+\bigskip
+\noindent Choose any knot $K$. Remove a ball containing two short
+arcs. The tangle left in the other ball has a rational filling
+which puts $K$ back. How complicated can we make the simplest
+\emph{other} filling?
+
+Write $V_K$ for the ordinary Jones polynomial with $V_U=1$,
+$c(K)$ for minimum crossing number, and $\Sigma(K)$ for the double
+branched cover. Use $\vol$ for the sum of the volumes of the
+hyperbolic pieces after decomposition along spheres and tori.
+On the unit circle with Haar probability measure $\dd\mu$ put
+\[
+ \jj(K)=\int_{\TT}\log\max(1,|V_K(t)|)\,\dd\mu(t).
+\]
+
+\begin{theorem}\label{main}
+There are absolute constants $\gamma,C>0$ such that for every
+knot $K$ and integer $N\ge C(c(K)+1)$ there are at least
+$e^{\gamma N}$ inequivalent
+two-string tangles, each with a distinguished rational filling
+giving $K$. Each tangle has a diagram of at most $N$ crossings.
+Every other rational filling giving a knot $J$ gives a prime knot with
+\[
+ \boxed{\quad \jj(J)\ge\gamma N,\qquad
+ \vol(\Sigma(J))\ge \vol(\Sigma(K))+\gamma N .\quad}
+\]
+The outputs of different tangles, excluding the distinguished
+fillings, are distinct even up to reflection and reversal.
+\end{theorem}
+
+\panel{For each tangle one can choose such a $J$ with $c(J)\le N$,
+one crossing change from $K$, and
+$H_1(\Sigma(J);\ZZ)\cong H_1(\Sigma(K);\ZZ)$.
+In particular $\det J=\det K$. All these $J$ have reduced
+mod-two Khovanov rank at least $e^{\gamma N}$.}
+
+We also prove a converse to a factorization test for $V_K=1$.
+Neither result decides whether $V_K=1$ forces $K=U$.
+
+\np{What a cap forgets}\label{cap}
+
+Put a two-string tangle $T$ (two arcs and no closed components)
+in a vertical box. Write $I$ for
+the through matching and $E$ for the cup-cap matching.
+The $E$-closure joins the top ends and the bottom ends.
+A rational filling is specified up to isotopy relative to
+the boundary by its slope, using the two matchings as coordinates
+(\arx{2005.08162\#page=4}{Sikora, Section 2.1}). We always compare
+slopes in a fixed marking.
+
+\begin{center}
+\begin{tikzpicture}[line width=1.15pt,scale=.94]
+\foreach \x in {-4.85,-2.45}{
+\draw[slate!55] (\x-.82,-.9) rectangle (\x+.82,.9);}
+\foreach \u in {-5.3,-4.4}{\draw[sea] (\u,-.9)--(\u,.9);}
+\draw[sea] (-2.9,.9) .. controls (-2.9,.02) and (-2,.02) ..(-2,.9)
+(-2.9,-.9) .. controls (-2.9,-.02) and (-2,-.02) ..(-2,-.9);
+\node at (-4.85,-1.28) {$I$};
+\node at (-2.45,-1.28) {$E$};
+\foreach \x in {0}{
+\draw[ink] (\x-.42,.7) .. controls (\x-.42,1.48) and
+(\x+.42,1.48) ..(\x+.42,.7)
+(\x-.42,-.7) .. controls (\x-.42,-1.48) and
+(\x+.42,-1.48) ..(\x+.42,-.7);
+\draw[fill=mist,draw=sea] (\x-.75,.16) rectangle (\x+.75,.7);
+\draw[fill=mist,draw=sea] (\x-.75,-.7) rectangle (\x+.75,-.16);
+\node at (\x,.43) {$T$};
+\node at (\x,-.43) {$B$};}
+\draw[ink] (-.42,.16)--(-.42,-.16) (.42,.16)--(.42,-.16);
+\draw[rust,dashed] (-1,0)--(1,0);
+\node at (1.52,0) {$=$};
+\foreach \x/\lab in {2.9/T,5.5/B}{
+\draw[ink] (\x-.42,.32) .. controls (\x-.42,1.13) and
+(\x+.42,1.13) ..(\x+.42,.32)
+(\x-.42,-.32) .. controls (\x-.42,-1.13) and
+(\x+.42,-1.13) ..(\x+.42,-.32);
+\draw[fill=mist,draw=sea] (\x-.75,-.32) rectangle (\x+.75,.32);
+\node at (\x,0) {$\lab$};}
+\node at (4.2,0) {$\#$};
+\end{tikzpicture}
+\end{center}
+\noindent Cutting the two short arcs between boxes exhibits
+the $E$-closure of $TB$ as the connected sum of the two
+$E$-closures when each is a knot. In particular we may repeat
+$B$ with unknot closure and still get the original knot.
+
+Write the bracket as $aI+bE$, set $F=a+db$, and put
+\[
+ x=-t=-A^{-4},\qquad d=-A^2-A^{-2},\qquad
+ s=d^2=2-x-x^{-1},\qquad v=1-s.
+\]
+A single circle is worth one in the reduced closed bracket.
+Stacking uses $E^2=dE$, so \emph{both} $a$ and $F$ multiply.
+The cap reads $F$. The vertical trace of a stack $TW$ is
+\begin{equation}\label{trace}
+               (F_T F_W-v a_T a_W)/d.
+\end{equation}
+This follows from the trace values $d,1$ on $I,E$. The
+writhe correction has modulus one on the circle.
+
+Up to a common power of $A$, $(a,A^2b)$ is integral Laurent in $x$.
+Indeed changing one smoothing changes the crossing exponent
+by two and the number of circles after closing by $I$ by one.
+An internal circle contributes $d=A^2(x-1)$. The two output
+matchings contribute closing counts differing by one.
+This proves the common exponent class modulo four.
+In particular a knot cap forces $|a(1)|=|F(1)|=\det K\ne0$
+in the $x$ variable. A knot has odd determinant by reduction
+modulo two at $t=1$.
+
+\np{Making one entry grow}\label{growth}
+
+Let $U^j$ be the vertical braid of $j$ signed crossings and $S$
+a quarter turn. We use two rotated braids,
+\[
+ D_j=S\big((SU^j)(SU^{1-j})\big).
+\]
+The $E$-closure is an unknot. Turning the outside matching back
+gives the vertical trace of the two rotated boxes. Rotating both
+back changes the identification by a half turn of one braid box,
+which leaves that braid unchanged. The two exponents add to one.
+
+Up to phase $U^j=(1,(x^j-1)/d)$ and $S$ swaps entries. Stacking gives
+\begin{equation}\label{aj}
+ a_{D_j}=(x^j+x^{1-j}-x-x^{-1})/d
+ \qquad\text{up to phase}.
+\end{equation}
+For $j=3$ the numerator is $x^{-2}(x-1)(x^4+x^3-1)$.
+Thus $|a_{D_3}|=|x^4+x^3-1|$. The cap has modulus one
+even where the through entry has modulus greater than one.
+
+Fix a tangle $B$ with unknot $E$-closure and
+\[
+             p=|a_B|,\qquad h=\int\log^+p\,\dd\mu>0 ,
+ \qquad \log^+ r=\log\max(1,r).
+\]
+For example $B$ can be $D_3$ stacked with \emph{any} fixed
+tangle with unknot $E$-closure. The through entry is a product of
+nonzero Laurent polynomials up to phase, with positive span.
+Its mean square is at least two. Its modulus is nonconstant,
+since a Laurent polynomial of constant modulus is a monomial.
+
+\begin{theorem}\label{gap}
+Let $T_m$ have a knot $E$-closure and a diagram of $o(m)$
+crossings. For $S_m=T_m B^m$ and \emph{all} rational
+fillings $W\ne E$ giving knots $J_m$,
+\[
+             \jj(J_m)\ge (h-o(1))m .
+\]
+The error is uniform in $W$. For fixed $W\ne E$ the quotient
+$\jj(J_m)/m$ tends to $h$ along the indices giving knots.
+\end{theorem}
+
+We may intersperse other boxes with the $B$'s, counting them
+in $T_m$. Only products of the two entries occur in \eqref{trace}.
+
+\np{Why a complicated filling cannot cancel the growth}
+Use a real $d$ on the unit circle. Put
+$A_m=|a_{S_m}|$, $f=|F_{S_m}|$, and $b_0=|a_W|$. Define
+\[
+ H(W)=(\bar a_W,\bar b_W)
+ \begin{pmatrix}d&1\\1&d\end{pmatrix}
+ \binom{a_W}{b_W}.
+\]
+This is the bracket obtained by gluing to a reflected copy.
+It is unchanged by remarking because the two boundary changes
+cancel, including framing phases. Rational tangles therefore
+have $H(W)=d$. Expanding gives
+\[
+        |F_W|^2=v b_0^2+dH(W).
+\]
+We allow arbitrary $W$ for now and put $r=\sqrt{|dH(W)|}$.
+
+For $v>0$, the difference between $|F_W|$ and $\sqrt v\,b_0$
+has modulus at most $r$. The reverse triangle inequality in
+\eqref{trace} gives
+\[
+ b_0\left|v A_m-\sqrt v\,f\right|\le |d|\,|V_{J_m}|+fr.
+\]
+For $v<0$ we have $\sqrt{-v}\,b_0\le r$ and $|F_W|\le r$.
+Then $(-v) A_m b_0\le |d|\,|V_{J_m}|+fr$. Put
+\[
+ G_m=
+ \begin{cases}
+ |v A_m-\sqrt v\,f|&v>0,\\
+ \max(\sqrt{-v},(-v)A_m)&v<0 .
+ \end{cases}
+\]
+It follows that
+\[
+ b_0G_m\le 4\max(1,f)\max(1,|V_{J_m}|)
+                  \max(1,\sqrt{|H(W)|}).
+\]
+
+\panel{The filling contributes $b_0$ on the left. If $a_W$ is not
+identically zero, Jensen's formula gives
+$\int\log b_0\,\dd\mu\ge0$ by integrality. Thus even a filling
+chosen after seeing the stack cannot make this contribution
+negative on average.}
+
+For a rational tangle the integral slope has coordinates
+$(a,A^2 b)$ at $x=1$ up to common phase. In fact half twists
+and turns act there by the two usual integral slope operations
+$(a,c)\mapsto(a,c+a),(-c,a)$. Hence the only rational
+tangle with $a_W$ identically zero is $E$.
+
+
+\np{A logarithmic estimate}\label{log}
+An entry of a tangle bracket with $c$ crossings is, up to phase,
+an integral Laurent polynomial of span $O(c+1)$ and coefficient
+mass at most $4^c$. Indeed there are $2^c$ smoothings and each
+creates at most $c$ internal circles in total. The same bound
+holds for a reduced knot bracket. With $z=A^{-2}$ remove the
+common crossing phase. Terms have the form $z^j(-z-z^{-1})^l$
+with $0\le j,l\le c$. In particular for either $a\bar a$ or
+$F\bar F$ the span in $x=-z^2$ is at most $3c$.
+
+If $P$ is a nonzero integral Laurent polynomial of span $k$ and
+a measurable subset $D$ has normalized measure $\delta$, then
+\begin{equation}\label{logminus}
+       \int_D\log^-|P|\,\dd\mu
+        \le C k\delta\log(e/\delta),\qquad
+       \log^-u=\max(0,-\log u).
+\end{equation}
+Remove a monomial and factor over $\mathbb C$. The leading coefficient
+has modulus at least one. For a root $\rho$, the part of the circle
+with $|x-\rho|<e^{-s}$ has measure $O(e^{-s})$ uniformly in $\rho$,
+by the chord estimate. Integrating the smaller of this bound
+and $\delta$ over $s\ge0$ and summing proves \eqref{logminus}.
+
+\lead{Application to the stack.}
+Since $\log^+|P|$ is bounded by the log of its coefficient
+mass, both signs of the logarithm of a nonzero entry of $T_m$
+have integrals $o(m)$. The cap and through entries are nonzero
+by the determinant. Hence in $L^1$,
+\[
+ \frac{\log A_m}{m}\longrightarrow\log p,\qquad
+ \frac{\log f}{m}\longrightarrow0.
+\]
+It follows that $\log G_m/m$ tends to $\log^+p$ in measure.
+On $v<0$ take the maximum in the definition. On $v>0$ the
+first term dominates exponentially where $p>1$, the second
+where $p<1$. Formally on any subsequence take a further
+subsequence where both displayed limits hold pointwise
+almost everywhere. The sets $v=0$ and $p=1$ have measure zero since $v$ and $p^2$
+are nonconstant Laurent polynomials.
+
+\np{Uniformity in the filling}\label{uniform}
+The positive parts of $\log G_m/m$ are uniformly bounded by
+the coefficient estimates. On $v<0$, the negative part of
+$\log G_m$ is bounded by $\log^-\sqrt{-v}$. On $v>0$ write
+\[
+ \log G_m=\tfrac12\log v+\log|v A_m^2-f^2|
+                      -\log(\sqrt v A_m+f).
+\]
+The middle polynomial has integral coefficients and span
+$O(m)$. It is nonzero since at $x=-1$ one has $v=-3$ and
+$f=1$. The last logarithm is bounded above by $O(m)$.
+Thus \eqref{logminus} gives uniform integrability after
+division by $m$. The integral of $\log G_m/m$ tends to $h$.
+
+Integrating the inequality of Section~3 now gives, for any
+$W$ with $a_W\ne0$ as a polynomial,
+\begin{equation}\label{general}
+   \jj(J_m)+\tfrac12\int\log^+|H(W)|\,\dd\mu\ge (h-o(1))m .
+\end{equation}
+The rational filling cost on the left is bounded independently
+of the slope. For fixed $W$, equation \eqref{trace} also gives
+$|V_{J_m}|\le C_W(f+A_m)/|d|$. Since $\log^-|d|$ is integrable,
+the two $L^1$ limits above give the matching upper estimate.
+This proves Theorem~\ref{gap}.\hfill$\square$
+
+\begin{corollary}\label{margin}
+Suppose the $E$-closure of $T_m$ and the output $J_m$ are knots.
+For fixed $B$ there are $\epsilon>0$ and $m_0$ such that
+$\jj(J_m)\ge hm/2$ for $m\ge m_0$ whenever $T_m$ has
+at most $\epsilon m$ crossings. This holds for every rational
+$W\ne E$, and also for any $W$ with $a_W\ne0$ which has
+at most $\epsilon m$ crossings in \emph{some} marking.
+\end{corollary}
+\begin{proof}
+Otherwise take failures with $\epsilon=1/i$ and $m_i\ge i$.
+The reflected bracket term in \eqref{general} is $o(m_i)$ by
+its invariance and the smoothing estimate. This contradicts
+\eqref{general}.
+\end{proof}
+
+By the graded Euler characteristic, for every knot $J$,
+\[
+ \jj(J)\le\log\|V_J\|_1\le
+ \min\big(c(J)\log 4,\log\rk\Kh(J;\ff_2)\big).
+\]
+Thus both rank and crossing estimates follow from the same gap.
+
+
+\np{Finding the first box}\label{first}
+We now take care of the topology in Theorem~\ref{main}. We
+use the standard dictionary for the double branched cover
+$X_T$ of a two-string tangle. Its boundary is a torus.
+A rational filling attaches a solid torus. We use $E,I$
+also for its meridian slopes in the two elementary cases.
+They have distance one.
+
+\lead{What we need.}
+For each nontrivial prime summand $P$ of $K$ we will find a
+box $T_P$ whose cap restores $P$. Upstairs we want $X_{T_P}$
+to be the exterior of a nullhomologous knot in $\Sigma(P)$,
+irreducible with incompressible boundary. The first condition
+will keep track of homology and the second will prevent
+the other boxes from disappearing.
+
+The manifold $M=\Sigma(P)$ is irreducible by
+\href{https://msp.org/gtm/2002/05/gtm-2002-05-003p.pdf\#page=46}
+{Hillman, Section 16.3}. Its fundamental group is nontrivial
+by the Poincar\'e theorem and the
+\arx{2002.00564\#page=29}{branched covering theorem, Sakuma 4.8}.
+Consider the group
+\[
+ \Gamma=\pi_1(S^3\setminus P)/\langle\!\langle\mu^2\rangle\!\rangle
+\]
+for a meridian $\mu$. Its even subgroup is $\pi_1(M)$.
+Indeed one first takes the unbranched double cover and then
+kills a lift of $\mu^2$ by filling. Conjugation by odd elements
+adds no relations since each is an even element times $\mu$.
+
+At some crossing the Wirtinger generators on the overpass and
+incoming underpass are distinct in $\Gamma$. Otherwise the
+crossing relations would identify every generator and give
+$\Gamma=\ZZ/2$. Use a common basing path from above to the
+crossing ball, then paths inside the ball to the two meridians.
+This is possible by moving the usual Wirtinger paths in the upper
+half-space. The product of the two involutions is nontrivial and
+even. It lifts, up to the basing path, into the solid torus $V$
+over the crossing ball. Thus the core of $V$ is homotopically
+nontrivial in $M$.
+
+\np{Choosing the longitude}\label{longitude}
+The exterior $Y$ of $V$ is irreducible. A sphere there bounds a
+ball in $M$ which cannot contain the core. If $\partial Y$ compresses,
+compressing to a sphere shows that $Y$ is a solid torus.
+Write $D=|H_1(M;\ZZ)|=\det P$ by
+\href{https://web.math.ucsb.edu/~millett/Papers/1986Millett6LickorishCommMathHelv.pdf\#page=2}
+{Lickorish and Millett, pp.~349--350}.
+When $Y$ is a solid torus, the two meridians have distance $D$,
+which exceeds one since $M\ne S^3$.
+For $D=1$ the core is already nullhomologous and $Y$ suffices.
+
+For $D>1$ use the model $V=S^1\times D^2$ with involution
+$(z,w)\mapsto(\bar z,\bar w)$. Its quotient is the trivial
+two-arc ball up to marking. Indeed, write the disk as a rectangle
+with one coordinate reflected. Quotienting the two reversed
+coordinates gives a disk with two marked points, times the
+remaining interval. In this product take the invariant curve
+\[
+      u\longmapsto (e^{\ci Du},\rho e^{\ci b u}),\qquad
+       0<\rho<1,\quad b=\pm1.
+\]
+It represents $D$ times the old class and is nullhomologous.
+Its exterior inside $V$ fibers over an annulus with one cone of
+order $D$, by the circle action of weights $(D,b)$. It glues
+to $Y$ along an incompressible torus if $\partial Y$ is
+incompressible. Otherwise write the meridian of $Y$ as
+$D\lambda+t\mu$ in product longitude and meridian coordinates.
+Take $b\ne t$. Its distance from the regular fiber is
+$D|t-b|\ge2$. This gives a Seifert space over a disk with two
+cone points, again irreducible with incompressible boundary.
+
+The new curve projects to an arc ending on $P$ with interior
+disjoint from $P$. A neighborhood of the arc is two balls joined
+by a tube and meets $P$ in trivial caps. Its lift is the two
+balls joined by two tubes, a neighborhood of the new curve.
+Use the complementary ball for $T_P$. Take the meridian as $E$
+and, by a half-twist power fixing $E$, take the Seifert longitude
+as $I$. A half turn exchanging both pairs of leads keeps the two
+slopes and permits the required orientation in a connected sum.
+
+\np{What survives a change of slope}\label{connector}
+Stack the $T_P$, with multiplicity, to form $T$. Omit them
+for $K=U$. We will include many additional boxes with unknot
+cap. We describe the construction upstairs.
+
+For a stack of $r$ boxes, attach their covers to
+\[
+      (\text{disk with }r\text{ open disks removed})\times S^1 .
+\]
+The circle has slope $E$ on each incident torus, including the
+outer torus. To see this, the disks meeting two strands between
+boxes lift to annuli whose cores have that slope. Thicken the
+boundary collars and these annuli. Transverse to the circles
+this joins $r$ annuli by $r-1$ bands in a chain. Orient the
+fibers successively along the chain. The resulting circle bundle
+over the planar base is trivial.
+
+For example apply this description inside $D_3$, before the final
+quarter turn. The two rotated braids cover solid tori. Their
+meridians have distances three and two from the inner $E$ slopes,
+since filling by these slopes gives the two-braid traces.
+Thus $X_{D_3}$ is Seifert fibered over a disk with cone orders
+three and two. It has incompressible boundary.
+
+\lead{The important asymmetry.}
+On the outside of the stack, filling by $E$ is filling along
+the fiber. Downstairs we have seen the connected sum it restores.
+Every other slope has positive distance $p$ from the fiber.
+It caps the outer circle of the base by a disk with a cone of order $p$,
+with no cone if $p=1$. If at least four inner boundaries remain,
+the resulting Seifert region is irreducible and has incompressible
+boundary. The same holds before filling. Here and above the
+elementary Seifert assertions follow also by taking a finite
+surface cover of the base orbifold and lifting to a circle
+product. A disk with two cone orders at least two lifts to
+a surface other than a disk.
+
+Attaching irreducible pieces with incompressible boundary
+preserves irreducibility and incompressibility of the seams
+by the innermost-circle argument. In passing to the JSJ
+decomposition adjacent Seifert regions can join. The multiset
+of hyperbolic pieces is precisely the union of those of the
+attached covers, both before and after every non-$E$ filling.
+
+\np{A choice of hyperbolic pieces}\label{markers}
+We give the construction from project Note 10, Lemma 6, in the
+form needed here. For every large $\ell$ there are at least
+$2^\ell/4$ two-string tangles of cost $O(\ell)$ with unknot cap
+whose covers are hyperbolic knot exteriors, mutually
+nonhomeomorphic even allowing reflection.
+
+Use the pillowcase $(\RR^2/\ZZ^2)/\{\pm1\}$ with the four
+half-lattice classes marked. Take upper horizontal and lower
+vertical pairs of caps. Between them transport the lower ends
+to the upper ones by words
+\[
+ L^{a_1}U^2\cdots L^{a_\ell}U^2,\quad
+ L=\begin{pmatrix}1&0\\2&1\end{pmatrix},\quad
+ U=\begin{pmatrix}1&1\\0&1\end{pmatrix},\qquad a_j=1,2.
+\]
+Here the letters denote pillowcase maps. Translation by
+$(1/2,0)$ commutes with both. It exchanges the two lower caps
+and reverses each upper cap. Extend it across the product
+cylinders and the end balls. The fixed set in each ball
+is a trivial arc. The quotient is $S^3$ with branch unknot,
+since the two moving fixed points form a two-strand braid
+between single caps. The two-bridge knot upstairs descends
+to one arc joining two points of that unknot. Drilling the
+arc as in Section~\ref{longitude} gives the required tangle.
+
+For the diagram bound, quotient coordinates are $X=2x_0,Y=y_0$
+for original coordinates $(x_0,y_0)$. The legs of the arc
+are at $(0,j/2)$, $j=0,1$, the fixed-set points at $(1/2,j/2)$.
+The induced shears $(X,Y)\mapsto(X+2Y,Y),(X,Y+X)$ fix the
+two legs individually. On the punctured sphere they can be
+realized by moving the other two points while keeping the
+legs fixed. Indeed the former is a full twist and the latter
+a half twist on a folded seam. Equivalently, after retaining
+only the two labeled legs every orientation-preserving map is
+isotopic to the identity relative to them. Choose fixed motions
+for the two letters. The exchanged lower cap disks make the lower joining arc
+trivial. Drilling leaves a product annulus below and two
+exposed end disks above. Concatenate the annular braids
+with these fixed end pieces.
+Extend one end disk through the central hole by a straight collar
+with two strands. Each fixed motion crosses this collar only a
+bounded number of times, so each letter costs $O(1)$.
+
+\np{Counting the exteriors}\label{count}
+Let $(x_0,y_0)^t$ be the last column of the word matrix.
+Then $y_0/x_0=[2a_1,2,\ldots,2a_\ell,2]$ as a positive continued
+fraction. The words have distinct slopes, $y_0$ odd and
+$1<x_0<y_0/2$. With upper meridian horizontal the slope is
+$x_0/y_0$. Hence these are hyperbolic knots by
+\arx{2001.09564\#page=3}{Akiyoshi et al., p.~3}.
+By \arx{0904.1856\#page=9}{Schubert's classification in
+Ohtsuki, Riley and Sakuma, Theorem 3.1} and the
+\href{https://doi.org/10.1090/S0894-0347-1989-0965210-7}
+{knot complement theorem}, at most four words yield the same
+unoriented exterior. Indeed the possible residues modulo $y_0$
+are $\pm x_0^{\pm1}$ and each has at most one representative
+in our range. This proves the count.
+
+Fix one of these boxes $H_0$ and put $B=D_3 H_0$.
+Its unknot cap makes $X_B$ a knot exterior in $S^3$.
+Correct its marking by a fixed vertical twist power so that
+$I$ is its preferred longitude. This keeps $p=|a_B|$ unchanged.
+For each of the variable choices $L$ above, use the stack
+\[
+                   T B^m L\overline{L}
+\]
+where $\overline L$ is its diagrammatic mirror. For $m\ge2$
+the hypotheses of Section~\ref{connector} hold, listing the
+factors of $B$ separately and absorbing twists into markings.
+The multiset of unoriented hyperbolic pieces contains the two
+copies from $L,\overline L$ in addition to a fixed multiset.
+Subtracting the latter recovers the choice, even if that type
+also occurred in the fixed part.
+
+Every noncap knot output $J$ is prime. Indeed a decomposition
+would split its irreducible cover as a sum of two covers
+different from $S^3$ by the branched covering theorem.
+Furthermore
+\[
+ \vol(\Sigma(J))\ge\sum_{P}\vol(X_{T_P})+m\vol(X_{H_0})
+             \ge\vol(\Sigma(K))+m\vol(X_{H_0}).
+\]
+Here we use additivity of simplicial volume and its
+\href{https://people.math.ethz.ch/~iozzi/BBFIPP_revised1021.pdf\#page=6}
+{monotonicity under filling, Bucher et al., Theorem 3 and Corollary 4},
+with the usual hyperbolic volume normalization.
+
+\np{One crossing away}\label{crossing}
+The marked slope $I$ still has to be checked for the entire
+stack. All cores in the prescribed cap fillings are
+nullhomologous. In each exterior a Seifert surface gives a
+longitude zero in first homology and intersection with it
+splits off the meridian. Filling kills this meridian. The
+joining annuli identify the meridians up to sign. Thus for
+the cover $X$ of the whole stack, Mayer--Vietoris gives
+\[
+        H_1(X;\ZZ)=\ZZ\langle E\rangle\oplus H_1(\Sigma(K);\ZZ).
+\]
+The outer boundary maps into the meridian summand since
+the planar product's homology is generated by the circle
+and the inner boundary sections.
+
+At $x=1$ put $\sigma=A^2 b/a$. This is a signed rational number
+and adds on stacking by $d=0$. It vanishes for each $T_P$ and
+for the corrected $B$, because the $I$ filling has infinite
+first homology. Mirroring negates it, so its value for the
+whole stack is zero. Thus the $I$ filling again has infinite
+first homology, by the link determinant formula. Since $I$
+maps into the free summand it must map to zero. Every slope
+$E+nI$ therefore gives the original first homology. In particular
+the order is odd so the branch set is a knot. The torsion linking
+pairing is preserved as well. Represent torsion classes by cycles
+in the interior of $X$ and bound a multiple of the first by
+a two-chain already in $X$. Its intersection with the second
+computes the same linking value in both fillings.
+
+The slopes $E\pm2I$ are quarter-turned two-crossing braids.
+Changing one crossing cancels the pair and restores $K$.
+The strict volume increase proves distance exactly one.
+
+\lead{Proof of Theorem~\ref{main}.}
+Take $\ell=\lfloor\delta m\rfloor$ with fixed $\delta>0$ so
+small that the variable pair costs at most $\epsilon m/2$ in
+Corollary~\ref{margin}. For fixed $K$, the initial $T$ costs at most
+the other half eventually. Taking $m=\lfloor aN\rfloor$ for a sufficiently
+small absolute $a>0$ leaves room for the two closing crossings.
+The exponential count, the rank bound and the volume estimate
+now hold with a common absolute $\gamma>0$ by decreasing it
+if necessary. Section~\ref{white} makes the threshold uniform.
+
+
+\np{Keeping the construction linear in the input}\label{white}
+The cable in Section~\ref{longitude} can have large winding.
+We replace it inside every selected crossing by one of finitely
+many fixed patterns, using the same crossing as in
+Section~\ref{first}.
+
+Use the Whitehead link $A_0\cup A_1$ of two unknotted
+components. In the $[2,1,2]$ plat
+$\sigma_2^2\sigma_1^{-1}\sigma_2^2$ the middle crossing
+exchanges oppositely directed strands of a single component.
+Thus the two intercomponent blocks contribute opposite linking
+numbers. Its exterior $Z$ is hyperbolic
+(\arx{2002.00564\#page=45}{Sakuma, Section 7.1}).
+
+There is an involution reversing both components. In the
+pillowcase of Section~\ref{markers} take the two primitive cap
+directions $u,v$ of this link. Since $|\det(u,v)|=8$, they
+agree modulo two. Translation by $u/2$, equivalently $v/2$,
+reverses each cap. Extending across the balls gives the inversion
+with branch unknot. Drill the image arc of $A_0$ in the quotient.
+The remaining tangle has solid torus cover and no local knot,
+since it closes to the unknot. By
+\href{https://msp.org/pjm/1982/100-2/pjm-v100-n2-p02-s.pdf\#page=3}
+{Bleiler, Lemma 1.2} its arcs therefore admit a separating disk.
+The arcs are individually trivial, so this tangle is rational.
+
+Lifting an identification of the unmarked trivial pairs identifies
+the exterior of $A_0$ equivariantly with $V$. Now $A_1$ is a
+winding-zero knot there and bounds a surface inside $V$. If
+$\partial Y$ is incompressible, glue $Y$ to $Z$. Otherwise the
+meridian of $Y$ has nonzero distance from that of $V$. Varying the
+identification by $(z,w)\mapsto(z,zw)$ and its powers commutes
+with conjugation and gives distinct slopes on the first cusp
+of $Z$. By \arx{2002.00564\#page=45}{hyperbolic Dehn filling,
+Sakuma, Theorem 7.1}, all but a fixed finite set give hyperbolic
+exteriors. One more twist choice than the size of this set suffices.
+
+Drill the image arc of $A_1$ as before. Even the longitude
+correction uses only fixed local data, by the surface in $V$.
+Cut the region between the two spheres along a thin tube about
+a radial interval missing the strands. The resulting disk product is a fixed
+addition to the complementary diagram. Thus each prime costs
+$c(P)+O(1)$. By
+\arx{0805.4706\#page=1}{Lackenby, Theorem 1.1},
+$\sum c(P)\le152c(K)$. This gives exactly the threshold of
+Theorem~\ref{main}.\hfill$\square$
+
+
+\np{Can the reflected bracket recognize a unit?}\label{norm}
+Call $K$ a unit if $V_K=1$ as a Laurent polynomial. We now ask
+a different question about the same operation of adding boxes.
+For any $T$ with $E$-closure $K$, write
+\[
+ R=a_T\bar a_T,\quad N=F_T\bar F_T,\quad
+ B_0=(1-N)/v,\qquad Q_T=\frac{1-dH(T)}{v}=B_0+R.
+\]
+The bar inverts the variable. These are integral Laurent
+polynomials in $x$. Indeed $R,N$ are by Section~\ref{cap},
+and $N=1$ at both zeros of $v$.
+At $A=e^{\ci\pi/3}$ each circle weighs one and the smoothing
+weights sum to one. This gives one zero of $v$ and conjugation
+gives the other. Divide by the monic quadratic after removing
+a monomial.
+
+The product $dH(T)$ depends only on the unmarked tangle.
+If \emph{some} rational filling gives a unit, move it to $E$.
+In this marking $N=1$, so $Q_T=P\bar P$ with $P$ integral
+Laurent. We call this passing the norm test. An irreducible
+factor invariant under inversion up to a unit must occur to
+even order in any nonzero reduction of such a norm.
+
+\begin{theorem}\label{criterion}
+Let $T$ be any two-string tangle with knot cap $K$.
+If $V_K=1$, every $T D_mD_n$ passes the norm test.
+Otherwise the passing pairs in $\ZZ^2$ form a finite union of
+translates of subgroups of rank at most one. Thus only $O_T(M+1)$
+pairs in $[-M,M]^2$ pass, and only finitely many on $(m,m^2)$.
+
+For $C\ge1$ there is a list of $O(C\log(2C))$ pairs of size
+$O(C)$ that suffices simultaneously for all such $T$ with
+at most $C$ crossings. Every nonunit cap gives a failure on
+the list at a simple reciprocal quadratic factor modulo a prime
+of size $O(C)$.
+\end{theorem}
+
+\noindent The cap remains $K$ throughout. A failure rules out
+\emph{all} rational unit fillings of that open tangle. The count
+in this theorem is of parameters on one knot, not knot types.
+
+\np{Lifting an infinite set of tests}\label{lift}
+Put $Y=x+x^{-1}$ and
+\[
+ G(z)=(z+x/z-Y)(1/z+z/x-Y).
+\]
+By \eqref{aj} we have
+\[
+ s^2 Q_{T D_m D_n}=L(x,x^m,x^n),\qquad
+ L(x,z,w)=s^2 B_0+R\,G(z)G(w).
+\]
+Multiplying by $s^2$ does not change the norm test. For the
+reverse implication, $s=-(x-1)^2/x$ and the exponent of $x-1$
+doubles in a norm. A factor giving the norm on the right
+is therefore divisible by $s$.
+
+Assume $V_K\ne1$. Then $B_0\ne0$. Indeed $N=1$ would force
+a signed monomial by span, and $V_K(1)=1,V_K'(1)=0$ force it
+to be one. The derivative follows by differentiating the Jones
+skein relation at a crossing change, since the two-component
+smoothing has value $-2$ at one. Also $R(1)\ne0$.
+
+If the specialized polynomial is $P\bar P$, its constant
+coefficient is the sum of squares of the coefficients of $P$.
+This is bounded by $\|L\|_1$, independently of both indices.
+Thus $P$ is a sum of at most $\|L\|_1$ signed monomials, allowing
+repetition. For a fixed number and signs, write the norm identity
+as
+\[
+ \sum_{i,j}\epsilon_i\epsilon_j x^{u_i-u_j}-L(x,x^m,x^n)=0.
+\]
+Partition terms into blocks of coefficient sum zero, requiring
+equal exponents within each block. Extra coincidences do no harm.
+There are finitely many choices, each an integral affine system
+in $m,n$ and the $u_i$. Each nonempty integer solution set projects
+to a translate of a subgroup.
+
+If some projection has rank two, its rational affine span is the
+whole plane. Linear algebra gives a rational affine section for
+the $u_i$. Clear all denominators by $k\ge1$, replacing each
+exponent $a+bm+cn$ by $X^{ka}Z^{kb}W^{kc}$. Each matched
+equality persists, so $L(X^k,Z^k,W^k)$ is a Laurent norm under
+inversion of all three variables. We rule this out next.
+
+\np{An irreducible curve for every nonzero target}\label{curve}
+Work over an algebraically closed field of characteristic zero
+or prime to $2k$. For $x\ne0$ put
+\[
+ S=z+x/z,\qquad g(S)=(S-Y)(S-xY)/x,
+ \qquad G(z)=g(S).
+\]
+Suppose the roots of $g$ are distinct, neither is $\pm2\sqrt x$,
+and $g$ is unramified with distinct values at those two inputs.
+These conditions hold for transcendental $x$. One may check
+the nonidentities at $x=4$ over the rationals. They also exclude
+only boundedly many $x$ in all sufficiently large characteristics.
+
+\begin{lemma}\label{irreducible}
+Under these assumptions for each $c\ne0$ the Laurent equation
+$G(Z^k)G(W^k)=c$ is irreducible.
+\end{lemma}
+\begin{proof}
+The function $G$ has four simple nonzero zeros. Every finite
+value other than the critical value of $g$ has a simple preimage
+under $G$. Indeed two distinct inputs to $g$ with the same
+value cannot both be branch values of $z+x/z$.
+
+Over the rational function field in $W$, first solve
+$g(S)=c/G(W^k)$. The quadratic discriminant has a simple pole
+at a zero of $G(W^k)$, so this extension has degree two and
+$S$ has a simple pole upstairs. Next solve $z^2-Sz+x=0$.
+Choose $\sigma$ from $\pm2\sqrt x$ such that $c/g(\sigma)$ is
+not the critical value of $g$. Choose a simple preimage under
+$G(W^k)$. On the branch $S=\sigma$ the first extension is
+unramified there, and $S-\sigma$ has a simple zero. Thus
+$S^2-4x$ has a simple zero and this second degree is two.
+
+At the pole of $S$ the two solutions have orders $1,-1$
+without further ramification, by expanding $\sqrt{1-4x/S^2}$.
+Thus $z$ has a simple zero, and $Z^k=z$ gives degree $k$ by
+Eisenstein. All intermediate generators are recovered from $Z$.
+The total degree $4k$ is exactly the degree after clearing
+negative powers of $Z$. The polynomial is primitive over the
+Laurent ring in $W$, since its leading coefficient is proportional
+to $G(W^k)$ and its middle coefficient a multiple thereof minus
+$c$. This proves the lemma.
+\end{proof}
+
+\np{A linear budget for the twists}\label{linear}
+Take $x=X^k$ over an algebraic closure of $\mathbb Q(X)$ and
+$c=-s^2 B_0/R$. Lemma~\ref{irreducible} rules out the lifted
+norm of Section~\ref{lift}. Its two factors would have identical
+support sizes in $(Z,W)$, hence neither could be a unit.
+This proves the first assertion of Theorem~\ref{criterion}.
+
+To prove the second, take $C$ large and choose a prime
+$p\in[20C,40C]$ for which $(N-1)R$ remains nonzero as a
+polynomial modulo $p$. The coefficient bound is $2\cdot256^C$
+by Section~\ref{log}, whereas the product of those primes is
+$\exp((20+o(1))C)$ by the prime number theorem. Use the cyclic
+group of order $p+1$ in $\ff_{p^2}^\times$. All but $o(p)$
+elements $\xi$ have order $M$ with $k=(p+1)/M\le p^{1/8}$.
+Indeed the number missed is at most $(p+1)p^{-1/8}\tau(p+1)$,
+where the divisor count satisfies $\tau(n)\ll n^{1/16}$.
+In the prime power formula use $a+1\le l^{a/16}$ at primes
+$l\ge2^{16}$, and a fixed factor at each smaller prime.
+
+Take such a $\xi$ satisfying Section~\ref{curve} and avoiding
+the zeros of $(N-1)R$. The two spans cost at most $6C$ choices.
+The order exceeds six, so $s,v$ are nonzero. Since Frobenius
+is inversion, $c=-s^2B_0/R$ at $\xi$ belongs to $\ff_p^\times$.
+
+\lead{Counting solutions.}
+With $x=\xi$ parametrize the order-$p+1$ group by
+$Z=(u+b)/(u-b)$, $u\in\mathbb P^1(\ff_p)$, $b^p=-b\ne0$,
+and similarly for $W$. The transformed equation in
+Lemma~\ref{irreducible} is defined over $\ff_p$ since coefficient
+Frobenius inverts $x,Z,W$ together. Fractional linear changes
+preserve irreducibility on the product of projective lines.
+Clearing denominators in reduced form gives an absolutely
+irreducible affine equation of degree $d_0\le8k$, by bidegree
+$(4k,4k)$. There are no finite rational poles.
+
+\np{One list for every input of bounded size}
+By the
+\href{https://aiezzi.it/documents/art4.pdf\#page=1}
+{Aubry--Perret bound as stated by Hou and Iezzi, (1.2)},
+the affine point count is at least
+\[
+ p+1-(d_0-1)(d_0-2)\sqrt p-d_0.
+\]
+Discard fibers with $G'(Z^k)=0$. This costs at most $16k^2$
+points, since $G'$ has at most four nonzero roots. At least
+$p/2$ points remain for $p$ large. The power map has at most
+$k^2$ preimages per pair, with image in the subgroup generated
+by $\xi$. Writing $Z^k=\xi^m,W^k=\xi^n$ gives at least
+$p/(2k^2)$ residue pairs modulo $M$. Lifting each index to
+$[0,p]$ gives at least $p/2$ pairs.
+
+For each pair $Q_{T D_mD_n}(\xi)=0$. Shifting $m$ by $p+1$
+preserves the value and changes the derivative under
+$\mathcal D=x\,\dd/\dd x$ by
+\[
+ (p+1)R\,\xi^m G'(\xi^m)G(\xi^n)/s^2\ne0 .
+\]
+One choice gives a simple root. Its minimal polynomial is an
+irreducible reciprocal quadratic since $\xi^p=\xi^{-1}\ne\xi$.
+Thus the norm condition fails.
+
+To choose pairs independently of the diagram take all quadruples
+$(p,\xi,c,e)$ with the interval, order and curve conditions
+above, $c\in\ff_p^\times$, $e\in\ff_{p^2}$. Require
+$G(\xi^m)G(\xi^n)=c$ and
+$\mathcal D(G(x^m)G(x^n))|_\xi\ne e$. For our input use
+$e=\mathcal D(-s^2 B_0/R)|_\xi$. The same shift argument gives
+at least $p/2$ choices for each quadruple in the common square
+$[0,80C+1]^2$. There are only polynomially many quadruples.
+Greedily cover at least the average fraction, $\gg1/C$, of
+the remaining quadruples at each step. This gives the stated
+list, enlarging $C$ to a fixed threshold for small inputs.
+This proves Theorem~\ref{criterion}.\hfill$\square$
+
+\panel{This characterizes the equality $V_K=1$. The converse
+uses $N\ne1$ to produce a failed test. There is no argument
+here that nontrivial topology alone forces a failure.}
+
+
+\np{Two cuts without added boxes}\label{plats}
+The following examples give a comparison with earlier tests
+on actual prime knots. The code \texttt{plats18.py} computes
+every entry below using only integer smoothing. Read a
+six-plat from top to bottom with adjacent caps. Write
+$[a,b]=aba^{-1}b^{-1}$ and take
+\[
+ \begin{aligned}
+ D&=(\sigma_1\sigma_2)^3,\qquad
+ g=[[\sigma_2^2,\sigma_3^r],\sigma_4^s],\\
+ W&=[D^k,gD^kg^{-1}]\sigma_2\sigma_4,\qquad
+ f=V_{\operatorname{plat}(W)} .
+ \end{aligned}
+\]
+The top arrows are $+--++-$ with $+$ downward. The prefix is
+pure and its writhe is zero. The suffix joins the three bridges
+into one component and gives writhe two.
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+$(k,r,s)$ & Crossings drawn & Degrees & $\|f\|_1$\\
+\midrule
+$(10,2,2)$ &322& $[-49,79]$ & $2419941287$\\
+$(20,-4,4)$ &610& $[-99,163]$ & $1482595470802655$\\
+\bottomrule
+\end{tabular}
+\end{center}
+In both rows $f\equiv1\bmod (t^k-1)$, and the derivatives of
+$f-1$ vanish through order eight at $1$ and two at $-1$.
+In particular the determinant is one and the curvature of
+Note 17 vanishes. Each knot is prime. Indeed its bridge number
+is at most three and it is nontrivial by span. A composite would
+have two two-bridge factors by Schubert's bridge formula. Each
+would have determinant one and so be trivial.
+
+Remove the two short arcs on strands four and five immediately
+below the last crossing. The original closure is $E$. Let $Y$
+be the bracket with a turnback $e_4$ instead, applying the
+\emph{same} writhe correction to both brackets. Thus $|va|^2=|f-dY|^2$.
+The polynomial $P=v^2Q_T=v(1-f\bar f)+|f-dY|^2$ gives
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+$k$ & $j$ & $(p,b)$ & $t^j(P,tP')\bmod(p,t^2-bt+1)$\\
+\midrule
+10 &130& $(13,7)$ & $(0,3+10t)$\\
+20 &263& $(41,31)$ & $(0,32+9t)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The discriminants $6,14$ are nonsquares in the respective fields.
+Both factors are simple. Thus neither open tangle admits a
+rational unit filling, whatever the marking.
+
+\np{The condition on every mixed disk}\label{mixed}
+In the project comparison one test concerns \emph{all} disks
+meeting the knot three times with mixed signs. If some full twist
+power there gives determinant greater than one, the knot after
+$j\ne0$ full twists must have at least $3|j|$ crossings.
+Here is why the examples pass even this test.
+
+Write $f_j=f+(t^{-3j}-1)b$ with $b$ integral Laurent independent
+of $j$, by the two eigenvalues of a full twist on three strands
+(project Note 13, Theorem 12). Indeed the normalized twist acts
+as one on the turnback ideal and $t^{-3}$ on the quotient,
+and $f_1-f$ vanishes at all cube roots of unity. At $\ci$ the
+knot values are real by Lickorish and Millett. Taking $j=2,1$
+in turn gives $b(\ci)=0$.
+
+If $\spn f_j<N=3|j|$, then $f_j$ is determined modulo $t^N-1$
+by $f$, with at most one exponent per residue. Lift the folded
+polynomial to each interval $[u,u+N-1]$ starting at an occupied
+residue. For a lift $a$, only $t^{-a'(1)}a$ has derivative
+zero at one. Retain equality to $f$ at $\ci$ and also equality
+of derivatives there if $4\mid N$.
+For $N\le\spn f$ the exact check leaves only $f_j=1$, at the
+multiples of three dividing $3k$. Evaluation at $-1$ for $N$
+odd or differentiation there for $N$ even forces $b(-1)=0$.
+
+For $N>\spn f$ every other lift besides $f$ moves a proper
+nonempty prefix $P$ of $f$ up by $N$, then shifts by $-mN$
+where $m=P(1)$. The check at $\ci$ requires
+\[
+ P(\ci)=(z^m-1)/(z-1),\quad z=\ci^N,
+\]
+with value $m$ for $z=1$ by the derivative check. Every prefix
+has nonreal value. For $z\ne1$ both coordinates must be at
+most one in modulus. The only such $(P(\ci),m)$ are $(-\ci,1)$
+in row one and $(\ci,1),(1+\ci,0)$ in row two, all impossible.
+So $f_j=f$ and $b=0$. In either range every twist has determinant
+one. This proves the test since $\spn f_j\le c(K_j)$.
+
+\panel{A stronger test requires either all $f_j=1$ or
+$c(K_j)\ge3|j|$ for every $j\ne0$. Both examples fail it.
+Insert $D^k$ at the middle $D^{-k}$ in the commutator.
+Cancellation leaves $D^k\sigma_2\sigma_4$. Rotate the top
+cap on strands one and two through the full twists. Only one
+strand remains there, giving the two-crossing unknot. Thus
+$c(K_k)=0$ while $f_0\ne1$.}
+\end{document}
