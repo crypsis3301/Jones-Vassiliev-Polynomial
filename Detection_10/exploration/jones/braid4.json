@@ -1,0 +1,297 @@
+{
+  "h": 4,
+  "shadow": [
+    1,
+    2,
+    1,
+    2,
+    1,
+    2,
+    1,
+    2
+  ],
+  "crossings": 8,
+  "assignments": 256,
+  "unit_count": 88,
+  "unit_masks": [
+    7,
+    14,
+    15,
+    19,
+    23,
+    25,
+    27,
+    28,
+    29,
+    30,
+    31,
+    35,
+    38,
+    39,
+    46,
+    49,
+    50,
+    54,
+    55,
+    56,
+    57,
+    58,
+    59,
+    60,
+    62,
+    70,
+    71,
+    76,
+    78,
+    92,
+    98,
+    99,
+    100,
+    103,
+    108,
+    110,
+    112,
+    113,
+    114,
+    115,
+    116,
+    118,
+    120,
+    124,
+    131,
+    135,
+    137,
+    139,
+    140,
+    141,
+    142,
+    143,
+    145,
+    147,
+    152,
+    155,
+    156,
+    157,
+    163,
+    177,
+    179,
+    184,
+    185,
+    193,
+    195,
+    196,
+    197,
+    198,
+    199,
+    200,
+    201,
+    205,
+    206,
+    209,
+    216,
+    217,
+    220,
+    224,
+    225,
+    226,
+    227,
+    228,
+    230,
+    232,
+    236,
+    240,
+    241,
+    248
+  ],
+  "descending_count": 32,
+  "descending_masks": [
+    7,
+    14,
+    23,
+    28,
+    29,
+    31,
+    46,
+    56,
+    58,
+    62,
+    71,
+    92,
+    112,
+    113,
+    116,
+    124,
+    131,
+    139,
+    142,
+    143,
+    163,
+    184,
+    193,
+    197,
+    199,
+    209,
+    224,
+    226,
+    227,
+    232,
+    241,
+    248
+  ],
+  "witness": {
+    "mask": 227,
+    "braid": [
+      1,
+      2,
+      -1,
+      -2,
+      -1,
+      2,
+      1,
+      2
+    ],
+    "start": 0,
+    "step": 1,
+    "encounters": [
+      {
+        "vertex": 0,
+        "over": true
+      },
+      {
+        "vertex": 1,
+        "over": true
+      },
+      {
+        "vertex": 3,
+        "over": true
+      },
+      {
+        "vertex": 4,
+        "over": true
+      },
+      {
+        "vertex": 6,
+        "over": true
+      },
+      {
+        "vertex": 7,
+        "over": true
+      },
+      {
+        "vertex": 1,
+        "over": false
+      },
+      {
+        "vertex": 2,
+        "over": true
+      },
+      {
+        "vertex": 4,
+        "over": false
+      },
+      {
+        "vertex": 5,
+        "over": true
+      },
+      {
+        "vertex": 7,
+        "over": false
+      },
+      {
+        "vertex": 0,
+        "over": false
+      },
+      {
+        "vertex": 2,
+        "over": false
+      },
+      {
+        "vertex": 3,
+        "over": false
+      },
+      {
+        "vertex": 5,
+        "over": false
+      },
+      {
+        "vertex": 6,
+        "over": false
+      }
+    ],
+    "jones": {
+      "0": 1
+    }
+  },
+  "cuts": {
+    "partition_count": 119,
+    "min_edges": 6,
+    "minimizing_side": [
+      0,
+      1
+    ],
+    "possible_four_point_cut": false
+  },
+  "support": {
+    "minimum_degree": 4,
+    "ranks": [
+      {
+        "degree": 0,
+        "columns": 1,
+        "rank": 1
+      },
+      {
+        "degree": 1,
+        "columns": 9,
+        "rank": 9
+      },
+      {
+        "degree": 2,
+        "columns": 37,
+        "rank": 37
+      },
+      {
+        "degree": 3,
+        "columns": 93,
+        "rank": 93
+      },
+      {
+        "degree": 4,
+        "columns": 163,
+        "rank": 147
+      }
+    ],
+    "monomial_masks": [
+      7,
+      15,
+      23,
+      28,
+      29,
+      30,
+      35,
+      43,
+      51,
+      56,
+      57,
+      58
+    ],
+    "support_masks": [
+      7,
+      28,
+      35,
+      56,
+      71,
+      92,
+      99,
+      120,
+      135,
+      156,
+      163,
+      184,
+      199,
+      220,
+      227,
+      248
+    ]
+  },
+  "scope": "Bit i means positive crossing i, numbered from zero. Each monomial mask selects variables in one product over F2. The minimum degree is for any nonzero function supported inside the Jones-one set on this shadow. Descending assignments certify unknots. Other units remain unclassified by this test. A cut of at most four edges is only a necessary condition for a four-point circle with at least two crossings on each side. These tests do not decide Jones detection or minimality."
+}

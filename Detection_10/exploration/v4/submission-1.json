@@ -1,0 +1,21 @@
+{
+  "id": "bridge-ideal",
+  "author": "coordinator",
+  "status": "candidate",
+  "introduce": {
+    "predicates": {
+      "independence": {
+        "types": [],
+        "meaning": "For every b-bridge presentation of a Jones unit with b≥2, the two cap vectors are independent at every nonzero complex specialization in the full matching module. Their minor ideal I has finite index and I times its conjugate contains 1+D+...+D^(b−2)."
+      }
+    },
+    "questions": [
+      "independence"
+    ]
+  },
+  "then": "independence",
+  "source": "exploration/v4/README.md",
+  "reason": "The reduced Gram determinant gives the ideal inclusion. All nonzero roots are simple and inverse roots are conjugate, by an algebraic unit norm argument.",
+  "query": "Jones exact bridge cap ideal Laurent specialization",
+  "test": "Check the involution on x, including d²=−1, and use unreduced matching coordinates."
+}

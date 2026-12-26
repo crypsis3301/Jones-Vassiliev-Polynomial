@@ -1,0 +1,5 @@
+# Round 27. Simultaneous tests and exact detection
+
+Determine for all classical oriented knots in the oriented three-sphere whether $V_K=1$ forces triviality, with $V_U=1$ and no other assumptions. Also seek finiteness of the nontrivial prime exceptions and breakthroughs on global detection or counts through minimum crossing number, preserving the forward comparison in [Note 14](../../Detection_9/jones-moment-14/target.md) and all later accepted conditions. Separate actual exceptions from obstructions to finite testing. The reference snapshot is Jones-Vassiliev-Polynomial 86ed3865ded031693776f7a9decb3c9e98f73b95 including Detection_9, plus the local source versions through Note 26. Work locally only.
+
+The previous gap concerns forcing a nonunimodular crossing complement of a nontrivial prime at determinant one and curvature zero. Track the largest order of a root of unity, finite field size, finite type degree and group size needed to distinguish the unknot at crossing bound N. Distinguish one diagram, every minimum diagram and every diagram. Preserve the exact target alongside the finite testing problem.

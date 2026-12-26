@@ -1,0 +1,14 @@
+Four strand deletions of c passed through degree two.
+p = 2 length = 52
+lambda (-10, 8, 64, -32, 2, (1, -8), (0, 166464))
+mu (-9, 8, -64, -32, 2, (1, 4), (0, 408))
+Normalized least exponents modulo 2 (-3, -3)
+p = 3 length = 92
+lambda (-25, 24, -81, -162, 3, (2, -24), (0, 10556468861184))
+mu (-24, 24, 81, -324, 3, (2, 12), (0, -3249072))
+Normalized least exponents modulo 3 (-9, -9)
+p = 5 length = 1396
+lambda (-118, 116, 1220703125000, -610351562500, 5, (4, 960), (0, 29941136065040665414870890119923601854277133942128640000000000000000))
+mu (-117, 116, -1220703125000, -610351562500, 5, (4, -480), (0, 5471849419075845275546419200000000))
+Normalized least exponents modulo 2 (-116, -112)
+Normalized least exponents modulo 5 (-15, -14)

@@ -1,0 +1,13 @@
+All generator forms and folded identities checked.
+b = (0, 0) tau(D) = (340, -528) sign 1
+b = (1, 0) tau(D) = (145, -149) sign 1
+b = (-1, 0) tau(D) = (657, -1077) sign -1
+  root (0, 1, 0, 0) derivative norm 121 trace norm squared (32, 19)
+b = (2, 0) tau(D) = (84, 48) sign 1
+b = (-2, 0) tau(D) = (1396, -2288) sign -1
+b = (0, 1) tau(D) = (174, -307) sign -1
+b = (0, -1) tau(D) = (574, -787) sign 1
+b = (1, 1) tau(D) = (13, -24) sign -1
+  root (-1, 0, 0, 0) derivative norm 5 trace norm squared (8, 4)
+b = (-1, -1) tau(D) = (1069, -1672) sign 1
+Local residues, eigenvalues and norm tests checked for all four survivors.

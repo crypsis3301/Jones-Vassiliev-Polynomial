@@ -1,0 +1,1818 @@
+{
+  "goal": "detect Jones",
+  "state": "conditional",
+  "without": [],
+  "claims": {
+    "detect Jones": {
+      "state": "conditional",
+      "plans": [
+        {
+          "missing": [
+            "find-support"
+          ],
+          "steps": [
+            "rarity",
+            "boolean-weight",
+            "sparse-support",
+            "find-support",
+            "exclude-large",
+            "powers",
+            "amplify"
+          ],
+          "conflicts": [],
+          "implied_by_goal": [
+            "find-support"
+          ]
+        },
+        {
+          "missing": [
+            "force-reduction"
+          ],
+          "steps": [
+            "force-reduction",
+            "four-gluings",
+            "descent"
+          ],
+          "conflicts": [],
+          "implied_by_goal": [
+            "force-reduction"
+          ]
+        },
+        {
+          "missing": [
+            "trace-drop"
+          ],
+          "steps": [
+            "traces",
+            "trace-drop",
+            "rank-test"
+          ],
+          "conflicts": [],
+          "implied_by_goal": [
+            "trace-drop"
+          ]
+        },
+        {
+          "missing": [
+            "full-detection",
+            "measure-one"
+          ],
+          "steps": [
+            "measure-one",
+            "measure",
+            "satellite",
+            "full-detection",
+            "compose[Jones,full]"
+          ],
+          "conflicts": [],
+          "implied_by_goal": [
+            "full-detection",
+            "measure-one"
+          ]
+        },
+        {
+          "missing": [
+            "full-detection",
+            "sample-lift"
+          ],
+          "steps": [
+            "sample-lift",
+            "moving",
+            "full-detection",
+            "compose[Jones,full]"
+          ],
+          "conflicts": [],
+          "implied_by_goal": [
+            "full-detection",
+            "sample-lift"
+          ]
+        },
+        {
+          "missing": [
+            "full-detection",
+            "third-lift"
+          ],
+          "steps": [
+            "third-lift",
+            "satellite",
+            "full-detection",
+            "compose[Jones,full]"
+          ],
+          "conflicts": [],
+          "implied_by_goal": [
+            "full-detection",
+            "third-lift"
+          ]
+        }
+      ]
+    },
+    "lift Jones third": {
+      "state": "conditional",
+      "plans": [
+        {
+          "missing": [
+            "find-support"
+          ],
+          "steps": [
+            "rarity",
+            "boolean-weight",
+            "sparse-support",
+            "find-support",
+            "exclude-large",
+            "powers",
+            "amplify",
+            "via-unknot[Jones,third]"
+          ],
+          "conflicts": [],
+          "implied_by_goal": [
+            "find-support"
+          ]
+        },
+        {
+          "missing": [
+            "force-reduction"
+          ],
+          "steps": [
+            "force-reduction",
+            "four-gluings",
+            "descent",
+            "via-unknot[Jones,third]"
+          ],
+          "conflicts": [],
+          "implied_by_goal": [
+            "force-reduction"
+          ]
+        },
+        {
+          "missing": [
+            "measure-one"
+          ],
+          "steps": [
+            "measure-one",
+            "measure"
+          ],
+          "conflicts": [],
+          "implied_by_goal": [
+            "measure-one"
+          ]
+        },
+        {
+          "missing": [
+            "sample-lift"
+          ],
+          "steps": [
+            "sample-lift",
+            "moving",
+            "full-third",
+            "chain[Jones,full,third]"
+          ],
+          "conflicts": [],
+          "implied_by_goal": [
+            "sample-lift"
+          ]
+        },
+        {
+          "missing": [
+            "third-lift"
+          ],
+          "steps": [
+            "third-lift"
+          ],
+          "conflicts": [],
+          "implied_by_goal": [
+            "third-lift"
+          ]
+        },
+        {
+          "missing": [
+            "trace-drop"
+          ],
+          "steps": [
+            "traces",
+            "trace-drop",
+            "rank-test",
+            "via-unknot[Jones,third]"
+          ],
+          "conflicts": [],
+          "implied_by_goal": [
+            "trace-drop"
+          ]
+        }
+      ]
+    },
+    "test diagrams": {
+      "state": "derived",
+      "plans": [
+        {
+          "missing": [],
+          "steps": [
+            "four-gluings"
+          ],
+          "conflicts": [],
+          "implied_by_goal": []
+        }
+      ]
+    },
+    "certificate Jones": {
+      "state": "derived",
+      "plans": [
+        {
+          "missing": [],
+          "steps": [
+            "rarity",
+            "boolean-weight",
+            "sparse-support"
+          ],
+          "conflicts": [],
+          "implied_by_goal": []
+        }
+      ]
+    },
+    "trace surgery": {
+      "state": "derived",
+      "plans": [
+        {
+          "missing": [],
+          "steps": [
+            "traces"
+          ],
+          "conflicts": [],
+          "implied_by_goal": []
+        }
+      ]
+    },
+    "compression Ren": {
+      "state": "derived",
+      "plans": [
+        {
+          "missing": [],
+          "steps": [
+            "compression-test"
+          ],
+          "conflicts": [],
+          "implied_by_goal": []
+        }
+      ]
+    },
+    "obstruction Jones": {
+      "state": "derived",
+      "plans": [
+        {
+          "missing": [],
+          "steps": [
+            "shortcut",
+            "planar-sampling",
+            "second-jet",
+            "degree-barrier"
+          ],
+          "conflicts": [],
+          "implied_by_goal": []
+        }
+      ]
+    },
+    "renunit Ren": {
+      "state": "no_viable_route",
+      "plans": []
+    },
+    "twists": {
+      "state": "derived",
+      "plans": [
+        {
+          "missing": [],
+          "steps": [
+            "twist-divisibility"
+          ],
+          "conflicts": [],
+          "implied_by_goal": []
+        }
+      ]
+    }
+  },
+  "established": [
+    "certificate Jones",
+    "compression Ren",
+    "crossing diagrams",
+    "density Jones",
+    "growth Jones",
+    "lift full Jones",
+    "lift full third",
+    "obstruction Jones",
+    "quadratic Jones",
+    "shortcut diagrams",
+    "test diagrams",
+    "trace surgery",
+    "twists",
+    "weight cube"
+  ],
+  "edges": {
+    "chain[Jones,Jones,Jones]": {
+      "id": "chain",
+      "then": "lift Jones Jones",
+      "if": [
+        "lift Jones Jones"
+      ],
+      "status": "input",
+      "reason": "Implications between triviality tests compose on the very same knot.",
+      "source": "exploration/jones/PROOFS.md",
+      "key": "chain[Jones,Jones,Jones]"
+    },
+    "chain[Jones,Jones,third]": {
+      "id": "chain",
+      "then": "lift Jones third",
+      "if": [
+        "lift Jones Jones",
+        "lift Jones third"
+      ],
+      "status": "input",
+      "reason": "Implications between triviality tests compose on the very same knot.",
+      "source": "exploration/jones/PROOFS.md",
+      "key": "chain[Jones,Jones,third]"
+    },
+    "chain[Jones,Jones,full]": {
+      "id": "chain",
+      "then": "lift Jones full",
+      "if": [
+        "lift Jones Jones",
+        "lift Jones full"
+      ],
+      "status": "input",
+      "reason": "Implications between triviality tests compose on the very same knot.",
+      "source": "exploration/jones/PROOFS.md",
+      "key": "chain[Jones,Jones,full]"
+    },
+    "chain[Jones,third,Jones]": {
+      "id": "chain",
+      "then": "lift Jones Jones",
+      "if": [
+        "lift Jones third",
+        "lift third Jones"
+      ],
+      "status": "input",
+      "reason": "Implications between triviality tests compose on the very same knot.",
+      "source": "exploration/jones/PROOFS.md",
+      "key": "chain[Jones,third,Jones]"
+    },
+    "chain[Jones,third,third]": {
+      "id": "chain",
+      "then": "lift Jones third",
+      "if": [
+        "lift Jones third",
+        "lift third third"
+      ],
+      "status": "input",
+      "reason": "Implications between triviality tests compose on the very same knot.",
+      "source": "exploration/jones/PROOFS.md",
+      "key": "chain[Jones,third,third]"
+    },
+    "chain[Jones,third,full]": {
+      "id": "chain",
+      "then": "lift Jones full",
+      "if": [
+        "lift Jones third",
+        "lift third full"
+      ],
+      "status": "input",
+      "reason": "Implications between triviality tests compose on the very same knot.",
+      "source": "exploration/jones/PROOFS.md",
+      "key": "chain[Jones,third,full]"
+    },
+    "chain[Jones,full,Jones]": {
+      "id": "chain",
+      "then": "lift Jones Jones",
+      "if": [
+        "lift Jones full",
+        "lift full Jones"
+      ],
+      "status": "input",
+      "reason": "Implications between triviality tests compose on the very same knot.",
+      "source": "exploration/jones/PROOFS.md",
+      "key": "chain[Jones,full,Jones]"
+    },
+    "chain[Jones,full,third]": {
+      "id": "chain",
+      "then": "lift Jones third",
+      "if": [
+        "lift Jones full",
+        "lift full third"
+      ],
+      "status": "input",
+      "reason": "Implications between triviality tests compose on the very same knot.",
+      "source": "exploration/jones/PROOFS.md",
+      "key": "chain[Jones,full,third]"
+    },
+    "chain[Jones,full,full]": {
+      "id": "chain",
+      "then": "lift Jones full",
+      "if": [
+        "lift Jones full",
+        "lift full full"
+      ],
+      "status": "input",
+      "reason": "Implications between triviality tests compose on the very same knot.",
+      "source": "exploration/jones/PROOFS.md",
+      "key": "chain[Jones,full,full]"
+    },
+    "chain[third,Jones,Jones]": {
+      "id": "chain",
+      "then": "lift third Jones",
+      "if": [
+        "lift third Jones",
+        "lift Jones Jones"
+      ],
+      "status": "input",
+      "reason": "Implications between triviality tests compose on the very same knot.",
+      "source": "exploration/jones/PROOFS.md",
+      "key": "chain[third,Jones,Jones]"
+    },
+    "chain[third,Jones,third]": {
+      "id": "chain",
+      "then": "lift third third",
+      "if": [
+        "lift third Jones",
+        "lift Jones third"
+      ],
+      "status": "input",
+      "reason": "Implications between triviality tests compose on the very same knot.",
+      "source": "exploration/jones/PROOFS.md",
+      "key": "chain[third,Jones,third]"
+    },
+    "chain[third,Jones,full]": {
+      "id": "chain",
+      "then": "lift third full",
+      "if": [
+        "lift third Jones",
+        "lift Jones full"
+      ],
+      "status": "input",
+      "reason": "Implications between triviality tests compose on the very same knot.",
+      "source": "exploration/jones/PROOFS.md",
+      "key": "chain[third,Jones,full]"
+    },
+    "chain[third,third,Jones]": {
+      "id": "chain",
+      "then": "lift third Jones",
+      "if": [
+        "lift third third",
+        "lift third Jones"
+      ],
+      "status": "input",
+      "reason": "Implications between triviality tests compose on the very same knot.",
+      "source": "exploration/jones/PROOFS.md",
+      "key": "chain[third,third,Jones]"
+    },
+    "chain[third,third,third]": {
+      "id": "chain",
+      "then": "lift third third",
+      "if": [
+        "lift third third"
+      ],
+      "status": "input",
+      "reason": "Implications between triviality tests compose on the very same knot.",
+      "source": "exploration/jones/PROOFS.md",
+      "key": "chain[third,third,third]"
+    },
+    "chain[third,third,full]": {
+      "id": "chain",
+      "then": "lift third full",
+      "if": [
+        "lift third third",
+        "lift third full"
+      ],
+      "status": "input",
+      "reason": "Implications between triviality tests compose on the very same knot.",
+      "source": "exploration/jones/PROOFS.md",
+      "key": "chain[third,third,full]"
+    },
+    "chain[third,full,Jones]": {
+      "id": "chain",
+      "then": "lift third Jones",
+      "if": [
+        "lift third full",
+        "lift full Jones"
+      ],
+      "status": "input",
+      "reason": "Implications between triviality tests compose on the very same knot.",
+      "source": "exploration/jones/PROOFS.md",
+      "key": "chain[third,full,Jones]"
+    },
+    "chain[third,full,third]": {
+      "id": "chain",
+      "then": "lift third third",
+      "if": [
+        "lift third full",
+        "lift full third"
+      ],
+      "status": "input",
+      "reason": "Implications between triviality tests compose on the very same knot.",
+      "source": "exploration/jones/PROOFS.md",
+      "key": "chain[third,full,third]"
+    },
+    "chain[third,full,full]": {
+      "id": "chain",
+      "then": "lift third full",
+      "if": [
+        "lift third full",
+        "lift full full"
+      ],
+      "status": "input",
+      "reason": "Implications between triviality tests compose on the very same knot.",
+      "source": "exploration/jones/PROOFS.md",
+      "key": "chain[third,full,full]"
+    },
+    "chain[full,Jones,Jones]": {
+      "id": "chain",
+      "then": "lift full Jones",
+      "if": [
+        "lift full Jones",
+        "lift Jones Jones"
+      ],
+      "status": "input",
+      "reason": "Implications between triviality tests compose on the very same knot.",
+      "source": "exploration/jones/PROOFS.md",
+      "key": "chain[full,Jones,Jones]"
+    },
+    "chain[full,Jones,third]": {
+      "id": "chain",
+      "then": "lift full third",
+      "if": [
+        "lift full Jones",
+        "lift Jones third"
+      ],
+      "status": "input",
+      "reason": "Implications between triviality tests compose on the very same knot.",
+      "source": "exploration/jones/PROOFS.md",
+      "key": "chain[full,Jones,third]"
+    },
+    "chain[full,Jones,full]": {
+      "id": "chain",
+      "then": "lift full full",
+      "if": [
+        "lift full Jones",
+        "lift Jones full"
+      ],
+      "status": "input",
+      "reason": "Implications between triviality tests compose on the very same knot.",
+      "source": "exploration/jones/PROOFS.md",
+      "key": "chain[full,Jones,full]"
+    },
+    "chain[full,third,Jones]": {
+      "id": "chain",
+      "then": "lift full Jones",
+      "if": [
+        "lift full third",
+        "lift third Jones"
+      ],
+      "status": "input",
+      "reason": "Implications between triviality tests compose on the very same knot.",
+      "source": "exploration/jones/PROOFS.md",
+      "key": "chain[full,third,Jones]"
+    },
+    "chain[full,third,third]": {
+      "id": "chain",
+      "then": "lift full third",
+      "if": [
+        "lift full third",
+        "lift third third"
+      ],
+      "status": "input",
+      "reason": "Implications between triviality tests compose on the very same knot.",
+      "source": "exploration/jones/PROOFS.md",
+      "key": "chain[full,third,third]"
+    },
+    "chain[full,third,full]": {
+      "id": "chain",
+      "then": "lift full full",
+      "if": [
+        "lift full third",
+        "lift third full"
+      ],
+      "status": "input",
+      "reason": "Implications between triviality tests compose on the very same knot.",
+      "source": "exploration/jones/PROOFS.md",
+      "key": "chain[full,third,full]"
+    },
+    "chain[full,full,Jones]": {
+      "id": "chain",
+      "then": "lift full Jones",
+      "if": [
+        "lift full full",
+        "lift full Jones"
+      ],
+      "status": "input",
+      "reason": "Implications between triviality tests compose on the very same knot.",
+      "source": "exploration/jones/PROOFS.md",
+      "key": "chain[full,full,Jones]"
+    },
+    "chain[full,full,third]": {
+      "id": "chain",
+      "then": "lift full third",
+      "if": [
+        "lift full full",
+        "lift full third"
+      ],
+      "status": "input",
+      "reason": "Implications between triviality tests compose on the very same knot.",
+      "source": "exploration/jones/PROOFS.md",
+      "key": "chain[full,full,third]"
+    },
+    "chain[full,full,full]": {
+      "id": "chain",
+      "then": "lift full full",
+      "if": [
+        "lift full full"
+      ],
+      "status": "input",
+      "reason": "Implications between triviality tests compose on the very same knot.",
+      "source": "exploration/jones/PROOFS.md",
+      "key": "chain[full,full,full]"
+    },
+    "compose[Jones,Jones]": {
+      "id": "compose",
+      "then": "detect Jones",
+      "if": [
+        "lift Jones Jones",
+        "detect Jones"
+      ],
+      "status": "input",
+      "reason": "Compose the two implications for the same knot.",
+      "source": "exploration/jones/PROOFS.md",
+      "key": "compose[Jones,Jones]"
+    },
+    "compose[Jones,third]": {
+      "id": "compose",
+      "then": "detect Jones",
+      "if": [
+        "lift Jones third",
+        "detect third"
+      ],
+      "status": "input",
+      "reason": "Compose the two implications for the same knot.",
+      "source": "exploration/jones/PROOFS.md",
+      "key": "compose[Jones,third]"
+    },
+    "compose[Jones,full]": {
+      "id": "compose",
+      "then": "detect Jones",
+      "if": [
+        "lift Jones full",
+        "detect full"
+      ],
+      "status": "input",
+      "reason": "Compose the two implications for the same knot.",
+      "source": "exploration/jones/PROOFS.md",
+      "key": "compose[Jones,full]"
+    },
+    "compose[third,Jones]": {
+      "id": "compose",
+      "then": "detect third",
+      "if": [
+        "lift third Jones",
+        "detect Jones"
+      ],
+      "status": "input",
+      "reason": "Compose the two implications for the same knot.",
+      "source": "exploration/jones/PROOFS.md",
+      "key": "compose[third,Jones]"
+    },
+    "compose[third,third]": {
+      "id": "compose",
+      "then": "detect third",
+      "if": [
+        "lift third third",
+        "detect third"
+      ],
+      "status": "input",
+      "reason": "Compose the two implications for the same knot.",
+      "source": "exploration/jones/PROOFS.md",
+      "key": "compose[third,third]"
+    },
+    "compose[third,full]": {
+      "id": "compose",
+      "then": "detect third",
+      "if": [
+        "lift third full",
+        "detect full"
+      ],
+      "status": "input",
+      "reason": "Compose the two implications for the same knot.",
+      "source": "exploration/jones/PROOFS.md",
+      "key": "compose[third,full]"
+    },
+    "compose[full,Jones]": {
+      "id": "compose",
+      "then": "detect full",
+      "if": [
+        "lift full Jones",
+        "detect Jones"
+      ],
+      "status": "input",
+      "reason": "Compose the two implications for the same knot.",
+      "source": "exploration/jones/PROOFS.md",
+      "key": "compose[full,Jones]"
+    },
+    "compose[full,third]": {
+      "id": "compose",
+      "then": "detect full",
+      "if": [
+        "lift full third",
+        "detect third"
+      ],
+      "status": "input",
+      "reason": "Compose the two implications for the same knot.",
+      "source": "exploration/jones/PROOFS.md",
+      "key": "compose[full,third]"
+    },
+    "compose[full,full]": {
+      "id": "compose",
+      "then": "detect full",
+      "if": [
+        "lift full full",
+        "detect full"
+      ],
+      "status": "input",
+      "reason": "Compose the two implications for the same knot.",
+      "source": "exploration/jones/PROOFS.md",
+      "key": "compose[full,full]"
+    },
+    "via-unknot[Jones,Jones]": {
+      "id": "via-unknot",
+      "then": "lift Jones Jones",
+      "if": [
+        "detect Jones"
+      ],
+      "status": "input",
+      "reason": "Every listed invariant is trivial on U.",
+      "source": "exploration/jones/PROOFS.md",
+      "key": "via-unknot[Jones,Jones]"
+    },
+    "via-unknot[Jones,third]": {
+      "id": "via-unknot",
+      "then": "lift Jones third",
+      "if": [
+        "detect Jones"
+      ],
+      "status": "input",
+      "reason": "Every listed invariant is trivial on U.",
+      "source": "exploration/jones/PROOFS.md",
+      "key": "via-unknot[Jones,third]"
+    },
+    "via-unknot[Jones,full]": {
+      "id": "via-unknot",
+      "then": "lift Jones full",
+      "if": [
+        "detect Jones"
+      ],
+      "status": "input",
+      "reason": "Every listed invariant is trivial on U.",
+      "source": "exploration/jones/PROOFS.md",
+      "key": "via-unknot[Jones,full]"
+    },
+    "via-unknot[third,Jones]": {
+      "id": "via-unknot",
+      "then": "lift third Jones",
+      "if": [
+        "detect third"
+      ],
+      "status": "input",
+      "reason": "Every listed invariant is trivial on U.",
+      "source": "exploration/jones/PROOFS.md",
+      "key": "via-unknot[third,Jones]"
+    },
+    "via-unknot[third,third]": {
+      "id": "via-unknot",
+      "then": "lift third third",
+      "if": [
+        "detect third"
+      ],
+      "status": "input",
+      "reason": "Every listed invariant is trivial on U.",
+      "source": "exploration/jones/PROOFS.md",
+      "key": "via-unknot[third,third]"
+    },
+    "via-unknot[third,full]": {
+      "id": "via-unknot",
+      "then": "lift third full",
+      "if": [
+        "detect third"
+      ],
+      "status": "input",
+      "reason": "Every listed invariant is trivial on U.",
+      "source": "exploration/jones/PROOFS.md",
+      "key": "via-unknot[third,full]"
+    },
+    "via-unknot[full,Jones]": {
+      "id": "via-unknot",
+      "then": "lift full Jones",
+      "if": [
+        "detect full"
+      ],
+      "status": "input",
+      "reason": "Every listed invariant is trivial on U.",
+      "source": "exploration/jones/PROOFS.md",
+      "key": "via-unknot[full,Jones]"
+    },
+    "via-unknot[full,third]": {
+      "id": "via-unknot",
+      "then": "lift full third",
+      "if": [
+        "detect full"
+      ],
+      "status": "input",
+      "reason": "Every listed invariant is trivial on U.",
+      "source": "exploration/jones/PROOFS.md",
+      "key": "via-unknot[full,third]"
+    },
+    "via-unknot[full,full]": {
+      "id": "via-unknot",
+      "then": "lift full full",
+      "if": [
+        "detect full"
+      ],
+      "status": "input",
+      "reason": "Every listed invariant is trivial on U.",
+      "source": "exploration/jones/PROOFS.md",
+      "key": "via-unknot[full,full]"
+    },
+    "all-includes": {
+      "id": "all-includes",
+      "then": "lift full Jones",
+      "if": [],
+      "status": "input",
+      "reason": "The full sequence includes dimension two.",
+      "source": "jones-moment-15/README.md",
+      "key": "all-includes"
+    },
+    "full-third": {
+      "id": "full-third",
+      "then": "lift full third",
+      "if": [],
+      "status": "input",
+      "reason": "The full sequence includes dimension three.",
+      "source": "jones-moment-15/README.md",
+      "key": "full-third"
+    },
+    "satellite": {
+      "id": "satellite",
+      "then": "lift Jones full",
+      "if": [
+        "lift Jones third"
+      ],
+      "status": "input",
+      "reason": "The universal lift propagates through the two-sign cable argument.",
+      "source": "jones-moment-15/satellite15.tex#L486",
+      "key": "satellite"
+    },
+    "measure": {
+      "id": "measure",
+      "then": "lift Jones third",
+      "if": [
+        "mah third"
+      ],
+      "status": "input",
+      "reason": "Uniform boundedness on units suffices by Theorem 5.",
+      "source": "jones-moment-15/satellite15.tex#L486",
+      "key": "measure"
+    },
+    "trivial-measure": {
+      "id": "trivial-measure",
+      "then": "mah third",
+      "if": [
+        "lift Jones third"
+      ],
+      "status": "input",
+      "reason": "The Mahler measure of the constant polynomial one is one.",
+      "source": "exploration/jones/PROOFS.md",
+      "key": "trivial-measure"
+    },
+    "moving": {
+      "id": "moving",
+      "then": "lift Jones full",
+      "if": [
+        "sample full"
+      ],
+      "status": "input",
+      "reason": "Apply the moving-color theorem to a unit and U for each knot separately.",
+      "source": "jones-moment-35/README.md",
+      "key": "moving"
+    },
+    "specialize": {
+      "id": "specialize",
+      "then": "sample full",
+      "if": [
+        "lift Jones full"
+      ],
+      "status": "input",
+      "reason": "Equality as polynomials implies equality at all these samples.",
+      "source": "exploration/jones/PROOFS.md",
+      "key": "specialize"
+    },
+    "measure-one": {
+      "id": "measure-one",
+      "then": "mah third",
+      "if": [],
+      "status": "open",
+      "reason": "An upper bound of one on units would suffice by integrality.",
+      "query": "Mahler measure third color Jensen units",
+      "test": "Find a bound using exact unity. First test whether the proposed proof implies the refuted energy bound.",
+      "key": "measure-one"
+    },
+    "third-lift": {
+      "id": "third-lift",
+      "then": "lift Jones third",
+      "if": [],
+      "status": "open",
+      "reason": "The missing implication must concern ordinary unity exactly.",
+      "query": "third color Habiro unity",
+      "test": "Test any argument valid over arbitrary coefficients against the archived modular examples.",
+      "key": "third-lift"
+    },
+    "full-detection": {
+      "id": "full-detection",
+      "then": "detect full",
+      "if": [],
+      "status": "open",
+      "reason": "Triviality in every dimension must force the unknot.",
+      "query": "all colors surgery kernel",
+      "test": "Discharge any character-to-quantum faithfulness premise without assuming the AJ conjecture.",
+      "key": "full-detection"
+    },
+    "sample-lift": {
+      "id": "sample-lift",
+      "then": "sample full",
+      "if": [],
+      "status": "open",
+      "reason": "Obtain infinitely many growing-color samples from V=1.",
+      "query": "cyclotomic order moving color",
+      "test": "Check the color/order ratio and exclude congruences that give only n=N−1.",
+      "key": "sample-lift"
+    },
+    "energy-fails": {
+      "id": "energy-fails",
+      "then": "energy third",
+      "if": [],
+      "status": "refuted",
+      "reason": "Paper XI disproves even arbitrary fixed powers of the ordinary coefficient norm.",
+      "source": "jones-moment-30/README.md",
+      "key": "energy-fails"
+    },
+    "finite-field-fails": {
+      "id": "finite-field-fails",
+      "then": "modular Jones third",
+      "if": [],
+      "status": "refuted",
+      "reason": "The W5P control disagrees in color three modulo five.",
+      "source": "jones-moment-33/README.md",
+      "key": "finite-field-fails"
+    },
+    "four-gluings": {
+      "id": "four-gluings",
+      "then": "test diagrams",
+      "if": [],
+      "status": "input",
+      "reason": "The rank-one two-by-two gluing proof, with both sides at least two crossings.",
+      "source": "jones-minimality-37/README.md#L5",
+      "key": "four-gluings"
+    },
+    "empty-split": {
+      "id": "empty-split",
+      "then": "split diagrams",
+      "if": [],
+      "status": "refuted",
+      "reason": "The 8-crossing three-braid shadow admits a descending assignment and every proper vertex cut has at least six edges.",
+      "source": "exploration/jones/PROOFS.md",
+      "key": "empty-split"
+    },
+    "force-reduction": {
+      "id": "force-reduction",
+      "then": "first diagrams",
+      "if": [],
+      "status": "open",
+      "reason": "This assertion is restricted to a first counterexample. The version for every presentation is false.",
+      "query": "Conway circle shortening minimum diagram",
+      "test": "A proof must use minimality and exclude diagrams with no proper four-point split without assuming it.",
+      "key": "force-reduction"
+    },
+    "descent": {
+      "id": "descent",
+      "then": "detect Jones",
+      "if": [
+        "first diagrams",
+        "test diagrams"
+      ],
+      "status": "input",
+      "reason": "Both alternatives contradict the choice of a minimum among nontrivial units.",
+      "source": "exploration/jones/PROOFS.md",
+      "key": "descent"
+    },
+    "traces": {
+      "id": "traces",
+      "then": "trace surgery",
+      "if": [],
+      "status": "input",
+      "reason": "Classical trace rank follows by evaluation on an essential circle and Vandermonde.",
+      "source": "jones-minimality-37/README.md#L60",
+      "key": "traces"
+    },
+    "trace-drop": {
+      "id": "trace-drop",
+      "then": "relation surgery",
+      "if": [],
+      "status": "open",
+      "reason": "The surgery trace algebra needs an actual rank drop on units.",
+      "query": "surgery core trace WRT kernel",
+      "test": "Derive a polynomial identity on all representations. A closed evaluation equal to zero does not give an identity.",
+      "key": "trace-drop"
+    },
+    "rank-test": {
+      "id": "rank-test",
+      "then": "detect Jones",
+      "if": [
+        "trace surgery",
+        "relation surgery"
+      ],
+      "status": "input",
+      "reason": "A degree m relation contradicts the nontrivial rank m+1.",
+      "source": "exploration/jones/PROOFS.md",
+      "key": "rank-test"
+    },
+    "rarity": {
+      "id": "rarity",
+      "then": "density Jones",
+      "if": [],
+      "status": "input",
+      "reason": "The joint event concerns both the Jones value and the minimum crossing count.",
+      "source": "jones-moment-02/shadows.tex#L57",
+      "key": "rarity"
+    },
+    "boolean-weight": {
+      "id": "boolean-weight",
+      "then": "weight cube",
+      "if": [],
+      "status": "input",
+      "reason": "Fix all variables outside a highest-degree monomial and apply multilinear interpolation.",
+      "source": "theorem-crawler-pilot/README.md",
+      "key": "boolean-weight"
+    },
+    "sparse-support": {
+      "id": "sparse-support",
+      "then": "certificate Jones",
+      "if": [
+        "density Jones",
+        "weight cube"
+      ],
+      "status": "input",
+      "reason": "Compare the minimum support mass with the joint upper bound.",
+      "source": "theorem-crawler-pilot/README.md",
+      "key": "sparse-support"
+    },
+    "find-support": {
+      "id": "find-support",
+      "then": "family Jones",
+      "if": [],
+      "status": "open",
+      "reason": "The premise could hold vacuously. The degree obstruction shows why a search on minimum diagrams needs independent justification.",
+      "query": "support bound polynomial degree minimal diagram",
+      "test": "Confront the free-extension obstruction before searching for a polynomial. Seek a different mechanism.",
+      "key": "find-support"
+    },
+    "exclude-large": {
+      "id": "exclude-large",
+      "then": "large Jones",
+      "if": [
+        "certificate Jones",
+        "family Jones"
+      ],
+      "status": "input",
+      "reason": "A strictly shorter drawing contradicts crossing minimality for every sufficiently large unit.",
+      "source": "exploration/jones/PROOFS.md",
+      "key": "exclude-large"
+    },
+    "powers": {
+      "id": "powers",
+      "then": "growth Jones",
+      "if": [],
+      "status": "input",
+      "reason": "Use connected powers, Jones multiplicativity, prime decomposition and finiteness of types of bounded crossing number.",
+      "source": "exploration/jones/PROOFS.md",
+      "key": "powers"
+    },
+    "amplify": {
+      "id": "amplify",
+      "then": "detect Jones",
+      "if": [
+        "large Jones",
+        "growth Jones"
+      ],
+      "status": "input",
+      "reason": "Boundedness and the implication from one counterexample to unboundedness exclude a counterexample.",
+      "source": "exploration/jones/PROOFS.md",
+      "key": "amplify"
+    },
+    "necessary-first": {
+      "id": "necessary-first",
+      "then": "first diagrams",
+      "if": [
+        "detect Jones"
+      ],
+      "status": "input",
+      "reason": "Under detection the exceptional class is empty and for U the core trace equals two.",
+      "source": "exploration/jones/PROOFS.md",
+      "key": "necessary-first"
+    },
+    "empty-family": {
+      "id": "empty-family",
+      "then": "family Jones",
+      "if": [
+        "detect Jones"
+      ],
+      "status": "input",
+      "reason": "Under detection the exceptional class is empty and for U the core trace equals two.",
+      "source": "exploration/jones/PROOFS.md",
+      "key": "empty-family"
+    },
+    "bounded": {
+      "id": "bounded",
+      "then": "large Jones",
+      "if": [
+        "detect Jones"
+      ],
+      "status": "input",
+      "reason": "Under detection the exceptional class is empty and for U the core trace equals two.",
+      "source": "exploration/jones/PROOFS.md",
+      "key": "bounded"
+    },
+    "unit-relation": {
+      "id": "unit-relation",
+      "then": "relation surgery",
+      "if": [
+        "detect Jones"
+      ],
+      "status": "input",
+      "reason": "Under detection the exceptional class is empty and for U the core trace equals two.",
+      "source": "exploration/jones/PROOFS.md",
+      "key": "unit-relation"
+    },
+    "shortcut": {
+      "id": "shortcut",
+      "then": "shortcut diagrams",
+      "if": [],
+      "status": "input",
+      "reason": "Take the overpassing prescription in one of the intervals.",
+      "source": "jones-moment-02/shadows.tex#L122",
+      "key": "shortcut"
+    },
+    "second-jet": {
+      "id": "second-jet",
+      "then": "quadratic Jones",
+      "if": [],
+      "status": "input",
+      "reason": "The top difference is −3 for an interlacing pair and zero otherwise. Mirror symmetry removes odd terms.",
+      "source": "jones-moment-02/shadows.tex#L206",
+      "key": "second-jet"
+    },
+    "planar-sampling": {
+      "id": "planar-sampling",
+      "then": "crossing diagrams",
+      "if": [],
+      "status": "input",
+      "reason": "Delete one edge per crossing and sample vertices independently.",
+      "source": "exploration/jones/PROOFS.md",
+      "key": "planar-sampling"
+    },
+    "degree-barrier": {
+      "id": "degree-barrier",
+      "then": "obstruction Jones",
+      "if": [
+        "shortcut diagrams",
+        "crossing diagrams",
+        "quadratic Jones"
+      ],
+      "status": "checked",
+      "author": "algebracrawl",
+      "reviewer": "degreeverify",
+      "reason": "Use gap contraction followed by the convex crossing estimate. Compare exterior signs by the second coefficient.",
+      "source": "exploration/jones/PROOFS.md",
+      "key": "degree-barrier"
+    },
+    "compression-test": {
+      "id": "compression-test",
+      "then": "compression Ren",
+      "status": "checked",
+      "author": "liveexplore",
+      "reviewer": "rencheck",
+      "reason": "All 25 basis pairs obey the Laurent first-order congruence. Bilinearity with the product rule gives the assertion for all input and output tangles.",
+      "source": "exploration/jones/PROOFS.md",
+      "key": "compression-test",
+      "if": []
+    },
+    "restricted-counterexample": {
+      "id": "restricted-counterexample",
+      "then": "renunit Ren",
+      "status": "refuted",
+      "reason": "The value at A² = 2 in characteristic five vanishes in this construction. A normalized unit could not vanish.",
+      "source": "exploration/jones/PROOFS.md",
+      "key": "restricted-counterexample",
+      "if": []
+    },
+    "top-monomial": {
+      "id": "top-monomial",
+      "then": "certificate Jones",
+      "if": [
+        "obstruction Jones"
+      ],
+      "status": "input",
+      "reason": "A highest monomial gives free extension. The logarithmic threshold is strictly below n^(2/3)/7. This route yields c(K)<n.",
+      "source": "exploration/jones/PROOFS.md",
+      "key": "top-monomial"
+    },
+    "twist-divisibility": {
+      "id": "twist-divisibility",
+      "author": "coordinator",
+      "status": "checked",
+      "then": "twists",
+      "source": "exploration/jones/PROOFS.md",
+      "reason": "Use the dual-number expansion of opposite twist powers. At k = −2 the matrices F and 3G + 2i DF vanish at u = i. Integral polynomial division and the product rule transfer this to arbitrary separate inputs.",
+      "query": "annular bracket integral Laurent jet determinant congruence",
+      "test": "Check all 25 matching pairs, the extension to odd A powers and the normalization before evaluating at a root.",
+      "reviewer": "paramverify",
+      "review_evidence": "Independent model review checked both twist signs, all 25 entries and the product rule for Laurent A powers. A separate smoothing enumeration at k = −2 confirmed the matrices. Even parameters already leave a closed component. See exploration/jones/PROOFS.md, section 2. No external peer review.",
+      "submission_id": "d90c1f5d432315f41288aa58e19cc7b4f745362dedc2dc032679ab5b0b03ab5d",
+      "base_id": "ded015cf72915266716e2293599bd9bdb48d4b465891ebb6035854938ff8c697",
+      "key": "twist-divisibility",
+      "if": []
+    }
+  },
+  "title": "Does the Jones polynomial detect the unknot?",
+  "scope": "All classical knots in S³. Reduced zero-framed colors, dimension indexing. Logarithms are natural. A unit means V = 1 as an integer Laurent polynomial.",
+  "library_id": "9d3ced6205b824eb51bc2e2df67bb90c66134df3a7c094cb36c2bfaf3667a977",
+  "groups": [
+    {
+      "plan": [
+        "find-support"
+      ],
+      "class": 1,
+      "reverse": true,
+      "single_equivalent": true
+    },
+    {
+      "plan": [
+        "force-reduction"
+      ],
+      "class": 2,
+      "reverse": true,
+      "single_equivalent": true
+    },
+    {
+      "plan": [
+        "trace-drop"
+      ],
+      "class": 3,
+      "reverse": true,
+      "single_equivalent": true
+    },
+    {
+      "plan": [
+        "full-detection",
+        "measure-one"
+      ],
+      "class": 4,
+      "reverse": true,
+      "single_equivalent": false
+    },
+    {
+      "plan": [
+        "full-detection",
+        "sample-lift"
+      ],
+      "class": 4,
+      "reverse": true,
+      "single_equivalent": false
+    },
+    {
+      "plan": [
+        "full-detection",
+        "third-lift"
+      ],
+      "class": 4,
+      "reverse": true,
+      "single_equivalent": false
+    }
+  ],
+  "tasks": [
+    {
+      "id": "full-detection",
+      "statement": "detect full",
+      "meaning": "Every knot trivial under this invariant is the unknot. For full require all colors to equal one.",
+      "issue": "Triviality in every dimension must force the unknot.",
+      "query": "all colors surgery kernel",
+      "test": "Discharge any character-to-quantum faithfulness premise without assuming the AJ conjecture.",
+      "single_equivalent": false,
+      "classes": [
+        4
+      ],
+      "retrieved": [
+        {
+          "path": "jones-rigidity-01/source/Detection_1/JVP_escape.tex",
+          "line": 550,
+          "kind": "theorem",
+          "proof_type": "statement",
+          "title": "Theorem — Two ways to amplify a possible counterexample",
+          "snippet": " … If all colors of $K$ equal one, so do all colors of every $Y_n$.",
+          "score": 19.304057801556368,
+          "query": "all colors surgery kernel",
+          "parent": null,
+          "depth": 1
+        },
+        {
+          "path": "jones-trial-24/growth.md",
+          "line": 5,
+          "kind": "claim",
+          "proof_type": "statement",
+          "title": "Claim",
+          "snippet": " … c(L_j)=O_K(1+j),\\qquad a_G(L_j)=A+BQ^j. \\tag{1} $$ If all colors of $K$ equal one, all colors of every $L_j$ equal one too. For this same group, as $X$ tends to infinity, * the multiplicative … ",
+          "score": 17.46049996053814,
+          "query": "all colors surgery kernel",
+          "parent": null,
+          "depth": 1
+        },
+        {
+          "path": "jones-moment-02/shadows.tex",
+          "line": 340,
+          "kind": "corollary",
+          "proof_type": "statement",
+          "title": "Corollary — The first possible counterexamples",
+          "snippet": "For $n$ in this window with $n\\ge2^{2500}$, freeze any $b\\le\\lfloor n^{2/5}\\rfloor$ signs. Among all choices of the other $F=n-b$ signs, the fraction representing any nontrivial unit is at most $\\exp(-(\\log n)^{3/2}/2000)$.",
+          "score": 37.93198670076036,
+          "query": "ways amplify possible counterexample",
+          "parent": 1,
+          "depth": 2
+        }
+      ]
+    },
+    {
+      "id": "measure-one",
+      "statement": "mah third",
+      "meaning": "On every ordinary unit the indicated polynomial has Mahler measure one.",
+      "issue": "An upper bound of one on units would suffice by integrality.",
+      "query": "Mahler measure third color Jensen units",
+      "test": "Find a bound using exact unity. First test whether the proposed proof implies the refuted energy bound.",
+      "single_equivalent": false,
+      "classes": [
+        4
+      ],
+      "retrieved": [
+        {
+          "path": "jones-moment-30/synth.md",
+          "line": 5,
+          "kind": "theorem",
+          "proof_type": "statement",
+          "title": "Theorem — Prime counterexamples to both third-color inequalities",
+          "snippet": " … usual Mahler measure and $J_j$ is the reduced zero-framed Jones polynomial in dimension $j$. Thus question (Q) of Note 15 is false, as is the weaker proposed universal maximum inequality. By Note 15C Theorem 7 there is no universal probability measure of … ",
+          "score": 45.58183819617617,
+          "query": "Mahler measure third color Jensen units",
+          "parent": null,
+          "depth": 1
+        },
+        {
+          "path": "jones-rigidity-01/source/Detection_1/JVP_escape.tex",
+          "line": 952,
+          "kind": "corollary",
+          "proof_type": "statement",
+          "title": "Corollary — Exponential Mahler measure at any fixed depths",
+          "snippet": "Under the second alternative of Theorem~\\ref{popthm}, fix any finite set of nonempty words. For some $\\gamma>0$, with probability $1-O(n^{-1/2})$ all these words satisfy \\[ \\min\\{\\mathcal M(V_{K_w}),\\mathcal M(V_{K_w}-1)\\}\\ge e … ",
+          "score": 43.1710850043972,
+          "query": "Mahler measure third color Jensen units",
+          "parent": null,
+          "depth": 1
+        },
+        {
+          "path": "jones-moment-30/third-color.tex",
+          "line": 828,
+          "kind": "corollary",
+          "proof_type": "statement",
+          "title": "Corollary — third-color",
+          "snippet": "Suppose some knot with $V=1$ has a color different from one. For every fixed $d\\ge1$ and all large $N$ there are at least $bN^{d+1}$ distinct third colors on prime knots through $N$ crossings with $V=W^d$ and $\\mm(J … ",
+          "score": 33.533291690459414,
+          "query": "Prime counterexamples both third color inequalities",
+          "parent": 1,
+          "depth": 2
+        },
+        {
+          "path": "jones-moment-15/satellite15.tex",
+          "line": 637,
+          "kind": "theorem",
+          "proof_type": "statement",
+          "title": "Theorem — Third colors of ordinary units",
+          "snippet": " … There are constants $\\eta>0$, $b_0,u_0$ such that, for all sufficiently large $N$, at least $e^{\\eta N}$ \\emph{distinct third colors} occur on prime ribbon units $P$ with \\[ c(P)\\le N,\\quad g(P)=1,\\quad\\Delta_P=1 … ",
+          "score": 33.26645414637442,
+          "query": "Prime counterexamples both third color inequalities",
+          "parent": 1,
+          "depth": 2
+        }
+      ]
+    },
+    {
+      "id": "sample-lift",
+      "statement": "sample full",
+      "meaning": "Each ordinary unit agrees with the unknot in color floor(sqrt(N)) at a primitive Nth root for infinitely many N.",
+      "issue": "Obtain infinitely many growing-color samples from V=1.",
+      "query": "cyclotomic order moving color",
+      "test": "Check the color/order ratio and exclude congruences that give only n=N−1.",
+      "single_equivalent": false,
+      "classes": [
+        4
+      ],
+      "retrieved": [
+        {
+          "path": "jones-moment-35/moving-colors.tex",
+          "line": 61,
+          "kind": "theorem",
+          "proof_type": "statement",
+          "title": "Theorem — Linear bound on cyclotomic orders",
+          "snippet": "For each pair $K,L$ there is a constant $C>0$ such that for every $n,N\\ge1$, \\[ D_n\\ne0,\\qquad \\Phi_N\\mid D_n\\qquad\\Longrightarrow\\qquad N\\le Cn . \\] If the sequences differ, $D_n\\ne0$ for all sufficiently large … ",
+          "score": 43.629816860367875,
+          "query": "cyclotomic order moving color",
+          "parent": null,
+          "depth": 1
+        },
+        {
+          "path": "jones-moment-35/README.md",
+          "line": 9,
+          "kind": "discussion",
+          "proof_type": "prose",
+          "title": "Results and proof locations",
+          "snippet": " … 1–2](moving-colors.pdf#page=1) give a sharp growth bound for cyclotomic orders. If a nonzero color-$n$ difference vanishes at a primitive root of order $N$, then $N\\le C(K,L)n$. The proof compares the first surviving term in … ",
+          "score": 30.056020453892017,
+          "query": "cyclotomic order moving color",
+          "parent": null,
+          "depth": 1
+        },
+        {
+          "path": "jones-moment-27/explore.md",
+          "line": 60,
+          "kind": "obstruction",
+          "proof_type": "prose",
+          "title": "Sharpness of the formal bounds and remaining gap",
+          "snippet": " … The coefficient norm gap and twelve-term classification appear distinct from the results located in the project. I make no priority claim beyond this comparison.",
+          "score": 19.557618283906912,
+          "query": "Results locations",
+          "parent": 2,
+          "depth": 2
+        },
+        {
+          "path": "jones-trial-18/simultaneous.md",
+          "line": 5,
+          "kind": "theorem",
+          "proof_type": "statement",
+          "title": "Theorem — One nonunit Jones fiber passing arbitrary finite cyclotomic jets",
+          "snippet": "Prescribe a finite product $F$ of cyclotomic polynomials with arbitrary multiplicities, finitely many ring maps $\\mathbb Z[t^{\\pm1}]\\to R_j$ into finite commutative rings, and an integer $E\\ge1$. There is **one** nonconstant Jones polynomial $P$ such that * $F$ divides $P-1 … ",
+          "score": 14.859531584221523,
+          "query": "Linear bound cyclotomic orders",
+          "parent": 1,
+          "depth": 2
+        }
+      ]
+    },
+    {
+      "id": "third-lift",
+      "statement": "lift Jones third",
+      "meaning": "For all knots, triviality of the first invariant implies triviality of the second.",
+      "issue": "The missing implication must concern ordinary unity exactly.",
+      "query": "third color Habiro unity",
+      "test": "Test any argument valid over arbitrary coefficients against the archived modular examples.",
+      "single_equivalent": false,
+      "classes": [
+        4
+      ],
+      "retrieved": [
+        {
+          "path": "jones-moment-30/third-color.tex",
+          "line": 828,
+          "kind": "corollary",
+          "proof_type": "statement",
+          "title": "Corollary — third-color",
+          "snippet": "Suppose some knot with $V=1$ has a color different from one. For every fixed $d\\ge1$ and all large $N$ there are at least $bN^{d+1}$ distinct third colors on prime knots through $N$ crossings with $V=W^d$ and $\\mm(J … ",
+          "score": 30.122191980201862,
+          "query": "third color Habiro unity",
+          "parent": null,
+          "depth": 1
+        },
+        {
+          "path": "jones-moment-15/satellite15.tex",
+          "line": 637,
+          "kind": "theorem",
+          "proof_type": "statement",
+          "title": "Theorem — Third colors of ordinary units",
+          "snippet": "Suppose some knot $K$ satisfies $J_3(K)=1$ and has at least one color different from one. There are constants $\\eta>0$, $b_0,u_0$ such that, for all sufficiently large $N$, at least $e^{\\eta N}$ \\emph{distinct third colors} occur … ",
+          "score": 29.922903291272508,
+          "query": "third color Habiro unity",
+          "parent": null,
+          "depth": 1
+        },
+        {
+          "path": "jones-trial-24/third.md",
+          "line": 9,
+          "kind": "theorem",
+          "proof_type": "statement",
+          "title": "Theorem — A test using just the third color and the original interval",
+          "snippet": "Ordinary Jones detection is equivalent to $$ \\liminf_{N\\to\\infty} E_N^{1/N}\\le1. $$ In fact detection gives limit zero. If a nontrivial unit $P$ exists, then $$ \\liminf_{N\\to\\infty} E_N^{1/N}\\ \\ge\\ \\begin{cases} \\sqrt 2,&J_3(P … ",
+          "score": 36.21366848180295,
+          "query": "Third colors ordinary units",
+          "parent": 2,
+          "depth": 2
+        },
+        {
+          "path": "jones-moment-33/obstruction.md",
+          "line": 5,
+          "kind": "theorem",
+          "proof_type": "statement",
+          "title": "Theorem — Ordinary Jones congruences and a fixed third-color obstruction",
+          "snippet": " … The theorem gives a sequence along which the ordinary polynomials approach one simultaneously in the three coefficientwise congruence filtrations, with increasing Taylor agreement at both real points. The three third-color evaluations stay fixed away from one. The knots vary, and none has ordinary … ",
+          "score": 32.909841930698214,
+          "query": "Third colors ordinary units",
+          "parent": 2,
+          "depth": 2
+        }
+      ]
+    },
+    {
+      "id": "find-support",
+      "statement": "family Jones",
+      "meaning": "Every nontrivial unit of large minimum crossing number has a minimum diagram admitting such a same-knot polynomial. Quantification only over nontrivial units.",
+      "issue": "The premise could hold vacuously. The degree obstruction shows why a search on minimum diagrams needs independent justification.",
+      "query": "support bound polynomial degree minimal diagram",
+      "test": "Confront the free-extension obstruction before searching for a polynomial. Seek a different mechanism.",
+      "single_equivalent": true,
+      "classes": [
+        1
+      ],
+      "retrieved": [
+        {
+          "path": "jones-minimality-37/README.md",
+          "line": 9,
+          "kind": "proposition",
+          "proof_type": "statement",
+          "title": "Proposition — Two simpler diagrams",
+          "snippet": " … In particular, in a least-crossing diagram among all nontrivial Jones units the two displayed equalities cannot hold together at any such circle for any choice of models. The minimality here is among *all* nontrivial units. A minimal diagram of a later unit would … ",
+          "score": 21.522150440645238,
+          "query": "support bound polynomial degree minimal diagram",
+          "parent": null,
+          "depth": 1
+        },
+        {
+          "path": "jones-moment-11/algebra.md",
+          "line": 15,
+          "kind": "theorem",
+          "proof_type": "statement",
+          "title": "Theorem — Uniform bound",
+          "snippet": " … In the latter case the length estimate in the next section also applies, even without a minimal diagram. More precisely, for **each** of four boundary label choices and four parity choices, there are at most two parameter pairs giving units, or every successful pair … ",
+          "score": 18.393052936839354,
+          "query": "support bound polynomial degree minimal diagram",
+          "parent": null,
+          "depth": 1
+        },
+        {
+          "path": "jones-moment-19/finalchecks.md",
+          "line": 9,
+          "kind": "corollary",
+          "proof_type": "statement",
+          "title": "Corollary 7",
+          "snippet": " … The retained units have the same simultaneous exponential bound for every integer $j\\ge0$. At $j=C$ the single sites give a uniform bound on genus. The limsup of a finite sum is at most the sum of the limsups, hence some single genus … ",
+          "score": 14.818400601456815,
+          "query": "Uniform bound",
+          "parent": 2,
+          "depth": 2
+        },
+        {
+          "path": "jones-rigidity-01/source/Detection_1/JVP_meridian.tex",
+          "line": 404,
+          "kind": "theorem",
+          "proof_type": "statement",
+          "title": "Theorem — Words using exactly two traveler meridians",
+          "snippet": " … Then \\[ 3m\\le\\max\\{3(L+12),\\ L+12+2|y|\\}. \\] The simpler bound $m\\le L+12$ holds unless all three conditions below occur. \\begin{enumerate} \\item $J_0=\\{B,C\\}$ and $R\\in\\{I,Y\\}$, \\item the second coordinate of $\\U(\\omega … ",
+          "score": 13.107129940529255,
+          "query": "simpler diagrams",
+          "parent": 1,
+          "depth": 2
+        }
+      ]
+    },
+    {
+      "id": "force-reduction",
+      "statement": "first diagrams",
+      "meaning": "If nontrivial units exist, a smallest one has a minimum diagram with such a cut and both reductions preserving unity.",
+      "issue": "This assertion is restricted to a first counterexample. The version for every presentation is false.",
+      "query": "Conway circle shortening minimum diagram",
+      "test": "A proof must use minimality and exclude diagrams with no proper four-point split without assuming it.",
+      "single_equivalent": true,
+      "classes": [
+        2
+      ],
+      "retrieved": [
+        {
+          "path": "jones-trial-08/B/SUBMISSION.md",
+          "line": 5,
+          "kind": "theorem",
+          "proof_type": "statement",
+          "title": "Theorem — An isolated witness at minimum crossing cost and tests at minimum diagram genus",
+          "snippet": " … If every $(g,c)$ witness has a line and $C=c$, each has an isolated mutant (allowing iteration) of strictly higher diagram genus at equal cost. If $C<c$, there is a strictly cheaper isolated witness, necessarily of higher diagram genus. Here isolation excludes … ",
+          "score": 26.885623729287605,
+          "query": "Conway circle shortening minimum diagram",
+          "parent": null,
+          "depth": 1
+        },
+        {
+          "path": "jones-moment-23/exponential-gap.tex",
+          "line": 227,
+          "kind": "theorem",
+          "proof_type": "statement",
+          "title": "Theorem — Counting diagrams through their groups",
+          "snippet": "For every $0<x<1$ and $\\eta>0$ there is $\\delta>0$ such that at most $e^{\\eta n}$ oriented nontrivial prime knot types of crossing number $n$ admit a minimum diagram and choices with $\\log W(x)\\le\\delta n$, for all large … ",
+          "score": 18.5909711671759,
+          "query": "Conway circle shortening minimum diagram",
+          "parent": null,
+          "depth": 1
+        },
+        {
+          "path": "jones-moment-12/local.md",
+          "line": 19,
+          "kind": "proposition",
+          "proof_type": "statement",
+          "title": "Proposition 2 — Result after comparison and further work",
+          "snippet": " … One may take all diagrams through any fixed crossing budget, since closed components cannot participate in a knot filling and diagrams of bounded crossing count without closed components have finitely many planar types. The exterior uses an additional strand. For $r=3$ the marked … ",
+          "score": 22.14272429657396,
+          "query": "Counting diagrams through their groups",
+          "parent": 2,
+          "depth": 2
+        },
+        {
+          "path": "jones-trial-09/B/SUBMISSION.md",
+          "line": 105,
+          "kind": "obstruction",
+          "proof_type": "prose",
+          "title": "Earlier results used",
+          "snippet": " … 5. *Review of full rank at a crossing minimum*, “Excluding a first reduction” and “Fixed-model multiplicity”. 6. *An isolated witness at minimum crossing cost and tests at minimum diagram genus*, Theorem 1 and “A score surviving orientation changes”. 7. *Jones polynomials at cuts … ",
+          "score": 40.420364578453,
+          "query": "isolated witness minimum crossing cost tests minimum",
+          "parent": 1,
+          "depth": 2
+        }
+      ]
+    },
+    {
+      "id": "trace-drop",
+      "statement": "relation surgery",
+      "meaning": "For each unit some 1/m surgery core satisfies a nonzero trace polynomial of degree at most m.",
+      "issue": "The surgery trace algebra needs an actual rank drop on units.",
+      "query": "surgery core trace WRT kernel",
+      "test": "Derive a polynomial identity on all representations. A closed evaluation equal to zero does not give an identity.",
+      "single_equivalent": true,
+      "classes": [
+        3
+      ],
+      "retrieved": [
+        {
+          "path": "jones-moment-34/core.md",
+          "line": 1,
+          "kind": "discussion",
+          "proof_type": "prose",
+          "title": "Separating a contribution by its surgery-core trace",
+          "snippet": " … Take the surgery meridian to be $\\mu\\lambda^n$ in the knot exterior and the zero-framed core $C_n$ to be represented by $\\lambda$. For an $SU(2)$ character $A$ of the filling put $$ Q(A)=\\arccos(\\mathrm{tr}_A(C_n)/2 … ",
+          "score": 39.65467491847086,
+          "query": "surgery core trace WRT kernel",
+          "parent": null,
+          "depth": 1
+        },
+        {
+          "path": "jones-trial-24/unity.md",
+          "line": 1,
+          "kind": "discussion",
+          "proof_type": "prose",
+          "title": "The surgery core as a detector",
+          "snippet": " … are at least $|n|$ distinct traces of $C_n$ on irreducible $SU(2)$ representations of $M_n$. Consequently if all colors are one there are $|n|$ independent differences in the classical skein module represented by links with vanishing WRT differences at all odd levels … ",
+          "score": 33.21936225171167,
+          "query": "surgery core trace WRT kernel",
+          "parent": null,
+          "depth": 1
+        },
+        {
+          "path": "jones-moment-34/README.md",
+          "line": 21,
+          "kind": "obstruction",
+          "proof_type": "prose",
+          "title": "Two proposed sources for the final step",
+          "snippet": " … No topological counterexample is implied. [Trial 24](../jones-trial-24/unity.md#what-happens-when-all-colors-equal-one) supplies distinct core traces, which suggest separating the contributions **before** summing. The [conditional note](core.md) gives a precise implementation using a recent unverified asymptotic … ",
+          "score": 30.447437337448353,
+          "query": "Separating contribution surgery core trace",
+          "parent": 1,
+          "depth": 2
+        },
+        {
+          "path": "jones-trial-24/unity-review.md",
+          "line": 1,
+          "kind": "discussion",
+          "proof_type": "prose",
+          "title": "Review of the surgery core tests",
+          "snippet": "I checked [unity.md](unity.md) against [the target](CONJECTURE.md) at baseline 1cef0bf with the Trial 23 supplement bad36e8d. I read the proposed argument before reconstructing the proof, including the relevant parts of Trials 22 and 16 and the sources linked below. **Verdict … ",
+          "score": 26.09022608183912,
+          "query": "surgery core detector",
+          "parent": 2,
+          "depth": 2
+        }
+      ]
+    }
+  ],
+  "ablation": [
+    {
+      "remove": [
+        "rarity"
+      ],
+      "state": "conditional",
+      "lost": [
+        "density Jones"
+      ],
+      "routes_removed": [],
+      "routes_exposed": []
+    },
+    {
+      "remove": [
+        "degree-barrier"
+      ],
+      "state": "conditional",
+      "lost": [
+        "obstruction Jones"
+      ],
+      "routes_removed": [],
+      "routes_exposed": []
+    },
+    {
+      "remove": [
+        "satellite"
+      ],
+      "state": "conditional",
+      "lost": [],
+      "routes_removed": [
+        [
+          "full-detection",
+          "measure-one"
+        ],
+        [
+          "full-detection",
+          "third-lift"
+        ]
+      ],
+      "routes_exposed": []
+    },
+    {
+      "remove": [
+        "full-detection"
+      ],
+      "state": "conditional",
+      "lost": [],
+      "routes_removed": [
+        [
+          "full-detection",
+          "measure-one"
+        ],
+        [
+          "full-detection",
+          "sample-lift"
+        ],
+        [
+          "full-detection",
+          "third-lift"
+        ]
+      ],
+      "routes_exposed": []
+    },
+    {
+      "remove": [
+        "third-lift"
+      ],
+      "state": "conditional",
+      "lost": [],
+      "routes_removed": [
+        [
+          "full-detection",
+          "third-lift"
+        ]
+      ],
+      "routes_exposed": []
+    },
+    {
+      "remove": [
+        "powers"
+      ],
+      "state": "conditional",
+      "lost": [
+        "growth Jones"
+      ],
+      "routes_removed": [
+        [
+          "find-support"
+        ]
+      ],
+      "routes_exposed": []
+    }
+  ]
+}

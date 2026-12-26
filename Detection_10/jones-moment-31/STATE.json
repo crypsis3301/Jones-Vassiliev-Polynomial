@@ -1,0 +1,80 @@
+{
+  "round": 31,
+  "target": "target.md",
+  "baseline": "Jones-Vassiliev-Polynomial 86ed3865ded031693776f7a9decb3c9e98f73b95 plus local prototype through Note 30. Note 15B is byte-identical in the parallel Jones_dist_theory tree.",
+  "paper": "two-bands.tex",
+  "status": "The two proposed steps suffice. Neither the full genus-one assertion nor V=1 => J3=1 is proved. No counterexample to detection.",
+  "checked": [
+    {
+      "id": "31-A",
+      "claim": "Exact formula for the ordinary Jones polynomial on every genus-one surface with Alexander polynomial one in terms of a two-string link, including its powers.",
+      "evidence": [
+        "explore.md",
+        "explore.py",
+        "explore.txt",
+        "fusion-review.md",
+        "two-bands.tex",
+        "paper-review.md"
+      ]
+    },
+    {
+      "id": "31-B",
+      "claim": "One-holed torus relation retains a mixed link. An explicit commutator example has unknotted kernel curves and nonunit boundary. No choice of local knots on either band can repair the simple commutator examples.",
+      "evidence": [
+        "torus.md",
+        "torus-review.md",
+        "boundary.py",
+        "boundary.txt",
+        "torus_check.py",
+        "torus_check.txt",
+        "two-bands.tex"
+      ]
+    },
+    {
+      "id": "31-C",
+      "claim": "A normalized mixed scalar is invariant under local knot insertions. At fixed R unequal to one, formal third-color pairs for unit boundaries are effectively described by factorization. The list is finite for Laurent R.",
+      "evidence": [
+        "interaction.md",
+        "interaction-review.md",
+        "two-bands.tex",
+        "paper-review.md"
+      ]
+    },
+    {
+      "id": "31-D",
+      "claim": "The braid-kernel construction can require cabling. For four strands its same-width version tests two six-dimensional sectors. Two exact nonunit pairs have the same separated traces and writhe with distinct third colors.",
+      "evidence": [
+        "b4.md",
+        "b4-review.md",
+        "b4.py",
+        "b4.txt"
+      ]
+    },
+    {
+      "id": "31-E",
+      "claim": "Untwisted Whitehead doubles suffice to test third-color detection. Ordinary unit lifting requires vanishing of H2, even after extracting its compulsory factors.",
+      "evidence": [
+        "two-bands.tex",
+        "last-review.md",
+        "../../Detection_9/jones-moment-15/satellite15.tex",
+        "../../Detection_1/JVP_ribbon.tex",
+        "../../Detection_1/JVP_Whitehead.tex"
+      ]
+    }
+  ],
+  "selection": {
+    "closest_attempt": "Note 15B separated bands, Trial 11 unknotting-one obstruction and Note 30 failure of universal power comparisons.",
+    "new_input": "User requested one-holed torus reduction, exact third color lifting, no further rate work. Use embedded link evaluation and adjoint two-strand decomposition.",
+    "decision": "Separate local-knot insertion from interaction. Do not replace the embedded evaluation by a character or a trace equation by a braid kernel."
+  },
+  "progress": {
+    "objects": "No strict shrinkage established for the frozen comparison. Structural results and family exclusions are distinct.",
+    "attainable_values": "No global exclusion claimed for crossing number or Khovanov rank.",
+    "asymptotics": "Set aside for this round."
+  },
+  "pending_reviews": [
+    "No proof of the proposed unknotting-one symbol argument was available to audit. No conclusion relies on it."
+  ],
+  "next_action": "Check a mixed-symbol proof on the specific clasp of the untwisted Whitehead double of an arbitrary nontrivial knot. A single successful switch gives two values, while a mixed second difference needs four. Identify how the remaining values would be forced. Independent question: prove H2=0 on H1=0 for knots.",
+  "stop_reason": "General embedded-surface identity and obstruction, braid assessment, and arithmetic tests complete. No inference from one successful power to later powers or from ordinary trace to the second Habiro coefficient."
+}

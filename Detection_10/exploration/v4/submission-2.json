@@ -1,0 +1,24 @@
+{
+  "id": "bridge-transfer",
+  "author": "coordinator",
+  "status": "candidate",
+  "introduce": {
+    "predicates": {
+      "transfer": {
+        "types": [],
+        "meaning": "For every classical knot, any finite-type degree and every eligible odd bridge width, another presentation matches its finite-type data and V(−1), passes both scalar tests at 2 and 6 modulo 11 and has proportional cap columns there, ruling out exact unity."
+      }
+    },
+    "questions": [
+      "transfer"
+    ]
+  },
+  "then": "transfer",
+  "source": "exploration/v4/TRANSFER.md",
+  "reason": "A four-strand relation gives the full commutator image at arbitrary derived depth. Pure corrections preserve the phase. The inverse residues would force a double zero in the ideal theorem.",
+  "query": "Jones exact bridge cap ideal Laurent specialization",
+  "test": "Check the full local diagram identity, including the determinant specialization, and verify the two independent phase congruences.",
+  "if": [
+    "independence"
+  ]
+}

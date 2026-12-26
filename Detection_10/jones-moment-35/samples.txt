@@ -1,0 +1,10 @@
+T(2,1) normalization checked through dimension 100.
+Exact reduction at 44 prime powers through 128, all 1 <= n < N. Only +/-1 agree with the unknot.
+Exact square-root samples at orders 4..400, coincidences: []
+N       Re(N D_n)       Re(N^2(D_n+C_1))   Im(N^2(D_n+C_1))
+    101    54.873993121       1759.585750399      -1290.507639242
+   1009    38.879093054       1447.393179968       -517.095798697
+  10007    39.589828068       1560.391951406       -500.456037006
+ 100003    39.434239600       1554.368397250       -495.838415001
+1000003    39.479688386       1558.576469302       -496.145776009
+limit      39.478417604       1558.545456544       -496.100426885

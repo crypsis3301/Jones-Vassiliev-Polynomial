@@ -1,0 +1,709 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=25mm,right=25mm,top=24mm,bottom=24mm,headheight=16pt,headsep=8mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathpazo,microtype,enumitem,booktabs,fancyhdr,titlesec,tikz}
+\usepackage[unicode]{hyperref}
+\definecolor{ink}{HTML}{142E45}
+\definecolor{sea}{HTML}{006A66}
+\definecolor{rust}{HTML}{A24924}
+\definecolor{pale}{HTML}{EAF5F2}
+\hypersetup{pdftitle={Prime powers and new primes in Jones detection},pdfsubject={Knot distribution X},colorlinks=true,linkcolor=sea,urlcolor=sea,citecolor=sea}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\itshape\color{ink}Prime powers and new primes in Jones detection}
+\fancyhead[R]{\small\color{sea}Knot distribution X}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{.25pt}
+\titleformat{\section}{\Large\bfseries\color{ink}}{\thesection}{.7em}{}
+\titleformat{\subsection}{\large\bfseries\color{sea}}{\thesubsection}{.7em}{}
+\titlespacing*{\section}{0pt}{10pt}{8pt}
+\titlespacing*{\subsection}{0pt}{9pt}{5pt}
+\newtheoremstyle{results}{7pt}{6pt}{\itshape}{}{\bfseries\color{ink}}{.}{.5em}{}
+\theoremstyle{results}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\lead}[1]{\par\addvspace{6pt}\noindent{\color{sea}\bfseries #1.}\enspace}
+\newcommand{\page}[1]{\clearpage\section{#1}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\FF}{\mathbb F}
+\newcommand{\cont}{\operatorname{cont}}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\rep}[2]{\href{https://github.com/crypsis3301/Jones-Vassiliev-Polynomial/blob/86ed3865ded031693776f7a9decb3c9e98f73b95/#1}{#2}}
+\setlist{leftmargin=1.65em,itemsep=4pt,topsep=5pt,parsep=0pt}
+\setlength{\emergencystretch}{1.5em}
+\setlength{\parskip}{2pt}
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\noindent{\small\bfseries\color{sea}KNOT DISTRIBUTION X \qquad \normalfont\small Research draft}\par\vspace{6pt}
+\noindent{\fontsize{20}{23}\selectfont\bfseries\color{ink}Prime powers and new primes in Jones detection\par}
+\vspace{8pt}
+\noindent
+Suppose that all the coefficients of $V_K-1$ are divisible by six.
+Which requirement cuts the population down further, divisibility by $36$
+or divisibility by $30$? The former leaves the exponential growth rate
+unchanged. The latter removes all but an exponentially small fraction.
+The distinction persists if we require $K$ to be prime and have determinant one.
+
+Use the Jones polynomial in $\Z[t^{\pm1}]$ normalized by $V_U=1$.
+Count oriented nontrivial knot types in $S^3$ once each through
+\emph{minimum} crossing number $N$. Fix any one of four populations.
+We may require primeness, determinant one, both or neither. Put
+\[
+ A_m(N)=\#\{K:c(K)\le N,\ V_K\equiv1\pmod m\}
+\]
+within this population. The congruence holds coefficient by coefficient,
+as in Pagel~\cite{pagel}. Modulus one imposes no restriction.
+Let $E_m(N)$ count only those knots with $V_K\ne1$ for which the
+positive gcd of all coefficients of $V_K-1$ is \emph{exactly} $m$.
+
+\begin{theorem}[Growth at a fixed set of primes]\label{rates}
+Let $r$ be a positive divisor of $30$. There is a number $1<\lambda_r<\infty$
+for the chosen population such that for every sequence of positive
+integers $m=m(N)=o(N)$ with radical $r$,
+\[
+ \lim_{N\to\infty} E_m(N)^{1/N}
+     =\lim_{N\to\infty} A_m(N)^{1/N}=\lambda_r.
+\]
+In particular each fixed modulus supported on $2,3,5$ gives the
+same rate as its radical, even if we forbid all extra prime factors
+and all extra powers simultaneously.
+\end{theorem}
+
+\begin{theorem}[Adding a prime]\label{gap}
+For $r$ as in Theorem~\ref{rates} and any prime $p\nmid r$ there is a monic irreducible $g\in\FF_p[t]$
+with $g(0)g(1)\ne0$, and $\tau,b>0$, such that for every sequence
+in Theorem~\ref{rates} and all sufficiently large $N$,
+\[
+ \#\{K\text{ counted by }A_m(N):g^{\lceil\tau N\rceil}\nmid V_K\bmod p\}
+                 \ \le\ e^{-bN}A_m(N).
+\]
+The constants may depend on $r,p$ and the population. The threshold
+may depend on the sequence. The estimate holds with $E_m$ in place
+of $A_m$ throughout the display. In particular
+$\limsup_N A_{pm(N)}(N)^{1/N}<\lambda_r$.
+\end{theorem}
+
+\noindent
+Write $U_N$ for the number of knots in this population with $V_K=1$
+over the integers. Taking $p=7$ in the last step gives
+\begin{center}
+\setlength{\fboxsep}{9pt}\colorbox{pale}{\color{ink}$\displaystyle
+ \lambda_1>\lambda_2>\lambda_6>\lambda_{30}>
+ \limsup_N A_{210}(N)^{1/N}\ \ge\ \limsup_N U_N^{1/N}.$}
+\end{center}
+We allow a zero count at modulus 210. The chain orders comparable
+supports. We make no comparison between the rates for 2 and 3,
+or between prime and all-type rates. The inequalities allow a single
+nontrivial prime with $V_K=1$ and all its connected powers.
+
+\page{How much does a modulus cost?}
+For a nonzero Laurent polynomial $f$, let $\cont f$ be the positive gcd
+of its coefficients. Define $C(K)$ to be the sum of minimum crossing
+numbers of the prime factors of $K$ with multiplicities, and $C(U)=0$.
+
+\begin{theorem}[Prescribed content]\label{approx}
+Fix $0<\eta<1$. There are $b_0,b_1>0$ such that for every
+sufficiently large $R$, every oriented knot $K$, every positive integer
+$m=2^a3^b5^c$ with $\log m\le b_0R$ and every integer
+$D\in[b_1R,2b_1R]$, there are at least $e^{b_0R}$ prime knots $J$ with
+\[
+ (1-\eta)R\le\spn V_J\le c(J)\le C(K)+R.
+\]
+For every two different outputs $J,J'$ we have
+\[
+ \cont(V_J-V_K)=\cont(V_J-V_{J'})=m,\qquad
+ \operatorname{ord}_{t=1}(V_J-V_K)=D .
+\]
+The Taylor series of $V_J$ and $V_K$ agree through degree $b_0R$ at $-1$. For every common preferred-framing knot satellite
+pattern $Q$, the following agreements hold between $Q(J)$ and $Q(K)$.
+\begin{enumerate}
+\item All finite type invariants of degree less than $D$ agree.
+\item The Jones values agree in every field at every nonzero parameter
+of order at most $b_0\sqrt R$, and at every unit of every finite
+commutative ring with identity of size at most $b_0\sqrt{R\log R}$.
+\item The knot groups have the same number of homomorphisms into
+each finite group $G$ with $\exp(G/Z(G))\le b_0\sqrt R$.
+\end{enumerate}
+\end{theorem}
+
+Coefficientwise divisibility concerns the original polynomials.
+For instance, taking $m=30$ and $K=U$ makes every original polynomial
+one modulo $30$. Even after division by $30$ no further common prime
+divides all the coefficients of any difference.
+
+\begin{corollary}\label{cost}
+For $m$ supported on $2,3,5$ and $L\ge2$, the minimum crossing
+number of a knot with $V_K\ne1$, $\cont(V_K-1)=m$ and first Taylor
+disagreement at one at degree at least $L$ is $\Theta(L+\log m)$.
+The same order holds on requiring a prime knot of determinant one
+agreeing with $U$ on every finite type invariant below that disagreement.
+\end{corollary}
+\begin{proof}
+Take $R$ a sufficiently large constant times $L+\log m$.
+Conversely each bracket state has coefficient mass at most $2^{c(K)}$
+and there are $2^{c(K)}$ states. Thus $m\le4^{c(K)}+1$.
+The nonzero difference has at most $c(K)+2$ terms by the Jones span
+bound. The Vandermonde matrix in the distinct exponents gives
+$L\le c(K)+1$ by applying powers of $t\,d/dt$ at one.
+\end{proof}
+
+The upper bound in the four-braid construction of \cite{apps} has
+exponent $\log_\varphi2$ with $\varphi=(1+\sqrt5)/2$. Our construction
+allows the braid index to vary. The case of powers of two already has a
+linear-cost construction with extensive test agreement in \cite{arith}.
+
+\page{Three extra four-braids}
+The construction of IX~\cite{IX} uses three strings in a cycle. A seam has
+directions up, down, up. To make an ordinary block $T_n$, add a cup on
+the left, insert $n$ negative full twists on positions $2,3,4$ and cap
+positions $4,5$. In a new block use a pure braid on $1,2,3,4$ instead.
+A zero box means the empty braid. In every block the lower ends $2,3$
+are paired, the upper ends $1,2$ are paired, and lower end 1 goes to
+upper end 3.
+
+\begin{center}
+\begin{tikzpicture}[x=.79cm,y=.68cm,line width=1.02pt,draw=ink,>=stealth]
+\foreach \dx/\lab in {0/{\text{ordinary}},9/{\text{modular}}}{
+\begin{scope}[shift={(\dx,0)}]
+\draw (0,4.6)--(0,1.05) arc(180:360:.5)--(1,4.6);
+\draw (2,0)--(2,4.6);
+\draw (3,0)--(3,3.55) arc(180:0:.5)--(4,0);
+\foreach \x in {2,4} \draw[->,sea] (\x,.02)--(\x,.48);
+\draw[->,sea] (3,.5)--(3,.05);
+\foreach \x in {0,2} \draw[->,sea] (\x,4.1)--(\x,4.57);
+\draw[->,sea] (1,4.58)--(1,4.12);
+\foreach \x in {1,2,3} \node[above,font=\scriptsize] at (\x-1,4.6){\x};
+\foreach \x in {1,2,3} \node[below,font=\scriptsize] at (\x+1,0){\x};
+\node[below,sea,font=\small] at (2,-.55){$\lab$};
+\end{scope}}
+\draw[draw=sea,fill=pale] (.55,1.64) rectangle (3.45,3.03);
+\node at (2,2.34) {$-n$ twists};
+\draw[draw=sea,fill=pale] (8.55,1.64) rectangle (12.45,3.03);
+\node at (10.5,2.34) {$w_p$};
+\end{tikzpicture}
+\end{center}
+
+Read words bottom to top. An integer stands for the corresponding
+Artin generator with the indicated sign. Write $[g,F]=gFg^{-1}F^{-1}$,
+and let the bar reverse all crossing signs without reversing order. Take
+\[
+ F=(1,-3),\qquad w_p=[g_p,F],\qquad
+ (g_2,g_3,g_5)=(a_0,b_0,c_0\bar c_0).
+\]
+Here are the three input words of \cite{apps}. For a positive digit
+string use one letter per digit. Concatenate the three lines of $\alpha$.
+\begin{align*}
+ a_0&=(-1,2,1,3,-2,-3)^4,\\
+ b_0&=(2,2,1,-2,-2,-3,-3,2,-1,-1,-1,-2,3,-2,1,2,2,-3,-3,-1,-2,-2,\\
+ &\hspace{10pt}1,-2,-2,1,3,-2,3,2,2,2,1,-2,3,-2,1,-2,-2,1,3,3,2,-3),\\
+ c_0&=(123121)^{-29}\alpha .
+\end{align*}
+\begin{center}\small\ttfamily
+1213221313222131221312213131232112322131232213132221312213\\
+1222131232213123221312321131313221312213122213221313212131\\
+3212131232113221332213322131232113212131321213132213222131
+\end{center}
+
+Each $g_p$ is pure. The signed crossing counts between labelled strands
+of $w_2$ are $+8$ on $13$, $-8$ on $24$, and zero otherwise. For $w_3,w_5$
+all vanish. Thus both exponent sum and oriented writhe vanish in each case.
+
+\lead{Follow an entering cup}
+Join inputs 1 and 2. We now have two cups $(12)(34)$ below the new
+braid. On the torus double covering the sphere with four branch points,
+the arcs $12,34$ lift to parallel curves. The two positive half twists
+therefore act by the same twist on slopes. Consequently $F$ and $w_p$
+act trivially on rational tangle slopes. By rational tangle classification
+the two cups return up to isotopy rel ends. Purity preserves their
+orientations. Straightening the detour at the last cap gives an output
+cup at 12 and a free strand at 3. Ordinary blocks transport the same
+cup by sliding a bundle twist through it, as in IX, Section 1.
+
+\page{Reading the two remaining entries}
+Use $k\ge2$ ordinary blocks of labels $n_i>0$ and $a,b,c$ new
+blocks of types $2,3,5$ in any order. Insert a two-string tangle
+$S$ at one seam on the first pair. Its two arcs run through in order
+with no circles. Its cap closure is $K$. Closing the whole cycle gives one
+knot $J$. Erasing any nonempty collection of braid boxes gives $K$.
+Indeed the cup from one erased box passes through all the others,
+collecting the cap of $S$ as a local long knot.
+
+Use $x=A^{-2}$, $t=x^2$, $d=-x-x^{-1}$ and $u=d^2-2=t+t^{-1}$.
+As in IX, Section 2, the normalized bracket of a closed three-string
+operator is its trace on the two states with one cup, plus $u$ times its
+scalar on the three-through quotient. Use the writhe-corrected operators.
+The two-state matrices are triangular by cup transport. In the order
+(first diagonal entry, second diagonal entry, scalar), the old blocks and
+the insertion contribute
+\[
+ T_n:\ (1,-u p_n,p_n),\quad p_n=t(t-1)\sum_{j=0}^{n-1}t^{3j},
+ \qquad S:\ (V_K,a_S,a_S).
+\]
+Here $a_S$ is the through coefficient, integral Laurent with $a_S(1)=1$
+by IX, Lemma 4. Write $(1,\lambda_p,\mu_p)$ for a new block. With
+$\Lambda=\lambda_2^a\lambda_3^b\lambda_5^c$ and
+$\mathcal M=\mu_2^a\mu_3^b\mu_5^c$ we obtain
+\begin{equation}\label{cycle}
+ \boxed{\displaystyle V_J-V_K=a_SB,\qquad
+ B=\Big(\prod_i p_{n_i}\Big)\left((-u)^k\Lambda+u\mathcal M\right).}
+\end{equation}
+
+\lead{Reproducing the computation}
+Use binary strings in the two-dimensional tensor model. The cup is
+$C=|01\rangle-x|10\rangle$ and the cap $H=\langle10|-x^{-1}\langle01|$.
+Both zigzags are identities and $HC=d$. For a letter of sign $\epsilon$
+apply $I+x^\epsilon CH$ on its two positions. The omitted scalars
+$A^\epsilon$ cancel. Prepend $C$, apply the word, then contract the last
+pair with $H$. In the image of $000$ read the coefficient of $000$ to
+get $\mu_p$, since a turnback kills this input. In the image of
+$|001\rangle-x|010\rangle$ read the coefficient of $001$ to get
+$\lambda_p$. Both answers use only even powers of $x$. The recurrence gives
+these extreme $t$-degrees and first terms with $h=t-1$.
+\begin{center}
+\begin{tabular}{@{}rrrrrr@{}}\toprule
+$p$ & cost & $\lambda_p$ & $\mu_p$ & first terms $(\lambda_p,\mu_p)$
+& content of each\\\midrule
+2&52&$[-10,8]$&$[-9,8]$&$(-8h,4h)$&2\\
+3&92&$[-25,24]$&$[-24,24]$&$(-24h^2,12h^2)$&3\\
+5&1396&$[-118,116]$&$[-117,116]$&$(960h^4,-480h^4)$&5\\
+\bottomrule\end{tabular}
+\end{center}
+The integer recurrence, including the word checks, is in
+\texttt{transfer-review.py}. The script \texttt{blocks.py} computes
+the entries independently by planar matchings.
+
+\page{Where disagreement begins}
+Put $m=2^a3^b5^c$. Dividing each pair by its prime gives least
+coefficients $L_p,-L_p$, with $L_2=32$, $L_3=-27$, $L_5=8\cdot5^{15}$.
+Reduction modulo a prime $q$ preserves both least degrees unless
+$q\mid L_p$. The same recurrence gives the exceptional least degrees
+of $(\lambda_p/p,\mu_p/p)$.
+\[
+\begin{array}{c|rrrr}
+(p,q)&(2,2)&(3,3)&(5,2)&(5,5)\\\hline
+\text{least degrees}&(-3,-3)&(-9,-9)&(-116,-112)&(-15,-14)
+\end{array}
+\]
+Thus in every characteristic the first least degree is at most the
+second. In \eqref{cycle} the term $(-u)^k\Lambda/m$ starts strictly
+below $u\mathcal M/m$ since $k\ge2$. Each $p_n$ is primitive.
+Since $a_S(1)=1$, this proves $\cont B=\cont(V_J-V_K)=m$.
+At one the first difference occurs in degree $D=k+a+2b+4c$, with coefficient
+\[
+ \Big(\prod_i n_i\Big)4^a12^b(-480)^c\big((-2)^{k+a+b+c}+2\big)\ne0 .
+\]
+Each even label contributes at least one zero at minus one.
+
+\lead{Agreement for all finite type invariants}
+We give details since zero Jones coefficients alone would give
+less information. Use the lower central series $\gamma_j$ of the
+pure braid group, with $\gamma_1$ the whole group. The input words
+$g_2,g_3,g_5$ lie at levels $1,2,4$, respectively, by the depth
+calculation of \cite{apps}. For a direct check, pair linkings give the
+abelianization, generated by meridians of pair collisions. Indeed a
+disk bounding a loop in the ambient configuration vector space can
+be made transverse to the collision hyperplanes, avoiding higher
+collisions. Both $b_0,c_0$ have zero linkings.
+
+In $\gamma_2/\gamma_3$ brackets are bilinear on those meridians.
+Disjoint pairs commute there by using disjoint supporting arcs.
+For a triple the sum of the three meridians is represented by a full
+twist commuting with all three. Hence one bracket per triple suffices.
+Delete the fourth label. On the words with one 1 and two 0's the
+tensor action specializes at $x=1$ to permutations. The quadratic
+coefficient at $x=1$ on $\gamma_2$ is additive and kills $\gamma_3$.
+For the commutator of adjacent squares the $001$ coefficient from
+$100$ has quadratic term $4(x-1)^2$. This detects the chosen triple
+and deletes the others. All four deletions of $c_0$ pass the identity
+test through degree two in the script. Thus $c_0\in\gamma_3$.
+Mirroring negates the degree-one classes. It therefore acts on
+$\gamma_j/\gamma_{j+1}$ by $(-1)^j$, since brackets of length $j$
+generate that quotient. In particular $c_0\bar c_0\in\gamma_4$. Conjugation by
+$F$ preserves these levels, so the same lower bounds hold for $w_p$.
+
+\page{Proof of the approximation theorem}
+Write $I$ for the augmentation ideal of the integral pure braid
+group ring. Expanding commutators gives $w-1\in I^j$ for
+$w\in\gamma_j$. Each pure braid can be switched to the identity
+since the relations $\sigma_i^2=1$ give the symmetric group.
+Thus $I^j$ gives sums of $j$-fold crossing differences.
+Take the alternating sum of the knots over all subsets of erased
+boxes. It equals $J-K$ since every nonempty erasure gives $K$.
+Each ordinary box contributes one difference and each extra
+box contributes its lower central depth. The total is at least $D$.
+All resolutions are knots. This proves agreement in degrees less than $D$
+for arbitrary abelian coefficient groups.
+
+For a common satellite, correct each distinguished crossing by an
+opposite curl in its own ball and correct the remaining writhe outside.
+On cabling, the two resolutions of each ball differ by a list of
+crossing switches. Telescoping separately retains a difference in
+every ball. This proves the assertion in preferred framing.
+For the ordinary knots the Jones Taylor coefficient in degree $D$
+is of finite type at most $D$, by applying the skein relation once
+per crossing difference at $t=1$. Thus separation is exact.
+
+\lead{Choosing the remaining boxes}
+
+Choose $l=\lfloor R/B_0\rfloor$ with $B_0$ sufficiently large depending
+on $\eta$. Take labels $4j$ for $1\le j\le\lfloor\sqrt l\rfloor$, and
+$4(q-1)q^{s-1}$ for prime powers $q$ and $s\ge1$ with
+$q^s\le\sqrt{l\log l}$. By IX, Section 7 their number is $o(l)$
+and their sum is $O(l)$. Every group, satellite root or ring test
+in IX, Sections 5--6, erases an ordinary box, independently of the
+other boxes. The new blocks add zero writhe. At $-1$ use the
+determinant comparison and the Alexander satellite formula as in IX.
+
+Put $b_1=1/B_0$. For $b_0$ small enough, $a+b+c\le l/10$ and
+$l\le D\le 3l$. Repeat label 2 to reach $k=D-a-2b-4c\ge 3l/5$.
+All ordinary labels are even, giving the stated Taylor agreement at
+$-1$. The boxes cost $6\sum n_i+52a+92b+1396c$ crossings.
+This and the $15l+45$ for the following fixed and binary slots
+fit in $\eta R/2$ by choosing $B_0$ large enough. Decrease $b_0$
+as needed for all test ranges and the final count.
+
+Use the opening of $K$ and the three fixed prime slots of IX, Section 3,
+followed by a binary slot of length $l$ and the padding slot of IX, Section 7.
+The outside tangle at the site of $S$ has an unlink filling by cup transport
+and a nontrivial knot filling by \eqref{cycle} with $S$ straight.
+Thus its double cover is irreducible with incompressible boundary,
+and the prime gluing proof of IX applies. In particular no primeness
+of the target is assumed.
+
+With $y=t^{-1}$ put $M=(1-y)(1+y^2)$ and $G=1-y+y^3$. Through
+coefficients of the binary slots start at 1 and a letter $i=0,1$ acts by
+$A\mapsto1-M+MG^i A$ (IX, Section 4). For two distinct words of
+equal length remove the common outer letters. Each removes a primitive
+factor from their difference. The first split gives $\pm M(A-GB)$
+for two inner word coefficients $A,B$. Modulo $M$ the last factor
+equals $y-y^3$, nonzero modulo $M$ over every prime field since
+$M$ has degree three and nonzero constant term. This proves pairwise
+primitivity of the slot differences, hence pairwise content $m$ in
+\eqref{cycle}. The padding slot has span at least $(1-\eta)R$ by IX
+for large enough $B_0$. Every pair difference has at least this span.
+As in IX, at most $6l+2$ outputs have smaller span. Indeed their least
+exponents are distinct. Subtract the one of largest least exponent
+from each of the others. The surviving least exponents lie in an interval
+of length $6l$ since the common factor is fixed and binary degrees in
+$y$ lie in $[0,6l]$. This leaves exponentially many choices.
+\hfill$\square$
+
+\page{A ball with two arithmetic properties}
+We now turn the approximation into a counting argument. We need a ball
+that replaces two straight arcs in any knot. It must preserve every
+coefficient modulo $m$, while forcing a zero in characteristic $p\nmid m$.
+A closure with such a zero would not suffice. Both relative bracket
+entries must vanish at the same parameter.
+
+Use the stacking coordinates of VIII~\cite{VIII}, Sections 2--4.
+Multiplication of two-string tangles means vertical stacking.
+For $fI+jE$, where $I$ is straight and $E$ the cup-cap, the
+coordinates $(f,s)$ with $s=f+dj$ multiply componentwise.
+Let $h=d^2-1$.
+
+Fix $m=2^a3^b5^c$, allowing $m=1$. Fix \emph{any} prime $p\nmid m$. Choose the cycle of \eqref{cycle} with sufficient ordinary blocks for the content proof, each ordinary label even. In the cycle formula for a single seam insertion $S$ write
+\[
+ V_J=V_K+a_S B,\qquad \operatorname{cont} B=m .
+\]
+It suffices that $m\mid B$, $B\not\equiv0\bmod p$, and that $B$ has a zero at $-1$. Choose $t=\alpha$ primitive in some arbitrarily large finite field of characteristic $p$, outside the finite zero sets of $B$, $d$, $h=d^2-1$, $M=(1-t^{-1})(1+t^{-2})$ and $1-M$. Write $g$ for the minimal polynomial of $\alpha$. More precisely, every sufficiently large extension degree works and all primitive elements in that degree work. Take any needed fourth root in a further extension.
+
+\subsection{The two children}
+
+Let $S$ run over two-string tangles with through matching and unknot caps. At a second seam of the cycle leave a separate two-string site on the same pair of strands. The exterior $X$ of this second site is marked so that filling by the straight pair in the site gives the cap closure of $X$. Thus $X$ is turned by a quarter turn relative to the removed pair. The other filling, with the cup-cap at that site, gives the two-component unlink, by the travelling cup. When the cup passes $S$ it carries just its unknotted cap arc. The exterior has no closed component and has the matching of the vertical identity in its new marking, by tracing ends or by the two-component unlink filling.
+
+Normalize the relative bracket $X=fI+jE$ using the writhe in the straight site filling. The same orientation along the exterior works for both fillings. In the unlink filling the two arcs are on separate components, so the signed sum of crossings between them is zero. Reversing either arc cannot change the writhe. With $s=f+dj$ the two closures give
+\[
+ s=1+a_SB,\qquad df+j=d,\qquad
+ f=1-a_SB/h,\qquad j=d\,a_SB/h .
+\]
+Here $d=-A^2-A^{-2}$ and $t=A^{-4}$. The relative entries are Laurent. Division by $h$ in this identity preserves divisibility by $m$ since $h$ has unit leading term. In particular $X\equiv I\bmod m$ as a normalized \emph{relative} bracket under either arc orientation. At $t=-1$ the cap is a knot of determinant one.
+
+Taking $S=I$ in $h(1-f)=a_SB$ also gives $B=hD_0$ in
+$\Z[t^{\pm1}]$. Indeed $1,A,A^2,A^3$ is a free basis in the Laurent
+ring over $\Z[t^{\pm1}]$, and $h=t+1+t^{-1}$. Thus both $s$ and $f$
+belong to the $t$-ring for any of these insertions.
+
+At $\alpha$, the possible $a_S$ include every nonzero field element. Even twists on an oppositely directed pair realize all squares, and stacking multiplies through coefficients. In odd characteristic the $F_0$ operation of IX also gives $1-M+My^2$ for all $y\ne0$. Some value is a nonsquare for sufficiently large fields. For the quadratic character $\chi$, the sum over all $y$ is $-\chi(M)$ by counting solutions of $w^2=y^2+(1-M)/M$ via $(w-y)(w+y)$. At most two zeros and the single excluded input cannot account for this sum if all other values are squares. In characteristic two squares suffice. All these tangles have unknot caps.
+
+\page{Building the marker}\label{marker}
+
+Choose $X_1,X_2$ by taking $a_SB=-1,h$ respectively at the chosen parameter. Then $s_1=f_2=0$ there. Each cap knot is nontrivial over the integers since $a_SB\ne0$ as a polynomial. Each child has no local knots by its unlink filling, and has irreducible boundary-incompressible double cover as in IX, Section 3. Indeed for a solid torus cover the unlink filling slope is meridional, so the cap slope at distance one gives the three-sphere and hence the unknot. Its first homology is infinite cyclic with surjective boundary map, since the cap filling is a homology sphere. The unlink slope is the homology kernel by its infinite first homology filling. In VIII coordinates both children have fraction $q/p_0=0$, where $p_0$ denotes a denominator, independent of the characteristic $p$.
+
+\subsection{A common zero in both entries}
+
+Stack the two children with a rational tangle of fraction $1/2$ in the stacking convention of VIII (use a turned pair of twists with the appropriate sign). The rational pair has no internal circles and stacking with two through pairs creates none. Replace the two children by identities for the reference rational tangle. Apply the inverse boundary operations producing that rational tangle from $I$ to the whole stack. The resulting marker $H$ has the matching and homology kernel of $I$. The reference is isotopic to $I$ and has normalized bracket $I$. Thus inserting $H$ for $I$ in any knot preserves its normalized Jones polynomial modulo $m$, including the writhe correction.
+
+In the $t$-ring modulo $p$, $g$ divides both $s_1$ and $f_2$.
+Hence the two coordinates of the stack vanish modulo $g(A^{-4})$.
+Since $d^2=h+1$ is nonzero at $\alpha$, $d$ is a unit in this
+quotient, even for $p=2$. Thus the two bracket entries vanish in
+the quotient, without assuming it is reduced. Boundary changes act
+by invertible skein maps, so the conclusion holds in every marking.
+Expanding simultaneously in $k$ disjoint copies, then using the
+same free basis to descend to $t$, gives
+\[
+        g^k\mid V_K\bmod p,\qquad k\deg g\le c(K).
+\]
+For the second inequality use $V_K(1)=1$, $g(0)\ne0$ and the span bound.
+
+\subsection{The cover of the marker}
+
+In the double cover the wiring for three boxes is a circle times a disk with three holes. The rational filling adds one cone of order two. The other two children attach along incompressible tori. The resulting cover is irreducible with incompressible boundary and contains an essential torus. The two input homology kernels of slope zero give section class zero, and the last input imposes $2x+f_0=0$ for its section $x$ and regular fiber $f_0$. Thus homology is infinite cyclic generated by $x$, the boundary surjects, the fiber represents twice a generator up to sign, and the outer kernel before remarking is that of the rational reference. Mayer--Vietoris therefore preserves the old double-cover homology, hence determinant. A second marking is obtained by an even boundary twist fixing $I$ as an unframed tangle. It changes the fiber slope since the kernel and fiber are distinct. It preserves the congruence by applying the same boundary operation to the reference.
+
+Apply the argument of VIII, Section 5 with this single outer collar in place of the two there. It has negative base orbifold Euler characteristic, unique fiber slope, and neither child boundary is parallel to the outside or the other child. The reflected wiring also supplies the Seifert orbifold downstairs as in VIII. The two markings allow a fiber mismatch at the exterior. The seam survives in the minimal toric splitting for the reasons in that section.
+
+\page{Recognizing insertions}\label{collar}
+
+The seam argument of Section~\ref{marker} works for one end marker of a row in IV, Section 2, where the open row cover has incompressible boundary and is not a torus product. Let $h_0$ count the vertices of a minimal splitting inside the unmarked marker. In a tree with more than $2h_0$ vertices its marker sides with $h_0$ vertices are disjoint. Otherwise there are at most $4h_0$ possible oriented edge sides. One inserted end marker therefore permits $O(c(J)+1)$ readings, with the two directions and tether restoration of IV. In a conversion with three or more insertions one always has more than $2h_0$ vertices. The original subset recovers the input with tethers as in VIII.
+
+\subsection{Packing for composite inputs}
+
+Use the same marker for preparation and counting. Let $m_H(A)$ be the maximum number of disjoint unmarked copies. The proof of VIII, Section 6 gives additivity. In the single-ball solid-torus exterior case, fiber filling has even homology order two and so cannot give a knot. All other fillings extend the fibration over an annulus with the existing cone and possibly one more. This is irreducible with incompressible boundary, as required there.
+
+For a prime $P$ made by $u\ge1$ canonical insertions into $A$, one has
+\[
+ m_H(P)\le m_H(A)+C_H u+2 .
+\]
+Indeed for a maximizing packing of size at least three the boundary tori are incompressible and pairwise nonparallel by the argument of VIII. Use a sufficient system including the internal cuts of the packed balls, minimize and align the inserted seams with this system as in VIII. Discard at most $u$ packing balls containing or sharing a prescribed seam. Each original insertion can contain only boundedly many remaining packing balls. Close that insertion by its fixed cap to a fixed knot, then use the degree bound $c(\mathrm{cap}(H))/\deg g$ on any disjoint copies in its interior, choosing the corresponding cap for its marking. Disjoint seam spheres can also face one another with their balls covering the three-sphere. This is impossible for a packing of at least three unless the other packing balls are inside the inserted side. In that event all but one are inside this single inserted side and the same fixed bound plus one suffices. Every remaining external ball survives restoration. This proves the displayed estimate, enlarging $C_H$ if necessary.
+
+\subsection{An extra letter for the volume argument}
+
+Replace the vertical two-braid in the annulus construction of VII, Lemma 9 by the first child $X_1$, with its identity matching. Use the same zero-framed companion $C_l=\#^l4_1$, $l\ge1$. At identity the closure is the unknot, so the result has determinant one and Jones polynomial one modulo $m$. The complementary tangle consists of two parallels of the long companion. It has no local knot by its unknot closure. It is nonrational. Close either of its two arcs by the short missing interval to recover $C_l$. Each arc of a rational tangle is individually boundary-parallel and would close to the unknot. Thus both tangle covers inject at the seam and the knot is prime. Use a short planar tether near this seam inside the child, nonperipheral by the four-meridian argument of VII, Proposition 7.
+
+The winding in the companion torus is zero. A disjoint meridian disk would place the pattern in a ball and give the same Jones polynomial for every companion. But the polynomial has the form $f_1+j_1 W(C)$ in the notation of \cite{arith}, with $j_1\ne0$ and $W$ the zero-framed two-parallel bracket. The latter differs between the unknot and figure-eight by adequacy of its doubled alternating diagram, as in \cite{arith}. The existence of the disk concerns the abstract pattern and thus is independent of the companion. The satellite tori therefore inject in the double branched cover and in the cover of the opened letter, by VII, Lemma 9. In a row the same proof preserves winding zero and gives $\|\Sigma_3(J)\|\ge6l$ by the three lifted copies of the companion exterior. This supplies the fixed three extra letters in VII. Their drawing costs $16l+O_H(1)$ for the chosen marker.
+
+\page{Making prime knots from ordered lists}\label{ordered}
+
+Fix $r\mid 30$ as in Theorem~\ref{rates} and an auxiliary characteristic $p\nmid r$. For all $m$ with radical $r$ we can use markers of cost $O(1+\log m)$ for this same characteristic and the same $g$. Indeed choose an $\alpha$ as in the marker construction so that $u$, the ordinary factor $p_2$ of IX, and all individual $\lambda_i,\mu_i$ for primes in the support are nonzero. This is possible by the exact contents. Choose $u\ne-1$. Take two ordinary blocks of label 2, or three if necessary. The common factor $B$ at $\alpha$ cannot vanish for both choices since their two residual terms have different successive ratios, $-u$ and 1 after stripping $p_2$. Each modular block has bounded cost. The tangles giving the prescribed nonzero slot factors range over a fixed finite list in this field. Thus the cost bound holds. For fixed $m$ it is also enough to choose $\alpha$ after the cycle.
+
+Paper IV~\cite{IV} supplies a nonperipheral site in a minimum diagram of any nontrivial prime. Its ordered row construction works for any list of at least three such letters, using the new end marker instead of the old one. It outputs a prime with a canonical end seam, preserving the product polynomial modulo the chosen modulus and the product of determinants. Reading the seam restores the sum and its connecting arc, recovering the word up to direction, by IV. At fixed marker the number of readings is $O(c(J)+1)$ by Sections~\ref{marker}--\ref{collar}. A row made from large parts of prepared diagrams can have residual summands attached, as in VII, Proposition 7. On specifying their multiset, recover the marked prime row by prime cancellation. The estimate can use the crossing number of the whole output since the prime row's Jones span modulo $p$ is at most the span of the product. The estimate using the fixed tree size has the same additive constant.
+
+For varying $m$ add one extra letter of cost $O(1+\log m)$ in a fixed position. Use the annulus construction at the end of Section~\ref{collar} with one figure-eight companion, replacing the vertical pair by the full marker $H$. At identity the closure is the unknot. Both tangle covers are irreducible and inject at the seam, hence the result is a nontrivial prime of determinant one with polynomial one modulo $m$. Choose the new connector immediately on the companion side of the seam, in a planar collar so the marker is untouched. The two different adjacent meridians remain distinct in the order-two orbifold group by the seam injection and its four-point abelianization, as in VII, Proposition 7. Hence the connector is nonperipheral. Its cap opening in the final row leaves a complete marker on the complementary side of that row's end seam.
+
+In a minimal splitting tree on $v$ vertices, valid end seams all have marker sides of the same size $h$. If $2h<v$ these sides are disjoint. If $2h>v$ their complementary sides are disjoint instead. At equality only the two orientations of one edge are possible. In the second case each valid complementary side contains an intact marker by the extra letter, transported by isotopy when aligning the splitting. Thus in \emph{either} case the number of readings is $O(1+c(J))$ with a uniform constant by disjoint divisibility. The same span argument applies with residual summands. This avoids any bound on the growth of the marker's splitting tree.
+
+\page{Proof of Theorem~\ref{rates}}
+
+The upper bound is finite by the exponential plane-diagram count. Positive exponential growth at fixed $r$ already follows from the prime examples of Theorem~\ref{approx} with target the unknot. Put $\ell=\limsup N^{-1}\log A_r(N)>0$. For varying $m(X)$ of radical $r$, $A_{m(X)}(X)\le A_r(X)$. We show the opposite lower rate.
+
+For prime inputs fix a large $N$ on a subsequence for $\ell$. Take the $M=A_r(N)$ distinct primes through $N$ as letters, one per word position, at cost $b_N=N$ each. The following preparation provides the corresponding alphabet in the general case.
+
+For all inputs through $N$ use the frames of VII~\cite{VII} and the conversions with the \emph{fixed} marker for $r$. At most $c_0N/\sqrt L$ sites are converted in entire parts of size at least four. An insertion preserves the full congruence and determinant on the product. In each converted prime the marker sides can be recognized at the canonical seams in a tree of more than twice the marker size. The total number of candidates across prime factors to be considered when undoing these conversions is $O(N)$ by the field-degree bound and additivity of span over that field. Only large enough trees need be considered. Thus the binomial loss and redrawing proof of VII, Section 3 apply unchanged. They cost $\exp(\beta(L)N+o_L(N))$ possible preimages, with $\beta(L)\to0$. The redrawing and frame estimates of VII are combinatorial, using the marker only at bounded cost with the same matching and recovery properties.
+
+Take $H=\lfloor\sqrt{\log N}\rfloor$ and $L$ sufficiently large and fixed. As in VII, Section 3.5, keep a most frequent multiset of small prime occurrences through $H$ and a fixed count $t$ of large prime occurrences. This costs $\exp(o_L(N))$ by the exponential diagram bound and the inequality $\sum c(P_i)\le152 c(K)$ for prime factors. We have
+\[
+ \log M\ge\log A_r(N)-\beta(L)N-o_L(N),\qquad
+ b_N=\lceil N(1+D_0/\sqrt L + D_L/H)\rceil.
+\]
+In particular $t>0$ as the multiset of small occurrences is fixed and $M>1$. A letter is one entire converted image. It provides an ordered list of $t$ large occurrences with attached branches, as in VII, Proposition 7, costing at most $b_N$ including all residual summands. The accessible connector lies in a seam collar. Only nonperipherality and the capped prime are needed for the open row. Again the separation into diagrams costs only the bounded cost per frame and per selected cut in VII. Distinct lists give different readings of the letters, since the small multiset is fixed. In fact even the multiset of large factors identifies each retained letter.
+
+Fix this alphabet and take $X\to\infty$. Write $d=m(X)/r$. For every letter polynomial $V$, $V^d\equiv1\bmod m(X)$ since $1+pY$ raised to $p^{e-1}$ is one modulo $p^e$ by binomial induction. This uses the whole converted letter including its residual summands. No claim that its individual factors pass the tests is needed. Form words with equally many copies of every letter, with this multiplicity divisible by $d$. Take their total length $n$ the largest multiple of $Md$ with
+\[
+ n b_N+C(1+\log m(X))\le X ,
+\]
+where $C$ pays for the extra letter and final end marker. Then $n/X\to1/b_N$ since $N$ is fixed and $d=o(X)$. The multinomial coefficient for those words has logarithm $n\log M-o(n)$, for example by maximality of the balanced multinomial among at most $(n+1)^M$ terms.
+
+Use one final row with marker for $m(X)$, keeping all residual summands and the specified extra letter. Each output is counted in the chosen population. Read the word after cancellation of the known residual multiset, removal of the extra position, and division into consecutive groups of $t$ letters in the all-knots case. In the prime-only case there are no residual summands and the row is itself prime. We lose at most $O(X+1)$ readings per type. Thus $\liminf_X X^{-1}\log A_{m(X)}(X)\ge(\log M)/b_N$. Take $N$ to infinity along the subsequence and then $L$ to infinity when using frames. This proves the assertion for $A_m$, including fixed $m$.
+
+\page{Excluding every extra prime at once}
+
+We prove the assertion for $E_m$ in Theorem~\ref{rates}.
+Use the same alphabet and take the multiplicity of every letter to
+be a multiple of $m$, lifting the product to one modulo $mr$.
+Use the end marker and the extra letter of Section~\ref{ordered} at modulus $mr$.
+Choose characteristic three if $3\nmid r$, and any fixed prime
+outside $r$ otherwise. Include two further letters at specified positions.
+
+The first is a fixed prime with determinant one and difference from
+one of content $m$, by Theorem~\ref{approx} at cost $O(1+\log m)$.
+The second is the annulus of Section~\ref{collar} with one figure-eight
+companion and a single child $X(a)$ of Section 6. Use two ordinary
+labels 2 and modular boxes giving $\cont B=mr$. Vary the slot with
+unknot cap and through coefficient $a$. Each choice gives a prime of
+determinant one and polynomial one modulo $mr$. Keep the connector disk entirely
+on the companion side so the child is untouched. Every output therefore
+has the polynomial of the fixed new prime modulo $mr$. This fixes
+all valuations at primes dividing $m$. When $3\nmid r$ the end marker
+already excludes agreement modulo three.
+
+\lead{One variable in the whole output}
+Fix the word, drawing, orientations and joins, including residual
+summands. For each of the two end
+markings, let $L$ close the child site with the writhe normalization of
+the straight filling. Write $P_0=L(I)$. By the relative calculation,
+\[
+ P(a)=P_0+aW,\qquad W=(B/h)L(-I+dE).
+\]
+At $A=1$ the normalized values of $I,E$ are $1$ and either $1$ or
+$-2$. Indeed the crossing parity is unchanged and crossing changes
+reduce these closures to unlinks of one or two components. Thus
+$L(-I+dE)=\pm3$ there. This expression belongs to the $t$-ring by
+the free basis argument, since $P(1)-P_0$ at slot value $a=1$
+is a difference of two knot polynomials in $t$.
+Consequently $W$ has order $D=\operatorname{ord}_1 B$ at one,
+and is nonzero modulo every prime outside $3m$.
+
+\lead{A common integer with few prime divisors}
+Use the binary coefficients $a_w$ of Section 5, all words of length
+$k=\lceil\log_2(16(X+1))\rceil$. Apply $F_0$ and stack $j$ full twists,
+so $a=t^{-2j}(1-M+Ma_w)=1-2j(t-1)+O((t-1)^2)$.
+For fixed $j$, pairwise differences are primitive. The Taylor
+coefficient of $P(a)-1$ at degree $D+1$ is independent of $w$ and
+affine in $j$ with nonzero slope. Choose $j$ in $\{0,1,2\}$ to keep it
+nonzero for both markings. Reserve $C(1+\log m+\log(X+1))$ crossings
+before rounding the length to a multiple of $Mm$, so all drawings fit
+within $X$. Since $D=O(1+\log m)$, eventually $D+1\le X$.
+For $|i|\le 2X$ even negative exponents satisfy
+$|\binom{i}{D+1}|\le2^{|i|+D+1}$. By the state bound each integer
+has modulus at most $(4^X+1)2^{3X}\le2^{5X+1}$.
+
+Thus at most $10X+2$ prime divisors occur, counted across both markings. For each marking
+and each prime outside $3m$ at most one word gives $P(a)\equiv1$,
+since $W$ and all pairwise differences survive reduction. Hence some
+word works for both markings. Choose the marking that makes the seam
+canonical. The extra cost is $O(1+\log X)$, so we still have
+$n/X\to1/b_N$. Discard the specified positions in reading the word.
+The same lower rate follows, and $E_m\le A_m$ finishes the proof.
+
+\page{Proof of Theorem~\ref{gap}}
+
+First work at fixed $r$ with a fixed marker for $r$ killing $g$ modulo the desired $p$. Write $\ell=\log\lambda_r$. We give the transfer of the counting proof in VIII, Section 7 to this marker. Let $m_H(K)$ count the maximum number of disjoint copies. For primes take the original minimum diagram as the prepared object $B$. In the all-knots case prepare at fixed $L,H_0$ as in VII, Sections 3--7. The conversion, row, and small-multiset loss were justified above. Use three fixed extra letters of the volume required by VII, Lemma 8, using the replacement at the end of Section~\ref{collar}. This application of VII, Proposition 10 rests on the volume of the marked prime row, the finite list of small summands and its projection estimate, all independent of the form of the marker once its seam and volume properties hold.
+
+For prepared drawings of length $l_B$, the resulting estimates are
+\[
+ l_B\le(1+\epsilon)N+O_{L,H_0}(1),\qquad
+ \epsilon=D_0/\sqrt L+D_L/H_0,
+\]
+\[
+ \#\{K\text{ per } B\}\le e^{\beta(L)N+o_{L,H_0}(N)},\quad
+ m_H(B)\le m_H(K)+C' N/\sqrt L+O_{L,H_0}(1).
+\]
+The last bound uses packing first at conversions with at least four insertions apiece, then at one row marker and the three extra letters, using additivity on the remaining sums. Here $C'$ is fixed before $L,H_0$. For primes one may set all loss terms to zero.
+
+Use the two record properties in VIII, Section 7, supplied by V~\cite{V}, Theorem 4 and VII, Proposition 10, with weight $x=(2e^\ell)^{-C}/2$ where $C$ bounds the fixed insertion cost. These count inequivalent systems of tethers in one indecomposable part. They depend on the restored diagram and the projection to the marked prime, independently of what fills the sites. The sum $W_B(x)$ has a contribution $O(1+l_B^2)$ at sizes below three. For $\eta=\ell/4$ there is a $\delta>0$ independent of $H_0$ so that at most $e^{\eta l}$ types of length $l$ have $\log W_B(x)\le\delta l$ for large $l$. Keep one drawing and choice per prepared type. For the sum $W_B^*$ with sizes below three omitted and $(2e^\ell)^{-1}\le y<e^{-\ell}$ we have
+\[
+ \sum_B y^{l_B}2^{-m_H(B)}W_B^*(x)
+       \le\sum_J y^{c(J)}<\infty ,
+\]
+where $J$ ranges through the chosen population at modulus $r$. Indeed each record of size $j\ge3$ gives a type $J$ by canonical insertion in its one part. Count the $q$ disjoint marker sides in prime occurrences with more than twice the marker size. A valid subset of $j$ recovers the record and $B$, leaving $q-j$ copies. Its weight is at most $y^{l_B+Cj}2^{-m_H(B)-j}\le y^{c(J)}2^{-q}$. Sum over subsets as in VIII. Finite convergence follows from the growth limit.
+
+Take $\delta\le\min(1,\ell/4)$, $s=\delta/32$, $\tau=s/\log2$, $y=e^{-\ell-s}$. Choose $L$ then $H_0$ with $\beta(L)<s$, $C'\log(2)/\sqrt L<s$, $\epsilon\ell<s$. If $m_H(K)<\tau N$, the prepared object has $m_H(B)\log2\le2sN+O_{L,H_0}(1)$. The short objects of length at most $N/2$ cost at most $\exp(\ell N/2+o(N))$ types. Those with small record weight cost at most $\exp((1+\epsilon)\eta N+o(N))$. Every other term in the left sum is at least $\exp((-\ell+11s)N-O_{L,H_0}(1))$ since $W_B^*(x)\ge e^{\delta N/2}/2$. Allowing the losses gives an upper count $\exp((\ell-b_0)N)$ for some $b_0>0$. This proves the gap for $r$ since $g^{m_H(K)}$ divides the reduction.
+
+For both $A_m$ and $E_m$, the exceptional numerator is bounded by that for $A_r$ while the denominator is $\exp(\ell N+o(N))$ by Theorem~\ref{rates}. Decrease $b$ once. A knot with $V_K\equiv1\bmod p$ cannot have even one such factor, proving the strict decrease.
+
+\page{How much can connected sums gain?}
+
+For $V_K\ne1$ put $m(K)=\cont(V_K-1)$. The connected sum of $n$ copies
+will be denoted by $K^{\# n}$. Write $n_{(m)}$ for the largest divisor of
+$n$ supported on primes dividing $m$, with $n_{(1)}=1$.
+
+\begin{theorem}\label{powers}
+For every such knot and every $n\ge1$,
+\[
+                  m(K^{\# n})=m(K)\, n_{(m(K))}.
+\]
+More generally, let $F_1,\ldots,F_k$ be the distinct Jones polynomials
+other than one among the prime summands of $K$. For each $F_i$ use
+a summand with this polynomial of least crossing number, and let $T$
+be the sum of those $k$ crossing numbers. Then
+\[
+ \boxed{\quad m(K)\le 2c(K)\,4^T,\qquad
+             \operatorname{ord}_{t=1}(V_K-1)\le T+1 .\quad}
+\]
+\end{theorem}
+
+\begin{proof}
+Put $V=V_K$. If $V^n=1$ modulo a prime $p$, then $V$ is a Laurent
+unit in that field. Its exponent must be zero and $V(1)=1$ fixes the
+constant. Thus no new prime enters. Write $V=1+p^aW$ with $a\ge1$
+maximal. A power coprime to $p$ preserves $a$ by the binomial expansion.
+Raising to $p$ increases $a$ by exactly one. After division of the
+difference by $p^{a+1}$ the reduction is $W$, except when $p=2,a=1$.
+There it is $W(1+W)$, still nonzero since $W(1)=0$ and $W$ has nonzero
+reduction. This proves the formula by multiplicativity.
+
+For $V=\prod_i F_i^{n_i}$ clear the logarithmic derivative using
+one copy of each factor. The polynomial
+\[
+ H=\left(\prod_i F_i\right)\frac{t V'}{V}
+      =\sum_i n_i t F_i'\prod_{j\ne i}F_j
+\]
+is nonzero and has span at most $\sum_i\spn F_i\le T$.
+Since $V\equiv1$ and $V'\equiv0$ modulo $m(K)$, the identity for $VH$ gives
+$m(K)\mid H$. Also $H$ has a zero of order
+$\operatorname{ord}_{t=1}(V-1)-1$ at one, proving the second inequality.
+
+Choose the lower or upper end so the corresponding exponent $j$ of
+$V$ is nonzero. At that end of $\prod_i F_i$ the coefficient in $H$
+is $j$ times the product of the end coefficients of the $F_i$.
+Its modulus is at most $2c(K)4^T$. Indeed each end coefficient is
+bounded by the state estimate in Corollary~\ref{cost}.
+In a $c(K)$-crossing diagram the state monomial, loops and writhe
+correction cost at most $c(K),2c(K),3c(K)$ respectively in absolute
+$A$-degree. This gives even $|j|\le3c(K)/2$.
+\end{proof}
+
+\lead{What connected powers explain}
+For example if $m(K)=6$, the sixth power has content $36$,
+and no connected power has content divisible by $30$.
+Theorem~\ref{rates} goes further. Even among primes of determinant
+one, exact content $6$ and exact content $36$ occur at the same
+exponential rate. Theorem~\ref{gap} gives a strict drop at $30$.
+
+\page{What remains for exact detection}
+Theorem~\ref{gap} applies a new characteristic to the entire coefficient
+test in the old ones. Its proof deliberately uses a parameter at which
+the old modulus is invertible. Theorem~\ref{rates} explains why simply
+demanding higher accuracy at the same primes cannot repeat this loss
+of exponential rate, even for sublinear moduli.
+
+\lead{A sharp order for the required precision}
+For $q=2,3,5$ define $e_q(N)$ to be the least positive exponent for
+which the single test $V_K\equiv1\bmod q^{e_q(N)}$ is equivalent to
+$V_K=1$ among the knots through $N$. This compares two polynomial
+conditions, without assuming detection. In each population,
+\[
+                             e_q(N)=\Theta(N).
+\]
+Indeed $q^e>4^N+1$ suffices by the state bound in Corollary~\ref{cost}.
+Conversely, Theorem~\ref{approx} with $R=N$ and $K=U$ gives
+exponentially many primes of determinant one with
+$\cont(V_J-1)=q^{\lfloor b_0N/\log q\rfloor}$.
+These knots still pass the other tests of that theorem.
+The same argument works for an arbitrary prescribed product of the
+three prime powers with logarithm at most $b_0N$.
+
+For connected sums drawn from a fixed finite set of primes, $T$ in
+Theorem~\ref{powers} is bounded. Only $O(\log N)$ digits are needed.
+This is sharp if the set contains a nonunit $P$ with $q\mid m(P)$.
+Take $q^a$ copies with $a=\lfloor\log_q(N/c(P))\rfloor$. They cost
+at most $N$ and have precision $a+\nu_q(m(P))$. In contrast, any
+nonunit with $\log m(K)\ge\epsilon N$ and $c(K)\le N$ must have
+$T\ge(\epsilon N-\log(2N))/\log4$.
+
+\lead{The remaining gap}
+The construction does not provide a marker invisible modulo seven.
+The assertion at $210$ is an upper bound, with no lower bound asserted.
+Nor does a gap in exponential rates rule out the connected powers
+of a single exceptional prime. A nontrivial knot with $V_K=1$ would
+have a prime factor $P$ with $V_P=1$ by multiplicativity and
+$V_P(1)=1$, $V_P'(1)=0$. Its distinct powers give
+$U_N\ge\lfloor N/c(P)\rfloor$ in either population allowing sums.
+Excluding even this linear count remains necessary for a counting proof.
+
+\begin{thebibliography}{99}\small
+\bibitem{pagel} G. Pagel, \href{https://doi.org/10.5802/crmath.106}{On the modular Jones polynomial},
+C. R. Math. \textbf{358} (2020), 901--908.
+\bibitem{apps} \rep{01-applications/JVP_applications.pdf}{Two applications of the Jones--Vassiliev expansion to branched covers and modular knot polynomials},
+sections on four-braid closures and large moduli. The input words there
+are from Lee--Song and Gibson--Williamson--Yacobi.
+\bibitem{arith} \rep{Detection_7/jones-distribution/jones-arithmetic.pdf}{An arithmetic of Jones counterexamples}, Theorem 13.
+\bibitem{IV} IV. \rep{Detection_9/jones-moment-22/ordered-products.pdf}{Counting prime knots by ordered sums and Jones tests}.
+\bibitem{V} V. \rep{Detection_9/jones-moment-23/exponential-gap.pdf}{Exponential rarity of prime knots with trivial Jones polynomial}.
+\bibitem{VII} VII. \rep{Detection_9/jones-moment-25/all-knots.pdf}{Growth and Jones detection among all knot types}.
+\bibitem{VIII} VIII. \rep{Detection_9/jones-moment-26/integral-factors.pdf}{Repeated integral factors of the Jones polynomial}.
+\bibitem{IX} IX. Prime knots passing simultaneous Jones tests. Companion draft in \texttt{jones-moment-27}.
+\end{thebibliography}
+
+\end{document}

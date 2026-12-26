@@ -1,0 +1,43 @@
+{
+  "round": 36,
+  "kind": "bounded strategy competition",
+  "baseline": "Jones-Vassiliev-Polynomial 86ed3865ded031693776f7a9decb3c9e98f73b95 and local prototype through Round 35",
+  "target": "Prove or disprove ordinary Jones detection of the unknot for all classical knots in S^3.",
+  "status": "Open. Strategy review complete. No development selected.",
+  "records": [
+    "protocol.md",
+    "proposals.md",
+    "six-points.md",
+    "caps.md",
+    "endpoints.md"
+  ],
+  "assignments": [
+    "A rotor with rational exterior",
+    "B bracket symmetry",
+    "C inverse braid closure of rotor",
+    "D rational Khovanov extremes",
+    "E mod-two Khovanov parity"
+  ],
+  "review": [
+    "three-strand monoid obstruction",
+    "single capped block with arbitrary dressing",
+    "cap-disk certificate",
+    "cap enumeration",
+    "Khovanov cancellation"
+  ],
+  "checked": [
+    "No distinction for the three-braid rotor or symmetric bracket from the stated braid and turnback construction in an unknot split.",
+    "No exact self-adjoint block among all nonzero powers in the designated capped five-braid construction with two arbitrary braid factors.",
+    "The two modular runs separate 28329 geometric cap classes through word length 8. All 51122 merges per run have geometric certificates.",
+    "The connected sums of 10_132 and its mirror refute both proposed endpoint lemmas and every fixed depth. This knot has determinant 25."
+  ],
+  "selection": {
+    "A": "existing obstruction or unsolved filling",
+    "B": "conditional construction without a witness",
+    "C": "excluded",
+    "D": "false lemma",
+    "E": "false lemma"
+  },
+  "reopen": "An independent structure forcing an exact bracket match with a different geometric tangle, or a proof mechanism surviving the cancellation counterexamples. No automatic census extension.",
+  "local_only": true
+}

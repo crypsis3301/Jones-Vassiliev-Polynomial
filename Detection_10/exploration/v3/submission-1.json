@@ -1,0 +1,21 @@
+{
+  "id": "integral-jets",
+  "author": "coordinator",
+  "status": "candidate",
+  "introduce": {
+    "predicates": {
+      "jets": {
+        "types": [],
+        "meaning": "Through every finite degree, the jets of all classical Jones polynomials are exactly the integral cosets in exploration/v3/FOUR.md. Four co-oriented arcs suffice from every knot, four is optimal for the braid width, and the degree-d corrections for d≥3 have step six."
+      }
+    },
+    "questions": [
+      "jets"
+    ]
+  },
+  "then": "jets",
+  "source": "exploration/v3/FOUR.md",
+  "reason": "Calculate the Lie bracket steps in the integral group algebra of S4. A period-two cycle modulo four and a second iterated commutator give gcd six. The degree-two step is three.",
+  "query": "integer Jones jets four strands cycle permutation commutator",
+  "test": "Check every leading sign with diagrams, exclude degree-three input 1+12s³ in width three and verify an actual correcting word in degree nine."
+}

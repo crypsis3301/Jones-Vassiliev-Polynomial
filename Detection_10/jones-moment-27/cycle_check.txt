@@ -1,0 +1,3 @@
+5 bends, 6 cup-cap closures and 24 ordinary cycles passed
+zero-framed (2,1) satellite passed for orders 3, 4, 5
+four-block satellite Jones moments: [1, 0, 0, 0, 73728]

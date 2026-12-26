@@ -1,0 +1,7 @@
+{
+  "library_id": "bd10a16711fa6e2b9c67117cdb08420c8d58b04175d26c62aa13c2bf0f439173",
+  "submission_id": "2df8ce818c59376fbe1cc776de29802962d4bad85e6b5ac0fde0ddc5f7bc5168",
+  "reviewer": "platcheck, review_sym and verifytransfer",
+  "verdict": "accept",
+  "evidence": "Independent internal proof checks confirmed the Gram determinant identity, the cyclotomic argument and the topological test. The symmetry note received separate review."
+}

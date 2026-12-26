@@ -1,0 +1,25 @@
+# Exact modular approximation at linear cost
+
+Use [Paper IX](../jones-moment-27/simultaneous-tests.tex) and the explicit words of [the applications manuscript](../../01-applications/JVP_applications.tex). A proof with independent tensor verification is in [transfer-review.md](transfer-review.md). Here content is the positive gcd of all coefficients of a nonzero Laurent polynomial. Write $C(K)$ for the sum of minimum crossings of the prime factors with multiplicity, zero on the unknot.
+
+**Theorem.** Fix $0<\eta<1$. For sufficiently large $R$, uniformly in every target $K$ and $m=2^a3^b5^c$ with $\log m\le b_0R$, there are at least $\exp(b_0R)$ oriented prime knots $J$ satisfying all conclusions of Paper IX Theorem 2, with a possibly smaller $b_0>0$. In addition every $V_J-V_K$ and every pairwise difference has content **exactly** $m$. The first Taylor disagreement with the target at one can be prescribed to be any integer $D$ in $[b_1 R,2b_1 R]$ for suitable $b_1>0$. All finite type invariants of degrees less than $D$ agree, even after any common preferred satellite. In particular
+$$
+ (1-\eta)R\le\operatorname{span}V_J\le c(J)\le C(K)+R .
+$$
+
+**Proof.** Add $a,b,c$ blocks to the ordinary cycle of IX, numbered by their primes. Insert a cup to the left of the three inputs. Read the four-braid $[g_p,F]$ on the first four of the five positions from bottom to top and cap the last two positions. Here $F=(1,-3)$, and the $g_p$ are the words $a_0,b_0,c_0\bar c_0$ in the [independent check](transfer-review.py), with bar changing every crossing sign. They are pure. The four-braid acts trivially on rational tangle slopes since half twists at the two outside pairs lift to twists about parallel curves. Thus an entering cup at 12 is transported unchanged, as is seen by reducing the two cups below the four-braid. An erasure of any braid box returns the target. The new blocks have writhe zero.
+
+Use $u=t+t^{-1}$, $p_n=t(t-1)\sum_{i=0}^{n-1}t^{3i}$. In the two-state space of IX each new block is triangular with diagonal $1,\lambda_p$ and its scalar on the three-through quotient is $\mu_p$. For $k\ge2$ ordinary blocks with positive labels $n_i$, the trace formula for an insertion $S$ with cap $K$ gives
+$$
+ V_J-V_K=a_S B,\qquad B=\Big(\prod_i p_{n_i}\Big)
+ \left((-u)^k\prod_p\lambda_p^{e_p}+u\prod_p\mu_p^{e_p}\right),
+ \qquad(e_2,e_3,e_5)=(a,b,c).
+$$
+
+The [diagram check](blocks.py) and [tensor check](transfer-review.py) give the same three pairs. Both entries have content $p$. At every prime the least degree of $\lambda_p/p$ after reduction is at most that of $\mu_p/p$. Hence the two terms inside the parentheses, after division by $m$, have different least degrees in every characteristic. Since $a_S(1)=1$ and every $p_{n_i}$ is primitive, the content is exactly $m$. At one, the first Taylor term of $\lambda_p$ is $-2$ times that of $\mu_p$, of degree $1,2,4$ respectively. Thus the first difference is in degree $D=k+a+2b+4c$. The lower central series levels $1,2,4$ and alternating erasures give the corresponding finite type agreement. The [full proof](transfer-review.md) includes the lower central series verification, spectrum tables and preferred-framing argument.
+
+Choose an auxiliary integer $l=\lfloor R/B_0\rfloor$ with $B_0$ sufficiently large depending on $\eta$. Use all ordinary root and finite-ring labels of IX Section 7 with parameter $l$, whose number is $o(l)$ and sum $O(l)$. For any integer $l\le D\le 3l$ and $a+b+c\le l/10$, repeat label 2 to reach $k=D-a-2b-4c$. The ordinary labels are even. Each $p_{n_i}$ therefore vanishes at minus one. The cost of the new blocks is $52a+92b+1396c$. The group, satellite root and finite-ring tests in IX still work by erasure of an ordinary block. Take $b_1=1/B_0$ (with endpoint rounding covered by $3l$) and $b_0$ sufficiently small.
+
+Use the target openings, three fixed slots, a binary slot of length $l$ and the padding slot of IX. The exterior of the insertion has an unlink filling and a nontrivial knot filling by the formula for $S=I$. Thus the primeness proof of IX Section 3 applies. For two different binary words the difference of their through coefficients is primitive by [Note 28](../jones-moment-28/README.md). All other slot coefficients are primitive as well. This proves pairwise exact content. With the stated choice of $B_0$ the padding slot has span at least $(1-\eta)R$. Discarding at most $6l+2$ small-span words as in IX completes the proof.
+
+**Sharp order for the unknot target.** The least crossing number of a nonunit with content exactly $m$ for $V_J-1$ and first Jones Taylor disagreement at one at least $L\ge2$ has order $\Theta(L+\log m)$ for these moduli. The upper examples can be prime, with determinant one and all finite type invariants below the first disagreement equal to those of the unknot. For the lower bound use $m\le 4^{c(J)}+1$ by the bracket state sum and $L\le c(J)+1$ by the Jones span bound and the Vandermonde argument. The nonunit hypothesis is essential.

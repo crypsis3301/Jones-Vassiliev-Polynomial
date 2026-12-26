@@ -1,0 +1,7 @@
+{
+  "library_id": "ded015cf72915266716e2293599bd9bdb48d4b465891ebb6035854938ff8c697",
+  "submission_id": "d90c1f5d432315f41288aa58e19cc7b4f745362dedc2dc032679ab5b0b03ab5d",
+  "reviewer": "paramverify",
+  "verdict": "accept",
+  "evidence": "Independent model review checked both twist signs, all 25 entries and the product rule for Laurent A powers. A separate smoothing enumeration at k = −2 confirmed the matrices. Even parameters already leave a closed component. See exploration/jones/PROOFS.md, section 2. No external peer review."
+}

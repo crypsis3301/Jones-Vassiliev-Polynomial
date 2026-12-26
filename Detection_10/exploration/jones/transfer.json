@@ -1,0 +1,21 @@
+{
+  "id": "twist-divisibility",
+  "author": "coordinator",
+  "status": "candidate",
+  "introduce": {
+    "predicates": {
+      "twists": {
+        "types": [],
+        "meaning": "For every integer k, arbitrary separated X,Y as in PROOFS.md with F identically zero and any annular companion giving a knot K, (k + 2) divides 3 V_K(−1)."
+      }
+    },
+    "questions": [
+      "twists"
+    ]
+  },
+  "then": "twists",
+  "source": "exploration/jones/PROOFS.md",
+  "reason": "Use the dual-number expansion of opposite twist powers. At k = −2 the matrices F and 3G + 2i DF vanish at u = i. Integral polynomial division and the product rule transfer this to arbitrary separate inputs.",
+  "query": "annular bracket integral Laurent jet determinant congruence",
+  "test": "Check all 25 matching pairs, the extension to odd A powers and the normalization before evaluating at a root."
+}

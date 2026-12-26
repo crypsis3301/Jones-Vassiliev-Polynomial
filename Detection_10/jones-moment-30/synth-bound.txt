@@ -1,0 +1,10 @@
+(2, 3) 532 2467092
+(3, 5) 1288 2318433
+(3, 8) 2044 2239002
+(3, 14) 3556 2229055
+(3, 13) 3304 2252679
+(3, 11) 2800 2256309
+lower log2 M numerator, denominator 77740280 2097152
+1 mass 686877 upper log2 sup squared numerator, denominator 39 1
+2 mass 175389920523 upper log2 sup squared numerator, denominator 75 2
+3 mass 41631577728687091 upper log2 sup squared numerator, denominator 111 3

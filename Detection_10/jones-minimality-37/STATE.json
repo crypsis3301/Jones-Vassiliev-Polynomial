@@ -1,0 +1,18 @@
+{
+  "round": 37,
+  "kind": "Local minimality argument",
+  "target": "Does V=1 force every positive-crossing classical knot diagram to be nonminimal?",
+  "baseline": "Jones-Vassiliev-Polynomial 86ed3865ded031693776f7a9decb3c9e98f73b95 and local prototype through strategy round 36",
+  "status": "Open. A four-point cut with two unit-preserving model replacements gives shortening or a smaller nontrivial unit.",
+  "records": [
+    "README.md"
+  ],
+  "checked": [
+    "Four gluing values and recognition of the side by two auxiliary knot closures",
+    "Disjoint bracket preserving substitutions",
+    "Trial 24 surgery core rank criterion"
+  ],
+  "review": "Independent model checks of these implications. No formal verification or external peer review.",
+  "gap": "No proof that a least nontrivial Jones unit would admit the required disk or the two replacements. Fixed-shadow rarity permits an isolated assignment.",
+  "boundary": "Some three-strand braid shadows admit no such four-point cut. Six endpoints have a five-dimensional bracket space."
+}

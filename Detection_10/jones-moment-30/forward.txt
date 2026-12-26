@@ -1,0 +1,6 @@
+n = 1 , forbidden derivative = 48 , verified exact isometry
+n = 2 , forbidden derivative = 96 , verified exact isometry
+n = -1 , forbidden derivative = -48 , verified exact isometry
+n = 6 , integral TL lift, derivative = 288
+n = -6 , integral TL lift, derivative = -288
+n = 12 , integral TL lift, derivative = 576

@@ -1,0 +1,40 @@
+{
+  "goal": "global",
+  "facts": [
+    "local"
+  ],
+  "candidates": [
+    "local",
+    "entropy",
+    "cover",
+    "block_bound"
+  ],
+  "rules": [
+    {
+      "if": [
+        "entropy",
+        "local"
+      ],
+      "then": "global"
+    },
+    {
+      "if": [
+        "cover",
+        "block_bound"
+      ],
+      "then": "global"
+    },
+    {
+      "if": [
+        "global"
+      ],
+      "then": "local"
+    }
+  ],
+  "weights": {
+    "local": 2,
+    "entropy": 3,
+    "cover": 2,
+    "block_bound": 3
+  }
+}

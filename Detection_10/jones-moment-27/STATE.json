@@ -1,0 +1,72 @@
+{
+  "round": 27,
+  "target": "target.md",
+  "baseline": "Jones-Vassiliev-Polynomial 86ed3865ded031693776f7a9decb3c9e98f73b95 plus the prototype versions through Note 26. Local research only.",
+  "status": "Paper IX. Uniform simultaneous approximation by prime knots. Detection and finiteness remain open.",
+  "manuscript": "simultaneous-tests.tex",
+  "source_sha256": "e5b58f58ab4e7ecce279fb091d4610d7f797fcacb48476575259b056b2efc271",
+  "pdf_sha256": "c300d75b8a85302b8c151a372b5fd1db783ecf942400127faea60322a81b056c",
+  "selection": {
+    "record": "selection.md",
+    "closest_attempt": "Detection_7 arithmetic Theorem 13, Note 11, Paper VI, Note 26 crossing question",
+    "obstruction": "An exponential exceptional fraction permits connected powers of one prime. A crossing ideal cannot be controlled by formal tests on a single primitive patch.",
+    "new_input": "A three-string block preserves a travelling cup. Its two remaining diagonal coefficients contain the same scalar. Binary partial closures give disjoint affine images and a large-span slot at cost within seven crossings of its span.",
+    "test": "Joint linear finite type depth, square-root orders on arbitrary satellites, finite ring and group tests and near-full spare span with exponentially many pairwise distinct polynomials.",
+    "decision": "Promote Paper IX, not the ancillary independent proposals."
+  },
+  "checked": [
+    {
+      "id": "IX-L",
+      "claim": "Erasure returns any target. The ordinary Jones difference factors as a nonzero product with exactly computable contact at both signs.",
+      "evidence": [
+        "cycle.md",
+        "alg-review.md",
+        "cycle_check.py",
+        "top-review.md"
+      ]
+    },
+    {
+      "id": "IX-P",
+      "claim": "Uniform variable targets and prime outputs with exponentially many distinct Jones polynomials of span within any fixed fraction of the extra crossing allowance from below.",
+      "evidence": [
+        "free-review.md",
+        "binary_check.py",
+        "uniform-review.md",
+        "final-audit.md"
+      ]
+    },
+    {
+      "id": "IX-T",
+      "claim": "Simultaneous finite type, root order, finite ring and group tests after every satellite, with optional additional orders. Sharp scales for ordinary equality via either the entire root list or Taylor data.",
+      "evidence": [
+        "tests-review.md",
+        "referee.md",
+        "final-audit.md"
+      ]
+    },
+    {
+      "id": "IX-C",
+      "claim": "Even for determinant-one zero-curvature primes, cut tests in all diagrams can require fields larger than b sqrt(N log N) if they succeed.",
+      "evidence": [
+        "simultaneous-tests.tex",
+        "final-audit.md"
+      ]
+    }
+  ],
+  "progress": {
+    "objects": "No verified strict exclusion relative to the entire frozen comparison.",
+    "attainable_values": "No excluded crossing number or Khovanov rank for exact units.",
+    "asymptotics": "Exponentially many nonunits simultaneously indistinguishable at the indicated test scales and any additive allowance uniform in the target. No new absolute upper count for units."
+  },
+  "assignments": [
+    "Independent explorer in explore.md, synthesizer in synth.md and growth strategist in strategy.md. The independent notes are provisional except where developed and checked in IX.",
+    "Fresh algebra, topology, multiplicity, manuscript, tests, uniformity and final reviews. The evidence is internal model review, not formal verification or external peer review."
+  ],
+  "obstructions": [
+    "The formula gives nonzero Jones differences by construction.",
+    "No proof of existence of a successful cut in any diagram for all qualifying nontrivial primes."
+  ],
+  "pending_reviews": [],
+  "next_action": "A further detection attempt should seek a genuine geometric restriction at unrestricted field sizes beyond the formal completion barrier in Note 26. See selection.md.",
+  "stop_reason": "The strengthened simultaneous theorem is a breakthrough on the power of finite tests. For every target the same prime competitors pass the full test collection, yet their Jones polynomials are distinct and have near-full spare span. This is stronger than either antecedent in that joint scope."
+}

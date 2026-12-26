@@ -1,0 +1,18 @@
+{
+  "round": 32,
+  "baseline": "Jones-Vassiliev-Polynomial 86ed3865ded031693776f7a9decb3c9e98f73b95 plus local notes through 31",
+  "target": "If switching i on a Jones unit gives the unknot, is the original knot the unknot?",
+  "files": [
+    "README.md",
+    "lift.md"
+  ],
+  "scope": "Local note on the proposed argument. No claim of priority.",
+  "established": [
+    "Trial 11 equivalence with splitting when V_L=delta and a coherent band gives the unknot.",
+    "A four-crossing three-braid disproves inference of vanishing mixed difference from the unit edge, even for an unlink smoothing and a third unknot.",
+    "For a two-component link of determinant zero admitting a coherent band to the unknot, the fifth-root identity in lift.md holds. With V_L=delta all prime factors of the lifted knot have real Jones value at the primitive fifth root."
+  ],
+  "review": "Fresh independent model checks of the braid, lift implication and general identity, including transfer to links and prime factor reality. No proof assistant verification.",
+  "gap": "No proof of splitting, no nontrivial Jones unit. The fifth-root test uses only one specialization once the band and zero determinant are fixed.",
+  "next": "For the J3 question, it suffices to establish splitting for the boundary of a zero-framed annulus under V_L=delta. A mixed symbol approach requires a separate geometric argument."
+}

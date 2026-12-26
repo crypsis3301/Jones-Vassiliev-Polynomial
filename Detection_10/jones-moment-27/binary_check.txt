@@ -1,0 +1,3 @@
+40 extra slots checked for cap, cost, writhe, coefficient and span
+63 binary tangle diagrams passed, 45 cycles with binary insertions passed
+16384 distinct evaluations from the affine recursion at t=3/2

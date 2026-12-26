@@ -1,0 +1,951 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=25mm,right=25mm,top=24mm,bottom=24mm,headheight=16pt,headsep=8mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathpazo,microtype,enumitem,booktabs,fancyhdr,titlesec,tikz}
+\usepackage[unicode]{hyperref}
+\definecolor{ink}{HTML}{142E45}
+\definecolor{sea}{HTML}{006A66}
+\definecolor{rust}{HTML}{A24924}
+\definecolor{pale}{HTML}{EAF5F2}
+\hypersetup{pdftitle={The third color and the ordinary Jones polynomial},pdfsubject={Jones detection XI},colorlinks=true,linkcolor=sea,urlcolor=sea,citecolor=sea}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\itshape\color{ink}The third color and the ordinary Jones polynomial}
+\fancyhead[R]{\small\color{sea}Jones detection XI}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{.25pt}
+\titleformat{\section}{\Large\bfseries\color{ink}}{\thesection}{.7em}{}
+\titleformat{\subsection}{\large\bfseries\color{sea}}{\thesubsection}{.7em}{}
+\titlespacing*{\section}{0pt}{10pt}{8pt}
+\titlespacing*{\subsection}{0pt}{9pt}{5pt}
+\newtheoremstyle{results}{7pt}{6pt}{\itshape}{}{\bfseries\color{ink}}{.}{.5em}{}
+\theoremstyle{results}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\linespread{1.1}
+\newcommand{\mm}{\mathfrak m}
+\newcommand{\T}{\mathbb T}
+\newcommand{\la}{\mathbb Z[A^{\pm1}]}
+\newcommand{\norm}[1]{\lVert#1\rVert_1}
+\newcommand{\JJ}{\mathcal J}
+\newcommand{\sm}[1]{\langle#1\rangle}
+\newcommand{\lead}[1]{\par\addvspace{6pt}\noindent{\color{sea}\bfseries #1.}\enspace}
+\newcommand{\page}[1]{\clearpage\section{#1}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\FF}{\mathbb F}
+\newcommand{\cont}{\operatorname{cont}}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\rep}[2]{\href{https://github.com/crypsis3301/Jones-Vassiliev-Polynomial/blob/86ed3865ded031693776f7a9decb3c9e98f73b95/#1}{#2}}
+\setlist{leftmargin=1.65em,itemsep=4pt,topsep=5pt,parsep=0pt}
+\setlength{\emergencystretch}{1.5em}
+\setlength{\parskip}{2pt}
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\noindent{\small\bfseries\color{sea}JONES DETECTION XI\qquad \normalfont\small Research draft}\par\vspace{6pt}
+\noindent{\fontsize{19}{23}\selectfont\bfseries\color{ink}The third color and the ordinary Jones polynomial\par}
+\vspace{8pt}
+\noindent
+A knot with ordinary Jones polynomial one has coefficient mass one.
+Suppose a fixed power of this mass bounded the Mahler measure of the
+third color. Then the third color of any such knot would have measure
+one. Its first two derivatives would force the polynomial itself to
+be one. A cabling argument would give the same conclusion in every
+color~\cite[Theorem 5]{sat}. How large a power would suffice?
+
+Write $J_r(K)$ for the reduced zero-framed colored Jones polynomial in
+dimension $r$, with $J_1=1$, $J_2=V$ and $J_r(U)=1$ for the unknot $U$.
+Use normalized angular measure $\mu$ on $\T$ and set
+\[
+ \norm{\sum a_i t^i}=\sum |a_i|,\qquad
+ \mm(f)=\log M(f)=\int_{\T}\!\log|f|\,d\mu .
+\]
+Write $c(K)$ for minimum crossing number. For $\det K=|V_K(-1)|=1$
+use the curvature $C(K)=(d^2/d\theta^2)\log|V_K(-e^{i\theta})|$ at zero.
+
+\begin{theorem}\label{main}
+For every real $a>0$ there is $b>0$ such that for all sufficiently
+large $N$ there are at least $e^{bN}$ prime knots $K$ in $S^3$ with
+pairwise distinct ordinary Jones polynomials satisfying
+\[
+  c(K)\le N,\quad \det K=1,\quad C(K)=0,\quad
+  \boxed{\quad M(J_3(K))>e^{bN}\norm{V_K}^{\,a}.\quad}
+\]
+\end{theorem}
+\noindent
+In particular no fixed power works, even allowing a subexponential
+factor in the crossing number. This disproves the proposed bound by
+$\sum a_i^2$ of~\cite{products} and the bound by
+$\max_{\T}|V_K|^2$, since both are at most $\norm{V_K}^2$.
+
+\lead{The construction}
+Tie a pattern into a companion $K$. The ordinary polynomial just
+acquires a fixed factor $W$. In the third color we can read higher
+colors of $K$. Iteration gives arbitrarily high colors while the
+ordinary multiplier is still independent of $K$. For a suitable
+torus knot $H$ we repeat $H$ by connected sum, holding the pattern
+fixed. The multiplier then costs nothing in the growth rate.
+
+\lead{What happens at one}
+All examples in Theorem~\ref{main} have $V_K\ne1$.
+We also give a pointwise test of equality to one in the entire
+colored family, and a consequence for any counterexample to ordinary
+detection. Theorem~\ref{finite} treats agreement of finite type invariants. Neither unknot detection nor finiteness of prime
+exceptions follows from the present results.
+
+\page{A test on a single companion}
+There are two roles for the connected sum of $k$ copies of $K$, denoted
+$K^{\#k}$. It turns each $J_j(K)$ into a power. It also leaves the
+ordinary answer unchanged for every $k$ if $V_K=1$.
+
+\begin{theorem}\label{tower}
+There is an explicit polynomial $W$ of span $37$ with $W(-1)=1$.
+For each $d\ge1$ there is a fixed pattern $S_d$ of winding one and a
+finite set $I_d$ of positive odd integers containing $3,5,\ldots,2d+3$.
+For every oriented knot $K$, $S_d(K)$ is prime if $K\ne U$, and
+\[
+ V_{S_d(K)}=W^d V_K,\qquad c(S_d(K))\le C_d(c(K)+1).
+\]
+Furthermore
+\[
+ \boxed{\displaystyle
+ \lim_{k\to\infty}\frac{\mm(J_3(S_d(K^{\#k})))}{k}
+ =\int_{\T}\log\max_{j\in I_d}|J_j(K)|\,d\mu .}
+\]
+The limits vanish for all $d$ if and only if $J_j(K)=1$ for all
+$j$. Otherwise the limits are positive for every sufficiently large $d$.
+For fixed $d$, finitely many twist variants with the same ordinary
+answer recover $J_3(K),J_5(K),\ldots,J_{2d+3}(K)$ from their third colors.
+\end{theorem}
+
+\begin{corollary}\label{alternative}
+If there is a nontrivial knot $K$ with $V_K=1$, at least one of
+the following holds.
+\begin{enumerate}
+\item The number of prime ribbon knots of genus one with Alexander
+polynomial and ordinary Jones polynomial one through $N$ crossings is
+at least $2^{N/4-o(N)}$.
+\item At the \emph{one fixed polynomial} $W$ above there are primes
+$Q_k$ for every sufficiently large $k$, with
+\[
+ V_{Q_k}=W,\qquad c(Q_k)=O_K(k),\qquad
+                 \mm(J_3(Q_k))\ge b_K k
+\]
+for some $b_K>0$. One can take $Q_k=S_1(K^{\#k})$.
+\end{enumerate}
+\end{corollary}
+
+The first alternative is a result of~\cite[Theorem 4]{sat} when
+$J_3(K)=1$. The second applies when $J_3(K)\ne1$.
+The patterns $S_d$, including their twists, are chosen before $K$.
+
+\lead{A stronger count}
+Allow the twists and multiplicities to vary. In the second case
+Corollary~\ref{many} gives at least $bN^2$ \emph{distinct third colors}
+of logarithmic measure at least $bN$ on primes with $V=W$ and $c\le N$.
+More generally Theorem~\ref{rank} recovers the multiplicative rank of
+the entire colored families of a finite list of knots from the number
+of distinct third colors produced by this construction.
+
+\page{A pattern with a short calculation}
+Use the annular bracket with coefficients in $\la$, loop value
+$\delta=-A^2-A^{-2}$ and $t=A^{-4}$. The empty diagram is one.
+A core $z$ generates the annular skein. Write
+\[
+ e_0=1,\qquad e_1=z,\qquad e_{r+1}=ze_r-e_{r-1}.
+\]
+The index on $e_r$ is one less than the dimension. Closing $e_r$ on
+the preferred longitude of $K$ evaluates to $(-1)^r[r+1]J_{r+1}(K)$,
+where $[s]=(t^{s/2}-t^{-s/2})/(t^{1/2}-t^{-1/2})$.
+Replacing the core by a framed pattern $P$ acts linearly. In particular
+$P(z^m)$ means $m$ parallel copies. Their bracket may differ from
+the $m$th power of $P(z)$.
+
+\begin{center}
+\begin{tikzpicture}[x=.70cm,y=.64cm,line width=.92pt,draw=ink,>=stealth]
+\foreach \x in {0,1,2}{\draw (\x,5.8)--(\x,2.2);}
+\draw (3,2.2)--(3,3.88) arc(180:0:.5)--(4,2.2);
+\draw (0,2.2)--(0,1.58) arc(180:360:.5)--(1,2.2);
+\foreach \x in {2,3,4}{\draw (\x,2.2)--(\x,0);}
+\draw[fill=pale,draw=sea] (-.37,2.05) rectangle (4.37,3.42);
+\draw[fill=pale,draw=sea] (-.37,4.54) rectangle (1.37,5.37);
+\node at (.5,4.96) {$\sigma_1^3$}; \node at (2,2.74) {$B$};
+\foreach \x in {0,1,2}{\node[above,font=\small] at (\x,5.8) {$\the\numexpr\x+1\relax$};
+\node[below,font=\small] at (\x+2,0) {$\the\numexpr\x+1\relax$};}
+\node[anchor=west,align=left,text width=8cm] at (5.5,2.9) {Read downwards. Join equal labels across the annular cut. A positive crossing on positions $i,i+1$ is the letter $i$. The braid $B$ is pure. The new three crossings change the determinant of the multiplier from $293$ to $1$.};
+\end{tikzpicture}
+\end{center}
+Use the word of~\cite[\S3]{pattern} with the indicated three crossings.
+Inverses reverse order and negate letters. Put
+\begin{align*}
+ X&=(-3,2,1,1,2,4,4,4,3,2),\\
+ Y&=(-4,3,2,-1,-1,2,1,1,2,2,1,4,4,4,4,4),\\
+ B&=XY^{-1}(4,3,2,1,1,2,3,4)YX^{-1}.
+\end{align*}
+The cap, cup and remaining strand give one component. Its directions
+at the seam are $+,-,+$. Its writhe is $-3$.
+The one-copy calculation below gives the zero-framed image
+$P(z)=Wz$. This specifies $W$ exactly. The calculation of the second
+parallel gives degree six. Thus the geometric wrapping is three,
+since a meridian disk meeting the pattern fewer times would bound the
+degree of the second parallel by twice that number.
+
+
+\page{The first increase in degree}
+
+For an annular polynomial $F$ let $[e_s]F$ be its coordinate in the
+basis $e_s$. Put $x=A^{-2}=1+h$, taking the branch $A=-1$ at $h=0$.
+Every crossing switch then preserves the specialized bracket, and a
+framing curl has value one. Thus $P$ at $h=0$ is the identity, by
+homotoping the winding-one curve to the core, one crossing change at
+a time. We will need the first term which increases the index.
+
+\begin{lemma}\label{up}
+For every $r\ge 0$,
+\[
+ [e_{r+2}]P(e_r)=-96r(r-1)(r+4)h^3+O(h^4).
+\]
+For $s>r+2$, $[e_s]P(e_r)=O(h^4)$.
+\end{lemma}
+
+Here is the finite calculation. Write $G_m$ for $m$ parallel copies
+of the pattern with the framing of the diagram. Work with planar
+matchings, ignoring the factor $A^\epsilon$ in a crossing of sign
+$\epsilon$. Multiply the answer by $(-1)^m$. The factor restoring
+the actual bracket is $(-1)^m A^{11m^2}$, with value one at the
+expansion point. The table gives all indices $s>m$ of the correct
+parity through the maximum $3m$, with restoration understood.
+\begin{center}
+\begin{tabular}{@{}rrl@{\qquad\qquad}rrl@{}}
+\toprule
+$m$&$s$&$[e_s]G_m\bmod h^4$&$m$&$s$&$[e_s]G_m\bmod h^4$\\
+\midrule
+1&3&0&3&9&0\\
+2&6&0&3&7&0\\
+2&4&$-1152 h^3$&3&5&$-4032 h^3$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\lead{How to reproduce the six entries}
+On $n$ points take partial planar matchings with $s$ free strands
+continuing to a second edge in order. If two free strands are joined,
+discard the term. A cup-cap $E_i$ pairs $i,i+1$ and reconnects their
+previous partners. A closed loop costs $\delta=-x-x^{-1}$.
+For every basis state on $3m$ points append $m$ nested cups to the
+right. Apply the printed braid, including the initial three letters,
+replacing every letter by the $m^2$ crossings of parallel bundles.
+Use $1+x^\epsilon E_i$ at each crossing. Contract the left $2m$
+points by nested caps and sum the coefficients returning to the
+initial state. The integer recurrence in \texttt{ladder-review.py}
+uses $[h^j]x^\ell=\binom{\ell}{j}$ for $0\le j\le 3$.
+
+This trace reads $[e_s]$ of the annular closure. Indeed a matching
+with an adjacent cup can be cut there and the cup moved cyclically
+to the other boundary. The two rectangular maps have equal traces
+in either order. This reduces the width by two and preserves the
+closure. At the identity the number of basis states equals
+$[e_s]z^n$ by the up and down recursion $ze_s=e_{s+1}+e_{s-1}$,
+where $e_{-1}=0$.
+
+\page{Why three parallels suffice}
+We prove the passage from the table to unbounded $r$. For an ordered
+link $L$ of $s$ components in the solid torus, define
+\[
+ C_*(L)=\sum_\pi (-1)^{|\pi|-1}(|\pi|-1)!
+                 \prod_{B\in\pi}\sm{L_B}.
+\]
+Here $\pi$ runs over partitions of the component set, $L_B$ is the
+sublink indexed by $B$, and multiplication stacks separate annular
+diagrams. Write $C_s$ for this expression on $s$ parallel copies of $P$.
+
+\lead{Crossings between components}
+In a switch between different components $i,j$, the terms with
+$i,j$ in separate blocks cancel. In the remaining terms both
+smoothings merge the components. The partitions are exactly those
+of the new component set, with the same number of blocks. Thus
+\[
+ C_*(L_+)-C_*(L_-)=(A-A^{-1})\big(C_*(L_0)-C_*(L_\infty)\big)
+\]
+with the smoothings in the corresponding order. Switch until
+one component lies above all the others. For $s>1$ its cumulant
+vanishes. A partition of the rest into $p$ blocks contributes one
+singleton extension and $p$ extensions joining existing blocks,
+whose weights sum to zero.
+
+Iteration expresses $C_s$ as $(A-A^{-1})^{s-1}$ times a signed sum
+of brackets of single loops of absolute winding at most $s$.
+Indeed each merge adds or subtracts two windings up to sign.
+At $A=-1$ each final loop can be homotoped to a closure using
+only its absolute winding in strands, or to a contractible circle.
+Consequently
+\[
+ C_s=O(h^{s-1}),\qquad \deg_z[h^{s-1}] C_s\le s.
+\]
+
+\lead{The first terms above degree $m$}
+Partition inversion gives $G_m=\sum_\pi\prod_{B\in\pi}C_{|B|}$.
+For example this follows by exponentiating
+$\sum_{s\ge1}C_s u^s/s!=\log\sum_{m\ge0}G_m u^m/m!$.
+The one-copy calculation has $G_1$ proportional to $z$ identically.
+The table gives no excess through order two for $C_2,C_3$, and the
+bound just proved excludes any contribution above its size from
+$C_s$ for $s\ge4$ through order three. Thus the only possible
+positive excess at order three is two, contributed by a single
+block of size two or three, with all others singletons of order zero.
+Its coefficient is
+\[
+ -1152\binom m2+(-4032+3\cdot1152)\binom m3
+                  =-96m(m-1)(m+4).
+\]
+We used monicity of $e_s$ to read the highest excess. Changing the
+input from $z^m$ to $e_m$ only adds lower inputs of degree at most
+$m-2$. They cannot contribute at degree $m+2$. Correcting the framing
+on $e_m$ multiplies by a unit of value one at $A=-1$, proving
+Lemma~\ref{up}.\hfill$\square$
+
+\page{The multiplier and prime outputs}
+\lead{One parallel without truncation}
+The three-through coefficient is identically zero. This follows from
+the one-cup computation in~\cite[\S4]{pattern}, or by retaining
+Laurent polynomials in the recurrence above. In the latter check
+$[e_3]G_1=0$ and $[e_1]G_1=A^{11}f(x)$.
+The signs at the beginning of $B$ are $-,+,+,-,+$. In the middle
+eight letters the moving strand crosses the other four twice, with
+zero net writhe, and the conjugating words cancel in the writhe.
+All three initial crossings have opposite directions. Hence
+\[
+ W=-A^{20}f(x),\qquad x=A^{-2},\quad t=x^2.
+\]
+In increasing order from degree $-19$ to $18$ its coefficients are
+\begin{center}\small\ttfamily
+-1,\ 6,\ -21,\ 55,\ -117,\ 212,\ -333,\ 455,\ -535,\ 517,\\
+-346,\ -15,\ 565,\ -1253,\ 1980,\ -2613,\ 3017,\ -3086,\ 2772,\\
+-2101,\ 1172,\ -130,\ -862,\ 1664,\ -2183,\ 2390,\ -2315,\ 2031,\\
+-1631,\ 1203,\ -814,\ 503,\ -281,\ 140,\ -61,\ 22,\ -6,\ 1.
+\end{center}
+Thus $W(1)=W(-1)=1$ and $W'(1)=0$. The second parallel also has
+a nonzero term at $e_6$. To see this, use the same recurrence one
+order further at $(m,s)=(2,6)$, obtaining $7168h^4+O(h^5)$.
+Equivalently the nonzero six-through calculation in~\cite[\S4]{pattern}
+is unchanged up to a monomial by the three added crossings.
+This proves the wrapping assertion used above.
+
+\lead{Why every nontrivial companion gives a prime}
+We recall the argument of~\cite[\S\S7--8]{pattern} to specify its
+use for the modified word. The three-point disk is minimal. A sphere
+bounding a ball containing a local knotted arc can be chosen disjoint
+from that disk. Indeed choose such a sphere minimizing intersection
+circles. An innermost disk on the sphere with at most one puncture
+bounds a replacement for a subdisk of the meridian disk. Minimal
+wrapping forces that subdisk to have at most one puncture as well.
+An innermost circle therein gives a surgery of the sphere with at most
+one puncture in the surgery disk. If the disk is internal, one side
+retains a nontrivial summand. If it is external, the outer ball
+contains the old summand and meets the pattern since the winding
+is nonzero. Either case reduces the intersection count.
+
+After cutting open, one arc is monotone and the other two each have
+just one extremum. Each arc alone is unknotted. The braid gap adds
+no extrema, so no local knot is possible. Disk twists preserve this
+property. The companion torus is incompressible on both sides.
+A decomposing sphere in minimal position could have only essential
+intersection circles on the torus. An innermost disk with at most
+one puncture is excluded by exterior incompressibility and wrapping
+three. A disjoint sphere would give a local knot. This proves primeness.
+
+
+\page{Keeping the desired colors under iteration}
+Let $T$ be a meridian disk twist, with direction chosen so that
+\[
+ Te_r=\theta_r e_r,\qquad \theta_r=(-1)^r A^{r(r+2)} .
+\]
+One way to read this elementary skein identity is to represent $e_r$
+by the closure of the $r$-strand Jones--Wenzl projector. The projector
+kills turnbacks. The $r$ curls and $r(r-1)$ positive crossings in a
+framed twist therefore give the indicated eigenvalue.
+
+Use the preferred zero framing on the pattern and its images.
+A disk twist increases the linking with a parallel by the winding
+squared, here one, by the signed crossing count. A preferred embedding
+into a companion preserves linking in the standard torus, as the
+difference factors through homology and vanishes on parallel longitudes.
+Thus the pattern with $l$ twists acts by $P_l=T^lPT^{-l}$. In particular
+$P_l(e_1)=W e_1$ for every $l$.
+
+Start with $e_2$. Suppose an intermediate image is
+$\sum_{s\in S}a_s e_s$, with all $a_s\ne0$. Its next coefficient at $e_u$ is
+\[
+              \theta_u^l\sum_{s\in S} a_s[e_u]P(e_s)\,\theta_s^{-l}.
+\]
+If any term is nonzero, the expression is nonzero for all large $l$.
+Indeed the highest degrees in $A$ of the nonzero summands inside the
+sum have distinct slopes. This applies to each existing index by the
+specialization at $A=-1$, and to the next even index by
+Lemma~\ref{up}. Choose one $l$ large enough for all these conditions.
+After $d$ steps the image has indices $2,4,\ldots,2d+2$, possibly
+among others. Only even indices occur by parity of the intersection
+with a meridian disk.
+
+Write the composite as $S_d$, using the outermost pattern last on
+knots, hence first on their colors. Put
+\[
+ S_d(e_2)=\sum_{j\in I_d} b_j e_{j-1},\qquad c_j=b_j[j].
+\]
+Apply a final disk twist to the whole pattern if necessary, with
+the framing correction above. Choose it so the $c_j$ have pairwise
+distinct highest degrees and pairwise distinct lowest degrees. This
+is possible by the distinct slopes. These rules are constructive,
+for instance by taking the first nonnegative integer satisfying the
+required conditions at each step.
+
+\lead{Reading the colors}
+With a further $l$ disk twists the third color multiplied by $[3]$
+is $\sum_{j\in I_d} c_j(\theta_{j-1}/\theta_2)^l J_j(K)$.
+For $0\le l<|I_d|$ this is an invertible Vandermonde system over
+$\mathbb Q(A)$. The ordinary multiplier is always $W^d$.
+Primeness follows by iteration, since a twist of the whole pattern
+can also be distributed over the factors by conjugation.
+Each fixed pattern costs $O_d(1+c(K))$ crossings by taking a fixed
+number of parallels and correcting writhe by curls.
+
+\page{Powers can tie on the unit circle}
+Let $S_d$ be fixed. Multiplicativity of the reduced colors gives
+\begin{equation}\label{powers}
+ F_k=[3]J_3(S_d(K^{\#k}))=\sum_{j\in I_d} c_j(A) f_j(A)^k,
+ \qquad f_j(A)=J_j(K;A^{-4}).
+\end{equation}
+The measure of $[3]$ is one, and $A\mapsto A^{-4}$ preserves the
+uniform circle measure. First collect identical bases. Their coefficient
+sums are nonzero by the distinct highest degrees. A difficulty remains.
+Two distinct polynomials, such as a polynomial and its reciprocal,
+can have equal modulus on the entire unit circle.
+
+\begin{lemma}\label{growth}
+For nonzero integral Laurent coefficients $c_j$ and distinct integral
+Laurent bases $f_j$ with $f_j(1)=1$, a nonzero sum as in~\eqref{powers}
+satisfies
+\[
+            \lim_k k^{-1}\mm(F_k)=\int\log\max_j |f_j|\,d\mu .
+\]
+Here it suffices that the sum be nonzero for all large $k$.
+\end{lemma}
+\begin{proof}
+Move the circle to radius $\rho=e^u$. Only finitely many radii
+can give an identical tie for a pair. Otherwise all angular Fourier
+coefficients of $|f_i|^2-|f_j|^2$, Laurent polynomials in $\rho$,
+would vanish identically. Then $f_i/f_j$ would be a constant of
+modulus one, hence one. On any other circle, away from finitely many
+angles, the largest term is unique and its coefficient is nonzero.
+The normalized log modulus converges there to the log maximum.
+
+Here are bounds allowing integration. For a polynomial with exponent
+range in $[-D,D]$, factor after multiplying by $A^D$. Each root
+contributes $\max(u,\log|\alpha|)$ to the circular mean. Its centered
+logarithm has $L^2$ norm at most $\pi/\sqrt{12}$ by the Fourier
+series of $\log|1-se^{i\theta}|$, $0\le s\le1$, including the $L^2$
+limit at one. Thus the mean is $D$-Lipschitz in $u$, and the centered
+norm is $O(D)$. For $F_k$, $D=O(k)$ and the mean at zero is between
+zero and $O(k)$ by integrality and the coefficient mass bound.
+After division by $k$ these bounds give uniform integrability on
+each fixed circle.
+
+The normalized means are uniformly Lipschitz. The integral of the
+limiting log maximum is continuous in $u$, by the same $L^2$ bounds
+on the finitely many individual logarithms and pointwise convergence
+off the zeros. Let $u$ tend to zero through radii without identical
+ties. This proves the formula even when the original circle has ties.
+\end{proof}
+
+\page{What vanishing of the limits says}
+Lemma~\ref{growth} proves the formula of Theorem~\ref{tower}. We now
+use the fact that the functions in the maximum are colors of the
+\emph{same} knot. Habiro's expansion~\cite[\S3.2]{hab} gives
+$H_i\in\mathbb Z[t^{\pm1}]$, $H_0=1$, with
+\[
+ J_j(K)=\sum_{i=0}^{j-1}H_i(t)\prod_{l=1}^{i}(X_j-X_l),
+ \qquad X_j=t^j+t^{-j}.
+\]
+Two consequences are
+\[
+ J_j(K;e^v)=1+(j^2-1)H_1(1)v^2+O(v^3),\qquad
+       X_j-X_s\mid J_j(K)-J_s(K)\quad(j>s).
+\]
+For the divisibility use the same truncation in both evaluations.
+The extra terms at $X_s$ vanish.
+
+If a limit is zero, every participating color has logarithmic measure
+zero by integrality. Each has the same modulus as the maximum almost
+everywhere, hence everywhere by continuity. Comparing dimensions
+three and five at $v=i\theta$ gives $H_1(1)=0$. A participating color
+must now equal one. Indeed a Laurent polynomial of measure one with
+integer coefficients has only unit-circle roots after removal of its
+monomial, by Jensen's formula applied in both directions. None is one.
+Each such root $\alpha$ contributes
+\[
+ \left.\frac{d^2}{dv^2}\log(e^v-\alpha)\right|_{v=0}
+      =\frac{-\alpha}{(1-\alpha)^2}=\frac{1}{|1-\alpha|^2}>0 .
+\]
+The Taylor expansion excludes these roots. The value and first
+derivative fix the residual monomial.
+
+If the limits vanish at unbounded depths, every odd color is one.
+For fixed $s$ take arbitrarily large odd $j>s$ in the divisibility
+above. The divisors have unbounded span while $1-J_s(K)$ is fixed.
+This gives every remaining color. The converse follows at once from
+the integral, completing Theorem~\ref{tower}.
+
+\lead{Proof of Corollary~\ref{alternative}}
+If $J_3(K)=1$ apply~\cite[Theorem 4]{sat}. Otherwise $V_K=1$ gives
+$H_1(1)=0$, so the root calculation forces $\mm(J_3(K))>0$.
+The depth-one limit is at least this number.
+In fact the third colors of $Q_k$ are eventually pairwise distinct.
+In~\eqref{powers} the largest degree is eventually the maximum of
+the individual largest degrees, and likewise for the smallest,
+by our choices of the $c_j$. The resulting span has positive slope
+since $J_3(K)$ has positive span. In particular at least a constant
+times $N$ distinct third colors of logarithmic measure $\gg_K N$
+occur at this one $W$ through $N$ crossings, by taking $k$ in a
+suitable linear interval.\hfill$\square$
+
+
+\page{The ordinary coefficient mass stays at three}
+We next find companions $H$ with $\norm{V_H}=3$ for which the
+integral in Theorem~\ref{tower} becomes arbitrarily large as we
+increase the depth. One of the colors determines the companion.
+
+Take an odd $j\ge19$, $n=6j+1$ and $H=T(3,n)$. The ordinary
+polynomial is $1+t^2-t^{n+1}$ up to a monomial and inversion.
+It has determinant one. For any odd $r$, the cabling formula
+of~\cite[(3)]{cable} on the unknot gives, almost everywhere,
+\[
+ |J_r(H;t)|=\frac{|F_r(t)|}{|1-t^{-r}|},\qquad
+ F_r=\sum_{|l|\le (r-1)/2}
+      t^{-nl(3l+1)}(t^{3l}-t^{-3l-1}).
+\]
+Indeed the unreduced summands use the signed quantum integers
+$[6l+1]$, followed by division by $[r]$. Residual monomials or
+inversion preserve the modulus on $\T$.
+
+\lead{Why this choice of $n$}
+Index the $2j$ terms of $F_j$ by $u=\pm(6l+1)$. The signs distinguish
+the two terms. Their exponents are
+\[
+        D_u=-n(u^2-1)/12+(u-1)/2,\qquad |u|\le 3j-2 .
+\]
+Both fractions are integral. If $D_u+D_v=D_w+D_y$, then
+$(u+v-w-y)/2$ is a multiple of $n$ of absolute value less than $n$.
+The pairs have the same sum and the same sum of squares, hence
+coincide up to order. In particular the exponents are distinct.
+Orthogonality gives, for $X=|F_j|^2$,
+\[
+               \int X=2j,\qquad \int X^2=8j^2-2j .
+\]
+Indeed there are two orders for each pair except for a repeated entry.
+By Cauchy--Schwarz, $\mu\{X>u\}\ge(1-u/(2j))^2/2$ for $0<u<2j$.
+
+Since $|F_3|\le6$ and both denominators are at most two, we have
+$\max(|J_3|,|J_j|)\ge (|F_3|/2)\max(1,|F_j|/6)$.
+Use $\mm(F_3)\ge0$ and integrate the tail bound. This gives
+\begin{align*}
+ \int\log\max(|J_3|,|J_j|)
+ &\ge-\log 2+\tfrac12\int_{36}^{2j}\mu\{X>u\}\,\frac{du}u\\
+ &\ge \tfrac14\log(j/18)-\tfrac38-\log 2=:b_j .
+\end{align*}
+This lower bound grows without bound. The use of two colors avoids
+the need for a growing lower bound on the measure of $J_j$ alone.
+
+\page{Allowing room for other summands}
+Fix $a>0$. Choose $j\equiv9\bmod 12$ large enough that
+$b_j>a\log 3$ and set $d=(j-3)/2$. The congruence will simplify the
+curvature calculation. Hold $H$ and $S_d$ fixed. For an auxiliary knot
+$L$ put $Q_{k,L}=S_d(H^{\#k}\#L)$ and choose $0<\gamma<b_j-a\log3$.
+
+\begin{lemma}\label{stable}
+There is $\epsilon>0$ such that for every sufficiently large $k$
+and every $L$ with $c(L)\le\epsilon k$,
+\[
+          \mm(J_3(Q_{k,L}))>a\log\norm{V_{Q_{k,L}}}+\gamma k .
+\]
+\end{lemma}
+\begin{proof}
+Start with any sequence $c(L)=o(k)$. The ordinary identity and
+submultiplicativity give
+\[
+ \log\norm{V_{Q_{k,L}}}\le d\log\norm W+k\log 3+c(L)\log4.
+\]
+The last term follows from the bracket state bound. A diagram with
+$c$ crossings has $2^c$ states with at most $c+1$ circles each, and
+one circle is removed in the reduced convention.
+
+For each fixed $r$, $\|\log |J_r(L)|\|_{L^2(\T)}=O_r(1+c(L))$.
+Indeed the fixed linear combination of parallels giving $[r]J_r(L)$
+requires only $O_r(1+c(L))$ crossings, including framing corrections.
+The number of components is bounded. Both the span and logarithm
+of the coefficient mass are $O_r(1+c(L))$ by the same state bound.
+Use the root estimate of Lemma~\ref{growth} and subtract the logarithm
+of the fixed dimension.
+
+In~\eqref{powers}, with $K=H$, the auxiliary summand multiplies each
+term by $J_r(L)$ in dimension $r$. On the unit circle the different
+colors of $H$ have pairwise distinct moduli away from finitely many points.
+Indeed the second derivative at $v=0$ of $\log V_H(e^v)$ is
+$2(n+1)(1-n)\ne0$ by the three terms above. Habiro's expansion
+then gives distinct second derivatives of the log moduli on the circle.
+The added log moduli divided by $k$ tend to zero in $L^2$.
+Every subsequence has a further subsequence where all these errors
+go to zero almost everywhere. The unique largest term wins there
+off a null set. Thus the normalized log modulus of the sum converges
+in measure to the log maximum for $H$. Its $L^2$ norm stays bounded
+by the same estimate applied to $Q_{k,L}$, since $c(Q_{k,L})=O(k)$.
+Integration gives a limit at least $b_j$.
+
+This proves the desired strict margin along every sequence
+$c(L)=o(k)$. If no fixed $\epsilon$ worked, we could select
+violations with $k$ increasing and $c(L)/k\to0$, a contradiction.
+\end{proof}
+
+
+\page{Correcting curvature and counting primes}
+For a determinant-one polynomial $F=\sum a_i t^i$, put
+$d_l=\sum_i(-1)^i i^l a_i$. Its curvature is $d_1^2-d_0d_2$
+and adds under products. For $W$ the three moments are
+$1,134112,1085664$. For $H$ use its three terms. Hence
+\[
+ C(W)=17984942880,\qquad C(H)=2(n^2-1)=24j(3j+1).
+\]
+The total $dC(W)+kC(H)=288h_k$ has $h_k$ a positive integer of
+order $O_j(k)$, since $j\equiv9\bmod12$ and $3\mid d$.
+
+\lead{A correction costing $O_j(\sqrt k)$ crossings}
+Use the two sides denoted by $B,D$ in the example
+\emph{A zero-curvature example with no unit filling} of~\cite{curv}.
+Here is the required calculation. Write a side as $uI+vE$, with $I$
+the through pair, $E$ the cup-cap, $E^2=\delta E$. In the coordinate
+$x=A^{-2}$ put $\partial=x\,d/dx$. Up to the given phases the
+data from the two bracket recurrences are
+\[
+\begin{array}{c|rrrr}
+ &u(i)&v(i)&\partial v(i)&u+\delta v\\\hline
+ B&-1&0&-24i&-x^{-12}\\
+ D&i&0&24&-x^{11}
+\end{array}
+\]
+Thus $X=-\lim_{x\to i} v/(\delta u)$ is $12,-12$, respectively,
+using $\partial\delta(i)=-2i$. Stacking multiplies the last column
+and adds $X$. Glue $s$ copies of $B$ in a stack to a quarter turn of
+the $s$-fold stack of $D$. For their pairs $(u,v),(w,y)$ the reduced
+bracket is
+\[
+             (u+\delta v)(w+\delta y)+(1-\delta^2)vy .
+\]
+It has determinant one, so it is a knot by determinant parity.
+At $x=i e^{i\theta/2}$ we have $\delta=\theta+O(\theta^3)$.
+After dividing by the monomial first term the result starts with
+$1-144s^2\theta^2$, giving curvature $-288s^2$.
+Take $s=\lfloor\sqrt{h_k}\rfloor$, adding $h_k-s^2\le2s$ copies
+of the $s=1$ knot by connected sum. Call the result $B_k$.
+
+\lead{The count}
+Let $L=B_k\#L'$ with $L'$ ranging over Theorem 3 of~\cite{X} at
+target $U$ and budget $R=\lfloor\epsilon k/2\rfloor$.
+The $L'$ cost at most $R$ and have determinant one and curvature
+zero by agreement at $-1$ through degree two. There are exponentially
+many choices with distinct polynomials. Now $c(L)\le\epsilon k$
+for large $k$. The prime outputs $Q_{k,L}$ have the required screens.
+Their distinct polynomials are $W^dV_H^kV_{B_k}V_{L'}$.
+Since $c(Q_{k,L})\le C_0+C_1 k$, take
+$k=\lfloor(N-C_0)/C_1\rfloor$ and decrease the positive constant
+in both estimates. Lemma~\ref{stable} proves Theorem~\ref{main}.
+\hfill$\square$
+
+\page{Counting third colors recovers a rank}
+Choose a finite list $\mathcal A=(K_1,\ldots,K_h)$ of oriented knots.
+Write $f_{j,a}(A)=J_j(K_a;A^{-4})$. Let $r$ be the rank of the
+multiplicative group generated by the $h$ sequences $(f_{j,a})_{j\ge1}$,
+with multiplication coordinate by coordinate. Thus an integer vector
+$n$ is a relation precisely when $\prod_a f_{j,a}^{n_a}=1$ for every $j$.
+All these groups are torsion free by evaluation at one.
+
+At each layer $i$ of the pattern use $l_i$ twists and put $k_{ia}$
+copies of $K_a$ just inside it. More precisely, set $Q_{d+1}=U$ and
+\[
+       Q_i=P_{l_i}\left(Q_{i+1}\ \#\
+                       \mathop{\#}_{a=1}^h K_a^{\# k_{ia}}\right)
+       \quad (i=d,d-1,\ldots,1).
+\]
+A zero power is $U$. Let $D_d(n)$ be the number of distinct $J_3(Q_1)$
+when all integers $l_i,k_{ia}$ run from zero to $n$.
+
+\begin{theorem}\label{rank}
+For each fixed $d\ge1$ there is an explicitly specified integer $R_d$
+such that
+\[
+ D_d(n)=\Theta_{\mathcal A,d}(n^{d+R_d}),\qquad
+ R_d-R_{d-1}=r\quad\text{for all large }d.
+\]
+In particular
+\[
+ \boxed{\displaystyle
+    \lim_{d\to\infty}\frac1d
+       \lim_{n\to\infty}\frac{\log D_d(n)}{\log n}=1+r.}
+\]
+If some $K_a$ is nontrivial, the same estimates hold on requiring
+$Q_1$ to be prime. Whenever $R_d>0$ the lower bound holds on prime
+outputs with $\mm(J_3(Q_1))\ge b n$ for some $b=b(\mathcal A,d)>0$.
+If every $V_{K_a}=1$ then $V_{Q_1}=W^d$.
+\end{theorem}
+
+The parameter $n$ bounds the inputs of this particular construction.
+For fixed $d,\mathcal A$, the diagrams have $O_{\mathcal A,d}(n+1)$
+crossings. Each layer triples the strands of a companion diagram,
+uses a linear number of framing corrections and adds $O(1+l_i)$
+crossings. Thus lower bounds transfer to minimum crossing counts.
+An upper bound for $D_d(n)$ concerns only the displayed construction.
+
+For one starting knot the limiting exponent per layer is one if all
+its colors equal one, and two otherwise. This conclusion does not
+require the ordinary unit hypothesis.
+
+\page{Separating the contributions of the paths}
+A path $\pi=(s_0,\ldots,s_d)$ starts at $s_0=2$ and has nonzero
+entries $[e_{s_i}]P(e_{s_{i-1}})$ at all steps. There are finitely
+many paths, all indices even. The satellite formula gives
+\begin{align*}
+ [3]J_3(Q_1)&=\sum_{\pi} g_\pi A^{v_\pi\cdot l}\Phi_\pi(k),&
+ \Phi_\pi(k)&=\prod_{i,a} f_{s_i+1,a}^{k_{ia}},\\
+ (v_\pi)_i&=s_i(s_i+2)-s_{i-1}(s_{i-1}+2),&
+ g_\pi&=[s_d+1]\prod_i[e_{s_i}]P(e_{s_{i-1}}).
+\end{align*}
+The vector $v_\pi$ determines the path recursively. Define $R_d$ to
+be the rank of the image of the homomorphism
+$k\mapsto\Phi(k)=(\Phi_\pi(k))_\pi$ on $\Z^{dh}$. This is finite
+integer linear algebra using irreducible factors, constants and
+powers of $A$ in rational functions. In a basis of the image each
+coordinate has size $O(n)$ on our box. Including the twists gives
+the upper bound of Theorem~\ref{rank}.
+
+\lead{A matching lower bound}
+Take every $k_{ia}$ in $[p,2p]$ with $p$ a large integer. Choose
+a positive vector $w$ such that all $v_\pi\cdot w$ are distinct.
+Dilate it so that the exponent ranges of the summands, divided by
+$p$, lie in disjoint fixed intervals, one for each path, for all
+$l/p$ in a small closed box of positive volume about $w$. Indeed
+the unshifted ranges divided by $p$ are uniformly bounded.
+Consequently we can read off each summand from the sum.
+
+Divide by the known $g_\pi$ before evaluating at one. Every
+$\Phi_\pi(k)$ equals one there with derivative zero. Differentiation
+therefore gives the integer $v_\pi\cdot l$. A path with the only
+change $2\to4$ at step $i$ exists by Lemma~\ref{up} and the nonzero
+diagonals. Its shift is $16l_i$. We recover all the twists and then
+all of $\Phi(k)$. Vary the $R_d$ entries of $k$ corresponding to
+independent columns and keep the others at $p$. This gives
+$\gg p^{d+R_d}$ different third colors. Take $p$ a sufficiently small
+fixed multiple of $n$, rounded down, to fit the original box.
+
+All these outputs are prime if the list contains a nontrivial knot.
+Indeed all multiplicities are positive, a connected sum containing
+a nontrivial knot is nontrivial, and every pattern gives a prime
+output on any such input. The ordinary formula follows by
+multiplying the factors $W$ and the ordinary values of the summands.
+
+\page{An exact formula for the exponent}
+Write $F_j(u)=\prod_a f_{j,a}^{u_a}$ for $u\in\Z^h$ and $B=F_3$.
+For each step $i$ let $E_i$ be the set of reachable indices at that
+step. The nonzero diagonals imply $E_i\subseteq E_{i+1}$.
+Define a homomorphism by
+\[
+  H_i^*(u)=\big(F_{q+1}(u)/B(u)\big)_{q\in E_i}.
+\]
+Write $\Lambda_i$ for its kernel and $\sigma_i$ for its rank. Then
+\[
+ \boxed{\displaystyle R_d=\operatorname{rank} B(\Lambda_1)
+                                      +\sum_{i=1}^d \sigma_i .}
+\]
+
+\lead{Isolating a single step}
+Consider an edge $p\to q$ that can occur at step $i$. Compare two
+paths with the same prefix up to $p$ at step $i-1$. The first uses
+this edge at step $i$ and stays at $q$. The other stays one more step
+at $p$ and then uses the same edge, staying at $q$ thereafter. If
+$i=d$ the second path just ends at $p$. These paths differ only at
+step $i$. The ratio of the two entries of $\Phi$ is exactly
+$F_{q+1}(k_i)/F_{p+1}(k_i)$, where $k_i$ is row $i$ of $k$.
+
+Any earlier edge can occur at step $i$ by inserting initial diagonals.
+Multiplying the ratios along a path from $2$ to $q$ therefore gives
+$F_{q+1}(k_i)/B(k_i)$ for each $q\in E_i$. The constant path gives
+$B(\sum_i k_i)$. Conversely, this value and the $H_i^*(k_i)$ determine
+every $\Phi_\pi(k)$ by multiplication. The rows give independent
+images of total rank $\sum_i\sigma_i$. On their common kernel the
+remaining image is $B(\sum_i\Lambda_i)=B(\Lambda_1)$ since the kernels
+decrease. This proves the formula.
+
+\lead{Why the ranks stabilize at $r$}
+Lemma~\ref{up} makes every positive even index reachable. An integer
+vector in all the kernels thus makes $F_j$ the same rational function
+for every odd $j\ge3$. Write $F_j=L_j/M_j$ in $t$ by separating the
+positive and negative powers of the colors. Both $L_j$ and $M_j$ are
+one modulo $X_j-X_1$. If their quotient is $D/C$ independent of $j$,
+then $C-D$ is divisible by $X_j-X_1$ for arbitrarily large $j$, so
+$C=D$. Now $L_j=M_j$ for odd $j\ge3$ implies $L_s=M_s$ for every $s$
+by the same unbounded span argument modulo $X_j-X_s$.
+
+This common kernel consists exactly of relations on the full sequences.
+The rational spans of the decreasing kernels stabilize by finite
+dimension. Each kernel is saturated since the target values equal one
+at $A=1$. Consequently $\sigma_i=r$ eventually.
+
+\page{Large measure and a fixed ordinary value}
+\lead{Completing Theorem~\ref{rank}}
+Use the lower-bound construction with $R_d>0$. Pass to any subsequence
+along which $k/p\to x$ and $l/p\to y$. At radius $e^u$ the limiting
+log moduli of individual summands divided by $p$ are, almost everywhere,
+\[
+ (v_\pi\cdot y)u+\sum_{i,a} x_{ia}\log|f_{s_i+1,a}(e^{u+i\theta})|.
+\]
+At angle zero their derivatives at $u=0$ are distinct, since
+$f'_{j,a}(1)=0$. For all sufficiently small nonzero $u$ the shifted circle misses all
+roots of the bases. The displayed functions are then real analytic in
+angle and pairwise distinct at angle zero, hence ties occur only
+finitely often. The bounds on degrees and log mass are $O(p)$.
+The proof of Lemma~\ref{growth} gives the integral of the maximum
+at $u=0$ as the limit of the normalized means.
+
+If the integral were zero, each path would have mean zero by
+integrality. All the paths would tie almost everywhere. Since
+$x_{ia}\ge1$, each participating color would have measure one.
+By the root calculation in Section 8 applied to $J_3(K_a)$, the
+Habiro coefficient $H_1(1)$ of each $K_a$ is nonnegative. Compare
+the constant path to the path rising to $4$ only at the last step.
+Their equality near angle zero and the quadratic terms give
+$\sum_a x_{da} H_1(K_a;1)=0$. Hence every such coefficient vanishes.
+The root calculation now forces every participating color to be one,
+contrary to $R_d>0$. Compactness gives a uniform positive lower
+bound, completing the proof.\hfill$\square$
+
+\begin{corollary}\label{many}
+Suppose some knot with $V=1$ has a color different from one.
+For every fixed $d\ge1$ and all large $N$ there are at least
+$bN^{d+1}$ distinct third colors on prime knots through $N$ crossings
+with $V=W^d$ and $\mm(J_3)\ge bN$. For all sufficiently large fixed
+$d$ the exponent can be replaced by $2d-C$ for a constant $C$
+independent of $d$. The positive constant $b$ may depend on $d$.
+\end{corollary}
+\begin{proof}
+By~\cite[Theorem 5]{sat} we can take a knot $K$ with $V_K=1$ and
+$J_3(K)\ne1$, possibly changing the witness. Indeed the universal
+implication $V=1\Rightarrow J_3=1$ would force every color of every
+unit to be one. Use the list $(K)$, of rank one. The constant path
+gives $R_d\ge1$, and $R_d=d-C$ eventually. Take $n$ a sufficiently
+small fixed multiple of $N$, rounded down, in Theorem~\ref{rank}.
+\end{proof}
+
+More generally, $r\ge1$ independent colored families among ordinary units
+give the exponent $(1+r)d-C$ by the same theorem for every sufficiently
+large fixed $d$. No fixed crossing cost uniform in $d$ is asserted.
+
+\page{What finite type agreement still allows}
+Fix a nonnegative integer $m$. Say that two knots agree through order
+$m$ if all their finite type invariants of degree at most $m$ agree.
+We will require agreement even after applying any common preferred
+knot satellite pattern. The starting knot $H$ used below agrees in
+this sense with $U$.
+
+\begin{theorem}\label{finite}
+For each $m$ and each real $a>0$ there are a knot $H$ with
+$V_H\ne1$ and an integer $d\ge1$ with the following property.
+For all sufficiently large $N$ there are at least $N^a$ prime knots
+$Q$ with $c(Q)\le N$, a common integer $s_N\asymp N$ and a comparison
+knot $C_N$ with $c(C_N)\le N$ such that
+\[
+ \begin{aligned}
+    V_Q&=W^d V_H^{s_N},&\quad \mm(J_3(Q))&\ge bN,\\
+    V_{C_N}&=W^d,& \mm(J_3(C_N))&=O(1)
+ \end{aligned}
+\]
+for a constant $b>0$. The $J_3(Q)$ are pairwise distinct. All $Q$ and $C_N$ have
+determinant one and agree through order $m$ with one another, including
+after any common satellite operation.
+\end{theorem}
+\begin{proof}
+Take a single output $H$ of Theorem 3 of~\cite{X} with target $U$,
+modulus one and a fixed budget large enough to choose $D>m$ there.
+That theorem gives determinant one, positive ordinary span and the
+asserted agreement after any common satellite operation. The list
+$(H)$ has rank one because $J_2(H)\ne1$.
+Choose $d$ so large that $R_d-1>a$.
+
+Use the lower-bound construction in Section 13 with just one twist
+vector $l$ in its box for each $p$. Varying the independent entries
+of $k$ still gives $\gg p^{R_d}$ different third colors with log
+measure $\gg p$. The sum of the multiplicities has $O_d(p)$ possible
+values, all between $dp$ and $2dp$. Choose one value $s_N$ giving
+$\gg p^{R_d-1}$ distinct third colors. All outputs now have exactly
+the same ordinary polynomial.
+
+For $C_N$ set every multiplicity to zero, keeping those same twists.
+Its third color times $[3]$ is a sum of monomial shifts of the fixed
+$g_\pi$, of bounded coefficient mass. Replacing a single copy of $H$
+by $U$ inside the construction preserves agreement through order $m$.
+Indeed, fixing all other summands makes the remaining operation on
+that copy a satellite pattern, even after a further satellite.
+Repeat for all copies. Finally take $p$ a sufficiently small positive
+multiple of $N$, rounded down, to meet both crossing bounds.
+\end{proof}
+
+The comparison value is fixed. The common value of the large family
+has span growing linearly in $N$. The theorem gives no such family
+with $V_Q=W^d$ or with $V_Q=1$.
+
+\page{The distinction relevant to detection}
+\lead{The same construction with modular requirements}
+In the proof of Theorem~\ref{main} one can prescribe a common
+coefficient gcd $m=2^u3^v5^w$ of every pairwise ordinary difference
+for any $\log m\le b_0 R$ with $b_0>0$ small enough.
+One may also prescribe the degree of the first Taylor disagreement
+with the comparison knot $S_d(H^{\# k}\#B_k)$ anywhere in the interval of
+Theorem 3 of~\cite{X}. Indeed the common multiplier is primitive
+and takes the value one at one. In particular all finite type invariants below that degree
+agree, even after applying any common knot satellite pattern.
+This follows by composing the patterns in~\cite{X}, since tying a
+fixed local summand into a core is itself a pattern. In this argument the
+comparison knot has positive ordinary span. None of these statements
+forces agreement with the unknot.
+
+\lead{A test confined to a single polynomial}
+Suppose that on prime knots with $V=W$ through $N$ crossings the
+largest value of $\mm(J_3)$ is $o(N)$, taking an empty maximum as
+zero. Corollary~\ref{many} then gives $V=1\Rightarrow J_j=1$
+in every dimension. Even an $o(N^2)$ bound on the number of distinct
+third colors of log measure at least $\epsilon N$, for every fixed
+$\epsilon>0$, would suffice at this $W$. It would still be necessary
+to address knots invisible to the whole family.
+For example, a strict upper exponential rate below $(\log2)/4$ on
+the prime ribbon knots in Corollary~\ref{alternative} would then imply
+ordinary detection.
+
+Neither of these bounds is established here. What fails in
+Theorem~\ref{main} is a universal comparison, even with determinant
+one and zero curvature. The question at the single $W$ survives
+because the large examples use increasing ordinary span.
+
+\begin{thebibliography}{99}\small
+\bibitem{pattern} \rep{Detection_9/jones-moment-08/companions.pdf}{Jones units as companions of prime knots},
+Sections 3--8. This gives the original five-strand word from Bigelow
+and the wrapping test.
+\bibitem{sat} \rep{Detection_9/jones-moment-15/satellite15.pdf}{What the third color detects},
+Theorems 4 and 5.
+\bibitem{products} \rep{Detection_9/jones-moment-15/products15.pdf}{Mahler measure under connected sums},
+question (Q) and Theorem 7.
+\bibitem{curv} \rep{Detection_9/jones-moment-17/curvature17.pdf}{Splitting the Jones polynomial at the determinant},
+splitting formula and the two explicit tangles.
+\bibitem{X} Prime powers and new primes in Jones detection, companion paper X,
+Theorem 3, local draft in \texttt{jones-moment-29}.
+\bibitem{hab} S. Garoufalidis and T. T. Q. L\^e,
+\href{https://arxiv.org/abs/math/0508100}{Asymptotics of the colored Jones function of a knot}, Section 3.2.
+\bibitem{cable} E. Kalfagianni and A. T. Tran,
+\href{https://arxiv.org/abs/1501.01574}{Knot cabling and the degree of the colored Jones polynomial}, equation (3).
+\end{thebibliography}
+\end{document}

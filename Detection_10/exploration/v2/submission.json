@@ -1,0 +1,21 @@
+{
+  "id": "simultaneous-separation",
+  "author": "coordinator",
+  "status": "candidate",
+  "introduce": {
+    "predicates": {
+      "separation": {
+        "types": [],
+        "meaning": "For every target knot the tests of exploration/v2/PROOF.md can simultaneously be matched by hyperbolic knots with distinct V and every sufficiently large prescribed meridional rank. At the unknot one can prescribe the least nonconstant quandle size (p+7)!/(10p) for all sufficiently large primes p before choosing rank."
+      }
+    },
+    "questions": [
+      "separation"
+    ]
+  },
+  "then": "separation",
+  "source": "exploration/v2/PROOF.md and exploration/v2/VARIATION.md",
+  "reason": "Intersect the derived normal braid subgroups with the finite tests. The much larger Hurwitz alternating image survives, and actual meridian tuples lift simultaneously. A generic Jones block varies in the remaining kernel.",
+  "query": "Hurwitz full monodromy finite quandle meridian colored Jones Habiro",
+  "test": "Check both parity lifts, the reversed Fox order, singular quantum dimensions and the geometric coset step. Ensure that the fixed finite tests are chosen before the knot."
+}

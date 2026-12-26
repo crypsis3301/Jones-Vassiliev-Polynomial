@@ -1,0 +1,21 @@
+{
+  "id": "module-interpolation",
+  "author": "coordinator",
+  "status": "candidate",
+  "introduce": {
+    "predicates": {
+      "interpolation": {
+        "types": [],
+        "meaning": "For every N≥2, the Jones polynomial of J through order N can be matched by a knot with the Alexander module of K exactly when the second Conway coefficients agree and the signed Alexander values at −1 agree modulo 2^(N+2)."
+      }
+    },
+    "questions": [
+      "interpolation"
+    ]
+  },
+  "then": "interpolation",
+  "source": "exploration/v3/INTERPOLATION.md, ALEXANDER.md and SURGERY.md",
+  "reason": "A single connected two-loop clasper of degree d≥3 gives either sign of 12 at the leading coefficient without changing the Alexander module. Triangular corrections give the full ideal. A signed determinant adjustment decides membership for jets of actual knots.",
+  "query": "Jones jet Alexander module graph clasper sign Conway determinant",
+  "test": "Check the surgery multiplicity, Pauli contractions, signed determinant exponent and N=2. The knot may change at every finite order."
+}

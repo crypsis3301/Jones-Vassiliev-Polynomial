@@ -1,0 +1,361 @@
+The fixed-prime part is related to Monsky's description of torsion
+zeros of $p$-adic power series \cite{Mon}. We give a direct proof in two
+variables. The additional issues are to obtain \emph{rational} slopes
+and one threshold valid as $p$ varies.
+
+\subsection{Why the slopes are rational}
+
+\begin{lemma}\label{rational}
+Let $G(Z,T)$ be a nonzero formal series over a number field whose
+coefficients are all integral outside a fixed finite set of places.
+If $G((1+T)^\beta-1,T)=0$ in a field extension of characteristic zero,
+then $\beta\in\Q$.
+\end{lemma}
+\begin{proof}
+The lowest nonzero homogeneous part, evaluated at $(\beta,1)$,
+vanishes. This gives a nonzero polynomial equation for $\beta$.
+Remove the largest common power of $T$ and write the result as
+$\sum c_{ij} Z^i T^j$, with $k$ the least $i$ for which $c_{i0}\ne0$.
+Necessarily $k\ge1$.
+
+If $\beta$ is irrational, choose a Galois automorphism moving it in a
+finite normal extension containing the coefficient field and $\beta$.
+By Chebotarev choose an unramified prime above a rational prime
+$\ell>k$ with this Frobenius. We can avoid the finitely many bad
+places, denominators of $\beta$ and primes dividing $c_{k0}$ or the
+nonzero difference between $\beta$ and its chosen conjugate. Hence
+$\bar\beta^\ell\ne\bar\beta$. With valuation normalized by $v(\ell)=1$,
+\[
+ v\binom{\beta}{s}=-\lfloor s/\ell\rfloor
+ \qquad(1\le s\le k\ell<\ell^2).
+\]
+Indeed every factor of the numerator is a unit.
+
+In degree $k\ell$ after substitution, a contribution from $Z^iT^j$
+has $j+s_1+\cdots+s_i=k\ell$ with all $s_u\ge1$. Its valuation is
+at least $-k$. Equality requires $j=0$ and all $s_u$ multiples of
+$\ell$. Then $i\le k$, while $c_{i0}\ne0$ forces $i\ge k$. Thus
+$c_{k0}\binom{\beta}{\ell}^k$ alone has valuation $-k$. It cannot
+cancel.
+\end{proof}
+
+\subsection{One argument for all large primes}
+
+Put $G(Z,T)=F(1+Z,1+T)$. The rational slopes at $\xi=1$ form a
+finite set by the first homogeneous part. For each such $\alpha=a/b$
+divide out the graph
+\[
+ Z-\big((1+T)^\alpha-1\big)
+\]
+repeatedly until the quotient no longer vanishes on it. The substitution
+$Z\mapsto Z+(1+T)^\alpha-1$ reduces division to division by $Z$.
+The graph has coefficients integral away from $b$, by binomial
+integrality in $\Z_p$ for $p\nmid b$. Each division lowers total
+order by one. The final nonzero quotient $R$ is defined over
+$\Z[1/B]$ for some integer $B>0$ and has no such graph.
+
+Write
+\[
+ R((1+T)^z-1,T)=\sum_{h\ge0}P_h(z)T^h,\qquad P_h\in\Q[z].
+\]
+There is no common algebraic root by Lemma~\ref{rational}. A finite
+B\'ezout relation expresses $1$ in terms of $P_0,\ldots,P_M$.
+For all sufficiently large $p$ this relation is integral at $p$,
+$p\nmid B$, and $\varphi(p^r)>M$ for all $r\ge1$.
+At any integer $n$, some $P_h(n)$ for $h\le M$ is a $p$-adic unit.
+Every coefficient at $n$ is $p$-integral by substitution. At
+$T=\zeta-1$, with $v_p(T)=1/\varphi(p^r)$, the first unit term has
+strictly smaller valuation than every other term. Thus $R$ cannot
+vanish there. Each removed graph vanishes exactly for
+$bn\equiv a\bmod p^r$, since exponentiation on $p$-power torsion by
+$\alpha$ means reducing $\alpha\in\Z_p$ modulo the order. This also
+follows by approximating $\alpha$ by integers in the binomial series.
+
+\subsection{Growing powers of a fixed prime}
+
+First, there are only finitely many possible twists $\xi$ for each
+$p$. Write $G(Z,T)=T^e(G_0(Z)+T G_1(Z,T))$ with $G_0\ne0$.
+Equation \eqref{graph} implies $G_0(\xi-1)=0$. A nonzero one-variable
+series with integral coefficients in a finite extension of $\Q_p$
+cannot vanish at roots minus one of unbounded $p$-power order.
+After removing its common uniformizer power, the first unit term
+dominates for all sufficiently small positive valuations of the
+argument. At each of the remaining $\xi$, translating $1+Z$ to
+$\xi(1+Z)$ is invertible in the topology of the maximal ideal
+$(\pi,Z,T)$, where $\pi$ is a uniformizer. The first nonzero
+homogeneous part in $Z,T$ of the translated series bounds the
+number of slopes.
+
+Suppose there are exceptions to necessity in \eqref{class} along
+$r\to\infty$. Pass to a subsequence of labels $n$ converging to
+$\beta\in\Z_p$. Set
+\[
+ 1+Z=(1+W)(1+T)^\beta,\qquad
+ T=\zeta-1,\qquad W=\zeta^{n-\beta}-1.
+\]
+This invertible variable change is integral. Divide out the common
+$p$-power of the coefficients. Modulo $p$ the result has the form
+\[
+ W^i\big(T^j u(T)+W R_1(W,T)\big),\qquad u(0)\ne0.
+\]
+If the orders of $\zeta^{n-\beta}$ are unbounded, pass to a subsequence
+on which they tend to infinity. Then $v_p(W)\to0$, but
+$v_p(W)/v_p(T)=p^{v_p(n-\beta)}\to\infty$. Eventually the unit
+monomial of bidegree $(i,j)$ has valuation less than one and strictly
+less than that of every other term. Hence no zero is possible.
+We may therefore take $1+W=\xi$ constant along a subsequence.
+The one-variable observation now shows
+\[
+ F\big(\xi(1+T)^\beta,1+T\big)=0
+\]
+identically over $\Q_p(\xi)$.
+
+To see rationality here, recenter at a torsion point. Choose $q_0$
+of $p$-power order divisible by the order of $\xi$, and put
+$X_0=\xi q_0^\beta$. Then $X_0$ is an integral power of $q_0$.
+In the variables $X=X_0(1+Z')$, $q=q_0(1+T')$, the expansion
+\eqref{hab} has coefficients in $\Z[q_0]$. Indeed infinitely many
+individual factors have zero constant term, one for every positive
+$i$ in the appropriate class modulo the order. Thus each coefficient
+is obtained from a finite partial sum.
+
+This is the translate of the original germ. Both coordinate
+translations and their inverses are continuous in the maximal-ideal
+topology since $q_0-1$ and $X_0-1$ have positive valuation or vanish.
+Apply them first to partial sums and then pass to the limit.
+The translated germ is nonzero and vanishes on
+$1+Z'=(1+T')^\beta$, by the binomial law, or by approximating
+$\beta$ by integers. Lemma~\ref{rational} gives $\beta\in\Q$.
+Thus $(\xi,\beta)\in\mathcal S_p$, contrary to the supposed exceptions.
+
+\begin{proof}[Completion of the proof of Theorem~\ref{labels}]
+Sufficiency follows by evaluating \eqref{graph} at $T=\zeta-1$.
+Raising to $b$ is invertible on $p$-power torsion. When $p^r$ is
+divisible by the order of $\xi$, exactly one class results per pair.
+For fixed $p$, two different slopes cannot yield the same class for
+unbounded $r$, since $\zeta^{\alpha-\alpha'}$ would then have unbounded
+order but equal the fixed ratio of the twists. For equal slopes,
+distinct twists always give distinct classes.
+
+At large primes there can be no twisted pair. Otherwise, with that
+prime fixed and $r$ increasing, its class would coincide infinitely
+often with one of the finitely many untwisted classes by the
+large-prime argument. The distinctness argument rules this out.
+Distinct untwisted rationals remain distinct modulo every sufficiently
+large prime. Taking the maximum of the finitely many remaining
+thresholds finishes the proof.
+\end{proof}
+
+\section{Alexander bounds and ordinary units}
+
+Let $\Delta_K(t)=\Delta_K(t^{-1})$ with $\Delta_K(1)=1$.
+For a nonzero Laurent polynomial its span is the difference between
+its highest and lowest exponents. The Melvin--Morton--Rozansky identity
+in the form of \cite[\S3]{GL} gives
+\begin{equation}\label{mmr}
+ F(X,1)=1/\Delta_K(X)-1/\Delta_L(X).
+\end{equation}
+Indeed, substitute $q=e^h$, $X=e^z$ in \eqref{hab} and take the
+constant term in $h$ of the loop expansion.
+
+\begin{prop}\label{span}
+If $\Delta_K\ne\Delta_L$, the number of pairs in
+$\bigcup_p\mathcal S_p$ is at most $\spn(\Delta_K-\Delta_L)$.
+For $L=U$ and $\Delta_K\ne1$ the stronger bound holds
+\[
+ \sum_{(\xi,a/b)\in\bigcup_p\mathcal S_p} b
+ \ \le\ \spn(\Delta_K)\ \le\ 2g(K),
+\]
+where $g$ is the Seifert genus. Both signs of a nonzero slope count.
+\end{prop}
+\begin{proof}
+View torsion phases in $\overline{\Q}$ using fixed embeddings into
+$\overline{\Q}_p$. At a $p$-power phase $\xi$ both Alexander values
+are $p$-adic units.
+At fixed $\xi$, in variables $X=\xi e^u$ and $q=e^h$, each slope
+gives a factor $u-\alpha h$ of the translated series. Distinct linear
+factors divide jointly in the two-variable formal series ring over
+the coefficient field. Setting $h=0$ shows that $\xi$ is a root of
+$\Delta_K-\Delta_L$ with multiplicity at least the number of these
+slopes, by \eqref{mmr}. At $\xi=1$ all identities are over $\Q$.
+This proves the first assertion.
+
+For the weighted assertion write $\Delta=\Delta_K$ and $L=U$.
+The rational loop expansion \cite[Thm.~1.5 and Lemma~3.2]{GL} gives
+\[
+ F(X,1+T)=\sum_{j\ge0}R_j(X)T^j,\qquad
+ \Delta(X)^{2j+1}R_j(X)\in\Z[X^{\pm1}].
+\]
+In detail, replace $h$ in the loop expansion by $\log(1+T)$.
+At index $j$ only indices through $j$ occur, giving the stated
+denominator and a rational Laurent numerator. The numerator has
+integral Taylor coefficients at $1$ by \eqref{hab}. Multiplying by
+a monomial to make it a polynomial and expanding in $X-1$ proves
+integrality.
+
+By \eqref{mmr}, $\Delta(\xi)=1$. Thus the rational coefficients
+give the same Taylor expansion at $\xi$ by $p$-adic translation,
+and the identity
+\[
+ F(\xi s^a,s^b)=0 \qquad\text{at }s=1
+\]
+holds algebraically. It propagates to every phase $\xi\eta^a$
+with $\eta^b=1$. To see this first take $\eta$ of $\ell$-power order
+dividing $b$. Over a finite extension of $\Q_\ell$, the denominator
+$\Delta(\xi s^a)$ is a unit throughout $|s-1|_\ell<1$ since its
+initial value is one. Translation $s\mapsto\eta s$ is continuous
+in the maximal-ideal topology and preserves $s^b-1$. Consequently
+the translated rational expansion is again zero. Its coefficients
+are algebraic, since each summand still contains $(s^b-1)^j$ at
+index $j$. Its constant term
+gives $\Delta(\xi\eta^a)=1$. Repeat for each prime dividing $b$.
+Coprimality gives all $b$ phases in $\xi\mu_b$, where $\mu_b$ is the
+group of $b$th roots of unity.
+
+For fixed $a/b$, distinct starting phases have orders coprime to $b$,
+so the sets $\xi\mu_b$ are disjoint. At a shared phase for different
+slopes, the independent linear factors count multiplicity as above,
+now using the rational expansion there. Thus the sum of denominators
+is bounded by the span of $\Delta-1$, equal to that of $\Delta$.
+The genus bound follows from a Seifert matrix of size $2g(K)$.
+\end{proof}
+
+\begin{corollary}\label{a4}
+Suppose $V_K=1$ and write $\Delta_K(X)=1+a_2 z+a_4 z^2+\cdots$,
+where $z=X+X^{-1}-2$. Then $a_2=0$. If $a_4\ne0$, for every
+prime $p\nmid a_4$, every $r\ge1$, and $\zeta$ primitive of order $p^r$,
+\[
+ J_n(K;\zeta)=1\quad\Longleftrightarrow\quad
+ n\equiv\pm1,\ \pm2\pmod {p^r}.
+\]
+\end{corollary}
+\begin{proof}
+Take $L=U$. Then $H_0=H_1=0$ in \eqref{hab}, the latter by setting
+$n=2$. Hence the product of the first two factors divides $F$, with
+integral quotient $G$ at $(1,1)$. At $q=1$ the product is $z^2$.
+Equation \eqref{mmr} yields $a_2=0$ and $G(1,1)=H_2(1)=-a_4$.
+If $p\nmid a_4$, then $G(\zeta^n,\zeta)$ is a $p$-adic unit.
+The two explicit factors vanish precisely on the indicated classes.
+\end{proof}
+
+\newpage
+\section{What is missing for detection}
+
+Let $n_N=\lfloor\sqrt N\rfloor$ and $q_N=e^{2\pi i/N}$.
+For each fixed knot $K$, the following conditions are equivalent.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item Every reduced colored Jones polynomial of $K$ is one.
+\item $J_{n_N}(K;q_N)=1$ at infinitely many distinct orders.
+\item Along some unbounded increasing sequence of orders,
+$J_{n_N}(K;q_N)-1=o(N^{-A})$ for every $A>0$.
+\end{enumerate}
+These implications follow from Corollary~\ref{moving} and
+Theorem~\ref{recover}. In (iii) one subsequence works for every $A$.
+
+\begin{theorem}[How soon a failed lift must appear]\label{fail}
+Let $K$ admit a diagram with $c$ crossings. If $V_K=1$ but
+$J_3(K)\ne1$, then for some integer $w$ and constant $B\ne0$,
+\[
+ J_{n_N}(K;q_N)-1\sim B N^{-w},\qquad
+ 2\le w\le 3c-10.
+\]
+In particular, if $a_4\ne0$ then $w=2$ and $B=-(2\pi)^4a_4$.
+\end{theorem}
+\begin{proof}
+Compare $K$ with the unknot. By \eqref{hab},
+$D_3=H_2 C_{3,2}$ since $H_0=H_1=0$. Thus $H_2\ne0$.
+Each factor of $C_{3,2}$ has span six. If $s=\ord_{q=1}H_2$,
+the weight $s+2$ occurs in Theorem~\ref{recover}. Hence
+\[
+ 2\le w\le s+2\le\spn H_2+2=\spn D_3-10 .
+\]
+The last assertion follows from $H_2(1)=-a_4$.
+
+We check the span estimate, since subtracting one could change the
+span of a general polynomial. Use the bracket with empty value one
+and circle value $\delta=-A^2-A^{-2}$. Let $a,b$ be the numbers
+of circles of the all-$A$ and all-$B$ states of the diagram $D$,
+and $v$ its writhe. Bracket exponents lie in $[-c-2b,c+2a]$,
+since changing one smoothing changes the circle count by at most
+one. The hypothesis $V_K=1$ gives $\langle D\rangle=(-A^3)^v\delta$.
+Consequently
+\[
+ 3v+2\le c+2a,\qquad -3v+2\le c+2b .
+\]
+The blackboard double $D^{(2)}$ has $4c$ crossings and the two state
+counts $2a,2b$, by doubling the local smoothings. The degree-two
+Chebyshev polynomial is $z^2-1$, so the reduced cabling formula
+\cite[Fig.~2 and \S3]{DL} gives, at $q=A^{-4}$,
+\[
+ (\delta^2-1)D_3=A^{-8v}\big(\langle D^{(2)}\rangle-1\big)
+                    -(\delta^2-1).
+\]
+The shifted term has support in
+$[-4c-4b-8v,4c+4a-8v]$. This interval contains $[-4,4]$,
+since the upper endpoint minus four is
+$2(c+2a-3v-2)+2(c-v)\ge0$, and the lower estimate follows by
+mirroring. Thus $\spn_q D_3\le 2c+a+b-2$. Finally $a+b\le c+2$.
+Indeed the all-$A$ state graph is connected. Switch the $a-1$
+crossings of a spanning tree first, merging to one circle. Each
+remaining switch adds at most one. This proves the bound.
+\end{proof}
+
+\begin{corollary}[A criterion for the universal lift]\label{test}
+The statement that $V_K=1$ forces $J_3(K)=1$ for all knots is
+equivalent to the following estimate. For every $K$ with $V_K=1$,
+there is an increasing sequence of orders $N$ along which
+\[
+  J_{n_N}(K;q_N)-1=o\big(N^{-(3c(K)-10)}\big),
+\]
+where $c(K)$ is the minimum crossing number.
+\end{corollary}
+\begin{proof}
+The estimate excludes a failed lift by Theorem~\ref{fail}.
+For the converse we recall the two-sign cable argument. Assume the
+universal lift, and take a unit $K$, so $J_1(K)=J_3(K)=1$.
+For $p$ even, suppose $J_{p-1}(K)=J_{p+1}(K)=1$.
+Use the two zero-framed cables of winding $p$ and meridional
+coefficient $\epsilon=\pm1$. In dimension $n$ the unreduced
+cabling sum \cite[Thm.~1]{VdV} has terms
+\[
+ q^{-\epsilon k(pk+1)} [2pk+1] J_{|2pk+1|}(K),
+ \quad k=-(n-1)/2,\ldots,(n-1)/2 ,
+\]
+up to a common framing factor and the choice of $q$ or $q^{-1}$.
+Here $[j]=(q^{j/2}-q^{-j/2})/(q^{1/2}-q^{-1/2})$.
+At $n=2$ both sums agree with the corresponding sums on $U$.
+These cables of $U$ are unknots, so the lift gives agreement on both
+cables at $n=3$. Subtract the unknot sums. The middle terms cancel.
+The two equations on $[2p\pm1]D_{2p\pm1}$ have matrix
+\[
+ \begin{pmatrix}q^{-(p+1)}&-q^{-(p-1)}\\
+                 q^{p+1}&-q^{p-1}\end{pmatrix}
+\]
+of determinant $q^2-q^{-2}$. Hence $J_{2p-1}=J_{2p+1}=1$.
+Taking $p=2,4,6,\ldots$ successively gives every odd color.
+By Theorem~\ref{linear} the whole sequence equals that of $U$.
+\end{proof}
+
+The missing inference is a decay estimate from the single exact
+identity $V_K=1$. Even if that inference is established, detection
+still requires that the full sequence distinguish every nontrivial
+knot from the unknot.
+
+\begin{thebibliography}{9}
+\bibitem{DL} O.~T.~Dasbach and X.-S.~Lin,
+\href{https://arxiv.org/pdf/math/0604230}{On the head and the tail of the colored Jones polynomial},
+arXiv:math/0604230.
+\bibitem{GL} S.~Garoufalidis and T.~T.~Q.~L\^e,
+\href{https://doi.org/10.2140/gt.2011.15.2135}{Asymptotics of the colored Jones function of a knot},
+\emph{Geom.\ Topol.} \textbf{15} (2011), 2135--2180.
+Numbering follows \href{https://arxiv.org/pdf/math/0508100}{arXiv:math/0508100}.
+\bibitem{MW} J.~Martel and S.~Willetts,
+\href{https://arxiv.org/abs/2112.15204}{Unified invariant of knots from homological braid action on Verma modules},
+arXiv:2112.15204.
+\bibitem{Mon} P.~Monsky,
+\href{https://scholarworks.brandeis.edu/esploro/outputs/journalArticle/On-p-adic-power-series/9924117679801921}{On $p$-adic power series},
+\emph{Math.\ Ann.} \textbf{255} (1981), 217--227.
+\bibitem{VdV} R.~van der Veen,
+\href{https://arxiv.org/pdf/0807.2679}{A cabling formula for the colored Jones polynomial},
+arXiv:0807.2679.
+\end{thebibliography}

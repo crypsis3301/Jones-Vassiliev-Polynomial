@@ -1,0 +1,2 @@
+Matrix checks 96
+V-1 first power, last power, terms (-168, 118, 285)

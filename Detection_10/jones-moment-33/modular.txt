@@ -1,0 +1,10 @@
+Unknot and two-strand torus checks passed.
+W6Q length 195 V-1 content 6
+  mod 2 J3-1 support 164 range (-153, 159) first term at q=1+u 1*u^20 H2 1*u^12
+  mod 3 J3-1 support 216 range (-153, 168) first term at q=1+u 2*u^5 H2 2*u^1
+W5P length 703 V-1 content 5
+  mod 5 J3-1 support 346 range (-215, 231) first term at q=1+u 1*u^9 H2 2*u^1
+W30P length 1779 V-1 content 30
+  mod 2 J3-1 support 792 range (-797, 808) first term at q=1+u 1*u^33 H2 1*u^25
+  mod 3 J3-1 support 1100 range (-802, 819) first term at q=1+u 2*u^10 H2 2*u^6
+  mod 5 J3-1 support 1322 range (-806, 820) first term at q=1+u 3*u^11 H2 1*u^3

@@ -1,0 +1,99 @@
+{
+  "target": "target.md",
+  "round": 30,
+  "baseline": "Jones-Vassiliev-Polynomial 86ed3865ded031693776f7a9decb3c9e98f73b95 and local prototype through Note 29. Preserve Note 14 comparison and all accepted restrictions.",
+  "status": "Research milestone reached. The Jones unknot question and finiteness of prime exceptions remain open.",
+  "paper": "third-color.tex",
+  "checked": [
+    {
+      "id": "30-XI1",
+      "claim": "No positive power of the ordinary coefficient mass bounds third-color Mahler measure, even with a subexponential crossing factor. Exponentially many prime violations of determinant one and zero curvature through N, with distinct ordinary polynomials.",
+      "evidence": [
+        "third-color.tex",
+        "mah.md",
+        "separation-review.md",
+        "final-review.md",
+        "../../Detection_9/jones-moment-17/curvcheck.py",
+        "../jones-moment-29/modular-growth.tex"
+      ]
+    },
+    {
+      "id": "30-XI2",
+      "claim": "An explicit winding-one pattern has multiplier W of span 37. Connected-power limits at all depths test equality of every colored Jones polynomial to one for each companion.",
+      "evidence": [
+        "third-color.tex",
+        "mah-pattern.md",
+        "ladder-review.md",
+        "limit-review.md",
+        "check-paper.py",
+        "check-paper.txt",
+        "annulus.txt",
+        "mah-ordinary.txt",
+        "ladder-review.txt",
+        "final-review.md"
+      ]
+    },
+    {
+      "id": "30-XI7",
+      "claim": "The exact polynomial growth exponent in the depth-d parameter box is d+R_d. Its eventual first difference in depth is one plus the multiplicative rank of the full colored sequences. If R_d is positive, prime outputs of linear logarithmic measure attain that growth order.",
+      "evidence": [
+        "third-color.tex",
+        "d-review.md"
+      ]
+    },
+    {
+      "id": "30-XI8",
+      "claim": "If any ordinary unit differs from the unknot in any color, one fixed polynomial W supports quadratically many large third colors on primes through N. At W^d the exponent is at least d+1, and 2d-C for all sufficiently large fixed d.",
+      "evidence": [
+        "third-color.tex",
+        "d-review.md",
+        "../../Detection_9/jones-moment-15/satellite15.tex"
+      ]
+    },
+    {
+      "id": "30-XI9",
+      "claim": "For every fixed finite type order and power, a family larger than that power of N can share an ordinary value varying with N, have pairwise distinct large third colors and agree through that order with a comparison knot at a fixed ordinary value after any common knot pattern.",
+      "evidence": [
+        "third-color.tex",
+        "d-review.md",
+        "../jones-moment-29/modular-growth.tex"
+      ]
+    },
+    {
+      "id": "30-adjacent",
+      "claim": "Joint unanchored crossing cost can pass everywhere on some minimum diagrams of nonunits of determinant one. Partial local agreement with zero curvature does not force an immediate reduction.",
+      "evidence": [
+        "pairs.md",
+        "pairs-review.md",
+        "pairs.py",
+        "pairs.txt"
+      ]
+    },
+    {
+      "id": "30-plat",
+      "claim": "Integral isometries with formal closure data can violate the indicated braid constraints at arbitrarily prescribed Taylor order as bridge width grows.",
+      "evidence": [
+        "forward.md",
+        "forward-review.md",
+        "forward.py",
+        "forward.txt"
+      ]
+    }
+  ],
+  "selection": {
+    "closest_attempt": "Note 15B and 15C proposed comparing Mahler measure with ordinary energy. Note 08 had a satellite with geometric wrapping three whose ordinary bracket has degree one.",
+    "new_input": "The modified pattern has a cubic increase by two at every label of index >=2. Radial Jensen limits and separated degree intervals turn higher colors into exact growth and rank statements.",
+    "decision": "Separate the failure of comparison over varying polynomials from the remaining question at exactly W. Do not infer either upper bound from finite-order agreement."
+  },
+  "progress": {
+    "objects": "No additional exclusion from the inherited class of hypothetical units is claimed.",
+    "attainable_values": "No restriction on attainable crossing numbers or reduced Khovanov ranks of prime units. The new rank is multiplicative rank of full colored sequences.",
+    "asymptotics": "Conditional lower counts at W^d and unconditional separation and finite order counts on nonunits. No new absolute upper bound for prime or all nontrivial units."
+  },
+  "reviews": [
+    "Planar, ordinary tensor and fused computations agree on the required cubic entries. Second-parallel quartic entry checked by planar and fused methods.",
+    "Initial manuscript, new rank proof and finite type extension checked separately. Earlier structural results used as inputs. Internal review only."
+  ],
+  "next_action": "Try to bound the number of distinct third colors of logarithmic measure at least epsilon N on prime knots with V exactly W. For the complementary case seek an upper growth rate strictly below log(2)/4 for prime genus-one ribbon units of Alexander polynomial one.",
+  "stop_reason": "The all-powers comparison is resolved negatively. A pointwise color test, exact growth formula for rank and finite type separation are proved in the draft. The proposed upper bounds are open."
+}

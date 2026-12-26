@@ -1,0 +1,10 @@
+prime 2 cost 52 first degree 1 leading mu 4
+lambda and mu in x=t^-1, lowest, highest, ends, content: (-8, 10, -32, 64, 2) (-8, 9, -32, -64, 2)
+lowest t degrees after division at exceptional primes {2: (-3, -3)}
+Two mixed closures and two unlink brackets verified
+prime 3 cost 92 first degree 2 leading mu 12
+lambda and mu in x=t^-1, lowest, highest, ends, content: (-24, 25, -162, -81, 3) (-24, 24, -324, 81, 3)
+lowest t degrees after division at exceptional primes {3: (-9, -9)}
+prime 5 cost 1396 first degree 4 leading mu -480
+lambda and mu in x=t^-1, lowest, highest, ends, content: (-116, 118, -610351562500, 1220703125000, 5) (-116, 117, -610351562500, -1220703125000, 5)
+lowest t degrees after division at exceptional primes {2: (-116, -112), 5: (-15, -14)}

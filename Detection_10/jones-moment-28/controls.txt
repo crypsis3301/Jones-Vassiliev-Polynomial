@@ -1,0 +1,3 @@
+modulus 6 length 195 gcd of D for final 12 crossings 6 nonzero 12 out of 12
+modulus 5 length 703 gcd of D for final 12 crossings 5 nonzero 12 out of 12
+modulus 30 length 1779 gcd of D for final 12 crossings 90 nonzero 12 out of 12

@@ -1,0 +1,7 @@
+{
+  "library_id": "4ea5eae2c39ed903ad351632aaee16cae37b05a2d3b81230caa20f017d4bb8a2",
+  "submission_id": "6cfcd052e2b7ccec42862ab45a473cd9646b04e404fee51ea989b5577360ede4",
+  "reviewer": "liftcheck and verifytransfer",
+  "verdict": "accept",
+  "evidence": "Independent internal checks of the local relation, perfectness argument, pure presentations, phase, reciprocal obstruction and finite-type proof. Reproduced by local.py. Neither external peer review nor proof assistant verification."
+}

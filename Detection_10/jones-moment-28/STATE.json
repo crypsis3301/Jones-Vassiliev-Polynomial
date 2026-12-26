@@ -1,0 +1,63 @@
+{
+  "target": "README.md",
+  "round": 28,
+  "baseline": "Jones-Vassiliev-Polynomial 86ed3865ded031693776f7a9decb3c9e98f73b95 and prototype through Paper IX, preserving Note 14 and subsequent accepted comparisons.",
+  "status": "open",
+  "checked": [
+    {
+      "id": "28-D",
+      "claim": "The integer D at every crossing is divisible by every coefficientwise modulus and vanishes for a Jones unit. The stronger coefficient histogram polynomial R is divisible by the geometric sum.",
+      "evidence": [
+        "README.md",
+        "profile-review.md"
+      ]
+    },
+    {
+      "id": "28-C",
+      "claim": "One negative D in each of 4121 retained diagrams. The last twelve D values on each of three genuinely modular words are nonzero.",
+      "evidence": [
+        "profile.py",
+        "profiles.txt",
+        "small.txt",
+        "profile-review.md",
+        "controls.py",
+        "controls.txt"
+      ]
+    },
+    {
+      "id": "28-IX",
+      "claim": "Differences from each target and between different words of the same length are primitive in the Paper IX construction.",
+      "evidence": [
+        "content-review.md",
+        "README.md"
+      ]
+    }
+  ],
+  "selection": {
+    "closest_attempt": "../../Detection_9/jones-moment-26/census.md",
+    "obstruction": "Small finite evaluations miss the examples of IX and formal exteriors can complete primitive patches.",
+    "new_input": "Record integer values of open coefficients as exponents of an auxiliary polynomial and use its centered second Taylor coefficient.",
+    "test": "Common-root misses, genuine modular examples and minimum knot diagrams from Note 26.",
+    "decision": "Investigate geometric constraints on signed quadratic and cubic sums over the entire checkerboard graph."
+  },
+  "progress": {
+    "objects": "No strict reduction of the inherited comparison class established.",
+    "attainable_values": "No global crossing-number or rank exclusion claimed.",
+    "asymptotics": "No improvement to absolute unit counts."
+  },
+  "obstructions": [
+    "Three positive aggregate sums at determinant one, each with nonzero curvature.",
+    "Single-crossing converses fail. Unrestricted diagram choice permits an added curl."
+  ],
+  "assignments": [
+    "content-review.md checks the Paper IX algebra.",
+    "plan.md tests the plat pair ideal, exact.md tests norm rigidity. Both exploratory.",
+    "profile-review.md independently verifies the D proof and both samples."
+  ],
+  "pending_reviews": [
+    "The plat explorations and growing-target extension have no separate final referee review. They are outside the main claims."
+  ],
+  "remaining_limits": "Local prototype, empirical claims conditional on inherited census and screening. No formal verification.",
+  "next_action": "Test the aggregate sign at determinant one and zero curvature, and seek an inequality for the coupled state sums on a minimum diagram. Preserve the weaker individual-crossing target if the aggregate sign fails.",
+  "stop_reason": "The strategic reassessment is complete. The proposed geometric nonvanishing statement remains unproved."
+}

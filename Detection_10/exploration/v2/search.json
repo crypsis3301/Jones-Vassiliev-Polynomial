@@ -1,0 +1,265 @@
+{
+  "depth": 7,
+  "template": "g D inverse(g) p",
+  "top": [
+    [
+      1,
+      2,
+      3,
+      4,
+      0
+    ],
+    [
+      1,
+      2,
+      3,
+      4,
+      0
+    ],
+    [
+      1,
+      3,
+      0,
+      4,
+      2
+    ],
+    [
+      2,
+      4,
+      3,
+      1,
+      0
+    ],
+    [
+      1,
+      2,
+      3,
+      4,
+      0
+    ]
+  ],
+  "cases": [
+    {
+      "closing_braid": [
+        1,
+        2,
+        -3,
+        -4
+      ],
+      "pairs_examined": 1223,
+      "conjugator": [
+        -4,
+        -3,
+        -1,
+        -2,
+        1
+      ],
+      "letters": 3810,
+      "quotient": "A5",
+      "test": "V differs",
+      "prime": 11,
+      "q": 4,
+      "value": 3
+    },
+    {
+      "closing_braid": [
+        1,
+        -2,
+        3,
+        -4
+      ],
+      "pairs_examined": 5,
+      "conjugator": [
+        -1
+      ],
+      "letters": 3802,
+      "quotient": "A5",
+      "test": "V differs",
+      "prime": 11,
+      "q": 4,
+      "value": 3
+    },
+    {
+      "closing_braid": [
+        1,
+        -2,
+        -3,
+        4
+      ],
+      "pairs_examined": 2754,
+      "conjugator": [
+        -1,
+        3,
+        3,
+        -2,
+        -1
+      ],
+      "letters": 3810,
+      "quotient": "A5",
+      "test": "V differs",
+      "prime": 11,
+      "q": 4,
+      "value": 9
+    },
+    {
+      "closing_braid": [
+        -1,
+        2,
+        3,
+        -4
+      ],
+      "pairs_examined": 292,
+      "conjugator": [
+        -4,
+        -3,
+        -2,
+        1
+      ],
+      "letters": 3808,
+      "quotient": "A5",
+      "test": "V differs",
+      "prime": 11,
+      "q": 4,
+      "value": 5
+    },
+    {
+      "closing_braid": [
+        -1,
+        2,
+        -3,
+        4
+      ],
+      "pairs_examined": 2199,
+      "conjugator": [
+        -1,
+        2,
+        1,
+        1,
+        4
+      ],
+      "letters": 3810,
+      "quotient": "A5",
+      "test": "V differs",
+      "prime": 11,
+      "q": 4,
+      "value": 3
+    },
+    {
+      "closing_braid": [
+        -1,
+        -2,
+        3,
+        4
+      ],
+      "pairs_examined": 2722,
+      "conjugator": [
+        -4,
+        -3,
+        -2,
+        -2,
+        -1,
+        2
+      ],
+      "letters": 3812,
+      "quotient": "A5",
+      "test": "V differs",
+      "prime": 11,
+      "q": 4,
+      "value": 4
+    },
+    {
+      "closing_braid": [
+        1,
+        2,
+        -4,
+        -3
+      ],
+      "pairs_examined": 10740,
+      "conjugator": [
+        -4,
+        -3,
+        -3,
+        -1,
+        -2,
+        3,
+        4
+      ],
+      "letters": 3814,
+      "quotient": "A5",
+      "test": "V differs",
+      "prime": 11,
+      "q": 4,
+      "value": 7
+    },
+    {
+      "closing_braid": [
+        1,
+        -2,
+        -4,
+        3
+      ],
+      "pairs_examined": 5392,
+      "conjugator": [
+        -4,
+        2,
+        1,
+        3,
+        3,
+        4
+      ],
+      "letters": 3812,
+      "quotient": "A5",
+      "test": "V differs",
+      "prime": 19,
+      "q": 4,
+      "value": 6
+    },
+    {
+      "closing_braid": [
+        1,
+        -2,
+        4,
+        -3
+      ],
+      "pairs_examined": 3699,
+      "conjugator": [
+        -3,
+        -4,
+        -4,
+        -1,
+        3,
+        -4
+      ],
+      "letters": 3812,
+      "quotient": "A5",
+      "test": "V differs",
+      "prime": 11,
+      "q": 4,
+      "value": 6
+    },
+    {
+      "closing_braid": [
+        -1,
+        2,
+        -4,
+        3
+      ],
+      "pairs_examined": 3718,
+      "conjugator": [
+        -4,
+        -4,
+        -4,
+        -3,
+        -3,
+        -1
+      ],
+      "letters": 3812,
+      "quotient": "A5",
+      "test": "V differs",
+      "prime": 11,
+      "q": 4,
+      "value": 9
+    }
+  ],
+  "scope": "First color solution per closing braid. Passing a finite test never certifies Jones unity."
+}

@@ -1,0 +1,8 @@
+Braid inputs, W, moments and curvature divisibilities verified.
+m, s, stripped coefficients 1 3 (0, 0, 0, 0, 0)
+m, s, stripped coefficients 2 6 (0, 0, 0, 0, 7168)
+m, s, stripped coefficients 2 4 (0, 0, 0, -1152, -51776)
+m, s, stripped coefficients 3 9 (0, 0, 0, 0, 0)
+m, s, stripped coefficients 3 7 (0, 0, 0, 0, 24192)
+m, s, stripped coefficients 3 5 (0, 0, 0, -4032, -320544)
+Cumulant formula cross-check for m = 0,...,300 passed.

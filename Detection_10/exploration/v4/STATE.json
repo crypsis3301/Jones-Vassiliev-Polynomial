@@ -1,0 +1,23 @@
+{
+  "question": "Does V_K=1 imply K is the unknot for all classical knots?",
+  "status": "open",
+  "baseline": "exploration/v3/library.json",
+  "sibling_revision": "86ed3865ded031693776f7a9decb3c9e98f73b95",
+  "results": [
+    "README.md",
+    "TRANSFER.md",
+    "SYMMETRY.md",
+    "plat/README.md"
+  ],
+  "checked": [
+    "local.py",
+    "lift.py",
+    "plat/check.py",
+    "plat/height.py",
+    "plat/search.cpp",
+    "round-05"
+  ],
+  "limit": "The transfer changes the knot. No proof forces an obstruction for a fixed arbitrary nontrivial knot.",
+  "next": "Decide the projective braid orbit of the explicit integral column. A full word would disprove detection. Failure for this one column is inconclusive.",
+  "review": "Independent internal model reviews. No external peer review or formal proof."
+}

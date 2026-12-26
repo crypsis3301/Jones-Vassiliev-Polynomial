@@ -1,0 +1,494 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=25mm,right=25mm,top=24mm,bottom=24mm,headheight=16pt,headsep=8mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathpazo,microtype,enumitem,booktabs,fancyhdr,titlesec,tikz}
+\usepackage[unicode]{hyperref}
+\definecolor{ink}{HTML}{142E45}
+\definecolor{sea}{HTML}{006A66}
+\definecolor{rust}{HTML}{A24924}
+\definecolor{pale}{HTML}{EAF5F2}
+\hypersetup{pdftitle={The third color on a one-holed torus},pdfsubject={Jones detection XII},colorlinks=true,linkcolor=sea,urlcolor=sea,citecolor=sea}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\itshape\color{ink}The third color on a one-holed torus}
+\fancyhead[R]{\small\color{sea}Jones detection XII}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{.25pt}
+\titleformat{\section}{\Large\bfseries\color{ink}}{\thesection}{.7em}{}
+\titleformat{\subsection}{\large\bfseries\color{sea}}{\thesubsection}{.7em}{}
+\titlespacing*{\section}{0pt}{10pt}{8pt}
+\titlespacing*{\subsection}{0pt}{9pt}{5pt}
+\newtheoremstyle{results}{7pt}{6pt}{\itshape}{}{\bfseries\color{ink}}{.}{.5em}{}
+\theoremstyle{results}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\linespread{1.1}
+\newcommand{\mm}{\mathfrak m}
+\newcommand{\T}{\mathbb T}
+\newcommand{\la}{\mathbb Z[A^{\pm1}]}
+\newcommand{\norm}[1]{\lVert#1\rVert_1}
+\newcommand{\JJ}{\mathcal J}
+\newcommand{\sm}[1]{\langle#1\rangle}
+\newcommand{\lead}[1]{\par\addvspace{6pt}\noindent{\color{sea}\bfseries #1.}\enspace}
+\newcommand{\page}[1]{\clearpage\section{#1}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\FF}{\mathbb F}
+\newcommand{\cont}{\operatorname{cont}}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\rep}[2]{\href{https://github.com/crypsis3301/Jones-Vassiliev-Polynomial/blob/86ed3865ded031693776f7a9decb3c9e98f73b95/#1}{#2}}
+\setlist{leftmargin=1.65em,itemsep=4pt,topsep=5pt,parsep=0pt}
+\setlength{\emergencystretch}{1.5em}
+\setlength{\parskip}{2pt}
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\noindent{\small\bfseries\color{sea}JONES DETECTION XII\qquad \normalfont\small Research draft}\par\vspace{6pt}
+\noindent{\fontsize{21}{24}\selectfont\bfseries\color{ink}The third color on a one-holed torus\par}
+\vspace{8pt}
+\noindent
+Take a disk and attach two untwisted bands at four alternating
+intervals. If the bands lie on opposite sides of the disk and are
+tied separately into knots $L,H$, the boundary $B(L,H)$ satisfies
+\begin{equation}\label{separated}
+ V_{B(L,H)}=1-\frac{d}{d+1}\big(J_3(L)-1\big)\big(J_3(H)-1\big),
+ \qquad d=q+1+q^{-1}.
+\end{equation}
+Here $J_j$ is the zero-framed reduced Jones polynomial in dimension
+$j$, with $J_2=V$ and $J_j(U)=1$ for the unknot $U$. We call $V=1$
+the unit condition. Our question is what replaces~\eqref{separated}
+when the bands may wind around one another.
+
+\lead{Why this question suffices for one step of detection}
+Fix $H$ to be the square knot. Then $J_3(H)\ne1$. For instance the
+coefficient of $h^2$ in $J_3(H;e^h)$ is $-16$ \cite[\S4]{bands}.
+By the topology of the two bands \cite[Lemma 1]{bands}, for
+$L\ne U$ the boundary is nontrivial of genus one with Alexander
+polynomial one. Thus
+\[
+\boxed{\begin{gathered}
+ J_3\text{ detects }U\text{ among all knots}\\
+ \Updownarrow\\
+ V_{B(L,H)}\ne1\text{ for every }L\ne U
+ \quad(H\text{ the fixed square knot}).
+\end{gathered}}
+\]
+The broader assertion that every genus-one knot of Alexander polynomial
+one has $V\ne1$ would suffice. The Alexander condition is automatic
+for genus-one units. Indeed $\Delta_K=1+a(q+q^{-1}-2)$ for some
+integer $a$, and $|1-4a|=|\Delta_K(-1)|=|V_K(-1)|=1$ forces $a=0$.
+
+For ordinary detection one still needs
+the implication $V_K=1\Rightarrow J_3(K)=1$ on arbitrary knots.
+
+\lead{What changes when the bands meet}
+Theorem~\ref{formula} gives an exact formula for every such surface.
+It involves two further scalars. We exhibit a boundary with $V\ne1$
+for which both distinguished band knots are unknots. Even all their
+colors and the Seifert matrix together fail to determine the answer.
+
+We then isolate the part of the formula unchanged by tying local knots
+in the bands. It gives divisibility tests and, under an explicit
+hypothesis, a finite list of possible pairs of third colors for a unit
+boundary. Neither detection statement is established here.
+
+\page{What the torus relation measures}
+Let $F$ be a genus-one Seifert surface of a knot $K$ with
+$\Delta_K=1$. Put $q=u^{-4}$, $\delta=-u^2-u^{-2}$ and
+$d=\delta^2-1$. Write $E$ for the unreduced Kauffman bracket after
+embedding the thickened surface in $S^3$. A trivial circle has
+value $\delta$ and $E(1)=1$.
+
+\lead{Two distinguished curves}
+A Seifert matrix $M$ has determinant zero by the outer coefficients
+of $\det(tM-M^{\mathsf T})=t$. Take a primitive right kernel vector
+and complete it to an oriented basis. The skew part is unimodular,
+so in this basis
+\[
+       M=\begin{pmatrix}0&\epsilon\\0&n\end{pmatrix},
+       \qquad \epsilon=\pm1.
+\]
+Subtract $\epsilon n$ times the first vector from the second.
+The two resulting vectors generate the right and left kernels.
+They are represented by curves $x,y$ crossing once, both with
+zero surface framing. Indeed elementary integral basis changes of
+determinant one are realized by twists on a one-holed torus. Each
+primitive slope specifies a unique unoriented simple curve up to
+isotopy and sign. Write $A=J_3(x)$ and $B=J_3(y)$.
+
+\lead{Resolve a second crossing pair}
+Write $b$ for the boundary and use the stacking convention of
+Bullock and Przytycki \cite[eqs.~(2.1)--(2.2)]{bp}. Resolving
+$xy=uc+u^{-1}z$ gives the diagonal slopes. Resolving their two
+intersections gives
+\[
+             zc=u^2x^2+u^{-2}y^2+\delta+b.
+\]
+The equal smoothings give the parallel pairs. The mixed ones bound
+the two faces on the capped torus, one containing the puncture.
+Since $E(b)=\delta V_K$ and $E(x^2)=1+dA$, and likewise for $y$,
+\[
+       \boxed{E(zc)=\delta V_K+d(u^2A+u^{-2}B).}
+\]
+The left side is a framed two-component link bracket. Its two
+self-framings are $1,-1$ and its absolute linking number is one,
+by the Seifert form on $x+y,x-y$.
+
+The map $E$ is linear. Stacked curves may be linked after embedding.
+For instance the hypothesis $E(b)=\delta$ gives
+\begin{equation}\label{variance}
+             E((b-\delta)^2)=d\big(J_3(K)-1\big)
+\end{equation}
+by the same two-parallel formula. Setting this expression equal
+to zero would require the very implication we are seeking.
+
+\page{The exact formula for arbitrary bands}
+Represent the surface by a disk and two bands along the chosen
+curves. Outside the disk put the two core arcs in a box as in the
+picture. The box $S$ is a pure framed two-string link. It may have
+local maxima, minima and knots. Above the box put a single positive
+exchange of the ribbons.
+
+\begin{center}
+\begin{tikzpicture}[x=.76cm,y=.68cm,line width=1.2pt,draw=ink]
+\draw[sea,very thick] (2,0)--(2,2.2)--(0,3.85)--(0,4.2);
+\draw[rust,very thick] (0,0)--(0,2.2)--(.82,2.876);
+\draw[rust,very thick] (1.18,3.174)--(2,3.85)--(2,4.2);
+\draw[draw=ink,fill=pale] (-.5,.55) rectangle (2.5,1.95);
+\node at (1,1.25) {$S$};
+\draw[ink,dashed,line width=.6pt,rounded corners=4pt] (0,0)--(-1,0)--(-1,4.2)--(3,4.2)--(3,0)--cycle;
+\foreach \x in {0,2}{\foreach \y in {0,4.2}{\fill[ink] (\x,\y) circle (2.3pt);}}
+\node[anchor=west,text width=9.1cm,align=left] at (3.75,2.1) {Each solid line is the core of a ribbon. The dashed rectangle indicates the edge of the disk in the complementary ball. The four ends alternate around it. The boundary knot runs along both edges of each ribbon and the four intervening disk arcs.};
+\end{tikzpicture}
+\end{center}
+
+To see that this works in general, take a ball about the disk and
+short attachment collars. The complementary ball contains the bands
+with the exchange permutation. Insert inverse exchanges to factor off
+the indicated one. With $S$ trivial the reference form has zero
+diagonal and off-diagonal entries zero and $\pm1$, from the exchange
+and the one intersection at the disk. Match this form by ordering the
+kernel basis, using $(y,-x)$ if needed. Changes to the diagonal are
+the individual framing changes. Both mixed entries change by the
+linking number of the two strands of $S$ closed separately, up to
+a common sign. Hence both framings and that linking number vanish.
+
+Let $C$ be the third color of the plat of $S$, joining its two top
+ends and its two bottom ends. Its framing is zero since reversing
+the orientation of one strand negates the mixed writhe, already zero.
+Color both strings by the three-dimensional object $W$. Generically
+\[
+                    W\otimes W=W_1\oplus W_3\oplus W_5,
+              \qquad W=W_3 ,
+\]
+where subscripts are dimensions. Write $T$ for the scalar of this
+tangle on the middle summand.
+
+\begin{theorem}\label{formula}
+With positive fundamental crossing $uI+u^{-1}e$ and $e$ the cup-cap,
+the boundary $K(S)$ satisfies
+\[
+ \boxed{\displaystyle V_{K(S)}
+ =1+\frac{d}{d+1}\big(A+B-1+q^2 C-(1+q^2)T\big).}
+\]
+For the boundary of the stack $S^m$, $m\ge1$, replace $A,B,C,T$
+by their $m$th powers. For separate local knots $C=T=AB$, giving
+\eqref{separated}.
+\end{theorem}
+
+\page{Proof by resolving the two ribbons}
+Let $\mathcal L$ close four fundamental strands by the disk arcs
+and divide by $\delta$. Thus it caps positions $2,3$ at both ends
+and joins the two outer positions straight down. Use $e_i$ for the
+cup-cap at $i,i+1$. Put
+\[
+ R_i=u I+u^{-1} e_i,\quad Z=R_2 R_1 R_3 R_2,\quad
+ l=e_1/\delta,\quad r=e_3/\delta,\qquad P=(I-l)(I-r).
+\]
+Here $Z$ is the exchange. A doubled strand splits into the trivial
+object via $e/\delta$ and $W$ via $I-e/\delta$. A projector slides
+along its ribbon by naturality, including around a bend since the
+projectors are self-dual. The two ends have matching labels, and
+a trivial label erases its strand. The five contributions are
+\[
+\begin{array}{@{}lcc@{}}
+\toprule
+\text{Labels and summand}&\text{Scalar of } S&
+            \text{Weight including }Z\text{ and the disk}\\
+\midrule
+\text{Both trivial}&1&1/\delta^2\\
+\text{One }W\text{, two choices}&A,\ B&d/\delta^2\ \text{each}\\
+W,W\ \text{on }W_1&C&q^2d/\delta^2\\
+W,W\ \text{on }W_3&T&-(1+q^2)d/\delta^2\\
+W,W\ \text{on }W_5&\text{unused}&0\\
+\bottomrule
+\end{array}
+\]
+The scalar on $W_1$ is obtained by bending the two colored strands
+together and dividing by the dimension $d$, giving exactly the plat.
+All the indicated actions are scalar by multiplicity one within
+each pair of labels. This proves the power rule once we check the weights.
+
+\lead{Checking the disk}
+Sliding a trivial object past the other strand gives
+$\mathcal L(Zlr)=1/\delta^2$ and $\mathcal L(Zl)=\mathcal L(Zr)=1$
+by counting loops. The four-strand projector dies against the middle
+cap. On the remaining two summands of $P$ the exchange eigenvalues
+are $u^{-8}=q^2$ and $-u^{-4}=-q$. Indeed the square of an exchange
+acts by the twist on the output divided by the two twists on the
+inputs. The twist on $W_{j+1}$ is $(-1)^ju^{j(j+2)}$ by counting
+curls and crossings on the projector. At $u=1$ the antisymmetric
+summand is $W_3$, fixing the signs.
+
+The projected nested cup $w=(14)(23)-(12)(34)/\delta$ has squared
+norm $d$. Closing its projector $ww^*/d$ by the disk gives
+$(\delta-1/\delta)^2/d=d/\delta^2$. Before the exchange, direct
+loop counting gives $\mathcal L(P)=\delta^2-2+\delta^{-2}=d^2/\delta^2$.
+The remaining weight is therefore $-qd(d-1)/\delta^2$, as displayed.
+Summing the table proves Theorem~\ref{formula}.\hfill$\square$
+
+\page{Two unknotted curves can give a nontrivial boundary}
+Start with four flat ribbon ends on a disk. Read the braid away
+from the disk and finish with two untwisted U-turns joining legs
+$1,2$ and $3,4$. Use the word
+\[
+         [\sigma_1^2,\sigma_2^2]\sigma_2
+              =\sigma_1^2\sigma_2^2\sigma_1^{-2}\sigma_2^{-1},
+              \qquad [x,y]=xyx^{-1}y^{-1}.
+\]
+The two bands connect $1$ to $3$ and $2$ to $4$. The commutator
+of pure braids becomes trivial on deleting either band, since
+the remaining two-strand pure braid group is abelian. Its signed
+pairwise crossing sums vanish. The remaining exchange and the
+disk give precisely the reference Seifert form. Thus both kernel
+curves are zero-framed unknots and $\Delta_K=1$.
+
+\begin{center}
+\begin{tikzpicture}[x=.78cm,y=.47cm,line width=1pt,draw=ink]
+\foreach \i in {1,...,4}{\draw (\i,0)--(\i,1.2);\draw(\i,3)--(\i,3.4);}
+\draw (1,3.4)--(1,5.4) arc(180:0:.5)--(2,5);
+\draw (4,3.4)--(4,5.4) arc(0:180:.5)--(3,5);
+\draw (2,5)--(3,3.4);
+\draw (2,3.4)--(2.39,4.024) (2.61,4.376)--(3,5);
+\draw[fill=pale,draw=sea] (.62,1.2) rectangle (4.38,3);
+\node at (2.5,2.1) {$[\sigma_1^2,\sigma_2^2]$};
+\draw[thick] (.45,0)--(4.55,0);
+\foreach \i in {1,...,4}{\node[below,font=\small] at (\i,0) {$\i$};}
+\node[anchor=west,text width=8.7cm,align=left] at (5.4,2.6)
+{Double each core to compute the boundary. Omitting the commutator gives the separated example with two trivial bands. Retaining it changes neither individual core knot.};
+\end{tikzpicture}
+\end{center}
+With the commutator the normalized bracket is
+\begin{equation}\label{example}
+ V_K=-q^{-2}+q^{-1}+1+q^2-q^3+q^4-q^5-q^8+q^9.
+\end{equation}
+This proves that the boundary is nontrivial and has genus exactly
+one. In particular there is no formula for all such boundaries in
+terms of just the two colored knot sequences and the Seifert matrix.
+
+\lead{Reproducing the calculation}
+Start with matching $(18)(23)(45)(67)$ on eight points at the disk.
+Replace each ribbon letter $\sigma_j^\epsilon$ by fundamental
+indices $2j,2j-1,2j+1,2j$ of that sign. Apply
+$u^\epsilon I+u^{-\epsilon}e_i$ in order, reconnecting previous
+partners and paying $\delta$ for each closed circle. Glue to
+$(14)(23)(58)(67)$ and pay $\delta^{k-1}$ for $k$ final loops.
+No writhe correction remains because the two edges of each ribbon
+are oppositely oriented. As a short nonunit certificate the same
+recurrence at $u=2$ gives $-16423702298639/68719476736$.
+
+\page{The part unchanged by tying local knots}
+For the given embedded surface define
+\[
+  R_F=\frac{(1+q^2)T-q^2 C}{AB}
+      =\frac{A+B-1-(d+1)(V_K-1)/d}{AB}.
+\]
+The second expression shows independence of the presentation,
+using the two distinguished curves. This is a quantity of the
+surface. We make no assertion of independence of the spanning surface.
+
+Tie local knots of third colors $a,b$ into the two strips, preserving
+their zero framings. Then $A,B$ become $X=Aa,Y=Bb$ respectively.
+Each of $C,T$ is multiplied by $ab$ because each new local knot
+acts on a single $W$ by its third color. Thus $R_F$ is unchanged.
+For $R=R_F$ the new boundary $K'$ satisfies
+\[
+      \boxed{\quad V_{K'}=1\quad\Longleftrightarrow\quad
+                                 RXY=X+Y-1.\quad}
+\]
+In particular $R=1$ gives precisely the alternatives $X=1$ or $Y=1$.
+For $R\ne1$ neither is possible, since knot colors equal one at one.
+
+\lead{Divisibility without any separation of the bands}
+Set $D=q^3+q^{-3}-q-q^{-1}=q^{-3}(q^2-1)^2(q^2+1)$.
+Habiro's expansion \cite[\S3.2]{hab} gives $D\mid J_3-1$ on every
+knot and $d\mid V-1$, using the first factor
+$q^j+q^{-j}-q-q^{-1}$ at $j=3,2$ respectively. Thus the numerator
+of the second expression for $R_F$ is integral Laurent. For a unit
+output, reduction of $X+Y-1=ab((1+q^2)T-q^2 C)$ modulo $a,b$ gives
+\[
+                   a\mid Bb-1,\qquad b\mid Aa-1.
+\]
+In particular two local colors with a common nonunit factor are
+impossible. Write $R=P/Q$ in lowest terms with $P(1)=Q(1)=1$.
+As $Q$ divides $AB$, it is coprime to $D$. The equation
+$(Q-P)XY=Q(X-1)(Y-1)$ therefore forces $D^2\mid Q-P$.
+
+\lead{Return to the example}
+For the surface of~\eqref{example}, $A=B=1$ and $R$ is integral
+Laurent. At $q=e^h$, $V_K-1=24h^3+O(h^4)$, so $1-R$ has order
+three. But $D^2$ has order four there. No pair of local knots can
+make this boundary a unit. This conclusion concerns arbitrary local
+insertions into the displayed surface.
+
+\page{An arithmetic test for the two colors}
+There is a finite procedure even when the divisibility test at the
+end of the preceding section is inconclusive.
+
+\begin{theorem}\label{arith}
+Fix $R=R_F\ne1$. If $R$ is Laurent integral, the equation
+\[
+    RXY=X+Y-1,\quad X,Y\in\Z[q^{\pm1}],\quad
+                       X\equiv Y\equiv1\pmod{D}
+\]
+has an effectively computable finite list of solutions. This applies
+in particular when one presentation has two unknotted kernel curves.
+For rational $R$ the solutions can be given by a finite list together
+with finitely many formulas indexed by arithmetic progressions.
+\end{theorem}
+These are formal solutions. The test does not decide which $X,Y$
+are colors of actual knots, or of knots on the same surface.
+
+\begin{proof}[Proof of the finite assertion]
+Retain $R=P/Q$ and require $D^2\mid Q-P$ as above. Factor the equation,
+\[
+               (PX-Q)(PY-Q)=Q(Q-P).
+\]
+Take each signed divisor $F_0$ of the right side up to powers of $q$,
+normalized to lowest exponent zero. This is a finite list in the
+Laurent unique factorization domain. Put $G_0=Q(Q-P)/F_0$. We seek
+the integers $s$ giving the required quotients
+\[
+        X=\frac{q^sF_0+Q}{P},\qquad
+        Y=\frac{q^{-s}G_0+Q}{P}.
+\]
+At a nonzero root $\alpha$ of $P$, $F_0(\alpha)Q(\alpha)\ne0$ and
+$\alpha^s=-Q(\alpha)/F_0(\alpha)$. For $|\alpha|\ne1$ this determines
+at most one $s$. Compare powers of the larger of $|\alpha|,|\alpha|^{-1}$
+to the modulus of the ratio and its reciprocal by exact algebraic
+comparisons. A repeated root also determines $s$ by differentiation,
+\[
+ s=\alpha\big(Q'(\alpha)/Q(\alpha)-F_0'(\alpha)/F_0(\alpha)\big).
+\]
+Check each candidate by substitution.
+
+For $Q=1$, $P(e^h)=1+O(h^4)$, excluding all monomials except one,
+which has already been excluded by $R\ne1$. If all nonzero roots
+were on the unit circle, each would contribute
+$-\alpha/(1-\alpha)^2=1/|1-\alpha|^2>0$ to the second derivative of
+$\log P(e^h)$ at zero. A monomial contributes zero. This contradicts
+the fourth-order agreement, finishing the Laurent case.
+\end{proof}
+
+\page{How to decide the remaining exponents}
+\lead{Completion of Theorem~\ref{arith} for rational $R$}
+Suppose all nonzero roots of $P$ are simple and on the unit circle.
+Discard powers of $q$. If a primitive irreducible factor $f$ has
+absolute leading coefficient $a>1$, choose a root $\alpha$ of $f$.
+Check $s=0$ separately. For $n=|s|>0$ we need $\alpha^n=\beta$,
+where $\beta=-Q(\alpha)/F_0(\alpha)$ or its reciprocal according
+to the sign. Let $g$ be the primitive minimal polynomial of $\beta$,
+computable by linear algebra in $\mathbb Q(\alpha)$. Necessarily
+\[
+            a^n=|\mathrm{lc}(g)|^{\deg f/\deg g}.
+\]
+Indeed the resultant of $f(x)$ and $x^n-y$ in $x$ equals
+$\pm a^n\prod_i(y-\alpha_i^n)$ over all conjugates. It is primitive.
+Modulo any prime it is, up to sign, the determinant of multiplication
+by $f$ modulo the monic $x^n-y$ over the field of rational functions
+in $y$. This determinant is nonzero since $f$ remains nonzero and
+no root of $x^n-y$ is algebraic over the constant field. Thus the
+resultant is a signed power of $g$, proving the necessary equality.
+
+In the remaining case $P$ is monic up to sign. All its roots are
+roots of unity. Indeed the monic polynomials on the $n$th powers of
+the roots have integral and uniformly bounded coefficients. Only
+finitely many occur. By squarefreeness $P\mid q^l-1$ for some $l>0$,
+found by successive trials. Take $l=1$ for a Laurent unit. The two
+divisibility tests by $P$ now depend only on $s$ modulo $l$. Since
+$P$ is coprime to $D$ and $P\equiv Q\bmod D$, the congruences on
+the quotients reduce to $D\mid F_0$ and $D\mid G_0$. This finishes
+the proof.\hfill$\square$
+
+\lead{An explicit check on a proposed second equation}
+Suppose $V_{K(S)}=1$. Set $Z=A+B-1$, so $(1+q^2)T=Z+q^2 C$.
+The power formula in Theorem~\ref{formula} at $m=2$ now gives
+\[
+ \frac{d+1}{d}(V_{K(S^2)}-1)
+  =\frac{q^2}{1+q^2}(Z-C)^2-2(A-1)(B-1).
+\]
+Indeed $A^2+B^2-1-Z^2=-2(A-1)(B-1)$ and completing the square
+gives the other term. For example, if $A=1$, the second boundary is
+a unit precisely when $B=C$. In that event $T=B$ too, and every
+power gives a unit.
+
+\lead{What a proof must still do}
+One must control the mixed term for an embedded surface, even when
+$R=1$. A single unit supplies one equation in Theorem~\ref{formula}.
+Stacking preserves the Seifert matrix. The hypothesis at the first power gives no proof that the
+displayed right side vanishes. The following special case even avoids interaction of the bands.
+
+\page{Where to test the two implications}
+\lead{A single clasp suffices for the first implication}
+In the separated construction put the knot $L$ in the first band.
+Leave the other unknotted, but give it one positive full framing
+twist. Call the resulting boundary $\mathcal W(L)$. A full twist acts by one
+on the trivial summand and by $u^8=q^{-2}$ on $W_3$. The boundary
+keeps its surface framing. Substituting $q^{-2}$ for the second
+scalar in~\eqref{separated} therefore gives the familiar untwisted
+Whitehead double formula \cite{whitehead},
+\[
+     V_{\mathcal W(L)}-1=\frac{(q-1)d}{q(1+q)}(J_3(L)-1).
+\]
+One crossing switch undoes the full turn and gives $B(L,U)=U$.
+For $L=U$ the untwisted first band gives a compression disk.
+For $L\ne U$ the output is nontrivial. Outside the ball containing the
+disk and clasp there are just two zero-framed parallels of the long
+knot $L$. This is a satellite of wrapping at most two. Wrapping zero would put the pattern
+in a ball and make the Jones value independent of $L$, contrary to
+the formula at $U$ and the square knot. Thus the companion torus is
+incompressible inside, and also outside since $L\ne U$. An unknot
+exterior contains no incompressible torus. The displayed surface has genus
+one. Its Seifert matrix still has determinant zero, giving $\Delta=1$.
+
+Consequently exclusion of units on these doubles of nontrivial knots is equivalent to
+detection by $J_3$. Excluding all units of unknotting number one
+would suffice. The quadratic coefficient in $V(e^h)$ vanishes
+on all the doubles by the displayed formula and $J_3(L;e^h)=1+O(h^2)$.
+
+\lead{An exact target for the second implication}
+For any knot, write $Z_j=q^j+q^{-j}$ and use Habiro's expansion
+$J_j=\sum_{k=0}^{j-1} H_k\prod_{i=1}^k(Z_j-Z_i)$ with $H_0=1$.
+The Laurent identity $V=1$ kills $H_1$ identically. Thus
+\[
+              J_3-1=(Z_3-Z_1)(Z_3-Z_2)H_2.
+\]
+The sharper congruence in~\cite[\S2]{ribbon}, applied to $K$ and $U$,
+gives
+\[
+ H_2=q^{-4}(1+q^5)(1+q^3)r,\qquad r\in\Z[q^{\pm4},q^3-q].
+\]
+Indeed $(Z_3-Z_1)(Z_3-Z_2)=q^{-6}(1-q)(1-q^2)(1-q^4)(1-q^5)$.
+Cancel this product in the cited congruence. The missing step is $H_2=0$.
+Equivalently, in~\eqref{variance} on any Seifert surface, one would
+have to deduce $E((b-\delta)^2)=0$ from $E(b)=\delta$.
+
+\begin{thebibliography}{9}\small
+\bibitem{bands}\rep{Detection_9/jones-moment-15/satellite15.pdf}{What the third color detects}, Note 15B, Lemma 1 and Theorems 2--5.
+\bibitem{bp} D. Bullock and J. H. Przytycki,
+\href{https://arxiv.org/pdf/math/9902117}{Multiplicative structure of Kauffman bracket skein module quantizations}, \S2.
+\bibitem{hab} S. Garoufalidis and T. T. Q. L\^e,
+\href{https://arxiv.org/pdf/math/0508100}{Asymptotics of the colored Jones function of a knot}, \S3.2.
+\bibitem{whitehead}\rep{Detection_1/JVP_Whitehead.pdf}{Jones detection by iterated Whitehead doubles}, Section 2.
+\bibitem{ribbon}\rep{Detection_1/JVP_ribbon.pdf}{Ribbon doubles and the third Jones color}, Section 2.
+\end{thebibliography}
+\end{document}

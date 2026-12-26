@@ -1,0 +1,43 @@
+{
+  "round": 34,
+  "baseline": "Jones-Vassiliev-Polynomial 86ed3865ded031693776f7a9decb3c9e98f73b95 and prototype through Note 33",
+  "target": "Ordinary Jones unknot detection through a universal lift to the reduced third color, propagation on cables and detection by the sequence.",
+  "status": "Writhe-five alternative excluded by an external argument. Universal lift and all-color detection remain open here.",
+  "checked": [
+    {
+      "id": "34-A",
+      "files": [
+        "four.md",
+        "check_five.py",
+        "check_five.txt"
+      ],
+      "claim": "For braid index at most four, V=1 iff P=1. In particular V=1 gives Delta=1, H2(1)=0 and span J3 at least 22 on any failed lift there.",
+      "dependency": "Philip Rideout's Note 0009, revision 870ce4601ab85e9f308978d862ab9123301d1ae9 plus the archived writhe theorem. Direct argument checked. No Lean run."
+    },
+    {
+      "id": "34-B",
+      "files": [
+        "README.md"
+      ],
+      "claim": "The lift plus full-sequence detection suffice. The pointwise boundedness test uses connected sums. Andersen's proposed nonvanishing inference is not verified."
+    }
+  ],
+  "conditional": [
+    {
+      "id": "34-C",
+      "files": [
+        "core.md"
+      ],
+      "claim": "Assuming Peng's local and spectral asymptotic results, an isolated irreducible of adjoint h1 at most three unique at its core angle and action on one 1/n filling obstructs equality of all colors. Count consequence and arc criterion.",
+      "dependency": "Hexagon 2612.02653v1. Source proof unaudited."
+    }
+  ],
+  "verification": "Fresh model reviews of the tenth-root obstruction, literature, and conditional surgery argument including borderline threshold. Exact arithmetic and archived JVP_four_braid_check.py passed. No external peer review claimed.",
+  "progress": {
+    "global": "No universal lift proof or verified global detection proof.",
+    "restricted": "Exceptional four-braid HOMFLY and Alexander alternative eliminated using Rideout.",
+    "asymptotics": "No distribution claim."
+  },
+  "next_action": "Seek an exact-unit mechanism for H2=0. On the detection side check whether a singleton peripheral SU(2) lift with controlled cohomology can be forced, and audit the analytic hypotheses before using the conditional implication.",
+  "stop_reason": "Requested first tests and dependency review complete."
+}

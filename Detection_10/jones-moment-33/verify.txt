@@ -1,0 +1,9 @@
+GF(2^5), x^5 +1*x^2 +1 = 0, t=x^2, base-2 encoding
+  W6Q length=195 V=1 (coefficientwise) J3(x^2)=23 (tensor and planar traces)
+  W30P length=1779 V=1 (coefficientwise) J3(x^2)=23 (tensor and planar traces)
+GF(3^3), x^3 -1*x^1 -1 = 0, t=x^2, base-3 encoding
+  W6Q length=195 V=1 (coefficientwise) J3(x^2)=12 (tensor and planar traces)
+  W30P length=1779 V=1 (coefficientwise) J3(x^2)=6 (tensor and planar traces)
+GF(5^3), x^3 +1*x^1 +1 = 0, t=x^2, base-5 encoding
+  W5P length=703 V=1 (coefficientwise) J3(x^2)=28 (tensor and planar traces)
+  W30P length=1779 V=1 (coefficientwise) J3(x^2)=32 (tensor and planar traces)

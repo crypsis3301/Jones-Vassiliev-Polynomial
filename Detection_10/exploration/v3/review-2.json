@@ -1,0 +1,7 @@
+{
+  "library_id": "08356465b6f716ad4a0e45c0b8bf8d9c431535d07ff40e16043418a65c8a3a0d",
+  "submission_id": "40a9971ae6fd8071dd4cff89268135ba419d5a0809b934d39ecbdc353cb08d33",
+  "reviewer": "alexref and interpolref",
+  "verdict": "accept",
+  "evidence": "Internal independent model checks reconstructed the Pauli contraction and signed determinant criterion including N=2 and checked the example matrices. SURGERY.md verifies unit multiplicity directly using Habiro move 9, avoiding a printed sign error in a secondary argument. Direct STU expansion with the skein weight checks degrees 3 through 9. No external peer review."
+}

@@ -1,0 +1,20 @@
+{
+  "round": 35,
+  "baseline": "Jones-Vassiliev-Polynomial 86ed3865ded031693776f7a9decb3c9e98f73b95 and local prototype through round 34",
+  "target": "Unknot detection from V through the lift to color three, cables and full-sequence detection.",
+  "status": "Global sampling and reconstruction theorems proved in draft. The universal lift and detection by all colors are still open here.",
+  "paper": "moving-colors.tex",
+  "summary": "README.md",
+  "test": "check_samples.py",
+  "checked": [
+    "Thm 1 and Cor 2. Each nonzero D_n has cyclotomic orders O(n) for a fixed knot pair. This is sharp. All growing sublinear color samples determine the sequence.",
+    "Thm 4. Recovery from the principal root at each N and floor(N^theta) for any fixed theta in (0,1).",
+    "Thm 5, Prop 7, Cor 8. Finite rational slope classification at prime powers. Alexander denominator bound. Unit classes at good primes.",
+    "Thm 9, Cor 10. Failed third-color lifts have finite leading weight in [2,3c-10]. Decay faster along a subsequence for every unit is equivalent to universal lifting."
+  ],
+  "review": "Independent model reviews of proofs and the integrated text. Correction from arbitrary primitive to principal roots for convergence. No formal verification, external peer review or priority claim.",
+  "hypotheses": "No AJ or WRT asymptotic conjecture in the paper. Geometric branch conditional as in README.md.",
+  "obstacle": "The two explicit factors from an exact unit by themselves permit nonzero leading weight 2. No implication of further decay proved.",
+  "next_test": "Seek a structural constraint on actual knots capable of killing the weight-two term, equivalent to a4=0 for every unit. Require exact V=1. Avoid a fixed finite-type truncation as a detection argument. On the all-color side completely invisible knots remain possible.",
+  "local_only": true
+}

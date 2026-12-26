@@ -1,0 +1,644 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[left=26mm,right=26mm,top=25mm,bottom=25mm,headheight=16pt,headsep=9mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathpazo,microtype,enumitem,booktabs,fancyhdr,titlesec,tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage[unicode]{hyperref}
+\definecolor{ink}{HTML}{142E45}
+\definecolor{sea}{HTML}{006A66}
+\definecolor{rust}{HTML}{A24924}
+\definecolor{pale}{HTML}{EAF5F2}
+\hypersetup{pdftitle={Prime knots passing simultaneous Jones tests},pdfsubject={Knot distribution IX},colorlinks=true,linkcolor=sea,urlcolor=sea,citecolor=sea}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\itshape\color{ink}Prime knots passing simultaneous Jones tests}
+\fancyhead[R]{\small\color{sea}Knot distribution IX}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{.25pt}
+\titleformat{\section}{\Large\bfseries\color{ink}}{\thesection}{.7em}{}
+\titlespacing*{\section}{0pt}{8pt}{9pt}
+\newtheoremstyle{results}{7pt}{6pt}{\itshape}{}{\bfseries\color{ink}}{.}{.5em}{}
+\theoremstyle{results}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\lead}[1]{\par\addvspace{7pt}\noindent{\color{sea}\bfseries #1.}\enspace}
+\newcommand{\page}[1]{\clearpage\section{#1}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\TL}{\mathrm{TL}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\norm}[1]{\lvert #1\rvert}
+\setlist{leftmargin=1.65em,itemsep=4pt,topsep=5pt,parsep=0pt}
+\setlength{\emergencystretch}{1em}
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\noindent{\small\bfseries\color{sea}KNOT DISTRIBUTION IX \qquad \normalfont\small Research draft}\par\vspace{8pt}
+\noindent{\fontsize{21}{25}\selectfont\bfseries\color{ink}Prime knots passing simultaneous Jones tests\par}
+\vspace{9pt}
+\noindent
+Fix any oriented knot $K$ in the oriented three-sphere. Among knots
+$J$ through minimum crossing number $N$, how far up the list of
+root orders must we go to certify the polynomial identity $V_J=V_K$?
+We evaluate at \emph{every} complex root of each order up to the cutoff.
+Use the ordinary Jones polynomial with $V_U=1$ for the unknot $U$.
+
+\begin{theorem}\label{main}
+The least sufficient cutoff grows as $\Theta(\sqrt N)$. The least Taylor
+degree at $1$ sufficient by itself grows as $\Theta(N)$. Both lower bounds
+hold simultaneously, even when the competing knots $J$ must be prime.
+\end{theorem}
+
+\noindent
+The main result is uniform in the target. Put
+$C(K)=\sum_H c(H)$ over nontrivial prime factors with multiplicities,
+so $C(U)=0$. Let $\pi_J$ be the knot group. A pattern $Q$ is any
+oriented knot in the solid torus, including the core, and $Q(J)$ uses
+the preferred framing.
+\begin{theorem}[Uniform prime approximation]\label{joint}
+For every $0<\eta<1$ there are $b>0$ and $R_0$ with the following
+property. For every oriented knot $K$ and every integer $R\ge R_0$
+there are at least $e^{bR}$ oriented prime knots $J$ satisfying
+\[
+   (1-\eta)R\le \mathrm{span}_t V_J\le c(J)\le C(K)+R .
+\]
+Their Jones polynomials are pairwise distinct and different from
+both $V_K$ and $1$. Every one of these knots passes all the following
+tests simultaneously.
+\begin{enumerate}
+\item For every $Q$, the knots $Q(J)$ and $Q(K)$ agree on all finite
+type invariants through degree $bR$. Their Jones polynomials agree
+in every field at each nonzero parameter of order at most $b\sqrt R$.
+\item For every $Q$, $V_{Q(J)}$ and $V_{Q(K)}$ agree at every unit of
+every finite commutative ring with identity of size at most
+$b\sqrt{R\log R}$.
+\item The ordinary difference $V_J-V_K$ vanishes through degree
+$bR$ at both $1$ and $-1$.
+\item For every finite group $G$ with $\exp(G/Z(G))\le b\sqrt R$
+and every $Q$, the groups $\pi_{Q(J)}$ and $\pi_{Q(K)}$ have the
+same number of homomorphisms into $G$.
+\end{enumerate}
+\end{theorem}
+
+\noindent
+Here span means largest minus smallest exponent. For prime targets,
+$R$ is simply the extra crossing allowance.
+In general $C(K)\le152c(K)$ by \cite[Theorem 1.1]{lack}.
+For the unknot we obtain exponentially many false positives even
+in $[(1-\eta)N,N]$. Whether $V_J=1$ identically forces $J=U$
+remains open.
+
+\lead{The idea}
+Arrange three-string tangles in a cycle. Removing the twists in any
+one block exposes a cup that travels around the entire cycle, recovering
+$K$. The difference $V_J-V_K$ contains a product with one factor per block. Each further order costs one more block.
+
+\page{One erasure recovers the target}\label{blocks}
+Read diagrams from bottom to top. Make a block $T_n$ by adding a cup
+on the left of three inputs. On the resulting five positions use
+$n$ negative full twists on $2,3,4$, then cap off $4,5$. The twist
+is $(\sigma_2\sigma_3)^{-3n}$ in the convention
+$\sigma_i=A I+A^{-1}e_i$ for the bracket. The three outputs are the
+remaining positions in order. Allow $n=0$.
+\begin{center}
+\begin{tikzpicture}[x=.86cm,y=.78cm,line width=1.05pt,draw=ink,>=Stealth]
+\foreach \dx in {0,8}{
+\begin{scope}[shift={(\dx,0)}]
+\draw (0,4.6)--(0,1.05) arc(180:360:.5)--(1,4.6);
+\draw (2,0)--(2,4.6);
+\draw (3,0)--(3,3.55) arc(180:0:.5)--(4,0);
+\foreach \x in {2,4} \draw[->,sea] (\x,.02)--(\x,.48);
+\draw[->,sea] (3,.5)--(3,.05);
+\foreach \x in {0,2} \draw[->,sea] (\x,4.1)--(\x,4.57);
+\draw[->,sea] (1,4.58)--(1,4.12);
+\foreach \x in {1,2,3} \node[above,font=\scriptsize] at (\x-1,4.6){\x};
+\end{scope}}
+\draw[fill=pale,rounded corners=2pt] (.55,1.64) rectangle (3.45,3.03);
+\node[font=\small] at (2,2.34) {$-n$ twists};
+\node[below,sea,font=\small] at (2,-.04) {$T_n$};
+\draw[rust] (10,0) arc(180:360:.5);
+\node[below,sea,font=\small] at (10,-.62) {$T_0$ with an input cup};
+\draw[->,thin,sea] (5,2.35)--(6.9,2.35) node[midway,above,font=\small]{erase};
+\end{tikzpicture}
+\end{center}
+\noindent
+The three directions at each seam are up, down, up. The twist sees
+down, up, down. Its writhe is $2n$ since in a full negative twist the
+two oppositely oriented pairs each contribute $+2$ and the remaining
+pair contributes $-2$.
+
+Take a cyclic stack of $k\ge2$ such blocks with $n_i>0$. At one seam
+insert a two-string tangle $S$ on positions $1,2$, leaving $3$ alone.
+It consists of two arcs running through in order and no circles. Require
+that joining the pair at each end gives the oriented knot $K$.
+The tangle is constructed in Section~\ref{prime}.
+Each block joins bottom $2,3$, joins top $1,2$, and connects bottom
+$1$ to top $3$. Following these pairings round the stack gives one
+component, denoted by $J$.
+
+\begin{lemma}\label{erase}
+Replacing any nonempty set of the $T_{n_i}$ by $T_0$ gives $K$.
+\end{lemma}
+\begin{proof}
+Feed the cup shown on the right into any $T_n$. It joins the last
+two of the three twisted strands. A full twist on a ribbon bundle
+consists of the braid twist and one curl on each ribbon. Slide the
+bundle twist past the cup by isotopy. Only a twist on one ribbon
+remains. Forgetting framing therefore removes all twists. The diagram
+on the right now gives an output cup on $1,2$ and a straight strand
+at $3$ by straightening the detour on the right.
+
+Start just above an erased block. Its output cup passes through all
+remaining blocks. Passing through $S$ leaves a single arc in a ball
+disjoint from the idle strand. Closing the arc along the boundary gives
+$K$, so it is the cup with a local copy of the oriented long knot $K$
+tied on it. Keep this small ball while passing the cup onward. At the
+erased block the cup and free strand close into one circle, with just
+that local knot.
+\end{proof}
+
+
+\page{The Jones polynomial of the cycle}\label{cycle}
+Work over the rational function field in $A$. Use loop value
+$d=-A^2-A^{-2}$, $t=A^{-4}$, $u=d^2-2=t+t^{-1}$ and $h=d^2-1$.
+The writhe correction is $(-A^3)^{-\mathrm{wr}}$ and an unknot has
+value one. For a two-string tangle $S$, write its corrected bracket
+as $a_S I+b_S e$ with $e$ the cup-cap. Its cap closure gives
+$a_S+d b_S=V_K$. The through coefficient $a_S$ is nonzero.
+At $A=1$ the crossing becomes $I+e$, the same for either sign.
+Switching crossings reduces a tangle with through matching to the
+straight tangle by a descending drawing, and changes writhe by an
+even number. Thus $a_S(1)=1$.
+
+\begin{lemma}\label{formula}
+For the knot of Section~\ref{blocks}, put
+$p_n=(t^{3n}-1)/h=t(t-1)\sum_{j=0}^{n-1}t^{3j}$. Then
+\[
+\boxed{\displaystyle
+ V_J-V_K=a_S\left((-u)^k+u\right)\prod_{i=1}^k p_{n_i}.}
+\]
+In particular the first Taylor difference at one is in degree exactly
+$k$. At $-1$ the order equals the number of even $n_i$.
+\end{lemma}
+\begin{proof}
+In $\TL_3$ use the two states $v_1,v_2$ with cups at $12,23$
+and one free end. The matrices on this space are
+\[
+ e_1=\begin{pmatrix}d&1\\0&0\end{pmatrix},\qquad
+ e_2=\begin{pmatrix}0&0\\1&d\end{pmatrix}.
+\]
+The remaining representation is the scalar coefficient of the
+three-through diagram. The normalized closure is the two-state
+trace plus $u$ times this scalar, as one checks on
+$I,e_1,e_2,e_1e_2,e_2e_1$. The four turnback diagrams span the
+matrix block since the pairing with diagonal $d$ and off-diagonal
+$1$ is nonsingular.
+
+On the two states, $\sigma_1\sigma_2$ has trace $-A^{-2}$ and
+determinant $A^{-4}$, so its cube is $A^{-6}I$. The cube acts by
+$A^6$ on the through quotient. After the writhe correction the
+negative twists inside $T_n$ therefore give $I+(t^{3n}-1)f_3$, where
+\[
+ f_3=I-\frac d h(e_1+e_2)+\frac1h(e_1e_2+e_2e_1)
+\]
+projects onto that quotient. Adding the left cup and right cap
+takes the five diagrams in the order listed above to
+$e_1e_2,e_2,e_1,e_2e_1,I$. Thus the image of $f_3$ has through
+coefficient $1/h$, kills $v_1$ and acts by $-u/h$ modulo $v_1$.
+The block $T_n$ has scalar $p_n$ and triangular matrix with
+diagonal $1,-u p_n$. Inserting $S$ gives scalar $a_S$ and diagonal
+$V_K,a_S$. Taking the trace gives the formula.
+
+The coefficient $a_S$ is Laurent in $A$. The identity puts it in
+$\mathbb C(t)$, hence in $\mathbb Z[t^{\pm1}]$ by grouping powers of $A$ modulo four.
+At $1$, $p_n$ has derivative $n$ and $(-2)^k+2\ne0$. At $-1$
+the parenthesis is $2^k-2$, $p_n(-1)=2$ for odd $n$, and
+$p_n$ has a simple zero for even $n$. Here $d=0$, so
+$a_S(-1)=V_K(-1)$ is odd.
+\end{proof}
+
+\page{Keeping the output prime}\label{prime}
+Remove $S$, leaving the third strand joined. The outside ball $W$
+has two arcs and no circles since filling by $I$ gives a knot.
+Filling by $e$ gives the unlink of two components. The cup passes
+round the stack by Lemma~\ref{erase}, leaving the cup and free strand
+closed separately. Thus $W$ has no local knots.
+
+If $W$ were rational its double branched cover would be a solid
+torus. The $e$-filling gives $S^1\times S^2$, so its slope must be
+the meridian. The $I$-slope is at distance one from it in the double
+cover of the four-punctured sphere. That filling gives $S^3$, implying
+the unknot by \cite[Theorem 4.8]{smith}, contrary to Lemma~\ref{formula}.
+Without local knots a disk separating the strands would exhibit a
+rational tangle. Hence $W$ is prime, with irreducible double cover and
+incompressible boundary by \cite[Lemma 1.2]{bleiler}.
+
+\lead{Opening the target}
+In a minimum diagram of each prime factor $H$, some crossing has
+noncommuting over- and under-meridians. Otherwise the Wirtinger
+relations identify every incoming under-generator with the outgoing
+one and the knot group is cyclic. Either under-meridian works at
+this crossing by conjugation. Cut out two short arcs on adjacent
+legs using a crossing-free disk in their common sector.
+These caps have the two chosen meridians up to simultaneous
+conjugation, using a common path from above and then short paths
+above the sector.
+
+Choose a sector between an incoming and an outgoing leg. Read the
+complementary disk boundary counterclockwise starting with the first
+end of a cap. Since arrows on the two legs run in opposite radial
+directions, the ends alternate in and out of the disk. The opposite
+sector reverses all arrows under a half turn. Thus we can read
+in, out, in, out and map these ends to bottom left, bottom right,
+top right, top left. Connectedness forces each arc to join different
+caps, so the matching is through in order. This costs $c(H)$ crossings.
+
+A local knot would carry the whole prime summand, leaving a trivial
+arc outside its ball. Both cap meridians would lie in that cyclic
+arc group, a contradiction. Stack the opened tangles as in
+\cite[Sections 12--14]{approx}. Capping gives the oriented sum
+since each joining disk completes to a two-point sphere.
+
+\lead{The inside ball}
+Append three fixed prime slots and further slots, all with unknot
+caps and through matching. Section~\ref{words} supplies the
+fixed slots. Unknot caps preclude local knots. The joining disks
+lift to annuli with cap slope on both sides. Gluing boundary collars
+along these annuli gives a circle times a disk with one hole per
+slot by joining annular bases along intervals. Rational slots fill
+transversely to the fibers since knot caps have covers with finite
+first homology. The fibration extends, possibly with exceptional
+fibers. At least three holes remain, giving an irreducible Seifert
+manifold with incompressible boundary. Gluing the prime slot covers
+and then the cover of $W$ preserves irreducibility. A nontrivial
+connected sum would lift to a nontrivial sum by the Smith conjecture.
+Thus $J$ is prime.
+
+\page{A binary choice visible in one coefficient}\label{words}
+We construct $2^m$ tangles with unknot caps, through matching,
+at most $15m$ crossings, and distinct through coefficients. Let
+$D=(\sigma_1\sigma_2)^3$ on four strands and $Y=\sigma_3D\sigma_3^{-1}$.
+Starting with the straight pair, replace a two-string tangle $B$ by
+one of the two partial closures
+\[
+ F_i(B)=\text{join positions $2,3$ at each end of }
+ Y\,(1\otimes B\otimes1)\,D^i\sigma_3,\qquad i=0,1.
+\]
+Products act from the right. The remaining endpoints are $1,4$.
+The permutation of the four strands only interchanges $3,4$.
+Following the joins gives the through matching with no circles.
+
+\lead{Why the cap survives}
+Add the two outer caps, so each end now has nested caps.
+On a four-punctured sphere the full twist enclosing three points
+is a twist enclosing just one point on the other side. This is
+trivial for unframed punctures. Hence $Y$ can be absorbed into the
+upper cap ball, and $\sigma_3^{-1}D^i\sigma_3$ into the lower one,
+after writing $D^i\sigma_3=\sigma_3(\sigma_3^{-1}D^i\sigma_3)$.
+Indeed a boundary isotopy fixing the punctures extends over a collar
+of the cap ball with the four ends carried along. There remain the
+caps of $B$ with a single removable curl. This proves the assertion
+inductively, exactly as an unframed knot statement.
+
+\lead{Why the coefficient remembers the choice}
+Put $x=t^{-1}$, $z=A^{-2}$ and write $a=a_B$. For any through $B$ with unknot cap the new coefficients are
+\[
+ a_{F_i(B)}=1-m_0+m_i a,\qquad
+ m_0=(1-x)(1+x^2),\qquad m_1=m_0(1-x+x^3).
+\]
+Here are details of the contraction. On four ends with two continuing
+strands take the three one-cup states $b_j$ in column order, the cup
+at $j,j+1$. Their pairing $G$ has diagonal $d$, adjacent entries one
+and corners zero. A pairing with no continuing strands contributes
+zero to the desired coefficient. Thus $e_j=b_j b_j^t G$. Write
+\[
+\begin{gathered}
+ l=b_2^t G,\qquad g=I+z e_3,\qquad
+ p=b_3+(b_1-d b_2)/h,\\
+ \kappa=d u/h,\qquad P=pp^tG/\kappa,\qquad R=gPg^{-1}.
+\end{gathered}
+\]
+Since $Gp=(0,0,\kappa)^t$, the cup matrices for the first triple
+give $D$ eigenvalues $A^{-6}$ on $b_1,b_2$ and $A^6$ on $p$.
+The directions in the four strands are up, up, down, down.
+Both $D$ and $Y$ have writhe $-2$, while the final $\sigma_3$ on
+the right has writhe one. Their corrected matrices are
+$I+\ell P,I+\ell R,-z g$, respectively, with $\ell=x^3-1$.
+Since $B$ caps to the unknot, its matrix is $aI+(1-a)b_2l/d$.
+Consequently
+\[
+ a_{F_i(B)}=-z\,l(I+\ell R)\left(aI+(1-a)b_2l/d\right)
+                    (I+i\ell P)g b_2.
+\]
+Using $lP=0$, $Pgb_2=zp$, $Rgb_2=0$, $lRb_2=\kappa$ and
+$lRp=z\kappa(1+\kappa/z)$ gives constant term $1+\ell\kappa/d$
+in $a$ and slope $-\ell\kappa/d-i\ell^2 z^3\kappa(1+\kappa/z)$.
+This gives the two formulas above.
+
+\page{Reading the choices and comparing satellites}\label{read}
+At $t=3/2$ the two slopes are $13/27$ and $221/729$.
+The affine maps preserve the interval
+\[
+ \left[\frac{1-m_0}{1-m_1},\,1\right].
+\]
+One fixes the right endpoint, the other the left. Their image
+intervals are disjoint since the slopes sum to less than one.
+The value determines the outermost choice and then the previous value
+by inversion. Thus all $2^m$ words of length $m$ give different values.
+The construction uses $8+6i+1$ crossings per letter.
+
+For the three fixed prime tangles in Section~\ref{prime}, take
+$F_1(I)$. Its through coefficient $1-m_0+m_1$ is nonconstant
+with derivative zero at $1$, so it is not a signed monomial.
+A rational tangle with unknot cap closure has meridian at distance
+one from the cap slope. A half twist at a cap lifts to a Dehn twist about the cap slope.
+Its powers on the straight pair give all distance-one slopes, hence
+all such tangles by rational tangle classification \cite{rational}. Their through coefficients are signed monomials.
+Together with the unknot cap, this proves the required primeness of
+the tangle. Under stacking, through coefficients multiply. The fixed
+slots have nonzero coefficients, so Lemma~\ref{formula} separates all
+$2^m$ outputs.
+
+\lead{Preferred framings}
+For any pattern $Q$ cut it at a transverse meridian disk. Let its
+geometric width be $r$ and its winding number $w$. Width zero gives a
+constant satellite. Otherwise insert the cut pattern in a fixed interval
+and use $r$ parallel copies elsewhere. Put $-2n_i$ correcting curls on
+one strand in box $i$ and correct the fixed part once outside the boxes.
+On erasure remove the correcting curls in that box as well. Every
+diagram now has preferred framing. The signed contribution of each
+original crossing on the parallels is its sign times $w^2$, including
+the crossings of the curls. All cabled variable boxes have writhe zero.
+
+\lead{Finite type invariants}
+By Lemma~\ref{erase}, every nonempty set of erasures gives $Q(K)$.
+Expand the alternating sum of an invariant over these erasures.
+It equals the value on $Q(J)$ minus that on $Q(K)$. Each of the $k$
+boxes contributes the difference between its parallel braid and the
+identity. The internal curls on single strands can be removed for
+unframed invariants. The other factors are pure braids and hence
+can be reduced to the identity by crossing switches and braid
+relations, since imposing $\sigma_i^2=1$ gives the symmetric group.
+By telescoping, the alternating sum is a sum of $k$-fold crossing
+differences, one switch per box. Every resolution is a knot.
+Thus all finite type invariants of degree less than $k$ agree,
+including invariants with values in an arbitrary abelian group.
+
+\lead{Finite groups}
+A braid crossing acts on meridian labels by
+$(a,b)\mapsto(aba^{-1},a)$ or its inverse using consistent disk
+orientations. A full twist acts by simultaneous conjugation by the
+product or its inverse. If $n_i$ is divisible by the exponent of
+$G/Z(G)$, the cabled twist acts trivially. Indeed it is the full twist
+on $3r$ strands with the three internal full twists removed, to the
+same power. The correcting curls also give internal twists of exponent
+a multiple of $n_i$. Thus deleting the box gives a bijection on
+Wirtinger assignments, including after $Q$. It preserves the generated
+subgroup since the internal labels are words in the inputs.
+
+
+\page{Root orders and finite rings}\label{tests}
+\lead{Any satellite at a root of unity}
+Suppose the list includes $n_i=4j$ for every $1\le j\le L$.
+Fix a complex root $\zeta$ of exact order $3\le j\le L$ and choose
+$A^{-4}=\zeta$. We give the projector argument of
+\cite[Sections 9--11]{approx} to keep the result uniform in the width.
+In the bracket category discard morphisms evaluating to zero in
+every closed pairing. This is a tensor ideal, since any surrounding
+diagram can be included in the pairing. Here $d\ne0$, so this
+preserves normalized evaluations.
+
+Put $d_0=1,d_1=d,d_{s+1}=d d_s-d_{s-1}$. The formula
+\[
+ d_s=(-1)^s(A^{2s+2}-A^{-2s-2})/(A^2-A^{-2})
+\]
+gives the first zero at $s=j-1$. The Jones--Wenzl projectors through
+$P_{j-1}$ exist. Starting with identities in widths zero and one,
+put $H=P_s\otimes I$ and
+$P_{s+1}=H-(d_{s-1}/d_s)He_sH$.
+Inductively they kill all turnbacks and closing the last strand of
+$P_s$ gives $(d_s/d_{s-1})P_{s-1}$. Indeed the cup and cap in
+$He_sH$ factor it through $P_{s-1}$ by absorption of the smaller
+projector. In reverse order the maps give this last-strand closure.
+The subtracted term therefore projects onto a copy of $P_{s-1}$,
+removing the last turnback. Closing the new strand gives
+$(d-d_{s-1}/d_s)P_s$, proving the induction. The projector
+$P_{j-1}$ disappears since its trace is zero and all other basis
+pairings have turnbacks. Tensoring one strand at a time thus
+splits every width into copies of the remaining projectors.
+
+The ribbon twist is natural and acts on $P_s$ by
+$(-A^3)^s A^{s(s-1)}$, by killing turnbacks in each crossing.
+As $A^{4j}=1$, its $4j$th power is the identity in this quotient.
+For the three parallel bundles the crossing twist is the ribbon
+twist of their union times the three inverse internal ribbon twists.
+All commute. The correcting curls on a bundle give ribbon twists
+as well. Hence box $i$ with $n_i=4j$ can be erased. The writhe
+check on page~\pageref{read} proves $V_{Q(J)}(\zeta)=V_{Q(K)}(\zeta)$.
+
+At $1$ every knot gives one. At $-1$ Lemma~\ref{formula} gives equal
+determinants for $J,K$. The satellite Alexander formula
+$\Delta_{Q(J)}(t)\doteq\Delta_{Q(U)}(t)\Delta_J(t^w)$ \cite{sat}
+gives the same for the satellites. This determines the sign because
+$V(-1)\equiv1\bmod 4$ by $V(1)=1$ and $V'(1)=0$.
+For every $j\le L$, monic division after clearing monomials now gives
+\[
+       t^j-1\ \mid\ V_{Q(J)}-V_{Q(K)}\qquad\text{over }\Z[t^{\pm1}].
+\]
+This proves agreement over any field at elements of order at most $L$.
+
+\lead{Many small rings at once}
+A block $4E$ suffices to ensure
+$t^E-1\mid V_{Q(J)}-V_{Q(K)}$. Indeed the erasure works at every
+order dividing $E$ since the twist power is a multiple of $4j$ for
+each such order $j$. Keep an even block for the determinant test.
+
+A finite local ring with residue field of size $q$ has size $q^s$
+for some $s\ge1$, by filtering by powers of its maximal ideal.
+The powers eventually vanish by Nakayama's lemma and the successive
+quotients are vector spaces over the residue field.
+Its unit group therefore has size $E=(q-1)q^{s-1}$. The corresponding
+block gives agreement on all units by Lagrange's theorem.
+Every finite commutative ring with identity is a product of finite
+local rings. It suffices to cover all $q^s\le F$, with $q$ any
+prime power. This uses divisibility over the integers before
+specializing, so nilpotents cause no loss.
+
+\page{A uniform crossing budget}\label{cost}
+\lead{The budget}
+For an integer $m$ tending to infinity, use a variable tangle with
+$m$ letters. Set $L=\lfloor\sqrt m\rfloor$ and
+$F=\lfloor\sqrt{m\log m}\rfloor$. Take the following blocks.
+\[
+\begin{array}{@{}ll@{}}
+ m\text{ copies of }2 & \text{Taylor orders and finite type invariants}\\
+ 4j,\quad 1\le j\le L
+                    & \text{satellites and finite groups}\\
+ 4(q-1)q^{s-1},\quad q^s\le F
+                    & \text{finite rings, all prime powers }q,\ s\ge1.
+\end{array}
+\]
+The sum of the last row's indices is $O(F^2/\log F)$.
+Indeed for each $q$ the sum over $s$ telescopes to
+$4(q^{\lfloor\log F/\log q\rfloor}-1)<4F$. There are
+$O(F/\log F)$ prime powers by the Chebyshev bound for primes and
+$O(\sqrt F\log F)$ higher powers. Thus $\sum_i n_i=O(m)$.
+Beyond opening the target, the cost so far is at most
+$6\sum_i n_i+15m+45$. Reserve another $24m$ crossings for optional
+tests on page~\pageref{thresholds}. Put $m=\lfloor R/B\rfloor$
+for a sufficiently large constant $B=B(\eta)$ so that the sum of
+these costs is at most $\eta R/2$.
+
+\lead{Using the spare crossings}
+Put $n=\lfloor ((1-\eta/2)R-9)/2\rfloor$ and add a fixed slot
+$F_0(\sigma_1^{2n})$ to $S$, with the inner two-braid on oppositely
+directed strands. Its cap closure is the unknot, so the proof of
+Section~\ref{prime} is unchanged. The cost is $2n+9$, keeping the
+total at most $C(K)+R$. The inner braid has writhe $-2n$ and
+corrected through coefficient $A^{8n}=x^{2n}$. Section~\ref{words}
+gives the slot coefficient
+\[
+                W_n=1-m_0+m_0 x^{2n}.
+\]
+It has span $2n+2$ for $n\ge1$, since the lowest and highest powers
+are $1$ and $2n+3$. By Lemma~\ref{formula} every pair of distinct
+outputs has nonzero Jones difference divisible by $W_n$ in the
+Laurent ring. The other slots are common except the binary one.
+Each slot coefficient is integral Laurent by the same calculation
+as in Lemma~\ref{formula}, applied to that slot alone. Thus every
+pair difference has span at least $2n+2$.
+
+\lead{Minimum crossing number}
+For a diagram with $c$ crossings let $s_A,s_B$ be the circle counts
+in the two extreme states. We have $s_A+s_B\le c+2$ since capping
+the connected cobordism with one saddle per crossing gives a closed
+surface of Euler characteristic $s_A+s_B-c$. Switching a smoothing
+changes the circle count by one. Thus the bracket exponents lie in
+$[-c-2s_B+2,c+2s_A-2]$. The Jones span is at most $c$ and each
+exponent has absolute value at most $3c/2$ after correcting writhe.
+
+Discard outputs of span less than $s=2n+2$. Their least exponents
+are pairwise distinct, since otherwise their difference would have
+span below $s$. Write $V_J=V_K+P a_w(t^{-1})$ with $P$ the common
+nonzero factor in Lemma~\ref{formula} including the fixed slots.
+By Section~\ref{words}, the coefficient $a_w(x)$ for a binary word
+of length $m$ is a polynomial in $x$ of degree at most $6m$.
+Subtract the discarded polynomial with largest least exponent from
+each other discarded one, if any. Each other least exponent survives
+and is therefore between $\min\deg_t P-6m$ and $\min\deg_t P$.
+At most $6m+2$ outputs are lost, including any with polynomial one.
+
+At least $2^{m-1}$ survive for large $R$, all with span at least
+$s\ge(1-\eta)R$. Choose $b>0$ with $bR<m-1$, $e^{bR}\le2^{m-1}$,
+$b\sqrt R\le L$ and $b\sqrt{R\log R}\le F$ for large $R$.
+This proves Theorem~\ref{joint} uniformly in $K$.
+
+\page{Two thresholds and an adaptive test}\label{thresholds}
+\lead{Lower bounds}
+For fixed $K$ take $R=N-C(K)$. Then $R/N\to1$, and all competitors
+from Theorem~\ref{joint} have $c(J)\le N$. Taking $Q$ to be the core
+gives both lower bounds in Theorem~\ref{main} with the same
+competitors. More generally $R\ge\epsilon N$ suffices for any fixed
+$\epsilon>0$, so both bounds are uniform over $C(K)\le(1-\epsilon)N$.
+
+\lead{Upper bounds}
+For $N\ge c(K)$ Taylor agreement through $3N$ forces equality by
+the exponent estimate on page~\pageref{cost}. Agreement through root order $L$ supplies
+$\sum_{j\le L}\varphi(j)$ distinct zeros of the difference. This sum
+is at least $\tfrac12(2-\pi^2/6)L^2$ by counting coprime ordered
+pairs in the $L$ by $L$ square. The number with a common divisor
+exceeding one is at most $\sum_{a=2}^L\lfloor L/a\rfloor^2$.
+Taking $L=\lceil5\sqrt N\rceil$ suffices. This proves
+Theorem~\ref{main}. The sharper Taylor upper bound in
+\cite[Theorem 6]{jets} is consistent with the linear scale here.
+
+\lead{Choosing orders adaptively}
+In addition to the tests above, prescribe any finite set of orders
+$D$ with $\sum_{j\in D}j\le m$. Append one block $4j$ per order.
+This adds at most $24m$ crossings and gives all the same satellite
+evaluations at those orders. Use the reserved budget and decrease $b$ once,
+uniformly in $D$. For a deterministic procedure using only the tests
+of Theorem~\ref{joint} and further root evaluations, follow its answers
+on $K$. If the distinct additional orders on that path sum to at most
+$bR$, the same transcript occurs for exponentially many $J$ with
+$V_J\ne V_K$. Conversely testing all orders through $\lceil5\sqrt N\rceil$
+costs $O(N)$ in this measure for $N=C(K)+R$. This concerns information supplied by
+the tests alone. It counts the sum of the orders, with no charge for
+repeating an order on another satellite.
+
+\lead{A single order versus a list}
+One could instead choose a single prime $p>3N+1$. Agreement at one
+primitive $p$th root already forces equality because the difference,
+after clearing monomials, has integer coefficients and degree at most
+$3N$. The cyclotomic polynomial has degree $p-1$. This is consistent
+with the adaptive lower bound. It is the size of the order that
+costs, even when there is just one evaluation.
+
+\lead{Comparison}
+For $K=U$, \cite[Theorem 13]{arithmetic} already gave both ordinary
+scales together, with stronger constants, Alexander polynomial one
+and large powers of two in the difference. Note 11 \cite{approx}
+gave simultaneous satellite tests through orders of size $N^{1/3}$
+and finite type degrees of size $N^{\log_2((1+\sqrt5)/2)}$, with
+a stronger crossing interval of constant width for fixed targets. Here the optimal
+ordinary scales hold together with the satellite, finite type,
+ring and group tests, for growing targets and exponentially many
+distinct Jones polynomials of prime knots. We make no assertion at a
+prescribed exact crossing number.
+
+\page{What the tests can miss}\label{end}
+For $K=U$, the examples have determinant one, zero curvature
+(the second derivative of $\log|V_J(-e^{i\theta})|$ at zero)
+and nonconstant Jones polynomial. They also have only cyclic images
+in all the groups of Theorem~\ref{joint}, since the assignments on
+the unknot are generated by a meridian and the erasure preserves
+the image. There is a consequence for the crossing test in
+\cite{cuts} that holds in \emph{every} diagram of each example.
+
+\begin{corollary}
+For some $b>0$ and every sufficiently large $N$, exponentially many
+distinct prime types through $N$ have determinant one and zero
+curvature, yet no crossing exterior in any diagram has both bracket
+coordinates vanishing at a parameter $A$ with $t=A^{-4}$ in a field
+of size at most $b\sqrt{N\log N}$. One may take $A$ in an extension
+of the field containing $t$.
+\end{corollary}
+\begin{proof}
+Take the examples for $K=U$. The ordinary Jones polynomial evaluates
+to one. If both coordinates vanished, gluing back the crossing would
+give zero by linearity, even after multiplying by the writhe correction.
+The same reasoning works on every ball cut with any positive even
+number of endpoints. In gluing basis matchings there is always at
+least one circle, so the reduced evaluation never requires dividing
+by a vanishing loop value.
+\end{proof}
+
+\lead{The remaining question}
+For $K=U$ the product in Lemma~\ref{formula} is nonzero in the Laurent ring.
+Thus these examples cannot give a counterexample to unknot detection.
+The crossing question would suffice for detection if every nontrivial
+prime of determinant one and zero curvature admitted even one diagram
+with a common nonzero finite-field root of the two coordinates at
+some crossing. Every prime factor of a knot with $V=1$ again has
+$V=1$ by multiplicativity, $V(1)=1$ and $V'(1)=0$.
+The corollary quantifies how large a field this strategy could require.
+It gives no existence theorem for a successful crossing and no
+finiteness conclusion for the actual prime exceptions.
+
+\begin{thebibliography}{9}\small
+\setlength{\itemsep}{1pt}
+\bibitem{bleiler} S.~A.~Bleiler, \href{https://msp.org/pjm/1982/100-2/pjm-v100-n2-p02-s.pdf}{Realizing concordant polynomials with prime knots}, Lemma 1.2.
+\bibitem{smith} M.~Sakuma, \href{https://arxiv.org/abs/2002.00564}{A survey of the impact of Thurston's work on knot theory}, Section 4.4.
+\bibitem{rational} L.~H.~Kauffman and S.~Lambropoulou,
+\href{https://arxiv.org/abs/math/0311499}{On the classification of rational tangles}.
+\bibitem{sat} I.~Petkova, \href{https://arxiv.org/abs/1212.4529}{The decategorification of bordered Heegaard Floer homology}.
+\bibitem{approx} \href{https://github.com/crypsis3301/Jones-Vassiliev-Polynomial/blob/86ed3865ded031693776f7a9decb3c9e98f73b95/Detection_9/jones-moment-11/approximation.pdf}{How closely can prime knots imitate a given knot?}, Note 11.
+\bibitem{jets} \href{https://github.com/crypsis3301/Jones-Vassiliev-Polynomial/blob/86ed3865ded031693776f7a9decb3c9e98f73b95/Detection_9/jones-moment-24/jones-jets.pdf}{Prime knots with prescribed Jones coefficients}, Paper VI.
+\bibitem{cuts} \href{https://github.com/crypsis3301/Jones-Vassiliev-Polynomial/blob/86ed3865ded031693776f7a9decb3c9e98f73b95/Detection_9/jones-moment-26/census.md}{Which minimum diagrams test the crossing assertion?}, Note 26.
+\bibitem{arithmetic} \href{https://github.com/crypsis3301/Jones-Vassiliev-Polynomial/blob/86ed3865ded031693776f7a9decb3c9e98f73b95/Detection_7/jones-distribution/jones-arithmetic.pdf}{An arithmetic of Jones counterexamples}, Theorem 13.
+\bibitem{lack} M.~Lackenby, \href{https://arxiv.org/abs/0805.4706}{The crossing number of composite knots}, Theorem 1.1.
+\end{thebibliography}
+\end{document}

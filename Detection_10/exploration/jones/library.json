@@ -1,0 +1,559 @@
+{
+  "title": "Does the Jones polynomial detect the unknot?",
+  "scope": "All classical knots in S³. Reduced zero-framed colors, dimension indexing. Logarithms are natural. A unit means V = 1 as an integer Laurent polynomial.",
+  "goal": "detect Jones",
+  "audit": ["rarity", "degree-barrier", "satellite", "full-detection", "third-lift", "powers"],
+  "questions": [
+    "lift Jones third",
+    "test diagrams",
+    "certificate Jones",
+    "trace surgery",
+    "compression Ren",
+    "obstruction Jones",
+    "renunit Ren"
+  ],
+  "sorts": {
+    "invariant": [
+      "Jones",
+      "third",
+      "full"
+    ],
+    "geometry": [
+      "diagrams"
+    ],
+    "target": [
+      "surgery"
+    ],
+    "pattern": [
+      "Ren"
+    ],
+    "domain": [
+      "cube"
+    ]
+  },
+  "predicates": {
+    "detect": {
+      "types": [
+        "invariant"
+      ],
+      "meaning": "Every knot trivial under this invariant is the unknot. For full require all colors to equal one."
+    },
+    "lift": {
+      "types": [
+        "invariant",
+        "invariant"
+      ],
+      "meaning": "For all knots, triviality of the first invariant implies triviality of the second."
+    },
+    "mah": {
+      "types": [
+        "invariant"
+      ],
+      "meaning": "On every ordinary unit the indicated polynomial has Mahler measure one."
+    },
+    "energy": {
+      "types": [
+        "invariant"
+      ],
+      "meaning": "For all knots the third-color Mahler measure is bounded by the sum of squared ordinary coefficients."
+    },
+    "modular": {
+      "types": [
+        "invariant",
+        "invariant"
+      ],
+      "meaning": "The lifting implication holds coefficientwise mod 5."
+    },
+    "sample": {
+      "types": [
+        "invariant"
+      ],
+      "meaning": "Each ordinary unit agrees with the unknot in color floor(sqrt(N)) at a primitive Nth root for infinitely many N."
+    },
+    "density": {
+      "types": [
+        "invariant"
+      ],
+      "meaning": "The joint fixed-shadow almost-minimal estimate of Note 2 holds at the stated scale."
+    },
+    "weight": {
+      "types": [
+        "domain"
+      ],
+      "meaning": "Every nonzero degree d multilinear function on this binary cube has support fraction at least 2^(-d)."
+    },
+    "certificate": {
+      "types": [
+        "invariant"
+      ],
+      "meaning": "A same-knot support polynomial of degree below the Note 2 threshold certifies shortening on n ≥ 2^2500 crossings."
+    },
+    "family": {
+      "types": [
+        "invariant"
+      ],
+      "meaning": "Every nontrivial unit of large minimum crossing number has a minimum diagram admitting such a same-knot polynomial. Quantification only over nontrivial units."
+    },
+    "test": {
+      "types": [
+        "geometry"
+      ],
+      "meaning": "Two separate simple reductions preserving unity on a proper four-point split give shortening or a smaller nontrivial unit."
+    },
+    "split": {
+      "types": [
+        "geometry"
+      ],
+      "meaning": "Every Jones-one presentation with at least four crossings has a circle with four contacts leaving at least two crossings on each side."
+    },
+    "first": {
+      "types": [
+        "geometry"
+      ],
+      "meaning": "If nontrivial units exist, a smallest one has a minimum diagram with such a cut and both reductions preserving unity."
+    },
+    "trace": {
+      "types": [
+        "target"
+      ],
+      "meaning": "For every m ≥ 1 the surgery core span to degree m has dimension one for U and m+1 otherwise."
+    },
+    "relation": {
+      "types": [
+        "target"
+      ],
+      "meaning": "For each unit some 1/m surgery core satisfies a nonzero trace polynomial of degree at most m."
+    },
+    "large": {
+      "types": [
+        "invariant"
+      ],
+      "meaning": "No nontrivial unit has arbitrarily large crossing number, i.e. their minimum crossing numbers are uniformly bounded."
+    },
+    "growth": {
+      "types": [
+        "invariant"
+      ],
+      "meaning": "If any nontrivial unit exists then nontrivial units have unbounded minimum crossing numbers."
+    },
+    "compression": {
+      "types": [
+        "pattern"
+      ],
+      "meaning": "In all separated two-strand compressions of the specified tangle, F identically zero forces G to vanish at the stated mod-five specialization."
+    },
+    "renunit": {
+      "types": [
+        "pattern"
+      ],
+      "meaning": "Some separated compression has F identically zero and gives a normalized Jones unit upon knot closure."
+    },
+    "shortcut": {
+      "types": [
+        "geometry"
+      ],
+      "meaning": "Any pair of visits in one gap, or two connections between gaps, allows a shortening prescription as in Note 2."
+    },
+    "crossing": {
+      "types": [
+        "geometry"
+      ],
+      "meaning": "A simple convex drawing on v > 0 vertices with m ≥ 3v edges has at least m³/(27v²) crossing pairs."
+    },
+    "quadratic": {
+      "types": [
+        "invariant"
+      ],
+      "meaning": "The quadratic Taylor term at 1 on the binary cube has the interlacement formula in PROOFS.md."
+    },
+    "obstruction": {
+      "types": [
+        "invariant"
+      ],
+      "meaning": "If every assignment outside d marked variables extends to a minimal diagram with a common second Jones coefficient, d ≥ n^(2/3)/7 for n>0."
+    }
+  },
+  "items": [
+    {
+      "id": "chain",
+      "then": "lift ?i ?k",
+      "if": ["lift ?i ?j", "lift ?j ?k"],
+      "status": "input",
+      "reason": "Implications between triviality tests compose on the very same knot.",
+      "source": "exploration/jones/PROOFS.md"
+    },
+    {
+      "id": "compose",
+      "then": "detect ?i",
+      "if": [
+        "lift ?i ?j",
+        "detect ?j"
+      ],
+      "status": "input",
+      "reason": "Compose the two implications for the same knot.",
+      "source": "exploration/jones/PROOFS.md"
+    },
+    {
+      "id": "via-unknot",
+      "then": "lift ?i ?j",
+      "if": [
+        "detect ?i"
+      ],
+      "status": "input",
+      "reason": "Every listed invariant is trivial on U.",
+      "source": "exploration/jones/PROOFS.md"
+    },
+    {
+      "id": "all-includes",
+      "then": "lift full Jones",
+      "if": [],
+      "status": "input",
+      "reason": "The full sequence includes dimension two.",
+      "source": "jones-moment-15/README.md"
+    },
+    {
+      "id": "full-third",
+      "then": "lift full third",
+      "if": [],
+      "status": "input",
+      "reason": "The full sequence includes dimension three.",
+      "source": "jones-moment-15/README.md"
+    },
+    {
+      "id": "satellite",
+      "then": "lift Jones full",
+      "if": [
+        "lift Jones third"
+      ],
+      "status": "input",
+      "reason": "The universal lift propagates through the two-sign cable argument.",
+      "source": "jones-moment-15/satellite15.tex#L486"
+    },
+    {
+      "id": "measure",
+      "then": "lift Jones third",
+      "if": [
+        "mah third"
+      ],
+      "status": "input",
+      "reason": "Uniform boundedness on units suffices by Theorem 5.",
+      "source": "jones-moment-15/satellite15.tex#L486"
+    },
+    {
+      "id": "trivial-measure",
+      "then": "mah third",
+      "if": [
+        "lift Jones third"
+      ],
+      "status": "input",
+      "reason": "The Mahler measure of the constant polynomial one is one.",
+      "source": "exploration/jones/PROOFS.md"
+    },
+    {
+      "id": "moving",
+      "then": "lift Jones full",
+      "if": [
+        "sample full"
+      ],
+      "status": "input",
+      "reason": "Apply the moving-color theorem to a unit and U for each knot separately.",
+      "source": "jones-moment-35/README.md"
+    },
+    {
+      "id": "specialize",
+      "then": "sample full",
+      "if": [
+        "lift Jones full"
+      ],
+      "status": "input",
+      "reason": "Equality as polynomials implies equality at all these samples.",
+      "source": "exploration/jones/PROOFS.md"
+    },
+    {
+      "id": "measure-one",
+      "then": "mah third",
+      "if": [],
+      "status": "open",
+      "reason": "An upper bound of one on units would suffice by integrality.",
+      "query": "Mahler measure third color Jensen units",
+      "test": "Find a bound using exact unity. First test whether the proposed proof implies the refuted energy bound."
+    },
+    {
+      "id": "third-lift",
+      "then": "lift Jones third",
+      "if": [],
+      "status": "open",
+      "reason": "The missing implication must concern ordinary unity exactly.",
+      "query": "third color Habiro unity",
+      "test": "Test any argument valid over arbitrary coefficients against the archived modular examples."
+    },
+    {
+      "id": "full-detection",
+      "then": "detect full",
+      "if": [],
+      "status": "open",
+      "reason": "Triviality in every dimension must force the unknot.",
+      "query": "all colors surgery kernel",
+      "test": "Discharge any character-to-quantum faithfulness premise without assuming the AJ conjecture."
+    },
+    {
+      "id": "sample-lift",
+      "then": "sample full",
+      "if": [],
+      "status": "open",
+      "reason": "Obtain infinitely many growing-color samples from V=1.",
+      "query": "cyclotomic order moving color",
+      "test": "Check the color/order ratio and exclude congruences that give only n=N−1."
+    },
+    {
+      "id": "energy-fails",
+      "then": "energy third",
+      "if": [],
+      "status": "refuted",
+      "reason": "Paper XI disproves even arbitrary fixed powers of the ordinary coefficient norm.",
+      "source": "jones-moment-30/README.md"
+    },
+    {
+      "id": "finite-field-fails",
+      "then": "modular Jones third",
+      "if": [],
+      "status": "refuted",
+      "reason": "The W5P control disagrees in color three modulo five.",
+      "source": "jones-moment-33/README.md"
+    },
+    {
+      "id": "four-gluings",
+      "then": "test diagrams",
+      "if": [],
+      "status": "input",
+      "reason": "The rank-one two-by-two gluing proof, with both sides at least two crossings.",
+      "source": "jones-minimality-37/README.md#L5"
+    },
+    {
+      "id": "empty-split",
+      "then": "split diagrams",
+      "if": [],
+      "status": "refuted",
+      "reason": "The 8-crossing three-braid shadow admits a descending assignment and every proper vertex cut has at least six edges.",
+      "source": "exploration/jones/PROOFS.md"
+    },
+    {
+      "id": "force-reduction",
+      "then": "first diagrams",
+      "if": [],
+      "status": "open",
+      "reason": "This assertion is restricted to a first counterexample. The version for every presentation is false.",
+      "query": "Conway circle shortening minimum diagram",
+      "test": "A proof must use minimality and exclude diagrams with no proper four-point split without assuming it."
+    },
+    {
+      "id": "descent",
+      "then": "detect Jones",
+      "if": [
+        "first diagrams",
+        "test diagrams"
+      ],
+      "status": "input",
+      "reason": "Both alternatives contradict the choice of a minimum among nontrivial units.",
+      "source": "exploration/jones/PROOFS.md"
+    },
+    {
+      "id": "traces",
+      "then": "trace surgery",
+      "if": [],
+      "status": "input",
+      "reason": "Classical trace rank follows by evaluation on an essential circle and Vandermonde.",
+      "source": "jones-minimality-37/README.md#L60"
+    },
+    {
+      "id": "trace-drop",
+      "then": "relation surgery",
+      "if": [],
+      "status": "open",
+      "reason": "The surgery trace algebra needs an actual rank drop on units.",
+      "query": "surgery core trace WRT kernel",
+      "test": "Derive a polynomial identity on all representations. A closed evaluation equal to zero does not give an identity."
+    },
+    {
+      "id": "rank-test",
+      "then": "detect Jones",
+      "if": [
+        "trace surgery",
+        "relation surgery"
+      ],
+      "status": "input",
+      "reason": "A degree m relation contradicts the nontrivial rank m+1.",
+      "source": "exploration/jones/PROOFS.md"
+    },
+    {
+      "id": "rarity",
+      "then": "density Jones",
+      "if": [],
+      "status": "input",
+      "reason": "The joint event concerns both the Jones value and the minimum crossing count.",
+      "source": "jones-moment-02/shadows.tex#L57"
+    },
+    {
+      "id": "boolean-weight",
+      "then": "weight cube",
+      "if": [],
+      "status": "input",
+      "reason": "Fix all variables outside a highest-degree monomial and apply multilinear interpolation.",
+      "source": "theorem-crawler-pilot/README.md"
+    },
+    {
+      "id": "sparse-support",
+      "then": "certificate Jones",
+      "if": [
+        "density Jones",
+        "weight cube"
+      ],
+      "status": "input",
+      "reason": "Compare the minimum support mass with the joint upper bound.",
+      "source": "theorem-crawler-pilot/README.md"
+    },
+    {
+      "id": "find-support",
+      "then": "family Jones",
+      "if": [],
+      "status": "open",
+      "reason": "The premise could hold vacuously. The degree obstruction shows why a search on minimum diagrams needs independent justification.",
+      "query": "support bound polynomial degree minimal diagram",
+      "test": "Confront the free-extension obstruction before searching for a polynomial. Seek a different mechanism."
+    },
+    {
+      "id": "exclude-large",
+      "then": "large Jones",
+      "if": [
+        "certificate Jones",
+        "family Jones"
+      ],
+      "status": "input",
+      "reason": "A strictly shorter drawing contradicts crossing minimality for every sufficiently large unit.",
+      "source": "exploration/jones/PROOFS.md"
+    },
+    {
+      "id": "powers",
+      "then": "growth Jones",
+      "if": [],
+      "status": "input",
+      "reason": "Use connected powers, Jones multiplicativity, prime decomposition and finiteness of types of bounded crossing number.",
+      "source": "exploration/jones/PROOFS.md"
+    },
+    {
+      "id": "amplify",
+      "then": "detect Jones",
+      "if": [
+        "large Jones",
+        "growth Jones"
+      ],
+      "status": "input",
+      "reason": "Boundedness and the implication from one counterexample to unboundedness exclude a counterexample.",
+      "source": "exploration/jones/PROOFS.md"
+    },
+    {
+      "id": "necessary-first",
+      "then": "first diagrams",
+      "if": [
+        "detect Jones"
+      ],
+      "status": "input",
+      "reason": "Under detection the exceptional class is empty and for U the core trace equals two.",
+      "source": "exploration/jones/PROOFS.md"
+    },
+    {
+      "id": "empty-family",
+      "then": "family Jones",
+      "if": [
+        "detect Jones"
+      ],
+      "status": "input",
+      "reason": "Under detection the exceptional class is empty and for U the core trace equals two.",
+      "source": "exploration/jones/PROOFS.md"
+    },
+    {
+      "id": "bounded",
+      "then": "large Jones",
+      "if": [
+        "detect Jones"
+      ],
+      "status": "input",
+      "reason": "Under detection the exceptional class is empty and for U the core trace equals two.",
+      "source": "exploration/jones/PROOFS.md"
+    },
+    {
+      "id": "unit-relation",
+      "then": "relation surgery",
+      "if": [
+        "detect Jones"
+      ],
+      "status": "input",
+      "reason": "Under detection the exceptional class is empty and for U the core trace equals two.",
+      "source": "exploration/jones/PROOFS.md"
+    },
+    {
+      "id": "shortcut",
+      "then": "shortcut diagrams",
+      "if": [],
+      "status": "input",
+      "reason": "Take the overpassing prescription in one of the intervals.",
+      "source": "jones-moment-02/shadows.tex#L122"
+    },
+    {
+      "id": "second-jet",
+      "then": "quadratic Jones",
+      "if": [],
+      "status": "input",
+      "reason": "The top difference is −3 for an interlacing pair and zero otherwise. Mirror symmetry removes odd terms.",
+      "source": "jones-moment-02/shadows.tex#L206"
+    },
+    {
+      "id": "planar-sampling",
+      "then": "crossing diagrams",
+      "if": [],
+      "status": "input",
+      "reason": "Delete one edge per crossing and sample vertices independently.",
+      "source": "exploration/jones/PROOFS.md"
+    },
+    {
+      "id": "degree-barrier",
+      "then": "obstruction Jones",
+      "if": [
+        "shortcut diagrams",
+        "crossing diagrams",
+        "quadratic Jones"
+      ],
+      "status": "checked",
+      "author": "algebracrawl",
+      "reviewer": "degreeverify",
+      "reason": "Use gap contraction followed by the convex crossing estimate. Compare exterior signs by the second coefficient.",
+      "source": "exploration/jones/PROOFS.md"
+    },
+    {
+      "id": "compression-test",
+      "then": "compression Ren",
+      "status": "checked",
+      "author": "liveexplore",
+      "reviewer": "rencheck",
+      "reason": "All 25 basis pairs obey the Laurent first-order congruence. Bilinearity with the product rule gives the assertion for all input and output tangles.",
+      "source": "exploration/jones/PROOFS.md"
+    },
+    {
+      "id": "restricted-counterexample",
+      "then": "renunit Ren",
+      "status": "refuted",
+      "reason": "The value at A² = 2 in characteristic five vanishes in this construction. A normalized unit could not vanish.",
+      "source": "exploration/jones/PROOFS.md"
+    },
+    {
+      "id": "top-monomial",
+      "then": "certificate Jones",
+      "if": [
+        "obstruction Jones"
+      ],
+      "status": "input",
+      "reason": "A highest monomial gives free extension. The logarithmic threshold is strictly below n^(2/3)/7. This route yields c(K)<n.",
+      "source": "exploration/jones/PROOFS.md"
+    }
+  ]
+}

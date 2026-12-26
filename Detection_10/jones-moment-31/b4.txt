@@ -1,0 +1,3 @@
+v=2 modulo 101, t=v^(-4) = 19   Eight signed stabilizations give V=J3=1.
+X0 X0 Y2 Y1 X1 Y0 X1 Y0 versus X0 X0 Y2 X2 X2 Y1 Y0   e = 1  D = 21  V = 86  J3 = [13, 44]
+Y0 Y0 X2 X1 Y1 X1 versus X0 Y0 Y0 X2 Y0 Y2 X1   e = -3  D = 19  V = 58  J3 = [39, 27]

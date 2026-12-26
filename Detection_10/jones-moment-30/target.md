@@ -1,0 +1,5 @@
+# Round 30
+
+For every classical oriented knot in the three-sphere, prove that the Laurent identity $V_K(t)=1$ for the ordinary Jones polynomial with $V_U=1$ forces the unknot, or construct a verified counterexample. Also track finiteness of exceptional primes and absolute growth through minimum crossing number. No restriction on knot family or assumption of a second successful filling. The objective is a further breakthrough toward actual detection.
+
+Freeze the sibling Jones-Vassiliev-Polynomial at 86ed3865ded031693776f7a9decb3c9e98f73b95 and the prototype through [29](../jones-moment-29/STATE.json) as verified against [the manifest](../jones-moment-29/SHA256SUMS). Keep the [Note 14 comparison](../../Detection_9/jones-moment-14/target.md) and any subsequent accepted restrictions unchanged, including the conventions of Note 13. Track attainable crossing numbers and rank under those same conditions. Separate asymptotic results for all and for prime nontrivial oriented knot types and global sufficient criteria from strict object exclusions. Do not claim a new exclusion on partial comparison data. Local work only.

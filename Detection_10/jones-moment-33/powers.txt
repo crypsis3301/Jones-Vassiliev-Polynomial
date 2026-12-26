@@ -1,0 +1,8 @@
+N0 129600 digits of coprime part 549
+W pure, writhe 0, Burau difference content 30, jet vanishes through 6.
+V(WP)-1 coefficient at (q-1)^7 is 23040.
+Smooth part for the commutator 678974400
+Trace coefficients j=0,...,3 [15360, -122880, 122880, -491520]
+field 32 encoded J3 for power 31 commutator 22
+field 27 encoded J3 for power 6 commutator 11
+field 125 encoded J3 for power 70 commutator 80

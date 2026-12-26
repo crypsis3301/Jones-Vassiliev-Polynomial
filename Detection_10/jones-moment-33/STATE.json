@@ -1,0 +1,45 @@
+{
+  "round": 33,
+  "baseline": "Jones-Vassiliev-Polynomial 86ed3865ded031693776f7a9decb3c9e98f73b95, local prototype through Note 32",
+  "target": "For every classical knot, does V=1 imply reduced zero-framed J3=1?",
+  "status": "Open. Review and proposed modular experiment complete.",
+  "checked": [
+    {
+      "id": "33-A",
+      "claim": "All six modular implications on the three four-braid controls fail. H2 computed modulo each relevant prime.",
+      "files": [
+        "README.md",
+        "modular.py",
+        "modular.txt",
+        "verify.py",
+        "verify.txt"
+      ]
+    },
+    {
+      "id": "33-B",
+      "claim": "Arbitrarily deep congruences modulo 30^r, determinant one, Taylor agreement at -1 and arbitrary bounded finite-type agreement with U coexist with three fixed nontrivial J3 evaluations on infinitely many prime knots presented by four-braids.",
+      "files": [
+        "obstruction.md",
+        "powers.py",
+        "powers.txt",
+        "recheck.py",
+        "recheck.txt"
+      ]
+    },
+    {
+      "id": "33-C",
+      "claim": "All positive dimensional colors are pairwise distinct for any nontrivial graph knot by the second Conway coefficient, a consequence of existing inputs.",
+      "files": [
+        "README.md"
+      ]
+    }
+  ],
+  "verification": "Separate fresh reviews of the implications, graph knots, modular traces and jets, group argument and assembled proof. Full and partial traces for the power construction. Direct zero-framed eight-strand trace on original words. All four saved outputs reproduced. No external or formal verification.",
+  "progress": {
+    "objects": "No exclusion of exact Jones units. A family of implications about approximate equality is refuted.",
+    "asymptotics": "Outside this review."
+  },
+  "limits": "The witnesses vary with the congruence depth and have nonconstant V. No proof of the proposed unknotting-one implication. The two-band formula alone leaves the unit necessity question unresolved.",
+  "next_action": "Prioritize H1=0 implies H2=0 on classical knots. First test whether one can force a4=0 using exact Laurent equality and topology, beyond divisibility by 4. Even success only controls H2(1).",
+  "stop_reason": "The requested recommendation and its modular test have been evaluated and a stronger obstruction proved."
+}
